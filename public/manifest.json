@@ -1,15 +1,15 @@
 {
-  "short_name": "XPrints App",
-  "name": "Create React AI App Sample",
+  "short_name": "Chama",
+  "name": "Chama — contato para suas entregas",
   "icons": [
     {
-      "src": "wefit-favicon.png",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "chama.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#163c34",
+  "background_color": "#f7f8f5"
 }

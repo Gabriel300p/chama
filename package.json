@@ -1,5 +1,5 @@
 {
-  "name": "xprints-react-ai-template",
+  "name": "chama",
   "private": true,
   "type": "module",
   "imports": {
@@ -12,7 +12,10 @@
     "test": "vitest run",
     "format": "biome format",
     "lint": "biome lint",
-    "check": "biome check"
+    "check": "biome check",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node tests/e2e.mjs",
+    "check:app": "biome check src/domain/chama src/presentation/components/AppShell src/presentation/components/Brand src/presentation/components/StatusBadge src/presentation/components/EmptyState src/presentation/components/HelpDialog src/presentation/flows/contacts src/presentation/flows/home/pages/HomePage src/presentation/hooks/useChama.ts src/routes/admin.tsx src/routes/entregador.tsx src/routes/configuracoes.tsx index.html vite.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
@@ -50,6 +53,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@biomejs/biome": "2.4.5",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "latest",
@@ -71,5 +75,9 @@
       "esbuild",
       "lightningcss"
     ]
+  },
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

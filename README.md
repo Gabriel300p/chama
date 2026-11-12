@@ -1,40 +1,59 @@
 # Chama
 
-Protótipo funcional para solicitar contato com um entregador, notificar esse profissional e acompanhar o atendimento na operação da WeFind, empresa fictícia de entregas. Projeto do teste prático da WeFit.
+Uma entrega tranquila começa com uma conversa. O Chama permite que uma loja solicite retorno ao entregador e que a operação acompanhe o atendimento, preservando o telefone pessoal do profissional. Protótipo funcional do teste prático WeFit, no cenário fictício da WeFind.
 
-## Documentação
+## Experimentar
 
-| Documento | Conteúdo |
-| --- | --- |
-| [Requisitos](docs/requisitos.md) | Problema, objetivos, perfis, escopo, requisitos e necessidades de dados. |
-| [Regras e decisões](regras.md) | RN01–RN09, hipóteses, pendências P01–P04 e registro de decisões. |
-| [Fluxos](docs/fluxos.md) | Jornada de cada perfil, estados de tela e comportamento compartilhado. |
-| [Critérios de aceite](docs/criterios-aceite.md) | Cenários verificáveis, rastreabilidade e roteiro de apresentação. |
+1. No **Solicitante**, informe uma referência livre, telefone fictício com DDD e mensagem. O botão de exemplo só preenche o formulário: você confirma o envio.
+2. Troque para **Entregador** pelo seletor de perfil na mesma aba. Confira o aviso simulado e confirme o atendimento depois do retorno.
+3. No **Admin**, acompanhe o mesmo contato, use os filtros e consulte os detalhes. Em **Configurações**, altere o contexto ou pause/retome novos contatos.
 
-Fonte: [desafio-wefit_3.pdf](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), consultado em 12/11/2026. As seções do PDF são citadas nos documentos para permitir conferência.
+Os dados vivem na memória desta aba. Recarregar apaga contatos e configurações; abas/dispositivos não sincronizam. Não há envio real de mensagem, banco ou autenticação. Login é opcional no escopo do teste.
 
-## Estado do projeto
+## Executar
 
-A base é um template React com TypeScript, Vite e TanStack Router. Esta documentação descreve o produto a construir; não representa funcionalidades já implementadas. As propostas registradas ainda precisam ser decididas durante a construção.
-
-## Executar localmente
-
-Com Node.js compatível com as dependências do projeto e npm disponíveis:
+Node.js 22.12 ou superior e npm:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-O comando de desenvolvimento solicita a porta 3000. Se ela estiver ocupada, o Vite seleciona outra porta; consulte a URL exibida no terminal.
+Abra a URL indicada pelo terminal (porta solicitada: 3000). Para a versão de produção:
 
 ```bash
 npm run build
-npm run preview
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-O primeiro comando gera a versão de produção; o segundo permite visualizá-la localmente.
+## Verificar
 
-## Como manter a documentação
+```bash
+npm test
+npm run typecheck
+npm run check:app
+npm run build
+```
 
-Antes de implementar uma hipótese, registre sua decisão e justificativa em [regras.md](regras.md). Atualize os requisitos, fluxos e critérios afetados. Se uma decisão mudar, acrescente uma entrada ao histórico preservando a decisão anterior. Os cenários de aceite começam como não executados e só devem receber resultado após verificação.
+Para repetir o percurso de navegador, mantenha o preview rodando em outro terminal e instale o Chromium do Playwright, se necessário:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+O teste usa `http://localhost:4173`; `CHAMA_BASE_URL` permite apontar para outro endereço. `CHAMA_BROWSER_CHANNEL=chrome` usa Chrome instalado. No Linux, execute o navegador como usuário não root para manter o sandbox ativo. `CHAMA_EVIDENCE_DIR` altera a pasta de evidências (padrão: `test-results`, ignorada pelo Git).
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [Primeira versão](docs/primeira-versao.md) | O que funciona, arquitetura, limites e roteiro de apresentação. |
+| [Regras e decisões](regras.md) | RN01–RN09 e decisões P01–P04/L01–L08, com justificativas e histórico. |
+| [Requisitos](docs/requisitos.md) | Problema, objetivos, perfis e escopo original. |
+| [Fluxos](docs/fluxos.md) | Jornadas e estados esperados. |
+| [Critérios de aceite](docs/criterios-aceite.md) | Cenários verificáveis e rastreabilidade. |
+| [Validação](docs/validacao-v1.md) | Testes executados, capturas e limitações da verificação. |
+| [Design](DESIGN.md) | Direção visual, referências inspecionadas e tokens. |
+
+Briefing: [desafio-wefit_3.pdf](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), fonte da documentação inicial de 12/11/2026. O prazo/sessão de construção (L07) ainda depende de alinhamento com a pessoa recrutadora. As decisões de produto nesta versão são hipóteses documentadas para avaliação.

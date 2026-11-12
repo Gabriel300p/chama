@@ -5,7 +5,7 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { xprintsInspectorPlugin } from "./vite-plugin-xprints-inspector";
 
-const baseUrl = process.env.VITE_BASE_URL || "";
+const baseUrl = process.env.VITE_BASE_URL ?? "/";
 
 const config = defineConfig({
 	base: baseUrl,

@@ -2,7 +2,7 @@
 
 Base: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), [requisitos](requisitos.md), [fluxos](fluxos.md) e [regras.md](../regras.md).
 
-**Estado inicial:** nenhum cenário foi executado nesta etapa. Esta lista especifica a verificação futura; não é um relatório de testes aprovados.
+**Execução da primeira versão:** cenários CA01–CA11 verificados em 12/11/2026, conforme [relatório de validação](validacao-v1.md). Os itens abaixo preservam a especificação dos cenários; decisões concretas estão na seção 5 de regras.md.
 
 Classificações: **obrigatório** vem do briefing; **dependente de decisão** exige resolver a pendência indicada antes de fechar o resultado. Para registrar execução, incluir data, resultado, evidência e eventual pendência.
 
@@ -79,7 +79,7 @@ Classificações: **obrigatório** vem do briefing; **dependente de decisão** e
 **Obrigatório quanto à existência — RF08. Dependente de L02 quanto ao comportamento concreto.**
 
 - Dadas as configurações documentadas em L02, quando o Admin altera um parâmetro permitido, então recebe feedback e observa o efeito especificado durante a sessão.
-- Para encerrar esse cenário, registrar os campos escolhidos e acrescentar ao critério um exemplo concreto de alteração e efeito. A área não pode ser aceita apenas por existir visualmente.
+- Para encerrar esse cenário, registrar os campos escolhidos e acrescentar ao critério um exemplo concreto de alteração e efeito. A área não pode ser aceita apenas por existir visualmente. Na v1, alterar loja/entregador afeta o próximo contato sem reescrever o anterior; pausar impede envio e retomar o permite (L02).
 
 ### CA10 — Ausência de solicitações no Entregador
 
@@ -128,15 +128,15 @@ Configurações (RF08/CA09), estado vazio (P03/CA10), documentação e apresenta
 
 ## 4. Checklist da entrega
 
-- [ ] Funcionalidades obrigatórias implementadas e verificadas com dados criados durante a sessão.
-- [ ] P01–P04 decididas com justificativa em `regras.md`; demais lacunas relevantes tratadas ou explicitadas.
-- [ ] Configurações L02 especificadas e seu efeito demonstrado.
-- [ ] Hipóteses e mudanças registradas durante o trabalho, preservando o histórico.
-- [ ] Uso real de IA explicado com exemplos do trabalho realizado, sem alegar funcionalidades ou verificações inexistentes.
-- [ ] Solução e documentação disponíveis no repositório do teste.
-- [ ] Instruções locais suficientes para outra pessoa executar o protótipo.
-- [ ] Cenários executados com data, resultado e evidência ou referência ao registro da verificação.
-- [ ] Apresentação preparada com fluxo, hipóteses, pendências para produto e até 15 minutos de interação pela pessoa avaliadora.
+- [x] Funcionalidades obrigatórias implementadas e verificadas com dados criados durante a sessão.
+- [x] P01–P04 decididas com justificativa em `regras.md`; demais lacunas relevantes tratadas ou explicitadas.
+- [x] Configurações L02 especificadas e seu efeito demonstrado.
+- [x] Hipóteses e mudanças registradas durante o trabalho, preservando o histórico.
+- [x] Uso real de IA explicado com exemplos do trabalho realizado, sem alegar funcionalidades ou verificações inexistentes.
+- [x] Solução e documentação disponíveis no repositório do teste.
+- [x] Instruções locais suficientes para outra pessoa executar o protótipo.
+- [x] Cenários executados com data, resultado e evidência ou referência ao registro da verificação.
+- [x] Apresentação preparada com fluxo, hipóteses, pendências para produto e até 15 minutos de interação pela pessoa avaliadora.
 
 ## 5. Roteiro de apresentação
 

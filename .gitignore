@@ -11,3 +11,6 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
+
+# Browser QA output (reviewed evidence is committed under docs/evidence).
+test-results/

@@ -9,7 +9,7 @@ Fonte: [desafio-wefit_3.pdf](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X
 - **Proposta:** alternativa documentada para discussão; ainda não é uma decisão nem um requisito obrigatório.
 - **Decisão adotada:** escolha registrada durante a construção, com justificativa e impactos.
 
-Este documento deve ser atualizado durante o trabalho, conforme solicitado no teste. Seu conteúdo inicial foi extraído do briefing; nenhuma decisão funcional foi adotada nesta etapa de documentação.
+Este documento é atualizado durante o trabalho. O conteúdo inicial veio do briefing; as decisões da primeira versão estão na seção 5, preservando as propostas e o histórico originais.
 
 ## 2. Regras de negócio fixas
 
@@ -31,7 +31,7 @@ Restrições adicionais da seção 2: notificações sem envio real; sem banco o
 
 ## 3. Pendências propositais do briefing
 
-Todas as linhas estão **em aberto**. As sugestões permitem discutir alternativas concretas e não indicam aprovação.
+P01–P04 foram **decididas para a primeira versão**, na seção 5. A tabela abaixo preserva as propostas iniciais para rastrear a evolução; não indica aprovação externa das escolhas.
 
 | ID | Pergunta do briefing | Proposta inicial e justificativa | Impactos se adotada |
 | --- | --- | --- | --- |
@@ -57,12 +57,32 @@ As lacunas orientam o alinhamento e as escolhas durante a construção; não imp
 
 ## 5. Decisões adotadas
 
-Nenhuma decisão funcional adotada até a criação desta documentação. Ao decidir uma pendência, registrar aqui o ID, a escolha, a justificativa e os documentos afetados; atualizar também seu status nas seções anteriores.
+Decisões de implementação adotadas em 12/11/2026 no pedido de primeira versão. São hipóteses do protótipo, abertas à avaliação de produto.
+
+| ID | Decisão adotada e justificativa | Impacto verificável |
+| --- | --- | --- |
+| P01 | Somente o Entregador confirma atendimento após retornar o contato, em diálogo com confirmação/cancelamento. Admin acompanha; não reabre nem atende pelo Entregador. | Ler um aviso, copiar telefone ou esperar não muda status. Confirmar atualiza as três visões. |
+| P02 | Status, busca parcial por referência/código/nome/loja sem distinguir maiúsculas e período de criação (toda a sessão ou hoje no fuso local). Filtros se combinam na URL. | Limpar filtros recupera a lista; busca vazia não exclui registros. |
+| P03 | Estado inicial “Nenhuma solicitação recebida”, com orientação sobre novos avisos; filtro sem resultados tem mensagem diferente. | O primeiro envio substitui o vazio por um cartão de contato. Falhas não são apresentadas como lista vazia. |
+| P04 | Caixa de avisos dentro do aplicativo, explicitamente simulada. Criação do registro e do aviso ocorre na mesma operação. | Sem SMS, ligação, push, WhatsApp, credenciais ou requisição externa. Telefone pode ser copiado; o protótipo não realiza retorno real. |
+| L01 | Um entregador fictício associado à operação da demonstração, definido nas configurações. | Referência livre não consulta pedidos nem altera o destino. Não há lista intermediária de entregadores. |
+| L02 | Admin altera nome da loja, nome/telefone interno do entregador e disponibilidade para novos contatos. | Novos registros capturam o novo contexto; anteriores preservam o contexto original. Pausar bloqueia novos envios sem apagar contatos; retomar permite enviar. |
+| L03 | Referência obrigatória de 1–40 caracteres, mensagem de 5–500 caracteres e telefone brasileiro com DDD de 10–11 dígitos. Nome é opcional, até 60 caracteres; sem nome usa-se a loja. | Valida-se preenchimento/formato, nunca existência de pedido ou titularidade de telefone. Pontuação telefônica é removida; texto alfabético não é aceito. |
+| L04 | Rotas `/`, `/entregador`, `/admin` e `/configuracoes`, com seletor de perfil para demonstração. | Informações próprias por visão; seleção de perfil não é autenticação. O protótipo não é uma fronteira de autorização para produção. |
+| L05 | Um serviço em memória e assinatura por `useSyncExternalStore`, compartilhado pelas rotas na mesma instância/aba. | Navegar pelo seletor preserva dados. Abas/dispositivos independentes não sincronizam. Sem servidor de dados ou banco. |
+| L06 | Botão de envio desabilitado durante a operação; sucesso após criação; erro mantém campos. Pausa e validação inválida não criam registros/avisos. | Duplo clique comum gera um registro, verificado no navegador. Reenvio intencional posterior pode criar outro contato; não se faz deduplicação por conteúdo. Reinício invalida operações em voo. |
+| L08 | Sessão começa vazia. “Preencher com dados de exemplo” só preenche o formulário; enviar é uma ação separada. Recarregar apaga dados/configurações. Reinício explícito exige confirmação. | Nada é persistido entre sessões, e não há números operacionais fictícios na interface. |
+
+L07 permanece pendente de alinhamento com a pessoa recrutadora: não assumimos um prazo ou uma interpretação para os dois horizontes citados no briefing. A implementação usa IA na composição, código, testes e revisão visual; não houve validação humana externa das hipóteses.
+
+Documentos associados: [primeira versão](docs/primeira-versao.md), [fluxos](docs/fluxos.md), [requisitos](docs/requisitos.md), [critérios de aceite](docs/criterios-aceite.md) e [design](DESIGN.md).
 
 ## 6. Histórico de decisões e alterações
 
 | Data | Referência | Registro | Motivo/impacto |
 | --- | --- | --- | --- |
 | 2026-11-12 | Documentação inicial | Requisitos e regras extraídos do PDF; P01–P04 e L01–L08 registrados em aberto. | Permitir construção com rastreabilidade, sem apresentar hipóteses como regras já validadas. |
+
+| 2026-11-12 | Primeira versão | P01–P04 e L01–L06/L08 decididas; três perfis, serviço em memória e configurações implementados. | Tornar demonstrável o fluxo completo; L07 permanece em aberto. |
 
 Para novas entradas: informar data, referência, decisão anterior quando houver, nova decisão, justificativa e impacto. Preservar o histórico mesmo quando a escolha anterior for substituída.

@@ -1,5 +1,7 @@
 # Requisitos do produto — Chama
 
+> **Primeira versão implementada:** veja [o estado atual](primeira-versao.md) e as decisões adotadas em [regras.md](../regras.md). As seções abaixo preservam a especificação original; propostas em aberto à época têm sua resolução na seção 5 de regras.md.
+
 ## 1. Fonte e estado
 
 Base: [desafio-wefit_3.pdf](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), consultado em 12/11/2026. Os números de seção abaixo se referem ao PDF. A documentação especifica o comportamento esperado; não atesta implementação.

@@ -1,0 +1,52 @@
+{
+  "url": "https://pure-pandora.tail323ebb.ts.net:11443",
+  "date": "2026-11-12T21:31:13.459Z",
+  "audits": [
+    {
+      "page": "solicitante desktop",
+      "violations": []
+    },
+    {
+      "page": "entregador desktop",
+      "violations": []
+    },
+    {
+      "page": "admin desktop",
+      "violations": []
+    },
+    {
+      "page": "detalhes administrativos",
+      "violations": []
+    },
+    {
+      "page": "configurações desktop",
+      "violations": []
+    },
+    {
+      "page": "admin mobile",
+      "violations": []
+    },
+    {
+      "page": "solicitante mobile",
+      "violations": []
+    },
+    {
+      "page": "entregador mobile",
+      "violations": []
+    }
+  ],
+  "checks": [
+    "Validação local mantém dados e não cria contatos",
+    "Envio duplo produz um único registro e confirmação verdadeira",
+    "Entregador recebe a mesma referência, mensagem e telefone do solicitante",
+    "Cancelar confirmação mantém pendente; ação humana confirma atendimento",
+    "Admin reflete atendimento e filtros não removem registros",
+    "Configuração salva, pausa novos contatos e preserva os anteriores",
+    "Retomada permite novo contato com o novo contexto e preserva o histórico",
+    "Desktop e celular não têm transbordamento horizontal",
+    "Reiniciar exige confirmação, esvazia registros e restaura configurações",
+    "Recarregar inicia uma nova sessão sem persistência"
+  ],
+  "status": "passed",
+  "browserErrors": []
+}

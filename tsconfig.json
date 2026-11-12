@@ -5,6 +5,7 @@
     "jsx": "react-jsx",
     "module": "ESNext",
     "paths": {
+      "#/xprints.json": ["./public/data/xprints.json"],
       "#/*": ["./src/*"],
       "@/*": ["./src/*"]
     },
@@ -13,6 +14,7 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
