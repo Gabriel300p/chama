@@ -135,3 +135,8 @@ O portal `apps/docs` documenta os três aplicativos Nx atuais e reutiliza `@cham
 A interface atual usa Manrope e coral provisórios. O estudo B — Ritmo de bairro foi selecionado para continuar a marca, com paleta aberta; não foi aplicado aos apps. A documentação registra somente tokens e componentes existentes. Esta Foundation não implementa tema escuro, backend compartilhado, apoio, pausa ou configurações ausentes da revisão Nx.
 
 Entrega, verificações e evidências: [Foundation v0.1](docs/entrega-chama/foundation-v01.md). Deploy permanece adiado. A demonstração humana da WeFit e a integração completa do MVP não são declaradas concluídas pela documentação.
+
+
+### Complemento — tema do portal
+
+A pedido de Gabriel, o portal passou a oferecer switch claro/escuro com preferência local do navegador. Os valores escuros são uma extensão de apresentação de `apps/docs`, não aprovação de tokens da marca ou implementação de tema nos três apps do produto. A limitação de tema registrada na entrega original da Foundation acima descreve aquela revisão anterior.

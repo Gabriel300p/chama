@@ -1,4 +1,70 @@
-/* Portal-only layout; product tokens and primitives remain in @chama/ui. */
+/* Portal-only theme; light tokens and shared primitives come from @chama/ui. */
+:root {
+	--docs-link: #893d2d;
+	--docs-focus: #9b402f;
+}
+:root[data-docs-theme="dark"] {
+	color-scheme: dark;
+	--background: #14171c;
+	--card: #1c2128;
+	--foreground: #f1f3f5;
+	--secondary: #282f39;
+	--muted-foreground: #b5becb;
+	--border: #465160;
+	--docs-link: #ffa48e;
+	--docs-focus: #ffa48e;
+}
+.docs-theme-switch {
+	gap: 10px;
+	font-size: 13px;
+}
+.docs-switch-track {
+	display: inline-flex;
+	align-items: center;
+	width: 32px;
+	height: 20px;
+	padding: 3px;
+	border-radius: 20px;
+	background: var(--muted-foreground);
+}
+.docs-switch-track > span {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--card);
+}
+.docs-theme-switch[aria-checked="true"] .docs-switch-track {
+	background: var(--primary);
+	justify-content: flex-end;
+}
+:root[data-docs-theme="dark"] :focus-visible {
+	outline-color: var(--docs-focus);
+}
+:root[data-docs-theme="dark"] .docs-shell [data-slot="button"]:focus-visible {
+	outline: 2px solid var(--docs-focus);
+	outline-offset: 4px;
+}
+:root[data-docs-theme="dark"]
+	.docs-shell
+	[data-slot="button"].text-primary-foreground {
+	color: #20252b;
+}
+:root[data-docs-theme="dark"]
+	.docs-shell
+	[data-slot="button"][class~="text-[#893d2d]"] {
+	color: var(--docs-link);
+}
+:root[data-docs-theme="dark"] .docs-shell select {
+	background: var(--card);
+}
+:root[data-docs-theme="dark"] .docs-shell .skip-link {
+	background: var(--card);
+}
+
+:root[data-docs-theme="dark"] .brand > span {
+	color: var(--primary);
+}
+
 .docs-shell {
 	min-height: 100dvh;
 }
@@ -121,7 +187,7 @@
 }
 .docs-section a,
 .docs-not-found a {
-	color: #893d2d;
+	color: var(--docs-link);
 	text-decoration: underline;
 	text-underline-offset: 4px;
 }
@@ -230,7 +296,7 @@
 .docs-checkbox input {
 	width: 20px;
 	height: 20px;
-	accent-color: #893d2d;
+	accent-color: var(--docs-link);
 }
 .docs-demo-status {
 	display: block;
@@ -429,4 +495,27 @@
 	.docs-section pre {
 		padding: 16px;
 	}
+}
+
+@media (max-width: 760px) {
+	.docs-topbar {
+		gap: 8px;
+		padding-inline: 16px;
+	}
+	.docs-topbar .docs-version {
+		display: none;
+	}
+	.docs-topbar .docs-theme-switch {
+		margin-left: auto;
+		padding-inline: 8px;
+	}
+	.docs-theme-switch > svg {
+		display: none;
+	}
+}
+
+:root[data-docs-theme="dark"] .docs-signature {
+	background: #fff;
+	padding: 16px;
+	border-radius: 8px;
 }

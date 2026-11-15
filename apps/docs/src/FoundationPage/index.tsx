@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { DocPage } from "../DocPage";
 import { SOURCE } from "../navigation";
+import { getTheme, subscribeTheme } from "../theme";
 
 const Colors = [
 	["background", "Fundo"],
@@ -12,9 +13,12 @@ const Colors = [
 	["border", "Borda"],
 ];
 function FoundationPage() {
+	const theme = useSyncExternalStore(subscribeTheme, getTheme);
 	const [values, setValues] = useState<Record<string, string>>({});
 	useEffect(() => {
-		const css = getComputedStyle(document.documentElement);
+		const root = document.querySelector(`:root[data-docs-theme="${theme}"]`);
+		if (!root) return;
+		const css = getComputedStyle(root);
 		setValues(
 			Object.fromEntries(
 				Colors.map(([token]) => [
@@ -23,12 +27,12 @@ function FoundationPage() {
 				]),
 			),
 		);
-	}, []);
+	}, [theme]);
 	return (
 		<DocPage
 			category="Foundations"
 			title="Fundamentos em uso"
-			description="A linguagem da interface atual, vinculada ao CSS compartilhado. Valores existentes, sem uma segunda paleta."
+			description="A linguagem da interface atual, vinculada ao CSS compartilhado. Valores computados do tema ativo; o tema escuro é uma extensão local do portal."
 			sections={[
 				{
 					id: "cores",
@@ -65,9 +69,10 @@ function FoundationPage() {
 							</div>
 							<p>
 								Os valores acima são lidos das propriedades computadas do tema.
-								Ação coral usa texto grafite. Verde identifica confirmação;
-								vermelho, erro. As cores do estudo de marca não substituem estes
-								valores.
+								No tema escuro, superfícies e texto recebem valores próprios do
+								portal. Ação coral usa texto grafite. Verde identifica
+								confirmação; vermelho, erro. As cores do estudo de marca não
+								substituem estes valores.
 							</p>
 						</>
 					),
@@ -152,9 +157,11 @@ function FoundationPage() {
 							</p>
 							<p>
 								O CSS compartilhado reduz animações e transições quando{" "}
-								<code>prefers-reduced-motion: reduce</code> está ativo. Esta
-								revisão implementa o tema claro; planejar claro/escuro no
-								produto não significa que ambos já estejam disponíveis.
+								<code>prefers-reduced-motion: reduce</code> está ativo. O portal
+								oferece claro e escuro pelo switch do cabeçalho e salva a
+								preferência neste navegador. Os três apps de produto continuam
+								com a implementação de tema documentada em sua revisão. O foco
+								usa coral claro no tema escuro.
 							</p>
 							<a href={`${SOURCE}packages/ui/src/styles.css`}>
 								Consultar estilos compartilhados ↗

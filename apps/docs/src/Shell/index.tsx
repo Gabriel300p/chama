@@ -2,6 +2,7 @@ import { Brand, Button } from "@chama/ui";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Navigation } from "../navigation";
+import { ThemeSwitch } from "../ThemeSwitch";
 
 function Shell() {
 	const path = useRouterState({ select: (state) => state.location.pathname });
@@ -27,6 +28,7 @@ function Shell() {
 				</Link>
 				<span>Design System & Product Case</span>
 				<span className="docs-version">Foundation v0.1</span>
+				<ThemeSwitch />
 				<Button
 					className="docs-menu"
 					variant="outline"
