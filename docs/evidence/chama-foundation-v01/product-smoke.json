@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "mode": "segmented verification on final product build",
+  "results": [
+    {
+      "name": "Layouts responsivos e acessibilidade das três aplicações",
+      "passed": true
+    },
+    {
+      "name": "Loja: validação, referência zero, envio e contexto do contato",
+      "passed": true
+    },
+    {
+      "name": "Loja: histórico separado preserva rascunho e pagina contatos",
+      "passed": true
+    },
+    {
+      "name": "Loja: duplicidade mantém rascunho e permite reenvio consciente",
+      "passed": true
+    },
+    {
+      "name": "Entregador: lista parcialmente visível, expansão e seleção",
+      "passed": true
+    },
+    {
+      "name": "Entregador: diálogo, cancelamento e confirmação explícita",
+      "passed": true
+    },
+    {
+      "name": "Entregador: gesto de arrastar e mensagem longa",
+      "passed": true
+    },
+    {
+      "name": "Admin: painel, períodos reais, paginação e métricas do conjunto completo",
+      "passed": true
+    },
+    {
+      "name": "Admin: filtros combinados, URL e detalhe de operação",
+      "passed": true
+    },
+    {
+      "name": "Estados vazios, opção de tentar novamente e dupla independente",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "attempts": [
+    "product-long-attempt.json",
+    "product-tail.json"
+  ],
+  "note": "Long invocations encountered SIGTERM/browser closure. One long attempt recorded an Admin row-count timeout; all three Admin/empty-state groups passed when run separately without product changes. The original full suite passed before the shared link-color correction. This is not a single uninterrupted final run."
+}

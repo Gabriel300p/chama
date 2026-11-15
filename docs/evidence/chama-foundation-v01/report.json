@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "origin": "http://localhost:4423",
+  "checkedAt": "2026-11-15T21:59:32.728Z",
+  "checks": [
+    "Route, layout and Axe: overview-1440",
+    "Route, layout and Axe: brand-1440",
+    "Route, layout and Axe: foundations-1440",
+    "Route, layout and Axe: components-button-1440",
+    "Route, layout and Axe: patterns-contact-request-1440",
+    "Route, layout and Axe: rules-1440",
+    "Route, layout and Axe: overview-390",
+    "Route, layout and Axe: brand-390",
+    "Route, layout and Axe: foundations-390",
+    "Route, layout and Axe: components-button-390",
+    "Route, layout and Axe: patterns-contact-request-390",
+    "Route, layout and Axe: rules-390",
+    "Canonical rules and download match source byte for byte",
+    "Mobile menu, focus, history and deep-link reload",
+    "Real Button: keyboard, focus, disabled, all variants, sizes, accessible icon and reduced motion",
+    "Computed token, not-found recovery and skip link"
+  ],
+  "errors": []
+}

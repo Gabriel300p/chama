@@ -124,3 +124,14 @@ A [entrega 02, v0.3](docs/entrega-chama/README.md) registra o alinhamento vigent
 Limites de preenchimento herdados do piloto foram explicitados em produto e F01. O alerta de referência repetida compara texto literalmente após remover espaços nas extremidades, preservando caixa, espaços internos e zeros à esquerda. “0” é válido. Isso não consulta existência de pedido.
 
 E15/E16 acrescentam tema independente e filtros separados aos critérios prospectivos E01–E14. A revisão independente por API OpenAI foi executada para documentos e diagramas; não substitui aprovação humana ou teste funcional. Logo e nova direção visual permanecem para a etapa própria. Nenhum código de aplicação, dependência, commit, push ou deploy foi realizado nesta entrega.
+
+
+## 9. Foundation v0.1 — documentação do código atual — 15/11/2026
+
+O portal `apps/docs` documenta os três aplicativos Nx atuais e reutiliza `@chama/ui`. A escolha de uma quarta entrada no mesmo workspace foi confirmada por Gabriel; não cria biblioteca independente nem altera RN01–RN09 ou decisões P01–P04.
+
+**Estado observado:** os apps atuais compartilham contratos e implementação do mock, mas cada app possui sua própria instância em memória. RN03 continua pendente na evolução Nx. O piloto integrado em `src` permanece histórico e não comprova sincronização entre os apps atuais. O portal separa esses estados e importa este arquivo diretamente, sem uma segunda versão normativa.
+
+A interface atual usa Manrope e coral provisórios. O estudo B — Ritmo de bairro foi selecionado para continuar a marca, com paleta aberta; não foi aplicado aos apps. A documentação registra somente tokens e componentes existentes. Esta Foundation não implementa tema escuro, backend compartilhado, apoio, pausa ou configurações ausentes da revisão Nx.
+
+Entrega, verificações e evidências: [Foundation v0.1](docs/entrega-chama/foundation-v01.md). Deploy permanece adiado. A demonstração humana da WeFit e a integração completa do MVP não são declaradas concluídas pela documentação.

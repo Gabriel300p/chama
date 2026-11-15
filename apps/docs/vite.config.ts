@@ -1,0 +1,11 @@
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwind from '@tailwindcss/vite';
+import Ports from '../../packages/config/dev-ports.json';
+export default defineConfig({
+ root: fileURLToPath(new URL('.', import.meta.url)), plugins: [react(), tailwind()],
+ server: { host: '0.0.0.0', port: Ports.docs, strictPort: true },
+ preview: { host: '0.0.0.0', port: Ports.docs+100, strictPort: true },
+ build: { outDir: 'dist' }
+});

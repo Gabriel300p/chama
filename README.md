@@ -31,6 +31,23 @@ Para o preview: `npm run build` e `npm run preview`. Os comandos são orquestrad
 
 **Limite desta entrega:** os dados são locais, independentes por aplicação e reiniciados ao recarregar. Não há backend, autenticação, envio de notificações, sincronização entre perfis, instalação PWA ou deploy. Os números do painel são calculados sobre exemplos, não dados de operação real. Marca definitiva, apoio do admin e pausa da loja continuam fora desta revisão.
 
+## Design System & Product Case — Foundation v0.1
+
+A documentação é a quarta entrada React/Vite do workspace Nx, reutilizando `@chama/ui` e os tokens atuais. Inclui Product Case, inventário de marca, foundations, Button interativo, Contact Request e leitura direta de `regras.md`.
+
+```sh
+npm run dev:docs
+# http://localhost:4323
+# Depois de npm run build:
+npm run preview:docs
+# http://localhost:4423
+npm run test:docs:e2e
+```
+
+O teste de navegador usa o preview (4423) por padrão; para desenvolvimento: `CHAMA_QA_PORT_OFFSET=0 npm run test:docs:e2e`. Chrome requer execução com sandbox sob usuário sem privilégios. `CHAMA_CHROME` permite um launcher equivalente; `CHAMA_DOWNLOADS_DIR` permite informar uma pasta de downloads acessível ao processo do navegador.
+
+A documentação distingue a evolução Nx, ainda sem sincronização entre perfis, do piloto histórico integrado. [Entrega e evidências da Foundation](docs/entrega-chama/foundation-v01.md).
+
 ## Verificar e revisar
 
 ```sh

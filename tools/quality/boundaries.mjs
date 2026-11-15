@@ -6,6 +6,7 @@ const Roots = [
 	"apps/loja",
 	"apps/entregador",
 	"apps/admin",
+	"apps/docs",
 	"packages/ui",
 	"packages/domain",
 	"packages/demo",

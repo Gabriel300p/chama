@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-15T22:03:46.814Z",
+  "results": [
+    {
+      "name": "Admin: painel, períodos reais, paginação e métricas do conjunto completo",
+      "passed": true
+    },
+    {
+      "name": "Admin: filtros combinados, URL e detalhe de operação",
+      "passed": true
+    },
+    {
+      "name": "Estados vazios, opção de tentar novamente e dupla independente",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

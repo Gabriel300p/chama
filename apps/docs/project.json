@@ -1,0 +1,52 @@
+{
+  "name": "docs",
+  "projectType": "application",
+  "sourceRoot": "apps/docs/src",
+  "tags": [
+    "type:app",
+    "scope:docs"
+  ],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite --config apps/docs/vite.config.ts"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite preview --config apps/docs/vite.config.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite build --config apps/docs/vite.config.ts"
+      },
+      "outputs": [
+        "{workspaceRoot}/apps/docs/dist"
+      ],
+      "inputs": [
+        "default",
+        "^default",
+        "shared",
+        "{workspaceRoot}/regras.md",
+        "{workspaceRoot}/brand/ritmo-de-bairro/assets/lockup-b-organic-lower-ink.svg",
+        "{workspaceRoot}/brand/ritmo-de-bairro/previews/round-03-board-b.png"
+      ]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/docs/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check apps/docs/src"
+      }
+    }
+  }
+}

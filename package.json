@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "nx run-many -t dev --projects=loja,entregador,admin --parallel=3",
-    "build": "nx run-many -t build --projects=loja,entregador,admin",
+    "build": "nx run-many -t build --projects=loja,entregador,admin,docs",
     "preview": "nx run-many -t preview --projects=loja,entregador,admin --parallel=3",
     "test": "nx run-many -t test",
     "format": "biome format",
@@ -30,7 +30,10 @@
     "lint:legacy": "biome lint",
     "typecheck:legacy": "tsc --noEmit",
     "test:e2e:legacy": "node tests/e2e.mjs",
-    "check:boundaries": "nx run quality:boundaries"
+    "check:boundaries": "nx run quality:boundaries",
+    "dev:docs": "nx run docs:dev",
+    "preview:docs": "nx run docs:preview",
+    "test:docs:e2e": "node tools/quality/docs-browser.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
