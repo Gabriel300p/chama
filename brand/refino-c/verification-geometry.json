@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "letter_paths_and_transforms_unchanged": true,
+  "baseline_assets_identical": true,
+  "transparent_opening": [
+    {
+      "variant": "colorido",
+      "opening_alpha": 0,
+      "opening_connected_to_outside": true
+    },
+    {
+      "variant": "branco",
+      "opening_alpha": 0,
+      "opening_connected_to_outside": true
+    }
+  ],
+  "small_sizes": [
+    {
+      "size": 16,
+      "opening_connected_to_outside": true
+    },
+    {
+      "size": 24,
+      "opening_connected_to_outside": true
+    },
+    {
+      "size": 32,
+      "opening_connected_to_outside": true
+    },
+    {
+      "size": 48,
+      "opening_connected_to_outside": true
+    }
+  ],
+  "kit_v1_modified": false
+}
