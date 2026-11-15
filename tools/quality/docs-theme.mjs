@@ -126,6 +126,64 @@ try {
 		.getByRole("link", { name: "Fundamentos", exact: true })
 		.click();
 	await expect(toggle).toHaveAttribute("aria-checked", "false");
+
+	const animatedContext = await browser.newContext({
+		viewport: { width: 390, height: 844 },
+		reducedMotion: "no-preference",
+	});
+	const animatedPage = await animatedContext.newPage();
+	animatedPage.on("pageerror", (error) => errors.push(error.message));
+	await animatedPage.goto(ORIGIN);
+	const animatedToggle = animatedPage.getByRole("switch", {
+		name: "Tema escuro",
+	});
+	const sample = () =>
+		animatedPage.evaluate(() => ({
+			color: getComputedStyle(document.body).backgroundColor,
+			moon: document
+				.querySelector(".docs-theme-toggle svg path:last-child")
+				?.getAttribute("style"),
+		}));
+	const initial = await sample();
+	await animatedToggle.click();
+	await animatedPage.waitForTimeout(180);
+	const middle = await sample();
+	await animatedPage.waitForTimeout(650);
+	const final = await sample();
+	assert.notEqual(initial.color, middle.color);
+	assert.notEqual(
+		middle.color,
+		final.color,
+		"Colors should interpolate before settling",
+	);
+	assert.notEqual(initial.moon, final.moon, "Sun/moon paths should animate");
+	assert.equal(
+		await animatedPage
+			.locator("html")
+			.evaluate((el) => el.classList.contains("docs-theme-changing")),
+		false,
+	);
+	await animatedPage.screenshot({
+		path: `${OUTPUT}/animated-toggle-dark-mobile.png`,
+		fullPage: true,
+	});
+	await animatedToggle.click();
+	await animatedPage.waitForTimeout(120);
+	await animatedToggle.click();
+	await animatedPage.waitForTimeout(850);
+	await expect(animatedToggle).toHaveAttribute("aria-checked", "true");
+	assert.equal(
+		(await sample()).color,
+		final.color,
+		"Rapid toggles must settle at the selected theme",
+	);
+	await animatedContext.close();
+	const reducedDuration = await toggle.evaluate(
+		(el) => getComputedStyle(el).transitionDuration,
+	);
+	assert.ok(
+		reducedDuration.split(",").every((value) => parseFloat(value) < 0.01),
+	);
 	const blocked = await browser.newContext();
 	await blocked.addInitScript(() => {
 		Object.defineProperty(window, "localStorage", {

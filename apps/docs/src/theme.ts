@@ -6,7 +6,20 @@ function getTheme(): Theme {
 		? "dark"
 		: "light";
 }
+let transitionTimer: ReturnType<typeof setTimeout> | undefined;
 function applyTheme(theme: Theme) {
+	if (getTheme() === theme) return;
+	const root = document.documentElement;
+	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		clearTimeout(transitionTimer);
+		root.classList.add("docs-theme-changing");
+		// Commit the old colors before changing the theme, including on rapid toggles.
+		getComputedStyle(document.body).backgroundColor;
+		transitionTimer = setTimeout(
+			() => root.classList.remove("docs-theme-changing"),
+			750,
+		);
+	}
 	document.documentElement.dataset.docsTheme = theme;
 	window.dispatchEvent(new Event(THEME_EVENT));
 }
