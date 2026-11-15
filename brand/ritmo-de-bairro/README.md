@@ -1,0 +1,18 @@
+# B — Ritmo de bairro
+
+Seleção da **rodada 03** para continuar o desenho da marca Chama. A direção usa Instrument Sans 500 no letreiro e a chama orgânica, com ritmo mais espaçado e formas contidas. Esta escolha define a base de forma e tipografia; **a paleta não foi fechada**.
+
+## Arquivos selecionados
+
+- [Assinatura em caixa baixa](assets/lockup-b-organic-lower-ink.svg), [variação branca](assets/lockup-b-organic-lower-white.svg), [assinatura com inicial maiúscula](assets/lockup-b-organic-title-ink.svg) e [sua variação branca](assets/lockup-b-organic-title-white.svg).
+- [Símbolo orgânico escuro](assets/flame-organic-black.svg), [branco](assets/flame-organic-white.svg) e [tinta do estudo B](assets/flame-organic-ink-b.svg).
+- [Prancha B](previews/round-03-board-b.png), [post](previews/round-03-post-b.png), [slide](previews/round-03-slide-b.png) e [avatar](previews/round-03-avatar-b.png), preservados como exemplos da rodada original.
+- Instrument Sans em [TTF](<fonts/InstrumentSans[wdth,wght].ttf>) e [WOFF2](fonts/font.woff2), com [licença OFL](fonts/OFL.txt).
+
+Os vetores e renders preservam as cores **oliva** da rodada 03 para representar fielmente o estudo de origem; elas não são tokens aprovados. As fotografias presentes nas prévias são conceitos gerados por IA, não pessoas ou operações reais. O texto editorial das prévias também é provisório.
+
+## Próxima iteração
+
+Comparar as alternativas de cor com a mesma forma B, ajustar os detalhes ópticos e testar a versão de 16 px antes de produzir favicon, tokens e kit final. A interface atual dos três apps usa Manrope e coral como direção provisória e não recebeu esta marca.
+
+[Decisões anteriores e propostas descartadas](historico.md).
