@@ -1,0 +1,28 @@
+{
+  "name": "chama-demo",
+  "projectType": "library",
+  "sourceRoot": "packages/demo/src",
+  "tags": [
+    "type:demo"
+  ],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/demo/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check packages/demo/src"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config packages/demo/vitest.config.ts"
+      }
+    }
+  }
+}

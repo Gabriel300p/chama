@@ -1,0 +1,44 @@
+{
+  "name": "loja",
+  "projectType": "application",
+  "sourceRoot": "apps/loja/src",
+  "tags": [
+    "type:app",
+    "scope:loja"
+  ],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite --config apps/loja/vite.config.ts"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite preview --config apps/loja/vite.config.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite build --config apps/loja/vite.config.ts"
+      },
+      "outputs": [
+        "{workspaceRoot}/apps/loja/dist"
+      ]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/loja/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check apps/loja/src"
+      }
+    }
+  }
+}

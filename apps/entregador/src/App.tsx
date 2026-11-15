@@ -1,0 +1,44 @@
+import { useContacts } from "@chama/demo";
+import { Participants } from "@chama/domain";
+import { Brand, Feedback } from "@chama/ui";
+import { Workspace } from "./Workspace";
+
+function App() {
+	const pair =
+		Participants.find(
+			(p) => p.id === new URLSearchParams(location.search).get("participant"),
+		) ?? Participants[0];
+	const query = useContacts();
+	return (
+		<div className="courier-app">
+			<a className="skip-link" href="#content">
+				Pular para conteúdo
+			</a>
+			<header className="courier-header">
+				<Brand />
+				<span>{pair.courier.split(" ")[0]}</span>
+			</header>
+			{query.data ? (
+				<Workspace
+					pair={pair}
+					contacts={query.data.filter((c) => c.storeId === pair.id)}
+				/>
+			) : (
+				<main id="content" className="courier-main">
+					<h1>Seus contatos</h1>
+					<Feedback
+						loading={query.isPending}
+						error={query.isError}
+						retry={() => void query.refetch()}
+					/>
+				</main>
+			)}
+			<footer className="courier-review-footer">
+				<a className="courier-review-link" href="/__demo">
+					Demonstração local
+				</a>
+			</footer>
+		</div>
+	);
+}
+export { App };

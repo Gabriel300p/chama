@@ -1,0 +1,62 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "defaultBase": "main",
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/dist/**/*"
+    ],
+    "shared": [
+      "{workspaceRoot}/package-lock.json",
+      "{workspaceRoot}/packages/config/**/*"
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default",
+        "shared"
+      ]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default",
+        "shared"
+      ]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "shared"
+      ]
+    },
+    "test": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default",
+        "shared"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "continuous": true
+    },
+    "preview": {
+      "cache": false,
+      "continuous": true
+    }
+  },
+  "analytics": false,
+  "tui": {
+    "enabled": false
+  }
+}

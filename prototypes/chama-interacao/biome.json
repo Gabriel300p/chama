@@ -1,0 +1,6 @@
+{
+  "root": false,
+  "extends": ["../../biome.json"],
+  "files": { "includes": ["src/**", "server/**", "tests/**", "vite.config.ts", "vitest.config.ts", "*.html"] },
+  "css": { "parser": { "tailwindDirectives": true } }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "entregador",
+  "projectType": "application",
+  "sourceRoot": "apps/entregador/src",
+  "tags": [
+    "type:app",
+    "scope:entregador"
+  ],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite --config apps/entregador/vite.config.ts"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite preview --config apps/entregador/vite.config.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite build --config apps/entregador/vite.config.ts"
+      },
+      "outputs": [
+        "{workspaceRoot}/apps/entregador/dist"
+      ]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/entregador/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check apps/entregador/src"
+      }
+    }
+  }
+}

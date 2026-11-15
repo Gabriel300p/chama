@@ -1,0 +1,87 @@
+import type { RequestData } from "./schema";
+
+interface Participant {
+	id: string;
+	store: string;
+	courier: string;
+	courierId: string;
+	phone: string;
+	internalPhone: string;
+	initials: string;
+}
+interface ContactEvent {
+	kind: "created" | "notified" | "confirmed";
+	at: string;
+	actor: string;
+}
+interface Contact extends RequestData {
+	id: string;
+	storeId: string;
+	courierId: string;
+	store: string;
+	courier: string;
+	status: "pending" | "attended";
+	createdAt: string;
+	attendedAt: string | null;
+	events: ContactEvent[];
+}
+interface ContactService {
+	list(): Promise<Contact[]>;
+	create(
+		storeId: string,
+		data: RequestData,
+		operationId: string,
+		allowDuplicate?: boolean,
+	): Promise<Contact>;
+	confirm(id: string, courierId: string): Promise<Contact>;
+}
+const Participants: Participant[] = [
+	{
+		id: "esquina",
+		store: "Loja da Esquina",
+		courier: "Rafael Oliveira",
+		courierId: "rafael",
+		phone: "11900000001",
+		internalPhone: "11900000011",
+		initials: "LE",
+	},
+	{
+		id: "central",
+		store: "Mercado Central",
+		courier: "Luana Santos",
+		courierId: "luana",
+		phone: "11900000002",
+		internalPhone: "11900000012",
+		initials: "MC",
+	},
+];
+function minutesWaiting(contact: Contact) {
+	return Math.max(
+		0,
+		Math.floor((Date.now() - Date.parse(contact.createdAt)) / 60000),
+	);
+}
+function formatPhone(phone: string) {
+	return phone.replace(/^(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+}
+function timeLabel(date: string) {
+	return new Date(date).toLocaleTimeString("pt-BR", {
+		timeZone: "America/Sao_Paulo",
+		hour: "2-digit",
+		minute: "2-digit",
+	});
+}
+export { Participants, minutesWaiting, formatPhone, timeLabel };
+export type { Participant, Contact, ContactEvent, ContactService };
+export type { Period } from "./analytics";
+export {
+	contactMetrics,
+	contactsInPeriod,
+	dayKey,
+	inPeriod,
+	periodWindow,
+	TIME_ZONE,
+	volumeSeries,
+} from "./analytics";
+export type { RequestData, RequestInput } from "./schema";
+export { requestSchema } from "./schema";
