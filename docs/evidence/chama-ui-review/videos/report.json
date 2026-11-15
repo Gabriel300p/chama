@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-15T21:03:51.243Z",
+  "results": [
+    {
+      "app": "loja",
+      "passed": true
+    },
+    {
+      "app": "entregador",
+      "passed": true
+    },
+    {
+      "app": "admin",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

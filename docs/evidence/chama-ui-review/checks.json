@@ -1,0 +1,24 @@
+{
+  "unit_tests": {
+    "domain": 6,
+    "local_service": 6,
+    "preserved_pilot": 10
+  },
+  "browser_groups": 10,
+  "axe_audits": 16,
+  "axe_violations": 0,
+  "videos": 3,
+  "typecheck": "passed",
+  "lint": "passed",
+  "build": "passed",
+  "boundaries": "passed",
+  "console_network": {
+    "errors": [],
+    "requests": []
+  },
+  "limitations": [
+    "Local fixtures; no cross-app synchronization or backend",
+    "Physical-device and real-user evaluation pending",
+    "Admin bundle approximately 257KB gzip; build warns above 500KB minified"
+  ]
+}

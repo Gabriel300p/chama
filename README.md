@@ -1,53 +1,64 @@
 # Chama
 
-Uma entrega tranquila começa com uma conversa. O Chama permite que uma loja solicite retorno ao entregador e que a operação acompanhe o atendimento, preservando o telefone pessoal do profissional. Protótipo funcional do teste prático WeFit, no cenário fictício da WeFind.
+Interface para a loja pedir retorno ao entregador e para a operação acompanhar a conversa. A versão atual usa três aplicações independentes em Nx, com componentes reaproveitados da B-Boss e uma direção visual clara em Manrope, grafite e coral.
 
-## Experimentar
+Este repositório registra uma etapa de trabalho, não a submissão final do desafio. O piloto anterior permite percorrer o mesmo contato nos três perfis; a evolução Nx ainda precisa integrar os dados entre seus aplicativos.
 
-1. No **Solicitante**, informe uma referência livre, telefone fictício com DDD e mensagem. O botão de exemplo só preenche o formulário: você confirma o envio.
-2. Troque para **Entregador** pelo seletor de perfil na mesma aba. Confira o aviso simulado e confirme o atendimento depois do retorno.
-3. No **Admin**, acompanhe o mesmo contato, use os filtros e consulte os detalhes. Em **Configurações**, altere o contexto ou pause/retome novos contatos.
+## Executar a versão atual
 
-Os dados vivem na memória desta aba. Recarregar apaga contatos e configurações; abas/dispositivos não sincronizam. Não há envio real de mensagem, banco ou autenticação. Login é opcional no escopo do teste.
+Node.js 22.12+ e npm:
 
-## Executar
-
-Node.js 22.12 ou superior e npm:
-
-```bash
+```sh
 npm ci
 npm run dev
 ```
 
-Abra a URL indicada pelo terminal (porta solicitada: 3000). Para a versão de produção:
+| Aplicação | Desenvolvimento | Preview de produção |
+| --- | --- | --- |
+| Loja, web desktop responsiva | http://localhost:4320 | http://localhost:4420 |
+| Entregador, interface móvel | http://localhost:4321 | http://localhost:4421 |
+| Admin, web desktop responsivo | http://localhost:4322 | http://localhost:4422 |
 
-```bash
-npm run build
-npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
-```
+Para o preview: `npm run build` e `npm run preview`. Os comandos são orquestrados pelo Nx; cada app possui entrada, roteador, runtime e build próprios. Não é necessário o checkout da B-Boss para executar.
 
-## Verificar
+## Experimentar
 
-```bash
-npm test
+- **Loja:** em `/`, preencha referência e mensagem. Confira o telefone resumido e use “Alterar” se necessário. “Meus contatos” abre `/contatos`, com busca, situação e paginação. Voltar ao formulário preserva o rascunho durante a navegação na mesma aba.
+- **Entregador:** leia o contato em destaque. A lista inferior permanece parcialmente visível e abre por gesto ou botão. “Ligar para a loja” abre o discador; somente a confirmação explícita muda o estado da conversa.
+- **Admin:** `/` apresenta indicadores, volume, distribuição por loja, pendências e atividade. `/contatos` tem filtros e indicadores próprios; `/atividade` consulta os eventos. Hoje/7/30 dias usam o fuso de São Paulo. “Hoje” começa à meia-noite local. A média usa apenas contatos confirmados com horário registrado.
+
+`/__demo` contém controles de demonstração. Cenários reproduzíveis: `?scenario=empty`, `loading`, `error`, `incoming`, `long`; a segunda dupla usa `?participant=central`. As fixtures cobrem trinta dias. Em `incoming`, chega um contato simulado sem interromper a seleção atual.
+
+**Limite desta entrega:** os dados são locais, independentes por aplicação e reiniciados ao recarregar. Não há backend, autenticação, envio de notificações, sincronização entre perfis, instalação PWA ou deploy. Os números do painel são calculados sobre exemplos, não dados de operação real. Marca definitiva, apoio do admin e pausa da loja continuam fora desta revisão.
+
+## Verificar e revisar
+
+```sh
 npm run typecheck
-npm run check:app
+npm run lint
+npm test
+npm run check:boundaries
 npm run build
-```
-
-Para repetir o percurso de navegador, mantenha o preview rodando em outro terminal e instale o Chromium do Playwright, se necessário:
-
-```bash
-npx playwright install chromium
 npm run test:e2e
 ```
 
-O teste usa `http://localhost:4173`; `CHAMA_BASE_URL` permite apontar para outro endereço. `CHAMA_BROWSER_CHANNEL=chrome` usa Chrome instalado. No Linux, execute o navegador como usuário não root para manter o sandbox ativo. `CHAMA_EVIDENCE_DIR` altera a pasta de evidências (padrão: `test-results`, ignorada pelo Git).
+O navegador usa as portas de desenvolvimento por padrão. Para testar o preview já iniciado: `CHAMA_QA_PORT_OFFSET=100 npm run test:e2e`. Requer Chrome local (`/usr/bin/google-chrome`); `CHAMA_CHROME` permite informar outro executável. Vídeos: `npm exec nx -- run quality:record-review` (preview por padrão). Todos os testes usam dados fictícios.
+
+- [Revisão UI/UX: escopo, critérios e resultado](docs/entrega-chama/revisao-ui-ux.md)
+- [Comparativo visual e vídeos](docs/evidence/chama-ui-review/index.html)
+- [Origem dos componentes B-Boss e adaptações](packages/ui/REUSE.md)
+- [Direção visual](DESIGN.md) e [contexto de produto](PRODUCT.md)
+- [Estudo B — Ritmo de bairro](brand/ritmo-de-bairro/README.md) e [histórico das propostas descartadas](brand/ritmo-de-bairro/historico.md)
+- [Origens das skills usadas localmente](.agents/skills/sources.json)
+
+O piloto anterior permanece em `src`, acessível por `npm run dev:legacy` na porta 3000. Para verificá-lo: `npm exec nx -- run quality:legacy-check`. A versão intermediária em `prototypes/chama-interacao` também permanece disponível por `npm run dev:prototype`. Os documentos anteriores abaixo registram a evolução do projeto; quando descrevem um seletor de perfis, pausa da loja ou tema antigo, referem-se ao piloto, não às três aplicações atuais.
 
 ## Documentação
 
 | Documento | Conteúdo |
 | --- | --- |
+| [Produto, fluxos e arquitetura — v0.3](docs/entrega-chama/README.md) | Entrega atual no Notion, materiais portáteis e situação de revisão/sincronização. |
+| [Produto e fundamentos — v0.1](docs/definicao-chama/README.md) | Entrega inicial da evolução, materiais de apresentação e situação de revisão. |
 | [Primeira versão](docs/primeira-versao.md) | O que funciona, arquitetura, limites e roteiro de apresentação. |
 | [Regras e decisões](regras.md) | RN01–RN09 e decisões P01–P04/L01–L08, com justificativas e histórico. |
 | [Requisitos](docs/requisitos.md) | Problema, objetivos, perfis e escopo original. |

@@ -1,0 +1,17 @@
+[
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".agents/skills/impeccable",
+    "commit": "2b86d9c07b97d4bed7de23583e1bd1e58dd2baae"
+  },
+  {
+    "repository": "emilkowalski/skills",
+    "path": "skills/emil-design-eng",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/web-design-guidelines",
+    "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+  }
+]
