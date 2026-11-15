@@ -1,0 +1,45 @@
+{
+  "response_id": "resp_0c345dee78d6edea016af9c674d56c87d18e73cc8135657661",
+  "model": "gpt-5.4-2026-03-05",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 25537,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1502,
+    "output_tokens_details": {
+      "reasoning_tokens": 686
+    },
+    "total_tokens": 27039
+  },
+  "files": [
+    "01-apresentacao.md",
+    "02-produto.md",
+    "03-referencias.md",
+    "04-arquitetura.md",
+    "05-jornadas.md",
+    "06-fluxos.md",
+    "07-decisoes.md",
+    "08-marca.md",
+    "09-design-system.md",
+    "10-experiencias.md",
+    "11-matrizes.md",
+    "12-validacao.md",
+    "13-handoff.md",
+    "14-arquitetura-reuso.md"
+  ],
+  "catalogueEntries": 16,
+  "images": [
+    "f01-solicitar",
+    "f03-apoio",
+    "estados-contato"
+  ],
+  "scope": "texts and static product diagrams; no app execution; no rejected UI proposals",
+  "store": false
+}

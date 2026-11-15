@@ -1,0 +1,166 @@
+{
+  "scope": "Abertura e exportação reais no editor draw.io; não é teste funcional do aplicativo",
+  "browser": "Google Chrome, sandbox habilitado",
+  "pages": [
+    {
+      "key": "f02-1-leitura-retorno",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 41231
+    },
+    {
+      "key": "f02-2-confirmacao",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 39648
+    },
+    {
+      "key": "f03-apoio-ciencia",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 41355
+    },
+    {
+      "key": "f04-1-busca-filtros",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 37905
+    },
+    {
+      "key": "f04-2-detalhe-retorno",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 37483
+    },
+    {
+      "key": "f05-disponibilidade",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 39913
+    },
+    {
+      "key": "f00-entrada-independente",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 36593
+    },
+    {
+      "key": "f06-contato-habitual",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 39817
+    },
+    {
+      "key": "f07-aparencia",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 38120
+    },
+    {
+      "key": "f08-1-conexao-recuperacao",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 36310
+    },
+    {
+      "key": "f08-2-mudanca-sessao",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 37311
+    },
+    {
+      "key": "s01-contato-apoio",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 37575
+    },
+    {
+      "key": "s02-disponibilidade",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 28696
+    },
+    {
+      "key": "s03-estados-consulta",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 28232
+    },
+    {
+      "key": "b01-blueprint",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 53908
+    },
+    {
+      "key": "a01-navegacao",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 41482
+    },
+    {
+      "key": "a02-arquitetura-alvo",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 38232
+    },
+    {
+      "key": "a03-sequencia-confirmacao",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 30388
+    }
+  ],
+  "errors": [],
+  "books": [
+    {
+      "category": "entregador",
+      "loaded": true,
+      "xmlBytes": 49269
+    },
+    {
+      "category": "operacao",
+      "loaded": true,
+      "xmlBytes": 46286
+    },
+    {
+      "category": "continuidade",
+      "loaded": true,
+      "xmlBytes": 76566
+    },
+    {
+      "category": "estados",
+      "loaded": true,
+      "xmlBytes": 39292
+    },
+    {
+      "category": "jornadas",
+      "loaded": true,
+      "xmlBytes": 19803
+    },
+    {
+      "category": "arquitetura",
+      "loaded": true,
+      "xmlBytes": 47874
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Apresentação documental, sem execução no aplicativo",
+  "errors": [],
+  "pages": [
+    {
+      "counter": "1 / 4",
+      "visible": 1,
+      "brokenImages": 0,
+      "overflow": false
+    },
+    {
+      "counter": "2 / 4",
+      "visible": 1,
+      "brokenImages": 0,
+      "overflow": false
+    },
+    {
+      "counter": "3 / 4",
+      "visible": 1,
+      "brokenImages": 0,
+      "overflow": false
+    },
+    {
+      "counter": "4 / 4",
+      "visible": 1,
+      "brokenImages": 0,
+      "overflow": false
+    }
+  ],
+  "previous": "3 / 4",
+  "zoom": "true",
+  "keyboard": "2 / 4",
+  "mobile": {
+    "overflow": false,
+    "brokenImages": 0
+  },
+  "pass": true
+}

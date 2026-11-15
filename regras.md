@@ -86,3 +86,41 @@ Documentos associados: [primeira versão](docs/primeira-versao.md), [fluxos](doc
 | 2026-11-12 | Primeira versão | P01–P04 e L01–L06/L08 decididas; três perfis, serviço em memória e configurações implementados. | Tornar demonstrável o fluxo completo; L07 permanece em aberto. |
 
 Para novas entradas: informar data, referência, decisão anterior quando houver, nova decisão, justificativa e impacto. Preservar o histórico mesmo quando a escolha anterior for substituída.
+
+## 7. Definição da evolução — 15/11/2026
+
+O [pacote de definição](docs/definicao-chama/README.md) registra o novo alinhamento de produto e design. Esta seção não altera a implementação ou os resultados de teste da v1. RN01–RN09 permanecem fixas; os critérios E01–E14 do pacote são prospectivos.
+
+| Referência | Evolução acordada | Impacto |
+| --- | --- | --- |
+| D01–D03 | Três apps com entradas independentes, identidades fictícias e várias duplas de uma loja por entregador. Referência continua livre e destinatário predefinido. | Substitui a alternância global do piloto na experiência futura; preservar compartilhamento do mesmo registro. |
+| D04 | Atendimento significa conversa realizada, declarada pelo entregador; não tentativa de ligação ou solução da entrega. | Abrir discador, ler aviso e passagem de tempo não atendem o contato. |
+| D05–D08 | Formulário único, contato habitual por loja neste navegador, aviso de repetição com reenvio consciente e painel inferior do entregador. | Preferência local é exceção explícita; registros operacionais continuam no mock em memória. |
+| D09–D10 | Admin com Agora/lista, atividade e linha do tempo; atenção após 15 minutos como hipótese. | Não apresentar o limiar como SLA validado. Filtros adicionais seguem para revisão. |
+| D11–D12 | Apoio operacional e pausa por loja foram incluídos, retirados por Gabriel e depois expressamente retomados. Estado final: ambos em escopo da evolução. | Pausa mantém efeito funcional das configurações; apoio é extensão escolhida. Admin registra ciência, loja vê “Operação avisada”, contato continua pendente. Repetição do apoio e retirada do destaque seguem em Q02. |
+| D13–D16 | Chama nos três apps; laranja/grafite, urbano e alto astral; chama mínima, ilustrações humanas e um tema principal após comparação. | Direção aprovada não equivale à aprovação do desenho ou dos tokens propostos. Linear retirado das referências. |
+| D17–D18 | Revisão por IA separada da criação; síntese e diário de IA distintos. | Não alegar teste com usuários ou validação humana externa. |
+| B01–B07 | Detalhes próprios de participantes, cadastros, vínculos avançados, orientação pelo Admin, reabertura, dois temas e case de portfólio ficam no backlog. | Não ampliar telas ou engenharia sem priorização. |
+| D19 | Deploy discutido e adiado; candidata com três publicações e mock remoto em memória. | Não contratar, publicar nem introduzir banco nesta entrega. Condições de hospedagem ainda não verificadas na conta. |
+| D20 | Na execução, Gabriel apontou Auto Layout incorreto no Figma e propôs Paper, conectando o Desktop ao Codex. Material reconstruído no Paper e exportado para PDF/HTML. | O arquivo Figma permanece como rascunho substituído, sem validação visual final. O handoff passa a referenciar o arquivo de design atual e o catálogo futuro. Nenhum plano foi atualizado. |
+
+Os documentos antigos preservam seu contexto histórico. Para as decisões da evolução, consultar a [matriz atual](docs/definicao-chama/04-decisoes-backlog.md). Regras ainda em aberto devem ser revisadas antes de implementar a respectiva jornada.
+
+## 8. Revisão da entrega de produto — 15/11/2026
+
+A [entrega 02, v0.3](docs/entrega-chama/README.md) registra o alinhamento vigente da evolução. Esta seção prevalece sobre decisões anteriores conflitantes da seção 7, sem alterar o comportamento ou os resultados da v1.
+
+| Referência | Decisão vigente | Consequência |
+| --- | --- | --- |
+| D21/D27 | Central privada no Notion, capítulos separados, matrizes consultáveis e diagramas visuais com fonte editável no Paper. | Cópias e exports identificam revisão; sincronização Paper parcial por limite semanal real do MCP. |
+| D22 | Claro e escuro planejados desde o sistema, com opção Sistema e preferência por app. | Substitui a escolha anterior de implementar um único tema; dois temas deixam de ser backlog. |
+| D25 | Um pedido de apoio e uma ciência por contato; ao confirmar conversa, o sinal deixa de exigir ação e preserva histórico. | Q02 resolvida. Admin continua sem atender pelo entregador. |
+| D26 | Busca por referência e filtros separados de status, loja e entregador, combinados. | Q03 resolvida; vazio, limpeza e retorno do detalhe especificados. |
+| D29 | Apoio e pausa por loja mantidos por confirmação explícita na revisão do plano. | Ambos fazem parte dos fluxos da evolução. |
+| D30 | Brasa e Sinal rejeitadas; Gabriel pediu para adiar as telas. | Não ampliar essas propostas ou inferir aprovação visual. |
+| D31 | Loja web desktop responsiva; entregador PWA orientado ao celular; Admin web desktop responsivo. | Corrige o enquadramento inadequado da loja como interface de celular. |
+| D32 | shadcn/ui já presente no Chama como base e B-Boss como referência arquitetural. | Inventariar e adaptar padrões antes de criar componentes; não copiar marca ou recursos fora do desafio. |
+
+Limites de preenchimento herdados do piloto foram explicitados em produto e F01. O alerta de referência repetida compara texto literalmente após remover espaços nas extremidades, preservando caixa, espaços internos e zeros à esquerda. “0” é válido. Isso não consulta existência de pedido.
+
+E15/E16 acrescentam tema independente e filtros separados aos critérios prospectivos E01–E14. A revisão independente por API OpenAI foi executada para documentos e diagramas; não substitui aprovação humana ou teste funcional. Logo e nova direção visual permanecem para a etapa própria. Nenhum código de aplicação, dependência, commit, push ou deploy foi realizado nesta entrega.

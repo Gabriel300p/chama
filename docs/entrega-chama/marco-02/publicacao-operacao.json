@@ -1,0 +1,50 @@
+{
+  "category": "operacao",
+  "files": {
+    "exports/f04-1-busca-filtros.png": {
+      "file_upload_id": "419e735a-39f6-8114-8eb6-00b269b9f7b8",
+      "filename": "f04-1-busca-filtros.png",
+      "content_type": "image/png",
+      "content_length": 223403,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8114-8eb6-00b269b9f7b8",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8114-8eb6-00b269b9f7b8\" />"
+    },
+    "exports/f04-2-detalhe-retorno.png": {
+      "file_upload_id": "419e735a-39f6-8166-bc44-00b2d9200f02",
+      "filename": "f04-2-detalhe-retorno.png",
+      "content_type": "image/png",
+      "content_length": 229060,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8166-bc44-00b2d9200f02",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8166-bc44-00b2d9200f02\" />"
+    },
+    "exports/f05-disponibilidade.png": {
+      "file_upload_id": "419e735a-39f6-81ed-ac8e-00b23a19809e",
+      "filename": "f05-disponibilidade.png",
+      "content_type": "image/png",
+      "content_length": 248486,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81ed-ac8e-00b23a19809e",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81ed-ac8e-00b23a19809e\" />"
+    },
+    "pacotes/operacao.pdf": {
+      "file_upload_id": "419e735a-39f6-8140-8991-00b2c645f4c3",
+      "filename": "operacao.pdf",
+      "content_type": "application/pdf",
+      "content_length": 89433,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8140-8991-00b2c645f4c3",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-8140-8991-00b2c645f4c3\" />"
+    },
+    "pacotes/operacao.zip": {
+      "file_upload_id": "419e735a-39f6-81b3-ae24-00b202376bcd",
+      "filename": "operacao.zip",
+      "content_type": "application/zip",
+      "content_length": 840546,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81b3-ae24-00b202376bcd",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-81b3-ae24-00b202376bcd\" />"
+    }
+  }
+}

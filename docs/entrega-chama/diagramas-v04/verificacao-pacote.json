@@ -1,0 +1,123 @@
+{
+  "files": 23,
+  "zipIntegrity": true,
+  "relativeLinks": [
+    {
+      "source": "README.md",
+      "target": "apresentacao.html",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "chama-marco-01.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "f01-solicitar-contato.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "originais/chama-marco-01.drawio",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "padrao-e-referencias.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "cenarios-de-revisao.md",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "padrao-e-referencias.md",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "cenarios-de-revisao.md",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "chama-marco-01.pdf",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "originais/chama-marco-01.drawio",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "exports/v00-visao-do-servico.drawio.svg",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "originais/v00-visao-do-servico.drawio",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "exports/f01-1-percurso-principal.drawio.svg",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "originais/f01-1-percurso-principal.drawio",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "exports/f01-2-validacao-duplicidade.drawio.svg",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "originais/f01-2-validacao-duplicidade.drawio",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "exports/f01-3-resultado-recuperacao.drawio.svg",
+      "exists": true
+    },
+    {
+      "source": "apresentacao.html",
+      "target": "originais/f01-3-resultado-recuperacao.drawio",
+      "exists": true
+    }
+  ],
+  "allLocalLinksResolve": true,
+  "sha256": {
+    "README.md": "dfc70471c6417e18dbcf52a61e30198771bc94d6a9ae0c1a576a49fb65f0b95a",
+    "padrao-e-referencias.md": "71a1694ffeac4447c8221517cdf489f122dcd2dfc53ccedb5f7889e402557e0f",
+    "cenarios-de-revisao.md": "3d1490c1c319efe21676c945e1ebfe2b6c00d33b909ae741ef5f7c0bb5748985",
+    "apresentacao.html": "cc0c20ee32095c7e702012e0cd009a69dab7bb7707c5837169051f9595b9d29a",
+    "chama-marco-01.pdf": "819f3b8edd6d9b96393007cf8ed9379e40e59177ef22273c444dc755a7e32846",
+    "f01-solicitar-contato.pdf": "3e8ca25348cef16a4cce8459a375fbebe469a2566bd856f21828ff9977a1d35e",
+    "originais/f01-2-validacao-duplicidade.drawio": "e496c970d1293dec99c3a55f93c5d3050d12314eb5226941ed8b58c777a73281",
+    "originais/f01-3-resultado-recuperacao.drawio": "016e5a8d327737bbafb0aa5064b5b743db33dc315ae337bfe06db3de39ed318c",
+    "originais/chama-marco-01.drawio": "06307c0ad44732a6425957cfc0fa45eb93f2cebe3f856fd97e8915d91382867f",
+    "originais/v00-visao-do-servico.drawio": "5751d1f5834d7909b045d6d77974ef79dedca1534543eba8f8417667cbe160c6",
+    "originais/f01-1-percurso-principal.drawio": "807f48fe1740d3f1dcadb344e7f02521da7cc50b1ebf9f99ef442ae5e736b7f0",
+    "exports/f01-1-percurso-principal.drawio.svg": "4b840e0de4669ba5a4a8018d2e9b9fe2aa510e6303f4f30687328df07d874d5b",
+    "exports/v00-visao-do-servico.drawio.svg": "955191bb3c2406e50da275a878b67faab3b9f4549ad146e13770c4c9cf8bc7c1",
+    "exports/f01-2-validacao-duplicidade.drawio.svg": "e5e1043b1d2c075e41238b0c282d0cd4f6437bfe4b840f392279a4c672492e59",
+    "exports/f01-3-resultado-recuperacao.drawio.svg": "7fce9456475e7d688d6a735a1b179e173cb54443e5e834aaaa49e9df13437b9f",
+    "exports/f01-3-resultado-recuperacao.png": "09c769d76d311e8980ad2c6bb5fa57b5fc278b644b5c1045148ea399aa45c94a",
+    "exports/f01-2-validacao-duplicidade.png": "b6723a27ac721a072535cf8cbf9e556684ccb530f902b9cc85251032786ae5d2",
+    "exports/v00-visao-do-servico.png": "23ab0fe151b77543b4bd87d18f7cfe3a6e4a5ade69b5ec8fdee9dbf30ef26770",
+    "exports/f01-1-percurso-principal.png": "ff4246e9d19dabc140d7e1d96ad3ef5808f20ccf54213bdcb2a0c7db53e15b17",
+    "exports/v00-visao-do-servico.pdf": "144165adbc3864e939fdea34807dbabc45437ef01136f95b7d2e82e36aa5f3fb",
+    "exports/f01-1-percurso-principal.pdf": "6132ac7cb6d3cce755bf6e409a8d732eb0a0b6df11e20d8893570ebd56c0bf6c",
+    "exports/f01-2-validacao-duplicidade.pdf": "8c077b8569b64aff34f8ffbbc3fae754975be694d31409a6bc8d037676175a2f",
+    "exports/f01-3-resultado-recuperacao.pdf": "5683371b42c0ad6e839ce7461815805d2f198440a1ab5d7824d911c67209543b"
+  },
+  "zipSha256": "df559404ca34da2dba48a3cfdd1db8728efe4f00cefd920ab31ebbea8015009d"
+}

@@ -1,0 +1,68 @@
+{
+  "category": "continuidade",
+  "files": {
+    "exports/f00-entrada-independente.png": {
+      "file_upload_id": "419e735a-39f6-811a-b06d-00b26757ef25",
+      "filename": "f00-entrada-independente.png",
+      "content_type": "image/png",
+      "content_length": 218866,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-811a-b06d-00b26757ef25",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-811a-b06d-00b26757ef25\" />"
+    },
+    "exports/f06-contato-habitual.png": {
+      "file_upload_id": "419e735a-39f6-8158-bd5c-00b22f915c61",
+      "filename": "f06-contato-habitual.png",
+      "content_type": "image/png",
+      "content_length": 245062,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8158-bd5c-00b22f915c61",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8158-bd5c-00b22f915c61\" />"
+    },
+    "exports/f07-aparencia.png": {
+      "file_upload_id": "419e735a-39f6-81e8-ab75-00b24e08cd24",
+      "filename": "f07-aparencia.png",
+      "content_type": "image/png",
+      "content_length": 226954,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81e8-ab75-00b24e08cd24",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81e8-ab75-00b24e08cd24\" />"
+    },
+    "exports/f08-1-conexao-recuperacao.png": {
+      "file_upload_id": "419e735a-39f6-8131-8dd9-00b21c771152",
+      "filename": "f08-1-conexao-recuperacao.png",
+      "content_type": "image/png",
+      "content_length": 232044,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8131-8dd9-00b21c771152",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8131-8dd9-00b21c771152\" />"
+    },
+    "exports/f08-2-mudanca-sessao.png": {
+      "file_upload_id": "419e735a-39f6-8153-923e-00b23cf13cc9",
+      "filename": "f08-2-mudanca-sessao.png",
+      "content_type": "image/png",
+      "content_length": 230012,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8153-923e-00b23cf13cc9",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8153-923e-00b23cf13cc9\" />"
+    },
+    "pacotes/continuidade.pdf": {
+      "file_upload_id": "419e735a-39f6-8128-8141-00b29c1a5a1c",
+      "filename": "continuidade.pdf",
+      "content_type": "application/pdf",
+      "content_length": 150099,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8128-8141-00b29c1a5a1c",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-8128-8141-00b29c1a5a1c\" />"
+    },
+    "pacotes/continuidade.zip": {
+      "file_upload_id": "419e735a-39f6-819f-b829-00b2425e6feb",
+      "filename": "continuidade.zip",
+      "content_type": "application/zip",
+      "content_length": 1383016,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-819f-b829-00b2425e6feb",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-819f-b829-00b2425e6feb\" />"
+    }
+  }
+}

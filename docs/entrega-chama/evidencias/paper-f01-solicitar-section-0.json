@@ -1,0 +1,46 @@
+{
+  "tool": "write_html",
+  "isError": false,
+  "content": [
+    {
+      "createdNodes": [
+        {
+          "id": "6A-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "6B-0",
+          "name": "Produto / Fluxos",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "6C-0",
+          "name": "Solicitar contato, c…",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "6D-0",
+          "name": "A loja conclui o env…",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "method": "sRGB relative luminance, (Lmax+0.05)/(Lmin+0.05)",
+  "scope": "Pares de tokens indicados; não constitui auditoria de acessibilidade do app",
+  "checks": [
+    {
+      "theme": "light",
+      "pair": "texto principal / fundo",
+      "foreground": "#20242A",
+      "background": "#FAF9F6",
+      "ratio": 14.81,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "texto principal / superfície",
+      "foreground": "#20242A",
+      "background": "#FFFFFF",
+      "ratio": 15.59,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "texto secundário / fundo",
+      "foreground": "#5B616A",
+      "background": "#FAF9F6",
+      "ratio": 5.93,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "texto secundário / superfície",
+      "foreground": "#5B616A",
+      "background": "#FFFFFF",
+      "ratio": 6.24,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "texto da ação",
+      "foreground": "#20242A",
+      "background": "#FF6A2B",
+      "ratio": 5.45,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "link / fundo",
+      "foreground": "#B83C12",
+      "background": "#FAF9F6",
+      "ratio": 5.4,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "borda de controle / superfície",
+      "foreground": "#7B828C",
+      "background": "#FFFFFF",
+      "ratio": 3.88,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "foco / superfície",
+      "foreground": "#B83C12",
+      "background": "#FFFFFF",
+      "ratio": 5.69,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "success",
+      "foreground": "#17643A",
+      "background": "#E8F5EC",
+      "ratio": 6.4,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "attention",
+      "foreground": "#765000",
+      "background": "#FFF3D6",
+      "ratio": 6.53,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "pair": "error",
+      "foreground": "#A52C28",
+      "background": "#FDEBE8",
+      "ratio": 6.09,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "texto principal / fundo",
+      "foreground": "#F7F8FA",
+      "background": "#191C20",
+      "ratio": 16.09,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "texto principal / superfície",
+      "foreground": "#F7F8FA",
+      "background": "#252A31",
+      "ratio": 13.59,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "texto secundário / fundo",
+      "foreground": "#BFC4CB",
+      "background": "#191C20",
+      "ratio": 9.75,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "texto secundário / superfície",
+      "foreground": "#BFC4CB",
+      "background": "#252A31",
+      "ratio": 8.23,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "texto da ação",
+      "foreground": "#20242A",
+      "background": "#FF6A2B",
+      "ratio": 5.45,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "link / fundo",
+      "foreground": "#FF9669",
+      "background": "#191C20",
+      "ratio": 7.99,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "borda de controle / superfície",
+      "foreground": "#7B828C",
+      "background": "#252A31",
+      "ratio": 3.72,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "foco / superfície",
+      "foreground": "#FF9669",
+      "background": "#252A31",
+      "ratio": 6.75,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "success",
+      "foreground": "#A4E7BA",
+      "background": "#173A28",
+      "ratio": 8.8,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "attention",
+      "foreground": "#FFDA83",
+      "background": "#46350E",
+      "ratio": 8.79,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "pair": "error",
+      "foreground": "#FFB4A9",
+      "background": "#4E2424",
+      "ratio": 7.71,
+      "minimum": 4.5,
+      "pass": true
+    }
+  ]
+}

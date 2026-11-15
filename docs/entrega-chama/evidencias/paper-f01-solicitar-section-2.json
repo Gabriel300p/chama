@@ -1,0 +1,100 @@
+{
+  "tool": "write_html",
+  "isError": false,
+  "content": [
+    {
+      "createdNodes": [
+        {
+          "id": "9M-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9N-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9O-0",
+          "name": "Ação",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9P-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9Q-0",
+          "name": "Decisão",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9R-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9S-0",
+          "name": "Recuperação",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9T-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9U-0",
+          "name": "Confirmação",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9V-0",
+          "name": "F01 / E02 E03 E07 E0…",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        }
+      ]
+    }
+  ]
+}

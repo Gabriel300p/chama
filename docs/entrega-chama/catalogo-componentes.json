@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Button",
+    "family": "Ação",
+    "purpose": "Solicitar contato, salvar preferências e confirmar mudanças.",
+    "source": "src/components/ui/button.tsx",
+    "screens": "L01 L03 A04",
+    "accept": "E03 E07 E09 E10",
+    "content": "## Finalidade\n\nSolicitar contato, salvar preferências e confirmar mudanças.\n\n## Base comprovada no Chama\n\nsrc/components/ui/button.tsx. Arquivos conferidos nesta revisão. default, outline, secondary, ghost, destructive, link; tamanhos da base existente.\n\n## Estados e variantes\n\nPadrão, hover, foco, pressionado, indisponível e progresso composto.\n\n## Comportamento e conteúdo\n\nUma ação principal por contexto. Progresso comunica operação e evita repetição.\n\n## Aplicação\n\nTelas: L01 L03 A04. Aceite: E03 E07 E09 E10. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão usar link para mutação. Carregamento precisa de rótulo e comportamento além do desenho.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "IconButton",
+    "family": "Composição",
+    "purpose": "Ações compactas com ícone, como fechar ou expandir.",
+    "source": "src/components/ui/button.tsx",
+    "screens": "E02-T A02",
+    "accept": "E13",
+    "content": "## Finalidade\n\nAções compactas com ícone, como fechar ou expandir.\n\n## Base comprovada no Chama\n\nsrc/components/ui/button.tsx. Arquivos conferidos nesta revisão. Composição de Button em tamanho icon com nome acessível.\n\n## Estados e variantes\n\nPadrão, hover, foco, pressionado, indisponível.\n\n## Comportamento e conteúdo\n\nNome acessível explica a ação; área de acionamento precisa ser adequada ao contexto.\n\n## Aplicação\n\nTelas: E02-T A02. Aceite: E13. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão introduzir um controle sem rótulo nem depender de tooltip para o nome.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "Field e Input",
+    "family": "Formulário",
+    "purpose": "Rótulo persistente, valor, ajuda e erro de preenchimento.",
+    "source": "src/components/ui/field.tsx,src/components/ui/input.tsx",
+    "screens": "L01 L05",
+    "accept": "E02 E10 E12",
+    "content": "## Finalidade\n\nRótulo persistente, valor, ajuda e erro de preenchimento.\n\n## Base comprovada no Chama\n\nsrc/components/ui/field.tsx, src/components/ui/input.tsx. Arquivos conferidos nesta revisão. Field, FieldLabel, FieldDescription e FieldError com Input existente.\n\n## Estados e variantes\n\nVazio, preenchido, foco, erro, indisponível, somente leitura.\n\n## Comportamento e conteúdo\n\nAssociar rótulo/ajuda/erro. Validar na saída e no envio; preservar dados.\n\n## Aplicação\n\nTelas: L01 L05. Aceite: E02 E10 E12. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nO Input atual tem altura 32px; densidade e alvos serão definidos no sistema, não por tela.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "Telefone de retorno",
+    "family": "Composição",
+    "purpose": "Compor telefone BR com DDD sobre Field/Input.",
+    "source": "src/components/ui/field.tsx,src/components/ui/input.tsx",
+    "screens": "L01 L03 L05",
+    "accept": "E04 E10",
+    "content": "## Finalidade\n\nCompor telefone BR com DDD sobre Field/Input.\n\n## Base comprovada no Chama\n\nsrc/components/ui/field.tsx, src/components/ui/input.tsx. Arquivos conferidos nesta revisão. Uma composição por papel; não adicionar seleção de país sem requisito.\n\n## Estados e variantes\n\nVazio, preenchido, foco, incompleto, válido localmente, indisponível, somente leitura.\n\n## Comportamento e conteúdo\n\nAceitar colagem/formatação usual; validar 10–11 dígitos; não verificar existência do número.\n\n## Aplicação\n\nTelas: L01 L03 L05. Aceite: E04 E10. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nReferência B-Boss PhoneInput/utils para estudar; o seletor internacional inteiro não faz parte do requisito.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "Textarea",
+    "family": "Formulário",
+    "purpose": "Mensagem específica da solicitação.",
+    "source": "src/components/ui/textarea.tsx",
+    "screens": "L01",
+    "accept": "E02 E12",
+    "content": "## Finalidade\n\nMensagem específica da solicitação.\n\n## Base comprovada no Chama\n\nsrc/components/ui/textarea.tsx. Arquivos conferidos nesta revisão. Base shadcn com rótulo, ajuda, contagem e erro associados.\n\n## Estados e variantes\n\nVazio, preenchido, foco, erro, indisponível, somente leitura.\n\n## Comportamento e conteúdo\n\nMensagem 5–500 caracteres. Texto cresce/rola sem cobrir ação ou perder valor.\n\n## Aplicação\n\nTelas: L01. Aceite: E02 E12. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão usar placeholder como único rótulo nem resumir mensagem completa no detalhe.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "StatusBadge",
+    "family": "Composição",
+    "purpose": "Identificar pendente/atendida e sinais complementares com texto.",
+    "source": "src/components/ui/badge.tsx",
+    "screens": "L04 E01-T A01 A02",
+    "accept": "E05 E06 E08",
+    "content": "## Finalidade\n\nIdentificar pendente/atendida e sinais complementares com texto.\n\n## Base comprovada no Chama\n\nsrc/components/ui/badge.tsx. Arquivos conferidos nesta revisão. Compor Badge com significados de produto, sem depender apenas de cor.\n\n## Estados e variantes\n\nPendente, atendida; apoio é sinal paralelo e não terceiro atendimento.\n\n## Comportamento e conteúdo\n\nRótulo e semântica devem coincidir em lista, detalhe e resumo.\n\n## Aplicação\n\nTelas: L04 E01-T A01 A02. Aceite: E05 E06 E08. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão chamar ciência de atendimento nem usar brilho para comunicar o único sinal de estado.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "Feedback e conexão",
+    "family": "Composição",
+    "purpose": "Informar resultado, falha, desatualização e orientação persistente.",
+    "source": "src/components/ui/alert.tsx,src/components/ui/sonner.tsx",
+    "screens": "X02 L01 A01",
+    "accept": "E03 E12 E14",
+    "content": "## Finalidade\n\nInformar resultado, falha, desatualização e orientação persistente.\n\n## Base comprovada no Chama\n\nsrc/components/ui/alert.tsx, src/components/ui/sonner.tsx. Arquivos conferidos nesta revisão. Alert para condição persistente; feedback transitório quando apropriado.\n\n## Estados e variantes\n\nProgresso, sucesso confirmado, falha, última consulta desatualizada, recuperação.\n\n## Comportamento e conteúdo\n\nNenhum sucesso antes de resposta. Erro de consulta não aparece como vazio.\n\n## Aplicação\n\nTelas: X02 L01 A01. Aceite: E03 E12 E14. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nAnúncios devem ser apropriados e sem interromper a leitura continuamente.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "Busca e filtros",
+    "family": "Composição",
+    "purpose": "Localizar por referência e combinar status, loja e entregador no Admin.",
+    "source": "src/components/ui/input.tsx,src/components/ui/select.tsx",
+    "screens": "A01 A02",
+    "accept": "E05 E16",
+    "content": "## Finalidade\n\nLocalizar por referência e combinar status, loja e entregador no Admin.\n\n## Base comprovada no Chama\n\nsrc/components/ui/input.tsx, src/components/ui/select.tsx. Arquivos conferidos nesta revisão. Input de referência e três Select identificados, com ação Limpar filtros.\n\n## Estados e variantes\n\nPadrão Todos, alterado, combinação vazia, carregamento e falha de consulta.\n\n## Comportamento e conteúdo\n\nCombinar critérios; manter contexto ao abrir/fechar detalhe; limpar restaura o padrão.\n\n## Aplicação\n\nTelas: A01 A02. Aceite: E05 E16. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nComposição com opções reais do cenário; referência não consulta cadastro de pedidos.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "ContactList",
+    "family": "Composição",
+    "purpose": "Apresentar contatos selecionáveis preservando leitura e acesso aos atendidos.",
+    "source": "src/components/ui/item.tsx,src/components/ui/badge.tsx",
+    "screens": "E01-T E02-T",
+    "accept": "E13",
+    "content": "## Finalidade\n\nApresentar contatos selecionáveis preservando leitura e acesso aos atendidos.\n\n## Base comprovada no Chama\n\nsrc/components/ui/item.tsx, src/components/ui/badge.tsx. Arquivos conferidos nesta revisão. Lista identificada, seleção e estado; base Item/Badge e ações explícitas.\n\n## Estados e variantes\n\nSem recebidos, pendentes, seleção manual, novo aviso, tudo atendido e falha.\n\n## Comportamento e conteúdo\n\nNovo aviso não muda seleção. ID estável liga linha ao detalhe.\n\n## Aplicação\n\nTelas: E01-T E02-T. Aceite: E13. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão tratar atualização remota como nova navegação nem esconder atendidos após zerar pendências.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "ContactDetail",
+    "family": "Composição",
+    "purpose": "Ler mensagem, telefone, referência, espera e ações do papel.",
+    "source": "src/components/ui/card.tsx,src/components/ui/separator.tsx",
+    "screens": "L04 E01-T A02",
+    "accept": "E04 E06 E08",
+    "content": "## Finalidade\n\nLer mensagem, telefone, referência, espera e ações do papel.\n\n## Base comprovada no Chama\n\nsrc/components/ui/card.tsx, src/components/ui/separator.tsx. Arquivos conferidos nesta revisão. Compor conteúdo semântico; Card apenas quando ajuda a agrupar.\n\n## Estados e variantes\n\nPendente, apoio solicitado, ciência e atendida; mensagem longa.\n\n## Comportamento e conteúdo\n\nLoja não vê telefone interno do entregador; Admin distingue os dois telefones.\n\n## Aplicação\n\nTelas: L04 E01-T A02. Aceite: E04 E06 E08. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão criar nova fonte de estado ou inferir ligação pelo clique do discador.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "BottomSheet",
+    "family": "Composição",
+    "purpose": "Alternar lista e leitura no entregador PWA.",
+    "source": "src/components/ui/drawer.tsx,src/components/ui/sheet.tsx",
+    "screens": "E02-T",
+    "accept": "E11 E13",
+    "content": "## Finalidade\n\nAlternar lista e leitura no entregador PWA.\n\n## Base comprovada no Chama\n\nsrc/components/ui/drawer.tsx, src/components/ui/sheet.tsx. Arquivos conferidos nesta revisão. Drawer/Sheet como base a verificar; estados recolhido/parcial/expandido especificados.\n\n## Estados e variantes\n\nAbrir, expandir, recolher, fechar, lista longa e teclado virtual.\n\n## Comportamento e conteúdo\n\nGesto sempre tem botão equivalente. Foco e rolagem devem respeitar conteúdo e área segura.\n\n## Aplicação\n\nTelas: E02-T. Aceite: E11 E13. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão alegar que o Drawer instalado já resolve todos os requisitos de painel parcial e gesto.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "Dialog e AlertDialog",
+    "family": "Sobreposição",
+    "purpose": "Confirmar conversa, reenvio consciente e pausa/retomada.",
+    "source": "src/components/ui/dialog.tsx,src/components/ui/alert-dialog.tsx",
+    "screens": "L02 E03-T A04",
+    "accept": "E06 E07 E09",
+    "content": "## Finalidade\n\nConfirmar conversa, reenvio consciente e pausa/retomada.\n\n## Base comprovada no Chama\n\nsrc/components/ui/dialog.tsx, src/components/ui/alert-dialog.tsx. Arquivos conferidos nesta revisão. Escolher semântica conforme ação; título, descrição, confirmar e cancelar.\n\n## Estados e variantes\n\nFechado, aberto, cancelado, processando, falha e sucesso.\n\n## Comportamento e conteúdo\n\nCancelar preserva estado. Foco inicial, retorno e fechamento precisam de verificação na composição.\n\n## Aplicação\n\nTelas: L02 E03-T A04. Aceite: E06 E07 E09. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nAdmin não confirma atendimento. Não atribuir acessibilidade integral apenas por usar Radix.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "Timeline e atividade",
+    "family": "Composição",
+    "purpose": "Mostrar ator, horário e fato registrado no cenário.",
+    "source": "src/components/ui/separator.tsx,src/components/ui/badge.tsx",
+    "screens": "A02 A03",
+    "accept": "E05 E08 E14",
+    "content": "## Finalidade\n\nMostrar ator, horário e fato registrado no cenário.\n\n## Base comprovada no Chama\n\nsrc/components/ui/separator.tsx, src/components/ui/badge.tsx. Arquivos conferidos nesta revisão. Lista cronológica semântica; marcadores visuais não substituem conteúdo.\n\n## Estados e variantes\n\nSem eventos, sequência, atualização e erro.\n\n## Comportamento e conteúdo\n\nSomente criação, aviso simulado, apoio, ciência, atendimento, disponibilidade e sessão.\n\n## Aplicação\n\nTelas: A02 A03. Aceite: E05 E08 E14. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão adicionar eventos de leitura, chamada ou solução por inferência.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "DataTable",
+    "family": "Consulta",
+    "purpose": "Consulta administrativa em desktop com adaptação responsiva.",
+    "source": "src/components/ui/table.tsx",
+    "screens": "A01",
+    "accept": "E05 E16",
+    "content": "## Finalidade\n\nConsulta administrativa em desktop com adaptação responsiva.\n\n## Base comprovada no Chama\n\nsrc/components/ui/table.tsx. Arquivos conferidos nesta revisão. Table como base; composição TanStack Table se necessária, sem CRUD agregado.\n\n## Estados e variantes\n\nCarregando, dados, filtros, sem resultado, sem registros, falha e atualização.\n\n## Comportamento e conteúdo\n\nCabeçalhos e rótulos preservados ao adaptar para lista móvel.\n\n## Aplicação\n\nTelas: A01. Aceite: E05 E16. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nB-Boss ResponsiveCrudDataTable é referência de adaptação; não copiar seleção em massa ou CRUD fora do escopo.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "EmptyState",
+    "family": "Orientação",
+    "purpose": "Explicar ausência de registros, pendências ou resultados.",
+    "source": "src/components/ui/empty.tsx",
+    "screens": "L01 E01-T A01",
+    "accept": "E12 E13",
+    "content": "## Finalidade\n\nExplicar ausência de registros, pendências ou resultados.\n\n## Base comprovada no Chama\n\nsrc/components/ui/empty.tsx. Arquivos conferidos nesta revisão. Compor Empty com mensagem e próxima ação pertinente ao papel.\n\n## Estados e variantes\n\nPrimeiro uso, tudo atendido, sem correspondência e indisponibilidade.\n\n## Comportamento e conteúdo\n\nCada situação tem mensagem própria. Falha de consulta usa feedback de erro.\n\n## Aplicação\n\nTelas: L01 E01-T A01. Aceite: E12 E13. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão inventar ilustrações ou chamadas para ações que aquele papel não pode executar.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  },
+  {
+    "name": "ThemeControl",
+    "family": "Composição",
+    "purpose": "Escolher Sistema, Claro ou Escuro na experiência atual.",
+    "source": "src/components/ui/select.tsx,src/components/ui/dropdown-menu.tsx",
+    "screens": "L05 E05-T A05",
+    "accept": "E15",
+    "content": "## Finalidade\n\nEscolher Sistema, Claro ou Escuro na experiência atual.\n\n## Base comprovada no Chama\n\nsrc/components/ui/select.tsx, src/components/ui/dropdown-menu.tsx. Arquivos conferidos nesta revisão. Controle identificado ligado a provider e preferência por app.\n\n## Estados e variantes\n\nSistema, Claro, Escuro; estado resolvido e preferência persistida.\n\n## Comportamento e conteúdo\n\nTroca não muda rascunho, filtros, identidade ou seleção. Respeitar preferência de movimento.\n\n## Aplicação\n\nTelas: L05 E05-T A05. Aceite: E15. Loja web desktop responsiva; entregador PWA móvel; Admin web desktop responsivo.\n\n## Limite e adaptação\n\nNão copiar storageKey padrão de outro produto nem compartilhar preferência dos três apps acidentalmente.\n\n## Situação\n\nBase existente inventariada; contrato de produto para revisão. Tema, medidas finais e composição visual dependem de uma etapa posterior. Testes da composição Chama não foram executados nesta entrega. Não é componente novo implementado.\n"
+  }
+]

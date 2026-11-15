@@ -1,0 +1,37 @@
+{
+  "tool": "write_html",
+  "isError": false,
+  "content": [
+    {
+      "createdNodes": [
+        {
+          "id": "9X-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9Y-0",
+          "name": "Chama · Entrega 02",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "9Z-0",
+          "name": "Original editável · …",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        }
+      ]
+    }
+  ]
+}

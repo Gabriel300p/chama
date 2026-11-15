@@ -1,0 +1,158 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R01",
+      "name": "Mobbin",
+      "url": "https://mobbin.com/",
+      "finalUrl": "https://mobbin.com/",
+      "http": 200,
+      "title": "Mobbin — UI & UX design inspiration for mobile & web apps",
+      "image": "assets/referencias/R01.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R02",
+      "name": "GOV.UK / Phone numbers",
+      "url": "https://design-system.service.gov.uk/patterns/phone-numbers/",
+      "finalUrl": "https://design-system.service.gov.uk/patterns/phone-numbers/",
+      "http": 200,
+      "title": "Phone numbers – GOV.UK Design System",
+      "image": "assets/referencias/R02.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R03",
+      "name": "Carbon / Button",
+      "url": "https://carbondesignsystem.com/components/button/usage/",
+      "finalUrl": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines",
+      "http": 200,
+      "title": "Button | Carbon Design System",
+      "image": "assets/referencias/R03.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R04",
+      "name": "Atlassian / Components",
+      "url": "https://atlassian.design/components/",
+      "finalUrl": "https://atlassian.design/components",
+      "http": 200,
+      "title": "Overview - Components - Atlassian Design",
+      "image": "assets/referencias/R04.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R05",
+      "name": "Lime Duo",
+      "url": "https://limeduo.com/",
+      "finalUrl": "https://limeduo.com/",
+      "http": 200,
+      "title": "Calgary web design studio for small business | Lime Duo",
+      "image": "assets/referencias/R05.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R06",
+      "name": "Refero / Brex",
+      "url": "https://styles.refero.design/style/b58d92f6-68a8-4358-8fc9-6ea58e6d483b",
+      "finalUrl": "https://styles.refero.design/style/b58d92f6-68a8-4358-8fc9-6ea58e6d483b",
+      "http": 200,
+      "title": "Brex design system | Refero Styles",
+      "image": "assets/referencias/R06.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R07",
+      "name": "Aceternity / Glowing effect",
+      "url": "https://ui.aceternity.com/components/glowing-effect",
+      "finalUrl": "https://ui.aceternity.com/components/glowing-effect",
+      "http": 200,
+      "title": "Glowing Effect Component for React & Tailwind | Aceternity UI",
+      "image": "assets/referencias/R07.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R08",
+      "name": "Minimal Gallery",
+      "url": "https://minimal.gallery/",
+      "finalUrl": "https://minimal.gallery/",
+      "http": 200,
+      "title": "Minimal Gallery – Hand-picked web design inspiration, premium templates, tools and more",
+      "image": "assets/referencias/R08.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R09",
+      "name": "Fonts In Use",
+      "url": "https://fontsinuse.com/",
+      "finalUrl": "https://fontsinuse.com/",
+      "http": 200,
+      "title": "Fonts In Use - Fonts In Use",
+      "image": "assets/referencias/R09.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R10",
+      "name": "One Page Love / Typefaces",
+      "url": "https://onepagelove.com/typefaces",
+      "finalUrl": "https://onepagelove.com/typefaces",
+      "http": 200,
+      "title": "Website Fonts: Typefaces, Examples & Pairings",
+      "image": "assets/referencias/R10.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R11",
+      "name": "Motion",
+      "url": "https://motion.dev/",
+      "finalUrl": "https://motion.dev/",
+      "http": 200,
+      "title": "Motion (prev Framer Motion): JavaScript & React animation library",
+      "image": "assets/referencias/R11.jpg",
+      "inspected": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "id": "R12",
+      "name": "React Spring",
+      "url": "https://www.react-spring.dev/",
+      "finalUrl": "https://www.react-spring.dev/",
+      "http": 200,
+      "title": "react-spring",
+      "image": "assets/referencias/R12.jpg",
+      "inspected": false
+    }
+  }
+]

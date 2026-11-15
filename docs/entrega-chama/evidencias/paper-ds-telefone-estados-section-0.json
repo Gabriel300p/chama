@@ -1,0 +1,46 @@
+{
+  "tool": "write_html",
+  "isError": false,
+  "content": [
+    {
+      "createdNodes": [
+        {
+          "id": "A2-0",
+          "name": "Frame",
+          "component": "Frame",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "A3-0",
+          "name": "Design system / Form…",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "A4-0",
+          "name": "O número certo para …",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "id": "A5-0",
+          "name": "Rótulo persistente, …",
+          "component": "Text",
+          "worldX": null,
+          "worldY": null,
+          "x": null,
+          "y": null
+        }
+      ]
+    }
+  ]
+}

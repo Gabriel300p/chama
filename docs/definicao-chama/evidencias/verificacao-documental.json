@@ -1,0 +1,13 @@
+{
+  "local_links_checked": 54,
+  "missing_links": [],
+  "token_mappings_checked": 65,
+  "token_errors": [],
+  "paper_tokens_total": 75,
+  "json_valid": true,
+  "svg_valid": true,
+  "application_tracked_files_unchanged": true,
+  "protected_tracked_directories_unchanged": true,
+  "pdf_magic": true,
+  "pass": true
+}

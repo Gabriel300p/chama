@@ -1,0 +1,44 @@
+[
+  {
+    "part": "chapters",
+    "isError": false,
+    "count": 14,
+    "hasMore": false,
+    "versions": [
+      "0.3"
+    ]
+  },
+  {
+    "part": "criteria",
+    "isError": false,
+    "count": 16,
+    "hasMore": false
+  },
+  {
+    "part": "components",
+    "isError": false,
+    "count": 16,
+    "hasMore": false
+  },
+  {
+    "part": 3,
+    "isError": false,
+    "images": 0,
+    "hasFile": true,
+    "hasNewOrientation": true
+  },
+  {
+    "part": 4,
+    "isError": false,
+    "images": 9,
+    "hasFile": true,
+    "hasNewOrientation": true
+  },
+  {
+    "part": 5,
+    "isError": false,
+    "images": 2,
+    "hasFile": true,
+    "hasNewOrientation": true
+  }
+]

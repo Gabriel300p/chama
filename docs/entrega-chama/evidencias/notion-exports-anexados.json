@@ -1,0 +1,46 @@
+[
+  {
+    "key": "presentation",
+    "filename": "apresentacao-produto.pdf",
+    "path": "apresentacao-produto.pdf",
+    "file_upload_id": "419e735a-39f6-818b-a235-00b2838024dc",
+    "content_type": "application/pdf",
+    "content_length": 152408,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-818b-a235-00b2838024dc",
+    "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-818b-a235-00b2838024dc\" />"
+  },
+  {
+    "key": "book",
+    "filename": "caderno-produto-arquitetura.pdf",
+    "path": "caderno-produto-arquitetura.pdf",
+    "file_upload_id": "419e735a-39f6-815d-9a5d-00b20f776ea6",
+    "content_type": "application/pdf",
+    "content_length": 1438514,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-815d-9a5d-00b20f776ea6",
+    "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-815d-9a5d-00b20f776ea6\" />"
+  },
+  {
+    "key": "references",
+    "filename": "referencias-consultadas.pdf",
+    "path": "referencias-consultadas.pdf",
+    "file_upload_id": "419e735a-39f6-8173-abe5-00b24c52910f",
+    "content_type": "application/pdf",
+    "content_length": 1654462,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-8173-abe5-00b24c52910f",
+    "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-8173-abe5-00b24c52910f\" />"
+  },
+  {
+    "key": "deckHtml",
+    "filename": "apresentacao-produto.html",
+    "path": "apresentacao-produto.html",
+    "file_upload_id": "419e735a-39f6-811c-b197-00b273796f15",
+    "content_type": "text/html",
+    "content_length": 294501,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-811c-b197-00b273796f15",
+    "suggested_markdown": "<embed source=\"file-upload://419e735a-39f6-811c-b197-00b273796f15\" />"
+  }
+]

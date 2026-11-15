@@ -1,0 +1,148 @@
+<mxfile host="app.diagrams.net" agent="Chama documentation" version="29.0.0">
+  <diagram id="a01-navegacao" name="A01 · Navegação por público">
+    <mxGraphModel dx="1760" dy="1240" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1240" math="0" shadow="0" background="#FFFFFF" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="paper" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="0" y="0" width="1760" height="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="accent" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#BD4F2B;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="52" width="5" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="eyebrow" value="CHAMA  /  PRODUTO E SERVIÇO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#BD4F2B;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="76" y="49" width="650" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="revision" value="MARCO 02  ·  v0.5  ·  PARA REVISÃO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=right;verticalAlign=middle;fontSize=14;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="1150" y="49" width="554" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Três experiências, três pontos de entrada" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=42;fontColor=#16303D;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="56" y="96" width="1648" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="A01 · mapa de navegação proposto; não são telas nem rotas já implementadas." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="58" y="164" width="1644" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="header-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#CDD9DE;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="220" width="1648" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="doc-code" value="A01  /  MARCO 02" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#536977;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="56" y="1158" width="680" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="15 NOV 2026  /  PADRÃO APROVADO  /  CONTEÚDO PARA REVISÃO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=right;verticalAlign=middle;fontSize=13;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="700" y="1158" width="1004" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#CDD9DE;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="1136" width="1648" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="context" value="LEITURA  /  Cada coluna é um app; áreas secundárias retornam à tarefa principal preservando o contexto" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="58" y="238" width="1648" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="loja" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#FAFCFD;strokeColor=#CDD9DE;">
+          <mxGeometry x="56" y="300" width="520" height="658" as="geometry" />
+        </mxCell>
+        <mxCell id="loja-title" value="LOJA · WEB DESKTOP RESPONSIVA" vertex="1" parent="loja" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=17;fontColor=#16303D;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="20" y="16" width="480" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="loja0" value="Solicitar e acompanhar" vertex="1" parent="loja" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFF3EC;strokeColor=#CB8C75;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="70" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="loja1" value="Detalhe do contato" vertex="1" parent="loja" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#CDD9DE;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="255" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="loja2" value="Contato habitual / Aparência" vertex="1" parent="loja" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#CDD9DE;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="440" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="lojae1" value="Abrir detalhe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="loja0" target="loja1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lojae2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="loja0" target="loja2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="536" y="417" />
+              <mxPoint x="536" y="787" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lojaidentity" value="Entrada própria → identidade fictícia deste app" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;fontSize=15;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="81" y="888" width="470" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="courier" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#FAFCFD;strokeColor=#CDD9DE;">
+          <mxGeometry x="620" y="300" width="520" height="658" as="geometry" />
+        </mxCell>
+        <mxCell id="courier-title" value="ENTREGADOR · PWA NO CELULAR" vertex="1" parent="courier" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=17;fontColor=#16303D;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="20" y="16" width="480" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="courier0" value="Contato em destaque + lista" vertex="1" parent="courier" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFF3EC;strokeColor=#CB8C75;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="70" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="courier1" value="Detalhe / Discador / Confirmação" vertex="1" parent="courier" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#CDD9DE;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="255" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="courier2" value="Apoio / Aparência / Instalação" vertex="1" parent="courier" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#CDD9DE;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="440" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="couriere1" value="Abrir detalhe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="courier0" target="courier1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="couriere2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="courier0" target="courier2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="417" />
+              <mxPoint x="1100" y="787" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="courieridentity" value="Entrada própria → identidade fictícia deste app" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;fontSize=15;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="645" y="888" width="470" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#FAFCFD;strokeColor=#CDD9DE;">
+          <mxGeometry x="1184" y="300" width="520" height="658" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-title" value="OPERAÇÃO · WEB DESKTOP RESPONSIVA" vertex="1" parent="admin" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=17;fontColor=#16303D;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="20" y="16" width="480" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="admin0" value="Agora e contatos" vertex="1" parent="admin" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFF3EC;strokeColor=#CB8C75;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="70" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="admin1" value="Detalhe e linha do tempo" vertex="1" parent="admin" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#CDD9DE;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="255" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="admin2" value="Atividade / Loja / Aparência" vertex="1" parent="admin" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#CDD9DE;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="76" y="440" width="368" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="admine1" value="Abrir detalhe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="admin0" target="admin1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admine2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="admin0" target="admin2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1664" y="417" />
+              <mxPoint x="1664" y="787" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="adminidentity" value="Entrada própria → identidade fictícia deste app" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;fontSize=15;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="1209" y="888" width="470" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="note-left-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#536977;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="1005" width="3" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="note-left-kicker" value="RETORNOS PRESERVADOS" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#536977;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="72" y="1003" width="774" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note-left-body" value="Loja: rascunho. Entregador: leitura e seleção. Operação: busca, filtros, foco e posição. Áreas secundárias têm retorno explícito." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="72" y="1033" width="774" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="note-right-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#536977;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="920" y="1005" width="3" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="note-right-kicker" value="INDEPENDÊNCIA" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#536977;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="936" y="1003" width="768" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note-right-body" value="Não há troca global de papel. A coluna do Admin consulta o cenário sem assumir a identidade de outra pessoa." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="936" y="1033" width="768" height="51" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

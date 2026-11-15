@@ -1,0 +1,40 @@
+{
+  "scope": "Abertura e exportação reais no editor draw.io; não é teste funcional do aplicativo",
+  "browser": "Google Chrome, sandbox habilitado",
+  "pages": [
+    {
+      "key": "v00-visao-do-servico",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 57314
+    },
+    {
+      "key": "f01-1-percurso-principal",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 44686
+    },
+    {
+      "key": "f01-2-validacao-duplicidade",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 50030
+    },
+    {
+      "key": "f01-3-resultado-recuperacao",
+      "loaded": true,
+      "exportedBy": "draw.io JSON embed protocol / xmlsvg",
+      "embeddedXml": true,
+      "svgBytes": 43546
+    }
+  ],
+  "errors": [],
+  "bookRoundTrip": {
+    "loaded": true,
+    "xmlBytes": 79320
+  },
+  "pass": true
+}

@@ -1,0 +1,212 @@
+{
+  "scope": "Integridade de originais e exports; relações do desenho; não é execução funcional do aplicativo",
+  "pages": [
+    {
+      "code": "F02.1",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F02.2",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F03",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F04.1",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F04.2",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F05",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F00",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F06",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F07",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F08.1",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "F08.2",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "S01",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "S02",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "S03",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "B01",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "A01",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "A02",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    },
+    {
+      "code": "A03",
+      "uniqueIds": true,
+      "edgesAttached": true,
+      "decisionsLabeled": true,
+      "insidePage": true,
+      "svgPreservesCellsAndLabels": true
+    }
+  ],
+  "books": [
+    {
+      "category": "entregador",
+      "roundTripPreservedPagesCellsAndLabels": true,
+      "pdfPages": 3,
+      "pageCountMatches": true,
+      "selectableText": true
+    },
+    {
+      "category": "operacao",
+      "roundTripPreservedPagesCellsAndLabels": true,
+      "pdfPages": 3,
+      "pageCountMatches": true,
+      "selectableText": true
+    },
+    {
+      "category": "continuidade",
+      "roundTripPreservedPagesCellsAndLabels": true,
+      "pdfPages": 5,
+      "pageCountMatches": true,
+      "selectableText": true
+    },
+    {
+      "category": "estados",
+      "roundTripPreservedPagesCellsAndLabels": true,
+      "pdfPages": 3,
+      "pageCountMatches": true,
+      "selectableText": true
+    },
+    {
+      "category": "jornadas",
+      "roundTripPreservedPagesCellsAndLabels": true,
+      "pdfPages": 1,
+      "pageCountMatches": true,
+      "selectableText": true
+    },
+    {
+      "category": "arquitetura",
+      "roundTripPreservedPagesCellsAndLabels": true,
+      "pdfPages": 3,
+      "pageCountMatches": true,
+      "selectableText": true
+    }
+  ],
+  "relationships": {
+    "conversationWithoutSupport": true,
+    "conversationWithoutAck": true,
+    "ackAloneCannotCloseSupport": true,
+    "cancelCannotAttend": true,
+    "failedConfirmationCannotAttend": true,
+    "canceledPauseCannotChangeAvailability": true,
+    "failedPauseCannotChangeAvailability": true,
+    "cancelPreferenceCannotSave": true,
+    "ackCannotAttendContactState": true,
+    "allSecondaryAreasAccessibleDirectly": true,
+    "noAppImportsAnotherApp": true
+  },
+  "inspection": {
+    "method": "Inspeção visual das 18 páginas em três folhas de contato; ajustes de navegação, leitura direta e responsabilidade de recuperação",
+    "contentApproval": false,
+    "functionalVerification": "Não executada"
+  },
+  "pass": true
+}

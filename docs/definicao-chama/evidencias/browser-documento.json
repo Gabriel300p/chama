@@ -1,0 +1,46 @@
+{
+  "scope": "Portable design documentation only; not the application",
+  "browser": "Installed Google Chrome; Chromium sandbox enabled",
+  "source": "Paper JSX export with local fonts",
+  "desktop": {
+    "boards": [
+      {
+        "id": "context",
+        "width": 1440,
+        "height": 1195,
+        "overlaps": [],
+        "overflows": []
+      },
+      {
+        "id": "brand",
+        "width": 1440,
+        "height": 1274,
+        "overlaps": [],
+        "overflows": []
+      },
+      {
+        "id": "foundations",
+        "width": 1440,
+        "height": 1562,
+        "overlaps": [],
+        "overflows": []
+      }
+    ],
+    "fonts": {
+      "Manrope": true,
+      "Inter": true
+    },
+    "bodyOverflow": false
+  },
+  "mobile": {
+    "width": 390,
+    "bodyOverflow": false,
+    "scrollableBoards": [
+      true,
+      true,
+      true
+    ]
+  },
+  "errors": [],
+  "pass": true
+}

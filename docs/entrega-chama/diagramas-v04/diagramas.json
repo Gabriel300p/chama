@@ -1,0 +1,1797 @@
+{
+  "version": "0.4",
+  "milestone": "01",
+  "approved": false,
+  "notation": "Fluxograma com raias; não reivindica conformidade BPMN 2.0",
+  "diagrams": [
+    {
+      "key": "v00-visao-do-servico",
+      "name": "V00 · Visão do serviço",
+      "source": "originais/v00-visao-do-servico.drawio",
+      "width": 1760,
+      "height": 1240,
+      "editUrl": "https://app.diagrams.net/?grid=0&pv=0#R7Z1bd5u6EoB%2FjR%2BdxcXXR3zLzllJk%2BWk6d6PCsi2GoyowE7SX38kIXGTEjtJa8DxvrQghMDMx8xoNBIte7x%2BXiAftixjhaO4ZU9algXC8MxDYEnAOjoLYEyL6HGwhIGoMF6BNaBFHnY3a1oKYoSDpNYWkojt8HrW8Mw4M9gBe9oyHHqY%2FWePReN0B3lJza1htLcoArjt4XYEyRa5OGkwAGuY1Lk3%2BOljqzXq0417FLXGdsuxMb8T%2Bgc%2Fj5f1cfmi8tLr53MCwtUV9qDPzntO2jb7PSO5nvciSqyOKFkSeZdmVnCLfovbGojCDfJgVKgXY%2BzHKCwWujgIoBsXygAh%2BKlYbYH94kVD%2BvyVglsX%2BGrpD%2BTFq%2FLvYgf%2BgWi5isu%2Fbw1kbVEQrYCHnwpFD8B9XBK8CcRNtSx7xv8RP8ADYYy2cIx9TMQPCXAA9VKQsiAYx68ezgQ2hr6fQ0XcUcuavf%2Fc9CGRlOXPNBeCEBLBPfA3UD4b8SLE8PnVy4qiKH6RAlzgIJ6BNfIZgA5BwG%2FZo1W8pn9N6NVHTysUw9sQuKz%2BE4WYlnGJQE%2FUoC%2ByzyXAG5QCskdRTPAjlEe4XGShRMWkJT52H3lbbEdgCh747bHW35Kl8o5BvIYxeaH7z4XH%2FFLYe9KButJCCgRVy7TlfaVG6wjBvVu%2BwHWZwOoq4NGkM7NGNRFwt1eQcNdSRNxV5WvZFUoXvsAHqncV8Y7%2Fca7ShmbJxs38evL97ppuTen%2Ft9P5%2FQUzNIP%2B9QFhoFeISxQUZF0qBD5aMkPswwU7jd0iovbCEcVr5HnsbkbsVoQ5MztiX0cZryd%2BASMooneHgqW4YUzbX%2FjcbKxoyzD4C4z1i4x1hgpjva5Gi0gTXQllBFK%2FJnOPMsyunPmYAWWY4mTp2LBqxllHLb1x5uzS8%2Bn9xS2nz24AfSSRw4fx69q9Yb9fws%2BoBD%2FTlHS9DmC326kZgDGKfajQN2H%2Be4R95KIYJD5z5k3zLdYefYLMoQfJ5gKRNfX06s%2FcOzRex1KRM3u2QTfqoPFKVnXYUx2nXmegEiedqUqIizYPeuh2ddkybfdrA1n3cAF%2B0z8xL%2BC12H1ATuOalTIwUbDAlMsywy4i7sZnFSiTBCbPgvbJSNIO24bP1H1Pru4ELgLR2VGhbRm11qbdQQFtyrGObY02tXsVsr2CwIOkTTYavOvSLxhPJsPJtJ79Am3fT6vCzAql7GG37WJPo8GM9ETRM8j7Ysb5dO5c0r8nbKfYSyicxH2%2BCetKGJ2j0jl7e3C1MKfUoRuoXYiBofHgqtQ5C4xjTZzJpB1q49v1Pf2T%2FtsrITa9vZmOL2YXYydBMIOUw3lzcXl9V8byxpnMs3qU7O%2Bc5ukV%2FcO5dy4vym3Vndx3dT7sWpvLvmHsZtdM9UnN4D0ZzI%2FrKHtfp79KixmuQATbhqnIOA1vpEpmOrmYt1gY4%2B56%2Fq0BSuQ95m9fHVKN%2BbOkaZPOmK2qEEsbQatSgwi0LBUtq4SWc%2F7dmU%2Bc%2BYmpwzHVMxvMlK0yZZeYStTUialDMjU0GsxUR2VKxvIlU%2BPrb7OL%2BdUJqoNG7zudJlLl459AIeqA3ERPaO0DzsQKE%2FSbNgFk%2FSgGJJV%2Bz9jlZs%2FMWXfWy7U5Kx13ZuPZRCEy76C%2FGakXNzLQ4CZxZuP5tCv9BtAu9n0QRuhvxb%2BkC7bbm5c1K8OuzXOvyuxdXv%2FP2Yu%2FjNxqVNduWeep6e2iq1rlVVRdPZFWV8RI6rdCsNyqGiJ6OVWB%2FYAPtMCD0WOMwxZTsLbJ9QeMQhxEaLvfKGOzENMMNdYowGRaBcRMu68SJkMRBcKqVFN8bG8JPKyGR4%2FURuqT%2Bo7KRnbk6PVOG2lVaiMz%2BPSWcvrtbj49dybX%2B%2Fn5ZZaboNIaZTVNsxlmM8eV1nje%2FGDNBTzLAfobH5Cj5atRJtNqhMnEISTABfirGMwv0KnsSxW2u1NZaWKYRE9vLq9vpvMPDDAXeW6CUmuU0ew2w2amaGktpuOtUcB%2BAut2HiVTjTKUptkEQxmhKIbrLxN8%2FQIdy3Rcabed7FSpzAR5ejN5e3F7N73aLwRbQLgJaqxRprFjNsI0Spq0lnFMHxRLgDcJ4vn4aE37kx4%2BTroaZSSH6uSi%2BtnIbZuboY%2FZyD8Wvaf3hMIIaozeq0at1%2BmPBv30SJrdd9b7vBxL0xT7liJIrRyrHGUWcmz74IGti1AOOBHoIj4LjKXEGwTGmAT76YhmjdDUfP6hTK9M3WiNihho0JKzaCpCi8BfGxipSuJWTD8keabSoUAXsxlg9BkyyR8YtsyT5v4rcQUgQ62Ksadjrd88Goz7XY2K6ZSoG%2B7p9Bjv4jrjk2P9OfRShKTro0mdkd5RnrxBteQ9AaRi51CyQhCsGHcpbViwBuqN2q4u2hGgls6gbhZqEdVfsO2JRW%2BKk8bY5J2MrpQ5EMPAQ3s621UANx3PejNLBxz1caY9%2BziAM%2B1BI4kjEHgKa5ectTcm9x9%2BoPCk4UrADcrGVJ3gYxn1440%2BF7VrMOd%2BG3fh0lUjcimrJ9Aq1Wym0UzSkrVGFNjGYg0SRhvtUhQ6C3yhErypOXdf1aJquKuhRY02YYg10ax8RxWEGJ3MaC0oK2s3c6AuIaJVb71qQ23AfdTY0SWiMuGIubk1aXI6LmKxNw9G8OeeCV9%2FdBT7hN9O46rGebX09atVcoDlQrRFXE1nYqONzwaKjJD2TnOLI%2BVI5MsFU1zZ0ZFN%2BFq9hrchgLaZqxZjtlgY74z8ZE6iB45rgSWzr1Jao3DxsDRc2e93VUAtDaDDKhcS2LYZd%2BxJvaUiWR3IaTvwOOV7fL3ZrDtzdGpwOB4Nx5PjUIPlcJ2t0YI6V69qLRiz4BtUAygOLy8E7Iy8UgsJZIvWcQrLOvDEYs36HQ2BEWrWTVEIgd4SymdMOykrvMQB8KdZaSn%2FK6tziXEoIPkJ4%2FhFSBRsKNwFyCj5DluKnu4%2BsDVukiKWKCZOp3viZN3QeV%2FHVzrQrhtnVYh%2FDTA%2BLj1KF6HXOZvwGcX%2Fyvuk2%2F%2BxH3XWFXuTZ%2Fkb2c5L%2BoOpkP%2FN7%2BTOYrvZaXxPnpcIh0lkpxODN8SFUtC5ZAm6tYSxPJAbIv0A%2FgT6gC2%2FX7hyZSxbCsvTYIvUXsgJ6P2AziD%2BL4d3PYAuDO0Xkc65cX8T6X3allegLICXXDshRkEcva%2BV7G5v2NmZ8ekY3YLtGfaG%2B75yyuuX3Oh%2Bj42%2FremT%2B8vvtrpgzi2KN8riux5i07j5%2FmQrE4pOr%2F4nX31jz1c%2Fe9tThfHGq%2B%2BBaJU6kWznhvnGhHlpbIHJzie0Q6EnV9QOMjOj8dZOXe7H2aKIvQSI%2Bb6BmlV7eg9q6dNV8x7IQfwvYSIHcvbh50zk3u13ZSbHMZng7qmr2CS18nHPWmb3FBWGzMJovOHsqYYzTIJp7NsM8ssj6tjpCe7mw52lEpXgzhI%2F6mIQFSNTNDHt8ifM8GIRyU9m7mt2DmxB%2Bmonjo3ohcksDxbY5tM8cpkOp9fvQFGbYtfNOPDrl8t%2Fabx5GajmpRylwKGLGJgnxo%2BQ8UIuVxFzkX%2FTeMSHCuIyQbJMOnwO%2FSQaxzPCT7wfH%2B%2BFnNkS77mx7qZDL0dvCyP2G%2BCj37qJDifGD9NtMAuEVxlqK%2BZ1lNybwhStunQw%2FmrEzeyVPvnxp0NuygXsvnFsMbcoBjGs9xeMSrMH6vUFI0OznqvoNReysruVmpZEyo%2BIPhiiyHk%2BPeffXh6zNV3ZR9EOJvZqvtuQ8lT9ojty%2BYyUJs13zwby46GFxYGrnhDMeHrA3otCE%2Fu6XpZdGCVRT7q13njpIhtZhiuDiudRp9OFjV8bEPAN7tzn5pmkn2luJXnXMox6ZInXmmWiapR4rRA72JPYbrXOtQ%2BXlLB6G7pUzHUwdMOS79MQSyfk%2FIqpu5xe3H2f77e%2BXGMURr0%2FTTQclj0mjY3rG7oF8Ku1cYIkrZG7RMFKmKA4iT0FG9CyHW6ZypHYDaMIyo%2B8s%2FlG1GIZd4Ry8hN44jTdl95ZNScZqEgmoA9b%2BcCuIe2nD318MoKVMq2xglqmD2EFeR2CcaypIfuWVJCrK%2BzBYiv8qIfAkoC1OCBOoLKmj276fw%3D%3D",
+      "nodes": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 1760,
+          "height": 1240,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "accent": {
+          "x": 56,
+          "y": 52,
+          "width": 5,
+          "height": 23,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "eyebrow": {
+          "x": 76,
+          "y": 49,
+          "width": 650,
+          "height": 28,
+          "label": "CHAMA  /  PRODUTO E SERVIÇO",
+          "parent": "1",
+          "semantic": null
+        },
+        "revision": {
+          "x": 1150,
+          "y": 49,
+          "width": 554,
+          "height": 28,
+          "label": "MARCO 01  ·  v0.4  ·  PARA REVISÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "title": {
+          "x": 56,
+          "y": 96,
+          "width": 1648,
+          "height": 60,
+          "label": "Da solicitação à conversa confirmada",
+          "parent": "1",
+          "semantic": null
+        },
+        "subtitle": {
+          "x": 58,
+          "y": 164,
+          "width": 1644,
+          "height": 36,
+          "label": "Visão do serviço · quem faz o quê e como a informação circula entre as três experiências.",
+          "parent": "1",
+          "semantic": null
+        },
+        "header-rule": {
+          "x": 56,
+          "y": 220,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "doc-code": {
+          "x": 56,
+          "y": 1158,
+          "width": 680,
+          "height": 26,
+          "label": "V00  /  VISÃO GERAL DO SERVIÇO  /  01 DE 04",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer": {
+          "x": 700,
+          "y": 1158,
+          "width": 1004,
+          "height": 26,
+          "label": "15 NOV 2026  /  ESPECIFICAÇÃO DO PILOTO  /  PADRÃO VISUAL EM AVALIAÇÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer-rule": {
+          "x": 56,
+          "y": 1136,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "phase-01": {
+          "x": 280,
+          "y": 238,
+          "width": 250,
+          "height": 26,
+          "label": "01  /  PEDIR RETORNO",
+          "parent": "1",
+          "semantic": null
+        },
+        "phase-02": {
+          "x": 610,
+          "y": 238,
+          "width": 250,
+          "height": 26,
+          "label": "02  /  AGUARDAR",
+          "parent": "1",
+          "semantic": null
+        },
+        "phase-03": {
+          "x": 900,
+          "y": 238,
+          "width": 250,
+          "height": 26,
+          "label": "03  /  RETORNAR",
+          "parent": "1",
+          "semantic": null
+        },
+        "phase-04": {
+          "x": 1440,
+          "y": 238,
+          "width": 250,
+          "height": 26,
+          "label": "04  /  CONFIRMAR",
+          "parent": "1",
+          "semantic": null
+        },
+        "loja": {
+          "x": 56,
+          "y": 280,
+          "width": 1648,
+          "height": 180,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "loja-name": {
+          "x": 66,
+          "y": 340.0,
+          "width": 140,
+          "height": 32,
+          "label": "LOJA",
+          "parent": "loja",
+          "semantic": null
+        },
+        "loja-meta": {
+          "x": 68,
+          "y": 417,
+          "width": 136,
+          "height": 30,
+          "label": "Web desktop\nresponsiva",
+          "parent": "loja",
+          "semantic": null
+        },
+        "entregador": {
+          "x": 56,
+          "y": 460,
+          "width": 1648,
+          "height": 280,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "entregador-name": {
+          "x": 66,
+          "y": 570.0,
+          "width": 140,
+          "height": 32,
+          "label": "ENTREGADOR",
+          "parent": "entregador",
+          "semantic": null
+        },
+        "entregador-meta": {
+          "x": 68,
+          "y": 697,
+          "width": 136,
+          "height": 30,
+          "label": "PWA no celular",
+          "parent": "entregador",
+          "semantic": null
+        },
+        "operacao": {
+          "x": 56,
+          "y": 740,
+          "width": 1648,
+          "height": 160,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "operacao-name": {
+          "x": 66,
+          "y": 790.0,
+          "width": 140,
+          "height": 32,
+          "label": "OPERAÇÃO",
+          "parent": "operacao",
+          "semantic": null
+        },
+        "operacao-meta": {
+          "x": 68,
+          "y": 857,
+          "width": 136,
+          "height": 30,
+          "label": "Admin web",
+          "parent": "operacao",
+          "semantic": null
+        },
+        "sistema": {
+          "x": 56,
+          "y": 900,
+          "width": 1648,
+          "height": 142,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "sistema-name": {
+          "x": 66,
+          "y": 941.0,
+          "width": 140,
+          "height": 32,
+          "label": "SISTEMA",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "sistema-meta": {
+          "x": 68,
+          "y": 999,
+          "width": 136,
+          "height": 30,
+          "label": "Cenário simulado",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "v-start": {
+          "x": 232,
+          "y": 352,
+          "width": 36,
+          "height": 36,
+          "label": "",
+          "parent": "loja",
+          "semantic": "start"
+        },
+        "v-start-label": {
+          "x": 157,
+          "y": 399,
+          "width": 186,
+          "height": 44,
+          "label": "Precisa de retorno",
+          "parent": "loja",
+          "semantic": null
+        },
+        "v-request": {
+          "x": 300,
+          "y": 328,
+          "width": 210,
+          "height": 84,
+          "label": "Solicitar retorno\ncom contexto",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "v-wait": {
+          "x": 610,
+          "y": 328,
+          "width": 210,
+          "height": 84,
+          "label": "Acompanhar\no contato",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "v-store-done": {
+          "x": 1440,
+          "y": 328,
+          "width": 210,
+          "height": 84,
+          "label": "Ver contato\natendido",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "v-read": {
+          "x": 900,
+          "y": 506,
+          "width": 200,
+          "height": 84,
+          "label": "Ler a solicitação",
+          "parent": "entregador",
+          "semantic": "task"
+        },
+        "v-call": {
+          "x": 1160,
+          "y": 506,
+          "width": 200,
+          "height": 84,
+          "label": "Retornar à loja",
+          "parent": "entregador",
+          "semantic": "task"
+        },
+        "v-confirm": {
+          "x": 1440,
+          "y": 506,
+          "width": 210,
+          "height": 84,
+          "label": "Confirmar que\nconversou",
+          "parent": "entregador",
+          "semantic": "task"
+        },
+        "v-support": {
+          "x": 1160,
+          "y": 644,
+          "width": 200,
+          "height": 66,
+          "label": "Solicitar apoio",
+          "parent": "entregador",
+          "semantic": "task"
+        },
+        "v-ack": {
+          "x": 1160,
+          "y": 782,
+          "width": 200,
+          "height": 74,
+          "label": "Registrar ciência\nse desejar",
+          "parent": "operacao",
+          "semantic": "task"
+        },
+        "v-admin-context": {
+          "x": 910,
+          "y": 775,
+          "width": 220,
+          "height": 91,
+          "label": "Consulta pendências\ne histórico durante\ntoda a jornada.",
+          "parent": "1",
+          "semantic": null
+        },
+        "v-pending": {
+          "x": 610,
+          "y": 932,
+          "width": 210,
+          "height": 74,
+          "label": "Registrar pendente",
+          "parent": "sistema",
+          "semantic": "task"
+        },
+        "v-attended": {
+          "x": 1440,
+          "y": 932,
+          "width": 210,
+          "height": 74,
+          "label": "Atender contato e\npreservar histórico",
+          "parent": "sistema",
+          "semantic": "task"
+        },
+        "v-state-rule": {
+          "x": 56,
+          "y": 1060,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "v-state-kicker": {
+          "x": 72,
+          "y": 1058,
+          "width": 864,
+          "height": 24,
+          "label": "REGRA CENTRAL",
+          "parent": "1",
+          "semantic": null
+        },
+        "v-state-body": {
+          "x": 72,
+          "y": 1088,
+          "width": 864,
+          "height": 51,
+          "label": "O contato só muda de pendente para atendido quando o entregador confirma a conversa.",
+          "parent": "1",
+          "semantic": null
+        },
+        "v-legend-rule": {
+          "x": 980,
+          "y": 1060,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "v-legend-kicker": {
+          "x": 996,
+          "y": 1058,
+          "width": 708,
+          "height": 24,
+          "label": "LEITURA",
+          "parent": "1",
+          "semantic": null
+        },
+        "v-legend-body": {
+          "x": 996,
+          "y": 1088,
+          "width": 708,
+          "height": 51,
+          "label": "Linha contínua: ação ou sequência. Tracejada: informação. Apoio é opcional e paralelo.",
+          "parent": "1",
+          "semantic": null
+        }
+      },
+      "edges": [
+        {
+          "id": "v-e01",
+          "source": "v-start",
+          "target": "v-request",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "v-e02",
+          "source": "v-request",
+          "target": "v-pending",
+          "label": "Envio",
+          "dashed": false,
+          "points": [
+            [
+              405,
+              969
+            ]
+          ]
+        },
+        {
+          "id": "v-e03",
+          "source": "v-pending",
+          "target": "v-wait",
+          "label": "Situação disponível",
+          "dashed": true,
+          "points": []
+        },
+        {
+          "id": "v-e04",
+          "source": "v-pending",
+          "target": "v-read",
+          "label": "Aviso interno simulado",
+          "dashed": true,
+          "points": [
+            [
+              860,
+              969
+            ],
+            [
+              860,
+              548
+            ]
+          ]
+        },
+        {
+          "id": "v-e05",
+          "source": "v-read",
+          "target": "v-call",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "v-e06",
+          "source": "v-call",
+          "target": "v-confirm",
+          "label": "Após conversar",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "v-e07",
+          "source": "v-call",
+          "target": "v-support",
+          "label": "Se precisar de apoio",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "v-e08",
+          "source": "v-support",
+          "target": "v-ack",
+          "label": "Ação opcional",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "v-e09",
+          "source": "v-confirm",
+          "target": "v-attended",
+          "label": "Confirmação explícita",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "v-e10",
+          "source": "v-attended",
+          "target": "v-store-done",
+          "label": "Atualização",
+          "dashed": true,
+          "points": [
+            [
+              1680,
+              969
+            ],
+            [
+              1680,
+              370
+            ]
+          ]
+        }
+      ],
+      "status": "para-revisao-do-padrao"
+    },
+    {
+      "key": "f01-1-percurso-principal",
+      "name": "F01.1 · Percurso principal",
+      "source": "originais/f01-1-percurso-principal.drawio",
+      "width": 1760,
+      "height": 1240,
+      "editUrl": "https://app.diagrams.net/?grid=0&pv=0#R7Z1be6K6GoB%2FjZf14SColxRwjfuxrVvb7pnLCFGzBgk7YA%2Fz61cSCMc41ZnVgk7XwZIQAvK9fCeS2NPt3csaBbCnKVscJz3d6WkaiKK%2Bj8CGgF3cD2FCq%2Bh%2BsIFh1sDegh2gVT729jtaCxKEw7TVEyQxK%2FB22riv9BW2Q3d7ikV3s%2F90O%2BucFpCftlwr6pV6FUHi7UmMryKCQg9FIEg7DcEOpu0mitpXWSe21rse0o15dgjdrBxUPqE47e7lLwKi7Q32YcCu%2FiXtUx2aSnoe%2FzWr0QZZzYaIK1SLiiX6kV3OKKvcIx%2FGlXYJxkGComqlh8MQekmlDhCCn6vN1jionjSi975RsfRA0Kz9H%2FKTbf17sR1fINpsk%2Fr32wHROquIt8DHz5WqFfC%2Bbwjeh9lF9TR9wv%2FJvoAPogQ9QRsHmGRfJMQhlEtByIJgnBzcXQjMhkFQwiS7op42Of3Y%2FCaRnOPf6S4ClNaMeRDsobg32UOQwJeDp82q4uRVCHCNw2QCdihgAFoEUYb1622yo38cevbr5y1K4DICHmv%2FTCGmdVwi0M9a0Ic44BLgHQoB6ddxQvB3KPZwuYhKgYpKawLsfed9sUKGKVjxy2O9%2F0yWjWcM4h1MyCstv1Ru82ul9CwDdSuFFGRUbfKej5UabZMJ7mT5As9jAuuqgK%2BdwUS77oiADbMiYUNriNhoylfTW5QufIUrqncb4rW%2FWDd5R5N0Y764cx7u7%2BiWS%2F9fuovHac%2FWe6Ph3QfCQM%2BQ1CioyLpWCQK0YUY4gGt2GLtERO2FlVXvkO%2Bzq7lml5KZM3WQlWWU8XbZN2AExfTqULjJLhjT%2FtcBNxtb2jMM34GxYZWxwbjBmGlItIgw0a1QRuATigvXqMDsxlrYDChFzQ4W7gxrpvQHzdq5tWCnXriP0yWnTz8D%2Bkgqh1%2FGz9DN8XBYw09pBT9VFXQdBtAwBh0DMEFJABv0LXGAPJQA6r4wl5S677ins36jA850tyk7QccNtCZkqqkrdKMLOq5mR8dm01UyB6MmY8J9aoWxeL%2BSYzZRKpEaCxgD%2FDf7A8MnxP7ueRQZZzgytWYN%2BafOEKQoJrw1O9jDuwiE27Q9izkhP55%2BELhBjI8U5jUiOxrB9C8KW03ptG40RhVsKaMybiW6UTdb5HYLgQ%2FJFdlL0O2Kl287zthxu%2BnlSyM5qXpSW5Syj70rD%2FtS7dQX3lfu6bsL%2B2GxZJ7ZfDG9tadza1ZrorBuHBYIKIOL0jFH%2B1%2BdMI3UHRs1A4CRIvG%2F2tQxa4wTSZZIpeGwcnv3SD%2Fpv2YNMXc5d%2B3pZGpbaZiZu%2FuKw8mczu54NFoh13IWRTsaIzxwct0b%2BmE9WrNpva%2Buk3tS6KB32jwOFeVtdtVcn3QM3k8D%2Bes6Sj%2FWgW%2FTQq6vqMDEuUoidm%2FvF5ZTT4bNUg8%2BhgH0EA6Bz0q5j896ghvqf7PQ8olGkPuAFhgWMOAOOn3AmH%2BvEoTLxxG4pmqS7bFo1MkjBfRE4AdS9gEG1ui0lqo58Zou0VGm0GQVHTVsEd40oGxPOcXPaBcAjsQWE%2FSDZVNE%2BzgBJBe%2BqbylyibqxJiYpT4ntf3WxJ44DSDLSvCnmY3sQkYSd07QzN540OfwJzx7OAhAFKP3iinGypEaU9OVlrG74m%2Bl6%2BzN7v5jHcVfQW47muttWZepMTudN1OrDtbI6EswEm8TKwkIrW2I6OmaCmwO4xiXU2M83XVxUEmSsR0yiKpW9eZGwyZTwsGrMNWmYopRnMDdH2MS5aMcLsokGtrRJnHYAfLkVnE5Xd67N8cZxgrC56DGzso2qsp5GEeBk9Q%2Bui8RJKgSL%2FY0ep%2BUHQ3vLxOys7KVeUzYaVu5vuLm6Nds5b%2FmadFrQlEMJcbvoHEzB8Pr0bCZ3%2Bqbvy%2FIYTUNMNIagpTKsdU8ZSrHqwCsYNCQ5pxAD8V8tDJ7ZUxggkmIL9Cb7vj4GUWv2iGtOX5GHUnQEu%2BNW0ILR7A5fMtaEcQynAdGLnwkWoX%2FzL1W4mU4jE9RKLUseqFQBjXGxke6OspJFBc0coh%2FDzRNDMIS%2FnMzj5n7RGXORu1yxmQl010w9LbsDSIfBcPGt0COnsnuPH92Y6bZgJ%2F%2BbU3DnYah7tpSDK9H9tC4DAyNwdsYypzuljGk8CEfJM0I7pHvICXYYIlCPtCV7yUwggk6XSH%2Bmw55vAURK0YEezCOWU0KjtJXDKNJpDuZGBNLRuTYvh7bzmUQOTpCMeoSIsdtDmClvh0M%2FWYAyAYQlrUiG%2FVXUYu98sDAT%2F46wJ%2Bajws8LwCfQeJtmy6gGJBap04MqGbvvKlJ%2FPDM%2FQmW2LUn5kSTcacOTdfU%2F3DuWjbFMr33sSgdTE2cDI7%2B%2B1IcjKt58fPITFAhHshLLA%2BNeqey8cHHCvozP0H5Enf4zBIUUFEPqIkSFNDfQHF%2FMUm2eINDELhFbe09XNFmhnGU2ZK%2FYZK8ZtIEezZnqMwVJd1iU9lpccVG2aVV7IVddjgtZQfLUpdDmTbJE50yjhqQH7JD%2FPm7ziexyzIi8AUlX8V10u1v3FkzspLzIr4jK7zmX5gK%2BWu5UDqKFYvDeOm1xCl1XP3GlP7mi1i8J554rMvJarq1gYnYIVJUvwA%2FgQFgc%2Fcrp20NZO0T5D8B5CKlWuVYpMDOnmP9oLHnISuNXfEn2BcIdpHDrYJdTqq9J9zH9C3OQEkAr6V%2BIozCJD6tl%2BJq5%2BzoXpFqEiNRMl9KF8M63374fql%2FU7xvPq1%2F%2FqCnN%2BI4sXC9kEvmnbXIoKFFZmgFCR9P%2F6k8Lk55VDPvVQUicqBnbxmNBtM2lW4jBBbTuJvR7ZmSnqdFPor0gu5vZbjfIL2A%2B1v%2BXd8hkMkzW1XK80Tr2WNuXmwg8%2BEgd1lll94MVEm%2BDHVN4FoSkrN585o4MpsUyCYYO43ZymySvPMwn01tupNNmT8ipdnqZL73GZHZzrDfsVJNlw%2BV5qIcmilLmLebzmTQNeNnBp1eg27hLh9m95YjUFu49sPcXZzbRPdLgk7VjqFOBG8dom6NYODH3Z7qnsu5g1PdR%2BL9afltXFPKptEFKX9H9MaQhpyZHvnvA9MkrNt0HqcyvZ3cLY6cuHI2E9GPXS6jpYUetSpaWvN1%2FXAoWyujEypkhf3mUgqLxvIGbNzSDoYx2MAdv2NKAqkI%2BbLJtWGc1DFFSbpqwhMM%2BrTiFrMpVgqvG9MNHPGlGNJ9RRgNYw8HW9ayWJbhstZFk0296tA75TrJkoEnUpKNdv3%2BeO%2BxYWvdtoa1gSbtWsOxppyhORRyPmAPHXd%2BN13SOr4GjL04uyWkftMkVlMd7QZzen3sk0STmLIpwe3aREGY1CjeUZsIPT63IQbBE383Wh1AuQUrlOzZErTK%2F%2Fcg5AsJeWDFLZyT2cKeq%2FVGSm9sWxtMmGUNhQHMdji91NquQcBXDwW4fMKwMJc%2BjNfgB9xllxFRs8vXEVUmivlpNtukXWY3ZbS3bDcpzez2vHbbcI4Mw1KNQzS1G0aOJSvHds9u5nI%2BYDit2b27uLXup48WN5%2FuvTX7Yjm8cMs%2F53ytxrH%2BdXqTlrlNVf%2Ba8t2XpGkkdjUHsH27WnPQx6bWwE81xTIIHbKrOYFSwzoHezbf2WbWEhMC669XeXjpgV0kpnExkxvvg6Q0SZpN4kqneUUExpA8AWEXCYi9fbhNLWNmU%2FGeHxTTHnknKKR2nW%2BF%2B9Dj8e4LWnHTSl0CtrgRu3dhAtkK85e2WHfHrWud%2BfGxzLdsXQO4kc2IWMA0N6KFm326xCRmmK0AoaDSjQAkkAAU834dDuAqm5eVPgsJY5i7lqnrt0%2B4GxmlGZcNCgEj3U6dTuKlJ0m7Qqn36Hh8MUv%2BEKQXMyY7FGY%2BJV%2BoXvywwoWR3vEVLWvLsSqSKSMHVlL6gBlnvM2BX0ETI82KX6srt%2BF7xU%2FopTuyA%2Fgv%2BenuPw%3D%3D",
+      "nodes": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 1760,
+          "height": 1240,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "accent": {
+          "x": 56,
+          "y": 52,
+          "width": 5,
+          "height": 23,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "eyebrow": {
+          "x": 76,
+          "y": 49,
+          "width": 650,
+          "height": 28,
+          "label": "CHAMA  /  PRODUTO E SERVIÇO",
+          "parent": "1",
+          "semantic": null
+        },
+        "revision": {
+          "x": 1150,
+          "y": 49,
+          "width": 554,
+          "height": 28,
+          "label": "MARCO 01  ·  v0.4  ·  PARA REVISÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "title": {
+          "x": 56,
+          "y": 96,
+          "width": 1648,
+          "height": 60,
+          "label": "Solicitar contato: percurso principal",
+          "parent": "1",
+          "semantic": null
+        },
+        "subtitle": {
+          "x": 58,
+          "y": 164,
+          "width": 1644,
+          "height": 36,
+          "label": "F01 · a loja envia uma solicitação curta e acompanha somente um registro confirmado.",
+          "parent": "1",
+          "semantic": null
+        },
+        "header-rule": {
+          "x": 56,
+          "y": 220,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "doc-code": {
+          "x": 56,
+          "y": 1158,
+          "width": 680,
+          "height": 26,
+          "label": "F01.1  /  PERCURSO PRINCIPAL  /  02 DE 04",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer": {
+          "x": 700,
+          "y": 1158,
+          "width": 1004,
+          "height": 26,
+          "label": "15 NOV 2026  /  ESPECIFICAÇÃO DO PILOTO  /  PADRÃO VISUAL EM AVALIAÇÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer-rule": {
+          "x": 56,
+          "y": 1136,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-entry": {
+          "x": 58,
+          "y": 238,
+          "width": 1600,
+          "height": 27,
+          "label": "ENTRADA  /  Loja selecionada · entregador vinculado pelo cenário · referência livre",
+          "parent": "1",
+          "semantic": null
+        },
+        "loja": {
+          "x": 56,
+          "y": 290,
+          "width": 1648,
+          "height": 230,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "loja-name": {
+          "x": 66,
+          "y": 375.0,
+          "width": 140,
+          "height": 32,
+          "label": "LOJA",
+          "parent": "loja",
+          "semantic": null
+        },
+        "loja-meta": {
+          "x": 68,
+          "y": 477,
+          "width": 136,
+          "height": 30,
+          "label": "Pessoa solicitante",
+          "parent": "loja",
+          "semantic": null
+        },
+        "sistema": {
+          "x": 56,
+          "y": 520,
+          "width": 1648,
+          "height": 270,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "sistema-name": {
+          "x": 66,
+          "y": 625.0,
+          "width": 140,
+          "height": 32,
+          "label": "SISTEMA",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "sistema-meta": {
+          "x": 68,
+          "y": 747,
+          "width": 136,
+          "height": 30,
+          "label": "Experiência + mock",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "f-start": {
+          "x": 234,
+          "y": 372,
+          "width": 36,
+          "height": 36,
+          "label": "",
+          "parent": "loja",
+          "semantic": "start"
+        },
+        "f-start-label": {
+          "x": 159,
+          "y": 419,
+          "width": 186,
+          "height": 44,
+          "label": "Precisa de retorno",
+          "parent": "loja",
+          "semantic": null
+        },
+        "f-open": {
+          "x": 310,
+          "y": 348,
+          "width": 210,
+          "height": 84,
+          "label": "Abrir solicitação",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "f-fill": {
+          "x": 600,
+          "y": 348,
+          "width": 240,
+          "height": 84,
+          "label": "Preencher e conferir\nos dados de retorno",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "f-validate": {
+          "x": 910,
+          "y": 578,
+          "width": 230,
+          "height": 98,
+          "label": "Validar dados e\nrevisar repetição",
+          "parent": "sistema",
+          "semantic": "subprocess"
+        },
+        "f-send": {
+          "x": 1220,
+          "y": 578,
+          "width": 230,
+          "height": 98,
+          "label": "Enviar e confirmar\no registro",
+          "parent": "sistema",
+          "semantic": "subprocess"
+        },
+        "f-watch": {
+          "x": 1220,
+          "y": 348,
+          "width": 230,
+          "height": 84,
+          "label": "Acompanhar\no contato pendente",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "f-end": {
+          "x": 1552,
+          "y": 372,
+          "width": 36,
+          "height": 36,
+          "label": "",
+          "parent": "loja",
+          "semantic": "end"
+        },
+        "f-end-label": {
+          "x": 1477,
+          "y": 419,
+          "width": 186,
+          "height": 44,
+          "label": "Solicitação criada",
+          "parent": "loja",
+          "semantic": null
+        },
+        "f-ref02": {
+          "x": 906,
+          "y": 704,
+          "width": 266,
+          "height": 34,
+          "label": "F01.2  /  VALIDAÇÃO E DUPLICIDADE",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-ref03": {
+          "x": 1206,
+          "y": 704,
+          "width": 270,
+          "height": 34,
+          "label": "F01.3  /  RESULTADO E RECUPERAÇÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-fields-rule": {
+          "x": 56,
+          "y": 830,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-fields-kicker": {
+          "x": 72,
+          "y": 828,
+          "width": 774,
+          "height": 24,
+          "label": "O QUE A LOJA INFORMA",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-fields-body": {
+          "x": 72,
+          "y": 858,
+          "width": 774,
+          "height": 51,
+          "label": "Referência e mensagem; telefone de retorno editável. Nome é opcional. Não escolhe entregador.",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-success-rule": {
+          "x": 920,
+          "y": 830,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-success-kicker": {
+          "x": 936,
+          "y": 828,
+          "width": 768,
+          "height": 24,
+          "label": "DEPOIS DA CRIAÇÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-success-body": {
+          "x": 936,
+          "y": 858,
+          "width": 768,
+          "height": 51,
+          "label": "Oferecer salvar o contato habitual quando cabível. “Agora não” e falha ao salvar não desfazem o pedido. F06.",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-recovery-rule": {
+          "x": 56,
+          "y": 964,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-recovery-kicker": {
+          "x": 72,
+          "y": 962,
+          "width": 1632,
+          "height": 24,
+          "label": "ALTERNATIVAS DETALHADAS NAS PRÓXIMAS PÁGINAS",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-recovery-body": {
+          "x": 72,
+          "y": 992,
+          "width": 1632,
+          "height": 51,
+          "label": "Pausa, correção de campos e consulta de repetidos preservam o rascunho. Falha ou resposta incerta nunca exibem sucesso antecipado.",
+          "parent": "1",
+          "semantic": null
+        },
+        "f-legend": {
+          "x": 56,
+          "y": 1082,
+          "width": 1648,
+          "height": 28,
+          "label": "Retângulo com barras laterais = subprocesso detalhado em outra página. Círculo = início ou término deste percurso.",
+          "parent": "1",
+          "semantic": null
+        }
+      },
+      "edges": [
+        {
+          "id": "f-e01",
+          "source": "f-start",
+          "target": "f-open",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "f-e02",
+          "source": "f-open",
+          "target": "f-fill",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "f-e03",
+          "source": "f-fill",
+          "target": "f-validate",
+          "label": "Solicitar envio",
+          "dashed": false,
+          "points": [
+            [
+              870,
+              390
+            ],
+            [
+              870,
+              627
+            ]
+          ]
+        },
+        {
+          "id": "f-e04",
+          "source": "f-validate",
+          "target": "f-send",
+          "label": "Liberado",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "f-e05",
+          "source": "f-send",
+          "target": "f-watch",
+          "label": "Criação confirmada",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "f-e06",
+          "source": "f-watch",
+          "target": "f-end",
+          "label": "",
+          "dashed": false,
+          "points": []
+        }
+      ],
+      "status": "para-revisao-do-padrao"
+    },
+    {
+      "key": "f01-2-validacao-duplicidade",
+      "name": "F01.2 · Validação e duplicidade",
+      "source": "originais/f01-2-validacao-duplicidade.drawio",
+      "width": 1760,
+      "height": 1240,
+      "editUrl": "https://app.diagrams.net/?grid=0&pv=0#R7Z1bd6M4EoB%2FjR%2BTw8WAefR1J3OSTk6czk4%2FyqDYmgbEAs6lf%2F2qBOIqd5ykY8Dx9LQbhBCC%2BlRVkgox0Kf%2B8wPx8EBTNjROBvpsoGkoDM9dgtYR8uPzACcsiR1HaxxkGaYb5COW5FJn67NUlBAapLkecRTDDs%2Bn2efKuQIH9PlAGbPD8L8%2BzQpnO8RNcz4o6pl29og84iIH0TN3G3rEYTsuTssNkI%2FTrAtFPYeUwVQbTCy2cc%2FPGkz1wdjivzplqXBLtVLKlRBV8Z%2F%2FE6Fwc0Vd7MEZz%2BlFVMtU0gu7L1mKNsxS1pGotVokLMmvrH6jLHFLXBxX8iWUegkJq4kODQLsJJU0FEX0qZrtgXrVi4ZMHo2EpYO8Zup%2FiZts6vcFB%2F7CZL1J6vfnI5E7S4g3yKVPlaQVcn6uI7oNskoNNH3B%2F8tuwEVhQh7xlHo0ym4koMEOKQhZRJQmOw8XAptizyuhk9VooC3efm7%2BkKKc7Y8UF6IQR1k7QN4Wi2eTNYwEP%2B%2B8bJYUJy9CgA80SBbIJx4AOI4I8gb6ZJP47J8Zu%2FrkaUMSvAyRA%2FmfGMQsjUsEu1kO1rA9LgFeoBCQPomTiP7E4giXi0gUqKgsxaPOT14W7GSYohWvHpT%2BO1k22himPk6iF7b%2FXHnML5W9JxmoGymkKKNqnZe8r9RYnkxwb5YvchwQWFcFPJkNF9qkIwI2zIqEDa0hYqMpX01vUbr4Ba%2BY3m2Id%2FrX%2BCovaJFu3Nxez77fXbOtOfu7nN%2FeX4DpGVnXB4SBXSGpUVCRdS2Rmck1GGYPP8BpUEXC7MU4S%2FaJ60JtJlCVzJypw2xfRhnPl90BEBSz2pFgnVWYsvIfPG42NqxkHHwCY1aVsaHdYMw0JFpEmOhWKIvwI4kLd6nA7Gp8OwWgFDU7Wfg3kE05HzZTb8a3cOnb%2Bf3FktOn94C%2BKJXDu%2FEzdNO2rBp%2BSiv4qaqgazeAhjHsGIAJSTzcoC91opnzojBvmcaDzIHGzHsmkBrTVQQpEQ5xQmrOdteZe4PGG2pN5FRTV9hGFzRezaraZtNxMoejJnHCmWqFuHi7kkO3SHWdUGnED3FKG2YdIGAwxtBJZE61C361Av26CMXONthQ%2FijhkE8Sfk6EcfBIKGcVOqVAa0h5abFDvQ10WJk4YofAwfOjolZTOq0ojVGFWoaoDFuJotTNFrHdYMSwO4u2EnK74vJPZzN7Nu%2Bmyy%2Ft1km1k9qilF3qnDnUlSqndJwprQLfuB9fXszGqaefe1y8CzD7fnN5MWUHZ%2FPaOYoOhyFVGR6V0tnbO%2BuEqWTO2qjZPRgpEu%2BsTaXzQGkiGUNSWWdZ%2BXZ9z37ZH7OG2Hx5M59eLC6mDTRn8HNzcXnN%2B6rlc27Gs9siH%2BtBfB9fQlFX7GcMnNfL6jq5b%2BpY6J22l5aivM6umuuTjsF7spjv11H6vg59qybzjAlMXKsk4vm3u9vxrD5UBvse%2FRfc75jCdExCt4PUlxcOewA%2FDzTytx7vU6oRT847BgEONlufZ3yEA0wMCUrSkwjsMy5cXhCOE7hQmBazJgHqvuJ6i8k1Oq23an6%2Bpku0lpRmzWqze0riBPuogfMByYmfiO8hTsWGRuQX8C3yM6KjXP6m8pp%2BW6gLY2GWylzUjo8X08WswWRZM%2F52%2BCOryEji4wmgYZKE%2BTC%2FQZr1xz0UxuSzeh62si94rc4nZeSd8cntOn7Li%2BXdHCYe9qCwgnA7Wux1oZfxMTs9yqZW3S87C2Ko8iTIqYxXaB2giV2xqcymG%2BxABEcszG1me48RLskQboeMpKpVfT7barIl3MAKW21qqtSB%2BxoGUh4mcVQG0hAwvWogh60OwQJ2cut4ef33fqaxILcPqqtXdlEdjXphGDlFUqs4z2eGYLbIoVGE3z612S%2FCemUcdVvvgXF0z7gJep99%2FJPeFasWCWMssXk7bZo5tCYjqznydW5%2BXJZWbdpP0RrClMqyTYuTyfLMQysICK7ri3yGmQ9k8UGnY%2FSgOx53o%2BhVsCRxN%2BpIQpaYYm6JLPSIiMefQsOb4SbEBGsPj8clcUgDboNmjwxDfXFwzKIN9VfbWKpKrPlIpkomlm0Zc4kqGdbospp05U7O%2FrwW3H1cVWmjYdU%2FlgxcGrJReK1dovgLEw2aZmkEV47TYzoazrKy5BNLn8ySYfeTpfRlGZQ0tdPfKT8sET8DFiW0Qsw62hBrdcLqk7GylX5iFTNCGkRBbI1ewmiJ11sexMdY4b2xVgYn4w0KYXeDn9Ea3mFjeEeEPSyQski9EUnQkYpTXJTzNKCgiuF8sTAWYxmG9nRiT%2BsDRhLktJGxGNkVkHj%2F7YPuk25VURo1RyCZT9VEyWzXMQ%2FRNsZNli4CmDlGKT3bOOvMFxoqwjGOHvnxPHb0oN36YjSSjwFGTiZx%2B1M0l73nCJLyTk3G%2BwYf9LaMqv9uNMNB89jBMn%2BjdjXZEyLNPv54vUVRGjgf4YT6yC078t%2FoYxpLD%2FoMNlYe%2Fd8Wp%2F7ZIRn8IqotjzgQE8HDppXUZK8Ejdocn3TP%2BMij06TrInBZcwS4HOSHnCASVNz5gjUe715Sdjy3y2wjOTBrb9N3r821HIG%2BM8xe6jt4x1vquakl6u6pl3DckDSG66Tj%2FriOq9Mk1XFSnFrWcRtKnGbnckp9WuIJQvtIwGzqvj3KP6e2vnR3Upe8ktPF7iS8wbX1mpZymqanlm9QChEt7CMfuwjy8Y2TNWzHGo6s9%2BqvdskL6FmAm6sDHJamnTN88%2BnCXGgydlTLnJt6gx394%2BMImloLu7R6McGXCnLHDN%2BSv3EKAeWgSerx5rkyuc1HEnKfe8%2B5wH5FC3R8IlAdqlUrpvZjJhAr6g5FUoICu2ssni%2BNkg1l7ivy5kVqLc6tyHNJaZgZnH9xkrxk0kTbhFa5woE7hrWm2O4KXnRJkyAgLjud7WUny2IELJm%2BySMKZBw1IN9lrHjrnOSrTMmsJDPoyT%2Binmz7B3fljWxv9izuEXZe8htmQv6nvFM6C3aL0%2FjeS4lTTQGJ7GzYItCRbiMHC0GXAkPY1hon4kBlLvgdLSDCHoIVtirXbo1mrUHzkvgnoI8Q6FoMQxXqfDq690DrDaC%2FVUICT1S%2FmeqC5B8lxl%2BjugD5R4XjA1JdzDv1HuthA%2BsTzkeIc3mmtMqymMPqPcnGyeP4Ih5HKcatynIlYKn3QJsnj%2BMrqeidVJemgnvPtHVyN74Cy5XohSrNYg659yiPTur5KzkdtWDoKtQipLX3UNsnJ%2FqLqOjf8lxEZvSdaPGCsjww4MT10XFdDiqq%2B9F5oEjvqW5OFsKLqGKGGvlFVMsJ7wO5IVW81YPjfQgfZJ%2ByxRUYB%2BilVE5ISZDEbyulqO0NnD0o5vkNPetKZvP8pljm8vXG12iIaU33e2683eaP7pNbeXMS9VjadB6C1O02fZiuRSWCsdqoixCznpssWAE27vY6sHkYUxfXgVVEfFA5ki5NqbyQZ3RAyj8JezBR0%2B8eX91cLw8o7QOsvrrvqtEtfQ1Jq0Bk281YOMuSLRndbixcStGKus0FhW%2FxAyMLhtnGgUPgzU51MNcGI2Vg60NeolghmLnAMVrz2E0jz2IolTwBhXXEFBo6BCwi3HHCC2fPSTGVc%2FZ7hxkOnA%2B4idlsxisOHxrhq3FMxj6O6ECbQk2U%2FDrgnytuulzHmiQ0hqJu4D0TArmrr2xxTe3gFVTlgTr0uD5EIlvArEMBo7Umoiranm3EaNeeOtQHGk4WdW9J23CwfyZVCHqXUb2%2B4h99q3%2FlAb4ucju%2Fmd9d9OyjDcdjfW296sNJza8pXYK6E8RJDfAVjvmHnrP1%2B1NTGDWsssd4iMCigmFMv9mFmQTSpRT5e8gBgt8Q3qPIrGPxorKDyLNYgvEXhg9%2FcesrzOtUKaz%2BTKTbg7FSzlPKwb8Llh8YT6avnoxWzq7TlcrJwlkomfOT%2BW6xjcntt6yRHcJ%2B8zw7vmEthpKKb42X8%2FCj4qPo6YHsBP5tdn3%2Bfw%3D%3D",
+      "nodes": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 1760,
+          "height": 1240,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "accent": {
+          "x": 56,
+          "y": 52,
+          "width": 5,
+          "height": 23,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "eyebrow": {
+          "x": 76,
+          "y": 49,
+          "width": 650,
+          "height": 28,
+          "label": "CHAMA  /  PRODUTO E SERVIÇO",
+          "parent": "1",
+          "semantic": null
+        },
+        "revision": {
+          "x": 1150,
+          "y": 49,
+          "width": 554,
+          "height": 28,
+          "label": "MARCO 01  ·  v0.4  ·  PARA REVISÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "title": {
+          "x": 56,
+          "y": 96,
+          "width": 1648,
+          "height": 60,
+          "label": "Validar dados e decidir sobre repetição",
+          "parent": "1",
+          "semantic": null
+        },
+        "subtitle": {
+          "x": 58,
+          "y": 164,
+          "width": 1644,
+          "height": 36,
+          "label": "F01 · impedir erros sem perder o rascunho; permitir reenvio somente por escolha consciente.",
+          "parent": "1",
+          "semantic": null
+        },
+        "header-rule": {
+          "x": 56,
+          "y": 220,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "doc-code": {
+          "x": 56,
+          "y": 1158,
+          "width": 680,
+          "height": 26,
+          "label": "F01.2  /  VALIDAÇÃO E DUPLICIDADE  /  03 DE 04",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer": {
+          "x": 700,
+          "y": 1158,
+          "width": 1004,
+          "height": 26,
+          "label": "15 NOV 2026  /  ESPECIFICAÇÃO DO PILOTO  /  PADRÃO VISUAL EM AVALIAÇÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer-rule": {
+          "x": 56,
+          "y": 1136,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "d-entry": {
+          "x": 58,
+          "y": 238,
+          "width": 1648,
+          "height": 27,
+          "label": "ENTRADA  /  A loja solicitou o envio no formulário · nenhum novo contato foi criado nesta página",
+          "parent": "1",
+          "semantic": null
+        },
+        "sistema": {
+          "x": 56,
+          "y": 290,
+          "width": 1648,
+          "height": 240,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "sistema-name": {
+          "x": 66,
+          "y": 380.0,
+          "width": 140,
+          "height": 32,
+          "label": "SISTEMA",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "sistema-meta": {
+          "x": 68,
+          "y": 487,
+          "width": 136,
+          "height": 30,
+          "label": "Checagens no envio",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "loja": {
+          "x": 56,
+          "y": 530,
+          "width": 1648,
+          "height": 436,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "loja-name": {
+          "x": 66,
+          "y": 718.0,
+          "width": 140,
+          "height": 32,
+          "label": "LOJA",
+          "parent": "loja",
+          "semantic": null
+        },
+        "loja-meta": {
+          "x": 68,
+          "y": 923,
+          "width": 136,
+          "height": 30,
+          "label": "Escolha e correção",
+          "parent": "loja",
+          "semantic": null
+        },
+        "d-start": {
+          "x": 234,
+          "y": 392,
+          "width": 36,
+          "height": 36,
+          "label": "",
+          "parent": "sistema",
+          "semantic": "start"
+        },
+        "d-start-label": {
+          "x": 159,
+          "y": 439,
+          "width": 186,
+          "height": 44,
+          "label": "Envio solicitado",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "d-available": {
+          "x": 340,
+          "y": 348,
+          "width": 158,
+          "height": 124,
+          "label": "Loja\ndisponível?",
+          "parent": "sistema",
+          "semantic": "decision"
+        },
+        "d-valid": {
+          "x": 650,
+          "y": 348,
+          "width": 158,
+          "height": 124,
+          "label": "Dados\nválidos?",
+          "parent": "sistema",
+          "semantic": "decision"
+        },
+        "d-duplicate": {
+          "x": 960,
+          "y": 348,
+          "width": 158,
+          "height": 124,
+          "label": "Já existe\npendente?",
+          "parent": "sistema",
+          "semantic": "decision"
+        },
+        "d-send": {
+          "x": 1430,
+          "y": 377,
+          "width": 214,
+          "height": 66,
+          "label": "F01.3\nSeguir para envio",
+          "parent": "sistema",
+          "semantic": "continuation"
+        },
+        "d-paused": {
+          "x": 309,
+          "y": 584,
+          "width": 220,
+          "height": 84,
+          "label": "Informar pausa e\npreservar rascunho",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "d-wait": {
+          "x": 294,
+          "y": 778,
+          "width": 250,
+          "height": 82,
+          "label": "Aguardar retomada\nNovos envios bloqueados",
+          "parent": "loja",
+          "semantic": "continuation"
+        },
+        "d-correct": {
+          "x": 619,
+          "y": 584,
+          "width": 220,
+          "height": 84,
+          "label": "Indicar campos inválidos\ne preservar os demais",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "d-back": {
+          "x": 619,
+          "y": 778,
+          "width": 220,
+          "height": 82,
+          "label": "F01.1\nVoltar ao formulário",
+          "parent": "loja",
+          "semantic": "continuation"
+        },
+        "d-choice": {
+          "x": 960,
+          "y": 564,
+          "width": 158,
+          "height": 124,
+          "label": "Como\ncontinuar?",
+          "parent": "loja",
+          "semantic": "decision"
+        },
+        "d-consult": {
+          "x": 929,
+          "y": 778,
+          "width": 220,
+          "height": 84,
+          "label": "Consultar o contato\nexistente",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "d-no-new": {
+          "x": 1272,
+          "y": 802,
+          "width": 36,
+          "height": 36,
+          "label": "",
+          "parent": "loja",
+          "semantic": "end"
+        },
+        "d-no-new-label": {
+          "x": 1197,
+          "y": 849,
+          "width": 186,
+          "height": 44,
+          "label": "Sem criar novo contato\nRascunho preservado",
+          "parent": "loja",
+          "semantic": null
+        },
+        "d-rules-rule": {
+          "x": 56,
+          "y": 1001,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "d-rules-kicker": {
+          "x": 72,
+          "y": 999,
+          "width": 774,
+          "height": 24,
+          "label": "CAMPOS",
+          "parent": "1",
+          "semantic": null
+        },
+        "d-rules-body": {
+          "x": 72,
+          "y": 1029,
+          "width": 774,
+          "height": 51,
+          "label": "Referência 1–40 · mensagem 5–500 · nome opcional até 60. Telefone: DDD + número, 10–11 dígitos. Primeiro inválido recebe foco.",
+          "parent": "1",
+          "semantic": null
+        },
+        "d-compare-rule": {
+          "x": 920,
+          "y": 1001,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "d-compare-kicker": {
+          "x": 936,
+          "y": 999,
+          "width": 768,
+          "height": 24,
+          "label": "COMPARAÇÃO DE REPETIÇÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "d-compare-body": {
+          "x": 936,
+          "y": 1029,
+          "width": 768,
+          "height": 51,
+          "label": "Mesma loja + referência literal, sem espaços nas pontas. Preservar caixa e zeros: “001” ≠ “1”; “ABC” ≠ “abc”; “0” é válido.",
+          "parent": "1",
+          "semantic": null
+        }
+      },
+      "edges": [
+        {
+          "id": "d-e01",
+          "source": "d-start",
+          "target": "d-available",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e02",
+          "source": "d-available",
+          "target": "d-valid",
+          "label": "Sim",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e03",
+          "source": "d-available",
+          "target": "d-paused",
+          "label": "Não",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e04",
+          "source": "d-paused",
+          "target": "d-wait",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e05",
+          "source": "d-valid",
+          "target": "d-duplicate",
+          "label": "Sim",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e06",
+          "source": "d-valid",
+          "target": "d-correct",
+          "label": "Não",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e07",
+          "source": "d-correct",
+          "target": "d-back",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e08",
+          "source": "d-duplicate",
+          "target": "d-send",
+          "label": "Não",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e09",
+          "source": "d-duplicate",
+          "target": "d-choice",
+          "label": "Sim",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e10",
+          "source": "d-choice",
+          "target": "d-consult",
+          "label": "Consultar",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "d-e11",
+          "source": "d-choice",
+          "target": "d-send",
+          "label": "Enviar novamente",
+          "dashed": false,
+          "points": [
+            [
+              1537,
+              626
+            ]
+          ]
+        },
+        {
+          "id": "d-e12",
+          "source": "d-consult",
+          "target": "d-no-new",
+          "label": "",
+          "dashed": false,
+          "points": []
+        }
+      ],
+      "status": "para-revisao-do-padrao"
+    },
+    {
+      "key": "f01-3-resultado-recuperacao",
+      "name": "F01.3 · Resultado e recuperação",
+      "source": "originais/f01-3-resultado-recuperacao.drawio",
+      "width": 1760,
+      "height": 1240,
+      "editUrl": "https://app.diagrams.net/?grid=0&pv=0#R7Z1bd5u4FoB%2FjR%2FjxcWAefQFpjkrTTJx2jPzqIBsawqIIyCX%2BfVHEhLmojROmhrspG1SEEJg9se%2BSFvyyFzEj2sUwZGhbXGWj8zlyDBAmo5DBDYExNk4gTktosfBBiaiwmILYkCLQhwUMS0FOcJJWesekozt8HqGO9bGGjtgeiNtRg%2Bzf%2BZCNE53UFjWXGv6mXlGYFZEOQgx3QqKFBIQAFy2m4AYllV9TR%2BbrJ2FMZo7dONGnkW32QeR544W5mjm8N8mbt%2BEvJX48Q8C0u1XHMKIfaLH8iK6Y2vlhcMnUWJMRMmGyLvWdwUr9K%2B4v6koLFAIs0a9HOMoR2mzMMBJAoO8UQYIwQ%2FNamscNS%2BaUnl0ClYBiLql%2F0Vhvm1%2FLnbgC0Sbbd7%2BfDGQtUVBtqUP96FRdAeCHxuCi0Tc1Mgwff5HfIAQpDm6hwscYSI%2BSIITqJaClAXBOH%2F28E5gCxhFNXTEHY0M%2F%2FXnVg%2BJVGz%2FSnMpoNyJ9wBEBZTPRrwYOXx89rKiKMufpADXOMl9EKOIATgjCEQjc77NY%2Frfkl59%2FrBFOVylIGD1HyjEtIxLBIaiBn2xIy4B3qAUkDnPcoJ%2FQHmEy0UWSlR0WhLh4Advi%2B0ITMEdvz3W%2Bs9k2XnHII5hTp7o%2FmPjMT819h5UoG6VkAJB1aZqeV%2Bp0TpCcK%2BWLwgCJrChCni%2BnPjGfCACtuyGhC2jI2KrK1%2FD7FG68AneUb3bEe%2Fiy%2Bxr1ZBfblzfXC2%2F3V7RLY%2F%2BrLyb7%2BfM0EydqwPCQK%2BQtyhoyLpVCCK0YYY5gmt2GrtFRO3FTBTHKAzZ3czZrQhzpk%2FEvooyXk98AkZQRu8OJRtxw5i2v4642djSlmHyGxhzmoxN3A5jtqXQItJE90IZgfco27lLO8y%2Bzm4WDChNFydL%2F4ZV08aTbun17IZd%2Bsb7fr7i9JlHQB8p5fBm%2FCzTdh2nhZ%2FWC366Lul6HkDLmgwMwBzlEewqOZysEYkBdV807kgn94j9j4vRzqNmB5nfn5c%2B%2Fz0YPm6vUHYTo0ubbpsa3RiCsmsZVNfu%2Bkz2ZNqFTfpRvcCWFXdq3vxSzUltlhUBzDIO3iPalFHcBjHJjniIxNmkER57iFrBg08aLKY0ZGWbKAmofNlWUoV7GihyTNC%2FrDSgiHGwi5yw%2FQxHKEB5M0IcnxTMhjZo1WlNGzBTclU0K1SnafdI8xaCEJIzUiiAHkoQsFgu3aU3zCBAGegplZbeo5RDHJwFOFTqrLLnqbwFvnHjrb5d3M6WMhS48Rbfrj3ql%2FFooPLKGudozJdbemLrhJTO3v7aICwodd%2Bm3YBhqin8tT6VzhrjXNGrpNPwWbu8%2Bk5%2F0792CzFvde0tzv3zRQdETur1%2BcXVbRvL69nyZlePxhTfZhesqa%2F01%2Bz77OK83dbQyX1VqGEO2l46mvYyu3qlTwYG76fFfLuOMvf18%2Fs0meSMCkxeqyZi7%2FL2ZrZsd54tqSefsYrc89YjVO5WwQDvItk58mEZDqQwR60hHRYZBFHB95chaLVB1UDI3f4Q0UghQXeIFfDWAI801pDFsK2Id%2BhK7TXm2Bq0TmvFAIap0GhK0g2nz4iWRqUwBh3UD0hO9oDiCHAqtizEpU0AWZ8GxKSSv629pPt83bd8u9am3zo%2B8xf%2BssNkXWv%2BtMdE3MhU4f9JoNmQCvVvfoJ0gKMIpBn6XVGJq%2B0LntWnLRXknfGh8DZ%2Bq%2FPVrceGKfagsIFwP1rsZaHX8bEH3TGnN10zdzpW8CTHLRt9GcYAaKJX7Coz7zGFpLS2syRA3LIarOstpr7PaTKm6PwdkK3UjabK0s0uYtJTbCCm9YhYhP%2F5MHZSnVtxUnbSmuwbikyMvrFTG8mLq%2F%2FsZyF35B6D6joq86hPtaOwj5wipXFs5xvSB5ajpBCx5cnRdVSG0XScIzCM5GxNcNwBi40v0CKbvb%2FsyXhiDD5Cd5Bw3g7seGVbkLLdLXwEG5bUO2duIX1OjB5Zei2LGChZCY02LvtTm0bS86kRnamMpLuYu4u2MXS64BlTy5%2B6DdA4n7%2FI0NRtQOQoOiJkjFhnyOkzGiRnKcFs0Fyhn3ZdX6WqYWqqokqc9oZ%2Br%2FdEa%2BdtcR%2BHBELq7puwaXXSjictlNw9LaT2Ki1Zg3DyyxBOZKKQhLA7Im6ojOR00iuEZcp%2Bh8E%2FC8DqrTGqkcdoq1L8R6Z%2FeOi2OL4rMoV77%2FuON1UhNndcx%2FL2QEyhrSrE3oKU%2FctETfUmUZYix0I12qkb%2FSIVEAhyqhraTC133fj%2FMu1VccUcMJAzulJIlQp9xoNWZwvf9g0Va7pje7Z5GuqMQvSyPlPR17M%2B%2B5Hgh%2BRsDVBUkG4AeZ6ssUiSXINoy0wrT5BMQZGBGpEsLEipqoOkHF8iIAuKZLufmX238OAVUL6DAjwCKC2txWTX0TNU0056ZrIo0xtRN2e8xiOpRaVlPiT%2BBHLoQE7bTp8CSGd4QD6APNh2YPyKqUTKHPEAxylItoBNDm1jiNeQwIBlNGkZiEocKws%2BUBo%2Fqs1W4DhAm02gKvfkEt%2B35ipUGHIlGcMsfl38%2B27kfZB%2BFdttZXjsrd767PilAQjVXhHM1QnAeo2jlWoewaicbxDuNznmk6nX6ih78jJUyo6SfqGCmt7hqSN4GG6gNASY5FtMZQYib1faGqXc1bnAOBWW7B%2BY509CMGwSTJMdGiHP2PICdPeOZTKWRWw4U5xO98TJjsKsOSok7IkznzotJKQB7ID8nBWMwB2M5tXCAqrRVfiI8r%2FkfdLtvzm%2FlthbPsrPyHaeqg9MhfxXfad2Ftvdncb35HmlcJhEnn155TA1LkgApaB3Xfs5IBuYy%2FJad%2B0b8CcwYlaseS%2B9oWx8ovwRUG6MMDRp3vX7Hj3MZgfmBRWvItW4nITYNddHinoVunyi3hzHaJJe644%2BetQnHdR90Y1J8d7CAJVJ9DxRXwwd8q7N04H%2B4PpdGxtWjXt9T%2Bp3oP%2Fd4PxQ1Hf6wX8n%2B%2Fu0La9AiQBPtXZSjJJ8b6%2BqfbfX7OxRFV24utUILizZ2%2FHyu7lX%2B7ZMI%2Fi19rkeKB%2FEfmLhaqOSzG9WMlZHyaxgPGpM2C%2Fn7WTVChKfeuUNesU5Rr3SGMv4EDpF17SWUpE9Fu%2BkVHRt8i4XGLZWsU825Dy4H77zvYenORrJH03VUY06Hb0b7nyy%2FBFYrg2TtkLK2gDD0cM87cD8ZwESPsRWTrwup2ffs%2FV1TwPyHny9N0FuHIRyRcZUu6vwFS7Z0bt77RDPkQOc7%2BTtTQ19bL3HFYbt7rkdrXLLBvJZskiC73liCfzUJ4fVJ85B9Ekr2%2B0j65JOZPfeysS17NNXJiiEcYpzmARPw16IaJcxMcCFiDSZv1DLsxAjZ43VRq1e3dG6rH8g%2BnhIR9qLK7YoEV%2F9TCygzH68yz%2B8yy%2Bzm%2FP9JggfzRJAimXNKsz6nxvsGA3IXLe7gLLjqNY06zfhsE7ZHQ67uYesvaSTf6hR64VJwrb4AlRyJp7IktVCWPaOp%2BW6WBuUgPGIfb9JOTjHU2YVmYsMTHYailMYIlYpLNKIktEcwuZL5xIoT6JtZgEq3SiN13FHH2qFXNW0%2BQFNbG69Grpm7PluWP12CEQoRnk2bENbiXkIhtY1tGO0tELOzxjZFV81dPVt4a1WzNLOLm%2B9xfk1Xyf3lHTIvquG9mNeXbO1ZrzKvtqqhc76ta%2BCLaVppS%2Fj%2FwpYzhqJEN0cycUhyy7HgoDSplUWktnQlZxpkhK4prw2VraSxg9RjbGbQarxXJignQrGWrtopcawVgOU8Zn2WV5bc7LW9amx22LLXPIFKHPZmcH3qKvwaVz7fDHU1lX1ZhzCuvI6z3wZmoycd19aV6%2FDj8pv1ysPiBP4l%2FyZ3v8B",
+      "nodes": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 1760,
+          "height": 1240,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "accent": {
+          "x": 56,
+          "y": 52,
+          "width": 5,
+          "height": 23,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "eyebrow": {
+          "x": 76,
+          "y": 49,
+          "width": 650,
+          "height": 28,
+          "label": "CHAMA  /  PRODUTO E SERVIÇO",
+          "parent": "1",
+          "semantic": null
+        },
+        "revision": {
+          "x": 1150,
+          "y": 49,
+          "width": 554,
+          "height": 28,
+          "label": "MARCO 01  ·  v0.4  ·  PARA REVISÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "title": {
+          "x": 56,
+          "y": 96,
+          "width": 1648,
+          "height": 60,
+          "label": "Confirmar o envio ou recuperar a tentativa",
+          "parent": "1",
+          "semantic": null
+        },
+        "subtitle": {
+          "x": 58,
+          "y": 164,
+          "width": 1644,
+          "height": 36,
+          "label": "F01 · sucesso exige registro confirmado; uma resposta incerta não autoriza criar outra solicitação.",
+          "parent": "1",
+          "semantic": null
+        },
+        "header-rule": {
+          "x": 56,
+          "y": 220,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "doc-code": {
+          "x": 56,
+          "y": 1158,
+          "width": 680,
+          "height": 26,
+          "label": "F01.3  /  RESULTADO E RECUPERAÇÃO  /  04 DE 04",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer": {
+          "x": 700,
+          "y": 1158,
+          "width": 1004,
+          "height": 26,
+          "label": "15 NOV 2026  /  ESPECIFICAÇÃO DO PILOTO  /  PADRÃO VISUAL EM AVALIAÇÃO",
+          "parent": "1",
+          "semantic": null
+        },
+        "footer-rule": {
+          "x": 56,
+          "y": 1136,
+          "width": 1648,
+          "height": 1,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "r-entry": {
+          "x": 58,
+          "y": 238,
+          "width": 1648,
+          "height": 27,
+          "label": "ENTRADA  /  Dados válidos · revisão de repetição concluída · revalidar disponibilidade ao efetivar o envio",
+          "parent": "1",
+          "semantic": null
+        },
+        "sistema": {
+          "x": 56,
+          "y": 290,
+          "width": 1648,
+          "height": 256,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "sistema-name": {
+          "x": 66,
+          "y": 388.0,
+          "width": 140,
+          "height": 32,
+          "label": "SISTEMA",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "sistema-meta": {
+          "x": 68,
+          "y": 503,
+          "width": 136,
+          "height": 30,
+          "label": "Experiência + mock",
+          "parent": "sistema",
+          "semantic": null
+        },
+        "loja": {
+          "x": 56,
+          "y": 546,
+          "width": 1648,
+          "height": 420,
+          "label": "",
+          "parent": "1",
+          "semantic": "lane"
+        },
+        "loja-name": {
+          "x": 66,
+          "y": 726.0,
+          "width": 140,
+          "height": 32,
+          "label": "LOJA",
+          "parent": "loja",
+          "semantic": null
+        },
+        "loja-meta": {
+          "x": 68,
+          "y": 923,
+          "width": 136,
+          "height": 30,
+          "label": "Resultado e continuidade",
+          "parent": "loja",
+          "semantic": null
+        },
+        "r-from": {
+          "x": 245,
+          "y": 368,
+          "width": 190,
+          "height": 76,
+          "label": "F01.2\nEnvio liberado",
+          "parent": "sistema",
+          "semantic": "continuation"
+        },
+        "r-process": {
+          "x": 510,
+          "y": 364,
+          "width": 240,
+          "height": 84,
+          "label": "Revalidar loja e\nprocessar o envio",
+          "parent": "sistema",
+          "semantic": "task"
+        },
+        "r-result": {
+          "x": 870,
+          "y": 344,
+          "width": 180,
+          "height": 124,
+          "label": "Qual foi\no resultado?",
+          "parent": "sistema",
+          "semantic": "decision"
+        },
+        "r-created": {
+          "x": 1300,
+          "y": 364,
+          "width": 280,
+          "height": 84,
+          "label": "Disponibilizar\ncontato pendente",
+          "parent": "sistema",
+          "semantic": "task"
+        },
+        "r-known-failure": {
+          "x": 560,
+          "y": 624,
+          "width": 260,
+          "height": 84,
+          "label": "Informar falha ou pausa\ne preservar rascunho",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "r-uncertain": {
+          "x": 910,
+          "y": 624,
+          "width": 270,
+          "height": 84,
+          "label": "Informar resultado incerto\ne preservar rascunho",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "r-watch": {
+          "x": 1300,
+          "y": 624,
+          "width": 280,
+          "height": 84,
+          "label": "Mostrar acompanhamento\ne oferecer salvar contato",
+          "parent": "loja",
+          "semantic": "task"
+        },
+        "r-retry": {
+          "x": 754,
+          "y": 824,
+          "width": 270,
+          "height": 82,
+          "label": "Nova tentativa\ndo mesmo envio",
+          "parent": "loja",
+          "semantic": "continuation"
+        },
+        "r-complete": {
+          "x": 1320,
+          "y": 824,
+          "width": 240,
+          "height": 82,
+          "label": "F01.1\nSolicitação criada",
+          "parent": "loja",
+          "semantic": "continuation"
+        },
+        "r-idempotency-rule": {
+          "x": 56,
+          "y": 1001,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "r-idempotency-kicker": {
+          "x": 72,
+          "y": 999,
+          "width": 774,
+          "height": 24,
+          "label": "CONTRATO PARA A ENGENHARIA",
+          "parent": "1",
+          "semantic": null
+        },
+        "r-idempotency-body": {
+          "x": 72,
+          "y": 1029,
+          "width": 774,
+          "height": 51,
+          "label": "A nova tentativa retorna ao processamento desta página. Reconhecer o mesmo envio para impedir duplicação; reenvio consciente é outra solicitação.",
+          "parent": "1",
+          "semantic": null
+        },
+        "r-limits-rule": {
+          "x": 920,
+          "y": 1001,
+          "width": 3,
+          "height": 65,
+          "label": "",
+          "parent": "1",
+          "semantic": null
+        },
+        "r-limits-kicker": {
+          "x": 936,
+          "y": 999,
+          "width": 768,
+          "height": 24,
+          "label": "SEM SUCESSO ANTECIPADO",
+          "parent": "1",
+          "semantic": null
+        },
+        "r-limits-body": {
+          "x": 936,
+          "y": 1029,
+          "width": 768,
+          "height": 51,
+          "label": "Bloquear clique repetido durante o envio. Salvar preferência é independente da criação. Loja pausada precisa estar disponível antes de tentar de novo.",
+          "parent": "1",
+          "semantic": null
+        }
+      },
+      "edges": [
+        {
+          "id": "r-e01",
+          "source": "r-from",
+          "target": "r-process",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "r-e02",
+          "source": "r-process",
+          "target": "r-result",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "r-e03",
+          "source": "r-result",
+          "target": "r-created",
+          "label": "Criação confirmada",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "r-e04",
+          "source": "r-result",
+          "target": "r-known-failure",
+          "label": "Falha conhecida / loja pausada",
+          "dashed": false,
+          "points": [
+            [
+              915,
+              580
+            ],
+            [
+              690,
+              580
+            ]
+          ]
+        },
+        {
+          "id": "r-e05",
+          "source": "r-result",
+          "target": "r-uncertain",
+          "label": "Sem resposta conclusiva",
+          "dashed": false,
+          "points": [
+            [
+              1005,
+              578
+            ],
+            [
+              1045,
+              578
+            ]
+          ]
+        },
+        {
+          "id": "r-e06",
+          "source": "r-created",
+          "target": "r-watch",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "r-e07",
+          "source": "r-watch",
+          "target": "r-complete",
+          "label": "",
+          "dashed": false,
+          "points": []
+        },
+        {
+          "id": "r-e08",
+          "source": "r-known-failure",
+          "target": "r-retry",
+          "label": "Quando disponível",
+          "dashed": false,
+          "points": [
+            [
+              690,
+              770
+            ],
+            [
+              821.5,
+              770
+            ]
+          ]
+        },
+        {
+          "id": "r-e09",
+          "source": "r-uncertain",
+          "target": "r-retry",
+          "label": "Tentar novamente",
+          "dashed": false,
+          "points": [
+            [
+              1045,
+              770
+            ],
+            [
+              956.5,
+              770
+            ]
+          ]
+        }
+      ],
+      "status": "para-revisao-do-padrao"
+    }
+  ]
+}

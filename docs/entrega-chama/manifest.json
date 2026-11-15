@@ -1,0 +1,190 @@
+{
+  "version": "0.3",
+  "notionRoot": "https://app.notion.com/p/419e735a39f6818ab6b1f74079c5b6de",
+  "notionRootId": "419e735a-39f6-818a-b6b1-f74079c5b6de",
+  "docsDataSource": "collection://419e735a-39f6-81fb-9384-000b68e00f73",
+  "paperFileId": "01M7FP0VWP1QVRYY52KR1T4E76",
+  "phase": "marco-02-produto-e-arquitetura",
+  "visualApproval": false,
+  "logoApproval": false,
+  "appCodeChanged": false,
+  "documents": {
+    "01-apresentacao": {
+      "id": "419e735a-39f6-8157-9381-dd8708648dbc",
+      "url": "https://app.notion.com/p/419e735a39f681579381dd8708648dbc?pvs=204",
+      "title": "Comece aqui"
+    },
+    "02-produto": {
+      "id": "419e735a-39f6-81d1-aa62-c4aeb9bb32cb",
+      "url": "https://app.notion.com/p/419e735a39f681d1aa62c4aeb9bb32cb?pvs=204",
+      "title": "Produto e escopo"
+    },
+    "03-referencias": {
+      "id": "419e735a-39f6-81d9-8914-f5834b0ef57a",
+      "url": "https://app.notion.com/p/419e735a39f681d98914f5834b0ef57a?pvs=204",
+      "title": "Referências e direção"
+    },
+    "04-arquitetura": {
+      "id": "419e735a-39f6-81f4-91e8-c4cfce394c34",
+      "url": "https://app.notion.com/p/419e735a39f681f491e8c4cfce394c34?pvs=204",
+      "title": "Arquitetura de informação"
+    },
+    "05-jornadas": {
+      "id": "419e735a-39f6-814c-91c3-f743e1dfcbcf",
+      "url": "https://app.notion.com/p/419e735a39f6814c91c3f743e1dfcbcf?pvs=204",
+      "title": "Jornadas e responsabilidades"
+    },
+    "06-fluxos": {
+      "id": "419e735a-39f6-81d4-a9d4-d1f9ba1e45d7",
+      "url": "https://app.notion.com/p/419e735a39f681d4a9d4d1f9ba1e45d7?pvs=204",
+      "title": "Fluxos e estados"
+    },
+    "07-decisoes": {
+      "id": "419e735a-39f6-817b-aca1-ec823f128376",
+      "url": "https://app.notion.com/p/419e735a39f6817baca1ec823f128376?pvs=204",
+      "title": "Decisões e backlog"
+    },
+    "08-marca": {
+      "id": "419e735a-39f6-813a-b740-ef6870a2a088",
+      "url": "https://app.notion.com/p/419e735a39f6813ab740ef6870a2a088?pvs=204",
+      "title": "Marca e conteúdo"
+    },
+    "09-design-system": {
+      "id": "419e735a-39f6-8120-97b0-df958a343489",
+      "url": "https://app.notion.com/p/419e735a39f6812097b0df958a343489?pvs=204",
+      "title": "Design system e componentes"
+    },
+    "10-experiencias": {
+      "id": "419e735a-39f6-81e4-b1dd-fda0f31ff843",
+      "url": "https://app.notion.com/p/419e735a39f681e4b1ddfda0f31ff843?pvs=204",
+      "title": "Experiências e estados dos apps"
+    },
+    "11-matrizes": {
+      "id": "419e735a-39f6-81fc-a535-d1b70d950fe3",
+      "url": "https://app.notion.com/p/419e735a39f681fca535d1b70d950fe3?pvs=204",
+      "title": "Matrizes e rastreabilidade"
+    },
+    "12-validacao": {
+      "id": "419e735a-39f6-8174-900f-ee2d8bb5466e",
+      "url": "https://app.notion.com/p/419e735a39f68174900fee2d8bb5466e?pvs=204",
+      "title": "Validação e evidências"
+    },
+    "13-handoff": {
+      "id": "419e735a-39f6-810d-963d-cb1d927eb63f",
+      "url": "https://app.notion.com/p/419e735a39f6810d963dcb1d927eb63f?pvs=204",
+      "title": "Handoff e versões"
+    },
+    "14-arquitetura-reuso": {
+      "id": "419e735a-39f6-8158-ba4d-da7f8dd18f7f",
+      "url": "https://app.notion.com/p/419e735a39f68158ba4dda7f8dd18f7f?pvs=204",
+      "title": "Arquitetura de referência e reaproveitamento"
+    }
+  },
+  "paperPages": {
+    "fluxos": {
+      "id": "p-2-0",
+      "name": "03 · Fluxos e estados",
+      "url": "https://app.paper.design/file/01M7FP0VWP1QVRYY52KR1T4E76/p-2-0"
+    },
+    "componentes": {
+      "id": "p-3-0",
+      "name": "07 · Design system / Formulário",
+      "url": "https://app.paper.design/file/01M7FP0VWP1QVRYY52KR1T4E76/p-3-0"
+    }
+  },
+  "artboards": {
+    "f01-solicitar": {
+      "id": "69-0",
+      "page": "fluxos",
+      "name": "F01 · Solicitar contato",
+      "sectionsDone": 4,
+      "captured": true
+    },
+    "ds-telefone-estados": {
+      "id": "A1-0",
+      "page": "componentes",
+      "name": "Field · Telefone / estados",
+      "sectionsDone": 2
+    }
+  },
+  "paperBlock": {
+    "kind": "weekly-mcp-limit",
+    "message": "Weekly MCP limit reached. It resets in 5 days.",
+    "paidUpgrade": false,
+    "source": "evidencias/paper-ds-telefone-estados-section-2.json",
+    "effect": "Remaining visuals staged as portable documentation; not synchronized to Paper"
+  },
+  "visualStatus": "A/B rejected; screens deferred by Gabriel",
+  "platforms": {
+    "store": "responsive desktop web",
+    "courier": "mobile PWA",
+    "admin": "responsive desktop web"
+  },
+  "componentBase": "existing shadcn/ui radix-nova",
+  "bbossReferenceCommit": "d208b409e2e729cee8ccb68b6e4c9d8c2bc9acd6",
+  "collections": {
+    "docs": "collection://419e735a-39f6-81fb-9384-000b68e00f73",
+    "criteria": "collection://419e735a-39f6-81af-b9e3-000b06705709",
+    "components": "collection://419e735a-39f6-81ff-8cae-000b90dc7025"
+  },
+  "counts": {
+    "chapters": 14,
+    "acceptanceCriteria": 16,
+    "componentContracts": 16,
+    "capturedReferenceSources": 12,
+    "productDiagrams": 9,
+    "productVisualsPrepared": 14,
+    "productFlowsDescribed": 9,
+    "pdfPresentationPages": 12,
+    "pdfNotebookPages": 57,
+    "pdfReferencePages": 6
+  },
+  "syncStatus": {
+    "paper": "historical; no synchronization planned for this milestone",
+    "notion": "Marco 02 publicado por assunto: imagens, PDFs, originais e matrizes vinculadas",
+    "screens": "deferred by user",
+    "brand": "parallel workstream"
+  },
+  "verification": "evidencias/verificacao-documental.json",
+  "deliverables": {
+    "presentation": "apresentacao-produto.pdf",
+    "notebook": "caderno-produto-arquitetura.pdf",
+    "references": "referencias-consultadas.pdf",
+    "portableNotebook": "caderno-produto-arquitetura.html",
+    "diagramMilestone": "diagramas-v04/chama-marco-01.pdf",
+    "diagramExpansion": "marco-02/README.md"
+  },
+  "diagramReview": {
+    "version": "0.4",
+    "status": "para-avaliacao-do-padrao",
+    "authoring": "draw.io",
+    "presentation": "Notion",
+    "root": "https://app.notion.com/p/419e735a39f68188bd05d495f783f47e",
+    "guide": "diagramas-v04/README.md",
+    "original": "diagramas-v04/originais/chama-marco-01.drawio",
+    "pdf": "diagramas-v04/chama-marco-01.pdf",
+    "package": "diagramas-v04/chama-marco-01.zip",
+    "examples": [
+      "V00",
+      "F01.1",
+      "F01.2",
+      "F01.3"
+    ],
+    "approved": true,
+    "expansionRequiresPatternReview": false,
+    "approvalScope": "Padrão dos exemplos V00/F01; arquivos v0.4 preservados como publicados"
+  },
+  "paperImportQueueStatus": "historical preparation, superseded by draw.io decision",
+  "diagramExpansion": {
+    "version": "0.5",
+    "status": "conteudo-para-revisao",
+    "root": "https://app.notion.com/p/419e735a39f68136b531c5fa661f63e3",
+    "guide": "marco-02/README.md",
+    "patternApproved": true,
+    "contentApproved": false,
+    "diagramPages": 18,
+    "categoryBooks": 6,
+    "finalPresentation": "deferred",
+    "functionalTests": "Não executada"
+  }
+}

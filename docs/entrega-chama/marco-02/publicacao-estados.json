@@ -1,0 +1,50 @@
+{
+  "category": "estados",
+  "files": {
+    "exports/s01-contato-apoio.png": {
+      "file_upload_id": "419e735a-39f6-81db-b7e6-00b22fa91b5f",
+      "filename": "s01-contato-apoio.png",
+      "content_type": "image/png",
+      "content_length": 209094,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81db-b7e6-00b22fa91b5f",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81db-b7e6-00b22fa91b5f\" />"
+    },
+    "exports/s02-disponibilidade.png": {
+      "file_upload_id": "419e735a-39f6-81ae-b695-00b25e953b7e",
+      "filename": "s02-disponibilidade.png",
+      "content_type": "image/png",
+      "content_length": 209336,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81ae-b695-00b25e953b7e",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81ae-b695-00b25e953b7e\" />"
+    },
+    "exports/s03-estados-consulta.png": {
+      "file_upload_id": "419e735a-39f6-819a-80b5-00b27f29bc16",
+      "filename": "s03-estados-consulta.png",
+      "content_type": "image/png",
+      "content_length": 196927,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-819a-80b5-00b27f29bc16",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-819a-80b5-00b27f29bc16\" />"
+    },
+    "pacotes/estados.pdf": {
+      "file_upload_id": "419e735a-39f6-812a-8f98-00b2ea17f8c4",
+      "filename": "estados.pdf",
+      "content_type": "application/pdf",
+      "content_length": 88079,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-812a-8f98-00b2ea17f8c4",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-812a-8f98-00b2ea17f8c4\" />"
+    },
+    "pacotes/estados.zip": {
+      "file_upload_id": "419e735a-39f6-81b2-a7a3-00b27029d2e5",
+      "filename": "estados.zip",
+      "content_type": "application/zip",
+      "content_length": 746439,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81b2-a7a3-00b27029d2e5",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-81b2-a7a3-00b27029d2e5\" />"
+    }
+  }
+}

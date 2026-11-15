@@ -1,0 +1,11 @@
+{
+  "tool": "get_screenshot",
+  "isError": false,
+  "content": [
+    {
+      "type": "image",
+      "path": "evidencias/f01-solicitar-final.jpg",
+      "mimeType": "image/jpeg"
+    }
+  ]
+}

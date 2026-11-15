@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="Chama documentation" version="29.0.0">
+  <diagram id="s02-disponibilidade" name="S02 · Disponibilidade da loja">
+    <mxGraphModel dx="1760" dy="1240" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1240" math="0" shadow="0" background="#FFFFFF" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="paper" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="0" y="0" width="1760" height="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="accent" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#BD4F2B;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="52" width="5" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="eyebrow" value="CHAMA  /  PRODUTO E SERVIÇO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#BD4F2B;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="76" y="49" width="650" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="revision" value="MARCO 02  ·  v0.5  ·  PARA REVISÃO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=right;verticalAlign=middle;fontSize=14;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="1150" y="49" width="554" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Disponível e pausada: efeitos da mudança" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=42;fontColor=#16303D;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="56" y="96" width="1648" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="S02 · pausa bloqueia novas criações; não modifica o ciclo dos contatos já registrados." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="58" y="164" width="1644" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="header-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#CDD9DE;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="220" width="1648" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="doc-code" value="S02  /  MARCO 02" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#536977;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="56" y="1158" width="680" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="15 NOV 2026  /  PADRÃO APROVADO  /  CONTEÚDO PARA REVISÃO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=right;verticalAlign=middle;fontSize=13;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="700" y="1158" width="1004" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#CDD9DE;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="1136" width="1648" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="context" value="NOTAÇÃO  /  Estados confirmados; ações canceladas ou falhas não produzem transição" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="58" y="238" width="1648" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="store" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#FAFCFD;strokeColor=#CDD9DE;">
+          <mxGeometry x="56" y="300" width="1648" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="store-title" value="DISPONIBILIDADE DA LOJA ESCOLHIDA" vertex="1" parent="store" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=17;fontColor=#16303D;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="20" y="16" width="1608" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="available" value="Disponível&#10;Pode solicitar novo contato" vertex="1" parent="store" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#ECF6F2;strokeColor=#176E63;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="254" y="160" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="paused" value="Pausada&#10;Novas solicitações bloqueadas" vertex="1" parent="store" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=1;arcSize=9;fillColor=#FFF7E8;strokeColor=#B7975E;strokeWidth=1.4;fontSize=19;fontColor=#16303D;fontStyle=0;align=center;verticalAlign=middle;spacing=14;">
+          <mxGeometry x="1064" y="160" width="350" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e01" value="Admin confirma pausa + registro bem-sucedido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="available" target="paused">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="485" y="412" />
+              <mxPoint x="1295" y="412" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e02" value="Admin confirma retomada + registro bem-sucedido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;endSize=7;strokeWidth=1.7;strokeColor=#647B87;fontSize=14;fontFamily=Arial;fontColor=#16303D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="paused" target="available">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="14" as="offset" />
+            <Array as="points">
+              <mxPoint x="1295" y="640" />
+              <mxPoint x="485" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="preserve-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#176E63;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="780" width="3" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="preserve-kicker" value="O QUE PERMANECE" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#176E63;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="72" y="778" width="774" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="preserve-body" value="Contatos anteriores, histórico e rascunho da loja. Outras lojas não mudam de disponibilidade." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="72" y="808" width="774" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="race-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#855A15;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="920" y="780" width="3" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="race-kicker" value="AÇÃO EM ANDAMENTO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#855A15;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="936" y="778" width="768" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="race-body" value="Formulário aberto não garante envio. Revalidar disponibilidade no registro e preservar dados se houver recusa." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="936" y="808" width="768" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="note-left-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#536977;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="56" y="1005" width="3" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="note-left-kicker" value="SEM TRANSIÇÃO" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#536977;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="72" y="1003" width="774" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note-left-body" value="Cancelar a confirmação ou receber falha mantém o estado anterior." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="72" y="1033" width="774" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="note-right-rule" value="" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;rounded=0;fillColor=#536977;strokeColor=none;strokeWidth=1;locked=1;connectable=0;">
+          <mxGeometry x="920" y="1005" width="3" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="note-right-kicker" value="REFERÊNCIA" vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#536977;fontStyle=1;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="936" y="1003" width="768" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note-right-body" value="F05 descreve escolha, confirmação e recuperação. Não há pausa automática por tempo ou quantidade." vertex="1" parent="1" style="fontFamily=Arial;html=0;whiteSpace=wrap;text;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#536977;fontStyle=0;spacing=0;overflow=hidden;connectable=0;">
+          <mxGeometry x="936" y="1033" width="768" height="51" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

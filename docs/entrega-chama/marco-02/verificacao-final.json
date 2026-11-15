@@ -1,0 +1,107 @@
+{
+  "scope": "Entrega documental Marco 02",
+  "editor": true,
+  "documental": true,
+  "packageHashesMatch": true,
+  "uploadedFilesMatchLocalLength": true,
+  "uploads": 30,
+  "notionPages": 22,
+  "relativeLinks": [
+    {
+      "source": "README.md",
+      "target": "pacotes/entregador.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/entregador.zip",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/operacao.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/operacao.zip",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/continuidade.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/continuidade.zip",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/estados.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/estados.zip",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/jornadas.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/jornadas.zip",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/arquitetura.pdf",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "pacotes/arquitetura.zip",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "matrizes.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "../diagramas-v04/README.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "verificacao-editor.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "verificacao-documental.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "verificacao-pacotes.json",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "notion-publicacao.json",
+      "exists": true
+    }
+  ],
+  "marco01PublishedFilesPreserved": true,
+  "appDiffAgainstHead": [],
+  "functionalTests": "Não executada",
+  "contentApproval": false,
+  "finalPresentation": "deferred",
+  "pass": true
+}

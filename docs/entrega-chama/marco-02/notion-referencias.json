@@ -1,0 +1,235 @@
+{
+  "version": "0.5",
+  "main": {
+    "id": "419e735a-39f6-8136-b531-c5fa661f63e3",
+    "url": "https://app.notion.com/p/419e735a39f68136b531c5fa661f63e3?pvs=204",
+    "properties": {
+      "title": "Marco 02 · Produto e arquitetura · v0.5"
+    }
+  },
+  "categories": [
+    {
+      "id": "419e735a-39f6-818a-a95d-d3ff821c67f9",
+      "url": "https://app.notion.com/p/419e735a39f6818aa95dd3ff821c67f9?pvs=204",
+      "properties": {
+        "title": "01 · Entregador"
+      }
+    },
+    {
+      "id": "419e735a-39f6-819b-bbd8-d3f304da36c1",
+      "url": "https://app.notion.com/p/419e735a39f6819bbbd8d3f304da36c1?pvs=204",
+      "properties": {
+        "title": "02 · Operação"
+      }
+    },
+    {
+      "id": "419e735a-39f6-814d-8523-e6d1fbdbe534",
+      "url": "https://app.notion.com/p/419e735a39f6814d8523e6d1fbdbe534?pvs=204",
+      "properties": {
+        "title": "03 · Entrada e continuidade"
+      }
+    },
+    {
+      "id": "419e735a-39f6-8103-b31f-e180d1a4ab82",
+      "url": "https://app.notion.com/p/419e735a39f68103b31fe180d1a4ab82?pvs=204",
+      "properties": {
+        "title": "04 · Estados e regras"
+      }
+    },
+    {
+      "id": "419e735a-39f6-81d1-b9dc-c15d59ca90c1",
+      "url": "https://app.notion.com/p/419e735a39f681d1b9dcc15d59ca90c1?pvs=204",
+      "properties": {
+        "title": "05 · Jornadas e blueprint"
+      }
+    },
+    {
+      "id": "419e735a-39f6-81e2-841c-f2dec947deba",
+      "url": "https://app.notion.com/p/419e735a39f681e2841cf2dec947deba?pvs=204",
+      "properties": {
+        "title": "06 · Arquitetura proposta"
+      }
+    }
+  ],
+  "subjects": [
+    {
+      "id": "419e735a-39f6-8116-815c-d718be998f9b",
+      "url": "https://app.notion.com/p/419e735a39f68116815cd718be998f9b?pvs=204",
+      "properties": {
+        "title": "F02 · Ler, retornar e confirmar"
+      },
+      "key": "F02",
+      "category": "entregador",
+      "diagrams": [
+        "f02-1-leitura-retorno",
+        "f02-2-confirmacao"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8107-afbc-f77f8e064ddc",
+      "url": "https://app.notion.com/p/419e735a39f68107afbcf77f8e064ddc?pvs=204",
+      "properties": {
+        "title": "F03 · Apoio e ciência opcional"
+      },
+      "key": "F03",
+      "category": "entregador",
+      "diagrams": [
+        "f03-apoio-ciencia"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-819e-968c-f15f535fda5a",
+      "url": "https://app.notion.com/p/419e735a39f6819e968cf15f535fda5a?pvs=204",
+      "properties": {
+        "title": "F04 · Localizar, inspecionar e voltar"
+      },
+      "key": "F04",
+      "category": "operacao",
+      "diagrams": [
+        "f04-1-busca-filtros",
+        "f04-2-detalhe-retorno"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8198-9aab-d54a1700c574",
+      "url": "https://app.notion.com/p/419e735a39f681989aabd54a1700c574?pvs=204",
+      "properties": {
+        "title": "F05 · Pausar ou retomar uma loja"
+      },
+      "key": "F05",
+      "category": "operacao",
+      "diagrams": [
+        "f05-disponibilidade"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8111-a289-f08661caed9f",
+      "url": "https://app.notion.com/p/419e735a39f68111a289f08661caed9f?pvs=204",
+      "properties": {
+        "title": "F00 · Entrada e identidade independente"
+      },
+      "key": "F00",
+      "category": "continuidade",
+      "diagrams": [
+        "f00-entrada-independente"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-81de-88ab-d53df9b6d0cc",
+      "url": "https://app.notion.com/p/419e735a39f681de88abd53df9b6d0cc?pvs=204",
+      "properties": {
+        "title": "F06 · Contato habitual por loja"
+      },
+      "key": "F06",
+      "category": "continuidade",
+      "diagrams": [
+        "f06-contato-habitual"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8188-8f35-c8d10a462fa1",
+      "url": "https://app.notion.com/p/419e735a39f681888f35c8d10a462fa1?pvs=204",
+      "properties": {
+        "title": "F07 · Aparência independente por app"
+      },
+      "key": "F07",
+      "category": "continuidade",
+      "diagrams": [
+        "f07-aparencia"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-81cb-b651-faac1b397efc",
+      "url": "https://app.notion.com/p/419e735a39f681cbb651faac1b397efc?pvs=204",
+      "properties": {
+        "title": "F08 · Conexão e sessão do cenário"
+      },
+      "key": "F08",
+      "category": "continuidade",
+      "diagrams": [
+        "f08-1-conexao-recuperacao",
+        "f08-2-mudanca-sessao"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8183-a321-ebd76657eb1a",
+      "url": "https://app.notion.com/p/419e735a39f68183a321ebd76657eb1a?pvs=204",
+      "properties": {
+        "title": "S01 · Atendimento e apoio"
+      },
+      "key": "S01",
+      "category": "estados",
+      "diagrams": [
+        "s01-contato-apoio"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8197-948b-d4a7008d2dac",
+      "url": "https://app.notion.com/p/419e735a39f68197948bd4a7008d2dac?pvs=204",
+      "properties": {
+        "title": "S02 · Disponibilidade da loja"
+      },
+      "key": "S02",
+      "category": "estados",
+      "diagrams": [
+        "s02-disponibilidade"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-81ba-90bf-e01a839245eb",
+      "url": "https://app.notion.com/p/419e735a39f681ba90bfe01a839245eb?pvs=204",
+      "properties": {
+        "title": "S03 · Atualização da consulta"
+      },
+      "key": "S03",
+      "category": "estados",
+      "diagrams": [
+        "s03-estados-consulta"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8174-8364-c2a8254cea2a",
+      "url": "https://app.notion.com/p/419e735a39f681748364c2a8254cea2a?pvs=204",
+      "properties": {
+        "title": "A01 · Navegação por público"
+      },
+      "key": "A01",
+      "category": "arquitetura",
+      "diagrams": [
+        "a01-navegacao"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-814a-a4f8-c9f8c8ba524b",
+      "url": "https://app.notion.com/p/419e735a39f6814aa4f8c9f8c8ba524b?pvs=204",
+      "properties": {
+        "title": "A02 · Separação dos apps e reaproveitamento"
+      },
+      "key": "A02",
+      "category": "arquitetura",
+      "diagrams": [
+        "a02-arquitetura-alvo"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8114-88ca-ec459ac33e95",
+      "url": "https://app.notion.com/p/419e735a39f6811488caec459ac33e95?pvs=204",
+      "properties": {
+        "title": "A03 · Sequência de confirmação"
+      },
+      "key": "A03",
+      "category": "arquitetura",
+      "diagrams": [
+        "a03-sequencia-confirmacao"
+      ]
+    }
+  ],
+  "pattern": {
+    "version": "0.4",
+    "approvedBy": "Gabriel",
+    "scope": "Padrão documental e exemplos V00/F01",
+    "evidence": "Perfeito ficou muito bom. Vamos continuar. Depois pensamos melhor como consolidar e fazer uma versão final de apresentação."
+  },
+  "contentApproval": false,
+  "finalPresentation": "deferred"
+}

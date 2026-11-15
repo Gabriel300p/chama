@@ -1,0 +1,110 @@
+{
+  "version": "0.4",
+  "status": "para-avaliacao-do-padrao",
+  "date": "2026-11-15",
+  "authoring": "draw.io",
+  "presentation": "Notion",
+  "pages": {
+    "main": "https://app.notion.com/p/419e735a39f68188bd05d495f783f47e",
+    "overview": "https://app.notion.com/p/419e735a39f6811ab3a7cb282c8ef4a7",
+    "f01": "https://app.notion.com/p/419e735a39f68190af10eef06cf8aa5f",
+    "references": "https://app.notion.com/p/419e735a39f68194aadbd4c99a74da50",
+    "scenarios": "https://app.notion.com/p/419e735a39f681dfa846df72b124902f"
+  },
+  "uploads": {
+    "v00": {
+      "file_upload_id": "419e735a-39f6-812b-9ef2-00b27a84d84b",
+      "filename": "v00-visao-do-servico.png",
+      "content_type": "image/png",
+      "content_length": 274173,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-812b-9ef2-00b27a84d84b",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-812b-9ef2-00b27a84d84b\" />"
+    },
+    "f011": {
+      "file_upload_id": "419e735a-39f6-81a9-93f9-00b2cb4d4d58",
+      "filename": "f01-1-percurso-principal.png",
+      "content_type": "image/png",
+      "content_length": 257203,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81a9-93f9-00b2cb4d4d58",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81a9-93f9-00b2cb4d4d58\" />"
+    },
+    "f012": {
+      "file_upload_id": "419e735a-39f6-81c4-9129-00b2dc0e4668",
+      "filename": "f01-2-validacao-duplicidade.png",
+      "content_type": "image/png",
+      "content_length": 300749,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81c4-9129-00b2dc0e4668",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81c4-9129-00b2dc0e4668\" />"
+    },
+    "f013": {
+      "file_upload_id": "419e735a-39f6-818a-8923-00b211a10d19",
+      "filename": "f01-3-resultado-recuperacao.png",
+      "content_type": "image/png",
+      "content_length": 277671,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-818a-8923-00b211a10d19",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-818a-8923-00b211a10d19\" />"
+    },
+    "f01pdf": {
+      "file_upload_id": "419e735a-39f6-817a-88f8-00b2917ecb36",
+      "filename": "f01-solicitar-contato.pdf",
+      "content_type": "application/pdf",
+      "content_length": 95283,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-817a-88f8-00b2917ecb36",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-817a-88f8-00b2917ecb36\" />"
+    },
+    "v00pdf": {
+      "file_upload_id": "419e735a-39f6-8111-9553-00b2fa6ac54f",
+      "filename": "v00-visao-do-servico.pdf",
+      "content_type": "application/pdf",
+      "content_length": 38451,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8111-9553-00b2fa6ac54f",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-8111-9553-00b2fa6ac54f\" />"
+    },
+    "zip": {
+      "file_upload_id": "419e735a-39f6-8164-bb79-00b2cf166315",
+      "filename": "chama-marco-01.zip",
+      "content_type": "application/zip",
+      "content_length": 1422851,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8164-bb79-00b2cf166315",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-8164-bb79-00b2cf166315\" />"
+    },
+    "pdf": {
+      "file_upload_id": "419e735a-39f6-8107-a8d3-00b298d9bd70",
+      "filename": "chama-marco-01.pdf",
+      "content_type": "application/pdf",
+      "content_length": 61953,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8107-a8d3-00b298d9bd70",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-8107-a8d3-00b298d9bd70\" />"
+    }
+  },
+  "mainReadback": {
+    "id": "419e735a-39f6-8188-bd05-d495f783f47e",
+    "title": "Marco 01 · Revisão dos diagramas · v0.4",
+    "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/419e735a39f68188bd05d495f783f47e as of 2026-11-15T15:53:49.561Z:\n<page url=\"https://app.notion.com/p/419e735a39f68188bd05d495f783f47e\">\n<ancestor-path>\n<parent-page url=\"https://app.notion.com/p/419e735a39f6818ab6b1f74079c5b6de\" title=\"Chama — Produto, design e handoff\"/>\n</ancestor-path>\n<properties>\n{\"title\":\"Marco 01 · Revisão dos diagramas · v0.4\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n<b>Para avaliação de Gabriel · v0.4 · 15/11/2026.</b>\n\n## O que este marco entrega\n\nDois exemplos para avaliar o novo padrão: visão geral do serviço e F01 detalhado em três páginas. A autoria passa a ser no [draw.io](http://draw.io); apresentação, consulta e comentários ficam no Notion. Não houve contratação ou alteração no aplicativo.\n\n## O que mudou\n\nResponsabilidades separadas em raias; decisões com saídas identificadas; notas fora do caminho das setas; detalhe dividido por assunto. Na visão geral, apoio e ciência são opcionais e não bloqueiam a confirmação da conversa pelo entregador.\n\n## Percorrer a entrega\n\n| Ordem | Material | O que consultar |\n| --- | --- | --- |\n| 01 | <mention url=\"https://app.notion.com/p/419e735a39f6811ab3a7cb282c8ef4a7\">01 · Visão do serviço</mention> | Responsáveis, caminho principal e apoio opcional |\n| 02 | <mention url=\"https://app.notion.com/p/419e735a39f68190af10eef06cf8aa5f\">02 · F01 — Solicitar contato</mention> | Três páginas com validação, duplicidade e recuperação |\n| 03 | <mention url=\"https://app.notion.com/p/419e735a39f68194aadbd4c99a74da50\">03 · Padrão e referências</mention> | Convenções, método e critérios de acabamento |\n| 04 | <mention url=\"https://app.notion.com/p/419e735a39f681dfa846df72b124902f\">04 · Cenários de revisão</mention> | Percursos e limites da verificação documental |\n\n## Como avaliar\n\n1. Percorra a visão geral e identifique quem solicita, retorna, acompanha e confirma.\n2. No F01, percorra o envio inédito e as alternativas de pausa, erro, duplicidade e resposta incerta.\n3. Comente usando o código da página e o texto do elemento. Avalie clareza, lógica e acabamento para apresentação ao cliente.\n\nA expansão dos demais diagramas depende da avaliação destes dois exemplos. As páginas de produto v0.3 continuam como especificação; os diagramas anteriores estão em revisão. Telas, design system visual e deploy continuam para suas etapas próprias.\n\n<mention url=\"https://app.notion.com/p/419e735a39f6818ab6b1f74079c5b6de\">Chama — Produto, design e handoff</mention>\n\n<page url=\"https://app.notion.com/p/419e735a39f6811ab3a7cb282c8ef4a7\">\n01 · Visão do serviço\n</page>\n\n<page url=\"https://app.notion.com/p/419e735a39f68190af10eef06cf8aa5f\">\n02 · F01 — Solicitar contato\n</page>\n\n<page url=\"https://app.notion.com/p/419e735a39f68194aadbd4c99a74da50\">\n03 · Padrão e referências\n</page>\n\n<page url=\"https://app.notion.com/p/419e735a39f681dfa846df72b124902f\">\n04 · Cenários de revisão\n</page>\n\n## Downloads da revisão v0.4\n\n<b>Caderno completo — quatro páginas, PDF vetorial:</b>\n\n<pdf source=\"notion-file-block://419e735a-39f6-8105-8e40-ea9ccd9e0938/5a941658-ba2a-4a79-93ab-5010b3e76cf6?space_id=0252317c-7334-40fe-a980-9ebdf6731534&name=chama-marco-01.pdf\" />\n\n<b>Pacote de entrega — originais editáveis e apresentação portátil:</b>\n\n<file source=\"notion-file-block://419e735a-39f6-8172-9dd4-f32d651e1dff/2fcaee43-4964-41d2-a5b3-83f59c09748b?space_id=0252317c-7334-40fe-a980-9ebdf6731534&name=chama-marco-01.zip\" />\n\nO ZIP contém um livro [draw.io](http://draw.io) com quatro abas, originais separados, SVGs editáveis, PNGs, PDFs, apresentação HTML e guias. A apresentação funciona sem servidor e tem navegação e ampliação; “Abrir no [draw.io](http://draw.io)” requer conexão. Para editar manualmente, abra [diagrams.net](https://app.diagrams.net/) e escolha Dispositivo → Abrir diagrama existente.\n\n## Verificação realizada\n\nOs quatro arquivos foram abertos e exportados no próprio editor [draw.io](http://draw.io). O livro completo foi reaberto, com preservação dos identificadores dos elementos. Conferidos os caminhos de conversa sem apoio/ciência, consulta de duplicidade sem criação e resposta incerta sem sucesso antecipado. A apresentação passou por navegação, ampliação e leitura em desktop/celular; o PDF tem quatro páginas e texto selecionável.\n\nIsso verifica a entrega documental. Não é teste funcional do aplicativo, conformidade BPMN, validação com usuários ou aprovação de Gabriel. O detalhamento de estados, arquitetura e demais fluxos pertence à expansão após avaliação destes exemplos.\n</content>\n</page>",
+    "url": "https://app.notion.com/p/419e735a39f68188bd05d495f783f47e?pvs=204",
+    "metadata": {
+      "type": "page"
+    },
+    "cover": null,
+    "icon": null,
+    "full_width": true,
+    "path": "Chama — Produto, design e handoff",
+    "verification": {
+      "state": "unverified"
+    },
+    "page_last_edited_at": "2026-11-15T15:53:49.561Z"
+  },
+  "limitations": [
+    "Padrão ainda não avaliado por Gabriel",
+    "F00 e F02–F08, estados, blueprint e arquitetura aguardam expansão após avaliação",
+    "Nenhuma implementação ou teste funcional dos apps"
+  ]
+}

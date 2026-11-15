@@ -1,0 +1,50 @@
+[
+  {
+    "category": "entregador",
+    "zipBytes": 837069,
+    "files": 17,
+    "valid": true,
+    "sha256": "5a44e4fd276a410af3b774866874d887e555c9a5c4f84c170cb681eff1ab1392",
+    "pdfSha256": "2c9b47d663050a8d5427929524b951a1d5d2bcc7a0fb92da13829c33bb4c2c80"
+  },
+  {
+    "category": "operacao",
+    "zipBytes": 840546,
+    "files": 17,
+    "valid": true,
+    "sha256": "2cd427a7d1197ecee6d933d770d34503c15768245103d549a987aece8f0de23f",
+    "pdfSha256": "1b7eb39169a35789347e29ce3df69256bcc4e9a3a0df642253c18ae41537e707"
+  },
+  {
+    "category": "continuidade",
+    "zipBytes": 1383016,
+    "files": 27,
+    "valid": true,
+    "sha256": "024502f1736677fdd23ca1c541971ff36721954acbabeb6ba87c807799a93527",
+    "pdfSha256": "a85b735570720052330d5f67208c2f6bbe14be90ff0881a8ba7fdeadc5c6a8c1"
+  },
+  {
+    "category": "estados",
+    "zipBytes": 746439,
+    "files": 18,
+    "valid": true,
+    "sha256": "df3c2ab7c095d752905e0a8c14c8ed50b9c51820bdd374e30039f63d9d4bf4d9",
+    "pdfSha256": "5e8ac3d21d753270bc0c4d88d54b03f29889af32c141f43879a95faa55b0dbe0"
+  },
+  {
+    "category": "jornadas",
+    "zipBytes": 328719,
+    "files": 8,
+    "valid": true,
+    "sha256": "c90d6b9ba4f42670abba44604a7ea26eb2c0eb87c3ef578f4772a8fbd2fc3b8f",
+    "pdfSha256": "a85e1f28000e68b6d7440ada32133f340c0fc1b7dfcb8ce1e6669f950442657b"
+  },
+  {
+    "category": "arquitetura",
+    "zipBytes": 846007,
+    "files": 18,
+    "valid": true,
+    "sha256": "564deffcc4e177b2d84599cd9ca888e8d8bfa671d25db580f977a3a6d47558ff",
+    "pdfSha256": "b477371db7e0cd3a0b17b8841285cb40314c58d4ba196f4b180c66b32cd469a8"
+  }
+]

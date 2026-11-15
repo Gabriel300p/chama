@@ -1,0 +1,58 @@
+{
+  "scope": "Integridade dos artefatos e relações do modelo; não valida o aplicativo ou substitui avaliação visual",
+  "diagrams": [
+    {
+      "key": "v00-visao-do-servico",
+      "uniqueIds": true,
+      "allEdgesAttached": true,
+      "decisionsLabeled": true,
+      "svgEmbeddedIdsMatch": true,
+      "nodesInsidePage": true
+    },
+    {
+      "key": "f01-1-percurso-principal",
+      "uniqueIds": true,
+      "allEdgesAttached": true,
+      "decisionsLabeled": true,
+      "svgEmbeddedIdsMatch": true,
+      "nodesInsidePage": true
+    },
+    {
+      "key": "f01-2-validacao-duplicidade",
+      "uniqueIds": true,
+      "allEdgesAttached": true,
+      "decisionsLabeled": true,
+      "svgEmbeddedIdsMatch": true,
+      "nodesInsidePage": true
+    },
+    {
+      "key": "f01-3-resultado-recuperacao",
+      "uniqueIds": true,
+      "allEdgesAttached": true,
+      "decisionsLabeled": true,
+      "svgEmbeddedIdsMatch": true,
+      "nodesInsidePage": true
+    }
+  ],
+  "structuralScenarios": {
+    "conversationWithoutAck": true,
+    "conversationWithoutSupport": true,
+    "ackCannotAttend": true,
+    "duplicateConsultHasNoCreation": true,
+    "consciousResendReachesSend": true,
+    "successRequiresCreatedPath": true,
+    "uncertainCannotShowSuccess": true
+  },
+  "roundTripPreservedAllCellIds": true,
+  "bookPages": 4,
+  "pass": true,
+  "visualInspection": {
+    "method": "Inspeção dos quatro PNGs e folha de contato; apresentação conferida em desktop e celular",
+    "adjustments": [
+      "Rótulos das raias horizontais",
+      "Observação removida do trajeto de conectores",
+      "Rótulo Após conversar acima da ligação"
+    ],
+    "approval": "Avaliação de Gabriel pendente; verificação não significa aprovação do cliente"
+  }
+}

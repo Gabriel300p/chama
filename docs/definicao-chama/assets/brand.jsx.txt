@@ -1,0 +1,131 @@
+(
+    <div style={{ backgroundColor: 'var(--color-background-light)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSize: '12px', fontSynthesis: 'none', gap: '32px', height: 'fit-content', lineHeight: '16px', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', padding: '64px', WebkitFontSmoothing: 'antialiased', width: '1440px' }}>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '16px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+          ENTREGA 01 / MARCA / PROPOSTA VISUAL
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '44px', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: '52px' }}>
+          Urbano, próximo e alto astral.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px', maxWidth: '1040px' }}>
+          Uma chama mínima, laranja e grafite. A marca aparece nos detalhes; cada experiência mantém o foco na tarefa.
+        </div>
+      </div>
+      <div style={{ alignItems: 'center', backgroundColor: 'var(--color-background-dark)', borderRadius: '20px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '40px', height: 'fit-content', justifyContent: 'space-between', padding: '48px', width: '100%' }}>
+        <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '24px', height: 'fit-content', width: '800px' }}>
+          <svg width="128" height="128" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: '0', display: 'inline-block' }}>
+            <path d="M35 4C38 17 24 21 24 31C24 36 27 39 30 41C29 32 36 28 40 23C42 31 52 36 52 45C52 56 43 62 32 62C18 62 9 54 9 43C9 26 28 19 35 4Z" fill="#FF6A2B" />
+          </svg>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-dark)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '108px', fontWeight: 800, letterSpacing: '-0.04em', lineHeight: '120px' }}>
+            Chama
+          </div>
+        </div>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', width: '280px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            UMA MARCA. TRÊS EXPERIÊNCIAS.
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '20px', lineHeight: '30px', whiteSpace: 'pre-wrap' }}>
+            Portal da loja<br />Entregador<br />Operação
+          </div>
+        </div>
+      </div>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '24px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '10px', height: 'fit-content', width: '310px' }}>
+          <div style={{ backgroundColor: '#FF6A2B', borderRadius: '12px', boxSizing: 'border-box', flexShrink: '0', height: '80px', width: '310px' }} />
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '26px' }}>
+            Laranja de marca
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px' }}>
+            #FF6A2B · Energia e ação
+          </div>
+        </div>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '10px', height: 'fit-content', width: '310px' }}>
+          <div style={{ backgroundColor: '#20242A', borderRadius: '12px', boxSizing: 'border-box', flexShrink: '0', height: '80px', width: '310px' }} />
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '26px' }}>
+            Grafite
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px' }}>
+            #20242A · Texto e assinatura
+          </div>
+        </div>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '10px', height: 'fit-content', width: '310px' }}>
+          <div style={{ backgroundColor: '#FAF9F6', borderColor: '#7B828C', borderRadius: '12px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', flexShrink: '0', height: '80px', width: '310px' }} />
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '26px' }}>
+            Neutro claro
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px' }}>
+            #FAF9F6 · Leitura e respiro
+          </div>
+        </div>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '10px', height: 'fit-content', width: '310px' }}>
+          <div style={{ backgroundColor: '#B83C12', borderRadius: '12px', boxSizing: 'border-box', flexShrink: '0', height: '80px', width: '310px' }} />
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '26px' }}>
+            Laranja para leitura
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px' }}>
+            #B83C12 · Ênfase em fundo claro
+          </div>
+        </div>
+      </div>
+      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '32px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '16px', height: 'fit-content', width: '640px' }}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" aria-labelledby="title desc" style={{ display: 'inline-block', flexShrink: 0 }}>
+            <rect x="25" y="48" width="550" height="235" rx="56" fill="#FFF0E6" />
+            <path d="M55 282H548" fill="#000000" stroke="#20242A" strokeWidth="3" strokeLinecap="round" />
+            <rect x="75" y="117" width="110" height="130" rx="10" fill="#FFFFFF" stroke="#20242A" strokeWidth="3" />
+            <path d="M66 118L86 85H172L194 118Z" fill="#FF6A2B" />
+            <path d="M87 87L81 117M112 87L110 117M140 87L142 117M165 87L175 117" fill="#000000" stroke="#FFFFFF" strokeWidth="7" />
+            <rect x="92" y="146" width="38" height="39" rx="4" fill="#FAF9F6" stroke="#20242A" strokeWidth="2" />
+            <rect x="144" y="146" width="26" height="101" rx="4" fill="#FFDDC7" />
+            <path d="M215 251L202 282M242 248L253 282" fill="#000000" stroke="#20242A" strokeWidth="13" strokeLinecap="round" />
+            <path d="M202 195Q223 178 244 195L249 249H199Z" fill="#FF6A2B" />
+            <path d="M206 200L186 220M241 200L266 183" fill="#000000" stroke="#AA6745" strokeWidth="11" strokeLinecap="round" />
+            <circle cx="224" cy="163" r="22" fill="#AA6745" />
+            <path d="M201 163Q194 132 225 135Q251 136 248 163L237 150L215 151L207 170Z" fill="#20242A" />
+            <rect x="263" y="167" width="14" height="24" rx="4" fill="#20242A" />
+            <path d="M377 249L364 282M404 249L416 282" fill="#000000" stroke="#20242A" strokeWidth="13" strokeLinecap="round" />
+            <rect x="367" y="191" width="49" height="62" rx="13" fill="#20242A" />
+            <path d="M371 201L349 180M410 201L435 221" fill="#000000" stroke="#D99D71" strokeWidth="11" strokeLinecap="round" />
+            <circle cx="391" cy="162" r="22" fill="#D99D71" />
+            <path d="M365 157Q364 128 392 130Q419 131 417 158Z" fill="#FF6A2B" />
+            <path d="M366 158H420" fill="#000000" stroke="#20242A" strokeWidth="3" strokeLinecap="round" />
+            <rect x="338" y="165" width="14" height="25" rx="4" fill="#20242A" />
+            <rect x="417" y="195" width="43" height="45" rx="8" fill="#FF6A2B" stroke="#20242A" strokeWidth="2" />
+            <path d="M244 62H316Q331 62 331 77V99Q331 114 316 114H282L262 128V114H244Q231 114 231 99V77Q231 62 244 62Z" fill="#FFFFFF" stroke="#20242A" strokeWidth="2" />
+            <path d="M252 82H309M252 96H292" fill="#000000" stroke="#20242A" strokeWidth="4" strokeLinecap="round" />
+            <path d="M367 66H425Q438 66 438 79V96Q438 109 425 109H406L392 121V109H367Q354 109 354 96V79Q354 66 367 66Z" fill="#FF6A2B" />
+            <path d="M373 87L383 96L403 78" fill="none" stroke="#20242A" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M490 280V216M477 231L490 215L504 231" fill="none" stroke="#20242A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', maxWidth: '640px', width: '640px' }}>
+            Estudo original de linguagem ilustrada. Pessoas e situações cotidianas, com a tarefa sempre em primeiro plano.
+          </div>
+        </div>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '20px', height: 'fit-content', width: '640px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            INFORMAL E EXPRESSIVO. INFORMAÇÃO PRECISA.
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '32px', fontWeight: 700, lineHeight: '40px', whiteSpace: 'pre-wrap' }}>
+            Pronto! Sua solicitação<br />foi registrada.
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px' }}>
+            Acompanhe o retorno por aqui.
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '26px', whiteSpace: 'pre-wrap' }}>
+            Ação principal: Solicitar contato<br />Confirmação: Você já conversou com a loja?<br />Acompanhamento: Operação avisada
+          </div>
+        </div>
+      </div>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '28px', fontWeight: 700, lineHeight: '36px' }}>
+          Presença nos detalhes. Clareza nas tarefas.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '26px', whiteSpace: 'pre-wrap' }}>
+          Manrope em marca e títulos. Inter em leitura e interface. Símbolo mínimo proposto: 24px; respiro: meia largura da chama.<br />Não esticar, girar ou sombrear a assinatura. Ações laranja usam texto grafite. Estados têm texto e ícone além da cor.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px' }}>
+          v0.1 · Execução visual em revisão. Chama é o produto; WeFind é a empresa fictícia responsável. Nenhuma aprovação final de marca é presumida.
+        </div>
+      </div>
+    </div>
+  )

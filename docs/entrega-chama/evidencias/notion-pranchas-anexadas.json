@@ -1,0 +1,52 @@
+[
+  {
+    "key": "ds-telefone-estados",
+    "file_upload_id": "419e735a-39f6-8154-b4d9-00b2fa310424",
+    "filename": "ds-telefone-estados.png",
+    "content_type": "image/png",
+    "content_length": 104394,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-8154-b4d9-00b2fa310424",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8154-b4d9-00b2fa310424\" />"
+  },
+  {
+    "key": "ds-telefone-handoff",
+    "file_upload_id": "419e735a-39f6-8158-bf91-00b278675860",
+    "filename": "ds-telefone-handoff.png",
+    "content_type": "image/png",
+    "content_length": 118265,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-8158-bf91-00b278675860",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8158-bf91-00b278675860\" />"
+  },
+  {
+    "key": "produto-blueprint",
+    "file_upload_id": "419e735a-39f6-818d-b246-00b2b943684f",
+    "filename": "produto-blueprint.png",
+    "content_type": "image/png",
+    "content_length": 108406,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-818d-b246-00b2b943684f",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-818d-b246-00b2b943684f\" />"
+  },
+  {
+    "key": "arquitetura-apps",
+    "file_upload_id": "419e735a-39f6-81eb-ae33-00b2f81271e8",
+    "filename": "arquitetura-apps.png",
+    "content_type": "image/png",
+    "content_length": 105742,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-81eb-ae33-00b2f81271e8",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81eb-ae33-00b2f81271e8\" />"
+  },
+  {
+    "key": "matriz-rastreabilidade",
+    "file_upload_id": "419e735a-39f6-81fb-9007-00b23ee4a9bb",
+    "filename": "matriz-rastreabilidade.png",
+    "content_type": "image/png",
+    "content_length": 103068,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-81fb-9007-00b23ee4a9bb",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81fb-9007-00b23ee4a9bb\" />"
+  }
+]

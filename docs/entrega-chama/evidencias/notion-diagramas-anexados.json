@@ -1,0 +1,82 @@
+[
+  {
+    "key": "f02-retornar",
+    "file_upload_id": "419e735a-39f6-81bd-aa8e-00b2d9866a22",
+    "filename": "f02-retornar.png",
+    "content_type": "image/png",
+    "content_length": 89082,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-81bd-aa8e-00b2d9866a22",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81bd-aa8e-00b2d9866a22\" />"
+  },
+  {
+    "key": "f03-apoio",
+    "file_upload_id": "419e735a-39f6-81e8-911a-00b2111c7eab",
+    "filename": "f03-apoio.png",
+    "content_type": "image/png",
+    "content_length": 86220,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-81e8-911a-00b2111c7eab",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81e8-911a-00b2111c7eab\" />"
+  },
+  {
+    "key": "f04-consultar",
+    "file_upload_id": "419e735a-39f6-818d-9128-00b2388767bc",
+    "filename": "f04-consultar.png",
+    "content_type": "image/png",
+    "content_length": 87752,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-818d-9128-00b2388767bc",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-818d-9128-00b2388767bc\" />"
+  },
+  {
+    "key": "f05-pausar",
+    "file_upload_id": "419e735a-39f6-81e1-87cc-00b26fc7e6df",
+    "filename": "f05-pausar.png",
+    "content_type": "image/png",
+    "content_length": 90027,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-81e1-87cc-00b26fc7e6df",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81e1-87cc-00b26fc7e6df\" />"
+  },
+  {
+    "key": "f06-contato",
+    "file_upload_id": "419e735a-39f6-8129-b714-00b2b18b7257",
+    "filename": "f06-contato.png",
+    "content_type": "image/png",
+    "content_length": 87888,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-8129-b714-00b2b18b7257",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8129-b714-00b2b18b7257\" />"
+  },
+  {
+    "key": "f07-aparencia",
+    "file_upload_id": "419e735a-39f6-8116-bfa2-00b2726f6269",
+    "filename": "f07-aparencia.png",
+    "content_type": "image/png",
+    "content_length": 91799,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-8116-bfa2-00b2726f6269",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8116-bfa2-00b2726f6269\" />"
+  },
+  {
+    "key": "f08-conexao",
+    "file_upload_id": "419e735a-39f6-81eb-9606-00b26f34777c",
+    "filename": "f08-conexao.png",
+    "content_type": "image/png",
+    "content_length": 96841,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-81eb-9606-00b26f34777c",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81eb-9606-00b26f34777c\" />"
+  },
+  {
+    "key": "estados-contato",
+    "file_upload_id": "419e735a-39f6-8156-a6c8-00b29b6fda64",
+    "filename": "estados-contato.png",
+    "content_type": "image/png",
+    "content_length": 107043,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-8156-a6c8-00b29b6fda64",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8156-a6c8-00b29b6fda64\" />"
+  }
+]

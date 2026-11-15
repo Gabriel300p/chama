@@ -1,0 +1,13 @@
+{
+  "tool": "update_styles",
+  "isError": false,
+  "content": [
+    {
+      "updates": [
+        {
+          "nodeId": "69-0"
+        }
+      ]
+    }
+  ]
+}

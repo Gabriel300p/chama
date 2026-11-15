@@ -1,0 +1,198 @@
+{
+  "scope": "Static definition materials; no application functionality tested",
+  "browser": "Google Chrome with Chromium sandbox",
+  "boards": [
+    {
+      "key": "f01-solicitar",
+      "height": 1020,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "ds-telefone-estados",
+      "height": 1119,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "ds-telefone-handoff",
+      "height": 1000,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "direcao-a-light",
+      "height": 1120,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "direcao-a-dark",
+      "height": 1120,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "direcao-b-light",
+      "height": 1120,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "direcao-b-dark",
+      "height": 1120,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "produto-visao",
+      "height": 1050,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "produto-blueprint",
+      "height": 960,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "arquitetura-apps",
+      "height": 980,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "matriz-rastreabilidade",
+      "height": 950,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "f02-retornar",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "f03-apoio",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "f04-consultar",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "f05-pausar",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "f06-contato",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "f07-aparencia",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "f08-conexao",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    },
+    {
+      "key": "estados-contato",
+      "height": 930,
+      "width": 1440,
+      "overflow": [],
+      "fonts": {
+        "Inter": true,
+        "Manrope": true
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

@@ -1,0 +1,366 @@
+{
+  "method": "sRGB relative luminance; solid token pairs, excludes gradients and functional accessibility",
+  "checks": [
+    {
+      "theme": "a-light",
+      "pair": [
+        "fg",
+        "bg"
+      ],
+      "ratio": 15.62,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "fg",
+        "surface"
+      ],
+      "ratio": 15.85,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "secondary",
+        "bg"
+      ],
+      "ratio": 6.09,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "secondary",
+        "surface"
+      ],
+      "ratio": 6.18,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "actionText",
+        "action"
+      ],
+      "ratio": 5.73,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "accent",
+        "soft"
+      ],
+      "ratio": 6.31,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "accent",
+        "bg"
+      ],
+      "ratio": 6.92,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "border",
+        "surface"
+      ],
+      "ratio": 3.21,
+      "minimum": 3,
+      "pass_": true
+    },
+    {
+      "theme": "a-light",
+      "pair": [
+        "border",
+        "bg"
+      ],
+      "ratio": 3.17,
+      "minimum": 3,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "fg",
+        "bg"
+      ],
+      "ratio": 17.48,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "fg",
+        "surface"
+      ],
+      "ratio": 15.26,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "secondary",
+        "bg"
+      ],
+      "ratio": 10.57,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "secondary",
+        "surface"
+      ],
+      "ratio": 9.23,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "actionText",
+        "action"
+      ],
+      "ratio": 7.06,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "accent",
+        "soft"
+      ],
+      "ratio": 7.81,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "accent",
+        "bg"
+      ],
+      "ratio": 10.04,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "border",
+        "surface"
+      ],
+      "ratio": 4.57,
+      "minimum": 3,
+      "pass_": true
+    },
+    {
+      "theme": "a-dark",
+      "pair": [
+        "border",
+        "bg"
+      ],
+      "ratio": 5.24,
+      "minimum": 3,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "fg",
+        "bg"
+      ],
+      "ratio": 15.45,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "fg",
+        "surface"
+      ],
+      "ratio": 16.47,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "secondary",
+        "bg"
+      ],
+      "ratio": 5.95,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "secondary",
+        "surface"
+      ],
+      "ratio": 6.35,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "actionText",
+        "action"
+      ],
+      "ratio": 6.38,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "accent",
+        "soft"
+      ],
+      "ratio": 5.99,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "accent",
+        "bg"
+      ],
+      "ratio": 6.25,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "border",
+        "surface"
+      ],
+      "ratio": 3.44,
+      "minimum": 3,
+      "pass_": true
+    },
+    {
+      "theme": "b-light",
+      "pair": [
+        "border",
+        "bg"
+      ],
+      "ratio": 3.23,
+      "minimum": 3,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "fg",
+        "bg"
+      ],
+      "ratio": 17.98,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "fg",
+        "surface"
+      ],
+      "ratio": 15.76,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "secondary",
+        "bg"
+      ],
+      "ratio": 10.77,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "secondary",
+        "surface"
+      ],
+      "ratio": 9.44,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "actionText",
+        "action"
+      ],
+      "ratio": 8.65,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "accent",
+        "soft"
+      ],
+      "ratio": 7.82,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "accent",
+        "bg"
+      ],
+      "ratio": 11.48,
+      "minimum": 4.5,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "border",
+        "surface"
+      ],
+      "ratio": 5.09,
+      "minimum": 3,
+      "pass_": true
+    },
+    {
+      "theme": "b-dark",
+      "pair": [
+        "border",
+        "bg"
+      ],
+      "ratio": 5.81,
+      "minimum": 3,
+      "pass_": true
+    }
+  ],
+  "pass": true
+}

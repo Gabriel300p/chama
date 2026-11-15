@@ -1,0 +1,42 @@
+[
+  {
+    "key": "direcao-a-light",
+    "file_upload_id": "419e735a-39f6-8172-8ae0-00b2ce58e927",
+    "filename": "direcao-a-light.png",
+    "content_type": "image/png",
+    "content_length": 223226,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-8172-8ae0-00b2ce58e927",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8172-8ae0-00b2ce58e927\" />"
+  },
+  {
+    "key": "direcao-a-dark",
+    "file_upload_id": "419e735a-39f6-813f-aeb7-00b2dbc734ca",
+    "filename": "direcao-a-dark.png",
+    "content_type": "image/png",
+    "content_length": 245548,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-813f-aeb7-00b2dbc734ca",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-813f-aeb7-00b2dbc734ca\" />"
+  },
+  {
+    "key": "direcao-b-light",
+    "file_upload_id": "419e735a-39f6-812b-905d-00b230b42fcc",
+    "filename": "direcao-b-light.png",
+    "content_type": "image/png",
+    "content_length": 258107,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-812b-905d-00b230b42fcc",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-812b-905d-00b230b42fcc\" />"
+  },
+  {
+    "key": "direcao-b-dark",
+    "file_upload_id": "419e735a-39f6-81a8-ac75-00b29cd9a139",
+    "filename": "direcao-b-dark.png",
+    "content_type": "image/png",
+    "content_length": 263672,
+    "status": "uploaded",
+    "markdown_source": "file-upload://419e735a-39f6-81a8-ac75-00b29cd9a139",
+    "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81a8-ac75-00b29cd9a139\" />"
+  }
+]

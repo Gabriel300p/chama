@@ -1,0 +1,512 @@
+{
+  "version": "0.5",
+  "status": "conteudo-para-revisao",
+  "patternApproved": true,
+  "main": {
+    "id": "419e735a-39f6-8136-b531-c5fa661f63e3",
+    "url": "https://app.notion.com/p/419e735a39f68136b531c5fa661f63e3?pvs=204",
+    "properties": {
+      "title": "Marco 02 · Produto e arquitetura · v0.5"
+    }
+  },
+  "categories": [
+    {
+      "id": "419e735a-39f6-818a-a95d-d3ff821c67f9",
+      "url": "https://app.notion.com/p/419e735a39f6818aa95dd3ff821c67f9?pvs=204",
+      "properties": {
+        "title": "01 · Entregador"
+      }
+    },
+    {
+      "id": "419e735a-39f6-819b-bbd8-d3f304da36c1",
+      "url": "https://app.notion.com/p/419e735a39f6819bbbd8d3f304da36c1?pvs=204",
+      "properties": {
+        "title": "02 · Operação"
+      }
+    },
+    {
+      "id": "419e735a-39f6-814d-8523-e6d1fbdbe534",
+      "url": "https://app.notion.com/p/419e735a39f6814d8523e6d1fbdbe534?pvs=204",
+      "properties": {
+        "title": "03 · Entrada e continuidade"
+      }
+    },
+    {
+      "id": "419e735a-39f6-8103-b31f-e180d1a4ab82",
+      "url": "https://app.notion.com/p/419e735a39f68103b31fe180d1a4ab82?pvs=204",
+      "properties": {
+        "title": "04 · Estados e regras"
+      }
+    },
+    {
+      "id": "419e735a-39f6-81d1-b9dc-c15d59ca90c1",
+      "url": "https://app.notion.com/p/419e735a39f681d1b9dcc15d59ca90c1?pvs=204",
+      "properties": {
+        "title": "05 · Jornadas e blueprint"
+      }
+    },
+    {
+      "id": "419e735a-39f6-81e2-841c-f2dec947deba",
+      "url": "https://app.notion.com/p/419e735a39f681e2841cf2dec947deba?pvs=204",
+      "properties": {
+        "title": "06 · Arquitetura proposta"
+      }
+    }
+  ],
+  "subjects": [
+    {
+      "id": "419e735a-39f6-8116-815c-d718be998f9b",
+      "url": "https://app.notion.com/p/419e735a39f68116815cd718be998f9b?pvs=204",
+      "properties": {
+        "title": "F02 · Ler, retornar e confirmar"
+      },
+      "key": "F02",
+      "category": "entregador",
+      "diagrams": [
+        "f02-1-leitura-retorno",
+        "f02-2-confirmacao"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8107-afbc-f77f8e064ddc",
+      "url": "https://app.notion.com/p/419e735a39f68107afbcf77f8e064ddc?pvs=204",
+      "properties": {
+        "title": "F03 · Apoio e ciência opcional"
+      },
+      "key": "F03",
+      "category": "entregador",
+      "diagrams": [
+        "f03-apoio-ciencia"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-819e-968c-f15f535fda5a",
+      "url": "https://app.notion.com/p/419e735a39f6819e968cf15f535fda5a?pvs=204",
+      "properties": {
+        "title": "F04 · Localizar, inspecionar e voltar"
+      },
+      "key": "F04",
+      "category": "operacao",
+      "diagrams": [
+        "f04-1-busca-filtros",
+        "f04-2-detalhe-retorno"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8198-9aab-d54a1700c574",
+      "url": "https://app.notion.com/p/419e735a39f681989aabd54a1700c574?pvs=204",
+      "properties": {
+        "title": "F05 · Pausar ou retomar uma loja"
+      },
+      "key": "F05",
+      "category": "operacao",
+      "diagrams": [
+        "f05-disponibilidade"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8111-a289-f08661caed9f",
+      "url": "https://app.notion.com/p/419e735a39f68111a289f08661caed9f?pvs=204",
+      "properties": {
+        "title": "F00 · Entrada e identidade independente"
+      },
+      "key": "F00",
+      "category": "continuidade",
+      "diagrams": [
+        "f00-entrada-independente"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-81de-88ab-d53df9b6d0cc",
+      "url": "https://app.notion.com/p/419e735a39f681de88abd53df9b6d0cc?pvs=204",
+      "properties": {
+        "title": "F06 · Contato habitual por loja"
+      },
+      "key": "F06",
+      "category": "continuidade",
+      "diagrams": [
+        "f06-contato-habitual"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8188-8f35-c8d10a462fa1",
+      "url": "https://app.notion.com/p/419e735a39f681888f35c8d10a462fa1?pvs=204",
+      "properties": {
+        "title": "F07 · Aparência independente por app"
+      },
+      "key": "F07",
+      "category": "continuidade",
+      "diagrams": [
+        "f07-aparencia"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-81cb-b651-faac1b397efc",
+      "url": "https://app.notion.com/p/419e735a39f681cbb651faac1b397efc?pvs=204",
+      "properties": {
+        "title": "F08 · Conexão e sessão do cenário"
+      },
+      "key": "F08",
+      "category": "continuidade",
+      "diagrams": [
+        "f08-1-conexao-recuperacao",
+        "f08-2-mudanca-sessao"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8183-a321-ebd76657eb1a",
+      "url": "https://app.notion.com/p/419e735a39f68183a321ebd76657eb1a?pvs=204",
+      "properties": {
+        "title": "S01 · Atendimento e apoio"
+      },
+      "key": "S01",
+      "category": "estados",
+      "diagrams": [
+        "s01-contato-apoio"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8197-948b-d4a7008d2dac",
+      "url": "https://app.notion.com/p/419e735a39f68197948bd4a7008d2dac?pvs=204",
+      "properties": {
+        "title": "S02 · Disponibilidade da loja"
+      },
+      "key": "S02",
+      "category": "estados",
+      "diagrams": [
+        "s02-disponibilidade"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-81ba-90bf-e01a839245eb",
+      "url": "https://app.notion.com/p/419e735a39f681ba90bfe01a839245eb?pvs=204",
+      "properties": {
+        "title": "S03 · Atualização da consulta"
+      },
+      "key": "S03",
+      "category": "estados",
+      "diagrams": [
+        "s03-estados-consulta"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8174-8364-c2a8254cea2a",
+      "url": "https://app.notion.com/p/419e735a39f681748364c2a8254cea2a?pvs=204",
+      "properties": {
+        "title": "A01 · Navegação por público"
+      },
+      "key": "A01",
+      "category": "arquitetura",
+      "diagrams": [
+        "a01-navegacao"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-814a-a4f8-c9f8c8ba524b",
+      "url": "https://app.notion.com/p/419e735a39f6814aa4f8c9f8c8ba524b?pvs=204",
+      "properties": {
+        "title": "A02 · Separação dos apps e reaproveitamento"
+      },
+      "key": "A02",
+      "category": "arquitetura",
+      "diagrams": [
+        "a02-arquitetura-alvo"
+      ]
+    },
+    {
+      "id": "419e735a-39f6-8114-88ca-ec459ac33e95",
+      "url": "https://app.notion.com/p/419e735a39f6811488caec459ac33e95?pvs=204",
+      "properties": {
+        "title": "A03 · Sequência de confirmação"
+      },
+      "key": "A03",
+      "category": "arquitetura",
+      "diagrams": [
+        "a03-sequencia-confirmacao"
+      ]
+    }
+  ],
+  "matrix": {
+    "id": "419e735a-39f6-8116-a0c7-d3d44048c2e1",
+    "url": "https://app.notion.com/p/419e735a39f68116a0c7d3d44048c2e1?pvs=204",
+    "properties": {
+      "title": "07 · Matrizes e rastreabilidade"
+    }
+  },
+  "uploads": {
+    "exports/f02-1-leitura-retorno.png": {
+      "file_upload_id": "419e735a-39f6-813b-80ee-00b2b0a66aaf",
+      "filename": "f02-1-leitura-retorno.png",
+      "content_type": "image/png",
+      "content_length": 222024,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-813b-80ee-00b2b0a66aaf",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-813b-80ee-00b2b0a66aaf\" />"
+    },
+    "exports/f02-2-confirmacao.png": {
+      "file_upload_id": "419e735a-39f6-81b3-aa59-00b2af5aca1f",
+      "filename": "f02-2-confirmacao.png",
+      "content_type": "image/png",
+      "content_length": 239585,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81b3-aa59-00b2af5aca1f",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81b3-aa59-00b2af5aca1f\" />"
+    },
+    "exports/f03-apoio-ciencia.png": {
+      "file_upload_id": "419e735a-39f6-812e-a9e8-00b2ab8af209",
+      "filename": "f03-apoio-ciencia.png",
+      "content_type": "image/png",
+      "content_length": 232233,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-812e-a9e8-00b2ab8af209",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-812e-a9e8-00b2ab8af209\" />"
+    },
+    "pacotes/entregador.pdf": {
+      "file_upload_id": "419e735a-39f6-81f5-a5d0-00b20a6988d3",
+      "filename": "entregador.pdf",
+      "content_type": "application/pdf",
+      "content_length": 90018,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81f5-a5d0-00b20a6988d3",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-81f5-a5d0-00b20a6988d3\" />"
+    },
+    "pacotes/entregador.zip": {
+      "file_upload_id": "419e735a-39f6-81e7-998a-00b26570ebdf",
+      "filename": "entregador.zip",
+      "content_type": "application/zip",
+      "content_length": 837069,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81e7-998a-00b26570ebdf",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-81e7-998a-00b26570ebdf\" />"
+    },
+    "exports/f04-1-busca-filtros.png": {
+      "file_upload_id": "419e735a-39f6-8114-8eb6-00b269b9f7b8",
+      "filename": "f04-1-busca-filtros.png",
+      "content_type": "image/png",
+      "content_length": 223403,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8114-8eb6-00b269b9f7b8",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8114-8eb6-00b269b9f7b8\" />"
+    },
+    "exports/f04-2-detalhe-retorno.png": {
+      "file_upload_id": "419e735a-39f6-8166-bc44-00b2d9200f02",
+      "filename": "f04-2-detalhe-retorno.png",
+      "content_type": "image/png",
+      "content_length": 229060,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8166-bc44-00b2d9200f02",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8166-bc44-00b2d9200f02\" />"
+    },
+    "exports/f05-disponibilidade.png": {
+      "file_upload_id": "419e735a-39f6-81ed-ac8e-00b23a19809e",
+      "filename": "f05-disponibilidade.png",
+      "content_type": "image/png",
+      "content_length": 248486,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81ed-ac8e-00b23a19809e",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81ed-ac8e-00b23a19809e\" />"
+    },
+    "pacotes/operacao.pdf": {
+      "file_upload_id": "419e735a-39f6-8140-8991-00b2c645f4c3",
+      "filename": "operacao.pdf",
+      "content_type": "application/pdf",
+      "content_length": 89433,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8140-8991-00b2c645f4c3",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-8140-8991-00b2c645f4c3\" />"
+    },
+    "pacotes/operacao.zip": {
+      "file_upload_id": "419e735a-39f6-81b3-ae24-00b202376bcd",
+      "filename": "operacao.zip",
+      "content_type": "application/zip",
+      "content_length": 840546,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81b3-ae24-00b202376bcd",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-81b3-ae24-00b202376bcd\" />"
+    },
+    "exports/f00-entrada-independente.png": {
+      "file_upload_id": "419e735a-39f6-811a-b06d-00b26757ef25",
+      "filename": "f00-entrada-independente.png",
+      "content_type": "image/png",
+      "content_length": 218866,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-811a-b06d-00b26757ef25",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-811a-b06d-00b26757ef25\" />"
+    },
+    "exports/f06-contato-habitual.png": {
+      "file_upload_id": "419e735a-39f6-8158-bd5c-00b22f915c61",
+      "filename": "f06-contato-habitual.png",
+      "content_type": "image/png",
+      "content_length": 245062,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8158-bd5c-00b22f915c61",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8158-bd5c-00b22f915c61\" />"
+    },
+    "exports/f07-aparencia.png": {
+      "file_upload_id": "419e735a-39f6-81e8-ab75-00b24e08cd24",
+      "filename": "f07-aparencia.png",
+      "content_type": "image/png",
+      "content_length": 226954,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81e8-ab75-00b24e08cd24",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81e8-ab75-00b24e08cd24\" />"
+    },
+    "exports/f08-1-conexao-recuperacao.png": {
+      "file_upload_id": "419e735a-39f6-8131-8dd9-00b21c771152",
+      "filename": "f08-1-conexao-recuperacao.png",
+      "content_type": "image/png",
+      "content_length": 232044,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8131-8dd9-00b21c771152",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8131-8dd9-00b21c771152\" />"
+    },
+    "exports/f08-2-mudanca-sessao.png": {
+      "file_upload_id": "419e735a-39f6-8153-923e-00b23cf13cc9",
+      "filename": "f08-2-mudanca-sessao.png",
+      "content_type": "image/png",
+      "content_length": 230012,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8153-923e-00b23cf13cc9",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8153-923e-00b23cf13cc9\" />"
+    },
+    "pacotes/continuidade.pdf": {
+      "file_upload_id": "419e735a-39f6-8128-8141-00b29c1a5a1c",
+      "filename": "continuidade.pdf",
+      "content_type": "application/pdf",
+      "content_length": 150099,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8128-8141-00b29c1a5a1c",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-8128-8141-00b29c1a5a1c\" />"
+    },
+    "pacotes/continuidade.zip": {
+      "file_upload_id": "419e735a-39f6-819f-b829-00b2425e6feb",
+      "filename": "continuidade.zip",
+      "content_type": "application/zip",
+      "content_length": 1383016,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-819f-b829-00b2425e6feb",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-819f-b829-00b2425e6feb\" />"
+    },
+    "exports/s01-contato-apoio.png": {
+      "file_upload_id": "419e735a-39f6-81db-b7e6-00b22fa91b5f",
+      "filename": "s01-contato-apoio.png",
+      "content_type": "image/png",
+      "content_length": 209094,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81db-b7e6-00b22fa91b5f",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81db-b7e6-00b22fa91b5f\" />"
+    },
+    "exports/s02-disponibilidade.png": {
+      "file_upload_id": "419e735a-39f6-81ae-b695-00b25e953b7e",
+      "filename": "s02-disponibilidade.png",
+      "content_type": "image/png",
+      "content_length": 209336,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81ae-b695-00b25e953b7e",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81ae-b695-00b25e953b7e\" />"
+    },
+    "exports/s03-estados-consulta.png": {
+      "file_upload_id": "419e735a-39f6-819a-80b5-00b27f29bc16",
+      "filename": "s03-estados-consulta.png",
+      "content_type": "image/png",
+      "content_length": 196927,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-819a-80b5-00b27f29bc16",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-819a-80b5-00b27f29bc16\" />"
+    },
+    "pacotes/estados.pdf": {
+      "file_upload_id": "419e735a-39f6-812a-8f98-00b2ea17f8c4",
+      "filename": "estados.pdf",
+      "content_type": "application/pdf",
+      "content_length": 88079,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-812a-8f98-00b2ea17f8c4",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-812a-8f98-00b2ea17f8c4\" />"
+    },
+    "pacotes/estados.zip": {
+      "file_upload_id": "419e735a-39f6-81b2-a7a3-00b27029d2e5",
+      "filename": "estados.zip",
+      "content_type": "application/zip",
+      "content_length": 746439,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81b2-a7a3-00b27029d2e5",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-81b2-a7a3-00b27029d2e5\" />"
+    },
+    "exports/b01-blueprint.png": {
+      "file_upload_id": "419e735a-39f6-8171-8e77-00b2e127c175",
+      "filename": "b01-blueprint.png",
+      "content_type": "image/png",
+      "content_length": 284489,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8171-8e77-00b2e127c175",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8171-8e77-00b2e127c175\" />"
+    },
+    "pacotes/jornadas.pdf": {
+      "file_upload_id": "419e735a-39f6-817f-9b7d-00b28ba83030",
+      "filename": "jornadas.pdf",
+      "content_type": "application/pdf",
+      "content_length": 27179,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-817f-9b7d-00b28ba83030",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-817f-9b7d-00b28ba83030\" />"
+    },
+    "pacotes/jornadas.zip": {
+      "file_upload_id": "419e735a-39f6-8181-8882-00b26bb90beb",
+      "filename": "jornadas.zip",
+      "content_type": "application/zip",
+      "content_length": 328719,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8181-8882-00b26bb90beb",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-8181-8882-00b26bb90beb\" />"
+    },
+    "exports/a01-navegacao.png": {
+      "file_upload_id": "419e735a-39f6-81f4-b307-00b2ce5c2922",
+      "filename": "a01-navegacao.png",
+      "content_type": "image/png",
+      "content_length": 228238,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81f4-b307-00b2ce5c2922",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81f4-b307-00b2ce5c2922\" />"
+    },
+    "exports/a02-arquitetura-alvo.png": {
+      "file_upload_id": "419e735a-39f6-81d7-a74f-00b29175067c",
+      "filename": "a02-arquitetura-alvo.png",
+      "content_type": "image/png",
+      "content_length": 257762,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81d7-a74f-00b29175067c",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81d7-a74f-00b29175067c\" />"
+    },
+    "exports/a03-sequencia-confirmacao.png": {
+      "file_upload_id": "419e735a-39f6-8125-9247-00b2d40749b3",
+      "filename": "a03-sequencia-confirmacao.png",
+      "content_type": "image/png",
+      "content_length": 207617,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8125-9247-00b2d40749b3",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8125-9247-00b2d40749b3\" />"
+    },
+    "pacotes/arquitetura.pdf": {
+      "file_upload_id": "419e735a-39f6-810b-af73-00b2c13e939c",
+      "filename": "arquitetura.pdf",
+      "content_type": "application/pdf",
+      "content_length": 98055,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-810b-af73-00b2c13e939c",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-810b-af73-00b2c13e939c\" />"
+    },
+    "pacotes/arquitetura.zip": {
+      "file_upload_id": "419e735a-39f6-812b-92fe-00b23ee02a68",
+      "filename": "arquitetura.zip",
+      "content_type": "application/zip",
+      "content_length": 846007,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-812b-92fe-00b23ee02a68",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-812b-92fe-00b23ee02a68\" />"
+    }
+  },
+  "sourcePattern": "../diagramas-v04",
+  "appCodeChanged": false,
+  "finalPresentation": "deferred",
+  "functionalTests": "Não executada"
+}

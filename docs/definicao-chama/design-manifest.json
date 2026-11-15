@@ -1,0 +1,50 @@
+{
+  "version": "0.1",
+  "status": "produzido-para-revisao-humana",
+  "tool": "Paper",
+  "fileId": "01M7FP0VWP1QVRYY52KR1T4E76",
+  "url": "https://app.paper.design/file/01M7FP0VWP1QVRYY52KR1T4E76/p-1-0",
+  "pageId": "p-1-0",
+  "pageName": "Entrega 01 · Produto e fundamentos",
+  "artboards": [
+    {
+      "id": "1-0",
+      "name": "Chama · Contexto e fluxos / v0.1",
+      "childCount": 6,
+      "width": 1440,
+      "height": 1195,
+      "worldX": -720,
+      "worldY": -450
+    },
+    {
+      "id": "1P-0",
+      "name": "Chama · Guia inicial de marca / v0.1",
+      "childCount": 5,
+      "width": 1440,
+      "height": 1274,
+      "worldX": -720,
+      "worldY": 825
+    },
+    {
+      "id": "40-0",
+      "name": "Chama · Fundamentos e temas / v0.1",
+      "childCount": 4,
+      "width": 1440,
+      "height": 1562,
+      "worldX": 800,
+      "worldY": 825
+    }
+  ],
+  "nodeCount": 175,
+  "tokenCount": 75,
+  "fontFamilies": [
+    "Inter",
+    "Manrope"
+  ],
+  "previousFigma": {
+    "url": "https://www.figma.com/design/0G5yyph7AKcV6z9oCW461b",
+    "status": "rascunho-substituido-nao-validado",
+    "reason": "Auto Layout incorreto e limite Starter impediram correção"
+  },
+  "codeChanged": false
+}

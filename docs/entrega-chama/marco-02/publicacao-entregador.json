@@ -1,0 +1,50 @@
+{
+  "category": "entregador",
+  "files": {
+    "exports/f02-1-leitura-retorno.png": {
+      "file_upload_id": "419e735a-39f6-813b-80ee-00b2b0a66aaf",
+      "filename": "f02-1-leitura-retorno.png",
+      "content_type": "image/png",
+      "content_length": 222024,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-813b-80ee-00b2b0a66aaf",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-813b-80ee-00b2b0a66aaf\" />"
+    },
+    "exports/f02-2-confirmacao.png": {
+      "file_upload_id": "419e735a-39f6-81b3-aa59-00b2af5aca1f",
+      "filename": "f02-2-confirmacao.png",
+      "content_type": "image/png",
+      "content_length": 239585,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81b3-aa59-00b2af5aca1f",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-81b3-aa59-00b2af5aca1f\" />"
+    },
+    "exports/f03-apoio-ciencia.png": {
+      "file_upload_id": "419e735a-39f6-812e-a9e8-00b2ab8af209",
+      "filename": "f03-apoio-ciencia.png",
+      "content_type": "image/png",
+      "content_length": 232233,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-812e-a9e8-00b2ab8af209",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-812e-a9e8-00b2ab8af209\" />"
+    },
+    "pacotes/entregador.pdf": {
+      "file_upload_id": "419e735a-39f6-81f5-a5d0-00b20a6988d3",
+      "filename": "entregador.pdf",
+      "content_type": "application/pdf",
+      "content_length": 90018,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81f5-a5d0-00b20a6988d3",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-81f5-a5d0-00b20a6988d3\" />"
+    },
+    "pacotes/entregador.zip": {
+      "file_upload_id": "419e735a-39f6-81e7-998a-00b26570ebdf",
+      "filename": "entregador.zip",
+      "content_type": "application/zip",
+      "content_length": 837069,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-81e7-998a-00b26570ebdf",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-81e7-998a-00b26570ebdf\" />"
+    }
+  }
+}

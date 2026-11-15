@@ -1,0 +1,103 @@
+{
+  "scope": "Definition exports only; no application tested",
+  "checks": [
+    {
+      "name": "caderno-produto-arquitetura",
+      "bodyOverflow": false,
+      "imagesBroken": 0,
+      "font": true,
+      "mobileBodyOverflow": false
+    },
+    {
+      "name": "apresentacao-produto",
+      "bodyOverflow": false,
+      "imagesBroken": 0,
+      "font": true,
+      "slides": [
+        {
+          "slide": 1,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 2,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 3,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 4,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 5,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 6,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 7,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 8,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 9,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 10,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 11,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "slide": 12,
+          "width": 1600,
+          "height": 900,
+          "overflow": false
+        }
+      ],
+      "presentationSlide": "02",
+      "exitPresentation": true
+    },
+    {
+      "name": "referencias-consultadas",
+      "bodyOverflow": false,
+      "imagesBroken": 0,
+      "font": true,
+      "mobileBodyOverflow": false
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

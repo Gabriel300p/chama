@@ -1,0 +1,32 @@
+{
+  "category": "jornadas",
+  "files": {
+    "exports/b01-blueprint.png": {
+      "file_upload_id": "419e735a-39f6-8171-8e77-00b2e127c175",
+      "filename": "b01-blueprint.png",
+      "content_type": "image/png",
+      "content_length": 284489,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8171-8e77-00b2e127c175",
+      "suggested_markdown": "<image source=\"file-upload://419e735a-39f6-8171-8e77-00b2e127c175\" />"
+    },
+    "pacotes/jornadas.pdf": {
+      "file_upload_id": "419e735a-39f6-817f-9b7d-00b28ba83030",
+      "filename": "jornadas.pdf",
+      "content_type": "application/pdf",
+      "content_length": 27179,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-817f-9b7d-00b28ba83030",
+      "suggested_markdown": "<pdf source=\"file-upload://419e735a-39f6-817f-9b7d-00b28ba83030\" />"
+    },
+    "pacotes/jornadas.zip": {
+      "file_upload_id": "419e735a-39f6-8181-8882-00b26bb90beb",
+      "filename": "jornadas.zip",
+      "content_type": "application/zip",
+      "content_length": 328719,
+      "status": "uploaded",
+      "markdown_source": "file-upload://419e735a-39f6-8181-8882-00b26bb90beb",
+      "suggested_markdown": "<file source=\"file-upload://419e735a-39f6-8181-8882-00b26bb90beb\" />"
+    }
+  }
+}

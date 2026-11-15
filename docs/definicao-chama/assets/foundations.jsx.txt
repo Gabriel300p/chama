@@ -1,0 +1,158 @@
+(
+    <div style={{ backgroundColor: 'var(--color-background-light)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSynthesis: 'none', gap: '32px', height: 'fit-content', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', padding: '64px', WebkitFontSmoothing: 'antialiased', width: '1440px' }}>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '16px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+          ENTREGA 01 / DESIGN SYSTEM / FUNDAÇÕES
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '40px', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: '48px', whiteSpace: 'pre-wrap' }}>
+          Uma linguagem comum.<br />Duas leituras em estudo.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px', width: '1080px' }}>
+          Primitivos e papéis semânticos separados. Comparar leitura e identidade antes de escolher um tema principal. Estes são espécimes, não telas do aplicativo.
+        </div>
+      </div>
+      <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '24px', height: 'fit-content', width: '100%' }}>
+        <div style={{ backgroundColor: 'var(--color-background-light)', borderColor: 'var(--color-border-control-light)', borderRadius: '20px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '24px', height: 'fit-content', padding: '32px', width: '644px' }}>
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '16px', height: 'fit-content', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              01 / CLARO
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '32px', fontWeight: 800, lineHeight: '40px', width: '100%' }}>
+              Contato com contexto.
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px', width: '100%' }}>
+              A mesma informação, a mesma hierarquia e os mesmos estados. Avaliar leitura, contraste e identidade.
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-surface-light)', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', padding: '24px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px', width: '100%' }}>
+              Loja da Esquina
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px', width: '100%' }}>
+              Referência PED-204 · Aguardando retorno
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px', width: '100%' }}>
+              Preciso confirmar uma informação sobre esta entrega.
+            </div>
+          </div>
+          <div style={{ alignItems: 'center', backgroundColor: 'var(--color-action-background-light)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', justifyContent: 'center', minHeight: '48px', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-action-text-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', fontWeight: 600, lineHeight: '24px' }}>
+              Solicitar contato
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-success-background-light)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-success-text-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', width: '100%' }}>
+              Conversa confirmada
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-attention-background-light)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-attention-text-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', width: '100%' }}>
+              Aguardando há mais de 15 min
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-error-background-light)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-error-text-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', width: '100%' }}>
+              Não foi possível registrar. Tente novamente.
+            </div>
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', height: 'fit-content', lineHeight: '24px', width: '100%' }}>
+            Ver detalhes do contato →
+          </div>
+        </div>
+        <div style={{ backgroundColor: 'var(--color-background-dark)', borderColor: 'var(--color-border-control-dark)', borderRadius: '20px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '24px', height: 'fit-content', padding: '32px', width: '644px' }}>
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '16px', height: 'fit-content', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-link-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              02 / ESCURO
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-dark)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '32px', fontWeight: 800, lineHeight: '40px', width: '100%' }}>
+              Contato com contexto.
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px', width: '100%' }}>
+              A mesma informação, a mesma hierarquia e os mesmos estados. Avaliar leitura, contraste e identidade.
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-surface-dark)', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', padding: '24px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-dark)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px', width: '100%' }}>
+              Loja da Esquina
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px', width: '100%' }}>
+              Referência PED-204 · Aguardando retorno
+            </div>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px', width: '100%' }}>
+              Preciso confirmar uma informação sobre esta entrega.
+            </div>
+          </div>
+          <div style={{ alignItems: 'center', backgroundColor: 'var(--color-action-background-dark)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', justifyContent: 'center', minHeight: '48px', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-action-text-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', fontWeight: 600, lineHeight: '24px' }}>
+              Solicitar contato
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-success-background-dark)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-success-text-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', width: '100%' }}>
+              Conversa confirmada
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-attention-background-dark)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-attention-text-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', width: '100%' }}>
+              Aguardando há mais de 15 min
+            </div>
+          </div>
+          <div style={{ backgroundColor: 'var(--color-error-background-dark)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: 'fit-content', padding: '16px', width: '100%' }}>
+            <div style={{ boxSizing: 'border-box', color: 'var(--color-error-text-dark)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', width: '100%' }}>
+              Não foi possível registrar. Tente novamente.
+            </div>
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-dark)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', height: 'fit-content', lineHeight: '24px', width: '100%' }}>
+            Ver detalhes do contato →
+          </div>
+        </div>
+      </div>
+      <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '48px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', width: '632px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            TIPOGRAFIA / PROPOSTA INICIAL
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '36px', fontWeight: 800, lineHeight: '44px' }}>
+            Título · 36/44
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '28px', fontWeight: 700, lineHeight: '36px' }}>
+            Seção · 28/36
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+            Subtítulo · 22/30
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+            Corpo · Inter 16/24
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            Apoio · Inter 14/20
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '12px', lineHeight: '18px' }}>
+            Metadado dispensável · Inter 12/18
+          </div>
+        </div>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '16px', height: 'fit-content', width: '632px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            RITMO / INTERAÇÃO
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '28px', fontWeight: 700, lineHeight: '36px' }}>
+            Espaço para compreender.
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '28px', whiteSpace: 'pre-wrap', width: '100%' }}>
+            Espaços: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64px<br />Raios: 8px nos controles · 12px nas superfícies · 20px no painel inferior<br />Controles: altura inicial de 48px<br />Área de acionamento: mínimo proposto de 44 × 44px<br />Movimento: 150–220ms, com alternativa reduzida
+          </div>
+        </div>
+      </div>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+          A clareza precisa sobreviver à interação.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '26px', whiteSpace: 'pre-wrap', width: '100%' }}>
+          Foco visível. Texto além da cor. Botão além do gesto. Rascunho e seleção preservados. Erro diferente de vazio.<br />Testes de teclado, leitores de tela, zoom e retorno do discador pertencem ao protótipo funcional.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '22px', width: '100%' }}>
+          v0.1 · Fundamentos para revisão, não biblioteca final. Um tema principal será escolhido. Os tokens e critérios estão relacionados ao pacote do repositório.
+        </div>
+      </div>
+    </div>
+  )

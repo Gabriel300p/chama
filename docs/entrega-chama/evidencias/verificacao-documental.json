@@ -1,0 +1,33 @@
+{
+  "version": "0.3",
+  "localLinksChecked": 37,
+  "missingLinks": [],
+  "validJsonFiles": 41,
+  "componentContracts": 16,
+  "sourceFilesChecked": 18,
+  "appTrackedFilesUnchanged": true,
+  "protectedDirectoriesUnchanged": true,
+  "pdfArtifacts": {
+    "apresentacao-produto.pdf": {
+      "bytes": 152408,
+      "pages": 12,
+      "sha256": "2c84cbefb262f2a95142404320976571b7c55518beafa8bce89c2e50b1d67b01",
+      "validPdf": true
+    },
+    "caderno-produto-arquitetura.pdf": {
+      "bytes": 1438514,
+      "pages": 57,
+      "sha256": "8ac330b6987a50d8173d8d636bd099591f2030a3fe8f21d5a1d2b86166cab1ed",
+      "validPdf": true
+    },
+    "referencias-consultadas.pdf": {
+      "bytes": 1654462,
+      "pages": 6,
+      "sha256": "9c3039ce15a492576a8cf155c81a34de1d2549ebc7e473a09733a9cdc40eb05a",
+      "validPdf": true
+    }
+  },
+  "browserExports": true,
+  "browserProductDiagrams": true,
+  "pass": true
+}

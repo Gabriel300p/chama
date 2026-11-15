@@ -1,0 +1,126 @@
+(
+    <div style={{ backgroundColor: '#FAF9F6', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSynthesis: 'none', gap: '32px', height: 'fit-content', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', padding: '64px', WebkitFontSmoothing: 'antialiased', width: '1440px' }}>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '20px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+          ENTREGA 01 / PRODUTO / PARA REVISÃO
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '44px', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: '52px', whiteSpace: 'pre-wrap' }}>
+          Uma solicitação.<br />Três experiências que se conectam.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px', maxWidth: '1080px' }}>
+          Chama organiza o pedido de contato entre loja e entregador. A operação acompanha o que aconteceu — sem expor o telefone pessoal do profissional.
+        </div>
+      </div>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: 'fit-content', width: '100%' }}>
+        <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '32px', height: 'fit-content', paddingBlock: '24px', width: '100%' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '24px', width: '164px' }}>
+            LOJA / WEB
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', flexShrink: '0', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '24px', fontWeight: 700, lineHeight: '32px', width: '368px' }}>
+            Pedir sem interromper a rotina
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px', width: '716px' }}>
+            Formulário único, confirmação verdadeira e acompanhamento. O telefone pessoal do entregador continua interno.
+          </div>
+        </div>
+        <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '32px', height: 'fit-content', paddingBlock: '24px', width: '100%' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '24px', width: '164px' }}>
+            ENTREGADOR / PWA
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', flexShrink: '0', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '24px', fontWeight: 700, lineHeight: '32px', width: '368px' }}>
+            Saber quem aguarda retorno
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px', width: '716px' }}>
+            Contato com maior espera em destaque, lista inferior e confirmação só depois de conversar com a loja.
+          </div>
+        </div>
+        <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '32px', height: 'fit-content', paddingBlock: '24px', width: '100%' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '24px', width: '164px' }}>
+            OPERAÇÃO / WEB
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', flexShrink: '0', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '24px', fontWeight: 700, lineHeight: '32px', width: '368px' }}>
+            Entender o agora e a sequência
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px', width: '716px' }}>
+            Resumo e lista juntos, atividade e detalhe. Apoio e pausa por loja com efeitos claros no acompanhamento.
+          </div>
+        </div>
+      </div>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '28px', fontWeight: 700, lineHeight: '36px' }}>
+          Da solicitação à conversa.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+          Um registro compartilhado conecta os três apps. Ler o aviso ou abrir o discador não confirma atendimento.
+        </div>
+      </div>
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '24px', height: 'fit-content', width: '100%' }}>
+        <div style={{ borderTopColor: 'var(--color-action-background-light)', borderTopStyle: 'solid', borderTopWidth: '3px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', paddingTop: '20px', width: '242px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            01 / LOJA
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+            Solicitar contato
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+            Referência livre, telefone de retorno e mensagem.
+          </div>
+        </div>
+        <div style={{ borderTopColor: 'var(--color-action-background-light)', borderTopStyle: 'solid', borderTopWidth: '3px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', paddingTop: '20px', width: '242px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            02 / SERVIÇO SIMULADO
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+            Registrar e avisar
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+            Contato pendente e aviso interno gerados juntos.
+          </div>
+        </div>
+        <div style={{ borderTopColor: 'var(--color-action-background-light)', borderTopStyle: 'solid', borderTopWidth: '3px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', paddingTop: '20px', width: '242px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            03 / ENTREGADOR
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+            Ler e retornar
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+            Contexto para conversar, com acesso ao discador.
+          </div>
+        </div>
+        <div style={{ borderTopColor: 'var(--color-action-background-light)', borderTopStyle: 'solid', borderTopWidth: '3px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', paddingTop: '20px', width: '242px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            04 / ENTREGADOR
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+            Confirmar conversa
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+            Somente a ação explícita marca como atendida.
+          </div>
+        </div>
+        <div style={{ borderTopColor: 'var(--color-action-background-light)', borderTopStyle: 'solid', borderTopWidth: '3px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', paddingTop: '20px', width: '242px' }}>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-link-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            05 / OPERAÇÃO
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+            Acompanhar
+          </div>
+          <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+            Mesmo registro, eventos e estado atualizados.
+          </div>
+        </div>
+      </div>
+      <div style={{ backgroundColor: 'var(--color-surface-light)', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '12px', height: 'fit-content', padding: '24px', width: '100%' }}>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-primary-light)', fontFamily: '"Manrope", system-ui, sans-serif', fontSize: '22px', fontWeight: 700, lineHeight: '30px' }}>
+          Não conseguiu conversar? A operação pode ajudar.
+        </div>
+        <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+          Entregador pede apoio → Admin registra ciência → loja vê “Operação avisada”. O contato continua pendente. O Admin não atende pelo entregador.
+        </div>
+      </div>
+      <div style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary-light)', flexShrink: '0', fontFamily: '"Inter", system-ui, sans-serif', fontSize: '14px', height: 'fit-content', lineHeight: '22px', whiteSpace: 'pre-wrap', width: '100%' }}>
+        v0.1 · 15 NOV 2026 · Uma loja por entregador. Serviço compartilhado em memória, sem banco e sem notificação real.<br />Hipóteses de experiência; sem pesquisa com usuários. Critérios E01–E14 e decisões pendentes no repositório.
+      </div>
+    </div>
+  )
