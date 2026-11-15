@@ -14,3 +14,30 @@ todos.json
 
 # Browser QA output (reviewed evidence is committed under docs/evidence).
 test-results/
+
+# Brand work area: renders, reviews, tooling (finals live in brand/final).
+brand/.work/
+
+# Nx local task cache
+.nx/
+
+# Local browser recordings and generated review output. Curated evidence lives in docs/evidence.
+/.playwright-cli/
+/output/
+
+# Python environments and caches used by design studies.
+**/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Third-party agent skills are installed locally; keep their provenance only.
+/.agents/skills/*
+!/.agents/skills/sources.json
+
+# Unselected design explorations remain available locally.
+/designs/
+/human/
+/brand/concepts/
+/brand/identity-v1/
+/brand/identity-v2/
+/brand/identity-v3/
