@@ -8,6 +8,7 @@ Seleção da **rodada 03** para continuar o desenho da marca Chama. A direção 
 - [Símbolo orgânico escuro](assets/flame-organic-black.svg), [branco](assets/flame-organic-white.svg) e [tinta do estudo B](assets/flame-organic-ink-b.svg).
 - [Prancha B](previews/round-03-board-b.png), [post](previews/round-03-post-b.png), [slide](previews/round-03-slide-b.png) e [avatar](previews/round-03-avatar-b.png), preservados como exemplos da rodada original.
 - Instrument Sans em [TTF](<fonts/InstrumentSans[wdth,wght].ttf>) e [WOFF2](fonts/font.woff2), com [licença OFL](fonts/OFL.txt).
+- Fontes editáveis das aplicações: [post](post-b.html), [slide](slide-b.html) e [avatar](avatar-b.html), com [estilos](directions.css) e fotografias conceituais locais. As fontes auxiliares preservam suas licenças em `fonts/`.
 
 Os vetores e renders preservam as cores **oliva** da rodada 03 para representar fielmente o estudo de origem; elas não são tokens aprovados. As fotografias presentes nas prévias são conceitos gerados por IA, não pessoas ou operações reais. O texto editorial das prévias também é provisório.
 

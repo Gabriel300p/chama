@@ -4,5 +4,6 @@ A direção escolhida para continuar é **B — Ritmo de bairro**, da rodada 03,
 
 - [Vetores, fonte licenciada e prévias da direção B](ritmo-de-bairro/README.md)
 - [Histórico das propostas que ficaram para trás](ritmo-de-bairro/historico.md)
+- [Briefing inicial](brief.md) e [referências visuais consultadas](../human/brand-references.md)
 
 As rodadas de estudo não selecionadas permanecem no ambiente local e estão fora dos commits. A pasta `final/` será usada apenas quando símbolo, paleta, mínimos e aplicações estiverem aprovados.
