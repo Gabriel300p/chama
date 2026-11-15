@@ -86,3 +86,8 @@ A base já suporta TypeScript/Tailwind/shadcn. O `components.json` original apon
 Troca de cores: 650 ms com curva cubic-bezier(0.23, 1, 0.32, 1), coordenada com o ícone de 700 ms. A classe temporária `docs-theme-changing` limita transições ao momento da alternância, incluindo cores de superfícies, texto, bordas e foco, e é removida após 750 ms. O carregamento inicial não anima e movimento reduzido elimina essas transições. Cliques repetidos reiniciam a janela e convergem à última escolha.
 
 Verificação no Tailscale: `tools/quality/docs-theme.mjs` passou com 20 auditorias Axe, persistência, sincronização, teclado, storage bloqueado, normal/reduced motion e comparação de cores intermediárias e finais. A animação dos traços também foi verificada; alternância rápida estabilizou corretamente. Typecheck, lint e build do docs passaram. [Relatório](../evidence/chama-docs-animated-theme/report.json) e [captura mobile](../evidence/chama-docs-animated-theme/animated-toggle-dark-mobile.png). Inspeção visual preservou a composição do portal e reduziu o controle ao ícone enviado. O bundle do portal passou de aproximadamente 115 kB para 155 kB gzip ao usar o runtime Motion nesta entrada; não houve novo serviço ou custo externo.
+
+
+## Evolução — central de produto
+
+A migração do essencial do Notion, definida com Gabriel, está em [Central de produto](portal-notion.md). Reúne case, capítulos, quatro diagramas exploráveis, fontes e downloads no app docs. O registro distingue o escopo desta evolução das evidências históricas da Foundation original.

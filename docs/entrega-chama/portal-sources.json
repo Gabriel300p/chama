@@ -1,0 +1,78 @@
+{
+  "baseCommit": "bbc2be9",
+  "sourcePolicy": "Notion preserved as historical source; canonical business decisions in regras.md; editorial maintenance in repository; no runtime Notion dependency.",
+  "sources": [
+    {
+      "id": "419e735a-39f6-81d1-aa62-c4aeb9bb32cb",
+      "title": "Produto e escopo",
+      "url": "https://app.notion.com/p/419e735a39f681d1aa62c4aeb9bb32cb?pvs=204",
+      "edited": "2026-11-15T15:07:17.161Z",
+      "verification": {
+        "state": "unverified"
+      },
+      "scope": "Source for editorial migration; review status preserved.",
+      "truncationReported": null,
+      "unknownBlockCountReported": null
+    },
+    {
+      "id": "419e735a-39f6-817b-aca1-ec823f128376",
+      "title": "Decisões e backlog",
+      "url": "https://app.notion.com/p/419e735a39f6817baca1ec823f128376?pvs=204",
+      "edited": "2026-11-15T16:56:10.137Z",
+      "verification": {
+        "state": "unverified"
+      },
+      "scope": "Source for editorial migration; review status preserved.",
+      "truncationReported": null,
+      "unknownBlockCountReported": null
+    },
+    {
+      "id": "419e735a39f68190af10eef06cf8aa5f",
+      "title": "02 · F01 — Solicitar contato",
+      "url": "https://app.notion.com/p/419e735a39f68190af10eef06cf8aa5f?pvs=204",
+      "edited": "2026-11-15T15:47:37.205Z",
+      "verification": {
+        "state": "unverified"
+      },
+      "scope": "Source for editorial migration; review status preserved.",
+      "truncationReported": null,
+      "unknownBlockCountReported": null
+    },
+    {
+      "id": "419e735a39f68116815cd718be998f9b",
+      "title": "F02 · Ler, retornar e confirmar",
+      "url": "https://app.notion.com/p/419e735a39f68116815cd718be998f9b?pvs=204",
+      "edited": "2026-11-15T16:50:56.887Z",
+      "verification": {
+        "state": "unverified"
+      },
+      "scope": "Source for editorial migration; review status preserved.",
+      "truncationReported": null,
+      "unknownBlockCountReported": null
+    },
+    {
+      "id": "419e735a39f6819e968cf15f535fda5a",
+      "title": "F04 · Localizar, inspecionar e voltar",
+      "url": "https://app.notion.com/p/419e735a39f6819e968cf15f535fda5a?pvs=204",
+      "edited": "2026-11-15T16:51:42.975Z",
+      "verification": {
+        "state": "unverified"
+      },
+      "scope": "Source for editorial migration; review status preserved.",
+      "truncationReported": null,
+      "unknownBlockCountReported": null
+    },
+    {
+      "id": "419e735a39f681d1b9dcc15d59ca90c1",
+      "title": "05 · Jornadas e blueprint",
+      "url": "https://app.notion.com/p/419e735a39f681d1b9dcc15d59ca90c1?pvs=204",
+      "edited": "2026-11-15T16:54:17.790Z",
+      "verification": {
+        "state": "unverified"
+      },
+      "scope": "Source for editorial migration; review status preserved.",
+      "truncationReported": null,
+      "unknownBlockCountReported": null
+    }
+  ]
+}

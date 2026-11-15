@@ -1,7 +1,8 @@
 import { Brand, Button } from "@chama/ui";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Navigation } from "../navigation";
+import { NavGroup } from "../NavGroup";
+import { Groups, Navigation, ReadingOrder } from "../navigation";
 import { ThemeSwitch } from "../ThemeSwitch";
 
 function Shell() {
@@ -9,14 +10,18 @@ function Shell() {
 	const [expanded, setExpanded] = useState(false);
 	const main = useRef<HTMLElement>(null);
 	const previous = useRef(path);
+	const current = Navigation.find((item) => item.path === path);
+	const position = ReadingOrder.findIndex((item) => item.path === path);
+	const before = ReadingOrder[position - 1];
+	const after = position >= 0 ? ReadingOrder[position + 1] : undefined;
 	useEffect(() => {
-		document.title = `${Navigation.find((item) => item.path === path)?.label ?? "Página não encontrada"} · Chama`;
+		document.title = `${current?.label ?? "Página não encontrada"} · Chama`;
 		if (previous.current !== path) {
 			main.current?.focus();
 			window.scrollTo(0, 0);
 			previous.current = path;
 		}
-	}, [path]);
+	}, [path, current?.label]);
 	return (
 		<div className="docs-shell">
 			<a className="skip-link" href="#content">
@@ -26,10 +31,11 @@ function Shell() {
 				<Link to="/" aria-label="Chama — início da documentação">
 					<Brand />
 				</Link>
-				<span>Design System & Product Case</span>
-				<span className="docs-version">Foundation v0.1</span>
+				<span>Produto, design e engenharia</span>
+				<span className="docs-version">Central do produto</span>
 				<ThemeSwitch />
 				<Button
+					type="button"
 					className="docs-menu"
 					variant="outline"
 					aria-expanded={expanded}
@@ -46,31 +52,63 @@ function Shell() {
 					aria-label="Documentação"
 					data-open={expanded}
 				>
-					{Navigation.map((item) => (
-						<div key={item.path}>
-							<p>{item.group}</p>
-							<Link
-								to={item.path}
-								aria-current={path === item.path ? "page" : undefined}
-								onClick={() => setExpanded(false)}
-							>
-								{item.label}
-							</Link>
-						</div>
+					<Link
+						className="docs-nav-home"
+						to="/"
+						aria-current={path === "/" ? "page" : undefined}
+						onClick={() => setExpanded(false)}
+					>
+						Visão geral do Chama
+					</Link>
+					{Groups.map((group) => (
+						<NavGroup
+							key={`${group}-${current?.group}`}
+							group={group}
+							path={path}
+							activeGroup={current?.group ?? ""}
+							onNavigate={() => setExpanded(false)}
+						/>
 					))}
 					<p className="docs-nav-note">
-						Código real.
+						Produto explicado.
 						<br />
 						Decisões rastreáveis.
 						<br />
-						Evolução incremental.
+						Componentes reais.
 					</p>
 				</nav>
 				<main id="content" tabIndex={-1} ref={main}>
+					{current && path !== "/" && (
+						<nav className="docs-breadcrumbs" aria-label="Localização">
+							<Link to="/">Chama</Link>
+							<span aria-hidden="true">/</span>
+							<span>{current.group}</span>
+							<span aria-hidden="true">/</span>
+							<span aria-current="page">{current.label}</span>
+						</nav>
+					)}
 					<Outlet />
+					{current && (
+						<nav className="docs-pagination" aria-label="Continuar leitura">
+							{before ? (
+								<Link to={before.path}>
+									<span>← Anterior</span>
+									<strong>{before.label}</strong>
+								</Link>
+							) : (
+								<span />
+							)}
+							{after && (
+								<Link to={after.path}>
+									<span>Próximo →</span>
+									<strong>{after.label}</strong>
+								</Link>
+							)}
+						</nav>
+					)}
 					<footer className="docs-footer">
 						Chama · WeFind / desafio WeFit
-						<span>Documentação da versão Nx · marca provisória</span>
+						<span>Case, padrões e implementação · documentação versionada</span>
 					</footer>
 				</main>
 			</div>

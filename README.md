@@ -46,6 +46,10 @@ npm run test:docs:e2e
 
 O teste de navegador usa o preview (4423) por padrão; para desenvolvimento: `CHAMA_QA_PORT_OFFSET=0 npm run test:docs:e2e`. Chrome requer execução com sandbox sob usuário sem privilégios. `CHAMA_CHROME` permite um launcher equivalente; `CHAMA_DOWNLOADS_DIR` permite informar uma pasta de downloads acessível ao processo do navegador.
 
+A central agora incorpora o essencial do Notion: case na entrada, capítulos de Produto, jornada e padrões com quatro diagramas exploráveis. A árvore lateral segue a direção Carbon; fontes, originais e PDFs ficam ligados ao conteúdo. A manutenção editorial passa ao repositório, com `regras.md` canônico. [Escopo, fontes e validação da migração](docs/entrega-chama/portal-notion.md).
+
+Verificar a central: `npm run test:docs:portal`; repetir no escuro: `CHAMA_PORTAL_THEME=dark npm run test:docs:portal`. O roteiro usa localhost:4423 por padrão; `CHAMA_DOCS_ORIGIN` permite o endereço HTTPS de preview.
+
 A documentação distingue a evolução Nx, ainda sem sincronização entre perfis, do piloto histórico integrado. [Entrega e evidências da Foundation](docs/entrega-chama/foundation-v01.md).
 
 ## Verificar e revisar

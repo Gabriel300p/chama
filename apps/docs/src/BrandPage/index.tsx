@@ -8,8 +8,8 @@ function BrandPage() {
 	return (
 		<DocPage
 			category="Brand"
-			title="Uma identidade em evolução"
-			description="Inventário do que está em uso e do estudo escolhido para continuar. A marca final ainda não está fechada."
+			title="Identidade e aplicações"
+			description="O kit C — Assinatura está finalizado. A interface atual e os estudos anteriores têm seus próprios contextos."
 			sections={[
 				{
 					id: "em-uso",
@@ -32,7 +32,7 @@ function BrandPage() {
 				},
 				{
 					id: "estudo",
-					title: "B — Ritmo de bairro",
+					title: "Histórico · B — Ritmo de bairro",
 					content: (
 						<>
 							<img
@@ -41,9 +41,10 @@ function BrandPage() {
 								alt="Estudo B: símbolo de chama orgânica e letreiro chama"
 							/>
 							<p>
-								A rodada 03 foi selecionada para continuar o desenho: Instrument
-								Sans 500 e chama orgânica. A paleta permanece aberta; o estudo
-								não foi aplicado aos apps.
+								A rodada 03 explorou Instrument Sans 500 e chama orgânica. O
+								estudo foi posteriormente reaberto e substituído pelo kit C —
+								Assinatura. Estes arquivos preservam o histórico; não são a
+								marca final.
 							</p>
 							<figure>
 								<img
@@ -64,15 +65,24 @@ function BrandPage() {
 					),
 				},
 				{
-					id: "pendencias",
-					title: "Antes de consolidar a marca",
+					id: "kit-atual",
+					title: "Kit final C — Assinatura",
 					content: (
-						<p>
-							Comparar cores com a mesma forma, ajustar detalhes ópticos e
-							testar o símbolo em 16 px. Favicon, tokens de marca e aplicações
-							finais dependem dessa etapa. A Foundation v0.1 não antecipa essa
-							aprovação.
-						</p>
+						<>
+							<p>
+								O kit v1.0 foi finalizado na frente de marca: chama vertical
+								orgânica, letreiro com dois “a” personalizados, laranja queimado
+								e teal. A aplicação nos apps permanece uma etapa separada.
+							</p>
+							<p>
+								Este portal mantém os componentes e tokens da interface atual; a
+								migração editorial não altera os vetores, as cores ou a
+								aprovação da marca.
+							</p>
+							<a href={`${SOURCE}brand/final/README.md`}>
+								Consultar o kit final, guia e aplicações ↗
+							</a>
+						</>
 					),
 				},
 			]}

@@ -1,0 +1,184 @@
+import { Link } from "@tanstack/react-router";
+import { DocPage } from "../DocPage";
+import { SourceNote } from "../SourceNote";
+
+function ProductPage() {
+	return (
+		<DocPage
+			category="Produto"
+			title="Contexto para quem precisa responder"
+			description="Uma solicitação curta conecta a ocorrência da loja ao retorno do entregador e ao acompanhamento da operação."
+			sections={[
+				{
+					id: "problema",
+					title: "Problema e oportunidade",
+					content: (
+						<>
+							<p>
+								No cenário last-mile da WeFind, lojas parceiras entram em
+								contato pelo telefone pessoal dos entregadores. O histórico fica
+								disperso e dados pessoais se expõem. Uma mensagem isolada também
+								perde referência, responsável e contexto.
+							</p>
+							<p>
+								A hipótese do Chama é reunir o pedido de retorno em um registro
+								compreensível: quem espera, o que precisa combinar e por qual
+								número pode receber a ligação. O produto apoia o contato; a
+								solução da entrega continua fora do aplicativo.
+							</p>
+						</>
+					),
+				},
+				{
+					id: "publicos",
+					title: "Públicos e tarefas",
+					content: (
+						<section
+							className="docs-table"
+							aria-label="Públicos e tarefas"
+							// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
+							tabIndex={0}
+						>
+							<table>
+								<thead>
+									<tr>
+										<th>Público</th>
+										<th>Tarefa principal</th>
+										<th>Contexto necessário</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<th>Loja / Solicitante</th>
+										<td>Pedir retorno e acompanhar.</td>
+										<td>
+											Referência, mensagem, telefone de retorno e situação.
+										</td>
+									</tr>
+									<tr>
+										<th>Entregador</th>
+										<td>
+											Encontrar quem espera, retornar e confirmar conversa.
+										</td>
+										<td>
+											Loja, referência, espera, mensagem e telefone da loja.
+										</td>
+									</tr>
+									<tr>
+										<th>Admin / Operação</th>
+										<td>Localizar pendência e entender a sequência.</td>
+										<td>Responsáveis, estado, eventos e maior espera.</td>
+									</tr>
+								</tbody>
+							</table>
+						</section>
+					),
+				},
+				{
+					id: "principios",
+					title: "Decisões que orientam a solução",
+					content: (
+						<ol className="docs-editorial-list">
+							<li>
+								<strong>Referência sem consulta externa</strong>
+								<p>
+									O código ajuda a conversar sobre a entrega. Sua existência em
+									outra base não condiciona o envio.
+								</p>
+							</li>
+							<li>
+								<strong>Destino já definido</strong>
+								<p>
+									A loja solicita diretamente ao entregador vinculado ao
+									cenário. Não precisa escolher alguém em uma lista
+									intermediária.
+								</p>
+							</li>
+							<li>
+								<strong>Atendimento declarado</strong>
+								<p>
+									Somente o Entregador confirma que conversou. Ler ou abrir o
+									discador não oferece essa evidência.
+								</p>
+							</li>
+							<li>
+								<strong>Responsabilidades separadas</strong>
+								<p>
+									Três experiências próprias, com os mesmos significados e um
+									registro que deve ser compartilhado.
+								</p>
+							</li>
+						</ol>
+					),
+				},
+				{
+					id: "escopo",
+					title: "Compromisso e fronteiras",
+					content: (
+						<>
+							<p>
+								O ciclo prioritário é solicitar → disponibilizar contexto →
+								retornar → confirmar → acompanhar. Apoio opcional e pausa por
+								loja complementam a evolução especificada, sem substituir esse
+								ciclo.
+							</p>
+							<p>
+								Loja e Admin são experiências web desktop responsivas.
+								Entregador é orientado ao celular; PWA é uma intenção
+								especificada, ainda sem instalação implementada na revisão Nx.
+							</p>
+							<p>
+								Não fazem parte deste recorte: mapa, rastreamento, catálogo de
+								pedidos, chat, push externo, banco operacional, autenticação de
+								produção ou cadastro avançado de participantes.
+							</p>
+							<p>
+								<Link to="/product/delivery">
+									Ver exatamente o que está implementado →
+								</Link>
+							</p>
+						</>
+					),
+				},
+				{
+					id: "avaliacao",
+					title: "Hipóteses a avaliar",
+					content: (
+						<>
+							<ul>
+								<li>
+									Uma pessoa da loja consegue enviar sem orientação e explicar o
+									resultado?
+								</li>
+								<li>
+									O Entregador identifica quem espera sem perder a leitura
+									quando chega outro contato?
+								</li>
+								<li>
+									Os públicos distinguem tentativa de ligação, conversa e
+									resolução da entrega?
+								</li>
+								<li>
+									A operação encontra o contato e reconstitui os fatos
+									registrados?
+								</li>
+							</ul>
+							<p>
+								Essas perguntas orientam avaliação futura. Não houve
+								entrevistas, métricas de impacto ou validação externa
+								inventadas. Atenção após 15 minutos é hipótese de demonstração,
+								não SLA validado.
+							</p>
+							<SourceNote
+								id="419e735a39f681d1aa62c4aeb9bb32cb"
+								label="Produto e escopo"
+								revision="Entrega 02 · v0.3, com decisões posteriores dos marcos"
+							/>
+						</>
+					),
+				},
+			]}
+		/>
+	);
+}
+export { ProductPage };

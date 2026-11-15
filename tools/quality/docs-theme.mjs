@@ -123,7 +123,11 @@ try {
 	).toBeVisible();
 	await page
 		.getByRole("navigation", { name: "Documentação", exact: true })
-		.getByRole("link", { name: "Fundamentos", exact: true })
+		.getByRole("button", { name: "Fundamentos", exact: true })
+		.click();
+	await page
+		.getByRole("navigation", { name: "Documentação", exact: true })
+		.getByRole("link", { name: "Fundamentos em uso", exact: true })
 		.click();
 	await expect(toggle).toHaveAttribute("aria-checked", "false");
 

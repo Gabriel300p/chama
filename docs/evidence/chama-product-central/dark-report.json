@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "theme": "dark",
+  "checkedAt": "2026-11-15T23:10:54.010Z",
+  "checks": [
+    "All 12 routes, direct loads, layout and Axe at 1440px",
+    "All 12 routes, direct loads, layout and Axe at 390px",
+    "6 steps, exceptions, keyboard, modal/focus, text alternative, PDF/ZIP hashes: /product/journey",
+    "6 steps, exceptions, keyboard, modal/focus, text alternative, PDF/ZIP hashes: /patterns/contact-request",
+    "6 steps, exceptions, keyboard, modal/focus, text alternative, PDF/ZIP hashes: /patterns/return-and-confirm",
+    "6 steps, exceptions, keyboard, modal/focus, text alternative, PDF/ZIP hashes: /patterns/admin-follow-up",
+    "Canonical rules/decisions, invariants, mobile tree navigation, history, focus, real Button and reading order"
+  ],
+  "audits": [
+    {
+      "name": "/-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-1440",
+      "violations": []
+    },
+    {
+      "name": "/rules-1440",
+      "violations": []
+    },
+    {
+      "name": "/brand-1440",
+      "violations": []
+    },
+    {
+      "name": "/foundations-1440",
+      "violations": []
+    },
+    {
+      "name": "/components/button-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-1440",
+      "violations": []
+    },
+    {
+      "name": "/-390",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-390",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-390",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-390",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-390",
+      "violations": []
+    },
+    {
+      "name": "/rules-390",
+      "violations": []
+    },
+    {
+      "name": "/brand-390",
+      "violations": []
+    },
+    {
+      "name": "/foundations-390",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-390",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-expanded",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-expanded",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-expanded",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-expanded",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

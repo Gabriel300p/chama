@@ -140,3 +140,21 @@ Entrega, verificações e evidências: [Foundation v0.1](docs/entrega-chama/foun
 ### Complemento — tema do portal
 
 A pedido de Gabriel, o portal passou a oferecer switch claro/escuro com preferência local do navegador. Os valores escuros são uma extensão de apresentação de `apps/docs`, não aprovação de tokens da marca ou implementação de tema nos três apps do produto. A limitação de tema registrada na entrega original da Foundation acima descreve aquela revisão anterior.
+
+
+## 10. Central de produto — migração editorial do Notion
+
+As decisões posteriores registradas no Notion são incorporadas sem alterar RN01–RN09. Origem: Decisões e backlog e Marco 02, v0.5, consultados na migração. O padrão de diagrama aprovado não representa aprovação automática de todos os comportamentos.
+
+| Referência | Decisão vigente | Consequência |
+| --- | --- | --- |
+| D33 | Draw.io para os originais dos diagramas; Notion para apresentação e comentários na entrega anterior. | Paper permanece histórico. Os arquivos portáveis por assunto preservam suas revisões; corrige a situação antiga de D21/D27. |
+| D34 | Padrão do Marco 01 aprovado e continuidade autorizada. | A expansão de fluxos, estados, jornadas, arquitetura e matrizes foi entregue para revisão; não equivale a requisitos aprovados ou implementação concluída. |
+| D35 | Consolidação e apresentação final foram adiadas naquele marco. | Esta migração não cria deck final nem retoma funcionalidades dos apps por consequência editorial. |
+| D36 | Gabriel escolheu central de produto no portal, com case na entrada, essencial conectado e manutenção futura no repositório. | O Notion é preservado como fonte histórica; sem sincronização automática. Carbon orienta árvore lateral e hierarquia. Diagramas web exploráveis mostram caminho principal e exceções sob demanda. |
+
+Regras de negócio continuam canônicas neste arquivo. A página de decisões do portal extrai seus trechos daqui. O conteúdo editorial fica versionado com o app docs; fontes e revisões são identificadas. A interpretação atual distingue piloto histórico, especificação de evolução e implementação Nx.
+
+**Atualização de marca:** o kit final C — Assinatura foi concluído na frente própria (commit bbc2be9). Isso supera a situação histórica do estudo B descrita na seção 9, mas não aplica o kit aos apps ou substitui os tokens atuais. O inventário do portal identifica esse estado sem alterar os assets.
+
+O portal continua disponível em preview privado via Tailscale, conforme solicitação posterior de Gabriel. Isso não conclui hospedagem/integração do MVP. Registro desta entrega: [Central de produto](docs/entrega-chama/portal-notion.md).

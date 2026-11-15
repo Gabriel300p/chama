@@ -2,30 +2,55 @@ import {
 	createRootRoute,
 	createRoute,
 	createRouter,
+	lazyRouteComponent,
 	RouterProvider,
 } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrandPage } from "./BrandPage";
 import { ButtonPage } from "./ButtonPage";
-import { ContactPattern } from "./ContactPattern";
+import { DecisionsPage } from "./DecisionsPage";
 import { FoundationPage } from "./FoundationPage";
 import { NotFound } from "./NotFound";
 import { Overview } from "./Overview";
+import { ProductPage } from "./ProductPage";
 import { RulesPage } from "./RulesPage";
 import { Shell } from "./Shell";
 import "@chama/ui/styles.css";
 import "./styles.css";
+const JourneyPage = lazyRouteComponent(
+	() => import("./JourneyPage"),
+	"JourneyPage",
+);
+const RequestPage = lazyRouteComponent(
+	() => import("./RequestPage"),
+	"RequestPage",
+);
+const ReturnPage = lazyRouteComponent(
+	() => import("./ReturnPage"),
+	"ReturnPage",
+);
+const AdminPage = lazyRouteComponent(() => import("./AdminPage"), "AdminPage");
+const DeliveryPage = lazyRouteComponent(
+	() => import("./DeliveryPage"),
+	"DeliveryPage",
+);
+const BrandPage = lazyRouteComponent(() => import("./BrandPage"), "BrandPage");
 const rootRoute = createRootRoute({
 	component: Shell,
 	notFoundComponent: NotFound,
 });
 const Pages = [
+	{ path: "/product/overview", component: ProductPage },
+	{ path: "/product/journey", component: JourneyPage },
+	{ path: "/product/decisions", component: DecisionsPage },
+	{ path: "/product/delivery", component: DeliveryPage },
+	{ path: "/patterns/return-and-confirm", component: ReturnPage },
+	{ path: "/patterns/admin-follow-up", component: AdminPage },
 	{ path: "/", component: Overview },
 	{ path: "/brand", component: BrandPage },
 	{ path: "/foundations", component: FoundationPage },
 	{ path: "/components/button", component: ButtonPage },
-	{ path: "/patterns/contact-request", component: ContactPattern },
+	{ path: "/patterns/contact-request", component: RequestPage },
 	{ path: "/rules", component: RulesPage },
 ];
 const router = createRouter({

@@ -88,6 +88,10 @@ try {
 	).toHaveAttribute("aria-expanded", "true");
 	await page
 		.getByRole("navigation", { name: "Documentação", exact: true })
+		.getByRole("button", { name: "Componentes", exact: true })
+		.click();
+	await page
+		.getByRole("navigation", { name: "Documentação", exact: true })
 		.getByRole("link", { name: "Button", exact: true })
 		.click();
 	await expect(page.locator("h1")).toHaveText("Button");

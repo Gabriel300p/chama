@@ -1,8 +1,14 @@
 import type { DocPageProps } from "./types";
 
-function DocPage({ category, title, description, sections }: DocPageProps) {
+function DocPage({
+	category,
+	title,
+	description,
+	sections,
+	wide = false,
+}: DocPageProps) {
 	return (
-		<div className="docs-page">
+		<div className="docs-page" data-wide={wide}>
 			<article>
 				<header className="docs-heading">
 					<p className="docs-eyebrow">{category}</p>

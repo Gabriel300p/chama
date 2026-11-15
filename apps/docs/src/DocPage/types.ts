@@ -6,6 +6,7 @@ interface DocSection {
 	content: ReactNode;
 }
 interface DocPageProps {
+	wide?: boolean;
 	category: string;
 	title: string;
 	description: string;
