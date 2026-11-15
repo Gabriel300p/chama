@@ -11,5 +11,6 @@ Este registro preserva o motivo da seleção atual sem publicar todas as explora
 | Rodada 05, B com laranja vivo/grafite | Ajuste de cor posterior à rodada 04. A escolha atual retorna à B da rodada 03 sem adotar esta paleta. | Arquivada como alternativa de cor, sem aprovação. |
 | Identidade v2, Volta e Encontro | As duas propostas foram rejeitadas na revisão anterior. | Descartadas. |
 | Identidade v3, chama fechada com C vazado | Rejeitada por Gabriel nesta revisão; não será usada como base. | Descartada. |
+| Rodada 06, chama redesenhada e tipografia expressiva | Gabriel escolheu **C — Assinatura**: “Gostei da C.”. Chama vertical, letra sem serifa expressiva e dois “a” próprios; laranja/teal em cores chapadas. | Selecionada; [kit v1.0](../final/README.md) e [comparação preservada](../propostas-06/README.md). |
 
-Nenhuma dessas decisões equivale à aprovação de um logo final ou à integração da marca nos apps. A próxima revisão deve tratar cor, equilíbrio óptico, tamanho mínimo e aplicações sobre a direção B escolhida.
+A identidade escolhida foi fechada no kit v1.0 da direção C. A direção B foi preservada como ponto de partida histórico. A aplicação nos apps não faz parte deste fechamento.

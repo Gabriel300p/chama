@@ -1,5 +1,7 @@
 # B — Ritmo de bairro
 
+**Registro histórico:** símbolo e tipografia foram reabertos no briefing da [rodada 06](../propostas-06/README.md), com laranja e teal. Gabriel escolheu C — Assinatura; o [kit v1.0](../final/README.md) é a direção final. Os arquivos abaixo preservam o estudo original.
+
 Seleção da **rodada 03** para continuar o desenho da marca Chama. A direção usa Instrument Sans 500 no letreiro e a chama orgânica, com ritmo mais espaçado e formas contidas. Esta escolha define a base de forma e tipografia; **a paleta não foi fechada**.
 
 ## Arquivos selecionados

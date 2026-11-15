@@ -1,0 +1,55 @@
+{
+  "method": "WCAG relative luminance, sRGB",
+  "palette": {
+    "laranja": "#EA580C",
+    "teal": "#134E4A",
+    "salvia": "#A7C4B5",
+    "creme": "#FEF3C7",
+    "slate": "#334155",
+    "navy": "#0F172A"
+  },
+  "pairs": [
+    {
+      "text": "navy",
+      "background": "laranja",
+      "contrast": 5.02,
+      "normal_text_AA": true
+    },
+    {
+      "text": "navy",
+      "background": "creme",
+      "contrast": 16.03,
+      "normal_text_AA": true
+    },
+    {
+      "text": "teal",
+      "background": "creme",
+      "contrast": 8.51,
+      "normal_text_AA": true
+    },
+    {
+      "text": "slate",
+      "background": "creme",
+      "contrast": 9.3,
+      "normal_text_AA": true
+    },
+    {
+      "text": "teal",
+      "background": "salvia",
+      "contrast": 5.06,
+      "normal_text_AA": true
+    }
+  ],
+  "excluded_for_small_text": [
+    {
+      "text": "#FFFFFF",
+      "background": "#EA580C",
+      "contrast": 3.56
+    },
+    {
+      "text": "#134E4A",
+      "background": "#EA580C",
+      "contrast": 2.66
+    }
+  ]
+}

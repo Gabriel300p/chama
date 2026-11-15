@@ -17,4 +17,12 @@ Resposta de toque 120ms; mudanças de estado 180–220ms ease-out; painel Vaul 3
 Texto e placeholders ≥4.5:1; áreas de toque ≥44px; teclado e foco preservados; ações não cobertas pelo painel em 360×740 no cenário padrão. Mensagens longas continuam completas e roláveis.
 
 ## Origem
-B-Boss: composição de componentes, shell, primitives e padrões de redução de movimento. Origens das skills em .agents/skills/sources.json. A interface Nx mantém uma identidade provisória; a direção de marca escolhida para continuar é B — Ritmo de bairro, com cor em aberto, documentada em brand/ritmo-de-bairro/README.md.
+B-Boss: composição de componentes, shell, primitives e padrões de redução de movimento. Origens das skills em .agents/skills/sources.json. Os tokens e a tipografia acima descrevem a interface Nx atual, que mantém sua identidade provisória. A marca final escolhida é C — Assinatura, documentada em brand/final/README.md. Esta revisão entrega somente o kit; sua implementação nos apps será uma etapa separada.
+
+## Marca final · direção C
+
+Gabriel escolheu a proposta C da rodada 06 com “Gostei da C.”. A assinatura é “chama” em caixa baixa, com chama orgânica vertical e dois “a” desenhados para o letreiro. Usar os vetores de brand/final/logos/svg, sem reconstruir o logo digitando a fonte.
+
+Paleta: laranja #EA580C principal, teal #134E4A de apoio, sálvia #A7C4B5, creme #FEF3C7, slate #334155 e navy #0F172A. Laranja-luz #F5A261 somente na camada da chama. Cores chapadas, sem degradê. Para futura aplicação: Bricolage Grotesque 650–680 / opsz 24 nos títulos e Manrope nos textos de leitura; os “a” do logo não alteram a fonte distribuída.
+
+Proteção externa: ¼ da altura visível da chama. Mínimos de largura: símbolo uma cor 16 px, símbolo colorido 32 px, horizontal 120 px, vertical 100 px. Guia, versões, contraste, impressão e referências estão em brand/final. A escolha não determina migração automática dos apps nem substitui as cores semânticas de estados.

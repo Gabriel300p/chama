@@ -1,0 +1,8 @@
+{
+  "name": "Artifex CMYK SWOP Profile",
+  "sha256": "8472fa1493a024b800b67dee9424835ec0c41ab79490200ae8ec4a689fd1b9a9",
+  "input": "sRGB",
+  "intent": "Perceptual (0)",
+  "black_monochrome": "0/0/0/100 K",
+  "note": "Conversões de referência. A gráfica deve usar seu perfil de saída para produção; os PDFs não são certificados PDF/X."
+}

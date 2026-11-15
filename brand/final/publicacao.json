@@ -1,0 +1,15 @@
+{
+  "project_id": "appgprj_6afa2c862d708191973bc567ae978594",
+  "deployment_id": "appgdep_6afa33b3984481918a2c2df9f8a158b8",
+  "version_id": "appgprj_6afa2c862d708191973bc567ae978594~appgver_d6c1b1d1a5988191963f9382b1a0a950",
+  "status": "succeeded",
+  "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
+  "source_commit": "031f87994c56fab54018b3e7ebb70610fa03b552",
+  "source_checkout": "/root/workspaces/chama-marca-estudo-06-preview",
+  "audience": "owner-private",
+  "version": "1.0.0",
+  "selected_direction": "C — Assinatura",
+  "scope": "Kit final para digital e impressão; apps não alterados.",
+  "zip_sha256": "447938ac84aa7ac099d4a3dc6ea20ce591734ab1c3ccc75e47dafd64fc282938",
+  "verified_at": "2026-11-15T22:35:50.027966+00:00"
+}
