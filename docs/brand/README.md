@@ -5,7 +5,7 @@ A identidade vigente é **C — Assinatura**: chama arredondada, menor junto ao 
 - [Guia na Central](https://chama-portfolio.vercel.app/brand) · seis capítulos: visão geral, identidade visual, expressão, aplicações, arquivos e evolução.
 - [Landing da marca](https://chama-marca-jade.vercel.app) · apresentação visual independente, com ciclista na abertura.
 - [Kit digital e impressão](releases/chama-brand-kit-v2-1-2.zip) · [SHA-256](releases/chama-brand-kit-v2-1-2.zip.sha256).
-- [Quatro decisões visuais](EVOLUCAO.md) · [verificação e publicação](VERIFICACAO.md).
+- [Três decisões visuais](EVOLUCAO.md) · [verificação e publicação](VERIFICACAO.md).
 
 ## O que manter e onde editar
 
@@ -24,7 +24,7 @@ Para regenerar o kit, instale `tools/brand/requirements.txt` em uma venv ignorad
 
 ## Histórico preservado
 
-Estudos, exportações repetidas, PNGs intermediários e antigos geradores saíram da árvore ativa. Estão preservados no Git pela referência `archive/chama-brand-before-final-cleanup-20261116`. Os quatro marcos de evolução ficam no pacote de assets; novas evidências são curadas em `docs/evidence/chama-brand-final/`.
+Estudos, exportações repetidas, PNGs intermediários e antigos geradores saíram da árvore ativa. Estão preservados no Git pela referência `archive/chama-brand-before-final-cleanup-20261116`. Os três marcos apresentados na evolução ficam no pacote de assets; novas evidências são curadas em `docs/evidence/chama-brand-final/`.
 
 ```sh
 git ls-tree -r archive/chama-brand-before-final-cleanup-20261116 -- docs/brand
