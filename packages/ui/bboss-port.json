@@ -30,7 +30,7 @@
       "origin": "packages/ui/src/composites/crud-table-filters.tsx",
       "target": "packages/ui/src/composites/Crud/crud-table-filters.tsx",
       "originSha256": "52cb53233ed7515ceba8bb21917606a2b7b51573a12e4282243b4fecfeacda72",
-      "targetSha256": "52d64a0bcc61514e13680c3fdde2b2852169c047c0d52e9ff69d2c5b8db62a06"
+      "targetSha256": "cdef8b336f37848f15dbf428418f2d3b00cc87a01ecf9a88207e8117ec4a3070"
     },
     {
       "origin": "packages/ui/src/composites/text-filter.tsx",
@@ -90,7 +90,7 @@
       "origin": "packages/ui/src/primitives/command.tsx",
       "target": "packages/ui/src/primitives/ported/command.tsx",
       "originSha256": "c58b5967125bc39be7585963658c4866356562d64b8c17ed6a07e40123397cfb",
-      "targetSha256": "a007c3834cf155877909788c35e319edc33b68ea8761f3841bcdc7ca3406d50b"
+      "targetSha256": "e33c238516281a1cc16366a73b94d009a7aa04cc6060c835cf294b66775811fb"
     },
     {
       "origin": "packages/ui/src/primitives/select.tsx",
@@ -183,6 +183,12 @@
     ],
     "animations": [
       "Apenas imports locais; wrappers e variantes originais mantidos."
+    ],
+    "crud-table-filters": [
+      "Slot opcional de ações à direita da primeira linha; limpeza junto aos chips quando há ações. Sem ações, preserva a composição anterior."
+    ],
+    "command": [
+      "Busca com foco sem contorno laranja; separador inferior neutro indica focus-within, inclusive ao navegar por teclado."
     ]
   }
 }

@@ -23,3 +23,11 @@ A única dependência nova é cmdk, exigida pelo filtro original; sem serviço n
 [Relatórios e capturas](../evidence/chama-bboss-components). Integração em API isolada: oito grupos passaram, incluindo criação/recebimento/confirmação nas duas lojas, métricas, reenvio idempotente, desconexão/reconexão e reinício. A API principal não foi reiniciada. A biblioteca interativa da Central passou em claro/escuro: dois grupos e 14 auditorias, sem erros ou violações detectadas, cobrindo tabela, paginação, filtros, colunas, CSV e os quatro tipos de toast. O destino [Tailscale](https://pure-pandora.tail323ebb.ts.net:17443/contatos) foi conferido com TLS válido: HTML/assets idênticos aos builds, tabela/filtro original operáveis, desktop/móvel sem overflow e download real de CSV. A API principal manteve processo 586309, sessão e snapshot de 184 contatos, com 93 da Loja da Esquina. Nenhum registro foi criado/removido nessa conferência.
 
 Os builds mantêm aviso de chunks acima de 500 kB. Esta correção não inclui divisão do bundle nem homologação com usuários. [Resumo verificável](../evidence/chama-bboss-components/checks.json).
+
+## Ajustes do histórico — 16/11/2026
+
+Feedback posterior de Gabriel: retirar o contorno laranja da busca ao abrir filtros, apresentar colunas somente com engrenagem à direita da primeira linha, colocar exportação ao lado e alinhar o cabeçalho Mensagem à esquerda. A busca do Command usa indicação neutra no separador inferior durante o foco. A engrenagem mantém nome acessível “Colunas”; o componente oferece iconOnly opcional. CrudTableFilters recebe ações opcionais na primeira linha e mantém limpeza junto aos chips para liberar essa linha. No celular, os controles se distribuem em linhas sem overflow.
+
+Filtro por data específica ou intervalo personalizado ficou registrado como melhoria futura B08 em [decisões e backlog](../definicao-chama/04-decisoes-backlog.md). Não foi implementado nesta revisão; os períodos prontos continuam disponíveis.
+
+Lint e tipos passaram em loja/UI; build da loja passou. Conferência no Tailscale com TLS válido em 1440, 1024, 390 e 320 px: alinhamento desktop, engrenagem sem texto, foco neutro, busca/limpeza de filtro, seleção/restauração de colunas e download de CSV. Auditoria WCAG 2 A/AA e 2.1 AA no popover sem violações detectadas. [Evidências](../evidence/chama-history-refinements/report.json).

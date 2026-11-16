@@ -13,6 +13,7 @@ export interface CrudTableFilterChip {
 }
 
 export interface CrudTableFiltersProps {
+	actions?: React.ReactNode;
 	children?: React.ReactNode;
 	chips?: CrudTableFilterChip[];
 	className?: string;
@@ -24,6 +25,7 @@ export interface CrudTableFiltersProps {
 }
 
 export function CrudTableFilters({
+	actions,
 	children,
 	chips = [],
 	className,
@@ -51,7 +53,7 @@ export function CrudTableFilters({
 					</div>
 				) : null}
 
-				{shouldRenderReset ? (
+				{shouldRenderReset && !actions ? (
 					<div className="flex items-center gap-2 md:ml-auto">
 						<Separator
 							orientation="vertical"
@@ -68,10 +70,26 @@ export function CrudTableFilters({
 						</Button>
 					</div>
 				) : null}
+				{actions ? (
+					<div className="flex shrink-0 items-center gap-2 self-end md:ml-auto md:self-auto">
+						{actions}
+					</div>
+				) : null}
 			</div>
 
-			{chips.length > 0 ? (
+			{chips.length > 0 || (actions && shouldRenderReset) ? (
 				<div className="flex flex-wrap gap-2">
+					{actions && shouldRenderReset ? (
+						<Button
+							variant="ghost"
+							size="sm"
+							onClick={onReset}
+							className="h-8 px-2 text-sm text-muted-foreground hover:text-foreground"
+						>
+							<ArrowCounterClockwiseIcon className="size-3.5" />
+							{resetLabel}
+						</Button>
+					) : null}
 					{chips.map((chip) => (
 						<Button
 							key={chip.id}

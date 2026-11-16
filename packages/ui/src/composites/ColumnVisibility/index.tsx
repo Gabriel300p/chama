@@ -1,4 +1,4 @@
-import { CheckIcon, ColumnsIcon } from "@phosphor-icons/react";
+import { CheckIcon, ColumnsIcon, GearSixIcon } from "@phosphor-icons/react";
 import { DropdownMenu } from "radix-ui";
 import { Button } from "../../primitives/Button";
 import { Styles } from "./styles";
@@ -14,18 +14,31 @@ function ColumnVisibility({
 	onChange,
 	onReset,
 	modal = true,
+	iconOnly = false,
 }: {
 	columns: VisibleColumn[];
 	onChange: (id: string, visible: boolean) => void;
 	onReset: () => void;
 	modal?: boolean;
+	iconOnly?: boolean;
 }) {
 	return (
 		<DropdownMenu.Root modal={modal}>
 			<DropdownMenu.Trigger asChild>
-				<Button type="button" variant="secondary" className="min-h-12">
-					<ColumnsIcon aria-hidden="true" />
-					Colunas
+				<Button
+					type="button"
+					variant="secondary"
+					size={iconOnly ? "icon" : "default"}
+					className="min-h-12 min-w-12"
+					aria-label={iconOnly ? "Colunas" : undefined}
+					title={iconOnly ? "Colunas" : undefined}
+				>
+					{iconOnly ? (
+						<GearSixIcon aria-hidden="true" />
+					) : (
+						<ColumnsIcon aria-hidden="true" />
+					)}
+					{!iconOnly && "Colunas"}
 				</Button>
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Portal>
