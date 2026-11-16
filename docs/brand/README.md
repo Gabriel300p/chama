@@ -1,20 +1,37 @@
-# Marca da Chama
+# Marca Chama
 
-A identidade vigente é **C — Assinatura, refinamento 02**, aprovada por Gabriel: símbolo vertical e arredondado, menor junto ao letreiro, com abertura transparente na base. Laranja principal, teal de apoio, Bricolage Grotesque e Manrope.
+A identidade vigente é **C — Assinatura**: chama arredondada, menor junto ao letreiro e aberta na base; dois “a” próprios; laranja e teal; Bricolage Grotesque e Manrope. A revisão **2.1.2** organiza consulta, documentação e distribuição, preservando o desenho aprovado.
 
-**[Ver o case e baixar o kit 2.1.1](https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site)**
+- [Guia na Central](https://chama-portfolio.vercel.app/brand) · seis capítulos: visão geral, identidade visual, expressão, aplicações, arquivos e evolução.
+- [Landing da marca](https://chama-marca-jade.vercel.app) · apresentação visual independente, com ciclista na abertura.
+- [Kit digital e impressão](releases/chama-brand-kit-v2-1-2.zip) · [SHA-256](releases/chama-brand-kit-v2-1-2.zip.sha256).
+- [Quatro decisões visuais](EVOLUCAO.md) · [verificação e publicação](VERIFICACAO.md).
 
-- [Case: contexto, processo visual, imagens e oito aplicações](case/README.md)
-- [Kit 2.1.1: arquivos, regras, licenças e mockups preparados para os apps](final/README.md)
-- [ZIP atualizado](final/chama-brand-kit-v2-1-1.zip)
-- [Refinamento aprovado e comparação histórica](refino-c/README.md)
-- [Comparação A/B/C da rodada 06](propostas-06/README.md)
-- [Fontes históricas da direção B](ritmo-de-bairro/README.md)
+## O que manter e onde editar
 
-Os apps não foram alterados nesta entrega. A página mostra arte da marca nos dispositivos, com componentes e áreas reservadas para as telas futuras. O guia e os originais C v1 estão em `historico/c-v1/`; os demais materiais antigos permanecem no histórico Git.
+| Responsabilidade | Local |
+| --- | --- |
+| Logos, fontes, ícones e tokens aprovados | `packages/assets/src/{logos,source,fonts,icons,tokens}` |
+| Fotos, grafismos, modelos, origem e marcos visuais | `packages/assets/src/brand/` |
+| Guia de consulta | `apps/docs/src/BrandChapters/` |
+| Apresentação visual | `apps/marca/src/` |
+| Geração e distribuição | `tools/brand/` |
+| Pacote revisado | `docs/brand/releases/` |
 
-Referências fornecidas por Gabriel em [human/brand-references.md](../design/brand-references.md). A contribuição visual e as escolhas confirmadas estão documentadas no case.
+Apps importam assets canônicos. Builds comuns extraem o ZIP revisado em `.brand-assets/`, ignorado. `npm run brand:exports` prepara uma distribuição em `output/brand-distribution`; nenhum gerador escreve de volta nos originais.
 
-A revisão 2.1 usa somente modo escuro no case e no guia: grafite neutro, laranja pontual e teal de apoio. Inclui nove novas imagens de IA e exemplos/tokens de interface, ainda sem integração nos apps. A revisão 2.0 permanece no histórico.
+Para regenerar o kit, instale `tools/brand/requirements.txt` em uma venv ignorada, disponibilize Playwright e Chrome com sandbox e execute `python tools/brand/build.py` (`CHAMA_CHROME` seleciona o executável). O perfil CMYK padrão é `/usr/share/color/icc/ghostscript/default_cmyk.icc`; `CHAMA_CMYK_PROFILE` permite selecionar outro perfil. A saída intermediária fica em `output/brand-kit/`. Compare hashes e revise o ZIP antes de versioná-lo. Atualize a versão em `packages/assets/src/brand/release.json` e aprove novos hashes de origem explicitamente se a identidade mudar.
 
-Na seleção 2.1.1, a lojista abre o case e o ciclista aparece depois. Os seis mockups fotográficos da versão 2.0 foram recuperados, mantendo as telas escuras. A conversa no balcão permanece somente no histórico.
+## Histórico preservado
+
+Estudos, exportações repetidas, PNGs intermediários e antigos geradores saíram da árvore ativa. Estão preservados no Git pela referência `archive/chama-brand-before-final-cleanup-20261116`. Os quatro marcos de evolução ficam no pacote de assets; novas evidências são curadas em `docs/evidence/chama-brand-final/`.
+
+```sh
+git ls-tree -r archive/chama-brand-before-final-cleanup-20261116 -- docs/brand
+git show archive/chama-brand-before-final-cleanup-20261116:docs/brand/case/README.md
+# Extração fora da árvore ativa:
+mkdir -p /tmp/chama-brand-history
+git archive archive/chama-brand-before-final-cleanup-20261116 docs/brand | tar -x -C /tmp/chama-brand-history
+```
+
+As URLs antigas de consulta redirecionam ao novo capítulo e seção. O ZIP antigo é um alias gerado para o pacote atual; os bytes históricos continuam recuperáveis no Git.

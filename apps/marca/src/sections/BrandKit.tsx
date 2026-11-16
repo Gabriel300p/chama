@@ -1,3 +1,4 @@
+import release from "@chama/assets/brand/release.json";
 import { brandAsset } from "../assets";
 
 export function BrandKit() {
@@ -19,13 +20,13 @@ export function BrandKit() {
 					</p>
 					<a
 						className="download-button"
-						href={brandAsset("kit/chama-brand-kit-v2-1-1.zip")}
+						href={brandAsset(`kit/${release.archive}`)}
 						download
 					>
 						Baixar brand kit <span aria-hidden="true">↘</span>
 					</a>
 					<span className="download-note">
-						ZIP · versão 2.1.1 · símbolo aprovado
+						ZIP · versão {release.version} · símbolo aprovado
 					</span>
 				</div>
 			</div>

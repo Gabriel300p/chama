@@ -1,0 +1,314 @@
+{
+  "origin": "http://127.0.0.1:4808",
+  "checkedAt": "2026-11-16T19:22:50.630Z",
+  "checks": [
+    "light 1440 /brand",
+    "light 1440 /brand/identidade",
+    "light 1440 /brand/expressao",
+    "light 1440 /brand/aplicacoes",
+    "light 1440 /brand/arquivos",
+    "light 1440 /brand/evolucao",
+    "light 1440 /brand/movimento",
+    "light 390 /brand",
+    "light 390 /brand/identidade",
+    "light 390 /brand/expressao",
+    "light 390 /brand/aplicacoes",
+    "light 390 /brand/arquivos",
+    "light 390 /brand/evolucao",
+    "light 390 /brand/movimento",
+    "light 320 /brand",
+    "light 320 /brand/identidade",
+    "light 320 /brand/expressao",
+    "light 320 /brand/aplicacoes",
+    "light 320 /brand/arquivos",
+    "light 320 /brand/evolucao",
+    "light 320 /brand/movimento",
+    "dark 1440 /brand",
+    "dark 1440 /brand/identidade",
+    "dark 1440 /brand/expressao",
+    "dark 1440 /brand/aplicacoes",
+    "dark 1440 /brand/arquivos",
+    "dark 1440 /brand/evolucao",
+    "dark 1440 /brand/movimento",
+    "dark 390 /brand",
+    "dark 390 /brand/identidade",
+    "dark 390 /brand/expressao",
+    "dark 390 /brand/aplicacoes",
+    "dark 390 /brand/arquivos",
+    "dark 390 /brand/evolucao",
+    "dark 390 /brand/movimento",
+    "dark 320 /brand",
+    "dark 320 /brand/identidade",
+    "dark 320 /brand/expressao",
+    "dark 320 /brand/aplicacoes",
+    "dark 320 /brand/arquivos",
+    "dark 320 /brand/evolucao",
+    "dark 320 /brand/movimento",
+    "redirect /brand/logotipo#assinaturas",
+    "redirect /brand/logotipo#protecao",
+    "redirect /brand/cores#paleta",
+    "redirect /brand/tipografia#fontes",
+    "redirect /brand/grafismos#sistema",
+    "redirect /brand/grafismos#uso",
+    "keyboard chapter index",
+    "download alias chama-brand-kit-v2-1-1.zip",
+    "download alias chama-brand-kit.zip"
+  ],
+  "errors": [],
+  "audits": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "route": "/brand",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "route": "/brand/identidade",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "route": "/brand/expressao",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "route": "/brand/aplicacoes",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "route": "/brand/arquivos",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "route": "/brand/evolucao",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "route": "/brand/movimento",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "route": "/brand",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "route": "/brand/identidade",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "route": "/brand/expressao",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "route": "/brand/aplicacoes",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "route": "/brand/arquivos",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "route": "/brand/evolucao",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "route": "/brand/movimento",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/brand",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/brand/identidade",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/brand/expressao",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/brand/aplicacoes",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/brand/arquivos",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/brand/evolucao",
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/brand/movimento",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "route": "/brand",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "route": "/brand/identidade",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "route": "/brand/expressao",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "route": "/brand/aplicacoes",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "route": "/brand/arquivos",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "route": "/brand/evolucao",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "route": "/brand/movimento",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "route": "/brand",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "route": "/brand/identidade",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "route": "/brand/expressao",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "route": "/brand/aplicacoes",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "route": "/brand/arquivos",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "route": "/brand/evolucao",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "route": "/brand/movimento",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/brand",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/brand/identidade",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/brand/expressao",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/brand/aplicacoes",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/brand/arquivos",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/brand/evolucao",
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/brand/movimento",
+      "violations": []
+    }
+  ],
+  "kitSha256": "7c109aea86e1d2fae0791ae052800fddea256758127f06950450d2012ad2dfb9",
+  "passed": true
+}

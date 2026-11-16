@@ -21,15 +21,13 @@ const Navigation = [
 		label: "Arquitetura e responsabilidades",
 		path: "/engineering/architecture",
 	},
-	{ group: "Marca", label: "Visão da identidade", path: "/brand" },
+	{ group: "Marca", label: "Visão geral", path: "/brand" },
 	...[
-		["logotipo", "Logo e proteção"],
-		["movimento", "Movimento da marca"],
-		["cores", "Paleta da marca"],
-		["tipografia", "Tipografia da marca"],
-		["grafismos", "Grafismos"],
+		["identidade", "Identidade visual"],
+		["expressao", "Expressão"],
 		["aplicacoes", "Aplicações"],
-		["arquivos", "Arquivos e downloads"],
+		["arquivos", "Arquivos"],
+		["evolucao", "Evolução"],
 	].map(([path, label]) => ({ group: "Marca", label, path: `/brand/${path}` })),
 	{ group: "Fundamentos", label: "Visão e tokens", path: "/foundations" },
 	...[
@@ -108,4 +106,8 @@ const Groups = [
 const ReadingOrder = Navigation.filter((item) => item.path !== "/rules");
 const SOURCE =
 	"https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-v1/";
-export { Navigation, Groups, ReadingOrder, SOURCE };
+const PageNavigation = [
+	...Navigation,
+	{ group: "Marca", label: "Movimento da marca", path: "/brand/movimento" },
+];
+export { Navigation, PageNavigation, Groups, ReadingOrder, SOURCE };

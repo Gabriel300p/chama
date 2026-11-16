@@ -1,15 +1,10 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-/** Prepare distribution files from canonical packages/assets through brand:exports. */
+/** Stage the single reviewed release into an ignored app distribution. */
 export function prepareBrandAssets() {
  const workspace = new URL("../../../", import.meta.url);
- execFileSync(process.execPath, [fileURLToPath(new URL("tools/brand/prepare-exports.mjs",workspace))]);
- const output = new URL("../.brand-assets/", import.meta.url);
- mkdirSync(new URL("kit/", output), { recursive: true });
- for (const name of ["logos", "icones", "fonts", "tokens", "modelos", "aplicacoes", "README.md", "CREDITOS.md", "chama-brand-kit-v2-1-1.zip"]) {
-  cpSync(new URL(`docs/brand/final/${name}`, workspace), new URL(`kit/${name}`, output), { recursive: true });
- }
- return fileURLToPath(output);
+ const output = fileURLToPath(new URL("../.brand-assets/", import.meta.url));
+ execFileSync("python3", [fileURLToPath(new URL("tools/brand/stage.py", workspace)), output], { stdio: "inherit" });
+ return output;
 }

@@ -35,7 +35,7 @@ Rascunhos e contato editado vivem no provider da sessão, separados por loja. Na
 
 UI exporta `@chama/ui/primitives`, `/forms` e `/composites`. Variantes usam CVA e classes Tailwind com tokens semânticos. O CSS da loja contém apenas tema e base; não há uma camada de seletores para sobrescrever controles compartilhados.
 
-Estilos específicos de entregador/admin vivem nesses apps. A ordem de camadas Tailwind é explícita nos arquivos de entrada. Documentação mantém seu próprio tema. `@chama/assets` é a fonte dos logos, fontes e tokens; `npm run brand:exports` prepara cópias de distribuição ignoradas em `docs/brand/final`. Os geradores do kit consomem esses mesmos arquivos, preservando fontes/licenças e arte aprovada.
+Estilos específicos de entregador/admin vivem nesses apps. A ordem de camadas Tailwind é explícita nos arquivos de entrada. Documentação mantém seu próprio tema. `@chama/assets` é a fonte dos logos, fontes e tokens; `npm run brand:exports` prepara cópias de distribuição ignoradas em `output/brand-distribution`. O gerador do kit consome esses mesmos arquivos e nunca os reescreve, preservando fontes/licenças e arte aprovada.
 
 ## Referência B-Boss
 

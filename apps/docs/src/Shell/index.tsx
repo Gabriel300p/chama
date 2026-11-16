@@ -3,7 +3,7 @@ import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { OpeningBrand } from "../BrandMotion/OpeningBrand";
 import { NavGroup } from "../NavGroup";
-import { Groups, Navigation, ReadingOrder } from "../navigation";
+import { Groups, PageNavigation, ReadingOrder } from "../navigation";
 import { PageTransition } from "../PageTransition";
 import { ThemeSwitch } from "../ThemeSwitch";
 
@@ -15,7 +15,7 @@ function Shell() {
 	const main = useRef<HTMLElement>(null);
 	const menu = useRef<HTMLButtonElement>(null);
 	const previous = useRef(path);
-	const current = Navigation.find((item) => item.path === path);
+	const current = PageNavigation.find((item) => item.path === path);
 	const position = ReadingOrder.findIndex((item) => item.path === path);
 	const before = ReadingOrder[position - 1];
 	const after = position >= 0 ? ReadingOrder[position + 1] : undefined;

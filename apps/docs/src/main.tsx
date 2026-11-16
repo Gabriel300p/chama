@@ -5,6 +5,7 @@ import {
 	lazyRouteComponent,
 	Outlet,
 	RouterProvider,
+	redirect,
 	useLocation,
 } from "@tanstack/react-router";
 import { StrictMode } from "react";
@@ -99,6 +100,31 @@ const rootRoute = createRootRoute({
 	component: DocsRoot,
 	notFoundComponent: NotFound,
 });
+const LegacyBrandRoutes = [
+	{
+		path: "/brand/logotipo",
+		to: "/brand/identidade",
+		hash: "logotipo",
+		anchors: {
+			assinaturas: "logotipo",
+			protecao: "protecao",
+			cuidados: "cuidados",
+		},
+	},
+	{ path: "/brand/cores", to: "/brand/identidade", hash: "cores", anchors: {} },
+	{
+		path: "/brand/tipografia",
+		to: "/brand/identidade",
+		hash: "tipografia",
+		anchors: {},
+	},
+	{
+		path: "/brand/grafismos",
+		to: "/brand/expressao",
+		hash: "grafismos",
+		anchors: { uso: "uso" },
+	},
+];
 const Pages = [
 	{ path: "/brand/movimento", component: BrandMotion },
 	{ path: "/apresentacao", component: Presentation },
@@ -108,10 +134,9 @@ const Pages = [
 	})),
 	{ path: "/engineering/process", component: ProcessPage },
 	...[
-		"/brand/logotipo",
-		"/brand/cores",
-		"/brand/tipografia",
-		"/brand/grafismos",
+		"/brand/identidade",
+		"/brand/expressao",
+		"/brand/evolucao",
 		"/brand/aplicacoes",
 		"/brand/arquivos",
 	].map((path) => ({ path, component: BrandPage })),
@@ -171,11 +196,24 @@ const Pages = [
 	{ path: "/rules", component: RulesPage },
 ];
 const router = createRouter({
-	routeTree: rootRoute.addChildren(
-		Pages.map((page) =>
+	routeTree: rootRoute.addChildren([
+		...LegacyBrandRoutes.map(({ path, to, hash, anchors }) =>
+			createRoute({
+				getParentRoute: () => rootRoute,
+				path,
+				beforeLoad: ({ location }) => {
+					throw redirect({
+						to,
+						hash: (anchors as Record<string, string>)[location.hash] ?? hash,
+						replace: true,
+					});
+				},
+			}),
+		),
+		...Pages.map((page) =>
 			createRoute({ getParentRoute: () => rootRoute, ...page }),
 		),
-	),
+	]),
 });
 const container = document.getElementById("root");
 if (!container) throw new Error("Elemento raiz ausente");

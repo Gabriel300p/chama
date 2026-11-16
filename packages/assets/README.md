@@ -1,11 +1,11 @@
 # @chama/assets
 
-Fonte canônica dos vetores, fontes/licenças e tokens aprovados do Chama. Apps importam este pacote, sem buscar arquivos em entregas documentais.
+Fonte canônica dos arquivos aprovados do Chama. Apps importam este pacote; documentos e builds distribuem cópias.
 
-- `src/logos`: SVGs aprovados para uso no produto.
-- `src/source`: vetores de origem do kit.
-- `src/fonts`: arquivos locais e licenças OFL.
-- `src/icons`: favicon e avatares.
-- `src/tokens`: paleta e papéis de interface.
+- `src/logos`, `source`, `fonts`, `icons`, `tokens`: identidade, origem vetorial, fontes locais/licenças e papéis de cor.
+- `src/brand`: fotos WebP, grafismos e modelos editáveis, quatro marcos de evolução, proveniência e metadados da revisão.
+- `src/illustrations/apps`: três composições estáticas atuais e seis camadas de movimento, com origem e hashes.
 
-`npm run brand:exports` prepara cópias ignoradas em `docs/brand/final` para visualizar/empacotar o material de marca. Não edite essas cópias. O gerador Python prepara seus insumos a partir deste pacote e devolve os exports regenerados ao mesmo proprietário. Não há download de fonte ou dependência de outro checkout em runtime.
+`npm run brand:exports` extrai o kit revisado em `output/brand-distribution/`. `tools/brand/build.py` gera derivados em `output/brand-kit/` e o ZIP em `docs/brand/releases/`, verificando os hashes das fontes antes e depois. Não escreve nos assets de origem. Builds dos apps apenas extraem esse ZIP para suas pastas ignoradas `.brand-assets/`.
+
+[Guia de manutenção, versão atual e histórico](../../docs/brand/README.md).
