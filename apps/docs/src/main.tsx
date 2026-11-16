@@ -34,12 +34,39 @@ const DeliveryPage = lazyRouteComponent(
 	() => import("./DeliveryPage"),
 	"DeliveryPage",
 );
+const ExpandedPage = lazyRouteComponent(
+	() => import("./ExpandedPage"),
+	"ExpandedPage",
+);
+const TraceabilityPage = lazyRouteComponent(
+	() => import("./TraceabilityPage"),
+	"TraceabilityPage",
+);
+const InputPage = lazyRouteComponent(() => import("./InputPage"), "InputPage");
+const StatusPage = lazyRouteComponent(
+	() => import("./StatusPage"),
+	"StatusPage",
+);
+const FeedbackPage = lazyRouteComponent(
+	() => import("./FeedbackPage"),
+	"FeedbackPage",
+);
 const BrandPage = lazyRouteComponent(() => import("./BrandPage"), "BrandPage");
 const rootRoute = createRootRoute({
 	component: Shell,
 	notFoundComponent: NotFound,
 });
 const Pages = [
+	{ path: "/product/traceability", component: TraceabilityPage },
+	{ path: "/components/input", component: InputPage },
+	{ path: "/components/status", component: StatusPage },
+	{ path: "/components/feedback", component: FeedbackPage },
+	...[
+		"/patterns/operational-support",
+		"/patterns/store-availability",
+		"/patterns/states",
+		"/engineering/architecture",
+	].map((path) => ({ path, component: ExpandedPage })),
 	{ path: "/product/overview", component: ProductPage },
 	{ path: "/product/journey", component: JourneyPage },
 	{ path: "/product/decisions", component: DecisionsPage },

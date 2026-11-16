@@ -1,5 +1,5 @@
+import type { DiagramExplanation, DiagramSheet } from "./diagram-types";
 import generated from "./f01.generated.json";
-import type { DiagramExplanation, DiagramSheet } from "./f01-types";
 
 // The generated graph stays independent of editorial explanations and UI state.
 const F01Sheets = generated.sheets as DiagramSheet[];
