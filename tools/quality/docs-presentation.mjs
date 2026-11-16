@@ -208,9 +208,12 @@ try {
 		);
 		if (!new URL(origin).hostname.match(/^(localhost|127\.0\.0\.1)$/)) {
 			for (const demo of demos) {
-				const response = await context.request.get(demo.href);
+				const probe = await context.newPage();
+				const response = await probe.goto(demo.href);
 				assert.equal(response.status(), 200);
 				assert.match(await response.text(), /<div id="root">/);
+				await expect(probe.locator("h1").first()).toBeVisible();
+				await probe.close();
 			}
 		}
 		report.checks.push(
@@ -255,16 +258,18 @@ try {
 		await visit("/components");
 		await expect(page.locator(".brand-chapter-grid a")).toHaveCount(24);
 		await visit("/apresentacao/evidencias");
-		const evidence = await context.request.get(
-			new URL(
-				await page
-					.getByRole("link", { name: /Consultar relatório técnico/ })
-					.getAttribute("href"),
-				origin,
-			).href,
-		);
-		assert.equal(evidence.status(), 200);
-		const evidenceReport = await evidence.json();
+		const evidenceUrl = new URL(
+			await page
+				.getByRole("link", { name: /Consultar relatório técnico/ })
+				.getAttribute("href"),
+			origin,
+		).href;
+		const evidence = await page.evaluate(async (url) => {
+			const response = await fetch(url);
+			return { status: response.status, body: await response.json() };
+		}, evidenceUrl);
+		assert.equal(evidence.status, 200);
+		const evidenceReport = evidence.body;
 		assert.ok(evidenceReport.results.length >= 8);
 		assert.ok(evidenceReport.results.every((result) => result.passed));
 		report.checks.push(
