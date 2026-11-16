@@ -1,16 +1,16 @@
 {
   "origin": "https://pure-pandora.tail323ebb.ts.net:24443",
   "release": {
-    "revision": "beb84d072bbf367c6fe19545748d06c39c41a53d",
-    "sourceDirty": true,
-    "builtAt": "2026-11-16T14:36:46.427Z",
+    "revision": "d36c42122e469fcba86c83764c4a771823419f9d",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T14:46:05.731Z",
     "apps": [
       "entregador",
       "loja",
       "admin"
     ]
   },
-  "checkedAt": "2026-11-16T14:44:26.918Z",
+  "checkedAt": "2026-11-16T14:48:57.897Z",
   "checks": [
     {
       "path": "/loja/index.html",
@@ -22,7 +22,7 @@
     },
     {
       "path": "/admin/index.html",
-      "sha256": "f6a7fcd01917ebba04a42a20c60d8cf617f5c4256f6fea6c94e346d173a99ba1"
+      "sha256": "026f011cccaa540f9df9672fe7f9ad2990efa5861fbae31d11aa49751fe17838"
     },
     {
       "path": "/entregador/sw.js",
