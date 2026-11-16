@@ -21,3 +21,17 @@ Framer Motion aplica entrada por pathname resolvido (220ms, deslocamento de 6px)
 - Inspeção visual: [desktop](dark-1440.png) e [celular](dark-390.png), comparados com a home anterior em `chama-home-brand-links/typography/dark-1440.png`. Foram preservadas a família 3D, a identidade escura e a hierarquia editorial; esta rodada aplica as mudanças de ações e conteúdo pedidas por Gabriel.
 
 Lint, typecheck, build da Central e verificação das fronteiras passaram. O aviso já existente de bundle acima de 500kB permanece; não foi feita otimização fora do escopo. Não houve geração de imagens, serviço novo ou custo adicional de ferramenta/provedor contratado nesta tarefa.
+
+## Integração e publicação
+
+Fonte implementada: `4e89ae399ede797f9f353f057588c9762558c14d`, integrada ao checkout principal em `0e19745`. A integração preservou 312 arquivos pendentes de outras frentes; os novos links da evolução do Entregador continuam pendentes, com classes Tailwind para não depender do stylesheet removido. O typecheck também passou no checkout principal integrado.
+
+- [Central pública](https://chama-portfolio.vercel.app/) e [Tailscale](https://pure-pandora.tail323ebb.ts.net:14443/).
+- [Readback público](public-readback.json): 35 arquivos idênticos ao artefato e rotas diretas verificadas por HTTPS anônimo.
+- [Readback privado](private-readback.json): 13 arquivos e rotas diretas; assets anteriores retidos, troca atômica do HTML ao final e índice anterior disponível para reversão.
+- [Home pública](public-home-report.json) e [privada](private-home-report.json): a mesma matriz de cinco larguras/dois temas e 11 auditorias sem violações em cada destino; tipografia comparada com a landing correspondente.
+- [Movimento no endereço público](public-motion-report.json), com [gravação normal](public-motion-normal.webm) e [movimento reduzido](public-motion-reduced.webm): os mesmos cenários passaram no destino final.
+- [Preservação dos outros apps](preserved-apps.json): os 197 arquivos de Loja, Entregador, Operação e Marca são idênticos aos da versão pública `3e4d531`. O artefato recompila somente a Central e reutiliza os apps existentes e a configuração de rotas/API, preservando o runtime compartilhado e a PWA. O `release.json` registra a revisão desses apps preservados.
+- [Registro da integração](integration.json). Deployment público promovido: `dpl_45okYX3jFB7eh6zDFWtcjztaD8Ap`, projeto `chama-portfolio` da equipe `gabriel300ps-projects`.
+
+A revisão visual comparou desktop/celular e as verificações mediram movimento em execução. Não há pesquisa de usabilidade, benefício medido nem nova aprovação estética de Gabriel nesta rodada.
