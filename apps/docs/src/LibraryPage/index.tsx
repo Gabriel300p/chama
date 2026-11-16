@@ -4,19 +4,37 @@ import { DocPage } from "../DocPage";
 import { LibraryEntries } from "./catalog";
 import {
 	BrandDemo,
+	ColumnsDemo,
 	ContactDemo,
 	DashboardDemo,
+	DataPaginationDemo,
+	DataTableDemo,
+	ExportDemo,
 	FieldDemo,
+	FilterToolbarDemo,
 	HeaderDemo,
 	MetricDemo,
 	ModalDemo,
 	PaginationDemo,
 	SelectDemo,
+	SelectFilterDemo,
+	ServiceNoticeDemo,
 	TextareaDemo,
+	TextFilterDemo,
+	ToastDemo,
 	TransitionDemo,
 } from "./demos";
 
 const Demos = {
+	DataTable: DataTableDemo,
+	DataPagination: DataPaginationDemo,
+	TextFilter: TextFilterDemo,
+	SelectFilter: SelectFilterDemo,
+	FilterToolbar: FilterToolbarDemo,
+	ColumnVisibility: ColumnsDemo,
+	ExportCsv: ExportDemo,
+	Toast: ToastDemo,
+	ServiceNotice: ServiceNoticeDemo,
 	Select: SelectDemo,
 	Textarea: TextareaDemo,
 	Field: FieldDemo,
@@ -37,33 +55,87 @@ export function LibraryPage() {
 			<DocPage
 				category="Componentes / Biblioteca"
 				title="Componentes para construir."
-				description="Os 15 componentes existentes, com exemplos reais nos dois temas. A Central usa o tema opcional da marca; os apps mantêm sua apresentação atual."
+				description="24 componentes e composições reais, organizados por tarefa. Explore exemplos interativos, estados, acessibilidade e propriedades nos dois temas."
 				sections={[
 					{
 						id: "catalogo",
 						title: "Catálogo completo",
 						content: (
-							<div className="brand-chapter-grid">
+							<div className="library-groups">
 								{[
-									["button", "Button", "Ações, variantes e estados."],
-									["input", "Input", "Entrada e validação na composição."],
-									["status", "Status", "Situação do contato em texto e ícone."],
-									[
-										"feedback",
-										"Feedback",
-										"Vazio, carregamento, erro e nova tentativa.",
-									],
-									...Object.entries(LibraryEntries).map(([route, item]) => [
-										route.replace("/components/", ""),
-										item.name,
-										item.description,
-									]),
-								].map(([route, name, description]) => (
-									<Link key={route} to={`/components/${route}`}>
-										<strong>{name}</strong>
-										<span>{description}</span>
-										<span aria-hidden="true">↗</span>
-									</Link>
+									{
+										title: "Ações e preenchimento",
+										names: ["Button", "Input", "Select", "Textarea", "Field"],
+									},
+									{
+										title: "Retornos e camadas",
+										names: [
+											"Status",
+											"Feedback",
+											"Modal",
+											"StateTransition",
+											"Toast",
+											"ServiceNotice",
+										],
+									},
+									{
+										title: "Informação e navegação",
+										names: [
+											"MetricCard",
+											"ContactDetail",
+											"Pagination",
+											"DataTable",
+											"DataPagination",
+											"TextFilter",
+											"SelectFilter",
+											"FilterToolbar",
+											"ColumnVisibility",
+											"ExportCsv",
+										],
+									},
+									{
+										title: "Identidade e estrutura",
+										names: ["Brand", "AppHomeHeader", "DashboardShell"],
+									},
+								].map((group) => (
+									<section key={group.title}>
+										<h3>{group.title}</h3>
+										<div className="brand-chapter-grid">
+											{[
+												["button", "Button", "Ações, variantes e estados."],
+												[
+													"input",
+													"Input",
+													"Entrada e validação na composição.",
+												],
+												[
+													"status",
+													"Status",
+													"Situação do contato em texto e ícone.",
+												],
+												[
+													"feedback",
+													"Feedback",
+													"Vazio, carregamento, erro e nova tentativa.",
+												],
+												...Object.entries(LibraryEntries).map(
+													([route, item]) => [
+														route.replace("/components/", ""),
+														item.name,
+														item.description,
+													],
+												),
+											]
+												.filter(([, name]) => group.names.includes(name))
+												.map(([route, name, description]) => (
+													<Link key={route} to={`/components/${route}`}>
+														<strong>{name}</strong>
+														<span>{description}</span>
+														<span aria-hidden="true">↗</span>
+													</Link>
+												))}
+										</div>
+									</section>
 								))}
 							</div>
 						),

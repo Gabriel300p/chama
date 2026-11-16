@@ -43,8 +43,8 @@ function RequestPage() {
 							<p>
 								O formulário combina campos de texto, telefone de retorno,{" "}
 								<Link to="/components/button">Button</Link> e feedback de
-								processamento. As <Link to="/foundations">foundations</Link>{" "}
-								usam os tokens reais do produto.
+								processamento. Os <Link to="/foundations">fundamentos</Link>{" "}
+								explicam os tokens e os papéis de cada elemento.
 							</p>
 							<p>
 								As regras RN01–RN04 e RN07, as decisões D05–D08 sobre repetição

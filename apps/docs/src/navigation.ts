@@ -12,6 +12,11 @@ const Navigation = [
 	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
 	{
 		group: "Engenharia",
+		label: "Construção com IA",
+		path: "/engineering/process",
+	},
+	{
+		group: "Engenharia",
 		label: "Arquitetura e responsabilidades",
 		path: "/engineering/architecture",
 	},
@@ -52,6 +57,15 @@ const Navigation = [
 		["app-home-header", "AppHomeHeader"],
 		["dashboard-shell", "DashboardShell"],
 		["state-transition", "StateTransition"],
+		["data-table", "DataTable"],
+		["data-pagination", "DataPagination"],
+		["text-filter", "TextFilter"],
+		["select-filter", "SelectFilter"],
+		["filter-toolbar", "FilterToolbar"],
+		["column-visibility", "ColumnVisibility"],
+		["export-csv", "ExportCsv"],
+		["toast", "Toast"],
+		["service-notice", "ServiceNotice"],
 	].map(([path, label]) => ({
 		group: "Componentes",
 		label,

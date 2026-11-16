@@ -9,7 +9,7 @@ const chapters: Record<string, DocPageProps> = {
 		category: "Fundamentos / Design system",
 		title: "A marca vira interface.",
 		description:
-			"Dois temas, os mesmos papéis. Uma base reutilizável já aplicada à Central e disponível para a adoção futura pelos apps.",
+			"Dois temas, os mesmos papéis: cores, tipografia, espaço e interação. A Central demonstra a base reutilizável; cada app adota sua própria revisão visual.",
 		sections: [
 			{
 				id: "base",

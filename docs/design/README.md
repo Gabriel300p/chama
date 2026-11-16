@@ -77,3 +77,11 @@ A configuração preserva a direção escura do Admin: os mesmos tokens, fontes,
 Gabriel escolheu Operação e Tabela, motivo obrigatório em texto livre para pausar, tempo de atenção único para toda a operação (15 minutos iniciais), preferências de visualização persistidas no navegador e aplicação por Salvar/Descartar. Configurações possui abas Operação/Tabela, sem substituir a navegação principal; os rascunhos são preservados ao alternar abas. A disponibilidade e seus motivos ficam no mock do Admin, e a tela explica seu alcance. O tempo configurado produz um sinal de atenção com ícone/texto no dashboard, tabela e cards, sem mudar atendimento.
 
 Loja/contato, entregador e espera podem ser ocultados. Pedido/data, situação e detalhes continuam presentes. Densidade confortável/compacta mantém os controles utilizáveis. Preferências locais afetam também os cards no celular. As evidências desta rodada ficam em `docs/evidence/admin-settings`; o registro funcional continua na [entrega do Admin](../entrega-chama/admin-v1.md).
+
+## Central · apresentação WeFit · 16/11/2026
+
+Gabriel escolheu revisar toda a Central com direção editorial da marca aprovada, mantendo claro e escuro. Home apresenta interfaces reais; uma trilha própria organiza problema, decisões, solução, identidade, construção com IA e evidências. A duração de 12 minutos é sugestão dentro dos 10–15 minutos escolhidos. A consulta detalhada continua por capítulos e as URLs anteriores são preservadas.
+
+Referências reutilizadas e inspecionadas: guia escuro aprovado para papéis de cor e hierarquia; capturas da Central para navegação e leitura; capturas reais dos três apps em `docs/evidence/chama-shared-service` para a narrativa da implementação. Foto da lojista e mockup de celular vêm dos assets de IA já aprovados. Títulos expressivos, largura de leitura controlada, espaço e imagens substituem densidade na abertura; tabelas e diagramas continuam disponíveis no aprofundamento. Índice recolhível depois da abertura no celular. Laranja pontual, teal de apoio, Bricolage/Manrope e preferência de tema existentes preservados.
+
+Esta decisão vale para a Central do Chama. Não redesenha os apps, a landing ou o símbolo. Acesso externo à banca fica para etapa posterior à revisão pelo Tailscale. [Contrato da revisão](../entrega-chama/central-wefit.md).

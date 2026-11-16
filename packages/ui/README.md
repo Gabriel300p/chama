@@ -9,7 +9,7 @@ Exports em `@chama/ui/composites`:
 - `DataTable<T>`: colunas TanStack, dados já filtrados/paginados, IDs estáveis, ordenação controlada, caption e renderer móvel. `columnVisibility` e `onColumnVisibilityChange` são opcionais; consumidores anteriores continuam mostrando todas as colunas. Abaixo de 768 px usa o renderer móvel. Não faz transporte nem aplica filtros de negócio.
 - `DataPagination`: página, tamanho, total e callbacks; oferece 10/25/50 registros por página.
 - `TextFilter`, `SelectFilter` e `FilterToolbar`: controles preenchidos sem bordas em repouso; chips removíveis e limpeza. As opções, os valores e o estado da URL pertencem ao app.
-- `ColumnVisibility`: lista controlada de colunas, itens obrigatórios e restauração dos padrões.
+- `ColumnVisibility`: lista controlada de colunas, itens obrigatórios e restauração dos padrões. `modal` é opcional e mantém `true` como padrão; o catálogo da Central usa `false` para permitir consulta não modal sem ocultar o restante da documentação da árvore acessível.
 - `ExportCsv`: ação de exportação com callback e estado disabled. `serializeCsv<T>` recebe todos os registros a exportar e colunas `{ id, label, value }`; retorna CSV UTF-8 com BOM, ponto e vírgula, aspas escapadas e proteção contra fórmulas. `downloadCsv` inicia o download por uma ação do usuário. O app decide o conjunto filtrado e as colunas visíveis.
 
 O histórico do solicitante demonstra a composição; não use dados de outro app nem importe sua funcionalidade para reaproveitar a UI. A API iniciada pela frente paralela do admin foi preservada; a adoção pelo admin é uma etapa separada.

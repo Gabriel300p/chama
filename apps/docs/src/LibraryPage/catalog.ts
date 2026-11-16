@@ -1,4 +1,6 @@
-interface Entry {
+import { ExtendedEntries } from "./extended-catalog";
+
+export interface Entry {
 	name: string;
 	description: string;
 	usage: string;
@@ -8,6 +10,7 @@ interface Entry {
 	code: string;
 }
 export const LibraryEntries: Record<string, Entry> = {
+	...ExtendedEntries,
 	"/components/select": {
 		name: "Select",
 		description: "Seleção nativa com a receita preenchida da biblioteca.",
