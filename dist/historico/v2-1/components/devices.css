@@ -1,0 +1,11 @@
+device-mockup{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;container-type:inline-size}
+device-mockup>.scene-base{width:100%;height:100%;object-fit:cover;display:block}
+device-mockup [data-screen-slot]{position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center}
+device-mockup[data-device="phone"] [data-screen-slot]{left:35.77%;top:8.28%;width:28.45%;height:81.03%;border-radius:11%/5%;background:#121212}
+device-mockup[data-device="tablet"] [data-screen-slot]{left:20.72%;top:23.94%;width:58.15%;height:46.96%;border-radius:1.7%/2.8%;background:#121212}
+.screen-art{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:6%;padding:7%;color:#F5F5F5}
+.screen-art img{width:82%;height:auto;position:relative;z-index:1}.screen-art p{font:550 2cqw/1.4 Manrope,sans-serif;text-align:center;position:relative;z-index:1}
+.screen-art:after{content:'';width:160%;height:50%;position:absolute;bottom:-30%;border:1px solid #A7C4B5;border-radius:50%}
+[data-device="tablet"] .screen-art{color:#F5F5F5}.screen-art .screen-symbol{width:22%;position:absolute;bottom:8%;right:7%;opacity:.08}
+device-mockup [data-screen-slot]:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(115deg,#ffffff07,transparent 60%)}
+device-mockup [data-app-screen]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}

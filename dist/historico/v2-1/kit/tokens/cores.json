@@ -1,0 +1,121 @@
+[
+  {
+    "id": "laranja",
+    "name": "Laranja",
+    "hex": "#EA580C",
+    "rgb": [
+      234,
+      88,
+      12
+    ],
+    "cmyk_reference": [
+      3,
+      83,
+      100,
+      0
+    ],
+    "role": "Principal; ações com texto navy"
+  },
+  {
+    "id": "teal",
+    "name": "Teal",
+    "hex": "#134E4A",
+    "rgb": [
+      19,
+      78,
+      74
+    ],
+    "cmyk_reference": [
+      100,
+      49,
+      69,
+      49
+    ],
+    "role": "Apoio e fundos escuros"
+  },
+  {
+    "id": "salvia",
+    "name": "Sálvia",
+    "hex": "#A7C4B5",
+    "rgb": [
+      167,
+      196,
+      181
+    ],
+    "cmyk_reference": [
+      36,
+      13,
+      32,
+      0
+    ],
+    "role": "Áreas de apoio e detalhes"
+  },
+  {
+    "id": "creme",
+    "name": "Creme",
+    "hex": "#FEF3C7",
+    "rgb": [
+      254,
+      243,
+      199
+    ],
+    "cmyk_reference": [
+      0,
+      3,
+      27,
+      0
+    ],
+    "role": "Fundo acolhedor"
+  },
+  {
+    "id": "slate",
+    "name": "Slate",
+    "hex": "#334155",
+    "rgb": [
+      51,
+      65,
+      85
+    ],
+    "cmyk_reference": [
+      92,
+      77,
+      45,
+      43
+    ],
+    "role": "Texto secundário"
+  },
+  {
+    "id": "navy",
+    "name": "Navy",
+    "hex": "#0F172A",
+    "rgb": [
+      15,
+      23,
+      42
+    ],
+    "cmyk_reference": [
+      81,
+      72,
+      60,
+      83
+    ],
+    "role": "Texto principal"
+  },
+  {
+    "id": "laranja-luz",
+    "name": "Laranja-luz",
+    "hex": "#F5A261",
+    "rgb": [
+      245,
+      162,
+      97
+    ],
+    "cmyk_reference": [
+      1,
+      44,
+      73,
+      0
+    ],
+    "role": "Somente camada da chama"
+  }
+]
