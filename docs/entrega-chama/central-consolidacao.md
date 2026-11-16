@@ -23,12 +23,12 @@ Esta é a continuidade da mesma entrega, não uma nova fila operacional. Manter 
 
 | Assunto | Conferência necessária | Atualizar na Central |
 |---|---|---|
-| Loja | Envio, revisão, acompanhamento, participantes, erros e pausa no fluxo final | Visão, Jornada, padrões, Entrega e capturas |
-| Entregador | Recebimento, leitura, retorno, confirmação, estados e instalação na revisão final | Jornada, padrões, Entrega e eventual capítulo de evolução já integrado |
-| Admin | Dashboard, consulta, filtros, exportação, cadastro e configurações realmente publicados | Padrões, Entrega, arquitetura e exemplos de componentes utilizados |
-| Integração e acesso | URLs públicas/privadas, compartilhamento da sessão, reconexão e persistência no destino | Roteiro, arquitetura, Entrega e instruções de demonstração |
+| Loja | Envio, revisão, acompanhamento, participantes, erros e pausa no fluxo final | Visão, Jornada, Experiência de uso, Versão atual e capturas |
+| Entregador | Recebimento, leitura, retorno, confirmação, estados e instalação na revisão final | Jornada, Experiência de uso, Versão atual e eventual capítulo de evolução já integrado |
+| Admin | Dashboard, consulta, filtros, exportação, cadastro e configurações realmente publicados | Experiência de uso, Versão atual, arquitetura e exemplos de componentes utilizados |
+| Integração e acesso | URLs públicas/privadas, compartilhamento da sessão, reconexão e persistência no destino | Roteiro, arquitetura, Versão atual e instruções de demonstração |
 | Componentes e marca | Componentes de fato utilizados, contagens, identidade adotada e arquivos do kit | Home, catálogo, fundamentos e guia da marca |
-| Evidências | Revisão fonte, cenários e destino de cada relatório; imagens condizentes com a versão final | Entrega, critérios e capturas da demonstração |
+| Evidências | Revisão fonte, cenários e destino de cada relatório; imagens condizentes com a versão final | Versão atual, critérios e capturas da demonstração |
 | Backlog | Separar o que continua futuro, o que virou implementação e o que ainda exige validação | Fichas canônicas e links de origem, mantendo IDs/rotas |
 | Avaliação | Confirmar se houve pesquisa ou teste físico novo; registrar apenas resultados comprovados | Hipóteses, limitações e próximos aprendizados |
 
@@ -54,3 +54,5 @@ Durante a tarefa, fichas técnicas e finalização do Admin chegaram ao domínio
 Acabamento publicado em https://chama-portfolio.vercel.app/, fonte `59197259e0d9df7a09f285a03a064637e290bf7e`, implantação `dpl_4tNeXf1B63kcrAqU93g9nV66h5zc`. Capturas públicas, 915 hashes de upload, 43 leituras HTTPS e os testes finais de navegação/temas/movimento estão no registro acima. Os 55 destinos do menu e capítulos das frentes recentes permanecem. Retomar desta revisão ou de uma posterior comprovadamente publicada, preservando os consumidores mais recentes; a árvore compartilhada continua com trabalho pendente de outras frentes. Não houve novas dependências ou assets pagos.
 
 Correção seguinte publicada: ícones somente em grupos/subseções, páginas sem ícones, landing como link discreto no rodapé da sidebar. Fonte `6b56d8c77a2223c349a2ef6952e7499bdc376cce`, implantação `dpl_H5R2SwEmA3EZEK2KRXjq1vETXLpU`, mesmo domínio permanente. [Pedido, implementação e validação pública](../evidence/chama-central-nav/README.md). Esta revisão substitui o painel destacado da landing; a revisão factual final continua pendente.
+
+Reorganização posterior publicada: **Produto · Experiência de uso · Design · Engenharia**, com Processos no Design. Produto incorpora Versão atual, critérios e backlog; os seis capítulos de uso ficam em seção própria. Breadcrumbs, categorias, links relacionados e leitura sequencial acompanham a mudança, mantendo os endereços. Fonte `eae22ba0a7c3c142599c8bc5f81341371d868a7d`, implantação `dpl_41nFej4xGxRbQtNcbJv918xc8yub`, no domínio permanente. A publicação concorrente da Loja (`493a4f6`) foi incorporada e preservada. [Decisões, reconciliação e verificações públicas](../evidence/chama-central-sections/README.md). A revisão factual final continua conforme a matriz acima.

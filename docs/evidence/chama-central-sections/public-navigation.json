@@ -1,0 +1,46 @@
+{
+  "origin": "https://chama-portfolio.vercel.app",
+  "at": "2026-11-16T22:47:16.736Z",
+  "checks": [
+    {
+      "name": "experience",
+      "path": "/patterns/contact-request",
+      "group": "Experiência de uso",
+      "section": null,
+      "passed": true
+    },
+    {
+      "name": "processes",
+      "path": "/design/evolution/entregador",
+      "group": "Design",
+      "section": "Processos",
+      "passed": true
+    },
+    {
+      "name": "current-product",
+      "path": "/product/delivery",
+      "group": "Produto",
+      "width": 390,
+      "theme": "light",
+      "violations": [],
+      "passed": true
+    },
+    {
+      "path": "/product/traceability",
+      "currentVersionLinks": [
+        "versão atual",
+        "← AnteriorVersão atual"
+      ],
+      "passed": true
+    },
+    {
+      "path": "/product/backlog",
+      "currentVersionLinks": [
+        "Consultar versão atual"
+      ],
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
