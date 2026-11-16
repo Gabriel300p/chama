@@ -4,6 +4,8 @@ import json
 import sys
 import termios
 import urllib.request
+import urllib.error
+import urllib.parse
 from pathlib import Path
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -17,13 +19,28 @@ finally:termios.tcsetattr(sys.stdin,termios.TCSANOW,attrs)
 token=data['token'];token=token if token.startswith('Bearer ') else 'Bearer '+token
 opener=urllib.request.build_opener(NoRedirect())
 results=[]
+redirects=[]
+origin=urllib.parse.urlsplit(data['url'])
 for route in ['', 'styles.css','components/device-mockup.js','assets/photos/hero-bairro-v21.webp','assets/graphics/camiseta.svg','kit/chama-brand-kit-v2-1.zip','estudos/','refino-c/','historico/v1/','historico/v2/','kit/style-guide.html','kit/tokens/ui-dark.json']:
-    request=urllib.request.Request(data['url'].rstrip('/')+'/'+route,headers={'OAI-Sites-Authorization':token})
-    with opener.open(request,timeout=60) as response:
+    url=data['url'].rstrip('/')+'/'+route
+    for attempt in range(4):
+        request=urllib.request.Request(url,headers={'OAI-Sites-Authorization':token})
+        try:
+            response=opener.open(request,timeout=60)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in [301,302,303,307,308]:raise
+            target=urllib.parse.urljoin(url,e.headers['Location'])
+            parsed=urllib.parse.urlsplit(target)
+            assert (parsed.scheme,parsed.netloc)==(origin.scheme,origin.netloc),'Refusing credential forwarding outside the selected Site'
+            redirects.append({'from':urllib.parse.urlsplit(url).path,'to':parsed.path,'status':e.code})
+            url=target
+    else:raise RuntimeError('Too many redirects')
+    with response:
         body=response.read();assert response.status==200
         if route=='':assert b'kit/chama-brand-kit-v2-1.zip' in body and b'device-mockup' in body
         if route.endswith('.zip'):assert hashlib.sha256(body).hexdigest()==data['zip_sha256']
         results.append({'path':'/'+route,'status':response.status,'bytes':len(body)})
-report={'url':data['url'],'deployment_id':data['deployment_id'],'status':'passed','routes':results,'zip_sha256':data['zip_sha256']}
+report={'url':data['url'],'deployment_id':data['deployment_id'],'status':'passed','routes':results,'canonical_redirects':redirects,'zip_sha256':data['zip_sha256']}
 (Path(__file__).resolve().parents[1]/'verification-live.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report),flush=True)
