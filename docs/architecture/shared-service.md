@@ -15,7 +15,7 @@ A sessão inicia com exemplos. Recarregar qualquer app consulta o estado corrent
 | `POST /api/contacts` | Recebe `sessionId`, `storeId`, `data`, `operationId`, `allowDuplicate`; retorna `sessionId`, `revision`, `contact` |
 | `POST /api/contacts/:id/confirm` | Recebe `sessionId`, `courierId`; retorna `sessionId`, `revision`, `contact` |
 | `GET /api/events` | SSE `changed`, com `sessionId` e `revision`; inclui o estado corrente ao conectar |
-| `POST /api/demo/reset` | Recebe `sessionId`, `mode: examples|empty`; retorna o snapshot substituto |
+| `POST /api/demo/reset` | Recebe `sessionId`, `mode: examples\|empty`; retorna o snapshot substituto |
 
 Erros JSON contêm `message`, `code` e, para duplicidade, `existingId`. Validação usa 400, vínculo ausente usa 404 e conflitos de duplicidade/operação/sessão usam 409. Origin externo usa 403. Mutações exigem JSON e uma sessão vigente. A checagem de origem protege o preview contra chamadas de outras páginas; não representa autenticação de produção.
 
@@ -52,6 +52,6 @@ Logs: `journalctl -u chama-api-preview.service`. Saúde: `/api/health` por qualq
 
 `npm test`, typecheck, lint, build e check:boundaries cobrem contratos e isolamento. As suítes visuais existentes usam explicitamente cenários locais. `npm run test:integration:e2e` usa três contextos de navegador independentes e reinicia os dados fictícios; não execute durante outra demonstração.
 
-A suíte integrada aceita `CHAMA_REQUESTER_ORIGIN`, `CHAMA_COURIER_ORIGIN`, `CHAMA_ADMIN_ORIGIN`, `CHAMA_CHROME`, `CHAMA_QA_OUTPUT` e, se o ambiente não resolver MagicDNS, `CHAMA_TAILNET_IP` para resolução no Chrome com TLS verificado. Usa Chrome com sandbox e launcher sem privilégios, seguindo o padrão existente do projeto. Resultados e capturas revisadas ficam em `docs/evidence/chama-shared-service` após a validação no destino.
+A suíte integrada aceita `CHAMA_REQUESTER_ORIGIN`, `CHAMA_COURIER_ORIGIN`, `CHAMA_ADMIN_ORIGIN`, `CHAMA_CHROME`, `CHAMA_QA_OUTPUT` e, se o ambiente não resolver MagicDNS, `CHAMA_TAILNET_IP` para resolução no Chrome com TLS verificado. Usa Chrome com sandbox e launcher sem privilégios, seguindo o padrão existente do projeto. [Resultados e capturas revisadas no destino](../evidence/chama-shared-service/README.md).
 
 Não houve pesquisa com usuários reais. O requisito de atualização imediata é para apps abertos e conectados; o serviço não implementa push para apps fechados. Há consumo adicional de memória e CPU no host; não foi adicionado custo de provedor.

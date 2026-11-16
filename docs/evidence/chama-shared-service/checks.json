@@ -1,0 +1,59 @@
+{
+  "observedAt": "2026-11-16T04:38:55.268571+00:00",
+  "codeRevision": "099d96a",
+  "buildRevision": "6ebca136745d4802056792f45fc61c3d7ea8aea1",
+  "finalState": {
+    "typecheck": "passed (13 projects)",
+    "lint": "passed (13 projects; 9 existing admin CSS warnings)",
+    "tests": {
+      "passed": 33,
+      "files": 9
+    },
+    "build": "passed (API and five web apps)",
+    "boundaries": "passed (219 source files)",
+    "requesterRegression": "passed (five browser groups, including accessibility)"
+  },
+  "checks": [
+    {
+      "command": "NX_DAEMON=false npx nx run-many -t typecheck,lint,test --parallel=3",
+      "note": "All tests and lint passed. A missing ServiceNotice prop binding was corrected; the affected UI target was rerun successfully."
+    },
+    {
+      "command": "NX_DAEMON=false npx nx run-many -t typecheck,lint,test --projects=chama-ui --parallel=2",
+      "exitCode": 0
+    },
+    {
+      "command": "NX_DAEMON=false npm run build",
+      "exitCode": 0
+    },
+    {
+      "command": "NX_DAEMON=false npm run check:boundaries",
+      "exitCode": 0
+    }
+  ],
+  "logs": {
+    "output/shared-checks.log": {
+      "sha256": "8fbadecf01ec2a00e04ac461ba10423a6868728721e130452f4ee6c6dafe2ecd"
+    },
+    "output/shared-ui-checks.log": {
+      "sha256": "548ad966dd9355de071afedcd11bf89dac1903bd647b5478b6e603c672f4a5d3"
+    },
+    "output/shared-build.log": {
+      "sha256": "62690b4410565e1d4e2607747cc381cc8d58b5619e429de8a6f791b072229a68"
+    }
+  },
+  "browser": {
+    "sandbox": true,
+    "launcher": "existing /tmp/chama-architecture-browser/chrome drops Chrome privileges to nobody",
+    "tlsVerification": true,
+    "independentContexts": 3,
+    "pageErrors": 0,
+    "insecureRequests": 0
+  },
+  "costs": {
+    "newExternalServices": 0,
+    "addedProcesses": 3,
+    "approximateMemoryMiBObserved": 180,
+    "note": "Timestamped host observation after restart, not a memory limit or benchmark."
+  }
+}
