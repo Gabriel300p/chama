@@ -46,6 +46,11 @@ const report = {
 };
 let browser;
 async function check(name, run) {
+	if (
+		process.env.CHAMA_PUSH_CHECK &&
+		!new RegExp(process.env.CHAMA_PUSH_CHECK).test(name)
+	)
+		return;
 	await run();
 	report.checks.push(name);
 	console.log(`PASS ${name}`);
@@ -140,11 +145,9 @@ try {
 			assert.ok(link.startsWith(`${origin}/entregador/`));
 			assert.match(link, /#convite=[a-f0-9]{48}$/);
 			await expect(
-				pc
-					.locator("svg")
-					.filter({
-						has: pc.locator("title", { hasText: "Convite para conectar" }),
-					}),
+				pc.locator("svg").filter({
+					has: pc.locator("title", { hasText: "Convite para conectar" }),
+				}),
 			).toBeVisible();
 			await axe(pc, "invitation desktop");
 			await pc.screenshot({ path: `${output}/invite-1440.png` });
@@ -200,6 +203,13 @@ try {
 			contact = store.list()[0];
 			assert.equal(contact.status, "pending");
 			await expect(phone.locator(".hero-stage")).toContainText("PUSH-2088");
+			await expect(phone.locator(".notification-toast-layer")).toHaveAttribute(
+				"data-phase",
+				"visible",
+			);
+			await expect(phone.locator(".notification-toast")).toHaveCount(0, {
+				timeout: 5000,
+			});
 			await phone.getByRole("button", { name: /Notificações,/ }).click();
 			await expect(phone.locator(".notice-list")).toContainText("PUSH-2088");
 			await axe(phone, "inbox mobile");
@@ -237,8 +247,10 @@ try {
 			await phone.reload();
 			await expect(phone.locator(".contact-timeline")).toBeVisible();
 			await phone.screenshot({ path: `${output}/confirmed-390.png` });
-			store.reset("empty");
-			await app.notifications.sweep();
+			const reset = await pc.request.post(`${origin}/api/demo/reset`, {
+				data: { sessionId: oldSession, mode: "empty" },
+			});
+			assert.equal(reset.status(), 200);
 			await phone.goto(
 				`${origin}/entregador/?contact=${contact.id}&operation=${oldSession}`,
 			);

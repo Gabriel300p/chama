@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, rename, symlink, writeFile } from "node:fs/promises";
+import { cp, mkdir, rename, stat, symlink, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const revision = execFileSync("git", ["rev-parse", "HEAD"], {
@@ -32,6 +32,17 @@ for (const app of apps) {
 			},
 		},
 	);
+	const previous = resolve(root, "current", app, "assets");
+	if (
+		await stat(previous)
+			.then(() => true)
+			.catch(() => false)
+	)
+		await cp(previous, resolve(destination, app, "assets"), {
+			recursive: true,
+			force: false,
+			errorOnExist: false,
+		});
 }
 await writeFile(
 	resolve(destination, "release.json"),

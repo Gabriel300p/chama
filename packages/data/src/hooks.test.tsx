@@ -2,6 +2,7 @@ import type {
 	Contact,
 	ContactService,
 	ContactServiceEvent,
+	PushService,
 	RequestData,
 } from "@chama/domain";
 import { onlineManager } from "@tanstack/react-query";
@@ -10,6 +11,42 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ContactProvider } from "./ContactProvider";
 import { useContacts, useCreateContact } from "./hooks";
+import { usePushTarget } from "./push-hooks";
+
+it("refreshes an open push target when the shared operation changes", async () => {
+	let listener: ((event: ContactServiceEvent) => void) | undefined;
+	const service = Object.assign(new TestService([]), {
+		subscribe: (callback: (event: ContactServiceEvent) => void) => {
+			listener = callback;
+			return () => {};
+		},
+	});
+	let expired = false;
+	const unused = async (): Promise<never> => {
+		throw new Error("Unexpected operation");
+	};
+	const push: PushService = {
+		configuration: unused,
+		invitation: unused,
+		redeem: unused,
+		device: unused,
+		subscribe: unused,
+		unsubscribe: unused,
+		target: async () =>
+			expired
+				? { valid: false, reason: "expired" }
+				: { valid: true, reason: "pending", contactId: "CH-1" },
+	};
+	const hook = renderHook(() => usePushTarget(push, "old-operation", "CH-1"), {
+		wrapper: wrapper(service),
+	});
+	await waitFor(() => expect(hook.result.current.data?.valid).toBe(true));
+	await act(async () => {
+		expired = true;
+		listener?.({ type: "changed" });
+	});
+	await waitFor(() => expect(hook.result.current.data?.reason).toBe("expired"));
+});
 
 function makeContact(storeId: string, reference: string): Contact {
 	return {

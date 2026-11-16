@@ -29,6 +29,7 @@ function ContactProvider({
 			runtime.service.subscribe?.((event) => {
 				if (event.type === "connection") setConnection(event.status);
 				else {
+					void client.invalidateQueries({ queryKey: ["push"] });
 					const queryKey = contactKeys.all(runtime.id);
 					void client
 						.cancelQueries({ queryKey })
