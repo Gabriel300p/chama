@@ -1,6 +1,6 @@
 {
   "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
-  "deployment_id": "appgdep_6afa7226ee848191990bd42146c5a3a5",
+  "deployment_id": "appgdep_6afa73c5484881918bf20f3295bc2112",
   "status": "passed",
   "routes": [
     {
@@ -11,12 +11,22 @@
     {
       "path": "/styles.css",
       "status": 200,
-      "bytes": 18815
+      "bytes": 18805
     },
     {
       "path": "/components/device-mockup.js",
       "status": 200,
       "bytes": 875
+    },
+    {
+      "path": "/kit/fonts/bricolage.woff2",
+      "status": 200,
+      "bytes": 205156
+    },
+    {
+      "path": "/kit/fonts/manrope.woff2",
+      "status": 200,
+      "bytes": 53696
     },
     {
       "path": "/assets/photos/hero-bairro-v21.webp",
@@ -77,5 +87,5 @@
     }
   ],
   "zip_sha256": "384435b79bc3218e8ecb6d594bf0336ae16aadf9a0e999abcb3ab949d65364a8",
-  "css_sha256": "6c0fe4fa2c03105323a10f7302b328f9a2fe270a7cd3fa4bad9fa3e85218c71c"
+  "css_sha256": "58bbc032c6befe1fd7e3062f121d105e1e12425b227e6b1b2e74183b7a61a7fe"
 }

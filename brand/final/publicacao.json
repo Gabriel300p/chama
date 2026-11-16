@@ -1,8 +1,8 @@
 {
-  "id": "appgdep_6afa7226ee848191990bd42146c5a3a5",
+  "id": "appgdep_6afa73c5484881918bf20f3295bc2112",
   "project_id": "appgprj_6afa2c862d708191973bc567ae978594",
   "title": "Chama — identidade e kit da marca",
-  "version_id": "appgprj_6afa2c862d708191973bc567ae978594~appgver_962bb568cc2481918e23b5f415e36224",
+  "version_id": "appgprj_6afa2c862d708191973bc567ae978594~appgver_e464718947048191a30a3719f585b087",
   "type": "publish",
   "status": "succeeded",
   "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
@@ -11,13 +11,13 @@
   "provider_deployment_id": "release---6afa2ce321c88191a1f901aeb41098b7",
   "failure_message": null,
   "env_set_revision": 0,
-  "updated_at": "2026-11-16T03:02:15.034351+00:00",
+  "updated_at": "2026-11-16T03:09:07.646102+00:00",
   "release": "2.1.1",
-  "source_commit": "2a9805825935b5306534050c251a19f50eb47c48",
+  "source_commit": "35419d976ce235fce785c632f033379cc6f97153",
   "kit_sha256": "384435b79bc3218e8ecb6d594bf0336ae16aadf9a0e999abcb3ab949d65364a8",
   "mode": "dark",
   "photography": "Six original AI mockups retained; cyclist hero and shopkeeper in next section; counter conversation excluded",
   "audience": "existing owner-private policy preserved",
   "hero_layout": "Original dark editorial hero from revision 2.1, cyclist first and shopkeeper in next section",
-  "css_sha256": "6c0fe4fa2c03105323a10f7302b328f9a2fe270a7cd3fa4bad9fa3e85218c71c"
+  "css_sha256": "58bbc032c6befe1fd7e3062f121d105e1e12425b227e6b1b2e74183b7a61a7fe"
 }
