@@ -1,0 +1,557 @@
+
+ NX   Running targets typecheck, lint, test, build for 12 projects:
+
+- admin
+- chama-ui
+- chama-domain
+- chama-data
+- chama-demo
+- chama-mock
+- chama-transport
+- api
+- loja
+- entregador
+- docs
+- marca
+
+
+
+> nx run chama-domain:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/domain/tsconfig.json
+
+
+> nx run chama-domain:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/domain/vitest.config.ts
+
+(node:654852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:654922) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:654923) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  05:47:47
+   Duration  960ms (transform 265ms, setup 0ms, import 697ms, tests 58ms, environment 0ms)
+
+
+> nx run chama-domain:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/domain/src
+
+Checked 7 files in 73ms. No fixes applied.
+
+> nx run chama-mock:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/mock/tsconfig.json
+
+
+> nx run chama-mock:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/mock/vitest.config.ts
+
+(node:654937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:654972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:654971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  05:47:50
+   Duration  7.70s (transform 822ms, setup 0ms, import 2.09s, tests 6.13s, environment 0ms)
+
+
+> nx run chama-mock:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/mock/src
+
+Checked 6 files in 34ms. No fixes applied.
+
+> nx run chama-data:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/data/vitest.config.ts
+
+(node:655242) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:655419) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  05:47:59
+   Duration  8.91s (transform 505ms, setup 0ms, import 1.33s, tests 422ms, environment 5.97s)
+
+
+> nx run chama-transport:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/transport/tsconfig.json
+
+
+> nx run chama-data:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/data/tsconfig.json
+
+
+> nx run chama-transport:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/transport/vitest.config.ts
+
+(node:655985) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:656045) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:48:34
+   Duration  2.11s (transform 577ms, setup 0ms, import 967ms, tests 212ms, environment 0ms)
+
+
+> nx run chama-transport:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/transport/src
+
+Checked 4 files in 141ms. No fixes applied.
+
+> nx run chama-data:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/data/src
+
+Checked 9 files in 81ms. No fixes applied.
+
+> nx run chama-demo:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/demo/vitest.config.ts
+
+(node:656090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:656145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:48:36
+   Duration  8.67s (transform 549ms, setup 0ms, import 945ms, tests 6.78s, environment 0ms)
+
+
+> nx run chama-demo:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/demo/tsconfig.json
+
+
+> nx run chama-demo:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/demo/src
+
+Checked 9 files in 86ms. No fixes applied.
+
+> nx run api:build  [local cache]
+
+> tsc -p apps/api/tsconfig.json
+
+
+> nx run api:test  [existing outputs match the cache, left as is]
+
+> vitest run --config apps/api/vitest.config.ts
+
+(node:668114) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:668148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  05:56:21
+   Duration  4.08s (transform 310ms, setup 0ms, import 508ms, tests 3.26s, environment 0ms)
+
+
+> nx run api:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p apps/api/tsconfig.json
+
+
+> nx run marca:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p apps/marca/tsconfig.json
+
+
+> nx run admin:build  [local cache]
+
+> vite build --config apps/admin/vite.config.ts
+
+(node:675201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.1.0 building client environment for production...
+[2Ktransforming...[32m✓[0m 1163 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mapps/admin/dist/[0m[32mindex.html                                     [0m[1;2m  0.47 kB[0m[2m │ gzip:   0.32 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[32mfavicon-Di0KMHha.svg                    [0m[1;2m  1.12 kB[0m[2m │ gzip:   0.43 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[32mchama-horizontal-reverso-mj5TEslh.svg   [0m[1;2m  7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[32mchama-horizontal-colorido-C6Jgplmf.svg  [0m[1;2m  7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[32mmanrope-DfVztAU0.woff2                  [0m[1;2m 53.69 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[32mbricolage-BmIJQzag.woff2                [0m[1;2m205.15 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[35mindex-DN2COwFc.css                      [0m[1;2m 87.34 kB[0m[2m │ gzip:  15.75 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[36msettings-9fwKqFhk.js                    [0m[1;2m 52.47 kB[0m[2m │ gzip:  18.28 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[36mdashboard-CVEw6XFo.js                   [0m[1;2m372.59 kB[0m[2m │ gzip: 108.85 kB[0m
+[2mapps/admin/dist/[0m[2massets/[0m[36mindex-CrslsTP5.js                       [0m[33;1m836.19 kB[0m[2m │ gzip: 251.80 kB[0m
+
+[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m
+✓ built in 2.77s
+
+> nx run marca:build  [local cache]
+
+> vite build --config apps/marca/vite.config.ts
+
+(node:664957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.1.0 building client environment for production...
+[2Ktransforming...[32m✓[0m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mapps/marca/dist/[0m[32mindex.html                       [0m[1;2m  0.70 kB[0m[2m │ gzip:  0.43 kB[0m
+[2mapps/marca/dist/[0m[2massets/[0m[32mmanrope-DfVztAU0.woff2    [0m[1;2m 53.69 kB[0m
+[2mapps/marca/dist/[0m[2massets/[0m[32mbricolage-BmIJQzag.woff2  [0m[1;2m205.15 kB[0m
+[2mapps/marca/dist/[0m[2massets/[0m[35mindex-BCQ3Mang.css        [0m[1;2m 26.97 kB[0m[2m │ gzip:  6.08 kB[0m
+[2mapps/marca/dist/[0m[2massets/[0m[36mindex-BtJczlYo.js         [0m[1;2m219.16 kB[0m[2m │ gzip: 67.09 kB[0m
+
+✓ built in 4.95s
+
+> nx run admin:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/admin/src
+
+Checked 63 files in 496ms. No fixes applied.
+
+> nx run marca:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/marca/src
+
+Checked 19 files in 245ms. No fixes applied.
+
+> nx run api:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/api/src
+
+Checked 3 files in 107ms. No fixes applied.
+
+> nx run entregador:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/entregador/src
+
+Checked 8 files in 128ms. No fixes applied.
+
+> nx run loja:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/loja/src
+
+Checked 50 files in 376ms. No fixes applied.
+
+> nx run chama-ui:typecheck
+
+> tsc -p packages/ui/tsconfig.json
+
+
+> nx run chama-ui:test
+
+> vitest run --config packages/ui/vitest.config.ts
+
+(node:675322) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:675353) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:675354) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:675360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:675389) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:675398) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:675410) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  6 passed (6)
+      Tests  22 passed (22)
+   Start at  06:02:37
+   Duration  13.01s (transform 1.49s, setup 255ms, import 18.94s, tests 6.61s, environment 10.12s)
+
+
+> nx run chama-ui:lint
+
+> biome check packages/ui/src
+
+Checked 77 files in 180ms. No fixes applied.
+
+> nx run loja:typecheck
+
+> tsc -p apps/loja/tsconfig.json
+
+
+> nx run admin:typecheck
+
+> tsc -p apps/admin/tsconfig.json
+
+
+> nx run entregador:typecheck
+
+> tsc -p apps/entregador/tsconfig.json
+
+
+> nx run docs:typecheck
+
+> tsc -p apps/docs/tsconfig.json
+
+
+> nx run loja:build
+
+> vite build --config apps/loja/vite.config.ts
+
+(node:675920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.1.0 building client environment for production...
+[2Ktransforming...[32m✓[0m 725 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mapps/loja/dist/[0m[32mindex.html                                     [0m[1;2m  0.54 kB[0m[2m │ gzip:   0.35 kB[0m
+[2mapps/loja/dist/[0m[2massets/[0m[32mfavicon-Di0KMHha.svg                    [0m[1;2m  1.12 kB[0m[2m │ gzip:   0.43 kB[0m
+[2mapps/loja/dist/[0m[2massets/[0m[32mchama-horizontal-reverso-mj5TEslh.svg   [0m[1;2m  7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/loja/dist/[0m[2massets/[0m[32mchama-horizontal-colorido-C6Jgplmf.svg  [0m[1;2m  7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/loja/dist/[0m[2massets/[0m[32mmanrope-DfVztAU0.woff2                  [0m[1;2m 53.69 kB[0m
+[2mapps/loja/dist/[0m[2massets/[0m[32mbricolage-BmIJQzag.woff2                [0m[1;2m205.15 kB[0m
+[2mapps/loja/dist/[0m[2massets/[0m[35mindex-Bf-EbN_k.css                      [0m[1;2m 87.04 kB[0m[2m │ gzip:  15.73 kB[0m
+[2mapps/loja/dist/[0m[2massets/[0m[36mindex-CSwQ2RZy.js                       [0m[33;1m890.33 kB[0m[2m │ gzip: 270.62 kB[0m
+
+✓ built in 1.76s
+[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m
+
+> nx run loja:test
+
+> vitest run --config apps/loja/vitest.config.ts
+
+(node:675876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:675903) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:675902) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  06:03:26
+   Duration  6.59s (transform 1.73s, setup 0ms, import 6.63s, tests 52ms, environment 0ms)
+
+
+> nx run marca:test
+
+> vitest run --config apps/marca/vitest.config.ts
+
+(node:675953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:675978) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  06:03:32
+   Duration  2.65s (transform 349ms, setup 0ms, import 680ms, tests 104ms, environment 1.51s)
+
+
+> nx run entregador:build
+
+> vite build --config apps/entregador/vite.config.ts
+
+(node:676059) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.1.0 building client environment for production...
+[2Ktransforming...[32m✓[0m 670 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mapps/entregador/dist/[0m[32mindex.html                                     [0m[1;2m  0.46 kB[0m[2m │ gzip:   0.31 kB[0m
+[2mapps/entregador/dist/[0m[2massets/[0m[32mchama-horizontal-reverso-mj5TEslh.svg   [0m[1;2m  7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/entregador/dist/[0m[2massets/[0m[32mchama-horizontal-colorido-C6Jgplmf.svg  [0m[1;2m  7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/entregador/dist/[0m[2massets/[0m[32mmanrope-DfVztAU0.woff2                  [0m[1;2m 53.69 kB[0m
+[2mapps/entregador/dist/[0m[2massets/[0m[32mbricolage-BmIJQzag.woff2                [0m[1;2m205.15 kB[0m
+[2mapps/entregador/dist/[0m[2massets/[0m[35mindex-DJPiXEPb.css                      [0m[1;2m 90.08 kB[0m[2m │ gzip:  16.32 kB[0m
+[2mapps/entregador/dist/[0m[2massets/[0m[36mindex-86aZOFka.js                       [0m[33;1m696.22 kB[0m[2m │ gzip: 216.30 kB[0m
+
+✓ built in 1.92s
+[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m
+
+> nx run docs:build
+
+> vite build --config apps/docs/vite.config.ts
+
+(node:676107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v8.1.0 building client environment for production...
+[2Ktransforming...[32m✓[0m 700 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mapps/docs/dist/[0m[2massets/[0m[32mprocess-restart-C8-rBRiu.json              [0m[1;2m    0.26 kB[0m[2m │ gzip:   0.20 kB[0m
+[2mapps/docs/dist/[0m[32mindex.html                                        [0m[1;2m    0.96 kB[0m[2m │ gzip:   0.52 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mfavicon-Di0KMHha.svg                       [0m[1;2m    1.12 kB[0m[2m │ gzip:   0.43 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mhttps-report-TlEy34D6.json                 [0m[1;2m    1.21 kB[0m[2m │ gzip:   0.48 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mproduct-smoke-D1qd8kCp.json                [0m[1;2m    1.64 kB[0m[2m │ gzip:   0.70 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mchecks-DbjIqPg6.json                       [0m[1;2m    1.93 kB[0m[2m │ gzip:   0.93 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mREADME-CwvMw2TU.md                         [0m[1;2m    2.37 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mhttps-readback-DQaZTpks.json               [0m[1;2m    2.64 kB[0m[2m │ gzip:   0.93 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32m08-ia-sintese-D0mIjfcw.md                  [0m[1;2m    2.67 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32m09-ia-diario-K6nKv-8X.md                   [0m[1;2m    5.13 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mmatrizes-CaVp1zMi.md                       [0m[1;2m    5.83 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mchama-horizontal-reverso-mj5TEslh.svg      [0m[1;2m    7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mchama-horizontal-colorido-C6Jgplmf.svg     [0m[1;2m    7.31 kB[0m[2m │ gzip:   3.31 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mportal-notion-D2J6dMhF.md                  [0m[1;2m   10.12 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32ms02-disponibilidade-CNBllIke.drawio        [0m[1;2m   12.01 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32ms03-estados-consulta-R_9eSTti.drawio       [0m[1;2m   12.02 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32ma02-arquitetura-alvo-CUmIIa8G.drawio       [0m[1;2m   14.81 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mf04-1-busca-filtros-DZ3jD1pg.drawio        [0m[1;2m   15.24 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mf04-2-detalhe-retorno-zeskPPa9.drawio      [0m[1;2m   15.28 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32ms01-contato-apoio-B1shlQUh.drawio          [0m[1;2m   15.45 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mf02-2-confirmacao-C_NiSS_8.drawio          [0m[1;2m   15.81 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mf05-disponibilidade-BGZC-ZQy.drawio        [0m[1;2m   15.95 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32ma03-sequencia-confirmacao-TgJhw1te.drawio  [0m[1;2m   16.22 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mf02-1-leitura-retorno-DmHL6S4T.drawio      [0m[1;2m   16.77 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mf03-apoio-ciencia-BpfKtJ-5.drawio          [0m[1;2m   16.87 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32ma01-navegacao-BPF-lkKx.drawio              [0m[1;2m   17.02 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mb01-blueprint-CWEij116.drawio              [0m[1;2m   19.83 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mv00-visao-do-servico-Ch5DG4Zp.drawio       [0m[1;2m   23.14 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mjornadas-ZDpTRsWe.pdf                      [0m[1;2m   27.17 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mpadrao-chama-CLWUVxHD.svg                  [0m[1;2m   31.83 kB[0m[2m │ gzip:   0.85 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mentregador-BkwCkStW.png                    [0m[1;2m   40.67 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mmanrope-DfVztAU0.woff2                     [0m[1;2m   53.69 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mestados-BYR93_73.pdf                       [0m[1;2m   88.07 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32moperacao-CzhXclNj.pdf                      [0m[1;2m   89.43 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mentregador-B0wP7LvI.pdf                    [0m[1;2m   90.01 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mloja-xYTjmo6y.png                          [0m[1;2m   94.63 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mf01-solicitar-contato-B4fD-163.pdf         [0m[1;2m   95.28 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32marquitetura-3h8iASdd.pdf                   [0m[1;2m   98.05 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32madmin-B9fCgvfW.png                         [0m[1;2m  104.00 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mbricolage-BmIJQzag.woff2                   [0m[1;2m  205.15 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mhero-bairro-v21-D85yIZXT.webp              [0m[1;2m  233.23 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mjornadas-DcQKR4n_.zip                      [0m[1;2m  328.71 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mloja-editorial-v21-BpjSexSC.webp           [0m[1;2m  331.23 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mestados-CD0Zwp_N.zip                       [0m[1;2m  746.43 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mentregador-BO8iRwC-.zip                    [0m[1;2m  837.06 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32moperacao-Cqkypjhx.zip                      [0m[1;2m  840.54 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32marquitetura-BO0sWosg.zip                   [0m[1;2m  846.00 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[32mchama-marco-01-2Tb-wBWB.zip                [0m[1;2m1,422.85 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[35mPresentation-D-alRyRU.css                  [0m[1;2m    6.82 kB[0m[2m │ gzip:   1.69 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[35mDiagramExplorer-D8QB0IX5.css               [0m[1;2m    7.03 kB[0m[2m │ gzip:   1.92 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[35mindex-aqN7g8h_.css                         [0m[1;2m  124.00 kB[0m[2m │ gzip:  22.70 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mhttps-report-BmT4Btul.js                   [0m[1;2m    0.05 kB[0m[2m │ gzip:   0.07 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mAdminPage-lUFysXZf.js                      [0m[1;2m    0.08 kB[0m[2m │ gzip:   0.08 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mReturnPage-DnABbmKV.js                     [0m[1;2m    0.08 kB[0m[2m │ gzip:   0.08 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mJourneyPage-C-w3f9hn.js                    [0m[1;2m    0.08 kB[0m[2m │ gzip:   0.08 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mBrandDevice-DP0Whfib.js                    [0m[1;2m    0.74 kB[0m[2m │ gzip:   0.47 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mInlineContent-Cg-zdMH1.js                  [0m[1;2m    0.77 kB[0m[2m │ gzip:   0.47 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mprocess-DIztlwK2.js                        [0m[1;2m    1.13 kB[0m[2m │ gzip:   0.65 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mArtifactLinks-BoL-uz1x.js                  [0m[1;2m    1.83 kB[0m[2m │ gzip:   0.90 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mStatusPage-CiapF1IJ.js                     [0m[1;2m    2.12 kB[0m[2m │ gzip:   1.07 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mComponentDocPage-D60l8-S6.js               [0m[1;2m    2.20 kB[0m[2m │ gzip:   0.94 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mRequestPage-D70XorGb.js                    [0m[1;2m    2.64 kB[0m[2m │ gzip:   1.26 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mFeedbackPage-Bqrzo-FB.js                   [0m[1;2m    2.78 kB[0m[2m │ gzip:   1.33 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mProcessPage-DdPb2yKE.js                    [0m[1;2m    3.30 kB[0m[2m │ gzip:   1.46 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mInputPage-DMyESohP.js                      [0m[1;2m    3.64 kB[0m[2m │ gzip:   1.63 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mDeliveryPage-C-zBbF-k.js                   [0m[1;2m    5.04 kB[0m[2m │ gzip:   1.98 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mTraceabilityPage-uqmBxKz4.js               [0m[1;2m    8.73 kB[0m[2m │ gzip:   3.02 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mPresentation-qgwSJ2s_.js                   [0m[1;2m   11.48 kB[0m[2m │ gzip:   3.66 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mreact-dom-NcVFnNBJ.js                      [0m[1;2m   12.20 kB[0m[2m │ gzip:   4.36 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mBrandPage-B54kweBv.js                      [0m[1;2m   15.89 kB[0m[2m │ gzip:   5.15 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mdemos-DArb2qhB.js                          [0m[1;2m   18.09 kB[0m[2m │ gzip:   5.20 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mLibraryPage-BEbZofuZ.js                    [0m[1;2m   23.95 kB[0m[2m │ gzip:   8.77 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mExpandedPage-DHLb7oNf.js                   [0m[1;2m   32.11 kB[0m[2m │ gzip:  11.44 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mDiagramExplorer-Cyj1dGvn.js                [0m[1;2m   92.58 kB[0m[2m │ gzip:  20.79 kB[0m
+[2mapps/docs/dist/[0m[2massets/[0m[36mindex-IKpy6NUh.js                          [0m[33;1m  767.99 kB[0m[2m │ gzip: 237.37 kB[0m
+
+[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m
+✓ built in 3.62s
+
+> nx run docs:lint
+
+> biome check apps/docs/src
+
+Checked 111 files in 239ms. No fixes applied.
+
+> nx run admin:test
+
+> vitest run --config apps/admin/vitest.config.ts
+
+(node:675987) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-admin-sync
+
+(node:676018) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:676012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:676011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:676037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:676044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:676052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  6 passed (6)
+      Tests  17 passed (17)
+   Start at  06:03:33
+   Duration  10.55s (transform 3.42s, setup 0ms, import 20.34s, tests 132ms, environment 1ms)
+
+
+
+
+ NX   Successfully ran targets typecheck, lint, test, build for 12 projects
+
+Nx read the output from the cache instead of running the command for 26 out of 40 tasks.
+
