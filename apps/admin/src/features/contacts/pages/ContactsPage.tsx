@@ -1,15 +1,17 @@
 import { useContacts } from "@chama/data";
 import { dayKey } from "@chama/domain";
 import { downloadCsv, TableQueryActions, useToast } from "@chama/ui/composites";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ContactDialog } from "../../../shared/components/ContactDialog";
 import { PageHeader } from "../../../shared/components/PageHeader";
 import { QueryNotice } from "../../../shared/components/QueryNotice";
+import { useOperationClock } from "../../../shared/hooks/useOperationClock";
+import { paginateRows } from "../../../shared/models/pagination";
 import { ContactFilters } from "../components/ContactFilters";
 import { ContactResults } from "../components/ContactResults";
 import { useContactFilters } from "../hooks/useContactFilters";
 import { ContactColumns } from "../models/columns";
-import { selectContacts } from "../models/contacts";
+import { selectContactRows } from "../models/contacts";
 import { exportContacts } from "../models/export";
 
 function ContactsPage() {
@@ -19,7 +21,20 @@ function ContactsPage() {
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const open = useCallback((id: string) => setSelectedId(id), []);
 	const contacts = query.data ?? [];
-	const results = selectContacts(contacts, filters);
+	const { search, status, store, courier, period, sort, direction } = filters;
+	const criteria = useMemo(
+		() => ({ search, status, store, courier, period, sort, direction }),
+		[search, status, store, courier, period, sort, direction],
+	);
+	const nowStamp = useOperationClock(query.dataUpdatedAt).getTime();
+	const filtered = useMemo(
+		() => selectContactRows(query.data ?? [], criteria, new Date(nowStamp)),
+		[query.data, criteria, nowStamp],
+	);
+	const results = {
+		filtered,
+		...paginateRows(filtered, filters.page, filters.pageSize),
+	};
 	return (
 		<>
 			<PageHeader

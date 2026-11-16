@@ -1,10 +1,10 @@
 import { AdminOperationProvider, ContactProvider } from "@chama/data";
-import { DemoProvider, LocalAdminOperationService } from "@chama/demo";
 import { HttpContactService } from "@chama/transport";
-import { ToastProvider } from "@chama/ui/composites";
-import { type ReactNode, useState } from "react";
+import { ToastProvider } from "@chama/ui/composites/toast";
+import { lazy, type ReactNode, Suspense, useState } from "react";
 import { AdminSearchSchema } from "../search";
 
+const ReviewProviders = lazy(() => import("./ReviewProviders"));
 function AppProviders({ children }: { children: ReactNode }) {
 	const [runtime] = useState(() => {
 		const { scenario, settingsScenario } = AdminSearchSchema.parse(
@@ -12,29 +12,39 @@ function AppProviders({ children }: { children: ReactNode }) {
 		);
 		return {
 			scenario,
+			settingsScenario,
 			isolated: !!(scenario || settingsScenario),
-			local: new LocalAdminOperationService(settingsScenario),
 			http: new HttpContactService(
 				"/api",
 				import.meta.env.VITE_PUBLIC_DEMO === "true",
 			),
 		};
 	});
-	const content = (
+	return (
 		<ToastProvider>
-			<AdminOperationProvider
-				service={runtime.isolated ? runtime.local : runtime.http}
-			>
-				{children}
-			</AdminOperationProvider>
+			{runtime.isolated ? (
+				<Suspense
+					fallback={
+						<output className="p-6 text-muted-foreground">
+							Carregando demonstração…
+						</output>
+					}
+				>
+					<ReviewProviders
+						scenario={runtime.scenario}
+						settingsScenario={runtime.settingsScenario}
+					>
+						{children}
+					</ReviewProviders>
+				</Suspense>
+			) : (
+				<ContactProvider service={runtime.http}>
+					<AdminOperationProvider service={runtime.http}>
+						{children}
+					</AdminOperationProvider>
+				</ContactProvider>
+			)}
 		</ToastProvider>
-	);
-	return runtime.isolated ? (
-		<DemoProvider scenario={runtime.scenario ?? "normal"}>
-			{content}
-		</DemoProvider>
-	) : (
-		<ContactProvider service={runtime.http}>{content}</ContactProvider>
 	);
 }
 export { AppProviders };

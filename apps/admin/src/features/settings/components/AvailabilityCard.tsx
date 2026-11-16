@@ -1,5 +1,5 @@
 import type { Participant, StoreAvailability } from "@chama/domain";
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/cn";
 import { Button } from "@chama/ui/primitives";
 import {
 	CheckIcon,

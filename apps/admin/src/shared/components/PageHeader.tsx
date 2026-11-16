@@ -1,4 +1,4 @@
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/cn";
 import { Button } from "@chama/ui/primitives";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";

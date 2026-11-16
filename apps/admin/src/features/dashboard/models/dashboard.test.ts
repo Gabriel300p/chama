@@ -1,7 +1,9 @@
 import { type Contact, volumeSeries } from "@chama/domain";
 import { describe, expect, it } from "vitest";
 import {
+	dashboardEvaluationTime,
 	dashboardPeriod,
+	dashboardTimeline,
 	groupActivity,
 	selectActivity,
 	selectDashboard,
@@ -160,4 +162,61 @@ describe("dashboard operacional", () => {
 		).toEqual(["confirmed"]);
 		expect(dashboardPeriod("all")).toBe("today");
 	});
+});
+
+it("memoiza o snapshot entre ticks e reavalia eventos futuros e a virada do dia", () => {
+	const data = [
+		contact("a", "2026-11-16T02:59:00Z", "2026-11-16T03:00:30Z"),
+		contact("b", "2026-11-16T03:00:45Z"),
+		contact("c", "2026-11-16T04:00:00Z"),
+	];
+	const timeline = dashboardTimeline(data);
+	for (const period of ["today", "7d", "30d"] as const) {
+		for (const stamp of [
+			"2026-11-16T02:59:30Z",
+			"2026-11-16T03:00:00Z",
+			"2026-11-16T03:00:30Z",
+			"2026-11-16T03:00:44Z",
+			"2026-11-16T03:00:45Z",
+			"2026-11-16T04:00:00Z",
+			"2026-11-17T03:00:00Z",
+		]) {
+			const clock = new Date(stamp);
+			const evaluation = dashboardEvaluationTime(timeline, period, clock);
+			expect(selectDashboard(data, period, new Date(evaluation))).toEqual(
+				selectDashboard(data, period, clock),
+			);
+		}
+		expect(
+			dashboardEvaluationTime(
+				timeline,
+				period,
+				new Date("2026-11-16T03:01:00Z"),
+			),
+		).toBe(
+			dashboardEvaluationTime(
+				timeline,
+				period,
+				new Date("2026-11-16T03:01:30Z"),
+			),
+		);
+	}
+});
+it("mantém os três últimos eventos com os mesmos desempates da lista completa", () => {
+	const data = ["z", "d", "c", "b", "a"].map((id) =>
+		contact(id, "2026-11-16T04:00:00Z", "2026-11-16T04:00:00Z"),
+	);
+	expect(selectDashboard(data, "today", now).activity).toEqual(
+		selectActivity(data, "today", now).slice(0, 3),
+	);
+	expect(
+		selectDashboard(data, "today", now).activity.map((event) => [
+			event.contactId,
+			event.kind,
+		]),
+	).toEqual([
+		["a", "confirmed"],
+		["b", "confirmed"],
+		["c", "confirmed"],
+	]);
 });

@@ -1,13 +1,15 @@
 import { type Contact, contactsInPeriod } from "@chama/domain";
+import { paginateRows } from "../../../shared/models/pagination";
 import type { ContactSearch } from "../schemas/search";
 
 const collator = new Intl.Collator("pt-BR", {
 	numeric: true,
 	sensitivity: "base",
 });
-function selectContacts(
+type ContactCriteria = Omit<ContactSearch, "page" | "pageSize" | "hidden">;
+function selectContactRows(
 	contacts: Contact[],
-	filters: ContactSearch,
+	filters: ContactCriteria,
 	now = new Date(),
 ) {
 	const periodContacts =
@@ -36,18 +38,20 @@ function selectContacts(
 		} else comparison = collator.compare(a[filters.sort], b[filters.sort]);
 		return comparison * direction || a.id.localeCompare(b.id);
 	});
-	const total = sorted.length;
-	const page = Math.min(
-		filters.page,
-		Math.max(1, Math.ceil(total / filters.pageSize)),
-	);
+	return sorted;
+}
+function selectContacts(
+	contacts: Contact[],
+	filters: ContactSearch,
+	now = new Date(),
+) {
+	const filtered = selectContactRows(contacts, filters, now);
 	return {
-		filtered: sorted,
-		total,
-		page,
-		rows: sorted.slice((page - 1) * filters.pageSize, page * filters.pageSize),
+		filtered,
+		...paginateRows(filtered, filters.page, filters.pageSize),
 	};
 }
+
 function resetContactFilters(filters: ContactSearch): ContactSearch {
 	return {
 		...filters,
@@ -58,4 +62,4 @@ function resetContactFilters(filters: ContactSearch): ContactSearch {
 		page: 1,
 	};
 }
-export { selectContacts, resetContactFilters };
+export { selectContacts, selectContactRows, resetContactFilters };

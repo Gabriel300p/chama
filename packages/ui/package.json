@@ -9,7 +9,12 @@
     "./primitives": "./src/primitives/index.ts",
     "./forms": "./src/forms/index.ts",
     "./composites": "./src/composites/index.ts",
-    "./brand-theme.css": "./src/brand-theme.css"
+    "./brand-theme.css": "./src/brand-theme.css",
+    "./cn": "./src/cn.ts",
+    "./primitives/button": "./src/primitives/Button/index.tsx",
+    "./composites/toast": "./src/composites/Toast/index.ts",
+    "./composites/service-notice": "./src/composites/ServiceNotice/index.tsx",
+    "./composites/contact-detail": "./src/composites/ContactDetail/index.tsx"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

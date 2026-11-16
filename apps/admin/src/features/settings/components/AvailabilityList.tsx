@@ -1,6 +1,6 @@
 import { useContactRuntime } from "@chama/data";
 import { type AdminOperationSettings, Participants } from "@chama/domain";
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/cn";
 import { useToast } from "@chama/ui/composites";
 import { useState } from "react";
 import { AvailabilityCard } from "./AvailabilityCard";

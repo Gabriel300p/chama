@@ -34,7 +34,7 @@ interface AdminOperationService {
 	subscribe?(
 		listener: (event: import("./index").ContactServiceEvent) => void,
 	): () => void;
-	read(): Promise<AdminOperationSettings>;
+	read(signal?: AbortSignal): Promise<AdminOperationSettings>;
 	setAvailability(input: AvailabilityChange): Promise<StoreAvailability>;
 	setAttentionMinutes(minutes: number): Promise<number>;
 }

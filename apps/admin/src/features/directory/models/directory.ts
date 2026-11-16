@@ -1,10 +1,11 @@
 import {
 	type AdminOperationSettings,
 	type Contact,
-	inPeriod,
+	contactsInPeriod,
 	type Participant,
 	type StoreAvailability,
 } from "@chama/domain";
+import { paginateRows } from "../../../shared/models/pagination";
 import type { DirectorySearch } from "../schemas/search";
 
 type DirectoryKind = "stores" | "couriers";
@@ -47,12 +48,13 @@ function directoryColumns(
 		{ id: "attended", label: "Confirmados" },
 	];
 }
-function selectDirectory(
+type DirectoryCriteria = Omit<DirectorySearch, "page" | "pageSize" | "hidden">;
+function selectDirectoryRows(
 	participants: Participant[],
 	contacts: Contact[],
 	settings: AdminOperationSettings | undefined,
 	kind: DirectoryKind,
-	filters: DirectorySearch,
+	filters: DirectoryCriteria,
 	now = new Date(),
 ) {
 	const groups = new Map<string, Participant[]>();
@@ -62,16 +64,26 @@ function selectDirectory(
 		if (group) group.push(pair);
 		else groups.set(id, [pair]);
 	}
+	const counts = new Map<
+		string,
+		{ total: number; pending: number; attended: number }
+	>();
+	const selected =
+		filters.period === "all"
+			? contacts
+			: contactsInPeriod(contacts, filters.period, now);
+	for (const contact of selected) {
+		const id = kind === "stores" ? contact.storeId : contact.courierId;
+		const count = counts.get(id) ?? { total: 0, pending: 0, attended: 0 };
+		count.total += 1;
+		count[contact.status === "pending" ? "pending" : "attended"] += 1;
+		counts.set(id, count);
+	}
+	const availability = new Map(
+		settings?.stores.map((store) => [store.storeId, store]),
+	);
 	const rows: DirectoryRow[] = Array.from(groups, ([id, pairs]) => {
 		const first = pairs[0];
-		const selected = contacts.filter(
-			(contact) =>
-				(kind === "stores"
-					? contact.storeId === id
-					: contact.courierId === id) &&
-				(filters.period === "all" ||
-					inPeriod(contact.createdAt, filters.period, now)),
-		);
 		return {
 			id,
 			name: kind === "stores" ? first.store : first.courier,
@@ -80,15 +92,8 @@ function selectDirectory(
 				id: kind === "stores" ? pair.courierId : pair.id,
 				name: kind === "stores" ? pair.courier : pair.store,
 			})),
-			availability:
-				kind === "stores"
-					? settings?.stores.find((store) => store.storeId === id)
-					: undefined,
-			total: selected.length,
-			pending: selected.filter((contact) => contact.status === "pending")
-				.length,
-			attended: selected.filter((contact) => contact.status === "attended")
-				.length,
+			availability: kind === "stores" ? availability.get(id) : undefined,
+			...(counts.get(id) ?? { total: 0, pending: 0, attended: 0 }),
 		};
 	});
 	const term = filters.search.trim().toLocaleLowerCase("pt-BR");
@@ -140,19 +145,31 @@ function selectDirectory(
 		}),
 		{ total: 0, pending: 0, attended: 0 },
 	);
-	const page = Math.min(
-		filters.page,
-		Math.max(1, Math.ceil(filtered.length / filters.pageSize)),
-	);
-	return {
-		all: filtered,
-		rows: filtered.slice(
-			(page - 1) * filters.pageSize,
-			page * filters.pageSize,
-		),
-		page,
-		metrics,
-	};
+	return { all: filtered, metrics };
 }
-export { directoryColumns, selectDirectory };
+function selectDirectory(
+	participants: Participant[],
+	contacts: Contact[],
+	settings: AdminOperationSettings | undefined,
+	kind: DirectoryKind,
+	filters: DirectorySearch,
+	now = new Date(),
+) {
+	const result = selectDirectoryRows(
+		participants,
+		contacts,
+		settings,
+		kind,
+		filters,
+		now,
+	);
+	const { page, rows } = paginateRows(
+		result.all,
+		filters.page,
+		filters.pageSize,
+	);
+	return { ...result, page, rows };
+}
+
+export { directoryColumns, selectDirectory, selectDirectoryRows };
 export type { DirectoryKind, DirectoryRow };

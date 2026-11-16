@@ -2,13 +2,12 @@
   "app": "admin",
   "publishedMetadata": {
     "app": "admin",
-    "parentRevision": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+    "head": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
     "sourceDirty": true,
-    "sourceDigest": "8da4c02a6087dbebf68c34639b43b099c8453050082d57e63c1eb514ba7e11e9",
-    "builtAt": "2026-11-16T22:39:50.846664+00:00",
-    "mockBase": "three-stores-gabriel-six-contacts"
+    "sourceFingerprint": "3882dc8f8e848c7b01227406f350667dfbb5340eaffd7de3873d2a3cb11d3200",
+    "sourceFiles": 358,
+    "builtAt": "2026-11-16T23:04:46.845384+00:00"
   },
-  "filesMatchedToPublishedManifest": 344,
-  "source": "Immutable published file manifest; bytes recovered from existing checkouts and their saved before snapshots.",
-  "unrelatedWorkingTreesModified": false
+  "filesMatchedToPublishedManifest": 358,
+  "source": "Latest published optimization, recovered by exact SHA-256 manifest; source working tree left untouched."
 }

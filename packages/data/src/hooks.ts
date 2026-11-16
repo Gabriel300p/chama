@@ -7,12 +7,13 @@ function useContacts(storeId?: string) {
 	const { service, id } = useContactRuntime();
 	return useQuery({
 		queryKey: contactKeys.list(id, storeId),
-		queryFn: async () => {
-			const contacts = await service.list();
+		queryFn: async ({ signal }) => {
+			const contacts = await service.list(signal);
 			return storeId
 				? contacts.filter((contact) => contact.storeId === storeId)
 				: contacts;
 		},
+		staleTime: 30000,
 		refetchInterval: service.subscribe ? false : 15000,
 	});
 }

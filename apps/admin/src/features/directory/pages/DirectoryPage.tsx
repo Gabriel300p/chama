@@ -11,14 +11,17 @@ import {
 } from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
 import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { PageHeader } from "../../../shared/components/PageHeader";
 import { QueryNotice } from "../../../shared/components/QueryNotice";
+import { useOperationClock } from "../../../shared/hooks/useOperationClock";
+import { paginateRows } from "../../../shared/models/pagination";
 import { DirectoryMetrics } from "../components/DirectoryMetrics";
 import { DirectoryTable } from "../components/DirectoryTable";
 import {
 	type DirectoryKind,
 	directoryColumns,
-	selectDirectory,
+	selectDirectoryRows,
 } from "../models/directory";
 import { exportDirectory } from "../models/export";
 import {
@@ -42,13 +45,30 @@ function DirectoryPage({ kind }: { kind: DirectoryKind }) {
 			replace: patch.search !== undefined,
 			resetScroll: false,
 		});
-	const result = selectDirectory(
-		Participants,
-		query.data ?? [],
-		operation.data,
-		kind,
-		filters,
+	const { search, store, courier, period, availability, sort, direction } =
+		filters;
+	const criteria = useMemo(
+		() => ({ search, store, courier, period, availability, sort, direction }),
+		[search, store, courier, period, availability, sort, direction],
 	);
+	const nowStamp = useOperationClock(query.dataUpdatedAt).getTime();
+	const selection = useMemo(
+		() =>
+			selectDirectoryRows(
+				Participants,
+				query.data ?? [],
+				operation.data,
+				kind,
+				criteria,
+				new Date(nowStamp),
+			),
+		[query.data, operation.data, kind, criteria, nowStamp],
+	);
+	const result = {
+		...selection,
+		...paginateRows(selection.all, filters.page, filters.pageSize),
+	};
+
 	const entity = kind === "stores" ? filters.store : filters.courier;
 	const chips = [
 		...(filters.search.trim()

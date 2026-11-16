@@ -15,7 +15,12 @@ import { StatusDistribution } from "../components/StatusDistribution";
 import { StoreDistribution } from "../components/StoreDistribution";
 import { VolumeChart } from "../components/VolumeChart";
 import { useDashboardClock } from "../hooks/useDashboardClock";
-import { dashboardPeriod, selectDashboard } from "../models/dashboard";
+import {
+	dashboardEvaluationTime,
+	dashboardPeriod,
+	dashboardTimeline,
+	selectDashboard,
+} from "../models/dashboard";
 
 function DashboardPage() {
 	const query = useContacts();
@@ -26,10 +31,14 @@ function DashboardPage() {
 	const period = dashboardPeriod(search.period);
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const contacts = query.data ?? [];
-	const nowStamp = now.getTime();
+	const timeline = useMemo(
+		() => dashboardTimeline(query.data ?? []),
+		[query.data],
+	);
+	const evaluationTime = dashboardEvaluationTime(timeline, period, now);
 	const dashboard = useMemo(
-		() => selectDashboard(query.data ?? [], period, new Date(nowStamp)),
-		[query.data, period, nowStamp],
+		() => selectDashboard(query.data ?? [], period, new Date(evaluationTime)),
+		[query.data, period, evaluationTime],
 	);
 	const attentionMinutes =
 		operation.data?.attentionMinutes ?? DEFAULT_ATTENTION_MINUTES;

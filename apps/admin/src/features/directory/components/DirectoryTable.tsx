@@ -48,96 +48,100 @@ function DirectoryTable({
 	const definitions = directoryColumns(kind);
 	const visible = (id: string) =>
 		id === "name" || !filters.hidden.split(",").includes(id);
-	const values = (row: DirectoryRow) => ({
-		name: (
-			<div className="flex items-center gap-3">
-				{kind === "stores" && <StoreLogo id={row.id} name={row.name} />}
-				<div>
-					<p className="font-semibold text-foreground">{row.name}</p>
-					<p className="mt-1 text-xs text-muted-foreground">ID: {row.id}</p>
-				</div>
-			</div>
-		),
-		phone: (
-			<span className="select-all whitespace-nowrap tabular-nums">
-				{formatPhone(row.phone)}
-			</span>
-		),
-		related: (
-			<div className="flex items-center gap-2">
-				{row.related.map((item) => (
-					<EntityLink
-						key={item.id}
-						kind={kind === "stores" ? "couriers" : "stores"}
-						id={item.id}
-						name={item.name}
-						className={
-							kind === "couriers"
-								? "justify-center rounded-xl transition-transform hover:-translate-y-0.5 motion-reduce:transform-none"
-								: undefined
-						}
-					>
-						{kind === "couriers" ? (
-							<>
-								<StoreLogo id={item.id} name={item.name} />
-								<span className="sr-only">{item.name}</span>
-							</>
-						) : (
-							item.name
+	const value = (row: DirectoryRow, key: DirectorySearch["sort"]) => {
+		switch (key) {
+			case "name":
+				return (
+					<div className="flex items-center gap-3">
+						{kind === "stores" && <StoreLogo id={row.id} name={row.name} />}
+						<div>
+							<p className="font-semibold text-foreground">{row.name}</p>
+							<p className="mt-1 text-xs text-muted-foreground">ID: {row.id}</p>
+						</div>
+					</div>
+				);
+			case "phone":
+				return (
+					<span className="select-all whitespace-nowrap tabular-nums">
+						{formatPhone(row.phone)}
+					</span>
+				);
+			case "related":
+				return (
+					<div className="flex items-center gap-2">
+						{row.related.map((item) => (
+							<EntityLink
+								key={item.id}
+								kind={kind === "stores" ? "couriers" : "stores"}
+								id={item.id}
+								name={item.name}
+								className={
+									kind === "couriers"
+										? "justify-center rounded-xl transition-transform hover:-translate-y-0.5 motion-reduce:transform-none"
+										: undefined
+								}
+							>
+								{kind === "couriers" ? (
+									<>
+										<StoreLogo id={item.id} name={item.name} />
+										<span className="sr-only">{item.name}</span>
+									</>
+								) : (
+									item.name
+								)}
+							</EntityLink>
+						))}
+					</div>
+				);
+			case "availability":
+				return (
+					<div>
+						<span
+							className={
+								row.availability
+									? row.availability.paused
+										? "text-warning"
+										: "text-success"
+									: "text-muted-foreground"
+							}
+						>
+							{row.availability
+								? row.availability.paused
+									? "Pausada"
+									: "Disponível"
+								: "Não informada"}
+						</span>
+						{row.availability?.paused && row.availability.reason && (
+							<p className="mt-2 max-w-xs whitespace-pre-wrap break-words text-xs text-muted-foreground">
+								{row.availability.reason}
+							</p>
 						)}
-					</EntityLink>
-				))}
-			</div>
-		),
-		availability: (
-			<div>
-				<span
-					className={
-						row.availability
-							? row.availability.paused
-								? "text-warning"
-								: "text-success"
-							: "text-muted-foreground"
-					}
-				>
-					{row.availability
-						? row.availability.paused
-							? "Pausada"
-							: "Disponível"
-						: "Não informada"}
-				</span>
-				{row.availability?.paused && row.availability.reason && (
-					<p className="mt-2 max-w-xs whitespace-pre-wrap break-words text-xs text-muted-foreground">
-						{row.availability.reason}
-					</p>
-				)}
-			</div>
-		),
-		...Object.fromEntries(
-			(["total", "pending", "attended"] as const).map((key) => [
-				key,
-				<Link
-					key={key}
-					to="/contatos"
-					search={contactsSearch(raw, {
-						period: filters.period,
-						[kind === "stores" ? "store" : "courier"]: row.id,
-						status:
-							key === "total"
-								? "all"
-								: key === "pending"
-									? "pending"
-									: "attended",
-						direction: "desc",
-					})}
-					className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-foreground underline-offset-4 hover:bg-secondary hover:underline"
-					aria-label={`${key === "total" ? "Contatos" : key === "pending" ? "Aguardando" : "Confirmados"} de ${row.name}`}
-				>
-					{row[key]}
-				</Link>,
-			]),
-		),
-	});
+					</div>
+				);
+			default:
+				return (
+					<Link
+						key={key}
+						to="/contatos"
+						search={contactsSearch(raw, {
+							period: filters.period,
+							[kind === "stores" ? "store" : "courier"]: row.id,
+							status:
+								key === "total"
+									? "all"
+									: key === "pending"
+										? "pending"
+										: "attended",
+							direction: "desc",
+						})}
+						className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-foreground underline-offset-4 hover:bg-secondary hover:underline"
+						aria-label={`${key === "total" ? "Contatos" : key === "pending" ? "Aguardando" : "Confirmados"} de ${row.name}`}
+					>
+						{row[key]}
+					</Link>
+				);
+		}
+	};
 	// Columns are controlled externally; cells receive the current URL context.
 	const columns: ColumnDef<DirectoryRow>[] = definitions.map((definition) => ({
 		id: definition.id,
@@ -149,8 +153,7 @@ function DirectoryTable({
 				{definition.label}
 			</TableSort>
 		),
-		cell: ({ row }) =>
-			values(row.original)[definition.id as keyof ReturnType<typeof values>],
+		cell: ({ row }) => value(row.original, definition.id),
 	}));
 	const sorting = useMemo(
 		() => [{ id: filters.sort, desc: filters.direction === "desc" }],
@@ -211,7 +214,6 @@ function DirectoryTable({
 				</div>
 			}
 			renderMobileCard={(row) => {
-				const rendered = values(row);
 				return {
 					title:
 						kind === "stores" ? (
@@ -230,7 +232,7 @@ function DirectoryTable({
 									kind === "stores"
 										? "Telefone cadastrado"
 										: "Telefone interno",
-								value: rendered.phone,
+								value: value(row, "phone"),
 							}
 						: undefined,
 					detailItems: definitions
@@ -243,7 +245,7 @@ function DirectoryTable({
 						.map((column) => ({
 							id: column.id,
 							label: column.label,
-							value: rendered[column.id as keyof typeof rendered],
+							value: value(row, column.id),
 						})),
 				};
 			}}

@@ -15,10 +15,10 @@ class FakeSource extends EventTarget {
 	close() {
 		this.closed = true;
 	}
-	changed(session = sessionId) {
+	changed(session = sessionId, revision = 0) {
 		this.dispatchEvent(
 			new MessageEvent("changed", {
-				data: JSON.stringify({ sessionId: session, revision: 0 }),
+				data: JSON.stringify({ sessionId: session, revision }),
 			}),
 		);
 	}
@@ -133,5 +133,160 @@ it("detecta expiração por HTTP após perder o evento SSE e aguarda retomada ex
 		code: "session_expired",
 	});
 	expect(starts).toBe(1);
+	stop();
+});
+
+const settings = { attentionMinutes: 15, stores: [] };
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+it("não invalida o primeiro snapshot quando o SSE anuncia a mesma revisão", async () => {
+	vi.stubGlobal("EventSource", FakeSource);
+	let contactsDone: (response: Response) => void = () => {};
+	let settingsDone: (response: Response) => void = () => {};
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(
+			(url: string) =>
+				new Promise<Response>((resolve) => {
+					if (url.endsWith("/contacts")) contactsDone = resolve;
+					else settingsDone = resolve;
+				}),
+		),
+	);
+	const service = new HttpContactService();
+	const events: unknown[] = [];
+	const stop = service.subscribe((event) => events.push(event));
+	const contactsRead = service.list(),
+		settingsRead = service.read();
+	FakeSource.latest.changed();
+	contactsDone(Response.json({ sessionId, revision: 0, contacts: [] }));
+	settingsDone(Response.json({ sessionId, revision: 0, settings }));
+	await Promise.all([contactsRead, settingsRead]);
+	await flush();
+	expect(
+		events.filter((event) => (event as { type: string }).type === "changed"),
+	).toEqual([]);
+	FakeSource.latest.changed();
+	await flush();
+	expect(
+		events.filter((event) => (event as { type: string }).type === "changed"),
+	).toEqual([]);
+	stop();
+});
+it.each([
+	"contacts",
+	"settings",
+] as const)("não deixa uma leitura de %s esconder a revisão atrasada do outro recurso", async (resource) => {
+	vi.stubGlobal("EventSource", FakeSource);
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(async (url: string) =>
+			Response.json({
+				sessionId,
+				revision: url.endsWith(`/${resource}`) ? 2 : 1,
+				contacts: [],
+				settings,
+			}),
+		),
+	);
+	const service = new HttpContactService();
+	const events: unknown[] = [];
+	const stop = service.subscribe((event) => events.push(event));
+	await Promise.all([service.list(), service.read()]);
+	FakeSource.latest.changed(sessionId, 2);
+	await flush();
+	expect(events).toContainEqual({
+		type: "changed",
+		resources: [resource === "contacts" ? "settings" : "contacts"],
+	});
+	stop();
+});
+it("reconcilia um aviso que chegou durante uma leitura de revisão anterior", async () => {
+	vi.stubGlobal("EventSource", FakeSource);
+	let done: (response: Response) => void = () => {};
+	vi.stubGlobal(
+		"fetch",
+		vi.fn((url: string) =>
+			url.endsWith("/contacts")
+				? new Promise<Response>((resolve) => {
+						done = resolve;
+					})
+				: Promise.resolve(Response.json({ sessionId, revision: 2, settings })),
+		),
+	);
+	const service = new HttpContactService();
+	const events: unknown[] = [];
+	const stop = service.subscribe((event) => events.push(event));
+	await service.read();
+	const reading = service.list();
+	FakeSource.latest.changed(sessionId, 2);
+	done(Response.json({ sessionId, revision: 1, contacts: [] }));
+	await reading;
+	await flush();
+	expect(events).toContainEqual({ type: "changed", resources: ["contacts"] });
+	stop();
+});
+it("cancela o fetch de consulta sem simular perda de conexão", async () => {
+	vi.stubGlobal("EventSource", FakeSource);
+	let received: AbortSignal | undefined;
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(
+			(_url: string, init: RequestInit) =>
+				new Promise<Response>((_resolve, reject) => {
+					received = init.signal ?? undefined;
+					received?.addEventListener("abort", () => reject(received?.reason), {
+						once: true,
+					});
+				}),
+		),
+	);
+	const service = new HttpContactService();
+	const events: unknown[] = [];
+	const stop = service.subscribe((event) => events.push(event));
+	const controller = new AbortController();
+	const read = service.list(controller.signal);
+	controller.abort();
+	await expect(read).rejects.toMatchObject({ name: "AbortError" });
+	expect(received?.aborted).toBe(true);
+	expect(events).not.toContainEqual({
+		type: "connection",
+		status: "reconnecting",
+	});
+	stop();
+});
+
+it("reconcilia consultas concorrentes quando a resposta mais antiga chega por último", async () => {
+	vi.stubGlobal("EventSource", FakeSource);
+	let firstDone: (response: Response) => void = () => {};
+	let contactsCalls = 0;
+	vi.stubGlobal(
+		"fetch",
+		vi.fn((url: string) => {
+			if (!url.endsWith("/contacts"))
+				return Promise.resolve(
+					Response.json({ sessionId, revision: 2, settings }),
+				);
+			contactsCalls += 1;
+			return contactsCalls === 1
+				? new Promise<Response>((resolve) => {
+						firstDone = resolve;
+					})
+				: Promise.resolve(
+						Response.json({ sessionId, revision: 2, contacts: [] }),
+					);
+		}),
+	);
+	const service = new HttpContactService();
+	const events: unknown[] = [];
+	const stop = service.subscribe((event) => events.push(event));
+	await service.read();
+	const older = service.list(),
+		newer = service.list();
+	FakeSource.latest.changed(sessionId, 2);
+	await newer;
+	firstDone(Response.json({ sessionId, revision: 1, contacts: [] }));
+	await older;
+	await flush();
+	expect(events).toContainEqual({ type: "changed", resources: ["contacts"] });
 	stop();
 });

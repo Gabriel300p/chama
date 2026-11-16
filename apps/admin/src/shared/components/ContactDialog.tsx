@@ -1,5 +1,5 @@
 import { type Contact, Participants } from "@chama/domain";
-import { ContactDetail } from "@chama/ui/composites";
+import { ContactDetail } from "@chama/ui/composites/contact-detail";
 
 import { EntityLink } from "./EntityLink";
 

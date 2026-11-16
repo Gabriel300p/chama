@@ -1,6 +1,6 @@
 import storeArt from "@chama/assets/illustrations/apps/motion/loja-base.webp";
 import operationArt from "@chama/assets/illustrations/apps/motion/operacao-base.webp";
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/cn";
 
 function DashboardEmptyState({
 	title,

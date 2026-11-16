@@ -1,4 +1,4 @@
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/cn";
 import { Link, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { entitySearch } from "../navigation";

@@ -16,6 +16,8 @@ import {
 
 class HttpContactService implements ContactService, AdminOperationService {
 	private sessionId: string | undefined;
+	private revisions = { contacts: -1, settings: -1 };
+	private pendingReads = new Set<Promise<unknown>>();
 	private visitorReady: Promise<void> | undefined;
 	private expired = false;
 	private retryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -36,7 +38,10 @@ class HttpContactService implements ContactService, AdminOperationService {
 		for (const listener of this.listeners) listener(event);
 	}
 	private observe(sessionId: string) {
-		if (this.sessionId && this.sessionId !== sessionId) this.epoch += 1;
+		if (this.sessionId && this.sessionId !== sessionId) {
+			this.epoch += 1;
+			this.revisions = { contacts: -1, settings: -1 };
+		}
 		this.sessionId = sessionId;
 	}
 	private markExpired() {
@@ -88,7 +93,12 @@ class HttpContactService implements ContactService, AdminOperationService {
 			throw error;
 		}
 	}
-	private async request(path: string, input?: unknown): Promise<unknown> {
+	private async request(
+		path: string,
+		input?: unknown,
+		signal?: AbortSignal,
+	): Promise<unknown> {
+		signal?.throwIfAborted();
 		let response: Response;
 		try {
 			response = await fetch(`${this.baseUrl}${path}`, {
@@ -99,9 +109,12 @@ class HttpContactService implements ContactService, AdminOperationService {
 						: { "Content-Type": "application/json" },
 				body: input === undefined ? undefined : JSON.stringify(input),
 				cache: "no-store",
-				signal: AbortSignal.timeout(10000),
+				signal: signal
+					? AbortSignal.any([signal, AbortSignal.timeout(10000)])
+					: AbortSignal.timeout(10000),
 			});
 		} catch {
+			signal?.throwIfAborted();
 			this.emit({ type: "connection", status: "reconnecting" });
 			throw new ContactServiceError(
 				"Sem confirmação do serviço. Seus dados foram preservados; tente novamente.",
@@ -113,6 +126,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 		try {
 			payload = await response.json();
 		} catch {
+			signal?.throwIfAborted();
 			this.emit({ type: "connection", status: "reconnecting" });
 			throw new ContactServiceError(
 				"A resposta do serviço foi interrompida. Confira os dados e tente novamente.",
@@ -142,10 +156,20 @@ class HttpContactService implements ContactService, AdminOperationService {
 		}
 		return payload;
 	}
-	async read() {
+	private trackRead<T>(read: Promise<T>): Promise<T> {
+		this.pendingReads.add(read);
+		void read.finally(() => this.pendingReads.delete(read)).catch(() => {});
+		return read;
+	}
+	read(signal?: AbortSignal) {
+		return this.trackRead(this.readSettings(signal));
+	}
+	private async readSettings(signal?: AbortSignal) {
 		if (this.visitorSession) await this.ensureVisitor();
 		const epoch = this.epoch;
-		const result = settingsResultSchema.parse(await this.request("/settings"));
+		const result = settingsResultSchema.parse(
+			await this.request("/settings", undefined, signal),
+		);
 		if (epoch !== this.epoch && result.sessionId !== this.sessionId)
 			throw new ContactServiceError(
 				"A demonstração mudou. Atualize as configurações.",
@@ -153,6 +177,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 				"session_changed",
 			);
 		this.observe(result.sessionId);
+		this.revisions.settings = result.revision;
 		return result.settings;
 	}
 	private async changeSettings(path: string, input: object) {
@@ -186,10 +211,15 @@ class HttpContactService implements ContactService, AdminOperationService {
 		return (await this.changeSettings("/settings/attention", { minutes }))
 			.attentionMinutes;
 	}
-	async list() {
+	list(signal?: AbortSignal) {
+		return this.trackRead(this.readContacts(signal));
+	}
+	private async readContacts(signal?: AbortSignal) {
 		if (this.visitorSession) await this.ensureVisitor();
 		const epoch = this.epoch;
-		const snapshot = snapshotSchema.parse(await this.request("/contacts"));
+		const snapshot = snapshotSchema.parse(
+			await this.request("/contacts", undefined, signal),
+		);
 		if (epoch !== this.epoch && snapshot.sessionId !== this.sessionId)
 			throw new ContactServiceError(
 				"A demonstração foi reiniciada. Atualizando os contatos.",
@@ -197,6 +227,8 @@ class HttpContactService implements ContactService, AdminOperationService {
 				"session_changed",
 			);
 		this.observe(snapshot.sessionId);
+		// A late older read still needs reconciliation, even if another query read a newer revision.
+		this.revisions.contacts = snapshot.revision;
 		if (this.streamConnected)
 			this.emit({ type: "connection", status: "connected" });
 		return snapshot.contacts;
@@ -272,7 +304,9 @@ class HttpContactService implements ContactService, AdminOperationService {
 			this.observe(parsed.data.sessionId);
 			this.streamConnected = true;
 			this.retryDelay = 1000;
-			this.emit({ type: "changed" });
+			// Let initial HTTP reads settle before deciding which caches lag behind this event.
+			// Revisions are tracked per resource: a newer settings read must not hide contact changes.
+			void this.reconcile(parsed.data.sessionId, parsed.data.revision);
 			this.emit({ type: "connection", status: "connected" });
 		});
 		stream.onerror = () => {
@@ -284,6 +318,16 @@ class HttpContactService implements ContactService, AdminOperationService {
 			}
 		};
 	}
+	private async reconcile(sessionId: string, revision: number) {
+		await Promise.allSettled([...this.pendingReads]);
+		if (sessionId !== this.sessionId || !this.listeners.size || this.expired)
+			return;
+		const resources = (["contacts", "settings"] as const).filter(
+			(resource) => this.revisions[resource] < revision,
+		);
+		if (resources.length) this.emit({ type: "changed", resources });
+	}
+
 	private startStream() {
 		if (!this.visitorSession) {
 			this.openStream();

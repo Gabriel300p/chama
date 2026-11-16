@@ -7,7 +7,7 @@ function useAdminOperationSettings() {
 	const { service, id } = useAdminOperationRuntime();
 	return useQuery({
 		queryKey: operationKey(id),
-		queryFn: () => service.read(),
+		queryFn: ({ signal }) => service.read(signal),
 		staleTime: Infinity,
 	});
 }

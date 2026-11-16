@@ -5,7 +5,6 @@ import {
 	lazyRouteComponent,
 	redirect,
 } from "@tanstack/react-router";
-import { ContactsPage } from "../features/contacts";
 import { resolveDirectorySearch } from "../features/directory/schemas/search";
 import { AdminLayout } from "./layout/AdminLayout";
 import { AdminDemoPage } from "./pages/AdminDemoPage";
@@ -37,7 +36,10 @@ const indexRoute = createRoute({
 const contactsRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/contatos",
-	component: ContactsPage,
+	component: lazyRouteComponent(
+		() => import("../features/contacts"),
+		"ContactsPage",
+	),
 });
 const activityRoute = createRoute({
 	getParentRoute: () => rootRoute,

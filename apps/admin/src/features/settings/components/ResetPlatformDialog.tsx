@@ -12,8 +12,7 @@ const choices = [
 	{
 		value: "examples",
 		label: "Restaurar exemplos",
-		description:
-			"Repor três atendimentos concluídos, um por loja, sem pendências.",
+		description: "Substituir os registros pelos dados de exemplo.",
 	},
 ] as const;
 function ResetPlatformDialog({

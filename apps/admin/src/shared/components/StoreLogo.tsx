@@ -1,12 +1,25 @@
 import holy from "@chama/assets/stores/holy-burger.svg";
-import osnir from "@chama/assets/stores/osnir.png";
-import zdeli from "@chama/assets/stores/zdeli.jpg";
-import { cn } from "@chama/ui";
+import osnir from "@chama/assets/stores/osnir-40.webp";
+import osnir2x from "@chama/assets/stores/osnir-80.webp";
+import zdeli from "@chama/assets/stores/zdeli-40.webp";
+import zdeli2x from "@chama/assets/stores/zdeli-80.webp";
+import { cn } from "@chama/ui/cn";
 
-const stores: Record<string, { src: string; background: string }> = {
-	esquina: { src: zdeli, background: "bg-white" },
+const stores: Record<
+	string,
+	{ src: string; srcSet?: string; background: string }
+> = {
+	esquina: {
+		src: zdeli,
+		srcSet: `${zdeli} 1x, ${zdeli2x} 2x`,
+		background: "bg-white",
+	},
 	central: { src: holy, background: "bg-[#edddb9]" },
-	jardim: { src: osnir, background: "bg-[#ad242a]" },
+	jardim: {
+		src: osnir,
+		srcSet: `${osnir} 1x, ${osnir2x} 2x`,
+		background: "bg-[#ad242a]",
+	},
 };
 
 function StoreLogo({ id, name }: { id: string; name: string }) {
@@ -22,6 +35,8 @@ function StoreLogo({ id, name }: { id: string; name: string }) {
 			{logo ? (
 				<img
 					src={logo.src}
+					srcSet={logo.srcSet}
+					decoding="async"
 					alt=""
 					width={40}
 					height={40}

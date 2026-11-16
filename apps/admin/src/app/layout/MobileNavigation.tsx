@@ -1,5 +1,5 @@
 import logo from "@chama/assets/logos/chama-horizontal-reverso.svg";
-import { Button } from "@chama/ui/primitives";
+import { Button } from "@chama/ui/primitives/button";
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { Dialog } from "radix-ui";
 import { useState } from "react";

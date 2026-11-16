@@ -18,7 +18,7 @@ function ResetPlatformSettings({
 	const mutation = useResetPlatform();
 	const { showToast } = useToast();
 	const [open, setOpen] = useState(false);
-	const [mode, setMode] = useState<ResetMode>("examples");
+	const [mode, setMode] = useState<ResetMode>("empty");
 	return (
 		<div className="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between">
 			<div className="min-w-0">
@@ -27,7 +27,7 @@ function ResetPlatformSettings({
 					id="reset-platform-help"
 					className="mt-1 text-sm text-muted-foreground"
 				>
-					Restaure o histórico de exemplo, sem solicitações pendentes.
+					Comece vazio ou restaure os exemplos da demonstração.
 				</p>
 				{!mutation.supported && (
 					<p className="mt-2 text-xs text-muted-foreground">
@@ -41,7 +41,7 @@ function ResetPlatformSettings({
 				disabled={!mutation.supported || busy || mutation.isPending}
 				aria-describedby="reset-platform-help"
 				onClick={() => {
-					setMode("examples");
+					setMode("empty");
 					mutation.reset();
 					setOpen(true);
 				}}
