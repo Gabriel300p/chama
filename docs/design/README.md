@@ -60,6 +60,9 @@ Plano alinhado com Gabriel: atualizar a Central, manter claro e escuro, organiza
 
 A implementação reutilizável fica em `@chama/ui/brand-theme.css`, ativada por `data-chama-theme`; Brand oferece a variante opcional `approved`. Os padrões anteriores continuam ativos nos apps até uma migração própria. A regra anterior de apenas tema escuro continua válida para a landing da marca. [Contrato, manutenção e validação da Central](../entrega-chama/central-marca.md).
 
+## Solicitante · componentes originais B-Boss · 16/11/2026
+
+Correção aprovada: usar as implementações originais da família CRUD/filtros/toast, mantendo a direção escura Chama escolhida acima. O guia escuro já inspecionado contribui com superfícies, tipografia e contraste; a B-Boss em c88dee28 contribui com composição controlada, ordenação ASC/DESC, paginação numerada, filtros pesquisáveis com seleção e cartões expansíveis. Não estabelece uma nova direção de marca. O admin permanece fora da migração. [Origem e adaptações](../../packages/ui/REUSE.md).
 
 ## Central · apresentação WeFit · 16/11/2026
 

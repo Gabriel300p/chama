@@ -1,5 +1,9 @@
 import type { Contact } from "@chama/domain";
-import { type DataTableProps, Status } from "@chama/ui/composites";
+import {
+	type ResponsiveCrudDataTableProps,
+	Status,
+	TableSort,
+} from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { formatRequestedAt } from "../../model/history";
@@ -7,12 +11,17 @@ import { Styles } from "./styles";
 
 function historyColumns(
 	open: (id: string) => void,
-): DataTableProps<Contact>["columns"] {
+): ResponsiveCrudDataTableProps<Contact, unknown>["columns"] {
 	return [
 		{
 			id: "reference",
+			meta: { label: "Pedido" },
 			accessorKey: "reference",
-			header: "Pedido",
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Pedido">
+					Pedido
+				</TableSort>
+			),
 			enableHiding: false,
 			sortDescFirst: false,
 			cell: ({ row }) => (
@@ -21,6 +30,7 @@ function historyColumns(
 		},
 		{
 			id: "message",
+			meta: { label: "Mensagem" },
 			accessorKey: "message",
 			header: "Mensagem",
 			enableSorting: false,
@@ -30,15 +40,25 @@ function historyColumns(
 		},
 		{
 			id: "status",
+			meta: { label: "Situação" },
 			accessorKey: "status",
-			header: "Situação",
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Situação">
+					Situação
+				</TableSort>
+			),
 			sortDescFirst: false,
 			cell: ({ row }) => <Status status={row.original.status} />,
 		},
 		{
 			id: "createdAt",
+			meta: { label: "Solicitado em" },
 			accessorKey: "createdAt",
-			header: "Solicitado em",
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Solicitado em">
+					Solicitado em
+				</TableSort>
+			),
 			sortDescFirst: true,
 			cell: ({ row }) => (
 				<time
@@ -51,6 +71,7 @@ function historyColumns(
 		},
 		{
 			id: "actions",
+			meta: { label: "Ação" },
 			header: "Ação",
 			enableSorting: false,
 			enableHiding: false,

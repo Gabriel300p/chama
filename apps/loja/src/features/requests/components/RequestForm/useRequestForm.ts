@@ -15,7 +15,7 @@ import { useRequesterSession } from "../../model/session-context";
 
 function useRequestForm(pair: Participant, onExisting: (id: string) => void) {
 	const session = useRequesterSession();
-	const { showToast } = useToast();
+	const { showToast, removeToast } = useToast();
 	const form = useForm<RequestInput, unknown, RequestData>({
 		resolver: zodResolver(requestSchema),
 		defaultValues: session.drafts[pair.id] ?? initialDraft(pair),
@@ -48,13 +48,16 @@ function useRequestForm(pair: Participant, onExisting: (id: string) => void) {
 					const next = draftAfterSend(data);
 					session.saveDraft(pair.id, next);
 					form.reset(next);
-					showToast({
+					const toastId = showToast({
 						type: "success",
 						title: "Retorno solicitado",
 						message: `Pedido ${contact.reference}.`,
 						action: {
 							label: "Ver solicitação",
-							onClick: () => onExisting(contact.id),
+							onClick: () => {
+								onExisting(contact.id);
+								removeToast(toastId);
+							},
 						},
 					});
 					attempt.current = { signature: "", id: "" };

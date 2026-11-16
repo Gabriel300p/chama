@@ -3,7 +3,7 @@ import { type ToastType, useToast } from "@chama/ui/composites";
 import { useState } from "react";
 
 function ToastControls() {
-	const { showToast, clearToasts } = useToast();
+	const { showToast, clearToasts, removeToast } = useToast();
 	const [type, setType] = useState<ToastType>("success");
 	const [persistent, setPersistent] = useState(false);
 	const [acted, setActed] = useState(false);
@@ -34,14 +34,17 @@ function ToastControls() {
 					type="button"
 					onClick={() => {
 						setActed(false);
-						showToast({
+						const id = showToast({
 							type,
 							title: "Aviso da Central",
 							message: "Exemplo interativo, sem alterar dados dos apps.",
 							persistent,
 							action: {
 								label: "Experimentar ação",
-								onClick: () => setActed(true),
+								onClick: () => {
+									setActed(true);
+									removeToast(id);
+								},
 							},
 						});
 					}}

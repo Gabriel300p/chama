@@ -6,7 +6,8 @@ function TextFilterDemo() {
 	return (
 		<div className="docs-component-demo">
 			<TextFilter
-				label="Buscar nos exemplos"
+				clearLabel="Limpar busca"
+				aria-label="Buscar nos exemplos"
 				value={value}
 				onChange={setValue}
 				placeholder="Digite uma referência"

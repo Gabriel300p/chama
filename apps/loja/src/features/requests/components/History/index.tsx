@@ -1,21 +1,21 @@
 import { type Contact, dayKey } from "@chama/domain";
 import {
 	ColumnVisibility,
-	DataPagination,
-	DataTable,
 	downloadCsv,
 	ExportCsv,
-	SelectFilter,
+	Funnel,
+	ResponsiveCrudDataTable,
 } from "@chama/ui/composites";
 import { useMemo } from "react";
 import { useHistory } from "../../hooks/useHistory";
 import { exportHistory } from "../../model/export";
 import { HistoryColumns } from "../../model/history";
 import { RequesterSearchSchema, SortSchema } from "../../schemas/search";
-import { HistoryRow } from "../HistoryRow";
 import { HistoryToolbar } from "../HistoryToolbar";
 import { historyColumns } from "./columns";
 import { HistoryEmpty } from "./HistoryEmpty";
+import { MobileLabels, PaginationLabelsPt } from "./labels";
+import { historyMobileCard } from "./mobileCard";
 import { Styles } from "./styles";
 
 function History({
@@ -76,22 +76,34 @@ function History({
 				</div>
 			</div>
 			<div className={Styles.mobileSort}>
-				<SelectFilter
-					label="Ordenar por"
-					value={value.sort}
-					onChange={(sort) => update({ sort: SortSchema.parse(sort) })}
+				<Funnel
+					title="Ordenar por"
+					value={[value.sort]}
+					selectionMode="single"
+					placeholder="Buscar ordenação…"
+					emptyLabel="Nenhuma opção encontrada"
+					clearLabel="Restaurar ordenação"
+					onChange={(selected) =>
+						update({ sort: SortSchema.parse(selected[0] ?? "createdAt") })
+					}
 					options={[
 						{ value: "createdAt", label: "Solicitado em" },
 						{ value: "reference", label: "Pedido" },
 						{ value: "status", label: "Situação" },
 					]}
 				/>
-				<SelectFilter
-					label="Direção"
-					value={value.direction}
-					onChange={(direction) =>
+				<Funnel
+					title="Direção"
+					value={[value.direction]}
+					selectionMode="single"
+					placeholder="Buscar direção…"
+					emptyLabel="Nenhuma opção encontrada"
+					clearLabel="Restaurar direção"
+					onChange={(selected) =>
 						update({
-							direction: RequesterSearchSchema.shape.direction.parse(direction),
+							direction: RequesterSearchSchema.shape.direction.parse(
+								selected[0] ?? "desc",
+							),
 						})
 					}
 					options={[
@@ -100,41 +112,54 @@ function History({
 					]}
 				/>
 			</div>
-			{history.rows.length ? (
-				<DataTable
+			<div className={Styles.table}>
+				<ResponsiveCrudDataTable
+					emptyState={
+						<HistoryEmpty
+							hasContacts={contacts.length > 0}
+							clear={history.clear}
+						/>
+					}
 					columns={columns}
 					data={history.visible}
-					caption="Histórico de contatos"
 					getRowId={(contact) => contact.id}
+					caption="Histórico de contatos"
+					manualSorting
+					isBulkSelectionEnabled={false}
+					enableAnimations={false}
 					columnVisibility={visibility}
 					sorting={sorting}
 					onSortingChange={(change) => {
 						const next =
 							typeof change === "function" ? change(sorting) : change;
-						const first = next[0];
-						if (first)
-							update({
-								sort: SortSchema.parse(first.id),
-								direction: first.desc ? "desc" : "asc",
-							});
+						update({
+							sort: next[0] ? SortSchema.parse(next[0].id) : "createdAt",
+							direction: next[0]?.desc === false ? "asc" : "desc",
+						});
 					}}
-					renderMobile={(contact) => (
-						<HistoryRow contact={contact} open={open} hidden={hidden} />
-					)}
+					pagination={{
+						page: history.page,
+						limit: value.pageSize,
+						total: history.rows.length,
+						total_pages: Math.max(
+							1,
+							Math.ceil(history.rows.length / value.pageSize),
+						),
+					}}
+					pageSizeOptions={[10, 25, 50]}
+					paginationLabels={PaginationLabelsPt}
+					mobileLabels={MobileLabels}
+					onPageChange={(page) => update({ page })}
+					onPageSizeChange={(size) =>
+						update({
+							pageSize: RequesterSearchSchema.shape.pageSize.parse(size),
+						})
+					}
+					renderMobileCard={(contact) =>
+						historyMobileCard(contact, hidden, open)
+					}
 				/>
-			) : (
-				<HistoryEmpty hasContacts={contacts.length > 0} clear={history.clear} />
-			)}
-			<DataPagination
-				page={history.page}
-				pageSize={value.pageSize}
-				total={history.rows.length}
-				itemLabel="contatos"
-				onPageChange={(page) => update({ page })}
-				onPageSizeChange={(size) =>
-					update({ pageSize: RequesterSearchSchema.shape.pageSize.parse(size) })
-				}
-			/>
+			</div>
 		</section>
 	);
 }

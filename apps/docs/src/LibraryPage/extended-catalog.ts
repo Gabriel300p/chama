@@ -43,7 +43,7 @@ export const ExtendedEntries: Record<string, Entry> = {
 	"/components/data-pagination": {
 		name: "DataPagination",
 		description:
-			"Intervalo visível, tamanho da página e navegação de uma consulta.",
+			"Adaptador da paginação B-Boss, com total, páginas numeradas e tamanho controlado.",
 		usage:
 			"Paginar tabelas ou listas com total conhecido. A composição mantém página e tamanho coerentes ao mudar o filtro ou o total.",
 		variants: [
@@ -52,7 +52,7 @@ export const ExtendedEntries: Record<string, Entry> = {
 		],
 		accessibility: [
 			"Os botões têm nomes de direção.",
-			"O intervalo de registros é anunciado sem mover o foco.",
+			"A página atual usa aria-current; o Select tem nome acessível.",
 			"Forneça itemLabel apropriado ao conjunto de dados.",
 		],
 		properties: [
@@ -76,7 +76,8 @@ export const ExtendedEntries: Record<string, Entry> = {
 	},
 	"/components/text-filter": {
 		name: "TextFilter",
-		description: "Busca textual com rótulo persistente e ação de limpeza.",
+		description:
+			"Busca textual da B-Boss com nome acessível e ação de limpeza.",
 		usage:
 			"Receber uma busca em listas e tabelas. A composição aplica a consulta e decide se deve sincronizá-la com a URL.",
 		variants: [
@@ -84,8 +85,8 @@ export const ExtendedEntries: Record<string, Entry> = {
 			"Limpar aparece quando há texto e devolve foco ao campo.",
 		],
 		accessibility: [
-			"O rótulo está associado ao input por um ID próprio.",
-			"Placeholder complementa o rótulo, sem substituí-lo.",
+			"Forneça aria-label ou um label externo associado ao campo.",
+			"Placeholder complementa o nome acessível, sem substituí-lo.",
 			"A limpeza mantém o contexto de teclado.",
 		],
 		properties: [
@@ -94,23 +95,28 @@ export const ExtendedEntries: Record<string, Entry> = {
 				"Obrigatórias",
 				"Texto controlado e callback de alteração",
 			],
-			["label", "Buscar", "Rótulo visível"],
+			[
+				"aria-label",
+				"Obrigatório sem label externo",
+				"Nome acessível da busca",
+			],
 			["placeholder", "Buscar…", "Exemplo ou orientação curta"],
 		],
-		code: '<TextFilter label="Buscar contatos" value={search}\n  onChange={setSearch} placeholder="Referência ou mensagem" />',
+		code: '<TextFilter aria-label="Buscar contatos" value={search}\n  onChange={setSearch} placeholder="Referência ou mensagem" />',
 	},
 	"/components/select-filter": {
 		name: "SelectFilter",
-		description: "Filtro de seleção nativa, com opções e valor controlados.",
+		description:
+			"Adaptador do Funnel da B-Boss: opções pesquisáveis em popover.",
 		usage:
 			"Restringir uma consulta por uma categoria conhecida. O app fornece as opções, inclusive a escolha para não restringir.",
 		variants: [
-			"Rótulo e select preenchido.",
+			"Botão com título, contagem e seleção; busca de opções no popover.",
 			"As opções são pares value/label, sem regra de negócio embutida.",
 		],
 		accessibility: [
-			"Rótulo persistente associado ao controle.",
-			"Preserva a navegação nativa por teclado.",
+			"Título no botão e nome acessível no campo de busca de opções.",
+			"Command/cmdk oferece seleção por teclado; Escape fecha o popover.",
 			"Explique as opções com texto compreensível ao público.",
 		],
 		properties: [
@@ -134,7 +140,7 @@ export const ExtendedEntries: Record<string, Entry> = {
 			"Chips e ação de limpar aparecem quando existem restrições ativas.",
 		],
 		accessibility: [
-			"O conjunto de chips tem legenda Filtros ativos.",
+			"Chips e limpeza delegam à composição CrudTableFilters.",
 			"Cada chip é um botão com nome específico para remoção.",
 			"Limpar deve restaurar os valores coerentemente na composição.",
 		],
@@ -218,10 +224,10 @@ export const ExtendedEntries: Record<string, Entry> = {
 		variants: [
 			"success, error, warning e info; type e title obrigatórios, mensagem e ação opcionais.",
 			"Persistência ou duração; máximo de cinco avisos por padrão, mais recentes no topo.",
-			"Hover e foco pausam o tempo restante. Toasts não tomam foco ao aparecer.",
+			"Hover e foco pausam o tempo restante. A ação fecha o aviso somente se o consumidor chamar removeToast.",
 		],
 		accessibility: [
-			"Radix fornece anúncio, navegação por F8 e fechamento.",
+			"A família original usa região live, ação e fechamento sem tomar foco.",
 			"Preserve erro de validação junto ao controle, mesmo quando houver toast.",
 			"Ative o tema no documento para cobrir o portal e respeite movimento reduzido.",
 		],
