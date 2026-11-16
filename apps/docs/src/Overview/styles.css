@@ -12,10 +12,11 @@
 	align-items: end;
 	margin-bottom: 40px;
 }
-.case-hero h1 {
-	font:
-		500 clamp(40px, 4.8vw, 70px) / 0.99 "Chama Display",
-		sans-serif;
+.case-home .case-hero h1 {
+	font-family: "Chama Display", sans-serif;
+	font-weight: 500;
+	font-size: clamp(40px, 4.8vw, 70px);
+	line-height: 0.99;
 	font-variation-settings: "opsz" 24;
 	font-optical-sizing: none;
 	letter-spacing: -0.06em;
@@ -178,7 +179,7 @@
 	.case-hero-top {
 		margin-bottom: 28px;
 	}
-	.case-hero h1 {
+	.case-home .case-hero h1 {
 		font-size: clamp(30px, 11vw, 44px);
 	}
 	.case-explore,
