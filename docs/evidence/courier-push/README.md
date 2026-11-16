@@ -74,3 +74,13 @@ na Loja. [Fluxo atualizado](qr-relocation/flow/report.json) cobre geração no
 Entregador e abertura/ativação em outro contexto, com três análises Axe sem
 violações. As capturas do cabeçalho e do modal foram inspecionadas. A publicação
 foi feita por troca do artefato, sem reiniciar a API ou invalidar vínculos ativos.
+
+## QR minimalista e interação atual
+
+A [revisão de gavetas, histórico e entrada](minimal-drawers/README.md) substitui
+os detalhes da revisão anterior: QR agora é cinza/circular, sem texto em qualquer
+largura; drawer com cópia no campo, sem geração manual nem download. A oferta de
+permissão aparece na entrada, independente do QR, com pedido nativo no toque.
+“Conversas anteriores” compartilha foco/movimento com as pendências e disponibiliza
+todo o histórico no carrossel. Os relatórios e as capturas atuais estão nessa
+pasta; os anteriores permanecem como evidência histórica.

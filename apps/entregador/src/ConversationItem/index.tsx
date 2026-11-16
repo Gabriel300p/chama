@@ -1,13 +1,16 @@
 import { type Contact, minutesWaiting } from "@chama/domain";
+import { CheckIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
 import { StoreMark } from "../StoreMark";
+import { formatBrasiliaTime } from "../time";
 
-export function PendingContactItem({
+export function ConversationItem({
 	contact,
 	active,
 	disabled,
 	threshold,
 	reduced,
+	fresh = false,
 	onChoose,
 }: {
 	contact: Contact;
@@ -15,9 +18,11 @@ export function PendingContactItem({
 	disabled: boolean;
 	threshold: number;
 	reduced: boolean;
+	fresh?: boolean;
 	onChoose: (id: string, keyboard: boolean) => void;
 }) {
 	const minutes = minutesWaiting(contact);
+	const attended = contact.status === "attended";
 	return (
 		<motion.li
 			layout={reduced ? false : "position"}
@@ -26,9 +31,9 @@ export function PendingContactItem({
 		>
 			<motion.button
 				type="button"
-				className="queue-row pending-contact-item"
+				className="queue-row conversation-item"
 				aria-current={active ? "true" : undefined}
-				data-attention={minutes >= threshold}
+				data-attention={!attended && minutes >= threshold}
 				disabled={disabled}
 				initial={false}
 				animate={{
@@ -60,10 +65,25 @@ export function PendingContactItem({
 					</span>
 				</span>
 				<span className="row-tail">
-					<span>
-						{minutes}
-						<small> min</small>
-					</span>
+					{attended ? (
+						<>
+							<span
+								className="history-check-badge"
+								data-fresh={fresh}
+								aria-hidden="true"
+							>
+								<CheckIcon className="history-check" weight="bold" />
+							</span>
+							<time dateTime={contact.attendedAt ?? contact.createdAt}>
+								{formatBrasiliaTime(contact.attendedAt ?? contact.createdAt)}
+							</time>
+						</>
+					) : (
+						<span>
+							{minutes}
+							<small> min</small>
+						</span>
+					)}
 				</span>
 			</motion.button>
 		</motion.li>

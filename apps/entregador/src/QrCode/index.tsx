@@ -1,135 +1,140 @@
 import { usePushInvitation } from "@chama/data";
 import type { Participant } from "@chama/domain";
 import { HttpPushService } from "@chama/transport";
-import { Button, Modal } from "@chama/ui";
-import { CopyIcon, QrCodeIcon } from "@phosphor-icons/react";
+import { Button } from "@chama/ui";
+import { CheckIcon, CopyIcon, QrCodeIcon, XIcon } from "@phosphor-icons/react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
-
-import { InstallApp } from "../InstallApp";
+import { Drawer } from "vaul";
 import { Styles } from "./styles";
 
 const service = new HttpPushService();
 export function QrCode({ pair }: { pair: Participant }) {
 	const [open, setOpen] = useState(false);
-	const [now, setNow] = useState(Date.now);
 	const [copy, setCopy] = useState("");
-	const invitation = usePushInvitation(service);
+	const { data, error, isPending, mutate } = usePushInvitation(service);
 	useEffect(() => {
-		if (!open) return;
-		const timer = setInterval(() => setNow(Date.now()), 1000);
-		return () => clearInterval(timer);
-	}, [open]);
-	const data = invitation.data;
-	const expired = !!data && now >= data.expiresAt;
+		if (!open || !data || isPending || error) return;
+		const timer = setTimeout(
+			() => {
+				setCopy("");
+				mutate(pair.id);
+			},
+			Math.max(0, data.expiresAt - Date.now()) + 50,
+		);
+		return () => clearTimeout(timer);
+	}, [open, data, isPending, error, mutate, pair.id]);
 	const url = new URL(import.meta.env.BASE_URL, location.origin);
 	if (data) {
 		url.searchParams.set("participant", data.participant);
 		url.hash = `convite=${data.token}`;
 	}
-	function generate() {
-		setNow(Date.now());
-		setCopy("");
-		invitation.mutate(pair.id);
-	}
 	async function copyLink() {
 		try {
-			if (!navigator.clipboard) throw new Error("Clipboard unavailable");
 			await navigator.clipboard.writeText(url.href);
 			setCopy("Link copiado.");
 		} catch {
-			setCopy("Selecione e copie o link acima.");
+			setCopy("Selecione o link para copiar.");
 		}
 	}
 	return (
-		<>
-			<Button
-				variant="ghost"
-				className={Styles.trigger}
-				aria-label="QR Code"
-				title="QR Code"
-				onClick={() => {
-					setOpen(true);
-					if (!data || expired) generate();
-				}}
-			>
-				<QrCodeIcon weight="bold" aria-hidden="true" />
-				<span className={Styles.label}>QR Code</span>
-			</Button>
-			<Modal
-				open={open}
-				onOpenChange={setOpen}
-				className="push-modal"
-				title="QR Code do Entregador"
-				description={`Leia com outro celular ou compartilhe o link para ativar os avisos de ${pair.courier.split(" ")[0]}. Demonstração com pedidos fictícios.`}
-			>
-				<div className="space-y-5">
-					<div className="hidden items-center justify-between gap-4 text-sm text-muted-foreground has-[button]:flex">
-						<span>Instalar neste aparelho</span>
-						<InstallApp />
+		<Drawer.Root
+			open={open}
+			onOpenChange={(value) => {
+				setOpen(value);
+				if (value) {
+					setCopy("");
+					mutate(pair.id);
+				}
+			}}
+			shouldScaleBackground={false}
+		>
+			<Drawer.Trigger asChild>
+				<Button
+					variant="ghost"
+					className={Styles.trigger}
+					aria-label="QR Code"
+					title="QR Code"
+				>
+					<QrCodeIcon weight="bold" aria-hidden="true" />
+				</Button>
+			</Drawer.Trigger>
+			<Drawer.Portal>
+				<Drawer.Overlay className="courier-drawer-overlay" />
+				<Drawer.Content
+					className="courier-drawer qr-drawer"
+					aria-describedby="qr-description"
+				>
+					<Drawer.Handle
+						className="courier-drawer-handle"
+						aria-label="Arrastar para fechar QR Code"
+					/>
+					<div className="drawer-heading">
+						<div>
+							<Drawer.Title>No seu celular</Drawer.Title>
+							<Drawer.Description id="qr-description">
+								Leia o QR Code ou copie o link para abrir o Entregador em outro
+								aparelho.
+							</Drawer.Description>
+						</div>
+						<Drawer.Close className="icon-button" aria-label="Fechar QR Code">
+							<XIcon aria-hidden="true" />
+						</Drawer.Close>
 					</div>
-					{invitation.isPending && <output>Preparando um convite…</output>}
-					{invitation.isError && <p role="alert">{invitation.error.message}</p>}
-					{data && !expired && !invitation.isPending && (
-						<>
-							<div className="mx-auto flex w-fit max-w-full justify-center rounded-2xl bg-white p-3">
-								<QRCodeSVG
-									value={url.href}
-									size={224}
-									marginSize={2}
-									title="Convite para conectar o celular do entregador"
-									style={{
-										width: "min(224px, 100%)",
-										height: "auto",
-										stroke: "none",
-									}}
-								/>
-							</div>
-							<ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed">
-								<li>Leia o QR code com a câmera de outro celular.</li>
-								<li>
-									No iPhone, adicione o Entregador à tela inicial e abra por lá.
-								</li>
-								<li>Toque em “Ativar notificações” e permita os avisos.</li>
-							</ol>
-							<p className="text-sm text-muted-foreground">
-								Convite de uso único · válido por{" "}
-								{Math.max(1, Math.ceil((data.expiresAt - now) / 60000))} min. O
-								vínculo dura até 2 horas.
+					<div className="qr-drawer-body">
+						{isPending ? (
+							<output className="qr-feedback">Preparando o link…</output>
+						) : error ? (
+							<p role="alert" className="qr-feedback">
+								Não foi possível preparar o link. Feche e abra a gaveta para
+								tentar novamente.
 							</p>
-							<label className="block space-y-2 text-sm">
-								Link do convite
-								<input
-									readOnly
-									value={url.href}
-									className="w-full min-w-0 rounded-lg bg-muted p-3 text-sm"
-									onFocus={(event) => event.currentTarget.select()}
-								/>
-							</label>
-							<Button
-								variant="secondary"
-								className="min-h-12 w-full"
-								onClick={() => void copyLink()}
-							>
-								<CopyIcon aria-hidden="true" /> Copiar link
-							</Button>
-							<output className="text-sm text-muted-foreground">{copy}</output>
-						</>
-					)}
-					{expired && (
-						<output>Este convite expirou. Gere outro para continuar.</output>
-					)}
-					{(data || invitation.isError) && !invitation.isPending && (
-						<Button
-							variant="secondary"
-							className="min-h-12 w-full"
-							onClick={generate}
-						>
-							Gerar novo convite
-						</Button>
-					)}
-				</div>
-			</Modal>
-		</>
+						) : data ? (
+							<>
+								<div className="qr-image">
+									<QRCodeSVG
+										value={url.href}
+										size={216}
+										marginSize={2}
+										title="QR Code para abrir o Entregador"
+										style={{ width: "100%", height: "auto", stroke: "none" }}
+									/>
+								</div>
+								<label
+									className="qr-link-label"
+									htmlFor="courier-invitation-link"
+								>
+									Link do Entregador
+								</label>
+								<div className="qr-link-field">
+									<input
+										id="courier-invitation-link"
+										readOnly
+										value={url.href}
+										onFocus={(event) => event.currentTarget.select()}
+									/>
+									<button
+										type="button"
+										className="qr-copy-button"
+										aria-label="Copiar link"
+										title="Copiar link"
+										onClick={() => void copyLink()}
+									>
+										{copy === "Link copiado." ? (
+											<CheckIcon weight="bold" aria-hidden="true" />
+										) : (
+											<CopyIcon aria-hidden="true" />
+										)}
+									</button>
+								</div>
+								<output className="qr-feedback" aria-live="polite">
+									{copy || "Link temporário, renovado automaticamente."}
+								</output>
+							</>
+						) : null}
+					</div>
+				</Drawer.Content>
+			</Drawer.Portal>
+		</Drawer.Root>
 	);
 }

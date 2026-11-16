@@ -1,24 +1,22 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
-import https from "node:https";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import https from "node:https";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
 
 const origin = "https://pure-pandora.tail323ebb.ts.net:24443";
 const hostAddress = process.env.CHAMA_TAILNET_IP ?? "100.64.50.73";
 const root = "output/push-preview/current";
-const output = "docs/evidence/courier-push";
+const output = "docs/evidence/courier-push/minimal-drawers/live";
+await mkdir(output, { recursive: true });
 const checks = [];
-const request = (path, input) =>
+const request = (path) =>
 	new Promise((resolve, reject) => {
-		const req = https.request(
+		const req = https.get(
 			`${origin}${path}`,
 			{
-				method: input === undefined ? "GET" : "POST",
-				headers:
-					input === undefined ? {} : { "Content-Type": "application/json" },
 				lookup: (_host, options, callback) =>
 					options.all
 						? callback(null, [{ address: hostAddress, family: 4 }])
@@ -37,7 +35,6 @@ const request = (path, input) =>
 			},
 		);
 		req.on("error", reject);
-		req.end(input === undefined ? undefined : JSON.stringify(input));
 		req.setTimeout(10000, () => req.destroy(new Error("Readback timeout")));
 	});
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -65,6 +62,12 @@ assert.deepEqual(
 	Object.keys(configuration).sort(),
 	["enabled", "publicKey", "sessionId"].sort(),
 );
+const settings = JSON.parse((await request("/api/settings")).bytes);
+const apiPid = execFileSync(
+	"systemctl",
+	["show", "chama-push-api-preview.service", "--property=MainPID", "--value"],
+	{ encoding: "utf8" },
+).trim();
 const before = JSON.parse(
 	await readFile("/root/.cache/chama-push-serve-before.json", "utf8"),
 );
@@ -85,94 +88,163 @@ const browser = await chromium.launch({
 	],
 });
 const errors = [];
+const layouts = [];
+let worker;
+let previousDeckVerified = false;
 try {
-	const pcContext = await browser.newContext({
+	const context = await browser.newContext({
 		viewport: { width: 1440, height: 1000 },
-		reducedMotion: "reduce",
+		locale: "pt-BR",
+		permissions: ["clipboard-read", "clipboard-write"],
 	});
+	context.on("page", (page) =>
+		page.on("pageerror", (error) => errors.push(error.message)),
+	);
+	const page = await context.newPage();
+	await page.goto(`${origin}/loja/`);
+	await expect(
+		page.getByRole("button", { name: "Conectar entregador" }),
+	).toHaveCount(0);
+	await page.goto(`${origin}/entregador/`);
+	await expect(
+		page.getByRole("dialog", { name: "Receba os avisos" }),
+	).toBeVisible();
+	await page.getByRole("button", { name: "Agora não", exact: true }).click();
+	for (const width of [320, 390, 768]) {
+		await page.setViewportSize({ width, height: 844 });
+		await page.evaluate(() => document.fonts.ready);
+		const qr = page.getByRole("button", { name: "QR Code", exact: true });
+		const layout = await qr.evaluate((el) => {
+			const r = el.getBoundingClientRect();
+			const s = getComputedStyle(el);
+			const greeting = document
+				.querySelector(".user-name")
+				.getBoundingClientRect();
+			return {
+				width: innerWidth,
+				qrWidth: r.width,
+				qrHeight: r.height,
+				radius: s.borderRadius,
+				text: el.textContent.trim(),
+				color: s.color,
+				overlap: greeting.right > r.left,
+				overflow: document.documentElement.scrollWidth > innerWidth,
+			};
+		});
+		assert.equal(layout.qrWidth, layout.qrHeight);
+		assert.equal(layout.radius, "50%");
+		assert.equal(layout.text, "");
+		assert.equal(layout.overlap, false);
+		assert.equal(layout.overflow, false);
+		layouts.push(layout);
+		await page.screenshot({
+			path: `${output}/header-${width}.png`,
+			clip: { x: 0, y: 0, width, height: 110 },
+		});
+	}
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.getByRole("button", { name: "QR Code", exact: true }).click();
+	const drawer = page.getByRole("dialog", { name: "No seu celular" });
+	await expect(drawer).toBeVisible();
+	const input = drawer.getByRole("textbox", { name: "Link do Entregador" });
+	const link = await input.inputValue();
+	assert.ok(link.startsWith(`${origin}/entregador/`));
+	assert.match(link, /#convite=[a-f0-9]{48}$/);
+	await drawer
+		.getByRole("button", { name: "Copiar link", exact: true })
+		.click();
+	await expect(
+		drawer.getByText("Link copiado.", { exact: true }),
+	).toBeVisible();
+	assert.equal(await page.evaluate(() => navigator.clipboard.readText()), link);
+	assert.equal(
+		await page
+			.getByRole("button", {
+				name: /Gerar novo|Instalar app|Avisos no celular/,
+			})
+			.count(),
+		0,
+	);
+	await page.screenshot({
+		path: `${output}/qr-drawer-390.png`,
+		mask: [input, page.locator(".qr-image")],
+	});
+	await page
+		.getByRole("button", { name: "Fechar QR Code", exact: true })
+		.click();
+	await expect(
+		page.getByRole("button", { name: "QR Code", exact: true }),
+	).toBeFocused();
+	await expect(
+		page.getByRole("heading", { name: "Conversas anteriores", exact: true }),
+	).toBeVisible();
+	await expect(
+		page.getByRole("heading", { name: "Conversas recentes", exact: true }),
+	).toHaveCount(0);
+	const history = page.locator(".history-section .conversation-item");
+	if (await history.count()) {
+		const total = Number(await page.locator("#history-count").textContent());
+		await history.first().click();
+		await expect(history.first()).toHaveAttribute("aria-current", "true");
+		await expect(
+			history.first().getByText("Em foco", { exact: true }),
+		).toBeVisible();
+		await expect(page.locator(".cd-count")).toContainText(
+			String(total).padStart(2, "0"),
+		);
+		await page.screenshot({ path: `${output}/history-focus-390.png` });
+		previousDeckVerified = true;
+	}
 	const phoneContext = await browser.newContext({
 		viewport: { width: 390, height: 844 },
 		reducedMotion: "reduce",
 	});
-	for (const context of [pcContext, phoneContext])
-		context.on("page", (page) =>
-			page.on("pageerror", (error) => errors.push(error.message)),
-		);
-	const pc = await pcContext.newPage();
 	const phone = await phoneContext.newPage();
-	await pc.goto(`${origin}/loja/`);
+	phone.on("pageerror", (error) => errors.push(error.message));
+	await phone.goto(link);
 	await expect(
-		pc.getByRole("button", { name: "Conectar entregador" }),
-	).toHaveCount(0);
-	await pc.goto(`${origin}/entregador/`);
-	await pc.getByRole("button", { name: "QR Code", exact: true }).click();
-	const invitationUrl = await pc
-		.getByRole("textbox", { name: "Link do convite" })
-		.inputValue();
-	assert.ok(invitationUrl.startsWith(`${origin}/entregador/`));
-	await phone.goto(invitationUrl);
-	await expect(
-		phone.getByRole("dialog", { name: "O Chama vai com você" }),
+		phone.getByRole("dialog", { name: "Receba os avisos" }),
 	).toBeVisible();
 	await expect(
-		phone.getByRole("button", { name: "Ativar notificações", exact: true }),
+		phone.getByRole("button", { name: "Permitir notificações", exact: true }),
 	).toBeEnabled();
 	assert.equal(await phone.evaluate(() => isSecureContext), true);
 	assert.ok(!phone.url().includes("convite="));
-	const worker = await phone.evaluate(async () => {
-		const registration = await navigator.serviceWorker.ready;
-		return { scope: registration.scope, script: registration.active.scriptURL };
+	worker = await phone.evaluate(async () => {
+		const r = await navigator.serviceWorker.ready;
+		return { scope: r.scope, script: r.active.scriptURL };
 	});
 	assert.equal(worker.scope, `${origin}/entregador/`);
 	assert.equal(worker.script, `${origin}/entregador/sw.js`);
-	await phone.screenshot({
-		path: `${output}/private-activation-390.png`,
-		mask: [phone.getByRole("textbox", { name: "Convite de conexão" })],
-	});
-	await pc.goto(`${origin}/admin/configuracoes`);
-	const minutes = pc.getByRole("spinbutton", {
-		name: "Tempo de atenção, em minutos",
-	});
-	await expect(minutes).toHaveValue("15");
-	async function saveMinutes(value) {
-		await minutes.fill(String(value));
-		const button = minutes
-			.locator("xpath=ancestor::form")
-			.getByRole("button", { name: "Salvar alterações" });
-		const response = pc.waitForResponse(
-			(response) =>
-				response.url().endsWith("/api/settings/attention") &&
-				response.request().method() === "POST",
-		);
-		await button.click();
-		assert.equal((await response).status(), 200);
-		await expect(button).toBeDisabled();
-		await expect(minutes).toHaveValue(String(value));
-		assert.equal(
-			JSON.parse((await request("/api/settings")).bytes).settings
-				.attentionMinutes,
-			value,
-		);
-	}
-	try {
-		await saveMinutes(1);
-		await saveMinutes(15);
-	} finally {
-		const state = JSON.parse((await request("/api/settings")).bytes);
-		if (state.settings.attentionMinutes === 1)
-			await request("/api/settings/attention", {
-				sessionId: state.sessionId,
-				minutes: 15,
-			});
-	}
+	await phone.screenshot({ path: `${output}/permission-entry-390.png` });
+	await expect(
+		phone.getByRole("button", { name: /Avisos no celular/ }),
+	).toHaveCount(0);
+	assert.deepEqual(
+		JSON.parse((await request("/api/settings")).bytes),
+		settings,
+	);
+	assert.equal(
+		execFileSync(
+			"systemctl",
+			[
+				"show",
+				"chama-push-api-preview.service",
+				"--property=MainPID",
+				"--value",
+			],
+			{ encoding: "utf8" },
+		).trim(),
+		apiPid,
+	);
 	assert.deepEqual(errors, []);
 	await writeFile(
-		`${output}/private-readback.json`,
-		`${JSON.stringify({ origin, release, checkedAt: new Date().toISOString(), checks, pushConfigured: true, privateKeyExposed: false, otherServeHandlersPreserved: true, browser: { secureContext: true, invitationAcrossContexts: true, inviteScrubbed: true, adminAttentionSavedAndRestored: true, worker, errors }, physicalDeviceDeliveryVerified: false }, null, 2)}\n`,
+		`${output}/readback.json`,
+		`${JSON.stringify({ origin, release, checkedAt: new Date().toISOString(), checks, layouts, worker, previousDeckVerified, inlineCopyVerified: true, invitationScrubbed: true, settingsUnchanged: true, apiProcessPreserved: true, otherServeHandlersPreserved: true, physicalDeviceDeliveryVerified: false, errors }, null, 2)}\n`,
 	);
 } finally {
 	await browser.close();
 }
 console.log(
-	"PASS private HTTPS artifact, live API, invitation, worker scope, Admin settings and preserved handlers",
+	"PASS private artifact, responsive QR drawer, inline copy, previous focus, entry permission and scoped worker; API/settings preserved",
 );

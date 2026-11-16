@@ -245,3 +245,15 @@ Revisão de localização: Gabriel pediu remover o botão e o modal de conexão 
 Loja e colocá-los no PWA do Entregador. A ação “QR Code” fica ao lado das
 notificações; o convite usa a origem/basepath do próprio PWA. A geração, validade
 e vinculação ao destinatário continuam com os contratos existentes.
+
+Revisão de interação: QR passa a ser somente um ícone cinza em botão circular.
+A gaveta substitui o modal, com QR, explicação e cópia no final do campo; sem
+download ou geração manual de convite. A oferta de permissão aparece na entrada
+do Entregador, com solicitação nativa no toque por exigência do navegador. Não
+depende de QR e não há ação “Avisos no celular” no menu. Permissão existente
+reconecta o vínculo da operação; no iPhone, orientar abrir pela tela inicial.
+
+“Conversas anteriores” substitui “Conversas recentes”. Selecionar uma conversa
+confirmada usa o mesmo destaque “Em foco” e movimento da lista de pendências;
+o carrossel contém todo o histórico, mesmo quando a lista exibe apenas a primeira
+página. Abrir ou navegar no histórico não altera a confirmação.

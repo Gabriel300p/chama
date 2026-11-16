@@ -5,11 +5,12 @@ import {
 } from "@chama/data";
 import {
 	ContactServiceError,
+	type Participant,
 	type PushDevice,
 	subscriptionSchema,
 } from "@chama/domain";
 import { HttpPushService } from "@chama/transport";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
 	browserNeedsInstallation,
 	browserSubscription,
@@ -24,19 +25,34 @@ import {
 } from "./browser";
 
 const service = new HttpPushService();
-export function usePushActivation() {
+export function usePushActivation(pair: Participant) {
 	const [invite, setInvite] = useState(initialInvitation);
 	const [device, setDevice] = useState<PushDevice | null>(readDevice);
 	const [pending, setPending] = useState(false);
-	const [message, setMessage] = useState("");
+	const [error, setError] = useState("");
 	const [permission, setPermission] = useState(() =>
 		"Notification" in window ? Notification.permission : "default",
 	);
+	const inFlight = useRef(false);
+	const attemptedSession = useRef<string | null>(null);
 	const configuration = usePushConfiguration(service);
 	const status = usePushDevice(service, device?.token);
-	const binding = usePushSubscription(service);
+	const { mutateAsync: bind } = usePushSubscription(service);
 	const needsInstall = browserNeedsInstallation();
 	const supported = pushSupported();
+	const settings = configuration.data;
+	const expired =
+		!!device &&
+		(device.expiresAt <= Date.now() ||
+			device.sessionId !== settings?.sessionId ||
+			(status.error instanceof ContactServiceError &&
+				status.error.code === "session_expired"));
+	const active =
+		!!device &&
+		!expired &&
+		!invite &&
+		status.data?.subscribed === true &&
+		permission === "granted";
 	useEffect(() => {
 		retainInvitation(invite);
 	}, [invite]);
@@ -47,117 +63,134 @@ export function usePushActivation() {
 				"Notification" in window ? Notification.permission : "default",
 			);
 		};
+		const visible = () => {
+			if (!document.hidden) refresh();
+		};
 		window.addEventListener("storage", refresh);
 		window.addEventListener("focus", refresh);
+		document.addEventListener("visibilitychange", visible);
 		return () => {
 			window.removeEventListener("storage", refresh);
 			window.removeEventListener("focus", refresh);
+			document.removeEventListener("visibilitychange", visible);
 		};
 	}, []);
 	useEffect(() => {
-		if (supported && configuration.data?.enabled)
-			void registration().catch(() => {});
-	}, [supported, configuration.data?.enabled]);
-	async function activate() {
-		if (pending || !configuration.data?.publicKey || needsInstall || !supported)
+		if (supported && settings?.enabled) void registration().catch(() => {});
+	}, [supported, settings?.enabled]);
+	const activate = useCallback(async () => {
+		if (
+			inFlight.current ||
+			!settings?.publicKey ||
+			!settings.enabled ||
+			needsInstall ||
+			!supported
+		)
 			return;
-		const token = invitationToken(invite);
-		if (!device && !/^[a-f0-9]{48}$/.test(token)) {
-			setMessage("Abra um convite pelo QR Code ou cole o link abaixo.");
-			return;
-		}
-		// Invoke synchronously from the tap, before any network await (required on iOS).
+		inFlight.current = true;
+		attemptedSession.current = settings.sessionId;
 		setPending(true);
-		setMessage("");
+		setError("");
 		try {
-			const permissionRequest = Notification.requestPermission();
+			// Keep the native permission call in the user's tap, before the first await.
+			const permissionRequest =
+				Notification.permission === "granted"
+					? Promise.resolve("granted" as const)
+					: Notification.requestPermission();
 			const subscription = await browserSubscription(
-				configuration.data.publicKey,
+				settings.publicKey,
 				permissionRequest,
 			);
+			const token = invitationToken(invite);
 			let current = device;
 			if (token) {
 				current = await service.redeem(token);
-				setDevice(current);
-				saveDevice(current);
-				clearInvitation();
-				setInvite("");
+			} else if (!current || expired || current.courierId !== pair.courierId) {
+				const latest = await service.configuration();
+				const invitation = await service.invitation(pair.id, latest.sessionId);
+				current = await service.redeem(invitation.token);
 			}
 			if (!current)
 				throw new Error(
-					"Gere um convite pelo QR Code do Entregador para conectar este aparelho.",
+					"Não foi possível conectar os avisos. Tente novamente.",
 				);
-			await binding.mutateAsync({
+			setDevice(current);
+			saveDevice(current);
+			clearInvitation();
+			setInvite("");
+			await bind({
 				token: current.token,
 				subscription: subscriptionSchema.parse(subscription.toJSON()),
 			});
-			setPermission(Notification.permission);
-			setMessage(
-				"Notificações ativadas. Você receberá novas solicitações e um lembrete de espera.",
-			);
-		} catch (error) {
-			setMessage(
-				error instanceof ContactServiceError && error.code === "session_expired"
-					? "O convite ou vínculo expirou. Gere outro pelo botão QR Code do Entregador."
-					: error instanceof DOMException
-						? "O navegador não conseguiu ativar o push. Tente pelo Chrome no Android ou pelo app instalado no iPhone."
-						: error instanceof Error
-							? error.message
-							: "Não foi possível ativar. Tente novamente.",
-			);
+		} catch (cause) {
+			if (
+				cause instanceof ContactServiceError &&
+				cause.code === "session_expired"
+			) {
+				clearInvitation();
+				setInvite("");
+				setError(
+					"O link expirou. Toque em permitir para conectar este aparelho.",
+				);
+			} else
+				setError(
+					cause instanceof DOMException
+						? "O navegador não conseguiu ativar os avisos. Tente novamente pelo aplicativo instalado."
+						: cause instanceof Error
+							? cause.message
+							: "Não foi possível ativar os avisos. Tente novamente.",
+				);
 		} finally {
 			setPermission(Notification.permission);
 			setPending(false);
+			inFlight.current = false;
 		}
-	}
-	async function deactivate() {
-		if (!device || pending) return;
-		setPending(true);
-		setMessage("");
-		try {
-			await binding.mutateAsync({ token: device.token });
-			const worker = await navigator.serviceWorker.getRegistration(
-				import.meta.env.BASE_URL,
-			);
-			await (await worker?.pushManager.getSubscription())?.unsubscribe();
-			setMessage("Avisos desativados neste aparelho.");
-		} catch (error) {
-			setMessage(
-				error instanceof ContactServiceError && error.code === "session_expired"
-					? "O vínculo expirou. Gere outro pelo botão QR Code do Entregador."
-					: error instanceof Error
-						? error.message
-						: "Não foi possível desativar. Tente novamente.",
-			);
-		} finally {
-			setPending(false);
-		}
-	}
-	const expired =
-		!!device &&
-		(device.expiresAt <= Date.now() ||
-			(status.error instanceof ContactServiceError &&
-				status.error.code === "session_expired") ||
-			(configuration.data &&
-				device.sessionId !== configuration.data.sessionId));
-	return {
-		invite,
-		setInvite,
-		device,
-		pending,
-		message,
-		permission,
-		configuration,
-		status,
+	}, [
+		settings,
 		needsInstall,
 		supported,
+		invite,
+		device,
 		expired,
-		active:
-			!invite &&
-			!expired &&
-			status.data?.subscribed &&
-			permission === "granted",
+		pair.id,
+		pair.courierId,
+		bind,
+	]);
+	useEffect(() => {
+		if (
+			!settings?.enabled ||
+			permission !== "granted" ||
+			!supported ||
+			needsInstall ||
+			active ||
+			pending ||
+			(device && !expired && status.isPending) ||
+			attemptedSession.current === settings.sessionId
+		)
+			return;
+		attemptedSession.current = settings.sessionId;
+		void activate();
+	}, [
+		settings,
+		permission,
+		supported,
+		needsInstall,
+		active,
+		pending,
+		device,
+		expired,
+		status.isPending,
 		activate,
-		deactivate,
+	]);
+	return {
+		invite,
+		pending,
+		error,
+		permission,
+		configuration,
+		needsInstall,
+		supported,
+		active,
+		activate,
 	};
 }

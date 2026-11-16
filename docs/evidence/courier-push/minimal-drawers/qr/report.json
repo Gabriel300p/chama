@@ -1,0 +1,18 @@
+{
+  "scope": "Controlled subscription and provider; real UI/API/Service Worker. No physical-device delivery assertion.",
+  "checks": [
+    "entry offers permission without a menu action or a premature native request",
+    "gray circular QR opens a minimal drawer with inline copy and no extra actions"
+  ],
+  "axe": [
+    {
+      "label": "permission entry desktop",
+      "violations": []
+    },
+    {
+      "label": "QR drawer",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -1,19 +1,15 @@
 import { useContactRuntime } from "@chama/data";
 import { type Contact, minutesWaiting, type Participant } from "@chama/domain";
 import { CardDeckCarousel } from "@chama/ui";
-import { CheckIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import emptyArt from "../assets/empty-3d.png";
 import { ContactFocus } from "../ContactFocus";
+import { ConversationItem } from "../ConversationItem";
 import { ConversationSection } from "../ConversationSection";
-import { InstallApp } from "../InstallApp";
 import { NotificationCenter } from "../Notifications/NotificationCenter";
 import { useCourierNotifications } from "../Notifications/useCourierNotifications";
-import { PendingContactItem } from "../PendingContactItem";
 import { PushNotifications } from "../PushNotifications";
-import { initialInvitation } from "../PushNotifications/browser";
 import { QrCode } from "../QrCode";
-import { StoreMark } from "../StoreMark";
 import { formatBrasiliaTime } from "../time";
 import { useContactReturn } from "./useContactReturn";
 
@@ -46,9 +42,7 @@ function Workspace({
 	);
 	const { service } = useContactRuntime();
 	const shared = !!service.subscribe;
-	const [pushOpen, setPushOpen] = useState(
-		() => shared && !!initialInvitation(),
-	);
+
 	const [completedId, setCompletedId] = useState<string | null>(null);
 	const [busy, setBusy] = useState(false);
 	const [open, setOpen] = useState(false);
@@ -158,66 +152,18 @@ function Workspace({
 		);
 	}
 	const deckContacts =
-		selected?.status === "attended"
-			? [...pending, selected].sort((a, b) =>
-					a.createdAt.localeCompare(b.createdAt),
-				)
-			: pending;
+		selected?.status === "attended" && !busy && !completedId
+			? history
+			: selected?.status === "attended"
+				? [...pending, selected].sort((a, b) =>
+						a.createdAt.localeCompare(b.createdAt),
+					)
+				: pending;
 	const selectedIndex = Math.max(
 		0,
 		deckContacts.findIndex((c) => c.id === selected?.id),
 	);
 
-	function row(contact: Contact) {
-		const attended = contact.status === "attended";
-		const active = selected?.id === contact.id;
-		return (
-			<li key={contact.id}>
-				<button
-					type="button"
-					className="queue-row"
-					aria-current={active ? "true" : undefined}
-					data-attention={!attended && minutesWaiting(contact) >= threshold}
-					disabled={busy || !!completedId}
-					onClick={() => choose(contact.id, true)}
-				>
-					<StoreMark storeId={contact.storeId} store={contact.store} />
-					<span className="row-copy">
-						<strong>{contact.store}</strong>
-						<span>Pedido {contact.reference}</span>
-					</span>
-					<span className="row-tail">
-						{attended ? (
-							<>
-								<span
-									className="history-check-badge"
-									data-fresh={lastConfirmedId === contact.id}
-									aria-hidden="true"
-								>
-									<CheckIcon className="history-check" weight="bold" />
-								</span>
-								<span>
-									<time dateTime={contact.attendedAt ?? contact.createdAt}>
-										{formatBrasiliaTime(
-											contact.attendedAt ?? contact.createdAt,
-										)}
-									</time>
-								</span>
-							</>
-						) : (
-							<>
-								<span>
-									{minutesWaiting(contact)}
-									<small> min</small>
-								</span>
-								<span className="row-state" aria-hidden="true" />
-							</>
-						)}
-					</span>
-				</button>
-			</li>
-		);
-	}
 	return (
 		<div
 			className="courier-workspace"
@@ -234,9 +180,8 @@ function Workspace({
 					</span>
 				</div>
 				<div className="courier-header-actions">
-					{shared ? <QrCode key={pair.id} pair={pair} /> : <InstallApp />}
+					{shared && <QrCode key={pair.id} pair={pair} />}
 					<NotificationCenter
-						onConfigure={shared ? () => setPushOpen(true) : undefined}
 						contacts={contacts}
 						notifications={notifications}
 						open={open}
@@ -247,9 +192,7 @@ function Workspace({
 					/>
 				</div>
 			</header>
-			{shared && (
-				<PushNotifications open={pushOpen} onOpenChange={setPushOpen} />
-			)}
+			{shared && <PushNotifications pair={pair} />}
 			<main id="content">
 				<div id="contact-start" />
 				{selected ? (
@@ -276,7 +219,11 @@ function Workspace({
 							showCaption={false}
 							background="transparent"
 							ink="#f2f1ef"
-							ariaLabel="Contatos pendentes"
+							ariaLabel={
+								selected?.status === "attended" && !busy && !completedId
+									? "Carrossel de conversas anteriores"
+									: "Contatos pendentes"
+							}
 							renderSlide={(_slide, index, active) => (
 								<ContactFocus
 									contact={deckContacts[index]}
@@ -326,7 +273,7 @@ function Workspace({
 						{pending.length ? (
 							<ul className="contact-list pending-contact-list">
 								{pending.map((contact) => (
-									<PendingContactItem
+									<ConversationItem
 										key={contact.id}
 										contact={contact}
 										active={selected?.id === contact.id}
@@ -345,7 +292,7 @@ function Workspace({
 					</ConversationSection>
 					<ConversationSection
 						kind="history"
-						title="Conversas recentes"
+						title="Conversas anteriores"
 						caption="Retornos confirmados · Mais recentes primeiro"
 						count={history.length}
 						open={historyOpen}
@@ -357,7 +304,20 @@ function Workspace({
 						{history.length ? (
 							<>
 								<ul className="contact-list">
-									{history.slice(0, historyLimit).map(row)}
+									{history.slice(0, historyLimit).map((contact) => (
+										<ConversationItem
+											key={contact.id}
+											contact={contact}
+											active={selected?.id === contact.id}
+											disabled={busy || !!completedId}
+											threshold={threshold}
+											reduced={Boolean(reduced)}
+											fresh={lastConfirmedId === contact.id}
+											onChoose={(id, keyboard) =>
+												choose(id, keyboard, keyboard ? 0 : 160)
+											}
+										/>
+									))}
 								</ul>
 								{historyLimit < history.length && (
 									<button

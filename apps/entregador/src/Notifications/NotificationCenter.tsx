@@ -1,10 +1,5 @@
 import type { Contact } from "@chama/domain";
-import {
-	BellIcon,
-	BellRingingIcon,
-	CaretDownIcon,
-	XIcon,
-} from "@phosphor-icons/react";
+import { BellIcon, CaretDownIcon, XIcon } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { Drawer } from "vaul";
 import { StoreMark } from "../StoreMark";
@@ -21,7 +16,6 @@ export function NotificationCenter({
 	onSelect,
 	busy,
 	reduced,
-	onConfigure,
 }: {
 	contacts: Contact[];
 	notifications: ReturnType<typeof useCourierNotifications>;
@@ -30,10 +24,8 @@ export function NotificationCenter({
 	onSelect: (id: string) => void;
 	busy: boolean;
 	reduced: boolean;
-	onConfigure?: () => void;
 }) {
 	const [readOpen, setReadOpen] = useState(false);
-	const configuring = useRef(false);
 	const selection = useRef<string | null>(null);
 	const navigating = useRef(false);
 	const unread = notifications.unread.length;
@@ -45,11 +37,6 @@ export function NotificationCenter({
 		setReadOpen(false);
 	};
 	const completeClose = () => {
-		if (configuring.current) {
-			configuring.current = false;
-			onConfigure?.();
-			return;
-		}
 		if (!selection.current) return;
 		const id = selection.current;
 		selection.current = null;
@@ -160,22 +147,6 @@ export function NotificationCenter({
 							{open ? notifications.announcement : ""}
 						</output>
 						<div className="notice-scroll">
-							{onConfigure && (
-								<Drawer.Close asChild>
-									<button
-										type="button"
-										className="push-settings-link"
-										onClick={() => {
-											configuring.current = true;
-										}}
-									>
-										<BellRingingIcon weight="bold" aria-hidden="true" />
-										<span>
-											Avisos no celular<small>Receba mesmo fora do app</small>
-										</span>
-									</button>
-								</Drawer.Close>
-							)}
 							<section className="notice-group" aria-labelledby="unread-title">
 								<h3 id="unread-title">
 									Não lidas <span>{unread}</span>

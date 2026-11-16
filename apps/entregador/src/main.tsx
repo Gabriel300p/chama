@@ -13,6 +13,7 @@ import { ContactRuntimeProvider } from "./app/providers/ContactRuntimeProvider";
 import "@chama/ui/styles.css";
 import "./courier.css";
 import "./PushNotifications/styles.css";
+import "./QrCode/styles.css";
 const rootRoute = createRootRoute({ component: Outlet });
 const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,

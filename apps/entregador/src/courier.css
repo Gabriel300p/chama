@@ -1313,7 +1313,7 @@ body {
 	white-space: nowrap;
 	color: var(--muted);
 }
-.pending-contact-item[data-attention="true"] .row-tail {
+.conversation-item[data-attention="true"] .row-tail {
 	color: var(--attention);
 }
 .row-tail small {
@@ -1558,7 +1558,7 @@ html[data-chama-surface="courier"] {
 	position: relative;
 	min-width: 0;
 }
-.queue-section .pending-contact-item {
+.queue-section .conversation-item {
 	position: relative;
 	padding-inline: 12px;
 	border-radius: 0;
@@ -1571,20 +1571,20 @@ html[data-chama-surface="courier"] {
 		border-color 240ms ease,
 		box-shadow 280ms ease;
 }
-.queue-section .pending-contact-item[aria-current="true"] {
+.queue-section .conversation-item[aria-current="true"] {
 	border-radius: 18px;
 	background-color: #252729;
 	border-bottom-color: transparent;
 	box-shadow: 0 8px 20px -10px #000b;
 	z-index: 1;
 }
-.pending-contact-item .row-copy > .pending-contact-caption {
+.conversation-item .row-copy > .pending-contact-caption {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 	flex-wrap: wrap;
 }
-.pending-contact-item .pending-focus-label {
+.conversation-item .pending-focus-label {
 	visibility: hidden;
 	opacity: 0;
 	padding: 2px 5px;
@@ -1596,26 +1596,26 @@ html[data-chama-surface="courier"] {
 	line-height: 1.5;
 	transition: opacity 160ms ease;
 }
-.pending-contact-item[aria-current="true"] .pending-focus-label {
+.conversation-item[aria-current="true"] .pending-focus-label {
 	visibility: visible;
 	opacity: 1;
 }
-.pending-contact-item .row-copy strong {
+.conversation-item .row-copy strong {
 	overflow-wrap: anywhere;
 }
-.pending-contact-item .store-logo,
-.pending-contact-item .row-tail {
+.conversation-item .store-logo,
+.conversation-item .row-tail {
 	flex-shrink: 0;
 }
 @media (hover: hover) and (pointer: fine) {
 	.queue-section
-		.pending-contact-item:hover:not(:disabled):not([aria-current="true"]) {
+		.conversation-item:hover:not(:disabled):not([aria-current="true"]) {
 		background-color: #ffffff06;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.queue-section .pending-contact-item,
-	.pending-contact-item .pending-focus-label {
+	.queue-section .conversation-item,
+	.conversation-item .pending-focus-label {
 		transition-duration: 80ms;
 	}
 }
@@ -2129,39 +2129,32 @@ html[data-chama-surface="courier"] {
 	}
 }
 
-/* Installation shares the header actions without changing the contact controls. */
+/* Header utility controls stay quiet beside the notification bell. */
 .courier-header-actions {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
-.courier-install-button {
+.courier-qr-trigger {
 	display: grid;
 	place-items: center;
-	width: 44px;
-	height: 44px;
-	min-height: 44px;
-	padding: 0;
-	border-radius: 50%;
-	border: 1px solid #ffffff1d;
-	background: #ffffff05;
-	color: #e7dfd8;
-}
-.courier-install-button svg {
-	width: 20px;
-	height: 20px;
-	stroke: none;
-}
-.courier-qr-trigger {
 	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #282c2a;
+	color: #bbc2be;
 }
-@media (min-width: 600px) {
-	.courier-qr-trigger.notification-trigger {
-		display: flex;
-		gap: 8px;
-		width: auto;
-		padding: 0 14px;
-	}
+.courier-qr-trigger:hover {
+	background: #343936;
+	color: #e4e8e5;
+}
+.courier-qr-trigger svg {
+	width: 22px;
+	height: 22px;
+	stroke: none;
 }
 @media (max-width: 359px) {
 	.app-header {

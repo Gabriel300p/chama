@@ -8,18 +8,31 @@ sem criar salas ou restringir os contatos públicos.
 
 ## Fluxo
 
-No PWA do Entregador, “QR Code”, ao lado das notificações, cria um link de uso único, válido por dez
-minutos. Gerar outro substitui o convite anterior ainda não utilizado. No celular,
-o entregador instala quando necessário e toca em “Ativar notificações”. A permissão
-é solicitada diretamente nesse gesto; nenhuma permissão é pedida ao abrir a página.
-No iPhone é necessário abrir pela tela inicial. O convite pode ser copiado e colado
-nesse contexto se o navegador e o aplicativo instalado não compartilharem o estado.
+No PWA do Entregador, o ícone circular cinza de QR, ao lado do sino, abre uma
+gaveta com explicação curta, QR e link com botão de copiar dentro do campo. Não
+há botão de download, diálogo de instalação ou ação de gerar outro convite. O
+link é de uso único, válido por dez minutos; abrir a gaveta prepara um convite e,
+se ela permanecer aberta, a expiração o renova automaticamente.
+
+Ao entrar pelo navegador ou PWA, a interface oferece “Permitir notificações”. O
+pedido nativo é feito diretamente nesse toque, antes de qualquer espera assíncrona;
+abrir a página sozinho não pode solicitar permissão nativa no iPhone. Quando a
+permissão já existe, o vínculo é recuperado automaticamente para a operação atual.
+A entrada direta também ativa o aparelho, sem exigir leitura de QR: após a
+permissão, reutiliza os contratos de convite e resgate do destinatário atual.
+Não existe mais a ação “Avisos no celular” na gaveta de notificações.
+
+No iPhone é necessário abrir pela tela inicial. A orientação aparece na entrada,
+sem abrir outro diálogo. O link recebido conserva seu convite no contexto atual
+e o remove da URL; se o app instalado não compartilhar esse estado, a entrada
+direta também permite conectar o aparelho.
 
 O aparelho recebe uma credencial temporária de duas horas, ligada ao identificador
 da operação e ao entregador. A credencial fica no navegador; as inscrições,
 convites e tentativas ficam somente na memória da API. Reset, reinício ou prazo
-encerram o vínculo. Ter permissão no navegador não restaura esse vínculo sozinho.
-“Desativar neste aparelho” remove a inscrição do servidor e do navegador.
+encerram o vínculo. Na entrada, permissão já concedida permite criar um novo
+vínculo, uma vez por operação, sem repetir o pedido nativo. Desativação fica nos
+ajustes de permissão do navegador/sistema; a API de unsubscribe é preservada.
 
 Cada nova solicitação aceita dispara uma tentativa de push com loja e referência.
 Nome, telefone e observação não entram no payload. Um único lembrete é gerado
@@ -48,8 +61,8 @@ aparência e a entrega do aviso nativo são controladas pelo navegador e pelo si
 
 Schemas e interface React-free vivem em Domain; HTTP em Transport; consultas e
 mutações em Data. A API detém convites, inscrições, agendamento e envio. UI comum
-recebe apenas apresentação. `Modal.className` é opcional e permite o tema escuro
-da ativação sem mudar diálogos existentes.
+recebe apenas apresentação. As gavetas usam Vaul e as superfícies/movimento da
+gaveta de notificações existente.
 
 O serviço aceita apenas endpoints HTTPS de serviços de push conhecidos, sem
 credenciais na URL ou portas alternativas; valida tamanhos das chaves e aplica
@@ -88,9 +101,10 @@ independente. Não há cache offline ou fila de mutações.
 
 ## Evidência e limites
 
-O teste `node --import tsx tools/quality/push-browser.mjs` executa a criação pela
-Loja, convite em outro contexto de navegador, ativação, gaveta/toast, lembrete,
-confirmação explícita, link antigo, recusa e instruções de iPhone. A inscrição e o
+O teste `node --import tsx tools/quality/push-browser.mjs` executa o QR com cópia,
+a ativação na entrada direta, histórico completo e foco compartilhado entre as
+listas, criação pela Loja, gaveta/toast, lembrete, confirmação explícita, link
+antigo, recusa e os contextos de navegador/PWA no iPhone. A inscrição e o
 adaptador de entrega são controlados; o Service Worker é real. Os testes do worker
 cobrem apresentação e navegação; o teste do sender cria uma requisição VAPID
 criptografada com a biblioteca instalada.
@@ -98,8 +112,9 @@ criptografada com a biblioteca instalada.
 O Chrome automatizado recusou a inscrição nativa. Não houve demonstração em
 Android/iPhone físico, instalação física, tela bloqueada ou confirmação de entrega
 por Google/Apple. Esses testes precisam ocorrer no preview com aparelho real:
-ativar pelo convite, bloquear a tela, criar pedido na Loja, tocar no aviso e
-confirmar somente no app; repetir com atraso, recusa, desativação e novo vínculo.
+ativar na entrada ou pelo convite, bloquear a tela, criar pedido na Loja, tocar no
+aviso e confirmar somente no app; repetir com atraso, recusa, alteração de
+permissões nos ajustes do sistema e novo vínculo.
 Permissões do sistema, conectividade e modos de foco podem afetar o recebimento.
 
 Fontes técnicas consultadas: [WebKit — Web Push em iOS/iPadOS](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/),
@@ -110,6 +125,7 @@ Essas fontes confirmam a possibilidade técnica; não substituem teste nos apare
 Para repetir a QA no artefato ativo, use `CHAMA_PORTFOLIO_ROOT` com o destino de
 `output/push-preview/current`. `CHAMA_PUSH_CHECK` filtra os grupos independentes de
 fluxo e acesso, e `CHAMA_PUSH_QA_OUTPUT` separa os relatórios.
-`node tools/quality/push-preview.mjs` verifica o destino HTTPS e salva/restaura o
-limite pelo Admin. A mudança da operação invalida também as consultas de push:
+`node tools/quality/push-preview.mjs` verifica o destino HTTPS, cópia, drawer,
+entrada, histórico e escopo do worker, sem alterar o limite no Admin ou reiniciar
+a API. A mudança da operação invalida também as consultas de push:
 um aviso aberto não deve manter a validade antiga depois de reset.
