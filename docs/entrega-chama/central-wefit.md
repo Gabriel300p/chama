@@ -4,7 +4,7 @@
 
 Gabriel escolheu refinar toda a Central e criar uma trilha para apresentar e compartilhar o case. O roteiro equilibra produto, processo com IA e demonstração em 10–15 minutos. A direção é editorial, derivada da marca aprovada, nos temas claro e escuro. A validação fica no Tailscale; acesso externo à banca permanece para outra etapa.
 
-A base inspecionada foi `7e81dd2`, que já inclui o serviço compartilhado e suas evidências HTTPS. O trabalho foi isolado em `feat/chama-central-wefit`. A atualização paralela `7285564` foi incorporada, preservando a evolução da Loja e ampliando o catálogo para 24 entradas. Apps, API, contratos de domínio, assets canônicos e ZIP da marca não são alterados por esta revisão. ColumnVisibility recebe apenas a opção `modal?: boolean`, padrão true; a Central usa false para consulta não modal, mantendo o comportamento dos consumidores existentes.
+A base inspecionada foi `7e81dd2`, que já inclui o serviço compartilhado e suas evidências HTTPS. O trabalho foi isolado em `feat/chama-central-wefit`. As atualizações paralelas até `4c66cf4` foram incorporadas, preservando a evolução da Loja, o ajuste das cores semânticas e ampliando o catálogo para 24 entradas. Apps, API, contratos de domínio, assets canônicos e ZIP da marca não são alterados por esta revisão. ColumnVisibility recebe apenas a opção `modal?: boolean`, padrão true; a Central usa false para consulta não modal, mantendo o comportamento dos consumidores existentes.
 
 ## Experiência entregue
 
@@ -38,3 +38,5 @@ Comandos pertinentes: `NX_DAEMON=false npx nx run-many -t typecheck,lint --proje
 Os runners do projeto mantêm `chromiumSandbox: true`. Nesta máquina, o launcher já existente executa Chrome como usuário sem privilégios; o CLI gerenciado havia falhado por tentar iniciar Chrome como root. Nenhum sandbox ou controle global foi desativado.
 
 Resultados, capturas e comprovação do destino: [evidências desta revisão](../evidence/chama-central-wefit/README.md).
+
+A checagem de animação do F01 passou a coletar frames dentro do navegador com requestAnimationFrame. A inspeção confirmou a transição nos dois sentidos; uma medição isolada após 150 ms podia observar o estado final por latência da automação. A correção muda a medição, preservando a animação e os diagramas.

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { expect } from "playwright/test";
 
 // Parity is checked against the editable originals, not just renderer snapshots.
@@ -200,16 +200,34 @@ async function checkF01(page, audit, output) {
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	const shape = root.locator('.f01-node[data-node="f-start"] .f01-shape');
 	const fill = () => shape.evaluate((el) => getComputedStyle(el).fill);
-	const before = await fill();
 	const toggle = page.getByRole("switch", { name: "Tema escuro" });
-	await toggle.click();
-	await page.waitForTimeout(150);
-	const middle = await fill();
-	await page.waitForTimeout(650);
-	const after = await fill();
+	// Sample in the page: protocol latency can outlast the intermediate frame.
+	const transition = await shape.evaluate(async (element) => {
+		const before = getComputedStyle(element).fill;
+		const button = document.querySelector(
+			'[role="switch"][aria-label="Tema escuro"]',
+		);
+		if (!(button instanceof HTMLElement))
+			throw new Error("Theme switch missing");
+		button.click();
+		const started = performance.now();
+		const frames = [];
+		while (performance.now() - started < 850) {
+			await new Promise(requestAnimationFrame);
+			frames.push(getComputedStyle(element).fill);
+		}
+		return { before, after: getComputedStyle(element).fill, frames };
+	});
+	const { before, after } = transition;
+	await writeFile(
+		`${output}/theme-transition.json`,
+		JSON.stringify(transition, null, 2),
+	);
 	assert.notEqual(before, after);
-	assert.notEqual(middle, before, "SVG colors begin transitioning");
-	assert.notEqual(middle, after, "SVG colors have an intermediate frame");
+	assert.ok(
+		transition.frames.some((color) => color !== before && color !== after),
+		"SVG colors have an intermediate frame",
+	);
 	await toggle.click();
 	await page.waitForTimeout(800);
 	assert.equal(await fill(), before);
