@@ -1,0 +1,2370 @@
+[
+  {
+    "path": ".brand-kit-sha256",
+    "sha1": "7f63c0add138d58161cda377d8f888615dacd2e8"
+  },
+  {
+    "path": "admin/assets/bricolage-BmIJQzag.woff2",
+    "sha1": "255d38f6b0cb2c48834d7ef74a1ec3c6a7c45e86"
+  },
+  {
+    "path": "admin/assets/chama-horizontal-colorido-C6Jgplmf.svg",
+    "sha1": "773a285ad44dfada6c5673756a252935df16077a"
+  },
+  {
+    "path": "admin/assets/chama-horizontal-reverso-mj5TEslh.svg",
+    "sha1": "5bc1d4a691d26b465eb8c85d0bf745891e5e0e35"
+  },
+  {
+    "path": "admin/assets/dashboard-BUd5Na9U.js",
+    "sha1": "30edfa386f66c7c105220debfabad5e99cfe6c53"
+  },
+  {
+    "path": "admin/assets/favicon-Di0KMHha.svg",
+    "sha1": "e194b6be6e7560a7065234dcf5a9d677e9775e45"
+  },
+  {
+    "path": "admin/assets/index-Bkfd95Ob.js",
+    "sha1": "8180640ad919ed18b7b07633c9b79985db79bddc"
+  },
+  {
+    "path": "admin/assets/index-rft8d1DO.css",
+    "sha1": "c5a7c1d80011ecf34e22b06c0958bc2a13ad6abc"
+  },
+  {
+    "path": "admin/assets/manrope-DfVztAU0.woff2",
+    "sha1": "fa8ba458aa0a0fc24819e10e8e141f4066029ae3"
+  },
+  {
+    "path": "admin/assets/settings-C0VT3dMp.js",
+    "sha1": "f35a9fba44170a64a6b391277abb3c5877b7cfab"
+  },
+  {
+    "path": "admin/index.html",
+    "sha1": "cffc4c60c67bde2c3985acc7ec38ba01a3d74421"
+  },
+  {
+    "path": "assets/bricolage-BmIJQzag.woff2",
+    "sha1": "255d38f6b0cb2c48834d7ef74a1ec3c6a7c45e86"
+  },
+  {
+    "path": "assets/chama-horizontal-colorido-C6Jgplmf.svg",
+    "sha1": "773a285ad44dfada6c5673756a252935df16077a"
+  },
+  {
+    "path": "assets/chama-horizontal-reverso-mj5TEslh.svg",
+    "sha1": "5bc1d4a691d26b465eb8c85d0bf745891e5e0e35"
+  },
+  {
+    "path": "assets/favicon-Di0KMHha.svg",
+    "sha1": "e194b6be6e7560a7065234dcf5a9d677e9775e45"
+  },
+  {
+    "path": "assets/manrope-DfVztAU0.woff2",
+    "sha1": "fa8ba458aa0a0fc24819e10e8e141f4066029ae3"
+  },
+  {
+    "path": "assets/01-escolha-jKGhZWrh.png",
+    "sha1": "7e62566ec51135aceaab8ca719590307d47e43c0"
+  },
+  {
+    "path": "assets/02-antes-branco-D95DpWFL.svg",
+    "sha1": "a666f1cdcedd522067546b75d01b4881c9f70df5"
+  },
+  {
+    "path": "assets/02-antes-colorido-D51ysO1j.svg",
+    "sha1": "66f35982a45a22f11556fe45b3b00120b4f811d6"
+  },
+  {
+    "path": "assets/03-aplicacoes-BRZHiRnN.jpg",
+    "sha1": "19c212ceb1dfdc65e626094bccbb8ca9647617e3"
+  },
+  {
+    "path": "assets/04-decisoes-backlog-Dohz37AK.md",
+    "sha1": "dc05b82c2666cffe8bec6e596981bf168d9c00b3"
+  },
+  {
+    "path": "assets/04-movimento-L0lcWy03.png",
+    "sha1": "eb95a1e67f3a14b3404cc0c64519f8ff7dedf5af"
+  },
+  {
+    "path": "assets/08-ia-sintese-D0mIjfcw.md",
+    "sha1": "6b2050a92b47feac6e3992b1aff064f464ebaf49"
+  },
+  {
+    "path": "assets/09-ia-diario-K6nKv-8X.md",
+    "sha1": "6158908dca9134bea7dd017c17c611ee53129053"
+  },
+  {
+    "path": "assets/AdminPage-CdEACHYK.js",
+    "sha1": "84bd8ce4299127b82e799cbf176c3f1b3825c1e7"
+  },
+  {
+    "path": "assets/AdminPage-CqNOnhFm.js",
+    "sha1": "ede91dab2bfc19fc4b6ed44d4cc117aa80e18d50"
+  },
+  {
+    "path": "assets/AdminPage-D1894ltN.js",
+    "sha1": "a00ea942a0be30939139bbd7db72545a66b242ed"
+  },
+  {
+    "path": "assets/AdminPage-DBwkYRsJ.js",
+    "sha1": "aa22871740225dcb43d17c15e78185f88c91b8df"
+  },
+  {
+    "path": "assets/AdminPage-DfO22nTy.js",
+    "sha1": "20b9192881c93745387f7371397c7e4bab03060c"
+  },
+  {
+    "path": "assets/AdminPage-GLhKXdSS.js",
+    "sha1": "078358afe1ec54717f222c687b888a6462f895e6"
+  },
+  {
+    "path": "assets/AdminPage-oAx8DBUO.js",
+    "sha1": "e69a7fde01b59ca28ed5634d30daf174df737c1e"
+  },
+  {
+    "path": "assets/ArtifactLinks-BZxi-WHm.js",
+    "sha1": "40fdfe54860c9111635754d6dd2d465621be5a36"
+  },
+  {
+    "path": "assets/ArtifactLinks-Sjht6xC5.js",
+    "sha1": "6d2902f8cfcbb9168fcde314828b8e0030f57a20"
+  },
+  {
+    "path": "assets/BacklogPage-CCFuC5LI.js",
+    "sha1": "0998f1ae869031eff4eacdf633fa54a8e62d3299"
+  },
+  {
+    "path": "assets/BacklogPage-CajYgoTl.js",
+    "sha1": "6f8efd0ee5c0cda3f2d1913c6d55122c2168d9f2"
+  },
+  {
+    "path": "assets/BacklogPage-DaRJRTWw.js",
+    "sha1": "854bfb69211fa86c4e7ff1cab482b43f96531691"
+  },
+  {
+    "path": "assets/BacklogPage-DbzYOGvv.js",
+    "sha1": "f7645cdd4ef6563b35c9465212e34e9122e3e9dc"
+  },
+  {
+    "path": "assets/BacklogPage-Dq3y2HTs.js",
+    "sha1": "94be46ffde228c0a739551f37d45bf8a88afbe9b"
+  },
+  {
+    "path": "assets/BrandDevice-DP0Whfib.js",
+    "sha1": "196be8b25731d0c989361d0d3b5f6ca957effa4e"
+  },
+  {
+    "path": "assets/BrandMotion-B_Y5SQuW.js",
+    "sha1": "f7e77d76f322faa84c45edb295797612368f221d"
+  },
+  {
+    "path": "assets/BrandMotion-BerVR4zm.js",
+    "sha1": "054cbab38e94f3892a9c618ef658c0898b1e522b"
+  },
+  {
+    "path": "assets/BrandMotion-BzSyOocQ.js",
+    "sha1": "df77cf963c4977b1807a52728596be69aa294f51"
+  },
+  {
+    "path": "assets/BrandMotion-CEFr8Sf8.js",
+    "sha1": "97982dd4f3bbc0a17192d76326f079c501bd320f"
+  },
+  {
+    "path": "assets/BrandMotion-KwOngCim.js",
+    "sha1": "9d105335436f3ab3ff188a8d902eba01bbfb3e13"
+  },
+  {
+    "path": "assets/BrandPage-B5M8Cgs4.js",
+    "sha1": "4ab8924cfa1ef95cfe5c5c8ad67ea5be9c09f075"
+  },
+  {
+    "path": "assets/BrandPage-BHe_T-zS.js",
+    "sha1": "3ef4e553c471d7e3788ecd8d0d5b36332b1a472e"
+  },
+  {
+    "path": "assets/BrandPage-CSqjfJ8v.js",
+    "sha1": "f3fe457712b1f435993c0fd003d7d08233324f29"
+  },
+  {
+    "path": "assets/BrandPage-CVYaZJ1p.js",
+    "sha1": "1154d02fc22de969991da8012d7bbe7b02f0b867"
+  },
+  {
+    "path": "assets/BrandPage-CmxsTHaQ.js",
+    "sha1": "a7733ce2f171cbf8496ca0cdb5fccabb54ace586"
+  },
+  {
+    "path": "assets/BrandPage-Dv_RGMJh.js",
+    "sha1": "d8871e473dbae98d3370b56bcac17cd6a7a07c2f"
+  },
+  {
+    "path": "assets/BrandPage-e7F1FuUc.js",
+    "sha1": "f79bdf9b6529780d7c431570100988dbc4836052"
+  },
+  {
+    "path": "assets/ComponentDocPage-5xLlbWxv.js",
+    "sha1": "fe2d9a7613924075cb0be244959f5b47a1c05ed2"
+  },
+  {
+    "path": "assets/ComponentDocPage-8daw8UzX.js",
+    "sha1": "0fae1189f22db4fcbd7f7f078c165ef2b98a91e7"
+  },
+  {
+    "path": "assets/ComponentDocPage-BTEx2h3d.js",
+    "sha1": "35341de5bbf5355f95a772fb825cfa59e3425627"
+  },
+  {
+    "path": "assets/ComponentDocPage-BzOjEQzT.js",
+    "sha1": "46ba414fd4661b27328750bce34d8c6d6df23d85"
+  },
+  {
+    "path": "assets/ComponentDocPage-DrygFnjk.js",
+    "sha1": "6abd900303af598311fcfaededaf865144925024"
+  },
+  {
+    "path": "assets/ComponentDocPage-iRGyBa8Z.js",
+    "sha1": "fb28b07a3064c4236a4461a1c1b037606702b924"
+  },
+  {
+    "path": "assets/ComponentDocPage-xP4L1Fxz.js",
+    "sha1": "51604cce79cb03b951d37a5bb1415ccd7095662c"
+  },
+  {
+    "path": "assets/DeliveryPage-6oyyZgbg.js",
+    "sha1": "35c4c09927e06c5c5c720dbd1c16db0771b47761"
+  },
+  {
+    "path": "assets/DeliveryPage-B76sVPor.js",
+    "sha1": "2844b76cb0a2d85b98146ff450f08c382e71d321"
+  },
+  {
+    "path": "assets/DeliveryPage-Ca-OHt3C.js",
+    "sha1": "a5e0313d6bde1e612e1187492361be0f1bceb8ac"
+  },
+  {
+    "path": "assets/DeliveryPage-CsdfWpOv.js",
+    "sha1": "3911f676ace718d0d8ddd376e14805c2238cc7dc"
+  },
+  {
+    "path": "assets/DeliveryPage-Csz_iPIX.js",
+    "sha1": "08dfd54d5496efd319462594b36608e413aa69d5"
+  },
+  {
+    "path": "assets/DeliveryPage-DrQlZfKh.js",
+    "sha1": "6ab8d85e92ba9cc1bd30db3ebf499c0de01c6a66"
+  },
+  {
+    "path": "assets/DeliveryPage-jrf8RtIX.js",
+    "sha1": "f31250092e45f01388e166a37640a4bd59873b5a"
+  },
+  {
+    "path": "assets/DemoLinks-B-v9xYTV.js",
+    "sha1": "7ae28ad7570f3f65ff636d882b112e7ed0039ef6"
+  },
+  {
+    "path": "assets/DemoLinks-BBDy7Jh1.js",
+    "sha1": "a5a0920aed9f5216057ee6d81fe5641ab3f53502"
+  },
+  {
+    "path": "assets/DemoLinks-BIfFhGV_.js",
+    "sha1": "6f977dee7730dcf23b4c17cbe49caa6246c951bf"
+  },
+  {
+    "path": "assets/DemoLinks-Btz8jpON.js",
+    "sha1": "9d690adcef7173cae94d25a8d27ee3b3a0226d5a"
+  },
+  {
+    "path": "assets/DemoLinks-DXrLYC08.js",
+    "sha1": "bc4d49425442661a6a0a25021140bda1f7e1a377"
+  },
+  {
+    "path": "assets/DemoLinks-OMA1DmOY.js",
+    "sha1": "51805854ecc046555bee8a63c77963c25b369e81"
+  },
+  {
+    "path": "assets/DemoLinks-Ytw3sYNN.js",
+    "sha1": "faf6f04ea455667a43e1c571f12777e9e3bbc128"
+  },
+  {
+    "path": "assets/DiagramExplorer-B1FNzGr-.js",
+    "sha1": "c830e136f4b7cd8fd79fe40c511a7bcae82e392c"
+  },
+  {
+    "path": "assets/DiagramExplorer-CABPJhza.js",
+    "sha1": "7ce3469762020d4097cb16c0957c3e74946b7d2d"
+  },
+  {
+    "path": "assets/DiagramExplorer-CLNWlTAl.js",
+    "sha1": "5826f971f624c000e5ae7c513a3f28fcdd1b0ec5"
+  },
+  {
+    "path": "assets/DiagramExplorer-ChuJu8q4.js",
+    "sha1": "3188019f71c36b524b09e569988954d1b99dc410"
+  },
+  {
+    "path": "assets/DiagramExplorer-D8QB0IX5.css",
+    "sha1": "6d6f762b8edadda03a1f8b5634013b7ed6a3fe97"
+  },
+  {
+    "path": "assets/DiagramExplorer-DHkd_XZC.js",
+    "sha1": "0e18e12bb7bce96cc7309f14d11cef0ede7f0b20"
+  },
+  {
+    "path": "assets/DiagramExplorer-Dv6BE2QX.js",
+    "sha1": "d27cec67ddf3d9996017fc5e6c61cb8a7f3c4947"
+  },
+  {
+    "path": "assets/DiagramExplorer-mx0X2UkG.js",
+    "sha1": "d1870a96a587eb3431b7fc329a88fc3f209b244e"
+  },
+  {
+    "path": "assets/ExpandedPage-B5KuCxUo.js",
+    "sha1": "d2ad011cdbd58b7312b06ed850f7b2da0e4a2705"
+  },
+  {
+    "path": "assets/ExpandedPage-BQEn3duS.js",
+    "sha1": "277252130abd9889af0910621253fc30ffb587c2"
+  },
+  {
+    "path": "assets/ExpandedPage-Bi86rsSD.js",
+    "sha1": "9198c7d92d2c8ad6523fa006a46a566dfe49f31b"
+  },
+  {
+    "path": "assets/ExpandedPage-BqeRsbZw.js",
+    "sha1": "bd87442b40c4a24df79757ad4f63c143fc603b14"
+  },
+  {
+    "path": "assets/ExpandedPage-DBtfA221.js",
+    "sha1": "44ee7f65bec5f2a8da7213c0f4d29f95f103c48b"
+  },
+  {
+    "path": "assets/ExpandedPage-FipMprHr.js",
+    "sha1": "42867d8b96532e2377a589aec14164ec19612b5d"
+  },
+  {
+    "path": "assets/ExpandedPage-pxL-waKj.js",
+    "sha1": "db4bf65ce37190b035d910cca11cd86c8cf64e29"
+  },
+  {
+    "path": "assets/FeedbackPage-0rTmVmcP.js",
+    "sha1": "2649f70e2dd38e02c1cf601fa369eb49a60fad81"
+  },
+  {
+    "path": "assets/FeedbackPage-BQFImO91.js",
+    "sha1": "5baea18ae9b6602efbe9f3a6aa3a8147fc1bb33f"
+  },
+  {
+    "path": "assets/FeedbackPage-BombeQoV.js",
+    "sha1": "3f92ac3a4750f3f90091c991e1a970eff7869642"
+  },
+  {
+    "path": "assets/FeedbackPage-D-CWmEsw.js",
+    "sha1": "22dcc107dcf4d4600ae08070c6cc82000b1ad17b"
+  },
+  {
+    "path": "assets/FeedbackPage-DoCc-z49.js",
+    "sha1": "92c0aaa0789ce14f95d09307d21a1e8144caa7b6"
+  },
+  {
+    "path": "assets/FeedbackPage-IkbmNS0M.js",
+    "sha1": "a1bca049f3e5a5db979b687e4d2320c17c4aee6b"
+  },
+  {
+    "path": "assets/FeedbackPage-U5sLG63F.js",
+    "sha1": "bddf35539e47ec4c1862a33fb91ebe1cdd70ff9d"
+  },
+  {
+    "path": "assets/InlineContent-D0mh24iT.js",
+    "sha1": "e0f52e032a4ba309896165ee2040aa89f3d88c77"
+  },
+  {
+    "path": "assets/InlineContent-HsyR6NmW.js",
+    "sha1": "99fedef738a944a0e6ee6b76bd67f93c21c105bb"
+  },
+  {
+    "path": "assets/InputPage-3MxOH8mR.js",
+    "sha1": "4e28bba1710c5befb2ba791f698ca485d56cf4b5"
+  },
+  {
+    "path": "assets/InputPage-C1WaNocr.js",
+    "sha1": "00b193d04ca659ab6183d5986c7fce82830eaef1"
+  },
+  {
+    "path": "assets/InputPage-CUa-CeHW.js",
+    "sha1": "71f4c28035afa0d70cb2d2bb57a78b37ce39857a"
+  },
+  {
+    "path": "assets/InputPage-D33XVgQ7.js",
+    "sha1": "ebb0edbf9866929e7a7681d2351eaffa3f4d4568"
+  },
+  {
+    "path": "assets/InputPage-DEdy1ZRX.js",
+    "sha1": "5553a9221f73ce8526cd3af98be69ec8e511c6b8"
+  },
+  {
+    "path": "assets/InputPage-DZbep1yH.js",
+    "sha1": "0d463a7c9357b520ab0b2a691b71b20dacbe626b"
+  },
+  {
+    "path": "assets/InputPage-Ifx0nuY8.js",
+    "sha1": "17272fbf3e00cb36d502c5b4604961fe8a5ae542"
+  },
+  {
+    "path": "assets/JourneyPage-BMW-cReZ.js",
+    "sha1": "7a7cea74e48e7e0fe7cffc915e1483153c6e3c91"
+  },
+  {
+    "path": "assets/JourneyPage-C0ccJc68.js",
+    "sha1": "fe5e7d893f577b3599de6f06e3499269fa8a1f32"
+  },
+  {
+    "path": "assets/JourneyPage-CUiK4Llg.js",
+    "sha1": "b8d68e1c9f1b7246cda14f2e79afb188f774d9cc"
+  },
+  {
+    "path": "assets/JourneyPage-DTUEyrWz.js",
+    "sha1": "a79276171516f4575f659a7495b1e5baaaa23b39"
+  },
+  {
+    "path": "assets/JourneyPage-DwnMAqeQ.js",
+    "sha1": "dcc25b6348c174a2e1183439a27aa5a87056adcd"
+  },
+  {
+    "path": "assets/JourneyPage-OyvZ9wOa.js",
+    "sha1": "56b11562dcf02786e313dbe854a85839ca9bc3f8"
+  },
+  {
+    "path": "assets/JourneyPage-ug5erglJ.js",
+    "sha1": "c4e7b8045e678a92e2c05a251b7b8408f8e89a6d"
+  },
+  {
+    "path": "assets/LibraryPage-BHV-jnhG.js",
+    "sha1": "2ec4546873137062bb06f6305c8513b79ef0462d"
+  },
+  {
+    "path": "assets/LibraryPage-BMfHpW0j.js",
+    "sha1": "37a40169cd0fd145ce6c5e4dbda488572dddd168"
+  },
+  {
+    "path": "assets/LibraryPage-Cu7Zcmkl.js",
+    "sha1": "52e5b5eb954d194efc670ab650d415cbb0c2eb2a"
+  },
+  {
+    "path": "assets/LibraryPage-CyNQvXGi.js",
+    "sha1": "490807c2c37c76acdc3dbc273bc75665e97dc02b"
+  },
+  {
+    "path": "assets/LibraryPage-DBvPdY-G.js",
+    "sha1": "5f61cdf8e883e0ec76b9b3deeaf2c541d904a0e6"
+  },
+  {
+    "path": "assets/LibraryPage-DiUpXA65.js",
+    "sha1": "9d5cb9f080423c78c108f9b4b20dda2edeaf5939"
+  },
+  {
+    "path": "assets/LibraryPage-K-BkEU3k.js",
+    "sha1": "2def0d740b21edbd5e3571ba6cdde5e3b6d3a77e"
+  },
+  {
+    "path": "assets/Presentation-BLvvDjGf.js",
+    "sha1": "7411cc8fae530dfb7308e1f106dbefc04cf0fccb"
+  },
+  {
+    "path": "assets/Presentation-Baa4XChc.js",
+    "sha1": "c61e682b08b0189baf79e85e9bb4c47577d79719"
+  },
+  {
+    "path": "assets/Presentation-CM-qskA1.js",
+    "sha1": "8a369b65cc4a62fa17dad62b8636844ba0aa5586"
+  },
+  {
+    "path": "assets/Presentation-CvqAystY.js",
+    "sha1": "a78a88bd7ad98394a4d0aa75f61e6c665d0c32ec"
+  },
+  {
+    "path": "assets/Presentation-DgWG-GtH.js",
+    "sha1": "6a86d8034a588a8b950cc43e16f99691032bcb08"
+  },
+  {
+    "path": "assets/Presentation-DuihZJgv.css",
+    "sha1": "47677a5636c13cfebacb04e391e8e954ca49a47a"
+  },
+  {
+    "path": "assets/Presentation-inOUbKoF.js",
+    "sha1": "10b94bfee3ff025a99e7a052910cf015a72962d7"
+  },
+  {
+    "path": "assets/Presentation-n4ban5Ym.js",
+    "sha1": "cbc974d027f06529b82fcce1161281ac3a57e157"
+  },
+  {
+    "path": "assets/ProcessPage-AzD3iNLT.js",
+    "sha1": "3b13b52ef8c0fb3fc6ad976edc69ee0a25566646"
+  },
+  {
+    "path": "assets/ProcessPage-BimRAhxx.js",
+    "sha1": "a1eab5967f9924ede835c2f2b172d61295902123"
+  },
+  {
+    "path": "assets/ProcessPage-BmbWVAhm.js",
+    "sha1": "c17e42f55c90b72ce16ad82a1406ca5539cf7c1a"
+  },
+  {
+    "path": "assets/ProcessPage-CRBd2_rW.js",
+    "sha1": "b32596f6e8ba644813ea5744b90446337867e490"
+  },
+  {
+    "path": "assets/ProcessPage-CYD2odAG.js",
+    "sha1": "2d55bfc279327d8910ecaf1d9875702346c4ec03"
+  },
+  {
+    "path": "assets/ProcessPage-Dt-VPKn1.js",
+    "sha1": "37fe415a3d7fd3159b107c9de3f358db4b58c161"
+  },
+  {
+    "path": "assets/ProcessPage-oSIl3tCp.js",
+    "sha1": "25a7727b10c2804db272a1fd36e9ec1c12ddcaf6"
+  },
+  {
+    "path": "assets/README-CwvMw2TU.md",
+    "sha1": "6ea28bf3f5a888af49ce3deab06a78d41d5e4c11"
+  },
+  {
+    "path": "assets/RequestPage-BE_nhGFU.js",
+    "sha1": "7046ff60ce471fc405a031a75b2c9428ad28b150"
+  },
+  {
+    "path": "assets/RequestPage-C-svOVBn.js",
+    "sha1": "8129c67fce21313d7bf73a08ae2e3cba973baf0b"
+  },
+  {
+    "path": "assets/RequestPage-CxReUF3b.js",
+    "sha1": "a54df3a29ad8951e5b4073c0067977061549a318"
+  },
+  {
+    "path": "assets/RequestPage-D2po21lr.js",
+    "sha1": "1330bce5fb14fe25dfac0bf7b66ed6ea545cce19"
+  },
+  {
+    "path": "assets/RequestPage-DFohNccl.js",
+    "sha1": "4c24a9e6f029a30370da95e43b0184dd87b49807"
+  },
+  {
+    "path": "assets/RequestPage-DmXaRaKc.js",
+    "sha1": "66eba55f0087433391e095fc64794f9758404e0f"
+  },
+  {
+    "path": "assets/RequestPage-m0gNcWNY.js",
+    "sha1": "bc28efbdc2ee7c0da389f1500d8290070513520c"
+  },
+  {
+    "path": "assets/ReturnPage-BBx0nEn0.js",
+    "sha1": "b410b7d85b7e26511f4f7fcb0fd0b3c6a768f106"
+  },
+  {
+    "path": "assets/ReturnPage-BSSaOFjH.js",
+    "sha1": "c5381d0bb2b07858c314ea230b2f755b2c2cb941"
+  },
+  {
+    "path": "assets/ReturnPage-CXcZDBc_.js",
+    "sha1": "c37cc91e4701db1f0387acf6ebe1d8f430110329"
+  },
+  {
+    "path": "assets/ReturnPage-D9rbDnBm.js",
+    "sha1": "2126227eaf3353491534c17218a012bca9d5a203"
+  },
+  {
+    "path": "assets/ReturnPage-DUV3qrtl.js",
+    "sha1": "0b64741366ac39e48341bb4547c9eaf5b98fff19"
+  },
+  {
+    "path": "assets/ReturnPage-ruuHOBu-.js",
+    "sha1": "8a1a39a22d26caa54af6dab5b9d03a40fba19899"
+  },
+  {
+    "path": "assets/ReturnPage-sXOnG_-S.js",
+    "sha1": "1b981b3a8294b9a69a259ea1e1ec9728869e92eb"
+  },
+  {
+    "path": "assets/StatusPage-B1SSD3IM.js",
+    "sha1": "902f2c2a0baac4ee746612d09488b0022ae7603c"
+  },
+  {
+    "path": "assets/StatusPage-BlJ9SdYu.js",
+    "sha1": "e946e99e62ed763ce85301ec060951bdb4717e82"
+  },
+  {
+    "path": "assets/StatusPage-Bnj-4HAB.js",
+    "sha1": "95e7c902362cd02b812a66a0f232db9f41839c7d"
+  },
+  {
+    "path": "assets/StatusPage-Bpnz0RXP.js",
+    "sha1": "14febc3c00ff127b557682bdfae213a6574684dc"
+  },
+  {
+    "path": "assets/StatusPage-CiqUVwDx.js",
+    "sha1": "0709159e26247f6c40a728e5d52feece6109d1bb"
+  },
+  {
+    "path": "assets/StatusPage-DHL3xtKh.js",
+    "sha1": "3bbaecc7fc705566e9299a016645016b49619e00"
+  },
+  {
+    "path": "assets/StatusPage-WvGj6IXm.js",
+    "sha1": "eb114c8419b714111cd6c1452bfd4e39788f6227"
+  },
+  {
+    "path": "assets/TraceabilityPage-BIgzDkzD.js",
+    "sha1": "2eaa9f1a854c90562406c9347751b5826f4069a4"
+  },
+  {
+    "path": "assets/TraceabilityPage-BfI6bYim.js",
+    "sha1": "c041d2e063827acbc412cc6dc715b0d6e580096d"
+  },
+  {
+    "path": "assets/TraceabilityPage-C4mLlxRY.js",
+    "sha1": "5958473a823ee303aae59a88bed9ab2e0d9439ac"
+  },
+  {
+    "path": "assets/TraceabilityPage-CODqhOEP.js",
+    "sha1": "0c86fb1467f3405a4d5a2c45096f52b3e47214c7"
+  },
+  {
+    "path": "assets/TraceabilityPage-CjL_P4SQ.js",
+    "sha1": "31317acd62b8b4354fe4778f258d91b9b3426345"
+  },
+  {
+    "path": "assets/TraceabilityPage-HMq7QmnO.js",
+    "sha1": "67e4f1afa70529bd2b4e61999c7ec507966a7f89"
+  },
+  {
+    "path": "assets/TraceabilityPage-f15grqBQ.js",
+    "sha1": "201538aa97a8359192a25fb14d5201fb6a7e9b99"
+  },
+  {
+    "path": "assets/a01-navegacao-BPF-lkKx.drawio",
+    "sha1": "a42b0b6999c66ad45f3a1cc18c48e4e6ec987f06"
+  },
+  {
+    "path": "assets/a02-arquitetura-alvo-CUmIIa8G.drawio",
+    "sha1": "5bdea0e57279b8011e23242f92072df655964ae0"
+  },
+  {
+    "path": "assets/a03-sequencia-confirmacao-TgJhw1te.drawio",
+    "sha1": "b1fda9d211748bfc631171e786f3096f1781e98e"
+  },
+  {
+    "path": "assets/admin-B9fCgvfW.png",
+    "sha1": "f73697f3aad66f2febee614c3f3df971f972e923"
+  },
+  {
+    "path": "assets/arquitetura-3h8iASdd.pdf",
+    "sha1": "82a8f3302b912d534508c6e3b4026f67ab6c45a6"
+  },
+  {
+    "path": "assets/arquitetura-BO0sWosg.zip",
+    "sha1": "b213f305b2fdd4058f57256bba7e93bebefcbbac"
+  },
+  {
+    "path": "assets/b01-blueprint-CWEij116.drawio",
+    "sha1": "181b19437179b82de0c35e2e19f8a1406dbe45cd"
+  },
+  {
+    "path": "assets/balcao-BQZ0DWw-.svg",
+    "sha1": "bb6e1c5925283f563d687c7a14efde49b53967b0"
+  },
+  {
+    "path": "assets/chama-horizontal-branco-CGvWEjRm.svg",
+    "sha1": "93e2967bbe203f7edfce4965cbf21a5a76a4ea86"
+  },
+  {
+    "path": "assets/chama-marco-01-2Tb-wBWB.zip",
+    "sha1": "dfe87037a2e2b5b8cc48514ae738318d577e896e"
+  },
+  {
+    "path": "assets/chama-vertical-colorido-7dgpiGc7.svg",
+    "sha1": "260e332a32d62e64d4fa9a6166d0434fb279db98"
+  },
+  {
+    "path": "assets/chama-vertical-reverso-D9PVOknl.svg",
+    "sha1": "9df612be03c77a02fd8b7aaadf940f9d95cdb91e"
+  },
+  {
+    "path": "assets/checks-DbjIqPg6.json",
+    "sha1": "691979fd8acfdf07b8f058de95ccbf56011f5666"
+  },
+  {
+    "path": "assets/demos-BHLJTqEY.js",
+    "sha1": "dc1810c8f45f1e3628a2e709062ac7c51ea21eff"
+  },
+  {
+    "path": "assets/demos-Cg_KM0V6.js",
+    "sha1": "7f9bfada7eaf3f38c070a4c0eba971bca56d61d2"
+  },
+  {
+    "path": "assets/demos-CypQk1o-.js",
+    "sha1": "f68075d65bb557e5f17e6663331a6bd30bf028d0"
+  },
+  {
+    "path": "assets/demos-DeHA3Tyi.js",
+    "sha1": "12d4e8f926931b2e75dad6ba7c97d7afb9cba315"
+  },
+  {
+    "path": "assets/demos-DhnktMGj.js",
+    "sha1": "a92bffffcd2b8912d8c77d81c732b6dad42d1fee"
+  },
+  {
+    "path": "assets/demos-Dn7JhcoG.js",
+    "sha1": "ece707d8b82873fb8259ec2a0bdf8a1825b1d5c0"
+  },
+  {
+    "path": "assets/demos-OSBpm5fD.js",
+    "sha1": "bca5e0bb1e34607762ad2a63d5d5d4528b065e34"
+  },
+  {
+    "path": "assets/entregador-B0wP7LvI.pdf",
+    "sha1": "49afa826d8229e8fcfb6779cb99d7fce43d68746"
+  },
+  {
+    "path": "assets/entregador-BO8iRwC-.zip",
+    "sha1": "f4f861840921d3c429a8cb2ed6e70ac1b9dd60b8"
+  },
+  {
+    "path": "assets/entregador-BkwCkStW.png",
+    "sha1": "3ca0903815fcf17a6004897ddff56561cd19ce7e"
+  },
+  {
+    "path": "assets/entregador-base-CFTpxb3X.webp",
+    "sha1": "78296493a704b67edd2c34e0e5a96591c89282ef"
+  },
+  {
+    "path": "assets/entregador-detail-D2Fmhhrl.webp",
+    "sha1": "2a6fa6509eda1c3ef83d589598cfe92ff8713cca"
+  },
+  {
+    "path": "assets/entregador-v1-BGw0-sSk.png",
+    "sha1": "1b1b3dd39baa09cafc68ebb0583491c74cdc021b"
+  },
+  {
+    "path": "assets/estados-BYR93_73.pdf",
+    "sha1": "7b7a8f74a7f0be36baf2c35e33da706eb833846c"
+  },
+  {
+    "path": "assets/estados-CD0Zwp_N.zip",
+    "sha1": "4182a8a4f59acb6c783c4a92ed0dc1a799ff1c54"
+  },
+  {
+    "path": "assets/f01-solicitar-contato-B4fD-163.pdf",
+    "sha1": "e9438a54c6b639b319d7cdeafde204e184ce26b0"
+  },
+  {
+    "path": "assets/f02-1-leitura-retorno-DmHL6S4T.drawio",
+    "sha1": "03cb4023b82cdf240e3a803764b694cb23a2f90d"
+  },
+  {
+    "path": "assets/f02-2-confirmacao-C_NiSS_8.drawio",
+    "sha1": "926f70f990732c09cfaf402e83e375552db4908d"
+  },
+  {
+    "path": "assets/f03-apoio-ciencia-BpfKtJ-5.drawio",
+    "sha1": "c51775355fbf4bf5b0870d3270337e909b2d3b84"
+  },
+  {
+    "path": "assets/f04-1-busca-filtros-DZ3jD1pg.drawio",
+    "sha1": "2be61836bf832933cb6292c6d74eedac411b153b"
+  },
+  {
+    "path": "assets/f04-2-detalhe-retorno-zeskPPa9.drawio",
+    "sha1": "664ad6739f4adcf2b461c1029cb35e72344d345f"
+  },
+  {
+    "path": "assets/f05-disponibilidade-BGZC-ZQy.drawio",
+    "sha1": "a4633d9036e26a4f46f13fca88060679d5d19987"
+  },
+  {
+    "path": "assets/first-https-report-Bwlizcfk.json",
+    "sha1": "59dd9e45cf69dd09d9445d42384136690deec09d"
+  },
+  {
+    "path": "assets/hero-bairro-v21-D85yIZXT.webp",
+    "sha1": "7cab23eba6bbf40af09970a8d7dca765df9c98bc"
+  },
+  {
+    "path": "assets/https-readback-DQaZTpks.json",
+    "sha1": "ceb6a4f718aefb7cc2205136c3a2ccb22893d7cf"
+  },
+  {
+    "path": "assets/https-report-TlEy34D6.json",
+    "sha1": "af2a855ad6b843b663a1c430aabe023eaccc2332"
+  },
+  {
+    "path": "assets/index-9aTjj4um.js",
+    "sha1": "a9df6d5e9035d484872da80420692238cd0e77c2"
+  },
+  {
+    "path": "assets/index-9en6PLjp.js",
+    "sha1": "9122b5cacb3d27ded36504c84ae63cba3e71246c"
+  },
+  {
+    "path": "assets/index-BIGdvtJV.css",
+    "sha1": "71af35c92945b57ecd47049449e06a4d670decac"
+  },
+  {
+    "path": "assets/index-BrYq8yD-.css",
+    "sha1": "82b00c968c5feaedeb76b82d02ab59f0a82206cc"
+  },
+  {
+    "path": "assets/index-CPkky95z.css",
+    "sha1": "396a55f2a5824e3e0056e818e9c6bfc1cfd262b3"
+  },
+  {
+    "path": "assets/index-CSca7i5G.js",
+    "sha1": "8f7893c0c31854c2f57505d3ebe63d4b48b37468"
+  },
+  {
+    "path": "assets/index-CZTGQwVn.css",
+    "sha1": "938b42a3dae1f154084b22211a5b95e36ba60c4a"
+  },
+  {
+    "path": "assets/index-Cd2JBScv.js",
+    "sha1": "5bbcfc143bc2f3af3ac1083742bef22b0e6d5578"
+  },
+  {
+    "path": "assets/index-D7_46Be0.css",
+    "sha1": "aa61b888baf2af62124b32021b0b7642639deb45"
+  },
+  {
+    "path": "assets/index-DEB982ld.js",
+    "sha1": "7f133c57338e486b6bfefc8bf39e551a1c42cb58"
+  },
+  {
+    "path": "assets/index-Db8Zc9Pt.css",
+    "sha1": "a51a76ebeeceb2aed3a0331348f3544d399a4af7"
+  },
+  {
+    "path": "assets/index-DnobWTTM.js",
+    "sha1": "727010bc4731d2976efd082f7ca74e5bdf9274a8"
+  },
+  {
+    "path": "assets/index-a5kDdWos.js",
+    "sha1": "eb619945a9ad7c07bb03980b436c837eaf60001f"
+  },
+  {
+    "path": "assets/jornadas-DcQKR4n_.zip",
+    "sha1": "78ea564d6369947269cc3dc92035659b5bb30dc0"
+  },
+  {
+    "path": "assets/jornadas-ZDpTRsWe.pdf",
+    "sha1": "39d8002eb271a462a6ea9a9371b11dc40189fc9a"
+  },
+  {
+    "path": "assets/link-CedI6wE0.js",
+    "sha1": "3003cb1fdef4f55857de69f2b82f0185dc9a5e8a"
+  },
+  {
+    "path": "assets/link-qxRlV8uW.js",
+    "sha1": "33e7753bfc59cc51969940c8be65b4fbbe8db042"
+  },
+  {
+    "path": "assets/loja-base-27Q2_6X3.webp",
+    "sha1": "34481b8663ce140532e67045914c692860a6cb5b"
+  },
+  {
+    "path": "assets/loja-detail-DF03yZW-.webp",
+    "sha1": "bd08b6ef7ccd4f67e9fa78ac7cd1877c6a1f5296"
+  },
+  {
+    "path": "assets/loja-editorial-v21-BpjSexSC.webp",
+    "sha1": "81a9bd057ba261b275fcf100c73e78cec1536b1c"
+  },
+  {
+    "path": "assets/loja-editorial-v21-CT8kWV48.js",
+    "sha1": "d2cdadb5aa68070166cc89bcb880a827e1e456ac"
+  },
+  {
+    "path": "assets/loja-v2-BTKuHVIz.png",
+    "sha1": "60f19d12775655d632eb83878f270b2f2d1233bb"
+  },
+  {
+    "path": "assets/loja-xYTjmo6y.png",
+    "sha1": "5b6ac292293767de97d7c5e72648f1d185099adf"
+  },
+  {
+    "path": "assets/matrizes-CaVp1zMi.md",
+    "sha1": "2539242a55272de3b41bff2fe7f702d10609dd62"
+  },
+  {
+    "path": "assets/operacao-Cqkypjhx.zip",
+    "sha1": "47b677ca74fad32471cac637b54ede727b988767"
+  },
+  {
+    "path": "assets/operacao-CzhXclNj.pdf",
+    "sha1": "d2b9cfef846102004e3210488d189de569fcee18"
+  },
+  {
+    "path": "assets/operacao-base-DVq30Y4m.webp",
+    "sha1": "3e3e9a11a3d41b7af6add6c8f546debeea14afb7"
+  },
+  {
+    "path": "assets/operacao-detail-Daq4UPrO.webp",
+    "sha1": "a4a3b28547084c261608b7160604c27ca0e2432b"
+  },
+  {
+    "path": "assets/operacao-v2-CBT9WXX7.png",
+    "sha1": "bbf52b7ddbb82af033346ce59f2d8b8850e1f68b"
+  },
+  {
+    "path": "assets/padrao-chama-CLWUVxHD.svg",
+    "sha1": "2a511394bd89a85c3e251b26c269f61f5c100f8b"
+  },
+  {
+    "path": "assets/portal-notion-D2J6dMhF.md",
+    "sha1": "38ed7cf00518d3287d42d38f9df969cb2ef01b1b"
+  },
+  {
+    "path": "assets/process-B5mkNKwn.js",
+    "sha1": "a471fee2edda86647cf45bf785dcaf1407fcfa12"
+  },
+  {
+    "path": "assets/process-DIztlwK2.js",
+    "sha1": "3237f71b5624512d31f197f6d316d4d211c5ed41"
+  },
+  {
+    "path": "assets/process-restart-C8-rBRiu.json",
+    "sha1": "a4e04529fd24a67b85d4d8571cbe907c0d5458bc"
+  },
+  {
+    "path": "assets/product-smoke-D1qd8kCp.json",
+    "sha1": "3132210f9136af3a2140227e3be687ebc0686303"
+  },
+  {
+    "path": "assets/proxy-Bm5P7PCe.js",
+    "sha1": "b0acdc9985430b18bc33a726f782eaec161bacef"
+  },
+  {
+    "path": "assets/proxy-D_s-Qozn.js",
+    "sha1": "1eaa3456332d0fd0f0c331a80a451db7c9ceaadc"
+  },
+  {
+    "path": "assets/react-dom-NcVFnNBJ.js",
+    "sha1": "db8acc3f9bb65921ea4a2fd3b80782df284cd6ee"
+  },
+  {
+    "path": "assets/s01-contato-apoio-B1shlQUh.drawio",
+    "sha1": "b61452bebb149213615be4409d63dac1dba0f348"
+  },
+  {
+    "path": "assets/s02-disponibilidade-CNBllIke.drawio",
+    "sha1": "1d40658219fd051630adfe6faec3b3e0c8f4888d"
+  },
+  {
+    "path": "assets/s03-estados-consulta-R_9eSTti.drawio",
+    "sha1": "7137cfbe5975577d42dd93ff3742eef4dad9da7b"
+  },
+  {
+    "path": "assets/v00-visao-do-servico-Ch5DG4Zp.drawio",
+    "sha1": "b8aebe947b8150eeb28b1f4b7bf6c8ebd31a548d"
+  },
+  {
+    "path": "entregador/assets/bricolage-BmIJQzag.woff2",
+    "sha1": "255d38f6b0cb2c48834d7ef74a1ec3c6a7c45e86"
+  },
+  {
+    "path": "entregador/assets/chama-horizontal-colorido-C6Jgplmf.svg",
+    "sha1": "773a285ad44dfada6c5673756a252935df16077a"
+  },
+  {
+    "path": "entregador/assets/chama-horizontal-reverso-mj5TEslh.svg",
+    "sha1": "5bc1d4a691d26b465eb8c85d0bf745891e5e0e35"
+  },
+  {
+    "path": "entregador/assets/manrope-DfVztAU0.woff2",
+    "sha1": "fa8ba458aa0a0fc24819e10e8e141f4066029ae3"
+  },
+  {
+    "path": "entregador/assets/empty-3d-BGw0-sSk.png",
+    "sha1": "1b1b3dd39baa09cafc68ebb0583491c74cdc021b"
+  },
+  {
+    "path": "entregador/assets/bricolage-D3snXnv3.woff2",
+    "sha1": "daee89e9a273c1d6f320b853c53ca90e7f815fc3"
+  },
+  {
+    "path": "entregador/assets/index-CpFyu_D0.css",
+    "sha1": "9ca3b00990c7fb1208f5ea3121ea23fbf6728c2a"
+  },
+  {
+    "path": "entregador/assets/index-DpdaAJu9.js",
+    "sha1": "475951ddc424a3f50cfd78359c08f5ba5b3d6cf3"
+  },
+  {
+    "path": "entregador/assets/manrope-B7W7yLti.woff2",
+    "sha1": "71ec4ec5cc07e43875e76bc0d1e8343c495c7456"
+  },
+  {
+    "path": "entregador/assets/osnir-Byufio6v.png",
+    "sha1": "6edef9bea38da45c77d52ce8304962e61ae24e44"
+  },
+  {
+    "path": "entregador/assets/zdeli-CQZF_1d9.jpg",
+    "sha1": "f927457a789d2725aaadc57a0445bcaff585403c"
+  },
+  {
+    "path": "entregador/icons/chama-180.png",
+    "sha1": "24e11cca479f7f2dc7ff5ee5b895be8bc2629438"
+  },
+  {
+    "path": "entregador/icons/chama-192.png",
+    "sha1": "3d5212a571b9958c28af61b4d092118c6e5b92d3"
+  },
+  {
+    "path": "entregador/icons/chama-512.png",
+    "sha1": "468c6580c69a562baf0ea2b5fc8882490b9cae3e"
+  },
+  {
+    "path": "entregador/index.html",
+    "sha1": "398561b18b8eb3bd7518dba24fdc328ba2c29e52"
+  },
+  {
+    "path": "entregador/manifest.webmanifest",
+    "sha1": "7a7e40137e937b27ffe3f73955d3b09f781f132e"
+  },
+  {
+    "path": "kit/fonts/bricolage.woff2",
+    "sha1": "255d38f6b0cb2c48834d7ef74a1ec3c6a7c45e86"
+  },
+  {
+    "path": "kit/fonts/manrope.woff2",
+    "sha1": "fa8ba458aa0a0fc24819e10e8e141f4066029ae3"
+  },
+  {
+    "path": "kit/fonts/BricolageGrotesque-OFL.txt",
+    "sha1": "f63c11ad3638f6ccc44b188755fea3db7ad4405a"
+  },
+  {
+    "path": "kit/fonts/BricolageGrotesque-Variable.ttf",
+    "sha1": "eb41484bba537d10397bc6fa741c534b4c0ae67b"
+  },
+  {
+    "path": "kit/fonts/Manrope-OFL.txt",
+    "sha1": "222e3125284b266e6e8fe5814cfbdb4afcc66a14"
+  },
+  {
+    "path": "kit/fonts/Manrope-Variable.ttf",
+    "sha1": "5758ca7ea31d2b7be29e35e086e914fb2bd4e17b"
+  },
+  {
+    "path": "kit/logos/svg/chama-horizontal-colorido.svg",
+    "sha1": "773a285ad44dfada6c5673756a252935df16077a"
+  },
+  {
+    "path": "kit/logos/svg/chama-horizontal-reverso.svg",
+    "sha1": "5bc1d4a691d26b465eb8c85d0bf745891e5e0e35"
+  },
+  {
+    "path": "kit/logos/svg/chama-horizontal-branco.svg",
+    "sha1": "93e2967bbe203f7edfce4965cbf21a5a76a4ea86"
+  },
+  {
+    "path": "kit/logos/svg/chama-vertical-colorido.svg",
+    "sha1": "260e332a32d62e64d4fa9a6166d0434fb279db98"
+  },
+  {
+    "path": "kit/logos/svg/chama-vertical-reverso.svg",
+    "sha1": "9df612be03c77a02fd8b7aaadf940f9d95cdb91e"
+  },
+  {
+    "path": "kit/logos/svg/chama-horizontal-preto.svg",
+    "sha1": "d673d6f193ffe0a4e62b6f3299c046e2c4be7212"
+  },
+  {
+    "path": "kit/logos/svg/chama-horizontal-teal.svg",
+    "sha1": "e5f5e112ba38b3bfda8096c60b71c6dc03afbeb9"
+  },
+  {
+    "path": "kit/logos/svg/chama-simbolo-branco.svg",
+    "sha1": "137f9036eca7e27b8662dedb29b05591937ec1cf"
+  },
+  {
+    "path": "kit/logos/svg/chama-simbolo-colorido.svg",
+    "sha1": "a91fc7c939e0f5c099b10ec7a6836a19698e90ab"
+  },
+  {
+    "path": "kit/logos/svg/chama-simbolo-preto.svg",
+    "sha1": "4e2612319675256d2867506b1b20db3920b37902"
+  },
+  {
+    "path": "kit/logos/svg/chama-simbolo-reverso.svg",
+    "sha1": "69f94c915a6309ccf57aab5691751ffbb2f1ae59"
+  },
+  {
+    "path": "kit/logos/svg/chama-simbolo-teal.svg",
+    "sha1": "ace1654fa27fb8a11e9fd8549a3cf1d9172da712"
+  },
+  {
+    "path": "kit/logos/svg/chama-vertical-branco.svg",
+    "sha1": "2b9bef254b5e84c1ec9f6c15a4c24c10cfbd4c9d"
+  },
+  {
+    "path": "kit/logos/svg/chama-vertical-preto.svg",
+    "sha1": "3f6c1bc9e2a54c0f4b7bb3f52ab040959d0c2bf0"
+  },
+  {
+    "path": "kit/logos/svg/chama-vertical-teal.svg",
+    "sha1": "4905783d768940dc03b7656d50b8798d68608fa8"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-horizontal-branco.pdf",
+    "sha1": "4544e062e7e4b00a052a47fed188324259520889"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-horizontal-colorido.pdf",
+    "sha1": "2ef5d45e156e332bf6cb89b07edf84a80fac0916"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-horizontal-preto.pdf",
+    "sha1": "e725c76236c359f49d84d560835e86374aaab73a"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-horizontal-reverso.pdf",
+    "sha1": "4bfd0fd55f47d3af14aac676762bea86722dc68c"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-horizontal-teal.pdf",
+    "sha1": "ddb42019a1169a1f660e8d68e3562ac68b750db6"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-simbolo-branco.pdf",
+    "sha1": "fbd0069b4fc75322309c7a08e2403abfb9997933"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-simbolo-colorido.pdf",
+    "sha1": "75f8b618700386836a6f86935bf2da109695ca59"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-simbolo-reverso.pdf",
+    "sha1": "75f8b618700386836a6f86935bf2da109695ca59"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-simbolo-preto.pdf",
+    "sha1": "a511133633a561a32048ae9875802645d7973109"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-simbolo-teal.pdf",
+    "sha1": "b35bc886b06ceecbd3eb1998ca1aa8b789704453"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-vertical-branco.pdf",
+    "sha1": "b29a16509cf895e59f56eca7952e4e268e630b9c"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-vertical-colorido.pdf",
+    "sha1": "1dc49cad4ea9d7ef1a6d12f40a2334663016b438"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-vertical-preto.pdf",
+    "sha1": "b4b0d8843f30b98d6a5a0fd8343cae181fc134e1"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-vertical-reverso.pdf",
+    "sha1": "7505654d8b00d1fc18f0d9b78952c8b39e642133"
+  },
+  {
+    "path": "kit/logos/impressao-cmyk/chama-vertical-teal.pdf",
+    "sha1": "6f4b0afea04dfc050b679accfea58a0ca38ed8ec"
+  },
+  {
+    "path": "kit/logos/pdf/chama-horizontal-branco.pdf",
+    "sha1": "575650fe6065ff38cd4ba5643e39dda965129199"
+  },
+  {
+    "path": "kit/logos/pdf/chama-horizontal-colorido.pdf",
+    "sha1": "6dd5e50d48cbd235c9868bab5757b0aecd61c97a"
+  },
+  {
+    "path": "kit/logos/pdf/chama-horizontal-preto.pdf",
+    "sha1": "dc829157455862b0469e225914ad39eb723197ab"
+  },
+  {
+    "path": "kit/logos/pdf/chama-horizontal-reverso.pdf",
+    "sha1": "09bc9c6b79ddaf17f75bc6d7e8b078c57d59bff9"
+  },
+  {
+    "path": "kit/logos/pdf/chama-horizontal-teal.pdf",
+    "sha1": "5cbb64700fff7b3530f902a6585dcaae226a7189"
+  },
+  {
+    "path": "kit/logos/pdf/chama-simbolo-branco.pdf",
+    "sha1": "cc7de03a54a91be30b60e118fa482a44c6f92a52"
+  },
+  {
+    "path": "kit/logos/pdf/chama-simbolo-colorido.pdf",
+    "sha1": "33e6989056b94c55ae948f440c9cf581f106d6fa"
+  },
+  {
+    "path": "kit/logos/pdf/chama-simbolo-reverso.pdf",
+    "sha1": "33e6989056b94c55ae948f440c9cf581f106d6fa"
+  },
+  {
+    "path": "kit/logos/pdf/chama-simbolo-preto.pdf",
+    "sha1": "cb4c8f083d07b6258ca2bc7730526817b9d2efea"
+  },
+  {
+    "path": "kit/logos/pdf/chama-simbolo-teal.pdf",
+    "sha1": "8db2fc24cf60a4bed66ba7bfc9836f349a098b8d"
+  },
+  {
+    "path": "kit/logos/pdf/chama-vertical-branco.pdf",
+    "sha1": "e41915fbbac9f010d9182621f6dc5c8ccad9bb1f"
+  },
+  {
+    "path": "kit/logos/pdf/chama-vertical-colorido.pdf",
+    "sha1": "d59af74b8eca3f6b8dd42a6b607563cc391d6c04"
+  },
+  {
+    "path": "kit/logos/pdf/chama-vertical-preto.pdf",
+    "sha1": "bbce2c8b681d5495e090b79a95c6acb5a3f8c964"
+  },
+  {
+    "path": "kit/logos/pdf/chama-vertical-reverso.pdf",
+    "sha1": "8ca79093c92e1a4a5cce310aa9be8f022478fb4f"
+  },
+  {
+    "path": "kit/logos/pdf/chama-vertical-teal.pdf",
+    "sha1": "500cb182ba603f71b1335905067a3ae158f336ee"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-branco-1600.png",
+    "sha1": "d1e0d93af7560199354cda2855b8c5429d880d22"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-branco-800.png",
+    "sha1": "8d8175e80b39e639c5ad8ccf86af9908bc6f8158"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-colorido-1600.png",
+    "sha1": "063fcf03182b59447484ef19235f51cb5cc7def9"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-colorido-800.png",
+    "sha1": "d562c6d1966a189f1ca1e17f330facc9120a0ad8"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-preto-1600.png",
+    "sha1": "fa2bf6c676f99136cb9519698ff8d7f4d1ec0f91"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-preto-800.png",
+    "sha1": "3fd386d0fd1b6f5d7a02ac21783996c38058123e"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-reverso-1600.png",
+    "sha1": "f58d476935840d654526415dab7498691bdb0421"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-reverso-800.png",
+    "sha1": "d2ca4fdf32d3dbcd043abc45f536ea375efb1ebb"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-teal-1600.png",
+    "sha1": "67a7e268dd496c4cec147bc9fd474fb1fad16c66"
+  },
+  {
+    "path": "kit/logos/png/chama-horizontal-teal-800.png",
+    "sha1": "6696069cb1554d3fd8f831d90e261693bb1eac66"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-branco-256.png",
+    "sha1": "bc60315470edab70f0f42f1650c0ad610b984ff4"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-branco-512.png",
+    "sha1": "1656ec5c3413510347d8b0086dc5509d80b640d6"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-colorido-256.png",
+    "sha1": "c9d3dfd56c889ba7fd7921d64ab45a542ad1a40f"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-reverso-256.png",
+    "sha1": "c9d3dfd56c889ba7fd7921d64ab45a542ad1a40f"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-colorido-512.png",
+    "sha1": "48dc2c6e4bc1a0f511304a96737a8714238f4670"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-reverso-512.png",
+    "sha1": "48dc2c6e4bc1a0f511304a96737a8714238f4670"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-preto-256.png",
+    "sha1": "889d419b1bd7ad41f56fb4098f6571e3165e91a3"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-preto-512.png",
+    "sha1": "30d7aa3845ae4c76a4ae9ff1a0f2676ed923b808"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-teal-256.png",
+    "sha1": "484fd18128034ed479aaa7516f25d90b6319bc94"
+  },
+  {
+    "path": "kit/logos/png/chama-simbolo-teal-512.png",
+    "sha1": "d365d4700fe7f4a690642815c2848d6199495890"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-branco-420.png",
+    "sha1": "f96cdd29ccdd2f1fcba84ecf8dbc0357f4191731"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-branco-840.png",
+    "sha1": "17c793f5bcdd543ec6f6cbf53302b3c479044eb0"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-colorido-420.png",
+    "sha1": "46d99511b078540ec6ed4fe217fa823777b3cda9"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-colorido-840.png",
+    "sha1": "36e671dea641dd8f3d11236d3a6a99b13d568419"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-preto-420.png",
+    "sha1": "9c054ba75643fcc184782523744eaf2c9ec9a740"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-preto-840.png",
+    "sha1": "e11bdfafa23426e554644fa3b8c7ee66af0fa0cd"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-reverso-420.png",
+    "sha1": "aad4a86039903b0d6cf1d51dec1d28b5d34fc2b7"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-reverso-840.png",
+    "sha1": "30eb7a6ef627bfb37b55627ae64cc78cee757f3a"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-teal-420.png",
+    "sha1": "030e95d845b844c61e36c648ae82e16b3795f477"
+  },
+  {
+    "path": "kit/logos/png/chama-vertical-teal-840.png",
+    "sha1": "f28eaf09b4cd57827a1350909f40ee9802871343"
+  },
+  {
+    "path": "kit/icones/favicon.svg",
+    "sha1": "e194b6be6e7560a7065234dcf5a9d677e9775e45"
+  },
+  {
+    "path": "kit/icones/apple-touch-icon.png",
+    "sha1": "90de78a3421c126ea75f12fe9f4d2712bebaeaa1"
+  },
+  {
+    "path": "kit/icones/apple-touch-icon.svg",
+    "sha1": "f84b1a43c08a14ed4313e91e8c5dcdc42c0f5cb7"
+  },
+  {
+    "path": "kit/icones/avatar-creme.png",
+    "sha1": "2e874aa007b222f6cd1f02ef7826b81da1a586c7"
+  },
+  {
+    "path": "kit/icones/avatar-creme.svg",
+    "sha1": "30713cfd558c1e5a42c06175281187778b33d271"
+  },
+  {
+    "path": "kit/icones/avatar-teal.png",
+    "sha1": "917d79a1d0f5cf446a2ade4c98244a4ee65cda01"
+  },
+  {
+    "path": "kit/icones/avatar-teal.svg",
+    "sha1": "4e299374fb261a19a94f2e4de460ab8c8ebf4a21"
+  },
+  {
+    "path": "kit/icones/favicon-16.png",
+    "sha1": "835960e5fe16fcefefcbf0a51afcc7ef87f55061"
+  },
+  {
+    "path": "kit/icones/favicon-32.png",
+    "sha1": "2b2fc0bad439c8a5d5e4a9f32314517a1a58190b"
+  },
+  {
+    "path": "kit/icones/favicon-48.png",
+    "sha1": "bbc10b8ba491b7402c72f1bcb280282896d0e97a"
+  },
+  {
+    "path": "kit/icones/favicon.ico",
+    "sha1": "9672fc68cbdda10ab371281ae7bf2adb9ed96825"
+  },
+  {
+    "path": "kit/icones/simbolo-micro.svg",
+    "sha1": "8c7bd82158eb0e73053679c9e1c046e7ab705f6a"
+  },
+  {
+    "path": "kit/aplicacoes/balcao.svg",
+    "sha1": "bb6e1c5925283f563d687c7a14efde49b53967b0"
+  },
+  {
+    "path": "kit/aplicacoes/padrao-chama.svg",
+    "sha1": "2a511394bd89a85c3e251b26c269f61f5c100f8b"
+  },
+  {
+    "path": "kit/aplicacoes/bolsa.svg",
+    "sha1": "626131942731428d7662bacf62e5b9c8e97eae00"
+  },
+  {
+    "path": "kit/aplicacoes/camiseta.svg",
+    "sha1": "1b860b19f46b639191c1979bf778041d3d6ec14d"
+  },
+  {
+    "path": "kit/aplicacoes/cartaz-laranja.svg",
+    "sha1": "e88509ad6af7a93cc75086e657bf9886089dbed4"
+  },
+  {
+    "path": "kit/aplicacoes/cartaz-teal.svg",
+    "sha1": "45f6cb6ae9c579ffb37a6975e432a54fcf71ab51"
+  },
+  {
+    "path": "kit/aplicacoes/cartazes.svg",
+    "sha1": "cef9fd754add9238eee7c8caf7cd68913174fd9b"
+  },
+  {
+    "path": "kit/aplicacoes/celular-restaurado.webp",
+    "sha1": "addba5a6673434d965e5edd98cae2df75dedf2c6"
+  },
+  {
+    "path": "kit/aplicacoes/components/device-mockup.js",
+    "sha1": "04f26c498ac5a2a2fd4b753c9a1e4ce7ad9e4bfc"
+  },
+  {
+    "path": "kit/aplicacoes/components/devices.css",
+    "sha1": "76cb3e434d218b2c16f4402b2e73054049d8dc37"
+  },
+  {
+    "path": "kit/aplicacoes/components/guide.css",
+    "sha1": "3136ae3604337748df8cef8606616fa170453ae7"
+  },
+  {
+    "path": "kit/aplicacoes/components/guide.js",
+    "sha1": "50078ca7bd61733a92b16fef55936feb17a39012"
+  },
+  {
+    "path": "kit/aplicacoes/grafismo-encontro.svg",
+    "sha1": "137c8718e41af579e63b10a7f75c581464d4bd2f"
+  },
+  {
+    "path": "kit/aplicacoes/mockups-digitais.html",
+    "sha1": "ca17d80c6118ba9628e8ba45c8d41d0f9676f70a"
+  },
+  {
+    "path": "kit/aplicacoes/post-1.svg",
+    "sha1": "ab31fa2953825576b4bc4b13af886b6f90c0f233"
+  },
+  {
+    "path": "kit/aplicacoes/post-2.svg",
+    "sha1": "d4ce89bf62343a81c23eee95187984e557536b65"
+  },
+  {
+    "path": "kit/aplicacoes/post-3.svg",
+    "sha1": "af31ab84ec6912ed9a04d9a4b4a8c4061e169029"
+  },
+  {
+    "path": "kit/aplicacoes/posts.svg",
+    "sha1": "2b2206af4388180b1eb84a41d5de514bf5c58005"
+  },
+  {
+    "path": "kit/aplicacoes/tablet-restaurado.webp",
+    "sha1": "d8534bef931feae1978b6906552bc52a06ce7527"
+  },
+  {
+    "path": "kit/aplicacoes/vitrine.svg",
+    "sha1": "6de19a611ed84ecbac7420a9690b5eec0750920f"
+  },
+  {
+    "path": "kit/CREDITOS.md",
+    "sha1": "74cdc1e6d53c28ba36b628ba1b14708ab9a4fe13"
+  },
+  {
+    "path": "kit/README.md",
+    "sha1": "704a3e49fbeeb30b142e3e80bd6a50d093f3aa48"
+  },
+  {
+    "path": "kit/SHA256SUMS.txt",
+    "sha1": "c3832eed35ddc89137f60a8bd0158857d9e8ea57"
+  },
+  {
+    "path": "kit/chama-brand-kit-v2-1-1.zip",
+    "sha1": "96d5b64daf7654c7b93f2eaac9e8f9b64eb0ad62"
+  },
+  {
+    "path": "kit/chama-brand-kit-v2-1-2.zip",
+    "sha1": "96d5b64daf7654c7b93f2eaac9e8f9b64eb0ad62"
+  },
+  {
+    "path": "kit/chama-brand-kit.zip",
+    "sha1": "96d5b64daf7654c7b93f2eaac9e8f9b64eb0ad62"
+  },
+  {
+    "path": "kit/chama-brand-kit-v2-1-1.zip.sha256",
+    "sha1": "2fbe0c2f1ec4a72def9b6552b75bfa42d07384cb"
+  },
+  {
+    "path": "kit/chama-brand-kit-v2-1-2.zip.sha256",
+    "sha1": "fbbdc30570d12aa2686913009c90981f35c0b1c5"
+  },
+  {
+    "path": "kit/manifest.json",
+    "sha1": "c73264d989be925da66cb9a18470ae90187494a3"
+  },
+  {
+    "path": "kit/modelos/post-cmyk-referencia.pdf",
+    "sha1": "820beb1246467351b7d999ca5f45c66ad988fdf9"
+  },
+  {
+    "path": "kit/modelos/post-contornos.svg",
+    "sha1": "b2a441ad237de58849a440876203c20ac0865b90"
+  },
+  {
+    "path": "kit/modelos/post-digital.pdf",
+    "sha1": "c94f13d69c49121d4e6c1ba4c06f5f85df3edf11"
+  },
+  {
+    "path": "kit/modelos/post-editavel.svg",
+    "sha1": "c5029e3949ee902030e69515b7ebfc7db97e3969"
+  },
+  {
+    "path": "kit/modelos/post.png",
+    "sha1": "90689cad913275c4e3bcee5622d4f6f6bdda7139"
+  },
+  {
+    "path": "kit/modelos/slide-cmyk-referencia.pdf",
+    "sha1": "242a90a758cd893a34b7f0ea419f58aee4b9f723"
+  },
+  {
+    "path": "kit/modelos/slide-contornos.svg",
+    "sha1": "edf360b9784fd089fa2217170f3758ef57b920f4"
+  },
+  {
+    "path": "kit/modelos/slide-digital.pdf",
+    "sha1": "a2c2d943dbfc0dff48fef9ea0acb7d172316fe65"
+  },
+  {
+    "path": "kit/modelos/slide-editavel.svg",
+    "sha1": "f75e4bb65a5ec90c08418d54b2cfe2c835630734"
+  },
+  {
+    "path": "kit/modelos/slide.png",
+    "sha1": "4f72686f17030c41bd573e9f2587795f1056fadc"
+  },
+  {
+    "path": "kit/previews/post-editavel.png",
+    "sha1": "76e9387721a05868daf685681efb318d37e19068"
+  },
+  {
+    "path": "kit/previews/slide-editavel.png",
+    "sha1": "883d3935b3a197f406c07d9be5c43d3b7d484a78"
+  },
+  {
+    "path": "kit/source/logo-c.svg",
+    "sha1": "cce3d0ffdb60cff9c4cb326835c78db48fd6c040"
+  },
+  {
+    "path": "kit/source/simbolo-c.svg",
+    "sha1": "eabd00e535e9e8f39e7d458606d44fde1555f673"
+  },
+  {
+    "path": "kit/style-guide.css",
+    "sha1": "3747bafecb14eb635a72a83d5d0dfab625bd12fa"
+  },
+  {
+    "path": "kit/style-guide.html",
+    "sha1": "e243fcbffad4b0f1eb96e928467d0a17ad622777"
+  },
+  {
+    "path": "kit/tokens/contrastes.json",
+    "sha1": "b17133feabb9aef903235d21dfb0ab6b38beabd4"
+  },
+  {
+    "path": "kit/tokens/cores.json",
+    "sha1": "00141836b2183da1e17f1ccc30e4476d13e23b21"
+  },
+  {
+    "path": "kit/tokens/impressao.json",
+    "sha1": "fd4fa3e92a83708b2ac65630b93158c7ef8ffe08"
+  },
+  {
+    "path": "kit/tokens/tokens.css",
+    "sha1": "a8c8709618103bf4fc736757d9486355cccf05e2"
+  },
+  {
+    "path": "kit/tokens/tokens.json",
+    "sha1": "156df38a24a4ade033929d91ae3a1236c1609285"
+  },
+  {
+    "path": "kit/tokens/ui-dark-contrastes.json",
+    "sha1": "3398531fa02614324654221bb97e68714ef9e108"
+  },
+  {
+    "path": "kit/tokens/ui-dark.css",
+    "sha1": "4ae73e1e96cec12dec0b1bb7a1818ad3b34051a7"
+  },
+  {
+    "path": "kit/tokens/ui-dark.json",
+    "sha1": "70f9029443b335d8703985f73fcc965025b289ca"
+  },
+  {
+    "path": "kit/verification-assets.json",
+    "sha1": "64bacd451adfee189c378736342fd40335b7ae0e"
+  },
+  {
+    "path": "kit/verification-exports.json",
+    "sha1": "b7b6785735d2093cc668b7a61ec56b3eb661adaa"
+  },
+  {
+    "path": "loja/assets/bricolage-BmIJQzag.woff2",
+    "sha1": "255d38f6b0cb2c48834d7ef74a1ec3c6a7c45e86"
+  },
+  {
+    "path": "loja/assets/chama-horizontal-colorido-C6Jgplmf.svg",
+    "sha1": "773a285ad44dfada6c5673756a252935df16077a"
+  },
+  {
+    "path": "loja/assets/chama-horizontal-reverso-mj5TEslh.svg",
+    "sha1": "5bc1d4a691d26b465eb8c85d0bf745891e5e0e35"
+  },
+  {
+    "path": "loja/assets/favicon-Di0KMHha.svg",
+    "sha1": "e194b6be6e7560a7065234dcf5a9d677e9775e45"
+  },
+  {
+    "path": "loja/assets/manrope-DfVztAU0.woff2",
+    "sha1": "fa8ba458aa0a0fc24819e10e8e141f4066029ae3"
+  },
+  {
+    "path": "loja/assets/index-AGBrsdEp.js",
+    "sha1": "389f47ae6391585b72a88ba13a29bb9cfb29a189"
+  },
+  {
+    "path": "loja/assets/index-DCgO2OS4.css",
+    "sha1": "bcd4b9a61da1709b88be02f523575c6b3c647c2e"
+  },
+  {
+    "path": "loja/index.html",
+    "sha1": "ede3cb070f1345da2eef4278309fb317d067dabf"
+  },
+  {
+    "path": "marca/assets/bricolage-BmIJQzag.woff2",
+    "sha1": "255d38f6b0cb2c48834d7ef74a1ec3c6a7c45e86"
+  },
+  {
+    "path": "marca/assets/manrope-DfVztAU0.woff2",
+    "sha1": "fa8ba458aa0a0fc24819e10e8e141f4066029ae3"
+  },
+  {
+    "path": "marca/assets/graphics/balcao.svg",
+    "sha1": "bb6e1c5925283f563d687c7a14efde49b53967b0"
+  },
+  {
+    "path": "marca/assets/graphics/padrao-chama.svg",
+    "sha1": "2a511394bd89a85c3e251b26c269f61f5c100f8b"
+  },
+  {
+    "path": "marca/assets/graphics/bolsa.svg",
+    "sha1": "626131942731428d7662bacf62e5b9c8e97eae00"
+  },
+  {
+    "path": "marca/assets/graphics/camiseta.svg",
+    "sha1": "1b860b19f46b639191c1979bf778041d3d6ec14d"
+  },
+  {
+    "path": "marca/assets/graphics/cartaz-laranja.svg",
+    "sha1": "e88509ad6af7a93cc75086e657bf9886089dbed4"
+  },
+  {
+    "path": "marca/assets/graphics/cartaz-teal.svg",
+    "sha1": "45f6cb6ae9c579ffb37a6975e432a54fcf71ab51"
+  },
+  {
+    "path": "marca/assets/graphics/cartazes.svg",
+    "sha1": "cef9fd754add9238eee7c8caf7cd68913174fd9b"
+  },
+  {
+    "path": "marca/assets/graphics/grafismo-encontro.svg",
+    "sha1": "137c8718e41af579e63b10a7f75c581464d4bd2f"
+  },
+  {
+    "path": "marca/assets/graphics/post-1.svg",
+    "sha1": "ab31fa2953825576b4bc4b13af886b6f90c0f233"
+  },
+  {
+    "path": "marca/assets/graphics/post-2.svg",
+    "sha1": "d4ce89bf62343a81c23eee95187984e557536b65"
+  },
+  {
+    "path": "marca/assets/graphics/post-3.svg",
+    "sha1": "af31ab84ec6912ed9a04d9a4b4a8c4061e169029"
+  },
+  {
+    "path": "marca/assets/graphics/posts.svg",
+    "sha1": "2b2206af4388180b1eb84a41d5de514bf5c58005"
+  },
+  {
+    "path": "marca/assets/graphics/vitrine.svg",
+    "sha1": "6de19a611ed84ecbac7420a9690b5eec0750920f"
+  },
+  {
+    "path": "marca/assets/photos/hero-bairro-v21.webp",
+    "sha1": "7cab23eba6bbf40af09970a8d7dca765df9c98bc"
+  },
+  {
+    "path": "marca/assets/photos/loja-editorial-v21.webp",
+    "sha1": "81a9bd057ba261b275fcf100c73e78cec1536b1c"
+  },
+  {
+    "path": "marca/assets/photos/celular-restaurado.webp",
+    "sha1": "addba5a6673434d965e5edd98cae2df75dedf2c6"
+  },
+  {
+    "path": "marca/assets/photos/tablet-restaurado.webp",
+    "sha1": "d8534bef931feae1978b6906552bc52a06ce7527"
+  },
+  {
+    "path": "marca/assets/photos/balcao-restaurado.webp",
+    "sha1": "4f003ee94285b1a245c6a1c9f131e614603e0608"
+  },
+  {
+    "path": "marca/assets/photos/bolsa-restaurado.webp",
+    "sha1": "f3b1136a5ff63af0d3c357f460f8f8b10b5b84c6"
+  },
+  {
+    "path": "marca/assets/photos/camiseta-restaurado.webp",
+    "sha1": "36f2216c5921df4ff74c5ad844e03769f081489d"
+  },
+  {
+    "path": "marca/assets/photos/parede-v21.webp",
+    "sha1": "35e56d08edded34595814fb32036ba05efc41810"
+  },
+  {
+    "path": "marca/assets/photos/vitrine-restaurado.webp",
+    "sha1": "1525917730654d80ed1336505cfefc495a8baa1a"
+  },
+  {
+    "path": "marca/assets/index-CEmCI1T8.js",
+    "sha1": "430d95c6e3b1da05684cd0d7f495df4e0ed513a8"
+  },
+  {
+    "path": "marca/assets/index-pLavkYvK.css",
+    "sha1": "6132003676a4a82f5022d27fc8efe0dea0183be3"
+  },
+  {
+    "path": "marca/kit/fonts/bricolage.woff2",
+    "sha1": "255d38f6b0cb2c48834d7ef74a1ec3c6a7c45e86"
+  },
+  {
+    "path": "marca/kit/fonts/manrope.woff2",
+    "sha1": "fa8ba458aa0a0fc24819e10e8e141f4066029ae3"
+  },
+  {
+    "path": "marca/kit/fonts/BricolageGrotesque-OFL.txt",
+    "sha1": "f63c11ad3638f6ccc44b188755fea3db7ad4405a"
+  },
+  {
+    "path": "marca/kit/fonts/BricolageGrotesque-Variable.ttf",
+    "sha1": "eb41484bba537d10397bc6fa741c534b4c0ae67b"
+  },
+  {
+    "path": "marca/kit/fonts/Manrope-OFL.txt",
+    "sha1": "222e3125284b266e6e8fe5814cfbdb4afcc66a14"
+  },
+  {
+    "path": "marca/kit/fonts/Manrope-Variable.ttf",
+    "sha1": "5758ca7ea31d2b7be29e35e086e914fb2bd4e17b"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-horizontal-colorido.svg",
+    "sha1": "773a285ad44dfada6c5673756a252935df16077a"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-horizontal-reverso.svg",
+    "sha1": "5bc1d4a691d26b465eb8c85d0bf745891e5e0e35"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-horizontal-branco.svg",
+    "sha1": "93e2967bbe203f7edfce4965cbf21a5a76a4ea86"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-vertical-colorido.svg",
+    "sha1": "260e332a32d62e64d4fa9a6166d0434fb279db98"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-vertical-reverso.svg",
+    "sha1": "9df612be03c77a02fd8b7aaadf940f9d95cdb91e"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-horizontal-preto.svg",
+    "sha1": "d673d6f193ffe0a4e62b6f3299c046e2c4be7212"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-horizontal-teal.svg",
+    "sha1": "e5f5e112ba38b3bfda8096c60b71c6dc03afbeb9"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-simbolo-branco.svg",
+    "sha1": "137f9036eca7e27b8662dedb29b05591937ec1cf"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-simbolo-colorido.svg",
+    "sha1": "a91fc7c939e0f5c099b10ec7a6836a19698e90ab"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-simbolo-preto.svg",
+    "sha1": "4e2612319675256d2867506b1b20db3920b37902"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-simbolo-reverso.svg",
+    "sha1": "69f94c915a6309ccf57aab5691751ffbb2f1ae59"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-simbolo-teal.svg",
+    "sha1": "ace1654fa27fb8a11e9fd8549a3cf1d9172da712"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-vertical-branco.svg",
+    "sha1": "2b9bef254b5e84c1ec9f6c15a4c24c10cfbd4c9d"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-vertical-preto.svg",
+    "sha1": "3f6c1bc9e2a54c0f4b7bb3f52ab040959d0c2bf0"
+  },
+  {
+    "path": "marca/kit/logos/svg/chama-vertical-teal.svg",
+    "sha1": "4905783d768940dc03b7656d50b8798d68608fa8"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-horizontal-branco.pdf",
+    "sha1": "4544e062e7e4b00a052a47fed188324259520889"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-horizontal-colorido.pdf",
+    "sha1": "2ef5d45e156e332bf6cb89b07edf84a80fac0916"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-horizontal-preto.pdf",
+    "sha1": "e725c76236c359f49d84d560835e86374aaab73a"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-horizontal-reverso.pdf",
+    "sha1": "4bfd0fd55f47d3af14aac676762bea86722dc68c"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-horizontal-teal.pdf",
+    "sha1": "ddb42019a1169a1f660e8d68e3562ac68b750db6"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-simbolo-branco.pdf",
+    "sha1": "fbd0069b4fc75322309c7a08e2403abfb9997933"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-simbolo-colorido.pdf",
+    "sha1": "75f8b618700386836a6f86935bf2da109695ca59"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-simbolo-reverso.pdf",
+    "sha1": "75f8b618700386836a6f86935bf2da109695ca59"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-simbolo-preto.pdf",
+    "sha1": "a511133633a561a32048ae9875802645d7973109"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-simbolo-teal.pdf",
+    "sha1": "b35bc886b06ceecbd3eb1998ca1aa8b789704453"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-vertical-branco.pdf",
+    "sha1": "b29a16509cf895e59f56eca7952e4e268e630b9c"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-vertical-colorido.pdf",
+    "sha1": "1dc49cad4ea9d7ef1a6d12f40a2334663016b438"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-vertical-preto.pdf",
+    "sha1": "b4b0d8843f30b98d6a5a0fd8343cae181fc134e1"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-vertical-reverso.pdf",
+    "sha1": "7505654d8b00d1fc18f0d9b78952c8b39e642133"
+  },
+  {
+    "path": "marca/kit/logos/impressao-cmyk/chama-vertical-teal.pdf",
+    "sha1": "6f4b0afea04dfc050b679accfea58a0ca38ed8ec"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-horizontal-branco.pdf",
+    "sha1": "575650fe6065ff38cd4ba5643e39dda965129199"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-horizontal-colorido.pdf",
+    "sha1": "6dd5e50d48cbd235c9868bab5757b0aecd61c97a"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-horizontal-preto.pdf",
+    "sha1": "dc829157455862b0469e225914ad39eb723197ab"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-horizontal-reverso.pdf",
+    "sha1": "09bc9c6b79ddaf17f75bc6d7e8b078c57d59bff9"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-horizontal-teal.pdf",
+    "sha1": "5cbb64700fff7b3530f902a6585dcaae226a7189"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-simbolo-branco.pdf",
+    "sha1": "cc7de03a54a91be30b60e118fa482a44c6f92a52"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-simbolo-colorido.pdf",
+    "sha1": "33e6989056b94c55ae948f440c9cf581f106d6fa"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-simbolo-reverso.pdf",
+    "sha1": "33e6989056b94c55ae948f440c9cf581f106d6fa"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-simbolo-preto.pdf",
+    "sha1": "cb4c8f083d07b6258ca2bc7730526817b9d2efea"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-simbolo-teal.pdf",
+    "sha1": "8db2fc24cf60a4bed66ba7bfc9836f349a098b8d"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-vertical-branco.pdf",
+    "sha1": "e41915fbbac9f010d9182621f6dc5c8ccad9bb1f"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-vertical-colorido.pdf",
+    "sha1": "d59af74b8eca3f6b8dd42a6b607563cc391d6c04"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-vertical-preto.pdf",
+    "sha1": "bbce2c8b681d5495e090b79a95c6acb5a3f8c964"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-vertical-reverso.pdf",
+    "sha1": "8ca79093c92e1a4a5cce310aa9be8f022478fb4f"
+  },
+  {
+    "path": "marca/kit/logos/pdf/chama-vertical-teal.pdf",
+    "sha1": "500cb182ba603f71b1335905067a3ae158f336ee"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-branco-1600.png",
+    "sha1": "d1e0d93af7560199354cda2855b8c5429d880d22"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-branco-800.png",
+    "sha1": "8d8175e80b39e639c5ad8ccf86af9908bc6f8158"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-colorido-1600.png",
+    "sha1": "063fcf03182b59447484ef19235f51cb5cc7def9"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-colorido-800.png",
+    "sha1": "d562c6d1966a189f1ca1e17f330facc9120a0ad8"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-preto-1600.png",
+    "sha1": "fa2bf6c676f99136cb9519698ff8d7f4d1ec0f91"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-preto-800.png",
+    "sha1": "3fd386d0fd1b6f5d7a02ac21783996c38058123e"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-reverso-1600.png",
+    "sha1": "f58d476935840d654526415dab7498691bdb0421"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-reverso-800.png",
+    "sha1": "d2ca4fdf32d3dbcd043abc45f536ea375efb1ebb"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-teal-1600.png",
+    "sha1": "67a7e268dd496c4cec147bc9fd474fb1fad16c66"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-horizontal-teal-800.png",
+    "sha1": "6696069cb1554d3fd8f831d90e261693bb1eac66"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-branco-256.png",
+    "sha1": "bc60315470edab70f0f42f1650c0ad610b984ff4"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-branco-512.png",
+    "sha1": "1656ec5c3413510347d8b0086dc5509d80b640d6"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-colorido-256.png",
+    "sha1": "c9d3dfd56c889ba7fd7921d64ab45a542ad1a40f"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-reverso-256.png",
+    "sha1": "c9d3dfd56c889ba7fd7921d64ab45a542ad1a40f"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-colorido-512.png",
+    "sha1": "48dc2c6e4bc1a0f511304a96737a8714238f4670"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-reverso-512.png",
+    "sha1": "48dc2c6e4bc1a0f511304a96737a8714238f4670"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-preto-256.png",
+    "sha1": "889d419b1bd7ad41f56fb4098f6571e3165e91a3"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-preto-512.png",
+    "sha1": "30d7aa3845ae4c76a4ae9ff1a0f2676ed923b808"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-teal-256.png",
+    "sha1": "484fd18128034ed479aaa7516f25d90b6319bc94"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-simbolo-teal-512.png",
+    "sha1": "d365d4700fe7f4a690642815c2848d6199495890"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-branco-420.png",
+    "sha1": "f96cdd29ccdd2f1fcba84ecf8dbc0357f4191731"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-branco-840.png",
+    "sha1": "17c793f5bcdd543ec6f6cbf53302b3c479044eb0"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-colorido-420.png",
+    "sha1": "46d99511b078540ec6ed4fe217fa823777b3cda9"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-colorido-840.png",
+    "sha1": "36e671dea641dd8f3d11236d3a6a99b13d568419"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-preto-420.png",
+    "sha1": "9c054ba75643fcc184782523744eaf2c9ec9a740"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-preto-840.png",
+    "sha1": "e11bdfafa23426e554644fa3b8c7ee66af0fa0cd"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-reverso-420.png",
+    "sha1": "aad4a86039903b0d6cf1d51dec1d28b5d34fc2b7"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-reverso-840.png",
+    "sha1": "30eb7a6ef627bfb37b55627ae64cc78cee757f3a"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-teal-420.png",
+    "sha1": "030e95d845b844c61e36c648ae82e16b3795f477"
+  },
+  {
+    "path": "marca/kit/logos/png/chama-vertical-teal-840.png",
+    "sha1": "f28eaf09b4cd57827a1350909f40ee9802871343"
+  },
+  {
+    "path": "marca/kit/icones/favicon.svg",
+    "sha1": "e194b6be6e7560a7065234dcf5a9d677e9775e45"
+  },
+  {
+    "path": "marca/kit/icones/apple-touch-icon.png",
+    "sha1": "90de78a3421c126ea75f12fe9f4d2712bebaeaa1"
+  },
+  {
+    "path": "marca/kit/icones/apple-touch-icon.svg",
+    "sha1": "f84b1a43c08a14ed4313e91e8c5dcdc42c0f5cb7"
+  },
+  {
+    "path": "marca/kit/icones/avatar-creme.png",
+    "sha1": "2e874aa007b222f6cd1f02ef7826b81da1a586c7"
+  },
+  {
+    "path": "marca/kit/icones/avatar-creme.svg",
+    "sha1": "30713cfd558c1e5a42c06175281187778b33d271"
+  },
+  {
+    "path": "marca/kit/icones/avatar-teal.png",
+    "sha1": "917d79a1d0f5cf446a2ade4c98244a4ee65cda01"
+  },
+  {
+    "path": "marca/kit/icones/avatar-teal.svg",
+    "sha1": "4e299374fb261a19a94f2e4de460ab8c8ebf4a21"
+  },
+  {
+    "path": "marca/kit/icones/favicon-16.png",
+    "sha1": "835960e5fe16fcefefcbf0a51afcc7ef87f55061"
+  },
+  {
+    "path": "marca/kit/icones/favicon-32.png",
+    "sha1": "2b2fc0bad439c8a5d5e4a9f32314517a1a58190b"
+  },
+  {
+    "path": "marca/kit/icones/favicon-48.png",
+    "sha1": "bbc10b8ba491b7402c72f1bcb280282896d0e97a"
+  },
+  {
+    "path": "marca/kit/icones/favicon.ico",
+    "sha1": "9672fc68cbdda10ab371281ae7bf2adb9ed96825"
+  },
+  {
+    "path": "marca/kit/icones/simbolo-micro.svg",
+    "sha1": "8c7bd82158eb0e73053679c9e1c046e7ab705f6a"
+  },
+  {
+    "path": "marca/kit/aplicacoes/balcao.svg",
+    "sha1": "bb6e1c5925283f563d687c7a14efde49b53967b0"
+  },
+  {
+    "path": "marca/kit/aplicacoes/padrao-chama.svg",
+    "sha1": "2a511394bd89a85c3e251b26c269f61f5c100f8b"
+  },
+  {
+    "path": "marca/kit/aplicacoes/bolsa.svg",
+    "sha1": "626131942731428d7662bacf62e5b9c8e97eae00"
+  },
+  {
+    "path": "marca/kit/aplicacoes/camiseta.svg",
+    "sha1": "1b860b19f46b639191c1979bf778041d3d6ec14d"
+  },
+  {
+    "path": "marca/kit/aplicacoes/cartaz-laranja.svg",
+    "sha1": "e88509ad6af7a93cc75086e657bf9886089dbed4"
+  },
+  {
+    "path": "marca/kit/aplicacoes/cartaz-teal.svg",
+    "sha1": "45f6cb6ae9c579ffb37a6975e432a54fcf71ab51"
+  },
+  {
+    "path": "marca/kit/aplicacoes/cartazes.svg",
+    "sha1": "cef9fd754add9238eee7c8caf7cd68913174fd9b"
+  },
+  {
+    "path": "marca/kit/aplicacoes/celular-restaurado.webp",
+    "sha1": "addba5a6673434d965e5edd98cae2df75dedf2c6"
+  },
+  {
+    "path": "marca/kit/aplicacoes/components/device-mockup.js",
+    "sha1": "04f26c498ac5a2a2fd4b753c9a1e4ce7ad9e4bfc"
+  },
+  {
+    "path": "marca/kit/aplicacoes/components/devices.css",
+    "sha1": "76cb3e434d218b2c16f4402b2e73054049d8dc37"
+  },
+  {
+    "path": "marca/kit/aplicacoes/components/guide.css",
+    "sha1": "3136ae3604337748df8cef8606616fa170453ae7"
+  },
+  {
+    "path": "marca/kit/aplicacoes/components/guide.js",
+    "sha1": "50078ca7bd61733a92b16fef55936feb17a39012"
+  },
+  {
+    "path": "marca/kit/aplicacoes/grafismo-encontro.svg",
+    "sha1": "137c8718e41af579e63b10a7f75c581464d4bd2f"
+  },
+  {
+    "path": "marca/kit/aplicacoes/mockups-digitais.html",
+    "sha1": "ca17d80c6118ba9628e8ba45c8d41d0f9676f70a"
+  },
+  {
+    "path": "marca/kit/aplicacoes/post-1.svg",
+    "sha1": "ab31fa2953825576b4bc4b13af886b6f90c0f233"
+  },
+  {
+    "path": "marca/kit/aplicacoes/post-2.svg",
+    "sha1": "d4ce89bf62343a81c23eee95187984e557536b65"
+  },
+  {
+    "path": "marca/kit/aplicacoes/post-3.svg",
+    "sha1": "af31ab84ec6912ed9a04d9a4b4a8c4061e169029"
+  },
+  {
+    "path": "marca/kit/aplicacoes/posts.svg",
+    "sha1": "2b2206af4388180b1eb84a41d5de514bf5c58005"
+  },
+  {
+    "path": "marca/kit/aplicacoes/tablet-restaurado.webp",
+    "sha1": "d8534bef931feae1978b6906552bc52a06ce7527"
+  },
+  {
+    "path": "marca/kit/aplicacoes/vitrine.svg",
+    "sha1": "6de19a611ed84ecbac7420a9690b5eec0750920f"
+  },
+  {
+    "path": "marca/kit/CREDITOS.md",
+    "sha1": "74cdc1e6d53c28ba36b628ba1b14708ab9a4fe13"
+  },
+  {
+    "path": "marca/kit/README.md",
+    "sha1": "704a3e49fbeeb30b142e3e80bd6a50d093f3aa48"
+  },
+  {
+    "path": "marca/kit/SHA256SUMS.txt",
+    "sha1": "c3832eed35ddc89137f60a8bd0158857d9e8ea57"
+  },
+  {
+    "path": "marca/kit/chama-brand-kit-v2-1-1.zip",
+    "sha1": "96d5b64daf7654c7b93f2eaac9e8f9b64eb0ad62"
+  },
+  {
+    "path": "marca/kit/chama-brand-kit-v2-1-2.zip",
+    "sha1": "96d5b64daf7654c7b93f2eaac9e8f9b64eb0ad62"
+  },
+  {
+    "path": "marca/kit/chama-brand-kit.zip",
+    "sha1": "96d5b64daf7654c7b93f2eaac9e8f9b64eb0ad62"
+  },
+  {
+    "path": "marca/kit/chama-brand-kit-v2-1-1.zip.sha256",
+    "sha1": "2fbe0c2f1ec4a72def9b6552b75bfa42d07384cb"
+  },
+  {
+    "path": "marca/kit/chama-brand-kit-v2-1-2.zip.sha256",
+    "sha1": "fbbdc30570d12aa2686913009c90981f35c0b1c5"
+  },
+  {
+    "path": "marca/kit/manifest.json",
+    "sha1": "c73264d989be925da66cb9a18470ae90187494a3"
+  },
+  {
+    "path": "marca/kit/modelos/post-cmyk-referencia.pdf",
+    "sha1": "820beb1246467351b7d999ca5f45c66ad988fdf9"
+  },
+  {
+    "path": "marca/kit/modelos/post-contornos.svg",
+    "sha1": "b2a441ad237de58849a440876203c20ac0865b90"
+  },
+  {
+    "path": "marca/kit/modelos/post-digital.pdf",
+    "sha1": "c94f13d69c49121d4e6c1ba4c06f5f85df3edf11"
+  },
+  {
+    "path": "marca/kit/modelos/post-editavel.svg",
+    "sha1": "c5029e3949ee902030e69515b7ebfc7db97e3969"
+  },
+  {
+    "path": "marca/kit/modelos/post.png",
+    "sha1": "90689cad913275c4e3bcee5622d4f6f6bdda7139"
+  },
+  {
+    "path": "marca/kit/modelos/slide-cmyk-referencia.pdf",
+    "sha1": "242a90a758cd893a34b7f0ea419f58aee4b9f723"
+  },
+  {
+    "path": "marca/kit/modelos/slide-contornos.svg",
+    "sha1": "edf360b9784fd089fa2217170f3758ef57b920f4"
+  },
+  {
+    "path": "marca/kit/modelos/slide-digital.pdf",
+    "sha1": "a2c2d943dbfc0dff48fef9ea0acb7d172316fe65"
+  },
+  {
+    "path": "marca/kit/modelos/slide-editavel.svg",
+    "sha1": "f75e4bb65a5ec90c08418d54b2cfe2c835630734"
+  },
+  {
+    "path": "marca/kit/modelos/slide.png",
+    "sha1": "4f72686f17030c41bd573e9f2587795f1056fadc"
+  },
+  {
+    "path": "marca/kit/previews/post-editavel.png",
+    "sha1": "76e9387721a05868daf685681efb318d37e19068"
+  },
+  {
+    "path": "marca/kit/previews/slide-editavel.png",
+    "sha1": "883d3935b3a197f406c07d9be5c43d3b7d484a78"
+  },
+  {
+    "path": "marca/kit/source/logo-c.svg",
+    "sha1": "cce3d0ffdb60cff9c4cb326835c78db48fd6c040"
+  },
+  {
+    "path": "marca/kit/source/simbolo-c.svg",
+    "sha1": "eabd00e535e9e8f39e7d458606d44fde1555f673"
+  },
+  {
+    "path": "marca/kit/style-guide.css",
+    "sha1": "3747bafecb14eb635a72a83d5d0dfab625bd12fa"
+  },
+  {
+    "path": "marca/kit/style-guide.html",
+    "sha1": "e243fcbffad4b0f1eb96e928467d0a17ad622777"
+  },
+  {
+    "path": "marca/kit/tokens/contrastes.json",
+    "sha1": "b17133feabb9aef903235d21dfb0ab6b38beabd4"
+  },
+  {
+    "path": "marca/kit/tokens/cores.json",
+    "sha1": "00141836b2183da1e17f1ccc30e4476d13e23b21"
+  },
+  {
+    "path": "marca/kit/tokens/impressao.json",
+    "sha1": "fd4fa3e92a83708b2ac65630b93158c7ef8ffe08"
+  },
+  {
+    "path": "marca/kit/tokens/tokens.css",
+    "sha1": "a8c8709618103bf4fc736757d9486355cccf05e2"
+  },
+  {
+    "path": "marca/kit/tokens/tokens.json",
+    "sha1": "156df38a24a4ade033929d91ae3a1236c1609285"
+  },
+  {
+    "path": "marca/kit/tokens/ui-dark-contrastes.json",
+    "sha1": "3398531fa02614324654221bb97e68714ef9e108"
+  },
+  {
+    "path": "marca/kit/tokens/ui-dark.css",
+    "sha1": "4ae73e1e96cec12dec0b1bb7a1818ad3b34051a7"
+  },
+  {
+    "path": "marca/kit/tokens/ui-dark.json",
+    "sha1": "70f9029443b335d8703985f73fcc965025b289ca"
+  },
+  {
+    "path": "marca/kit/verification-assets.json",
+    "sha1": "64bacd451adfee189c378736342fd40335b7ae0e"
+  },
+  {
+    "path": "marca/kit/verification-exports.json",
+    "sha1": "b7b6785735d2093cc668b7a61ec56b3eb661adaa"
+  },
+  {
+    "path": "marca/.brand-kit-sha256",
+    "sha1": "56ab90d4713aa9c1443c3752efed787c177e6bc9"
+  },
+  {
+    "path": "marca/index.html",
+    "sha1": "24e394c1b15e92140bcd013a66ae8c7d76793466"
+  },
+  {
+    "path": "index.html",
+    "sha1": "0490beaefb237265aeb8527d290d8f174de46d6b"
+  },
+  {
+    "path": "release.json",
+    "sha1": "4321452f3d1743c759ee0e5290616f8c99769406"
+  }
+]

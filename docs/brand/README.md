@@ -1,10 +1,10 @@
 # Marca Chama
 
-A identidade vigente é **C — Assinatura**: chama arredondada, menor junto ao letreiro e aberta na base; dois “a” próprios; laranja e teal; Bricolage Grotesque e Manrope. A revisão **2.1.2** organiza consulta, documentação e distribuição, preservando o desenho aprovado.
+A identidade vigente é **C — Assinatura**: chama arredondada, menor junto ao letreiro e aberta na base; dois “a” próprios; laranja e teal; Bricolage Grotesque e Manrope. A revisão **2.1.3** equilibra as margens dos arquivos e atualiza os derivados, preservando o desenho aprovado e o espaçamento entre chama e letreiro.
 
 - [Guia na Central](https://chama-portfolio.vercel.app/brand) · seis capítulos: visão geral, identidade visual, expressão, aplicações, arquivos e evolução.
 - [Landing da marca](https://chama-marca-jade.vercel.app) · apresentação visual independente, com ciclista na abertura.
-- [Kit digital e impressão](releases/chama-brand-kit-v2-1-2.zip) · [SHA-256](releases/chama-brand-kit-v2-1-2.zip.sha256).
+- [Kit digital e impressão](releases/chama-brand-kit-v2-1-3.zip) · [SHA-256](releases/chama-brand-kit-v2-1-3.zip.sha256).
 - [Três decisões visuais](EVOLUCAO.md) · [verificação e publicação](VERIFICACAO.md).
 
 ## O que manter e onde editar

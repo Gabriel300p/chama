@@ -1,3 +1,4 @@
+import logoLayout from "@chama/assets/brand/logo-layout.json";
 import logoLight from "@chama/assets/logos/chama-horizontal-colorido.svg";
 import logoDark from "@chama/assets/logos/chama-horizontal-reverso.svg";
 import symbol from "@chama/assets/logos/chama-simbolo-colorido.svg";
@@ -47,8 +48,9 @@ export function LogoAnimation({
 		: theme === "dark"
 			? logoDark
 			: logoLight;
-	const width = stacked ? 420 : 856.178;
-	const height = stacked ? 430 : 256;
+	const { width, height, symbolSplit } = stacked
+		? logoLayout.vertical
+		: logoLayout.horizontal;
 	const decorated = variant === "outro" || variant === "social";
 	return (
 		<div
@@ -95,14 +97,17 @@ export function LogoAnimation({
 				>
 					<defs>
 						<clipPath id={`${id}-symbol`}>
-							<rect width={stacked ? 420 : 218} height={stacked ? 280 : 256} />
+							<rect
+								width={stacked ? width : symbolSplit}
+								height={stacked ? symbolSplit : height}
+							/>
 						</clipPath>
 						<clipPath id={`${id}-word`}>
 							<rect
-								x={stacked ? 0 : 218}
-								y={stacked ? 280 : 0}
-								width={stacked ? 420 : 638.178}
-								height={stacked ? 150 : 256}
+								x={stacked ? 0 : symbolSplit}
+								y={stacked ? symbolSplit : 0}
+								width={stacked ? width : width - symbolSplit}
+								height={stacked ? height - symbolSplit : height}
 							/>
 						</clipPath>
 					</defs>

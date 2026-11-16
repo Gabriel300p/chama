@@ -1,4 +1,4 @@
-# Créditos · Chama 2.1.2
+# Créditos · Chama {{VERSION}}
 
 Chama / WeFind é um projeto fictício de portfólio de Gabriel Andrade. Aplicações conceituais, sem métricas ou depoimentos de operação real.
 
@@ -12,4 +12,4 @@ Referência principal: Tempo / Run Event Brand, https://www.behance.net/gallery/
 
 Nenhuma imagem dos projetos de referência é redistribuída. Os materiais de banco da versão 2.0 ficaram restritos ao histórico. Não foram comprados recursos; geração e hospedagem usam os serviços já disponíveis na conta.
 
-A composição vigente abre com o ciclista e mostra a lojista na seção seguinte, conforme o retorno solicitado por Gabriel. As seis bases restauradas de mockup permanecem. A revisão 2.1.2 reorganiza distribuição e documentação; preserva os vetores, as imagens e as famílias tipográficas aprovados.
+A composição vigente abre com o ciclista e mostra a lojista na seção seguinte, conforme o retorno solicitado por Gabriel. As seis bases restauradas de mockup permanecem. A revisão {{VERSION}} reorganiza distribuição e documentação; preserva os vetores, as imagens e as famílias tipográficas aprovados.

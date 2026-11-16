@@ -2,6 +2,13 @@ import { Button } from "@chama/ui";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { OpeningBrand } from "../BrandMotion/OpeningBrand";
+import {
+	BACKLOG_PATH,
+	BacklogRoutes,
+	backlogHref,
+	backlogRouteAt,
+	isBacklogPath,
+} from "../content/backlog-routes";
 import { NavGroup } from "../NavGroup";
 import { Groups, PageNavigation, ReadingOrder } from "../navigation";
 import { PageTransition } from "../PageTransition";
@@ -17,13 +24,30 @@ function Shell() {
 	const previous = useRef(path);
 	const current = PageNavigation.find((item) => item.path === path);
 	const position = ReadingOrder.findIndex((item) => item.path === path);
-	const before = ReadingOrder[position - 1];
-	const after = position >= 0 ? ReadingOrder[position + 1] : undefined;
+	const detail = backlogRouteAt(path);
+	const detailPosition = BacklogRoutes.findIndex(
+		(item) => item.id === detail?.id,
+	);
+	const parent = { path: BACKLOG_PATH, label: "Backlog e evoluções" };
+	const previousDetail = BacklogRoutes[detailPosition - 1];
+	const nextDetail = BacklogRoutes[detailPosition + 1];
+	const before = detail
+		? previousDetail
+			? { path: backlogHref(previousDetail.id), label: previousDetail.label }
+			: parent
+		: ReadingOrder[position - 1];
+	const after = detail
+		? nextDetail
+			? { path: backlogHref(nextDetail.id), label: nextDetail.label }
+			: parent
+		: position >= 0
+			? ReadingOrder[position + 1]
+			: undefined;
 	useEffect(() => {
 		document.title = `${current?.label ?? "Página não encontrada"} · Chama`;
 		if (previous.current !== path) {
-			main.current?.focus();
-			window.scrollTo(0, 0);
+			main.current?.focus({ preventScroll: isBacklogPath(path) });
+			if (!isBacklogPath(path)) window.scrollTo(0, 0);
 			previous.current = path;
 		}
 	}, [path, current?.label]);
@@ -83,7 +107,7 @@ function Shell() {
 						<NavGroup
 							key={`${group}-${current?.group}`}
 							group={group}
-							path={path}
+							path={detail ? BACKLOG_PATH : path}
 							activeGroup={current?.group ?? ""}
 							onNavigate={() => setExpanded(false)}
 						/>
@@ -96,6 +120,12 @@ function Shell() {
 							<span aria-hidden="true">/</span>
 							<span>{current.group}</span>
 							<span aria-hidden="true">/</span>
+							{detail && (
+								<>
+									<Link to={BACKLOG_PATH}>Backlog e evoluções</Link>
+									<span aria-hidden="true">/</span>
+								</>
+							)}
 							<span aria-current="page">{current.label}</span>
 						</nav>
 					)}

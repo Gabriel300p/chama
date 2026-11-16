@@ -73,14 +73,14 @@ def main():
     for name in ['celular-restaurado.webp','tablet-restaurado.webp']:
         shutil.copy2(ASSETS/'brand/photos'/name,STAGE/'aplicacoes'/name)
     shutil.copy2(TEMPLATES/'mockups-digitais.html',STAGE/'aplicacoes/mockups-digitais.html')
-    shutil.copy2(TEMPLATES/'style-guide.html',STAGE/'style-guide.html')
+    (STAGE/'style-guide.html').write_text((TEMPLATES/'style-guide.html').read_text().replace('{{VERSION}}',VERSION))
     css=(WORKSPACE/'apps/marca/src/styles/editorial.css').read_text().replace('@chama/assets/fonts/','fonts/')
     (STAGE/'style-guide.css').write_text(css)
     for name in ['README.md','CREDITOS.md']:
-        (STAGE/name).write_text((TEMPLATES/name).read_text().replace('2.1.1',VERSION))
+        (STAGE/name).write_text((TEMPLATES/name).read_text().replace('{{VERSION}}',VERSION))
     tokens=json.loads((STAGE/'tokens/tokens.json').read_text());tokens['version']=VERSION
     (STAGE/'tokens/tokens.json').write_text(json.dumps(tokens,ensure_ascii=False,indent=2)+'\n')
-    manifest={'version':VERSION,'identity':'C — Assinatura, refinamento arredondado e aberto na base','revision':'Organização, documentação e distribuição; identidade preservada','assets':entries,'sources':approved,'print_profile':{'name':ImageCms.getProfileName(str(PROFILE)).strip(),'sha256':sha(PROFILE),'note':'Referência CMYK; sem prova física ou certificação PDF/X.'},'applications':8}
+    manifest={'version':VERSION,'identity':'C — Assinatura, refinamento arredondado e aberto na base','revision':'Enquadramento centralizado; desenho, proporções, cores e tipografia preservados','assets':entries,'sources':approved,'print_profile':{'name':ImageCms.getProfileName(str(PROFILE)).strip(),'sha256':sha(PROFILE),'note':'Referência CMYK; sem prova física ou certificação PDF/X.'},'applications':8}
     (STAGE/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     subprocess.run(['node',str(WORKSPACE/'tools/brand/render.mjs'),str(STAGE)],check=True,cwd=WORKSPACE)
     for entry in entries:
@@ -88,7 +88,10 @@ def main():
             image=Image.open(STAGE/'logos/png'/f'{entry["name"]}-{width}.png')
             assert image.size==(width,round(width*entry['height']/entry['width']))
             assert image.mode=='RGBA' and image.getchannel('A').getextrema()==(0,255)
-    report={'version':VERSION,'logos_svg':15,'logos_png':30,'logos_pdf':30,'modelos_pdf':4,'approved_sources_unchanged':True,'vector_pdfs':True,'print_proof_performed':False}
+            left,top,right,bottom=image.getchannel('A').getbbox()
+            assert abs(left-(image.width-right))<=1,entry['name']+' horizontal frame'
+            assert abs(top-(image.height-bottom))<=1,entry['name']+' vertical frame'
+    report={'version':VERSION,'logos_svg':15,'logos_png':30,'logos_pdf':30,'modelos_pdf':4,'approved_sources_unchanged':True,'centered_frames':True,'vector_pdfs':True,'print_proof_performed':False}
     (STAGE/'verification-assets.json').write_text(json.dumps(report,indent=2)+'\n')
     files=sorted(p for p in STAGE.rglob('*') if p.is_file())
     (STAGE/'SHA256SUMS.txt').write_text(''.join(sha(p)+'  '+p.relative_to(STAGE).as_posix()+'\n' for p in files))

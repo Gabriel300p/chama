@@ -42,9 +42,9 @@ def stage(destination, landing=False):
     shutil.copy2(ARCHIVE, kit / ARCHIVE.name)
     shutil.copy2(ARCHIVE.with_suffix('.zip.sha256'), kit / (ARCHIVE.name+'.sha256'))
     # Generated compatibility aliases; only the current release is tracked.
-    shutil.copy2(ARCHIVE, kit / 'chama-brand-kit-v2-1-1.zip')
-    shutil.copy2(ARCHIVE, kit / 'chama-brand-kit.zip')
-    (kit/'chama-brand-kit-v2-1-1.zip.sha256').write_text(digest+'  chama-brand-kit-v2-1-1.zip\n')
+    for alias in ['chama-brand-kit-v2-1-1.zip', 'chama-brand-kit-v2-1-2.zip', 'chama-brand-kit.zip']:
+        shutil.copy2(ARCHIVE, kit / alias)
+        (kit/(alias+'.sha256')).write_text(digest+'  '+alias+'\n')
     if landing:
         for name in ['photos', 'graphics']:
             shutil.copytree(WORKSPACE/'packages/assets/src/brand'/name,destination/'assets'/name)

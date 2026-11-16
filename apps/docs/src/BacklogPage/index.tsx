@@ -1,30 +1,21 @@
-import { Modal } from "@chama/ui";
 import { CaretDownIcon } from "@phosphor-icons/react";
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { BacklogGroups } from "../content/backlog";
 import { BacklogHighlights } from "../content/backlog-highlights";
 import { BacklogCard } from "./BacklogCard";
-import { BacklogDetails } from "./BacklogDetails";
+import { BacklogContainer } from "./BacklogContainer";
 import { BacklogEntry } from "./BacklogEntry";
-
-const Items = BacklogGroups.flatMap((group) => group.items);
+import { backlogView, rememberBacklogView } from "./return-state";
+import { useBacklogReturn } from "./useBacklogReturn";
 
 function BacklogPage() {
-	const hash = useLocation({ select: (location) => location.hash });
-	const navigate = useNavigate();
-	const selected = Items.find(
-		(item) => item.id.toLowerCase() === hash.toLowerCase(),
-	);
-	function openItem(id: string) {
-		void navigate({
-			to: "/product/backlog",
-			hash: id.toLowerCase(),
-			hashScrollIntoView: false,
-			resetScroll: false,
-		});
-	}
+	useBacklogReturn();
+	const galleryKey = useLocation({
+		select: (location) => location.state.__TSR_key,
+	});
+	const remember = (id: string) => rememberBacklogView(id, galleryKey);
 	return (
-		<div className="mx-auto w-full max-w-7xl text-foreground">
+		<BacklogContainer>
 			<header id="leitura" className="mb-8 scroll-mt-24 lg:mb-10">
 				<p className="text-xs font-medium uppercase tracking-widest text-brand-link">
 					Evoluções em exploração
@@ -50,7 +41,7 @@ function BacklogPage() {
 					<BacklogCard
 						key={highlight.id}
 						highlight={highlight}
-						onOpen={openItem}
+						onNavigate={remember}
 					/>
 				))}
 			</section>
@@ -63,7 +54,12 @@ function BacklogPage() {
 					<details
 						id={group.id}
 						key={group.id}
-						open={index === 0}
+						data-backlog-group
+						open={
+							backlogView.groups
+								? backlogView.groups.includes(group.id)
+								: index === 0
+						}
 						className="group mb-4 scroll-mt-24"
 					>
 						<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-3 py-4 font-display text-xl font-medium transition-colors duration-200 hover:bg-secondary motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
@@ -83,7 +79,7 @@ function BacklogPage() {
 						</p>
 						<ul className="grid gap-x-6 md:grid-cols-2">
 							{group.items.map((item) => (
-								<BacklogEntry key={item.id} item={item} onOpen={openItem} />
+								<BacklogEntry key={item.id} item={item} onNavigate={remember} />
 							))}
 						</ul>
 					</details>
@@ -117,34 +113,7 @@ function BacklogPage() {
 					</Link>
 				</p>
 			</footer>
-			{selected && (
-				<Modal
-					open
-					onOpenChange={(value) => {
-						if (!value)
-							void navigate({
-								to: "/product/backlog",
-								hash: "",
-								replace: true,
-								hashScrollIntoView: false,
-								resetScroll: false,
-							});
-					}}
-					title={selected.title}
-					description="Ficha de produto · contexto e próximos pontos a definir."
-					restoreFocus={() => {
-						const trigger = document.querySelector<HTMLElement>(
-							`[data-backlog-open="${selected.id}"]`,
-						);
-						const group = trigger?.closest("details");
-						if (group && !group.open) group.querySelector("summary")?.focus();
-						else trigger?.focus({ preventScroll: true });
-					}}
-				>
-					<BacklogDetails item={selected} />
-				</Modal>
-			)}
-		</div>
+		</BacklogContainer>
 	);
 }
 

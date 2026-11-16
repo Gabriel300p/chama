@@ -1,0 +1,47 @@
+{
+  "problem": "Margens internas diferentes no arquivo horizontal: esquerda 82.8122, direita 28.0005.",
+  "correction": "Enquadramento centralizado, com 55.4063 de cada lado; desenhos e distância entre chama e letreiro preservados.",
+  "svgFramesChecked": 15,
+  "pngFramesChecked": 30,
+  "vectorFilesWithIdenticalPathAttributes": 34,
+  "pdfDrawingBoundsChecked": [
+    "horizontal",
+    "vertical",
+    "simbolo"
+  ],
+  "embeddedLockupsAligned": 18,
+  "kit": {
+    "version": "2.1.3",
+    "logos_svg": 15,
+    "logos_png": 30,
+    "logos_pdf": 30,
+    "modelos_pdf": 4,
+    "approved_sources_unchanged": true,
+    "centered_frames": true,
+    "vector_pdfs": true,
+    "print_proof_performed": false,
+    "zip_bytes": 7146775,
+    "sha256": "9e4885dea3981458764d0d3079691db3529181cb05ec77575319fd8bff456bf5"
+  },
+  "guideAudits": 28,
+  "motionRegressionPassed": true,
+  "landingRegressionPassed": true,
+  "consumerSources": {
+    "loja": {
+      "baseRevision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+      "revision": "900956372600f10973cab204657bd9f82f798866",
+      "snapshot": "/root/workspaces/chama-logo-alignment/output/snapshots/loja"
+    },
+    "admin": {
+      "baseRevision": "bbdcf1fb572abf19842771981f300477261d787d",
+      "revision": "e5253f4a03e3f24ff29e7a5cb66a3681918c9d8f",
+      "snapshot": "/root/workspaces/chama-logo-alignment/output/snapshots/admin"
+    },
+    "legacy": {
+      "baseRevision": "5744ceb661b44e042576061d0158d171c3ee9cfa",
+      "revision": "5704a628d0e4d3d449de7b7e4cfad5325bdfd8f5",
+      "snapshot": "/root/workspaces/chama-logo-alignment/output/snapshots/legacy"
+    }
+  },
+  "publication": "pending"
+}

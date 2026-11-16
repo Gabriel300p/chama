@@ -41,21 +41,6 @@ page.on("response", (r) => {
 	if (r.status() >= 400) report.errors.push(`${r.status()} ${r.url()}`);
 });
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-async function responseDetails(url) {
-	return page.evaluate(async (target) => {
-		const response = await fetch(target);
-		const bytes = await response.arrayBuffer();
-		const digest = await crypto.subtle.digest("SHA-256", bytes);
-		return {
-			status: response.status,
-			contentType: response.headers.get("content-type"),
-			bytes: bytes.byteLength,
-			sha256: [...new Uint8Array(digest)]
-				.map((value) => value.toString(16).padStart(2, "0"))
-				.join(""),
-		};
-	}, url);
-}
 async function visit(route) {
 	await page.goto(origin + route);
 	await page.locator("main h1").waitFor();
@@ -168,7 +153,7 @@ try {
 	);
 	report.checks.push("keyboard chapter index");
 	const expected = hash(
-		await readFile("docs/brand/releases/chama-brand-kit-v2-1-2.zip"),
+		await readFile("docs/brand/releases/chama-brand-kit-v2-1-3.zip"),
 	);
 	for (const route of routes.slice(0, -1)) {
 		await visit(route);
@@ -176,19 +161,21 @@ try {
 			.locator("main a[download]")
 			.evaluateAll((nodes) => nodes.map((a) => a.href));
 		for (const url of [...new Set(links)]) {
-			const response = await responseDetails(url);
-			assert.equal(response.status, 200, url);
+			const response = await context.request.get(url);
+			assert.equal(response.status(), 200, url);
 			assert.ok(
-				!response.contentType?.includes("text/html") || url.endsWith(".html"),
+				!response.headers()["content-type"]?.includes("text/html") ||
+					url.endsWith(".html"),
 				url,
 			);
-			if (url.endsWith(".zip")) assert.equal(response.sha256, expected, url);
+			if (url.endsWith(".zip"))
+				assert.equal(hash(await response.body()), expected, url);
 		}
 	}
 	for (const file of ["chama-brand-kit-v2-1-1.zip", "chama-brand-kit.zip"]) {
-		const response = await responseDetails(`${origin}/kit/${file}`);
-		assert.equal(response.status, 200);
-		assert.equal(response.sha256, expected);
+		const response = await context.request.get(`${origin}/kit/${file}`);
+		assert.equal(response.status(), 200);
+		assert.equal(hash(await response.body()), expected);
 		report.checks.push(`download alias ${file}`);
 	}
 	assert.deepEqual(report.errors, []);
