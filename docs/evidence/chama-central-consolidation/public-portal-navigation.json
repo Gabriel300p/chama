@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "origin": "https://chama-portfolio.vercel.app",
+  "theme": "light",
+  "part": "navigation",
+  "offset": 0,
+  "collection": "journey",
+  "checkedAt": "2026-11-16T21:26:42.903Z",
+  "checks": [
+    "Cross-page/subsheet links, back/history, 16 source criteria, canonical rules, mobile modal/tree/focus"
+  ],
+  "audits": [
+    {
+      "name": "A03-mobile-expanded",
+      "violations": []
+    },
+    {
+      "name": "B01-mobile-table",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
