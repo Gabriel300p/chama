@@ -1,0 +1,16 @@
+{
+  "origin": "http://127.0.0.1:51941",
+  "checks": [
+    "slow first request shows the layout skeleton, accessible status and no old loading text",
+    "failed initial request keeps retry and returns to a skeleton while retrying",
+    "reduced motion disables skeleton pulsation",
+    "mobile shows download, desktop keeps QR, and both contact lists align with their titles"
+  ],
+  "axe": [
+    {
+      "label": "loading skeleton",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -2,7 +2,13 @@ import { usePushInvitation } from "@chama/data";
 import type { Participant } from "@chama/domain";
 import { HttpPushService } from "@chama/transport";
 import { Button } from "@chama/ui";
-import { CheckIcon, CopyIcon, QrCodeIcon, XIcon } from "@phosphor-icons/react";
+import {
+	CheckIcon,
+	CopyIcon,
+	DownloadSimpleIcon,
+	QrCodeIcon,
+	XIcon,
+} from "@phosphor-icons/react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 import { Drawer } from "vaul";
@@ -54,10 +60,19 @@ export function QrCode({ pair }: { pair: Participant }) {
 				<Button
 					variant="ghost"
 					className={Styles.trigger}
-					aria-label="QR Code"
-					title="QR Code"
+					aria-label="Instalar app ou abrir QR Code"
+					title="Instalar app ou abrir QR Code"
 				>
-					<QrCodeIcon weight="bold" aria-hidden="true" />
+					<DownloadSimpleIcon
+						className="courier-download-icon"
+						weight="bold"
+						aria-hidden="true"
+					/>
+					<QrCodeIcon
+						className="courier-qr-icon"
+						weight="bold"
+						aria-hidden="true"
+					/>
 				</Button>
 			</Drawer.Trigger>
 			<Drawer.Portal>

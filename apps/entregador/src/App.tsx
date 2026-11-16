@@ -8,6 +8,7 @@ import { Participants } from "@chama/domain";
 import { HttpPushService } from "@chama/transport";
 import { ServiceNotice } from "@chama/ui/composites";
 import { Workspace } from "./Workspace";
+import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 
 const pushService = new HttpPushService();
 function App() {
@@ -23,12 +24,15 @@ function App() {
 	const operation = service.subscribe ? params.get("operation") : null;
 	const target = usePushTarget(pushService, operation, targetId);
 	const opening = !!targetId && !!operation && target.isPending;
+	const loading = (!query.data && !query.isError) || opening;
 	return (
 		<div className="courier-app">
 			<a className="skip-link" href="#content">
 				Pular para conteúdo
 			</a>
-			<ServiceNotice status={connection} isolated={!service.subscribe} />
+			{!(loading && connection === "connecting") && (
+				<ServiceNotice status={connection} isolated={!service.subscribe} />
+			)}
 			{target.data && !target.data.valid && (
 				<output className="courier-error">
 					{target.data.reason === "expired"
@@ -65,19 +69,17 @@ function App() {
 						contacts={query.data.filter((c) => c.courierId === pair.courierId)}
 					/>
 				</>
+			) : loading ? (
+				<WorkspaceSkeleton />
 			) : (
 				<main id="content" className="courier-loading">
 					<h1>Seus contatos</h1>
-					{query.isError ? (
-						<div role="alert">
-							<p>Não foi possível carregar seus contatos.</p>
-							<button type="button" onClick={() => void query.refetch()}>
-								Tentar novamente
-							</button>
-						</div>
-					) : (
-						<output>Buscando seus contatos…</output>
-					)}
+					<div role="alert">
+						<p>Não foi possível carregar seus contatos.</p>
+						<button type="button" onClick={() => void query.refetch()}>
+							Tentar novamente
+						</button>
+					</div>
 				</main>
 			)}
 		</div>

@@ -212,7 +212,10 @@ try {
 			}
 			for (const width of [320, 390, 768]) {
 				await pc.setViewportSize({ width, height: 844 });
-				const qr = pc.getByRole("button", { name: "QR Code", exact: true });
+				const qr = pc.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				});
 				await expect(qr).toBeVisible();
 				const shape = await qr.evaluate((el) => {
 					const r = el.getBoundingClientRect(),
@@ -239,7 +242,12 @@ try {
 					clip: { x: 0, y: 0, width, height: 110 },
 				});
 			}
-			await pc.getByRole("button", { name: "QR Code", exact: true }).click();
+			await pc
+				.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				})
+				.click();
 			const drawer = pc.getByRole("dialog", { name: "No seu celular" });
 			await expect(drawer).toBeVisible();
 			const input = drawer.getByRole("textbox", { name: "Link do Entregador" });
@@ -275,9 +283,17 @@ try {
 			await pc.keyboard.press("Escape");
 			await expect(drawer).toHaveCount(0);
 			await expect(
-				pc.getByRole("button", { name: "QR Code", exact: true }),
+				pc.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				}),
 			).toBeFocused();
-			await pc.getByRole("button", { name: "QR Code", exact: true }).click();
+			await pc
+				.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				})
+				.click();
 			await expect(input).not.toHaveValue(link);
 			await pc
 				.getByRole("button", { name: "Fechar QR Code", exact: true })

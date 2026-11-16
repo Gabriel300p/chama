@@ -120,7 +120,10 @@ try {
 	for (const width of [320, 390, 768]) {
 		await page.setViewportSize({ width, height: 844 });
 		await page.evaluate(() => document.fonts.ready);
-		const qr = page.getByRole("button", { name: "QR Code", exact: true });
+		const qr = page.getByRole("button", {
+			name: "Instalar app ou abrir QR Code",
+			exact: true,
+		});
 		const layout = await qr.evaluate((el) => {
 			const r = el.getBoundingClientRect();
 			const s = getComputedStyle(el);
@@ -150,7 +153,9 @@ try {
 		});
 	}
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.getByRole("button", { name: "QR Code", exact: true }).click();
+	await page
+		.getByRole("button", { name: "Instalar app ou abrir QR Code", exact: true })
+		.click();
 	const drawer = page.getByRole("dialog", { name: "No seu celular" });
 	await expect(drawer).toBeVisible();
 	const input = drawer.getByRole("textbox", { name: "Link do Entregador" });
@@ -189,7 +194,10 @@ try {
 		.getByRole("button", { name: "Fechar QR Code", exact: true })
 		.click();
 	await expect(
-		page.getByRole("button", { name: "QR Code", exact: true }),
+		page.getByRole("button", {
+			name: "Instalar app ou abrir QR Code",
+			exact: true,
+		}),
 	).toBeFocused();
 	await expect(
 		page.getByRole("heading", { name: "Conversas anteriores", exact: true }),

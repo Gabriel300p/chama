@@ -178,7 +178,10 @@ try {
 			]) {
 				await page.setViewportSize(viewport);
 				await page
-					.getByRole("button", { name: "QR Code", exact: true })
+					.getByRole("button", {
+						name: "Instalar app ou abrir QR Code",
+						exact: true,
+					})
 					.click();
 				const drawer = page.getByRole("dialog", { name: "No seu celular" });
 				await expect(

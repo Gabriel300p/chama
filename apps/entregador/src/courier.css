@@ -1571,7 +1571,7 @@ html[data-chama-surface="courier"] {
 }
 .queue-section .conversation-item {
 	position: relative;
-	padding-inline: 12px;
+	padding-inline: 0 12px;
 	border-radius: 0;
 	background-color: transparent;
 	border-bottom-color: var(--line);

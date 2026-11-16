@@ -207,7 +207,10 @@ try {
 				icons: data.icons.map((i) => i.sizes),
 			};
 			await courier
-				.getByRole("button", { name: "QR Code", exact: true })
+				.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				})
 				.click();
 			const drawer = courier.getByRole("dialog", { name: "No seu celular" });
 			const input = drawer.getByRole("textbox", { name: "Link do Entregador" });

@@ -42,7 +42,17 @@ const report = {
 	errors: [],
 };
 async function check(name, fn) {
-	await fn();
+	try {
+		await fn();
+	} catch (error) {
+		const pages = browser.contexts().flatMap((c) => c.pages());
+		const page = pages.findLast((p) => p.url().startsWith(origin));
+		await page?.screenshot({
+			path: `${output}/failure.png`,
+			mask: [page.locator(".qr-image"), page.getByRole("textbox")],
+		});
+		throw error;
+	}
 	report.checks.push(name);
 	console.log("PASS", name);
 }
@@ -92,7 +102,9 @@ async function context({ ios = false, standalone = false } = {}) {
 	return c;
 }
 async function openQr(page) {
-	await page.getByRole("button", { name: "QR Code", exact: true }).click();
+	await page
+		.getByRole("button", { name: "Instalar app ou abrir QR Code", exact: true })
+		.click();
 	const drawer = page.getByRole("dialog", { name: "No seu celular" });
 	await expect(
 		drawer.getByRole("textbox", { name: "Link do Entregador" }),
@@ -149,7 +161,12 @@ try {
 			const c = await context();
 			const p = await c.newPage();
 			await p.goto(origin + base);
-			await p.getByRole("button", { name: "QR Code", exact: true }).waitFor();
+			await p
+				.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				})
+				.waitFor();
 			await offer(p);
 			const drawer = await openQr(p);
 			await expect(drawer.locator(".pwa-install")).toHaveAttribute(
@@ -190,7 +207,12 @@ try {
 			const c = await context();
 			const p = await c.newPage();
 			await p.goto(origin + base);
-			await p.getByRole("button", { name: "QR Code", exact: true }).waitFor();
+			await p
+				.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				})
+				.waitFor();
 			await offer(p);
 			const drawer = await openQr(p);
 			const install = drawer.getByRole("button", {
