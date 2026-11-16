@@ -54,3 +54,5 @@ A API pública permanece habilitada em sua unit dedicada. O preview estático lo
 ### Revisão visual posterior da Central
 
 A publicação seguinte usa o runtime de `f0586d87f201f426273a4548a0016f36fd7ab394`, deployment `dpl_4zCScPR3wLBU4KsbRXhZPspuwHEz`, promovido sem reconstrução. Inclui sacola/terminal e prancheta/status/gráfico, título “O bairro chama.” e link para a landing React em `/marca/`. A [evidência específica](../evidence/chama-home-brand-links/README.md) registra navegação pública sem credenciais, larguras/temas, prefixo de assets e readback do kit. O indicador de árvore pendente do build corresponde somente ao relatório privado de publicação; apps, pacotes e configuração estavam commitados na revisão indicada. As verificações operacionais anteriores permanecem históricas, sem nova alegação de execução dos três minutos de SSE nesta revisão visual.
+
+A correção posterior do título completo e destaque da landing usa o runtime `0e7f5a2f38ccbff2d4d91410a2ae1adc4235e434`, deployment `dpl_9KMqkMV7CMawQbxx6w7yeWm8Ayyz`, no mesmo domínio. [Registro e verificações](../evidence/chama-home-brand-links/hero-emphasis/README.md).

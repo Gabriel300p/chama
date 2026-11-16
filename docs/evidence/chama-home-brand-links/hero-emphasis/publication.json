@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-11-16T12:30:25.286542+00:00",
+  "deployment": {
+    "id": "dpl_9KMqkMV7CMawQbxx6w7yeWm8Ayyz",
+    "url": "https://chama-portfolio-a8fy554sc-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/9KMqkMV7CMawQbxx6w7yeWm8Ayyz",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_9KMqkMV7CMawQbxx6w7yeWm8Ayyz",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "build": {
+    "revision": "0e7f5a2f38ccbff2d4d91410a2ae1adc4235e434",
+    "sourceDirty": true,
+    "builtAt": "2026-11-16T12:28:22.656Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ]
+  },
+  "buildDirtyScope": "Only the private readback evidence directory was pending; runtime was committed at the recorded revision. Subsequent changes affect QA entry point and evidence only.",
+  "promoted": true,
+  "publicUrl": "https://chama-portfolio.vercel.app/",
+  "privateUrl": "https://pure-pandora.tail323ebb.ts.net:14443/",
+  "checks": {
+    "typecheck": "docs passed",
+    "lint": "docs passed",
+    "localHomeMatrix": "eight theme/viewport combinations; nine Axe audits; passed",
+    "publicHomeAndBrand": "eight theme/viewport combinations; nine Axe audits; hero CTA opens landing at desktop and mobile; passed",
+    "publicReadback": "31 files match deployed build",
+    "privateReadback": "12 files match build"
+  },
+  "protectionSettingsChanged": false,
+  "automationBypassCreated": false,
+  "newPaidPlanOrServer": false
+}

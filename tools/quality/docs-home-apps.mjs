@@ -223,12 +223,10 @@ try {
 		for (const width of [1440, 390]) {
 			await page.setViewportSize({ width, height: 1000 });
 			await page.goto(origin);
-			if (width === 390)
-				await page.getByRole("button", { name: "Menu", exact: true }).click();
 			const popupPromise = page.waitForEvent("popup");
 			await page
 				.getByRole("link", {
-					name: "Landing da marca (abre em nova aba)",
+					name: "Ver landing da marca (abre em nova aba)",
 					exact: true,
 				})
 				.click();
