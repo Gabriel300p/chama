@@ -11,6 +11,8 @@
 - UI owns presentation, primitives and forms, without data services or fixtures.
 - Data owns React Query and depends on the domain service interface, never on the demo implementation.
 - Domain owns contracts and validation, without React or transport. Assets owns approved fonts, vectors and tokens.
+- Mock owns the React-free memory store and fixtures. Transport owns HTTP/SSE and wire schemas. API owns the single shared session; browser apps never import the server or mock core directly.
+- Normal app entrypoints use the shared API. Explicit scenario URLs select isolated local review runtimes; network failures never switch implementations.
 - Organize features with components, hooks, pages, schemas and an explicit public entry point. One component per file; separate types and variants when needed.
 
 ## React and styling

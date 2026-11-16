@@ -1,0 +1,276 @@
+@import "@chama/assets/fonts.css";
+/* Opt in by importing this file and setting data-chama-theme on a theme root.
+   No selector changes an application that has not opted in. */
+[data-chama-theme="light"] {
+	color-scheme: light;
+	--chama-ui-background: #f7f7f7;
+	--chama-ui-surface: #ffffff;
+	--chama-ui-surface-raised: #efefef;
+	--chama-ui-text-primary: #171717;
+	--chama-ui-text-secondary: #525252;
+	--chama-ui-border-subtle: #d6d6d6;
+	--chama-ui-border-control: #737373;
+	--chama-ui-action-background: #ea580c;
+	--chama-ui-action-text: #121212;
+	--chama-ui-action-hover: #f07630;
+	--chama-ui-action-pressed: #d9510b;
+	--chama-ui-focus: #ea580c;
+	--chama-ui-support-background: #134e4a;
+	--chama-ui-support-text: #f5f5f5;
+	--chama-ui-disabled-background: #e5e5e5;
+	--chama-ui-disabled-text: #626262;
+	--chama-ui-success: #166534;
+	--chama-ui-warning: #854d0e;
+	--chama-ui-error: #b42318;
+	--chama-ui-info: #1d4ed8;
+	--chama-ui-link: #a63808;
+}
+
+[data-chama-theme="dark"] {
+	color-scheme: dark;
+	--chama-ui-background: #121212;
+	--chama-ui-surface: #1c1c1c;
+	--chama-ui-surface-raised: #242424;
+	--chama-ui-text-primary: #f5f5f5;
+	--chama-ui-text-secondary: #b5b5b5;
+	--chama-ui-border-subtle: #3a3a3a;
+	--chama-ui-border-control: #737373;
+	--chama-ui-action-background: #ea580c;
+	--chama-ui-action-text: #121212;
+	--chama-ui-action-hover: #f07630;
+	--chama-ui-action-pressed: #d9510b;
+	--chama-ui-focus: #ea580c;
+	--chama-ui-support-background: #134e4a;
+	--chama-ui-support-text: #f5f5f5;
+	--chama-ui-disabled-background: #303030;
+	--chama-ui-disabled-text: #a0a0a0;
+	--chama-ui-success: #86d3a7;
+	--chama-ui-warning: #f3cc79;
+	--chama-ui-error: #f09898;
+	--chama-ui-info: #a5c8e8;
+	--chama-ui-link: #ffad85;
+}
+
+[data-chama-theme] {
+	--background: var(--chama-ui-background);
+	--destructive: var(--chama-ui-error);
+	--focus: var(--chama-ui-focus);
+	--primary-foreground: var(--chama-ui-action-text);
+	--field: var(--chama-ui-surface);
+	--card: var(--chama-ui-surface);
+	--foreground: var(--chama-ui-text-primary);
+	--muted-foreground: var(--chama-ui-text-secondary);
+	--primary: var(--chama-ui-action-background);
+	--secondary: var(--chama-ui-surface-raised);
+	--border: var(--chama-ui-border-subtle);
+	--color-primary-foreground: var(--chama-ui-action-text);
+	--color-destructive: var(--chama-ui-error);
+	--color-ring: var(--chama-ui-focus);
+	--font-sans: "Manrope Variable", "Manrope Variable", sans-serif;
+	--docs-link: var(--chama-ui-link);
+	--docs-focus: var(--chama-ui-focus);
+	background: var(--background);
+	color: var(--foreground);
+	font-family: var(--font-sans);
+}
+[data-chama-theme] :is(h1, h2, h3) {
+	font-family: "Chama Display", sans-serif;
+	font-weight: 550;
+}
+[data-chama-theme] :focus-visible {
+	outline: 2px solid var(--chama-ui-focus);
+	outline-offset: 3px;
+}
+[data-chama-theme] :is(button, input, textarea, select) {
+	font-family: var(--font-sans);
+}
+[data-chama-theme] ::selection {
+	background: var(--chama-ui-support-background);
+	color: var(--chama-ui-support-text);
+}
+[data-chama-theme] [data-slot="button"] {
+	min-height: 48px;
+	border-radius: 8px;
+	box-shadow: none;
+}
+[data-chama-theme] [data-slot="button"][data-size="icon"] {
+	width: 48px;
+	height: 48px;
+}
+[data-chama-theme] [data-slot="button"][data-variant="default"] {
+	background: var(--primary);
+	color: var(--chama-ui-action-text);
+}
+[data-chama-theme] [data-slot="button"][data-variant="default"]:hover {
+	background: var(--chama-ui-action-hover);
+}
+[data-chama-theme] [data-slot="button"][data-variant="default"]:active {
+	background: var(--chama-ui-action-pressed);
+}
+[data-chama-theme] [data-slot="button"][data-variant="destructive"] {
+	background: var(--chama-ui-error);
+	color: var(--chama-ui-background);
+}
+[data-chama-theme] [data-slot="button"][data-variant="outline"] {
+	border: 1px solid var(--chama-ui-border-control);
+	background: transparent;
+	color: var(--foreground);
+}
+[data-chama-theme]
+	[data-slot="button"]:is(
+		[data-variant="outline"],
+		[data-variant="ghost"]
+	):hover {
+	background: var(--secondary);
+	color: var(--foreground);
+}
+[data-chama-theme]
+	[data-slot="button"]:is([data-variant="secondary"], [data-variant="simple"]) {
+	background: var(--secondary);
+	color: var(--foreground);
+}
+[data-chama-theme] [data-slot="button"][data-variant="link"] {
+	color: var(--chama-ui-link);
+}
+[data-chama-theme] [data-slot="button"]:disabled {
+	opacity: 1;
+	background: var(--chama-ui-disabled-background);
+	color: var(--chama-ui-disabled-text);
+	border: 1px solid var(--chama-ui-border-control);
+	transform: none;
+}
+[data-chama-theme] [data-slot="button"]:focus-visible {
+	outline: 2px solid var(--chama-ui-focus);
+	outline-offset: 3px;
+	box-shadow: none;
+}
+[data-chama-theme] :is(.ui-input, textarea, select) {
+	background: var(--chama-ui-surface);
+	color: var(--foreground);
+	border: 1px solid var(--chama-ui-border-control);
+	border-radius: 8px;
+	min-height: 48px;
+}
+[data-chama-theme] :is(.ui-input, textarea, select):focus {
+	border-color: var(--chama-ui-focus);
+	outline: 2px solid var(--chama-ui-focus);
+	outline-offset: 3px;
+	box-shadow: none;
+}
+[data-chama-theme] .ui-input::placeholder {
+	color: var(--muted-foreground);
+	opacity: 1;
+}
+[data-chama-theme] .ui-input:disabled {
+	opacity: 1;
+	color: var(--chama-ui-disabled-text);
+	background: var(--chama-ui-disabled-background);
+}
+[data-chama-theme] .ui-input:-webkit-autofill {
+	-webkit-text-fill-color: var(--foreground);
+	box-shadow: 0 0 0 100px var(--card) inset;
+}
+[data-chama-theme] :is(.ui-input, textarea, select)[aria-invalid="true"] {
+	border-color: var(--chama-ui-error);
+}
+[data-chama-theme] :is(.field-error, .docs-demo-error) {
+	color: var(--chama-ui-error);
+}
+[data-chama-theme] .input-trailing {
+	color: var(--foreground);
+}
+[data-chama-theme] .status {
+	color: var(--chama-ui-warning);
+}
+[data-chama-theme] .status[data-attended="true"] {
+	color: var(--chama-ui-success);
+}
+[data-chama-theme] .feedback[role="alert"] {
+	color: var(--chama-ui-error);
+}
+[data-chama-theme] .feedback h3 {
+	color: inherit;
+}
+[data-chama-theme] .feedback p {
+	color: var(--muted-foreground);
+}
+[data-chama-theme] .skeleton {
+	background: var(--secondary);
+}
+[data-chama-theme] .modal-overlay {
+	background: #0009;
+}
+[data-chama-theme] .modal-content {
+	background: var(--card);
+	color: var(--foreground);
+	border: 1px solid var(--border);
+}
+[data-chama-theme] .modal-heading {
+	border-color: var(--border);
+}
+[data-chama-theme]
+	:is(
+		.modal-heading p,
+		.detail-data dt,
+		.detail-data dd,
+		.timeline p,
+		.timeline time
+	) {
+	color: var(--muted-foreground);
+}
+[data-chama-theme] :is(.timeline-icon, .detail-data) {
+	background: var(--secondary);
+	color: var(--foreground);
+}
+[data-chama-theme] .timeline li {
+	border-color: var(--border);
+}
+[data-chama-theme] .pagination {
+	border-color: var(--border);
+	color: var(--foreground);
+}
+[data-chama-theme] .text-link {
+	color: var(--chama-ui-link);
+}
+[data-chama-theme] [data-metric-tone="accent"] {
+	color: var(--chama-ui-link);
+}
+[data-chama-theme]
+	:is([data-metric-tone="positive"], [data-metric-tone="success"]) {
+	color: var(--chama-ui-success);
+}
+[data-chama-theme]
+	:is([data-metric-tone="negative"], [data-metric-tone="danger"]) {
+	color: var(--chama-ui-error);
+}
+[data-chama-theme] [data-metric-tone="info"] {
+	color: var(--chama-ui-info);
+}
+[data-chama-theme] [data-metric-tone="warning"] {
+	color: var(--chama-ui-warning);
+}
+[data-chama-theme] [data-metric-tone="neutral"] {
+	color: var(--muted-foreground);
+}
+[data-chama-theme] .brand-approved {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+}
+[data-chama-theme] .brand-approved img {
+	display: block;
+	width: 132px;
+	height: auto;
+}
+[data-chama-theme] .brand-approved[data-compact="true"] img {
+	width: 32px;
+}
+[data-chama-theme] .brand-approved .brand-on-dark {
+	display: none;
+}
+[data-chama-theme="dark"] .brand-approved .brand-on-light {
+	display: none;
+}
+[data-chama-theme="dark"] .brand-approved .brand-on-dark {
+	display: block;
+}

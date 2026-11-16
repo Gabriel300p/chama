@@ -1,4 +1,3 @@
-import { DemoControls, DemoProvider, type DemoScenario } from "@chama/demo";
 import {
 	createRootRoute,
 	createRoute,
@@ -9,20 +8,11 @@ import {
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { ContactRuntimeProvider } from "./app/providers/ContactRuntimeProvider";
+import { DemoPage } from "./DemoPage";
 import { FilterSchema } from "./hooks/useFilters";
 import "@chama/ui/styles.css";
 import "./styles.css";
-const Params = new URLSearchParams(location.search);
-const scenario = Params.get("scenario");
-const allowed: DemoScenario[] = [
-	"normal",
-	"empty",
-	"loading",
-	"error",
-	"incoming",
-	"long",
-];
-const selected = allowed.find((value) => value === scenario) ?? "normal";
 const rootRoute = createRootRoute({ component: App });
 const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,
@@ -59,7 +49,7 @@ const activityRoute = createRoute({
 const demoRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/__demo",
-	component: DemoControls,
+	component: DemoPage,
 });
 const router = createRouter({
 	routeTree: rootRoute.addChildren([
@@ -73,8 +63,8 @@ const container = document.getElementById("root");
 if (!container) throw new Error("Elemento raiz ausente");
 createRoot(container).render(
 	<StrictMode>
-		<DemoProvider scenario={selected}>
+		<ContactRuntimeProvider>
 			<RouterProvider router={router} />
-		</DemoProvider>
+		</ContactRuntimeProvider>
 	</StrictMode>,
 );

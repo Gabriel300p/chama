@@ -1,4 +1,5 @@
 export { AppHomeHeader } from "./AppHomeHeader";
+export type { BrandProps } from "./Brand";
 export { Brand } from "./Brand";
 export { ColumnVisibility, type VisibleColumn } from "./ColumnVisibility";
 export { ContactDetail } from "./ContactDetail";
@@ -11,6 +12,7 @@ export { Feedback } from "./Feedback";
 export * from "./Filters";
 export { MetricCard } from "./MetricCard";
 export { Pagination } from "./Pagination";
+export { ServiceNotice } from "./ServiceNotice";
 export { StateTransition } from "./StateTransition";
 export { Status } from "./Status";
 export * from "./Toast";

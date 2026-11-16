@@ -130,7 +130,7 @@ E15/E16 acrescentam tema independente e filtros separados aos critérios prospec
 
 O portal `apps/docs` documenta os três aplicativos Nx atuais e reutiliza `@chama/ui`. A escolha de uma quarta entrada no mesmo workspace foi confirmada por Gabriel; não cria biblioteca independente nem altera RN01–RN09 ou decisões P01–P04.
 
-**Estado observado:** os apps atuais compartilham contratos e implementação do mock, mas cada app possui sua própria instância em memória. RN03 continua pendente na evolução Nx. O piloto integrado em `src` permanece histórico e não comprova sincronização entre os apps atuais. O portal separa esses estados e importa este arquivo diretamente, sem uma segunda versão normativa.
+**Estado observado nesta etapa histórica (superado pela seção 12):** os apps então compartilhavam contratos e implementação do mock, mas cada app possuía sua própria instância em memória. RN03 continuava pendente na evolução Nx. O piloto integrado em `src` permanece histórico e não comprova sincronização entre os apps atuais. O portal separa esses estados e importa este arquivo diretamente, sem uma segunda versão normativa.
 
 A interface atual usa Manrope e coral provisórios. O estudo B — Ritmo de bairro foi selecionado para continuar a marca, com paleta aberta; não foi aplicado aos apps. A documentação registra somente tokens e componentes existentes. Esta Foundation não implementa tema escuro, backend compartilhado, apoio, pausa ou configurações ausentes da revisão Nx.
 
@@ -166,3 +166,11 @@ O portal continua disponível em preview privado via Tailscale, conforme solicit
 Escolhas explícitas de Gabriel: foco no envio rápido, formulário sempre visível no desktop com acompanhamento ao lado; nome/telefone editados mantidos apenas na sessão, separados por loja; envio limpa referência/mensagem; todas as pendências, recentes primeiro; diálogo de duplicidade com consulta ou reenvio consciente. Rascunho preservado ao consultar histórico/detalhes. Recarregar reinicia dados e preferências desta sessão.
 
 Esta revisão mantém o mock local por app, sem autenticação, notificações reais ou sincronização entre perfis. Código de pilotos foi aposentado com checkpoint Git e instruções em [recuperação](../architecture/legacy-recovery.md). A mudança substitui a descrição anterior de limite de três pendências e restauração do contato após enviar.
+
+## 12. Mock compartilhado por HTTPS — 16/11/2026
+
+Escolhas confirmadas por Gabriel nesta entrega: um serviço em memória compartilhado entre loja, entregador e admin; atualização imediata por SSE; preview HTTPS privado pelo Tailscale existente. A sessão começa com exemplos, recarregar páginas preserva os registros e reiniciar a API restaura os exemplos. O admin pode limpar ou restaurar a demonstração com confirmação explícita, afetando todos os apps conectados. Isso substitui o ciclo de registros locais por app descrito na seção 11; rascunhos e preferências da loja continuam locais.
+
+RN03 passa a ser atendida pelo transporte compartilhado. Escopo: criar contato, receber aviso interno simulado, confirmar conversa e atualizar histórico e métricas. Reenvios da mesma operação não duplicam registros; uma sessão reiniciada rejeita tentativas antigas. Falha de rede mantém os últimos dados com aviso, preserva o formulário e não enfileira envios nem apresenta sucesso sem confirmação. Reconectar busca o estado atual completo.
+
+Cenários explícitos `scenario` permanecem locais e identificados, sem alterar a sessão compartilhada. Sem banco, autenticação de produção, notificações externas, pausa, apoio ou publicação pública nesta entrega. O adiamento de deploy da decisão D19 é substituído apenas para o preview privado autorizado nesta conversa. [Contrato e verificação](../architecture/shared-service.md).

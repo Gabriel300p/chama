@@ -1,12 +1,14 @@
-import { DemoControls, useContacts } from "@chama/demo";
+import { useContactRuntime, useContacts } from "@chama/data";
 import { Participants } from "@chama/domain";
 import { Button, ContactDetail, DashboardShell, Feedback } from "@chama/ui";
+import { ServiceNotice } from "@chama/ui/composites";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 import { useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { Activity } from "./Activity";
 import { ContactsPage } from "./ContactsPage";
 import { Dashboard } from "./Dashboard";
+import { DemoPage } from "./DemoPage";
 import { useFilters } from "./hooks/useFilters";
 import { PeriodPicker } from "./PeriodPicker";
 import { Sidebar } from "./Sidebar";
@@ -23,13 +25,14 @@ const Descriptions = {
 };
 function App() {
 	const query = useContacts();
+	const { connection, service } = useContactRuntime();
 	const contacts = query.data ?? [];
 	const filter = useFilters(contacts);
 	const [collapsed, setCollapsed] = useState(false);
 	const [detail, setDetail] = useState<string | null>(null);
 	const selected = contacts.find((c) => c.id === detail);
 	const path = useRouterState({ select: (s) => s.location.pathname });
-	if (path === "/__demo") return <DemoControls />;
+	if (path === "/__demo") return <DemoPage />;
 	return (
 		<>
 			<a className="skip-link" href="#admin-content">
@@ -52,6 +55,7 @@ function App() {
 				}
 			>
 				<div id="admin-content">
+					<ServiceNotice status={connection} isolated={!service.subscribe} />
 					<div className="admin-page-heading">
 						<div>
 							<h1>{Titles[filter.view]}</h1>
@@ -73,7 +77,7 @@ function App() {
 							</Button>
 						</div>
 					</div>
-					{query.isPending || query.isError ? (
+					{!query.data && (query.isPending || query.isError) ? (
 						<Feedback
 							loading={query.isPending}
 							error={query.isError}

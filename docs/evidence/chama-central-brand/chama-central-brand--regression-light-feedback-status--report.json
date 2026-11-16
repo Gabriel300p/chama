@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "origin": "http://localhost:4623",
+  "theme": "light",
+  "part": "feedback-status",
+  "offset": 0,
+  "collection": "journey",
+  "checkedAt": "2026-11-16T04:06:31.287Z",
+  "checks": [
+    "Real Status values, Feedback loading/empty/error/retry, keyboard and announcements"
+  ],
+  "audits": [
+    {
+      "name": "Status-pending",
+      "violations": []
+    },
+    {
+      "name": "Status-attended",
+      "violations": []
+    },
+    {
+      "name": "Feedback-empty",
+      "violations": []
+    },
+    {
+      "name": "Feedback-loading",
+      "violations": []
+    },
+    {
+      "name": "Feedback-error",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,414 @@
+{
+  "origin": "http://localhost:4623",
+  "part": "interaction",
+  "checks": [
+    "light: modal, contact, pagination, Brand, MetricCard, transition, isolated demos, exports and kit",
+    "dark: modal, contact, pagination, Brand, MetricCard, transition, isolated demos, exports and kit"
+  ],
+  "audits": [
+    {
+      "name": "light-modal-open",
+      "violations": []
+    },
+    {
+      "name": "light-contact-open",
+      "violations": []
+    },
+    {
+      "name": "light-select",
+      "violations": []
+    },
+    {
+      "name": "light-textarea",
+      "violations": []
+    },
+    {
+      "name": "light-field-error",
+      "violations": []
+    },
+    {
+      "name": "light-metric-success",
+      "violations": []
+    },
+    {
+      "name": "light-isolated-header",
+      "violations": []
+    },
+    {
+      "name": "light-isolated-dashboard",
+      "violations": []
+    },
+    {
+      "name": "dark-modal-open",
+      "violations": []
+    },
+    {
+      "name": "dark-contact-open",
+      "violations": []
+    },
+    {
+      "name": "dark-select",
+      "violations": []
+    },
+    {
+      "name": "dark-textarea",
+      "violations": []
+    },
+    {
+      "name": "dark-field-error",
+      "violations": []
+    },
+    {
+      "name": "dark-metric-success",
+      "violations": []
+    },
+    {
+      "name": "dark-isolated-header",
+      "violations": []
+    },
+    {
+      "name": "dark-isolated-dashboard",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "contrasts": [
+    {
+      "theme": "light",
+      "foreground": "textPrimary",
+      "background": "background",
+      "ratio": 16.73,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "textPrimary",
+      "background": "surface",
+      "ratio": 17.93,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "textPrimary",
+      "background": "surfaceRaised",
+      "ratio": 15.59,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "textSecondary",
+      "background": "background",
+      "ratio": 7.29,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "textSecondary",
+      "background": "surface",
+      "ratio": 7.81,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "textSecondary",
+      "background": "surfaceRaised",
+      "ratio": 6.8,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "actionText",
+      "background": "actionBackground",
+      "ratio": 5.26,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "actionText",
+      "background": "actionHover",
+      "ratio": 6.55,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "actionText",
+      "background": "actionPressed",
+      "ratio": 4.58,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "supportText",
+      "background": "supportBackground",
+      "ratio": 8.69,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "link",
+      "background": "background",
+      "ratio": 6.14,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "link",
+      "background": "surface",
+      "ratio": 6.58,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "success",
+      "background": "surface",
+      "ratio": 7.13,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "success",
+      "background": "surfaceRaised",
+      "ratio": 6.2,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "surface",
+      "ratio": 6.85,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "surfaceRaised",
+      "ratio": 5.96,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "error",
+      "background": "surface",
+      "ratio": 6.57,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "error",
+      "background": "surfaceRaised",
+      "ratio": 5.72,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "info",
+      "background": "surface",
+      "ratio": 6.7,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "info",
+      "background": "surfaceRaised",
+      "ratio": 5.83,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "borderControl",
+      "background": "surface",
+      "ratio": 4.74,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "borderControl",
+      "background": "background",
+      "ratio": 4.43,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "focus",
+      "background": "surface",
+      "ratio": 3.56,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "focus",
+      "background": "surfaceRaised",
+      "ratio": 3.1,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "textPrimary",
+      "background": "background",
+      "ratio": 17.18,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "textPrimary",
+      "background": "surface",
+      "ratio": 15.63,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "textPrimary",
+      "background": "surfaceRaised",
+      "ratio": 14.24,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "textSecondary",
+      "background": "background",
+      "ratio": 9.14,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "textSecondary",
+      "background": "surface",
+      "ratio": 8.31,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "textSecondary",
+      "background": "surfaceRaised",
+      "ratio": 7.57,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "actionText",
+      "background": "actionBackground",
+      "ratio": 5.26,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "actionText",
+      "background": "actionHover",
+      "ratio": 6.55,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "actionText",
+      "background": "actionPressed",
+      "ratio": 4.58,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "supportText",
+      "background": "supportBackground",
+      "ratio": 8.69,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "link",
+      "background": "background",
+      "ratio": 10.32,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "link",
+      "background": "surface",
+      "ratio": 9.39,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "success",
+      "background": "surface",
+      "ratio": 9.65,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "success",
+      "background": "surfaceRaised",
+      "ratio": 8.79,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "surface",
+      "ratio": 11.14,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "surfaceRaised",
+      "ratio": 10.14,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "error",
+      "background": "surface",
+      "ratio": 7.83,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "error",
+      "background": "surfaceRaised",
+      "ratio": 7.13,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "info",
+      "background": "surface",
+      "ratio": 9.76,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "info",
+      "background": "surfaceRaised",
+      "ratio": 8.89,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "borderControl",
+      "background": "surface",
+      "ratio": 3.59,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "borderControl",
+      "background": "background",
+      "ratio": 3.95,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "focus",
+      "background": "surface",
+      "ratio": 4.79,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "focus",
+      "background": "surfaceRaised",
+      "ratio": 4.36,
+      "minimum": 3
+    }
+  ],
+  "passed": true
+}

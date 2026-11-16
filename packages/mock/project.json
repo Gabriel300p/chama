@@ -1,0 +1,25 @@
+{
+  "name": "chama-mock",
+  "projectType": "library",
+  "sourceRoot": "packages/mock/src",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/mock/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check packages/mock/src"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config packages/mock/vitest.config.ts"
+      }
+    }
+  }
+}

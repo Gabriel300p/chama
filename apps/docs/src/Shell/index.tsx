@@ -28,9 +28,7 @@ function Shell() {
 				Pular para conteúdo
 			</a>
 			<header className="docs-topbar">
-				<Link to="/" aria-label="Chama — início da documentação">
-					<Brand linked={false} />
-				</Link>
+				<Brand variant="approved" />
 				<span>Produto, design e engenharia</span>
 				<span className="docs-version">Central do produto</span>
 				<ThemeSwitch />

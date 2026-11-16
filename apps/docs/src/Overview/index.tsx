@@ -175,15 +175,16 @@ function Overview() {
 								A página de <Link to="/components/button">Button</Link>{" "}
 								demonstra a implementação usada pelos apps;{" "}
 								<Link to="/foundations">Fundamentos</Link> mostra valores
-								computados do tema ativo.
+								computados do tema ativo. A marca aprovada e os temas
+								reutilizáveis estão organizados em capítulos de consulta.
 							</p>
 							<div className="docs-callout">
 								<strong>Entrega atual, com limites explícitos</strong>
 								<p>
-									Os três apps Nx possuem dados locais independentes. A
-									sincronização do mock entre perfis segue pendente. Diagramas
-									descrevem a proposta; sua publicação não conclui a integração
-									do produto.
+									Os três apps Nx usam uma API compartilhada em memória e SSE
+									para atualização automática. Cenários explícitos continuam
+									locais e isolados. Sem banco, autenticação de produção ou
+									notificações externas.
 								</p>
 							</div>
 							<p>

@@ -17,3 +17,7 @@ Solicitante (16/11/2026): app atual da loja com top bar, tema escuro, brand kit 
 
 ## Limites e evidência
 Fixtures locais por app; sem backend compartilhado, autenticação ou notificações reais. Nenhum teste com usuários reais foi realizado. Sem suporte do admin, pausa da loja ou deploy neste recorte. Marca final aplicada somente à loja.
+
+## Integração compartilhada — 16/11/2026
+
+Acesso normal dos três apps integrado por API HTTP e SSE em memória. Dados fictícios compartilhados, sem banco ou notificações externas; cenários explícitos continuam locais e isolados. [Contrato e operação](../architecture/shared-service.md).

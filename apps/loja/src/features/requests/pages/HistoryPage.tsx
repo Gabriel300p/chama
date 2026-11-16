@@ -5,7 +5,7 @@ import { RequestStyles } from "../styles";
 
 function HistoryPage() {
 	const { query, open } = useRequesterWorkspace();
-	return query.isPending || query.isError ? (
+	return !query.data && (query.isPending || query.isError) ? (
 		<div className={RequestStyles.panel}>
 			<Feedback
 				loading={query.isPending}

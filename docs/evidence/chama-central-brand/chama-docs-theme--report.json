@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "origin": "http://localhost:4623",
+  "checkedAt": "2026-11-16T04:02:16.336Z",
+  "audits": [
+    {
+      "name": "/-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/brand-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/button-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/rules-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/brand-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/rules-390-dark",
+      "violations": []
+    },
+    {
+      "name": "button-default-dark",
+      "violations": []
+    },
+    {
+      "name": "button-destructive-dark",
+      "violations": []
+    },
+    {
+      "name": "button-outline-dark",
+      "violations": []
+    },
+    {
+      "name": "button-secondary-dark",
+      "violations": []
+    },
+    {
+      "name": "button-ghost-dark",
+      "violations": []
+    },
+    {
+      "name": "button-link-dark",
+      "violations": []
+    },
+    {
+      "name": "button-simple-dark",
+      "violations": []
+    },
+    {
+      "name": "button-light",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

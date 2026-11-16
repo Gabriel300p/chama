@@ -75,6 +75,7 @@ function MetricCard({
 							iconToneClasses[tone],
 							iconClassName,
 						)}
+						data-metric-tone={tone}
 						aria-hidden="true"
 					>
 						{icon}
@@ -95,6 +96,7 @@ function MetricCard({
 
 			{trend ? (
 				<p
+					data-metric-tone={trend.tone ?? "neutral"}
 					className={cn(
 						"mt-2 text-sm font-medium",
 						trendToneClasses[trend.tone ?? "neutral"],

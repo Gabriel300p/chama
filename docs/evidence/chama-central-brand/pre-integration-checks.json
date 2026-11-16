@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "reference_revision": "008a8fbeba871c6bb3aeba2adb79f706b9a1b9b3",
+  "page_routes": 39,
+  "catalog_components": 12,
+  "viewports": [
+    1440,
+    390
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "reports": [
+    {
+      "path": "chama-central-brand--product--layout-report.json",
+      "passed": true,
+      "audits": 32
+    },
+    {
+      "path": "chama-central-brand--brand-foundations--layout-report.json",
+      "passed": true,
+      "audits": 60
+    },
+    {
+      "path": "chama-central-brand--catalog-patterns--layout-report.json",
+      "passed": true,
+      "audits": 64
+    },
+    {
+      "path": "chama-central-brand--tokens-final--layout-report.json",
+      "passed": true,
+      "audits": 8
+    },
+    {
+      "path": "chama-central-brand--interactions-final--interaction-report.json",
+      "passed": true,
+      "audits": 10
+    },
+    {
+      "path": "chama-docs-theme--report.json",
+      "passed": true,
+      "audits": 20
+    },
+    {
+      "path": "chama-central-brand--regression-dark-downloads--report.json",
+      "passed": true,
+      "audits": 0
+    },
+    {
+      "path": "chama-central-brand--regression-dark-f01--report.json",
+      "passed": true,
+      "audits": 7
+    },
+    {
+      "path": "chama-central-brand--regression-dark-feedback-status--report.json",
+      "passed": true,
+      "audits": 5
+    },
+    {
+      "path": "chama-central-brand--regression-dark-input--report.json",
+      "passed": true,
+      "audits": 17
+    },
+    {
+      "path": "chama-central-brand--regression-dark-navigation--report.json",
+      "passed": true,
+      "audits": 2
+    },
+    {
+      "path": "chama-central-brand--regression-light-downloads--report.json",
+      "passed": true,
+      "audits": 0
+    },
+    {
+      "path": "chama-central-brand--regression-light-f01--report.json",
+      "passed": true,
+      "audits": 7
+    },
+    {
+      "path": "chama-central-brand--regression-light-feedback-status--report.json",
+      "passed": true,
+      "audits": 5
+    },
+    {
+      "path": "chama-central-brand--regression-light-input--report.json",
+      "passed": true,
+      "audits": 17
+    },
+    {
+      "path": "chama-central-brand--regression-light-navigation--report.json",
+      "passed": true,
+      "audits": 2
+    },
+    {
+      "path": "chama-central-ampliada--dark--diagrams-admin--report.json",
+      "passed": true,
+      "audits": 3
+    },
+    {
+      "path": "chama-central-ampliada--dark--diagrams-architecture--report.json",
+      "passed": true,
+      "audits": 4
+    },
+    {
+      "path": "chama-central-ampliada--dark--diagrams-availability--report.json",
+      "passed": true,
+      "audits": 2
+    },
+    {
+      "path": "chama-central-ampliada--dark--diagrams-journey--report.json",
+      "passed": true,
+      "audits": 3
+    },
+    {
+      "path": "chama-central-ampliada--dark--diagrams-return--report.json",
+      "passed": true,
+      "audits": 3
+    },
+    {
+      "path": "chama-central-ampliada--dark--diagrams-states--report.json",
+      "passed": true,
+      "audits": 4
+    },
+    {
+      "path": "chama-central-ampliada--dark--diagrams-support--report.json",
+      "passed": true,
+      "audits": 2
+    },
+    {
+      "path": "chama-central-ampliada--light--diagrams-admin--report.json",
+      "passed": true,
+      "audits": 3
+    },
+    {
+      "path": "chama-central-ampliada--light--diagrams-architecture--report.json",
+      "passed": true,
+      "audits": 4
+    },
+    {
+      "path": "chama-central-ampliada--light--diagrams-availability--report.json",
+      "passed": true,
+      "audits": 2
+    },
+    {
+      "path": "chama-central-ampliada--light--diagrams-journey--report.json",
+      "passed": true,
+      "audits": 3
+    },
+    {
+      "path": "chama-central-ampliada--light--diagrams-return--report.json",
+      "passed": true,
+      "audits": 3
+    },
+    {
+      "path": "chama-central-ampliada--light--diagrams-states--report.json",
+      "passed": true,
+      "audits": 4
+    },
+    {
+      "path": "chama-central-ampliada--light--diagrams-support--report.json",
+      "passed": true,
+      "audits": 2
+    }
+  ],
+  "axe_audits": 298,
+  "contrast_pairs": 48,
+  "compatibility": "All 3 app opening screenshots byte-identical to fresh baseline builds; legacy Brand covered by 2 tests.",
+  "app_smoke_limit": "The broader native app smoke passed layout and accessibility plus store/courier flows; Admin default row-count assertion expected 6 but found 5. Fresh baseline at 008a8fb also shows 5; no app data or logic changed."
+}

@@ -1,0 +1,50 @@
+{
+  "origin": "http://localhost:4623",
+  "part": "layout",
+  "checks": [
+    "light 1440 /foundations",
+    "light 1440 /foundations/colors",
+    "light 390 /foundations",
+    "light 390 /foundations/colors",
+    "dark 1440 /foundations",
+    "dark 1440 /foundations/colors",
+    "dark 390 /foundations",
+    "dark 390 /foundations/colors"
+  ],
+  "audits": [
+    {
+      "name": "/foundations-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/colors-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations-390-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/colors-390-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations/colors-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations/colors-390-dark",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

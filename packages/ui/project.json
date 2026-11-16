@@ -24,5 +24,12 @@
         "command": "vitest run --config packages/ui/vitest.config.ts"
       }
     }
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "{workspaceRoot}/packages/assets/src/logos/*.svg",
+      "{workspaceRoot}/packages/assets/src/fonts/*.woff2"
+    ]
   }
 }

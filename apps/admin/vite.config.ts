@@ -1,3 +1,4 @@
+import { apiProxy } from "../../packages/config/api-proxy";
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -5,7 +6,7 @@ import tailwind from '@tailwindcss/vite';
 import Ports from '../../packages/config/dev-ports.json';
 export default defineConfig({
  root: fileURLToPath(new URL('.', import.meta.url)), plugins: [react(), tailwind()],
- server: { host: '0.0.0.0', port: Ports.admin, strictPort: true },
- preview: { host: '0.0.0.0', port: Ports.admin+100, strictPort: true },
+ server: { proxy: apiProxy, host: '0.0.0.0', port: Ports.admin, strictPort: true },
+ preview: { proxy: apiProxy, host: '0.0.0.0', port: Ports.admin+100, strictPort: true },
  build: { outDir: 'dist' }
 });

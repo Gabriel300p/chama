@@ -12,7 +12,9 @@
     "@tanstack/react-router": "latest",
     "@phosphor-icons/react": "2.1.10",
     "radix-ui": "^1.4.3",
-    "vaul": "^1.1.2"
+    "vaul": "^1.1.2",
+    "@chama/transport": "*",
+    "@chama/data": "*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",

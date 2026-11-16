@@ -6,7 +6,8 @@ const RequesterSearchSchema = z.object({
 	participant: z.enum(["esquina", "central"]).catch("esquina"),
 	scenario: z
 		.enum(["normal", "empty", "loading", "error", "incoming", "long"])
-		.catch("normal"),
+		.optional()
+		.catch(undefined),
 	search: z.string().catch(""),
 	status: z.enum(["all", "pending", "attended"]).catch("all"),
 	page: z.coerce.number().int().positive().catch(1),

@@ -1,0 +1,14 @@
+{
+  "name": "@chama/transport",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./protocol": "./src/protocol.ts"
+  },
+  "dependencies": {
+    "@chama/domain": "*",
+    "zod": "^4.4.3"
+  }
+}

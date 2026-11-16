@@ -1,22 +1,49 @@
 import "./styles.css";
 import { Participants } from "@chama/domain";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
-function DemoControls() {
+function DemoControls({ children }: { children?: ReactNode }) {
+	const runtimeScenario = new URLSearchParams(location.search).get("scenario");
+	const isolated = [
+		"normal",
+		"empty",
+		"loading",
+		"error",
+		"incoming",
+		"long",
+	].includes(runtimeScenario ?? "");
+	const appUrl = (devPort: number, httpsPort: number) => {
+		const url = new URL(location.origin);
+		url.port =
+			location.protocol === "https:"
+				? String(httpsPort)
+				: String(
+						devPort +
+							(Number(location.port) >= 4420 && Number(location.port) <= 4424
+								? 100
+								: 0),
+					);
+		url.searchParams.set("participant", participant);
+		if (runtimeScenario) url.searchParams.set("scenario", runtimeScenario);
+		return url.toString();
+	};
 	const [participant, setParticipant] = useState("esquina");
 	return (
 		<main className="demo-page">
-			<a href="/">← Voltar ao aplicativo</a>
+			<a href={runtimeScenario ? `/?scenario=${runtimeScenario}` : "/"}>
+				← Voltar ao aplicativo
+			</a>
 			<p className="kicker">Ambiente de revisão</p>
-			<h1>Três experiências. Uma nova base.</h1>
+			<h1>Três experiências. Os mesmos contatos.</h1>
 			<p>
-				Dados fictícios e interações locais. Nesta etapa, alterações em um app
-				não são transmitidas aos demais.
+				{isolated
+					? "Cenário local isolado: alterações aqui não afetam a sessão compartilhada. Recarregar restaura este cenário."
+					: "Demonstração compartilhada: os três apps usam os mesmos dados fictícios, com atualização automática. Recarregar preserva os registros enquanto o serviço estiver rodando."}
 			</p>
 			<nav className="demo-apps">
-				<a href="http://localhost:4320">Portal da loja ↗</a>
-				<a href="http://localhost:4321">Entregador ↗</a>
-				<a href="http://localhost:4322">Operação ↗</a>
+				<a href={appUrl(4320, 17443)}>Portal da loja ↗</a>
+				<a href={appUrl(4321, 21443)}>Entregador ↗</a>
+				<a href={appUrl(4322, 20443)}>Operação ↗</a>
 			</nav>
 			<label htmlFor="demo-pair">Dupla de demonstração</label>
 			<select
@@ -30,7 +57,8 @@ function DemoControls() {
 					</option>
 				))}
 			</select>
-			<h2>Cenários deste aplicativo</h2>
+			{children}
+			<h2>Cenários locais isolados</h2>
 			<nav className="demo-apps">
 				{[
 					["normal", "Contatos de exemplo"],
@@ -49,9 +77,9 @@ function DemoControls() {
 				))}
 			</nav>
 			<p>
-				Recarregar restaura os dados. A identidade visual pertence ao Chama.
-				Apoio, pausa, preferências e configurações operacionais ficam para as
-				próximas etapas.
+				Apenas os cenários acima são locais. O acesso normal usa o serviço
+				compartilhado. A identidade visual pertence ao Chama. Apoio, pausa,
+				configurações operacionais ficam para as próximas etapas.
 			</p>
 		</main>
 	);

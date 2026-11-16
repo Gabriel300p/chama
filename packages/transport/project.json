@@ -1,0 +1,25 @@
+{
+  "name": "chama-transport",
+  "projectType": "library",
+  "sourceRoot": "packages/transport/src",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/transport/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check packages/transport/src"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config packages/transport/vitest.config.ts"
+      }
+    }
+  }
+}

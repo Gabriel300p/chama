@@ -12,7 +12,10 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 	await page.clock.setFixedTime(new Date("2026-11-16T15:00:00Z"));
 	const visit = async (path = "contatos") => {
 		await page.bringToFront();
-		await page.goto(`${origin}/${path}`);
+		const target = new URL(`${origin}/${path}`);
+		if (!target.searchParams.has("scenario"))
+			target.searchParams.set("scenario", "normal");
+		await page.goto(target.toString());
 		await expect(page.locator(".loading-state:visible")).toHaveCount(0);
 	};
 	const table = () =>

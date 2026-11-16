@@ -3,7 +3,9 @@ import {
 	createRoute,
 	createRouter,
 	lazyRouteComponent,
+	Outlet,
 	RouterProvider,
+	useLocation,
 } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -16,6 +18,7 @@ import { ProductPage } from "./ProductPage";
 import { RulesPage } from "./RulesPage";
 import { Shell } from "./Shell";
 import "@chama/ui/styles.css";
+import "@chama/ui/brand-theme.css";
 import "./styles.css";
 const JourneyPage = lazyRouteComponent(
 	() => import("./JourneyPage"),
@@ -52,11 +55,57 @@ const FeedbackPage = lazyRouteComponent(
 	"FeedbackPage",
 );
 const BrandPage = lazyRouteComponent(() => import("./BrandPage"), "BrandPage");
+const LibraryPage = lazyRouteComponent(
+	() => import("./LibraryPage"),
+	"LibraryPage",
+);
+const IsolatedHeader = lazyRouteComponent(
+	() => import("./LibraryPage/demos"),
+	"IsolatedHeader",
+);
+const IsolatedDashboard = lazyRouteComponent(
+	() => import("./LibraryPage/demos"),
+	"IsolatedDashboard",
+);
+function DocsRoot() {
+	const path = useLocation({ select: (location) => location.pathname });
+	return path.startsWith("/examples/") ? <Outlet /> : <Shell />;
+}
 const rootRoute = createRootRoute({
-	component: Shell,
+	component: DocsRoot,
 	notFoundComponent: NotFound,
 });
 const Pages = [
+	...[
+		"/brand/logotipo",
+		"/brand/cores",
+		"/brand/tipografia",
+		"/brand/grafismos",
+		"/brand/aplicacoes",
+		"/brand/arquivos",
+	].map((path) => ({ path, component: BrandPage })),
+	...[
+		"/foundations/colors",
+		"/foundations/typography",
+		"/foundations/layout",
+		"/foundations/interaction",
+	].map((path) => ({ path, component: FoundationPage })),
+	...[
+		"/components",
+		"/components/brand",
+		"/components/select",
+		"/components/textarea",
+		"/components/field",
+		"/components/modal",
+		"/components/pagination",
+		"/components/metric-card",
+		"/components/contact-detail",
+		"/components/app-home-header",
+		"/components/dashboard-shell",
+		"/components/state-transition",
+	].map((path) => ({ path, component: LibraryPage })),
+	{ path: "/examples/app-home-header", component: IsolatedHeader },
+	{ path: "/examples/dashboard-shell", component: IsolatedDashboard },
 	{ path: "/product/traceability", component: TraceabilityPage },
 	{ path: "/components/input", component: InputPage },
 	{ path: "/components/status", component: StatusPage },
