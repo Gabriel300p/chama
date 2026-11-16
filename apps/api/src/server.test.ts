@@ -56,8 +56,10 @@ describe("API compartilhada e contrato HTTP", () => {
 		expect(new Set(contacts.map((c) => c.store))).toEqual(
 			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
 		);
-		expect(contacts).toHaveLength(3);
-		expect(contacts.every((contact) => contact.status === "attended")).toBe(true);
+		expect(contacts).toHaveLength(60);
+		expect(contacts.every((contact) => contact.status === "attended")).toBe(
+			true,
+		);
 		expect(contacts.every((contact) => contact.courierId === "rafael")).toBe(
 			true,
 		);
@@ -161,7 +163,7 @@ describe("API compartilhada e contrato HTTP", () => {
 		expect(await late.json()).toMatchObject({ code: "session_changed" });
 		expect(await client.list()).toEqual([]);
 		await client.reset("examples");
-		expect(await client.list()).toHaveLength(3);
+		expect(await client.list()).toHaveLength(60);
 	});
 	it("emite eventos somente após alterações e entrega o estado atual ao reconectar", async () => {
 		const { base, client } = await setup();
