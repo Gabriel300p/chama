@@ -23,9 +23,13 @@ export function CourierHeader({
 	return (
 		<header className="app-header">
 			<div className="user-menu">
-				<span className="user-name">
-					{greeting}, <strong>{pair.courier.split(" ")[0]}</strong>
-					<span className="greeting-emoji" aria-hidden="true">
+				<span className="user-name block whitespace-nowrap font-(family-name:--font-display) text-lg font-semibold leading-snug tracking-tight text-(--text) min-[360px]:text-xl">
+					{greeting},{" "}
+					<strong className="font-bold">{pair.courier.split(" ")[0]}</strong>
+					<span
+						className="greeting-emoji ml-1.5 text-base font-normal min-[360px]:text-lg"
+						aria-hidden="true"
+					>
 						{emoji}
 					</span>
 				</span>

@@ -30,29 +30,60 @@ describe("notificações do entregador", () => {
 		expect(state.notices).toHaveLength(1);
 		expect(state.notices[0].createdAt).toBe(replacement.createdAt);
 	});
-	it("carrega chegadas sem replay nem duplicação por snapshots/Strict Mode", () => {
+	it("carrega chegadas e limites vencidos sem replay nem duplicação por snapshots/Strict Mode", () => {
 		const contacts = [contact("A", 20), contact("B", 3)];
 		const state = reduce(emptyNotifications, observe(contacts));
-		expect(state.notices).toHaveLength(2);
+		expect(state.notices).toHaveLength(3);
 		expect(state.pending).toHaveLength(0);
 		expect(reduce(state, observe(structuredClone(contacts)))).toBe(state);
 		expect(reduce(state, observe(contacts, now + 1000))).toBe(state);
 	});
-	it("limite é transitório e não desfaz leitura nem cria linha na caixa", () => {
+	it("limite cria aviso próprio sem desfazer a leitura da chegada nem duplicar", () => {
 		const row = contact("A", 14);
 		let state = reduce(emptyNotifications, observe([row]));
 		state = reduce(state, { type: "read", id: state.notices[0].id, now });
-		const read = state.notices;
+		const arrival = state.notices[0];
 		state = reduce(state, observe([row], now + 60000));
-		expect(state.notices).toEqual(read);
+		expect(state.notices[0]).toEqual(arrival);
+		expect(state.notices[1]).toMatchObject({
+			kind: "attention",
+			readAt: null,
+			contactId: "A",
+			minutes: 15,
+		});
 		expect(state.pending.map((signal) => signal.kind)).toEqual(["attention"]);
 		expect(reduce(state, observe([row], now + 120000))).toBe(state);
 		const raised = reduce(state, observe([row], now + 120000, 30));
-		expect(reduce(raised, observe([row], now + 120000)).pending).toHaveLength(
-			1,
-		);
+		const lowered = reduce(raised, observe([row], now + 120000));
+		expect(lowered.notices).toHaveLength(2);
+		expect(lowered.pending).toHaveLength(1);
+		state = reduce(state, {
+			type: "read",
+			id: state.notices[1].id,
+			now: now + 120000,
+		});
+		expect(state.notices.every((notice) => notice.readAt !== null)).toBe(true);
 		expect(row.status).toBe("pending");
 	});
+	it("mantém o alerta no histórico após confirmação e descarta ambos após reset", () => {
+		const row = contact("A", 20);
+		let state = reduce(emptyNotifications, observe([row]));
+		expect(state.notices.map((notice) => notice.kind)).toEqual([
+			"arrival",
+			"attention",
+		]);
+		expect(state.pending).toHaveLength(0);
+		state = reduce(
+			state,
+			observe([
+				{ ...row, status: "attended", attendedAt: new Date(now).toISOString() },
+			]),
+		);
+		expect(state.notices).toHaveLength(2);
+		state = reduce(state, observe([]));
+		expect(state.notices).toHaveLength(0);
+	});
+
 	it("agrega chegadas e só pulsa depois da saída do último resumo", () => {
 		const first = contact("A"),
 			second = contact("B"),
@@ -113,7 +144,7 @@ describe("notificações do entregador", () => {
 				attendedAt: new Date(now).toISOString(),
 			};
 		state = reduce(state, observe([overdue, history]));
-		expect(state.notices).toHaveLength(1);
+		expect(state.notices).toHaveLength(2);
 		expect(state.pending.map((signal) => signal.kind)).toEqual(["arrival"]);
 	});
 });

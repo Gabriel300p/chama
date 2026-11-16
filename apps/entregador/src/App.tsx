@@ -2,17 +2,16 @@ import {
 	useAdminOperationSettings,
 	useContactRuntime,
 	useContacts,
-	usePushTarget,
 } from "@chama/data";
 import { Participants } from "@chama/domain";
-import { HttpPushService } from "@chama/transport";
 import { useMemo } from "react";
+import { usePushEntry } from "./PushEntry/usePushEntry";
 import { RecoveryNotice, RecoveryState } from "./Recovery";
 import { useRecovery } from "./Recovery/useRecovery";
-import { Workspace } from "./Workspace";
+import { useResumeRefresh } from "./Recovery/useResumeRefresh";
+import { WorkspaceSession } from "./Workspace/WorkspaceSession";
 import { WorkspaceSkeleton } from "./WorkspaceSkeleton";
 
-const pushService = new HttpPushService();
 function App() {
 	const pair =
 		Participants.find(
@@ -21,16 +20,23 @@ function App() {
 	const query = useContacts(undefined, { recovery: true });
 	const settings = useAdminOperationSettings();
 	const { connection, service } = useContactRuntime();
-	const params = new URLSearchParams(location.search);
-	const targetId = service.subscribe ? params.get("contact") : null;
-	const operation = service.subscribe ? params.get("operation") : null;
-	const target = usePushTarget(pushService, operation, targetId);
-	const opening = !!targetId && !!operation && target.isPending;
+	const entry = usePushEntry(!!service.subscribe);
+	const resuming = useResumeRefresh({
+		contactsAt: query.dataUpdatedAt,
+		settingsAt: settings.dataUpdatedAt,
+		success: query.isSuccess && settings.isSuccess,
+		fetching: query.isFetching || settings.isFetching,
+		refresh: () => {
+			entry.dismiss();
+			void query.refetch();
+			void settings.refetch();
+		},
+	});
 	const phase = useRecovery({
-		hasData: !!query.data,
-		isError: query.isError,
+		hasData: !!query.data && !resuming,
+		isError: query.isError || (resuming && settings.isError),
 		pending: query.isPending,
-		fetching: query.isFetching,
+		fetching: query.isFetching || (resuming && settings.isFetching),
 		paused: query.fetchStatus === "paused",
 		connection,
 	});
@@ -40,6 +46,7 @@ function App() {
 	);
 	const retry = () => {
 		void query.refetch();
+		if (resuming) void settings.refetch();
 	};
 	const recovery = (
 		<RecoveryState
@@ -54,29 +61,32 @@ function App() {
 				Pular para conteúdo
 			</a>
 
-			{target.data && !target.data.valid && (
+			{entry.notice && (
 				<output className="courier-target-notice">
-					{target.data.reason === "expired"
-						? "Este aviso pertence a uma demonstração que já terminou."
-						: "Esta solicitação não está mais disponível."}{" "}
-					Seus contatos atuais aparecem abaixo.
+					{entry.notice}{" "}
+					<button
+						type="button"
+						onClick={entry.dismiss}
+						aria-label="Fechar aviso"
+					>
+						Fechar
+					</button>
 				</output>
 			)}
-			{target.isError && (
+			{entry.error && (
 				<div role="alert" className="courier-target-notice">
 					Não foi possível abrir a solicitação deste aviso.{" "}
-					<button type="button" onClick={() => void target.refetch()}>
+					<button type="button" onClick={entry.retry}>
 						Tentar novamente
 					</button>
 				</div>
 			)}
-			{query.data && !opening ? (
-				<Workspace
+			{query.data && !entry.opening && (
+				<WorkspaceSession
 					key={pair.courierId}
+					resuming={resuming}
 					pair={pair}
-					initialContactId={
-						target.data?.valid ? target.data.contactId : undefined
-					}
+					initialContactId={entry.initialContactId}
 					threshold={settings.data?.attentionMinutes ?? 15}
 					contacts={courierContacts}
 					recovery={
@@ -93,21 +103,23 @@ function App() {
 					}
 					unavailable={phase === "expired"}
 				/>
-			) : phase === "unavailable" || phase === "expired" ? (
-				<main id="content" className="courier-recovery-initial">
-					{recovery}
-				</main>
-			) : (
-				<>
-					<WorkspaceSkeleton />
-					{phase === "slow" && (
-						<output className="courier-loading-detail">
-							Está levando um pouco mais de tempo. Aguardando conexão para
-							atualizar suas conversas…
-						</output>
-					)}
-				</>
 			)}
+			{(!query.data || entry.opening || resuming) &&
+				(phase === "unavailable" || phase === "expired" ? (
+					<main id="content" className="courier-recovery-initial">
+						{recovery}
+					</main>
+				) : (
+					<>
+						<WorkspaceSkeleton />
+						{phase === "slow" && (
+							<output className="courier-loading-detail">
+								Está levando um pouco mais de tempo. Aguardando conexão para
+								atualizar suas conversas…
+							</output>
+						)}
+					</>
+				))}
 		</div>
 	);
 }

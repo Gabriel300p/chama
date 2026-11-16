@@ -283,3 +283,10 @@ outro modal da aplicação nem repete um evento de instalação já consumido.
 ## Recuperação do Entregador
 
 Leitura lenta usa skeleton; com dados disponíveis, falhas curtas preservam a tela. Após cinco segundos de interrupção, mostrar um único aviso neutro no contato selecionado ou a ilustração de reconexão na área vazia, sem afirmar “tudo em dia”. Leituras transitórias admitem duas tentativas adicionais (1 e 3 segundos), pausam sem rede e repetem a consulta a cada quinze segundos somente enquanto houver erro. Confirmação não tem fila ou retry automático; resposta incerta exige reconsulta. Mudança de operação descarta snapshots anteriores e revalida alvos de push. Sem dados, erro final tem explicação e tentativa manual; imagem nunca bloqueia texto/ação.
+
+
+## Retomada móvel e alertas de atenção — 16/11/2026
+
+Após feedback de Gabriel, o Entregador reconcilia contatos e configurações a cada retorno do segundo plano, com skeleton enquanto espera e sem um corte fixo por duração da inatividade. Preservar seleção e leitura dentro da mesma operação; recriar estados transitórios de gestos e drawers. Não recarregar a página inteira nem repetir confirmações. Links de push resolvidos são consumidos uma vez, evitando que avisos antigos reapareçam após reset ou retomada.
+
+Alertas de tempo voltam ao drawer, separados dos avisos de chegada e com leitura independente, sem duplicação por atualização. Ler continua diferente de confirmar uma conversa. [Comportamento e limites](../architecture/entregador-retomada.md).

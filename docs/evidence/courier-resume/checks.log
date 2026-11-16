@@ -1,0 +1,122 @@
+
+ NX   Running targets typecheck, lint, test for 3 projects:
+
+- entregador
+- chama-transport
+- chama-data
+
+
+
+> nx run chama-data:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/data/vitest.config.ts
+
+(node:1055500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-courier-resume
+
+(node:1055532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  22:52:07
+   Duration  2.89s (transform 350ms, setup 0ms, import 774ms, tests 573ms, environment 1.23s)
+
+
+> nx run chama-transport:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/transport/tsconfig.json
+
+
+> nx run chama-data:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/data/tsconfig.json
+
+
+> nx run chama-transport:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/transport/vitest.config.ts
+
+(node:1055569) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-courier-resume
+
+(node:1055636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1055637) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1055644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  22:52:10
+   Duration  2.56s (transform 892ms, setup 0ms, import 2.06s, tests 320ms, environment 1.55s)
+
+
+> nx run chama-data:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/data/src
+
+Checked 10 files in 26ms. No fixes applied.
+
+> nx run chama-transport:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/transport/src
+
+Checked 9 files in 56ms. No fixes applied.
+
+> nx run entregador:test
+
+> vitest run --config apps/entregador/vitest.config.ts
+
+(node:1070022) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-courier-resume
+
+(node:1070094) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070087) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070113) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070121) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070162) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1070190) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  9 passed (9)
+      Tests  31 passed (31)
+   Start at  23:05:12
+   Duration  5.20s (transform 758ms, setup 0ms, import 2.74s, tests 510ms, environment 8.44s)
+
+
+> nx run entregador:lint
+
+> biome check apps/entregador/src
+
+Checked 63 files in 128ms. No fixes applied.
+
+> nx run entregador:typecheck
+
+> tsc -p apps/entregador/tsconfig.json
+
+
+
+
+ NX   Successfully ran targets typecheck, lint, test for 3 projects
+
+Nx read the output from the cache instead of running the command for 6 out of 9 tasks.
+

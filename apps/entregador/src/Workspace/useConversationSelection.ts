@@ -8,6 +8,7 @@ export function useConversationSelection({
 	history,
 	byId,
 	initialContactId,
+	onSelectionChange,
 	reduced,
 	scope,
 	hero,
@@ -16,14 +17,21 @@ export function useConversationSelection({
 	pending: Contact[];
 	history: Contact[];
 	byId: Map<string, Contact>;
-	initialContactId?: string;
+	initialContactId?: string | null;
+	onSelectionChange: (id: string | null | undefined) => void;
 	reduced: boolean;
 	scope: RefObject<HTMLElement | null>;
 	hero: RefObject<HTMLElement | null>;
 }) {
-	const [selectedId, setSelectedId] = useState<string | null | undefined>(
+	const [selectedId, updateSelectedId] = useState<string | null | undefined>(
 		initialContactId,
 	);
+	const mounted = useRef(true);
+	const setSelectedId = (id: string | null | undefined) => {
+		if (!mounted.current) return;
+		onSelectionChange(id);
+		updateSelectedId(id);
+	};
 	const selection = useRef(selectedId);
 	selection.current = selectedId;
 
@@ -43,13 +51,14 @@ export function useConversationSelection({
 		selectedId === null
 			? undefined
 			: (byId.get(selectedId ?? "") ?? pending[0]);
-	useEffect(
-		() => () => {
+	useEffect(() => {
+		mounted.current = true;
+		return () => {
+			mounted.current = false;
 			if (successTimer.current) clearTimeout(successTimer.current);
 			if (focusTimer.current) clearTimeout(focusTimer.current);
-		},
-		[],
-	);
+		};
+	}, []);
 	function choose(id: string, focus = false, delay = 0) {
 		if (busy || completedId) return;
 		if (focusTimer.current) clearTimeout(focusTimer.current);

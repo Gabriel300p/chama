@@ -1,0 +1,17 @@
+{
+  "origin": "http://127.0.0.1:51949",
+  "checks": [
+    "attention notices appear in drawer; reading one keeps arrival independent and never confirms",
+    "every foreground return gates actions until contacts AND settings refresh, retaining selection and read notices",
+    "failed resume blocks old actions and manual retry recovers without mutation replay",
+    "settings failure does not release actions with an old attention threshold",
+    "valid push opens its exact contact and does not become a stale banner later",
+    "bfcache restoration revalidates and stale push URL is consumed once",
+    "header is smaller and full 40-character references fit without clipping on mobile and desktop",
+    "operation reset while hidden discards old state and exposes the current snapshot"
+  ],
+  "errors": [],
+  "axe": [
+    []
+  ]
+}

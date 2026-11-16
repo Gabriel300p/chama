@@ -125,6 +125,7 @@ Não foram criadas classes ou interfaces sem consumidor para cumprir uma sigla. 
 | Situação | Resposta da interface |
 | --- | --- |
 | Primeira leitura pendente | Skeleton; depois de cinco segundos, texto discreto explicando a espera |
+| Retorno ao primeiro plano após suspensão | Reconciliar contatos e configurações com skeleton; preservar leitura e seleção, recriar gestos/drawers |
 | Falha transitória de leitura | Até duas tentativas adicionais, com intervalos de 1 e 3 segundos |
 | Conversas existentes e interrupção inferior a cinco segundos | Preservar dados, seleção e rolagem, sem piscar outro estado |
 | Interrupção persistente com conversa selecionada | Um aviso sóbrio, sem substituir o contato |
@@ -204,3 +205,8 @@ A revisão parte do Entregador em 54aaacaa e do artefato publicado b55ad690. O c
 A Central atual foi recuperada a partir de c77e9b3 e da evolução pendente no checkout principal, copiada para uma frente isolada sem alterar os arquivos de origem. A manifestação de origem conserva os hashes desses arquivos. O conteúdo desta página é renderizado da mesma fonte versionada, sem manter uma segunda explicação manual no componente.
 
 Leituras relacionadas: regras canônicas do produto, arquitetura de Web Push, evolução do Entregador, entrega atual e relatórios de validação. A documentação separa implementação, automação, inspeção visual e validação física pendente.
+
+
+## Revisão posterior: retomada e avisos de tempo
+
+A retomada após suspensão do Chrome e os links de push consumidos seguem agora o [contrato de retomada](entregador-retomada.md). O drawer volta a incluir alertas de tempo com leitura independente da chegada. Essa revisão substitui a decisão de restringir esses alertas ao toast. As medições e evidências anteriores acima permanecem históricas.

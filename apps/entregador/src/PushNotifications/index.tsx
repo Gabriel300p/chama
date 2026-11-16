@@ -5,7 +5,13 @@ import { Drawer } from "vaul";
 import { InstallApp } from "../InstallApp";
 import { usePushActivation } from "./usePushActivation";
 
-export function PushNotifications({ pair }: { pair: Participant }) {
+export function PushNotifications({
+	pair,
+	suspended = false,
+}: {
+	pair: Participant;
+	suspended?: boolean;
+}) {
 	const push = usePushActivation(pair);
 	const [open, setOpen] = useState(false);
 	const offered = useRef(false);
@@ -36,7 +42,7 @@ export function PushNotifications({ pair }: { pair: Participant }) {
 	const blocked = push.permission === "denied";
 	return (
 		<Drawer.Root
-			open={open}
+			open={open && !suspended}
 			onOpenChange={setOpen}
 			shouldScaleBackground={false}
 		>

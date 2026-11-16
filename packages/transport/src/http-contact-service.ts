@@ -36,8 +36,30 @@ class HttpContactService implements ContactService, AdminOperationService {
 			this.startStream();
 		}
 	};
+	private backgrounded = false;
+	private resume = () => {
+		if (this.backgrounded) {
+			this.backgrounded = false;
+			this.stream?.close();
+			this.stream = undefined;
+			this.streamConnected = false;
+			if (this.retryTimer) clearTimeout(this.retryTimer);
+			this.retryTimer = undefined;
+		}
+		this.online();
+	};
 	private visible = () => {
-		if (document.visibilityState === "visible") this.online();
+		if (document.visibilityState === "hidden") this.backgrounded = true;
+		else this.resume();
+	};
+	private pageHide = () => {
+		this.backgrounded = true;
+	};
+	private pageShow = (event: PageTransitionEvent) => {
+		if (event.persisted) {
+			this.backgrounded = true;
+			this.resume();
+		}
 	};
 	private offline = () =>
 		this.emit({ type: "connection", status: "reconnecting" });
@@ -349,6 +371,8 @@ class HttpContactService implements ContactService, AdminOperationService {
 			if (typeof window !== "undefined") {
 				window.addEventListener("online", this.online);
 				window.addEventListener("offline", this.offline);
+				window.addEventListener("pagehide", this.pageHide);
+				window.addEventListener("pageshow", this.pageShow);
 				document.addEventListener("visibilitychange", this.visible);
 			}
 			if (this.visitorSession && typeof BroadcastChannel !== "undefined") {
@@ -366,6 +390,8 @@ class HttpContactService implements ContactService, AdminOperationService {
 				if (typeof window !== "undefined") {
 					window.removeEventListener("online", this.online);
 					window.removeEventListener("offline", this.offline);
+					window.removeEventListener("pagehide", this.pageHide);
+					window.removeEventListener("pageshow", this.pageShow);
 					document.removeEventListener("visibilitychange", this.visible);
 				}
 				this.stream?.close();

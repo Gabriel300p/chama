@@ -79,14 +79,3 @@
 	font-size: 12px;
 	line-height: 1.6;
 }
-.courier-qr-trigger .courier-download-icon {
-	display: none;
-}
-@media (max-width: 640px) {
-	.courier-qr-trigger .courier-download-icon {
-		display: block;
-	}
-	.courier-qr-trigger .courier-qr-icon {
-		display: none;
-	}
-}

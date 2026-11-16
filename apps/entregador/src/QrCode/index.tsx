@@ -13,7 +13,6 @@ import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 import { Drawer } from "vaul";
 import { InstallApp } from "../InstallApp";
-import { Styles } from "./styles";
 
 const service = new HttpPushService();
 export function QrCode({ pair }: { pair: Participant }) {
@@ -59,17 +58,17 @@ export function QrCode({ pair }: { pair: Participant }) {
 			<Drawer.Trigger asChild>
 				<Button
 					variant="ghost"
-					className={Styles.trigger}
+					className="courier-qr-trigger grid size-11 shrink-0 place-items-center rounded-full border-0 bg-[#282c2a] p-0 text-[#bbc2be] hover:bg-[#343936] hover:text-[#e4e8e5]"
 					aria-label="Instalar app ou abrir QR Code"
 					title="Instalar app ou abrir QR Code"
 				>
 					<DownloadSimpleIcon
-						className="courier-download-icon"
+						className="courier-download-icon hidden size-5 stroke-none max-[640px]:block"
 						weight="bold"
 						aria-hidden="true"
 					/>
 					<QrCodeIcon
-						className="courier-qr-icon"
+						className="courier-qr-icon size-5 stroke-none max-[640px]:hidden"
 						weight="bold"
 						aria-hidden="true"
 					/>

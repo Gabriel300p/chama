@@ -19,12 +19,14 @@ export function useCourierNotifications(
 	contacts: Contact[],
 	threshold: number,
 	tick: number,
+	suspended = false,
 ) {
-	const visible = useSyncExternalStore(
+	const documentVisible = useSyncExternalStore(
 		subscribeVisibility,
 		visibleSnapshot,
 		serverSnapshot,
 	);
+	const visible = documentVisible && !suspended;
 	const [state, dispatch] = useReducer(notificationReducer, undefined, () =>
 		notificationReducer(emptyNotifications, {
 			type: "observe",

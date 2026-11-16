@@ -2,15 +2,14 @@ import { useContactRuntime } from "@chama/data";
 import { type Contact, minutesWaiting, type Participant } from "@chama/domain";
 import { CardDeckCarousel } from "@chama/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 import { ContactFocus } from "../ContactFocus";
 import { ConversationHistory } from "../ConversationHistory";
 import { ConversationItem } from "../ConversationItem";
 import { ConversationSection } from "../ConversationSection";
 import { EmptyState } from "../EmptyState";
 import { NotificationCenter } from "../Notifications/NotificationCenter";
-import { useCourierNotifications } from "../Notifications/useCourierNotifications";
-import { PushNotifications } from "../PushNotifications";
+import type { useCourierNotifications } from "../Notifications/useCourierNotifications";
 import { useMotionPreference } from "../shared/useMotionPreference";
 import { CourierHeader } from "./CourierHeader";
 import { indexConversations } from "./conversations";
@@ -22,6 +21,8 @@ function Workspace({
 	pair,
 	threshold,
 	initialContactId,
+	onSelectionChange,
+	notifications,
 	recovery,
 	recoveryNotice,
 	unavailable = false,
@@ -29,7 +30,9 @@ function Workspace({
 	contacts: Contact[];
 	pair: Participant;
 	threshold: number;
-	initialContactId?: string;
+	initialContactId?: string | null;
+	onSelectionChange: (id: string | null | undefined) => void;
+	notifications: ReturnType<typeof useCourierNotifications>;
 	recovery?: ReactNode;
 	recoveryNotice?: ReactNode;
 	unavailable?: boolean;
@@ -39,7 +42,6 @@ function Workspace({
 	const [open, setOpen] = useState(false);
 	const [pendingOpen, setPendingOpen] = useState(true);
 	const [historyOpen, setHistoryOpen] = useState(true);
-	const [tick, setTick] = useState(0);
 	const reduced = useMotionPreference();
 	const mainRef = useRef<HTMLDivElement>(null);
 	const heroRef = useRef<HTMLDivElement>(null);
@@ -56,6 +58,7 @@ function Workspace({
 		history,
 		byId,
 		initialContactId,
+		onSelectionChange,
 		reduced,
 		scope: mainRef,
 		hero: heroRef,
@@ -85,12 +88,7 @@ function Workspace({
 		[deckContacts],
 	);
 	const attention = pending.some((c) => minutesWaiting(c) >= threshold);
-	const notifications = useCourierNotifications(contacts, threshold, tick);
 	useHeroRecession({ mainRef, heroRef, queueRef, backRef, reduced });
-	useEffect(() => {
-		const timer = setInterval(() => setTick((n) => n + 1), 15000);
-		return () => clearInterval(timer);
-	}, []);
 
 	return (
 		<div
@@ -111,7 +109,6 @@ function Workspace({
 				/>
 			</CourierHeader>
 			{selected && recoveryNotice}
-			{shared && <PushNotifications pair={pair} />}
 			<main id="content" ref={mainRef}>
 				<div id="contact-start" />
 				<AnimatePresence mode="wait" initial={false}>

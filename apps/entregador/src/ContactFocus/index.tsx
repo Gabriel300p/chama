@@ -48,8 +48,8 @@ function ContactFocus({
 			aria-label={`Contato do pedido ${contact.reference}`}
 		>
 			<div className="card-reading">
-				<div className="contact-heading">
-					<div className="store">
+				<div className="contact-heading flex min-w-0 flex-wrap items-center gap-4 max-[374px]:gap-3">
+					<div className="store basis-36 grow">
 						<StoreMark storeId={contact.storeId} store={contact.store} />
 						<div className="store-details">
 							<p className="store-name">{contact.store}</p>
@@ -57,11 +57,13 @@ function ContactFocus({
 						</div>
 					</div>
 					<h1
-						className="order"
+						className="order m-0 min-w-0 max-w-full grow text-right font-(family-name:--font-display) text-2xl font-bold leading-tight tracking-tight wrap-anywhere text-(--brand-cream) tabular-nums"
 						id={active ? "contact-heading" : undefined}
 						tabIndex={-1}
 					>
-						<span>Pedido</span>
+						<span className="mb-1 block text-[10px] font-normal leading-normal tracking-normal text-(--muted)">
+							Pedido
+						</span>
 						{contact.reference}
 					</h1>
 				</div>

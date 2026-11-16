@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { Drawer } from "vaul";
 import { StoreMark } from "../StoreMark";
 import { formatBrasiliaTime } from "../time";
-import type { ArrivalNotice } from "./model";
+import type { CourierNotice } from "./model";
 import { NotificationToast } from "./NotificationToast";
 import type { useCourierNotifications } from "./useCourierNotifications";
 
@@ -33,7 +33,7 @@ export function NotificationCenter({
 		[contacts],
 	);
 	const unread = notifications.unread.length;
-	const select = (notice: ArrivalNotice) => {
+	const select = (notice: CourierNotice) => {
 		if (busy) return;
 		notifications.markRead(notice.id);
 		selection.current = notice.contactId;
@@ -46,7 +46,7 @@ export function NotificationCenter({
 		selection.current = null;
 		onSelect(id);
 	};
-	const row = (notice: ArrivalNotice) => {
+	const row = (notice: CourierNotice) => {
 		const contact = contactsById.get(notice.contactId);
 		if (!contact) return null;
 		return (
@@ -61,15 +61,24 @@ export function NotificationCenter({
 					>
 						<StoreMark storeId={contact.storeId} store={contact.store} />
 						<span className="notice-copy">
-							<strong>{contact.store}</strong>
+							<strong>
+								{notice.kind === "attention"
+									? "Tempo no limite"
+									: contact.store}
+							</strong>
 							<span>
+								{notice.kind === "attention" ? `${contact.store} · ` : ""}
 								Pedido {contact.reference} ·{" "}
-								{contact.contactName || "Contato da loja"}
+								{notice.kind === "attention"
+									? `${notice.minutes} min de espera`
+									: contact.contactName || "Contato da loja"}
 							</span>
 							<small>
-								Solicitado às{" "}
-								<time dateTime={contact.createdAt}>
-									{formatBrasiliaTime(contact.createdAt)}
+								{notice.kind === "attention"
+									? "Limite atingido às "
+									: "Solicitado às "}
+								<time dateTime={notice.createdAt}>
+									{formatBrasiliaTime(notice.createdAt)}
 								</time>
 								{contact.status === "attended"
 									? " · Conversa confirmada"
@@ -103,12 +112,16 @@ export function NotificationCenter({
 				}}
 			>
 				<Drawer.Trigger
-					className="notice-trigger notification-trigger"
+					className="notice-trigger notification-trigger relative grid size-11 shrink-0 place-items-center rounded-full border-0 bg-[#343a37] text-[#7cc9b7]"
 					data-pulsing={notifications.phase === "pulsing"}
 					data-pulse-id={notifications.pulseId}
 					aria-label={`Notificações, ${unread} não lidas`}
 				>
-					<BellIcon size={22} weight="bold" aria-hidden="true" />
+					<BellIcon
+						className="size-5 stroke-none"
+						weight="bold"
+						aria-hidden="true"
+					/>
 					{unread > 0 && (
 						<span id="notice-count" className="notification-count">
 							{unread}
@@ -160,7 +173,7 @@ export function NotificationCenter({
 										{notifications.unread.map(row)}
 									</ul>
 								) : (
-									<p className="notice-empty">Nenhum contato novo por aqui.</p>
+									<p className="notice-empty">Nenhum aviso novo por aqui.</p>
 								)}
 							</section>
 							{notifications.read.length > 0 && (

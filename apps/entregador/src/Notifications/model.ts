@@ -1,6 +1,9 @@
 import type { Contact } from "@chama/domain";
 
-export type ArrivalNotice = {
+export type CourierNotice = {
+	kind: "arrival" | "attention";
+	identity: string;
+	minutes?: number;
 	id: string;
 	contactId: string;
 	createdAt: string;
@@ -22,7 +25,7 @@ export type NotificationState = {
 	initialized: boolean;
 	observed: Record<string, boolean>;
 	limits: Record<string, true>;
-	notices: ArrivalNotice[];
+	notices: CourierNotice[];
 	pending: Signal[];
 	current: ToastBatch | null;
 	phase: "idle" | "entering" | "visible" | "leaving" | "pulsing";
@@ -101,7 +104,7 @@ export function notificationReducer(
 			limits = Object.fromEntries(
 				Object.entries(state.limits).filter(([id]) => retain(id)),
 			);
-		const notices = state.notices.filter((notice) => retain(notice.id)),
+		const notices = state.notices.filter((notice) => retain(notice.identity)),
 			signals: Signal[] = [];
 		const pending = state.pending.filter(validSignal);
 		const current = state.current?.signals.every(validSignal)
@@ -130,7 +133,9 @@ export function notificationReducer(
 			observed[id] = overdue;
 			if (!known && contact.status === "pending") {
 				notices.push({
-					id,
+					id: `${id}:arrival`,
+					identity: id,
+					kind: "arrival",
 					contactId: contact.id,
 					createdAt: contact.createdAt,
 					readAt: null,
@@ -142,16 +147,29 @@ export function notificationReducer(
 						contact,
 						minutes,
 					});
-				// Existing overdue requests don't replay an old threshold crossing.
-				if (overdue) limits[id] = true;
-			} else if (known && overdue && !state.observed[id] && !limits[id]) {
+			}
+			if (overdue && !limits[id]) {
 				limits[id] = true;
-				signals.push({
+				notices.push({
 					id: `${id}:attention`,
+					identity: id,
 					kind: "attention",
-					contact,
 					minutes,
+					contactId: contact.id,
+					createdAt: new Date(
+						Date.parse(contact.createdAt) + action.threshold * 60000,
+					).toISOString(),
+					readAt: null,
 				});
+				changed = true;
+				// Keep overdue notices in the drawer without replaying old toasts on entry.
+				if (known && !state.observed[id])
+					signals.push({
+						id: `${id}:attention`,
+						kind: "attention",
+						contact,
+						minutes,
+					});
 			}
 		}
 		if (!changed && !signals.length) return state;
