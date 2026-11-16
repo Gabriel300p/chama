@@ -34,7 +34,7 @@ function DataPagination({
 			pageSizeOptions={[10, 25, 50]}
 			labels={{
 				items: itemLabel,
-				rowsPerPage: "Registros por página",
+				rowsPerPage: `${itemLabel.charAt(0).toUpperCase()}${itemLabel.slice(1)} por página`,
 				page: (current, pages) => `${current} de ${pages}`,
 				previous: "Página anterior",
 				next: "Próxima página",

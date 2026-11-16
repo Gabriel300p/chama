@@ -10,13 +10,13 @@ A loja usa `ResponsiveCrudDataTable`, `OptimizedTable`, `CrudMobileList`, `CrudP
 
 Consulta, URL, colunas, CSV e regras ficam na loja. Seleção em lote está desabilitada. `ColumnVisibility` e exportação são componentes próprios do Chama. Os nomes antigos permanecem como adaptadores para consumidores existentes. O admin e entregador não foram migrados.
 
-A única dependência nova é cmdk, exigida pelo filtro original; sem serviço novo, custo contratado, credencial ou regra da B-Boss. O projeto compila sem o checkout doador. As alterações da Central em paralelo devem ser preservadas na integração.
+A única dependência nova é cmdk, exigida pelo filtro original; sem serviço novo, custo contratado, credencial ou regra da B-Boss. O projeto compila sem o checkout doador. As alterações da Central até 60f2dfa foram incorporadas. Seus exemplos de busca e toast foram ajustados às APIs portadas; o catálogo descreve agora os componentes reais.
 
 ## Verificação
 
 - Lint, typecheck, testes e builds nos 13 projetos: passaram; 57 testes em 15 arquivos, incluindo 22 testes de UI.
-- Fronteiras: 272 arquivos, sem imports entre apps ou dependências proibidas de UI/domínio.
+- Fronteiras: 297 arquivos, sem imports entre apps ou dependências proibidas de UI/domínio.
 - Solicitante no navegador: 14 grupos passaram; desktop 1440/1024 e móvel 390/320, teclado, filtros pesquisáveis e combinados, expansão, URL/recarga/voltar, ordenação, paginação, colunas, CSV completo/protegido, vazios, validação, duplicidade e ação/pausa dos toasts. Auditorias WCAG 2 A/AA e 2.1 AA sem violações detectadas nos estados exercitados.
 - Pixels inspecionados: tabela desktop, popover aberto, cartões móveis expandidos e toast. Superfícies e campos mantêm o tema Chama; os controles e a estrutura vêm da implementação original. Não equivale a pesquisa/homologação com usuários.
 
-[Relatórios e capturas](../evidence/chama-bboss-components). A verificação de integração e do destino Tailscale é registrada no fechamento desta entrega.
+[Relatórios e capturas](../evidence/chama-bboss-components). Integração em API isolada: oito grupos passaram, incluindo criação/recebimento/confirmação nas duas lojas, métricas, reenvio idempotente, desconexão/reconexão e reinício. A API principal não foi reiniciada. A verificação do destino Tailscale é registrada no fechamento desta entrega.

@@ -220,9 +220,11 @@ try {
 			};
 			await store.route("**/api/contacts", handler);
 			await send();
-			await expect(store.getByRole("alert")).toContainText(
-				"Sem confirmação do serviço",
-			);
+			await expect(
+				store
+					.getByRole("alert")
+					.filter({ hasText: "Sem confirmação do serviço" }),
+			).toContainText("Sem confirmação do serviço");
 			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
 				reference,
 			);
@@ -261,7 +263,11 @@ try {
 				}
 			});
 			await send();
-			await expect(store.getByRole("alert")).toBeVisible({ timeout: 12000 });
+			await expect(
+				store
+					.getByRole("alert")
+					.filter({ hasText: "Sem confirmação do serviço" }),
+			).toBeVisible({ timeout: 12000 });
 			await expect(store.getByText(/Atualização interrompida/)).toBeVisible();
 			await expect(
 				store.getByRole("list", { name: "Solicitações pendentes" }),

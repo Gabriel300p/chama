@@ -72,6 +72,8 @@ const TOAST_CLASSES = [
 	"duration-300",
 	"ease-out",
 	"hover:scale-[1.02]",
+	"motion-reduce:transition-none",
+	"motion-reduce:hover:scale-100",
 	"hover:shadow-2xl",
 	"dark:border-border",
 	"dark:bg-secondary",

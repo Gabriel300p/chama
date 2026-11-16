@@ -393,9 +393,9 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 				await submit("TOAST-1");
 				const toast = page.locator('[data-slot="toast"]');
 				await expect(page.getByLabel("Referência do pedido")).toBeFocused();
+				await toast.hover();
 				await shot("toast-desktop");
 				await audit("toast");
-				await toast.hover();
 				await page.waitForTimeout(5500);
 				await expect(toast).toBeVisible();
 				await page.mouse.move(10, 900);

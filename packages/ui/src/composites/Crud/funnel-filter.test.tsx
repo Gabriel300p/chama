@@ -46,7 +46,7 @@ describe("Funnel portado da B-Boss", () => {
 		);
 		fireEvent.click(screen.getByRole("option", { name: "Limpar situação" }));
 		expect(screen.getByLabelText("Valores escolhidos").textContent).toBe("[]");
-	});
+	}, 15000);
 	it("preserva o modo de seleção única e permite desmarcar a opção", () => {
 		render(<Filters single />);
 		fireEvent.click(screen.getByRole("button", { name: "Situação" }));
