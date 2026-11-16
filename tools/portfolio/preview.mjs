@@ -57,7 +57,7 @@ const server = createServer(async (req, res) => {
 				res.end();
 				return;
 			}
-			const app = ["loja", "entregador", "admin"].find(
+			const app = ["loja", "entregador", "admin", "marca"].find(
 				(app) => path === `/${app}` || path.startsWith(`/${app}/`),
 			);
 			file = resolve(root, app ?? "", "index.html");

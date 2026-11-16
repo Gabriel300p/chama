@@ -54,6 +54,7 @@ async function audit(name) {
 }
 try {
 	for (const theme of ["light", "dark"]) {
+		await page.setViewportSize({ width: 1440, height: 1000 });
 		await page.goto(origin);
 		await expect(page.locator("main h1")).toHaveText("O bairro chama.");
 		const brandLink = page.getByRole("link", {
@@ -202,6 +203,69 @@ try {
 	report.checks.push(
 		"Card keyboard order and visible focus; single demo entry; presentation retains its three screenshots",
 	);
+	if (process.env.CHAMA_VERIFY_BRAND === "true") {
+		for (const width of [1440, 390]) {
+			await page.setViewportSize({ width, height: 1000 });
+			await page.goto(origin);
+			if (width === 390)
+				await page.getByRole("button", { name: "Menu", exact: true }).click();
+			const popupPromise = page.waitForEvent("popup");
+			await page
+				.getByRole("link", { name: "Landing da marca (abre em nova aba)" })
+				.click();
+			const landing = await popupPromise;
+			try {
+				await landing.setViewportSize({ width, height: 1000 });
+				assert.equal(await landing.evaluate(() => innerWidth), width);
+				await expect(landing.locator("h1")).toHaveText("O bairro chama.", {
+					useInnerText: true,
+				});
+				const images = [];
+				for (const image of await landing.locator("img").all()) {
+					if (!(await image.isVisible())) continue;
+					await image.scrollIntoViewIfNeeded();
+					await expect
+						.poll(() =>
+							image.evaluate(
+								(element) => element.complete && element.naturalWidth > 0,
+							),
+						)
+						.toBe(true);
+					images.push(
+						await image.evaluate((element) => ({
+							url: element.currentSrc,
+							width: element.naturalWidth,
+						})),
+					);
+				}
+				await landing.evaluate(async () => {
+					await document.fonts.ready;
+					window.scrollTo(0, 0);
+				});
+				assert.ok(
+					images.length > 10 && images.every((image) => image.width > 0),
+				);
+				assert.equal(
+					await landing.evaluate(
+						() => document.documentElement.scrollWidth <= innerWidth,
+					),
+					true,
+				);
+				await landing.screenshot({ path: `${output}/landing-${width}.png` });
+				report.checks.push({
+					brandNavigation: width,
+					destination: landing.url(),
+					images,
+				});
+			} finally {
+				await landing.close();
+			}
+		}
+		await page.goto(`${origin}/brand`);
+		await expect(
+			page.getByRole("link", { name: "Ver a landing da marca" }),
+		).toBeVisible();
+	}
 	assert.deepEqual(report.errors, []);
 	report.passed = true;
 } finally {

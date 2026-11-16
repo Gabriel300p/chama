@@ -102,3 +102,9 @@ A home usa superfícies neutras, sem contornos decorativos, imagens completas em
 Gabriel escolheu sincronizar as worktrees antes da adoção; usar a interação da B-Boss nos filtros, seleção única por filtro, tabela de consulta completa sem ações em massa e CSV de todos os resultados filtrados/ordenados conforme colunas visíveis. Pausas/atenção e preferências anteriores foram preservadas. A biblioteca é entregue pela frente de componentes; o Admin a consome diretamente.
 
 A captura anterior da consulta orientou shell, tipografia e papéis de cor; a implementação portável da B-Boss orientou popovers pesquisáveis, chips, cabeçalhos ASC/DESC, páginas numeradas e cards expansíveis. Não foi escolhida outra direção estética. Foram revistos os pixels da consulta anterior, da biblioteca já renderizada e das capturas finais de consulta compartilhada, popover e cards. Origem/hashes e evidências estão na [consolidação do Admin](../evidence/admin-consolidation/verification.json).
+
+## Central · revisão dos objetos 3D e acesso à marca · 16/11/2026
+
+Gabriel confirmou a alternativa antes recomendada: sacola e terminal para Loja; prancheta com cartões de status e gráfico para Operação. Essa escolha substitui fachada e monitor na home. A referência do capacete/café foi novamente inspecionada e preserva os materiais foscos, volumes arredondados, luz suave e paleta das novas cenas. Os arquivos v2 usam transparência e mantêm a escala e os cards existentes. Capturas finais do desktop e celular foram inspecionadas nos destinos publicados; a geração ainda não representa aprovação visual das novas imagens por Gabriel.
+
+O h1 da visão geral passa a “O bairro chama.”, vindo da hero aprovada. O menu e o capítulo de identidade oferecem a landing em nova aba; no portfólio público ela é o app React existente em `/marca/`. [Decisão e implementação](../entrega-chama/central-home-3d.md), [imagens, verificações e publicação](../evidence/chama-home-brand-links/README.md).
