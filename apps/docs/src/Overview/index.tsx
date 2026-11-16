@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { DemoLinks } from "../DemoLinks";
-import { ProductShots } from "../ProductShots";
+import { AppCards } from "../AppCards";
 import "./styles.css";
 
 function Overview() {
@@ -29,10 +28,10 @@ function Overview() {
 						</div>
 					</div>
 				</div>
-				<ProductShots />
+				<AppCards />
 				<div className="case-meta">
 					<span>Produto fictício para o desafio da WeFit · Gabriel</span>
-					<span>Capturas reais dos apps · revisão de 16/11/2026</span>
+					<span>Ilustrações 3D · Loja, Entregador e Operação</span>
 				</div>
 			</header>
 			<section className="case-home-section" aria-labelledby="case-cycle-title">
@@ -96,12 +95,15 @@ function Overview() {
 			</section>
 			<section className="case-home-section" aria-labelledby="case-demo-title">
 				<p className="docs-eyebrow">03 / A demonstração</p>
-				<h2 id="case-demo-title">Explore cada perspectiva.</h2>
+				<h2 id="case-demo-title">Veja o fluxo acontecer.</h2>
 				<p>
-					Os três apps usam o mesmo serviço demonstrativo em memória. Os links
-					abrem em novas abas e exigem acesso ao Tailscale.
+					Da solicitação ao retorno confirmado, percorra o mesmo contato nas
+					três experiências. Os apps usam dados fictícios compartilhados em
+					memória e exigem acesso ao Tailscale.
 				</p>
-				<DemoLinks />
+				<Link className="editorial-text-link" to="/apresentacao/solucao">
+					Ver roteiro de demonstração →
+				</Link>
 			</section>
 			<section
 				className="case-home-section"
