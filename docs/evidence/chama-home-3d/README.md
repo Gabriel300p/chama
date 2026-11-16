@@ -28,3 +28,10 @@ Publicação no endereço privado existente da Central, com assets antigos prese
 [Home publicada](live-checks.json): nove auditorias e oito combinações de tema/largura, sem erros de página ou HTTP. [Regressão da apresentação no destino](live-presentation-checks.json): três grupos e três auditorias, incluindo consulta de leitura aos três apps e preferência de tema. Não houve envio, confirmação ou reset de dados operacionais.
 
 Capturas reais: [desktop escuro](live-dark-1440.png) e [celular escuro](live-dark-390.png). A publicação permanece privada e exige Tailscale. A frente está integrada localmente em `feat/chama-v1`; não houve push remoto ou alteração das rotas do Tailscale.
+
+
+## Conferência após a integração paralela final
+
+O build servido mudou após a integração do Admin no checkout compartilhado. O [readback final](final-readback.json) compara a entrada, JS/CSS e os três PNGs com esse build atual, mantendo TLS verificado. A entrada atual foi preservada; apenas 22 assets anteriores ausentes foram restaurados para páginas abertas.
+
+A [matriz final da home](final-checks.json) e a [regressão final da apresentação](final-presentation-checks.json) passaram novamente no destino: nove e três auditorias, respectivamente, sem erros de página/HTTP. Esse é o estado final verificado, posterior à publicação inicial registrada acima.
