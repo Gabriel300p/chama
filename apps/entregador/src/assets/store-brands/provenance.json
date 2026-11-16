@@ -1,0 +1,55 @@
+{
+	"source": "Official restaurant websites, 2026-11-16",
+	"usage": "Hamburguerias de São Paulo como exemplos do mock do Entregador; sem integração com as empresas.",
+	"officialReferences": [
+		"https://www.zdeli.com.br/",
+		"https://www.holyburger.com.br/",
+		"https://www.osnirhamburger.com.br/"
+	],
+	"previousAssets": [
+		{
+			"file": "mcdonalds.svg",
+			"source": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/mcdonalds.svg",
+			"sha256": "35c203615d2d5d61184ea1f4ded91ebbf329a59e7e2d52e0a640f3b8fd8b740a",
+			"bytes": 402,
+			"modification": "none; original paths rendered as a CSS mask"
+		},
+		{
+			"file": "carrefour.svg",
+			"source": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/carrefour.svg",
+			"sha256": "e45ceec22b7f77b85907eca62eae5e06b680d13f280953a77f723a2f7a599313",
+			"bytes": 1068,
+			"modification": "none; original paths rendered as a CSS mask"
+		},
+		{
+			"file": "starbucks.svg",
+			"source": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/starbucks.svg",
+			"sha256": "b12ac9042b77a04d88f28e5be655719dd1e321b0b700ea5a280df4e1ca8c23c8",
+			"bytes": 7708,
+			"modification": "none; original paths rendered as a CSS mask"
+		}
+	],
+	"assets": [
+		{
+			"file": "zdeli.jpg",
+			"source": "https://www.zdeli.com.br/images/Z_DELI_piclesRECOR.jpg",
+			"sha256": "9c362f07b6cd093b9c56f0041f7f2f796f8d52d43af49b16d07720035f920caa",
+			"bytes": 679926,
+			"modification": "none; original asset rendered with object-fit: contain"
+		},
+		{
+			"file": "holy-burger.svg",
+			"source": "https://www.holyburger.com.br/assets/favicon.svg",
+			"sha256": "4e6fa8de24038f6f206ce870c7fe0f84e95b55ea92b9ebfb13b64fff32df0a35",
+			"bytes": 894,
+			"modification": "none; original asset rendered with object-fit: contain"
+		},
+		{
+			"file": "osnir.png",
+			"source": "https://www.osnirhamburger.com.br/assets/logo-osnir-white.png",
+			"sha256": "075a98629ef3a455b200f29854b485424e107cc186fbe0e0c5f955562fa4472a",
+			"bytes": 73486,
+			"modification": "none; original asset rendered with object-fit: contain"
+		}
+	]
+}

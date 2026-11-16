@@ -4,7 +4,7 @@ After=network.target
 
 [Service]
 Type=exec
-WorkingDirectory=/root/workspaces/chama-shared-pwa
+WorkingDirectory=/root/workspaces/chama-courier-public
 Environment=NODE_ENV=production
 Environment=CHAMA_PUBLIC_DEMO=true
 Environment=CHAMA_API_PORT=4331

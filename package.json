@@ -31,7 +31,8 @@
     "test:docs:presentation": "node tools/quality/docs-presentation.mjs",
     "build:portfolio": "node tools/portfolio/build.mjs",
     "test:portfolio:e2e": "node tools/quality/portfolio-browser.mjs",
-    "test:docs:home": "node tools/quality/docs-home-apps.mjs"
+    "test:docs:home": "node tools/quality/docs-home-apps.mjs",
+    "build:front": "node tools/portfolio/build-front.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

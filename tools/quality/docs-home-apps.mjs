@@ -1,9 +1,15 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
 
+const publicFronts = JSON.parse(
+	await readFile(
+		new URL("../../packages/config/public-fronts.json", import.meta.url),
+		"utf8",
+	),
+);
 const origin = process.env.CHAMA_DOCS_ORIGIN ?? "http://127.0.0.1:4423";
 const output =
 	process.env.CHAMA_HOME_OUTPUT ?? "output/playwright/chama-home-3d";
@@ -93,7 +99,7 @@ try {
 		);
 		const expectedBrand =
 			process.env.CHAMA_PUBLIC_DEMO === "true"
-				? "/marca/"
+				? publicFronts.marca
 				: /^(localhost|127\.0\.0\.1)$/.test(new URL(origin).hostname)
 					? `http://${new URL(origin).hostname}:4324`
 					: "https://pure-pandora.tail323ebb.ts.net:18443/";
@@ -227,10 +233,9 @@ try {
 				);
 			const local = /^(localhost|127\.0\.0\.1)$/.test(new URL(origin).hostname);
 			if (process.env.CHAMA_PUBLIC_DEMO === "true") {
-				assert(cards.every((card) => new URL(card.href).origin === origin));
 				assert.deepEqual(
-					cards.map((card) => new URL(card.href).pathname),
-					["/loja/", "/entregador/", "/admin/"],
+					cards.map((card) => new URL(card.href).origin),
+					[publicFronts.loja, publicFronts.entregador, publicFronts.admin],
 				);
 			} else
 				assert.deepEqual(

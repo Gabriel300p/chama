@@ -1,0 +1,13 @@
+{
+  "native": "13 projects: typecheck/lint/test passed; API/notification adaptation checked again; final courier/docs typecheck/test passed and CSS formatter issue corrected with a passing courier lint.",
+  "boundaries": "373 source files passed",
+  "localIntegration": "7 browser groups passed across three independent origins; public SSE soak deferred to deployment",
+  "localCourierReview": "320/360/390/430px; no overflow/collision, Axe audit clear, carousel/history/attention/notification behavior checked",
+  "physicalPhone": false,
+  "newDependency": "lucide-react 0.577.0, already used by the approved imported components; lockfile updated with only this dependency",
+  "userDecisions": [
+    "Use latest courier interface from private 15443",
+    "Separate Vercel addresses",
+    "Use Gabriel and the three restaurant brands in all apps"
+  ]
+}

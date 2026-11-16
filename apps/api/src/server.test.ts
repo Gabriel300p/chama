@@ -28,6 +28,24 @@ const data = {
 	message: "Combinar o acesso à loja.",
 };
 describe("API compartilhada e contrato HTTP", () => {
+	it("compartilha Gabriel e os três restaurantes com criação e confirmação coerentes", async () => {
+		const { client } = await setup();
+		await client.list();
+		await client.reset("examples");
+		const contacts = await client.list();
+		expect(new Set(contacts.map((c) => c.store))).toEqual(
+			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
+		);
+		expect(contacts.every((c) => c.courier === "Gabriel")).toBe(true);
+		const created = await client.create("jardim", data, "third-store");
+		expect(created).toMatchObject({
+			store: "Osnir Hamburger",
+			courier: "Gabriel",
+		});
+		expect((await client.confirm(created.id, created.courierId)).status).toBe(
+			"attended",
+		);
+	});
 	it("compartilha registros entre clientes, valida vínculo e confirma uma única vez", async () => {
 		const { base, client } = await setup();
 		const courier = new HttpContactService(base);

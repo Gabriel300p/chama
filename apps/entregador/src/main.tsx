@@ -11,7 +11,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { ContactRuntimeProvider } from "./app/providers/ContactRuntimeProvider";
 import "@chama/ui/styles.css";
-import "./styles.css";
+import "./courier.css";
 const rootRoute = createRootRoute({ component: Outlet });
 const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,

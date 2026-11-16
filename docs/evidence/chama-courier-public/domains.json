@@ -1,0 +1,26 @@
+{
+  "loja": [
+    {
+      "name": "chama-loja.vercel.app",
+      "verified": true
+    }
+  ],
+  "entregador": [
+    {
+      "name": "chama-entregador.vercel.app",
+      "verified": true
+    }
+  ],
+  "admin": [
+    {
+      "name": "chama-admin.vercel.app",
+      "verified": true
+    }
+  ],
+  "marca": [
+    {
+      "name": "chama-marca-jade.vercel.app",
+      "verified": true
+    }
+  ]
+}

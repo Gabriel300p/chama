@@ -5,6 +5,12 @@ import { expect } from "playwright/test";
 import { chooseFilter } from "./admin-controls.mjs";
 
 const origin = process.env.CHAMA_PORTFOLIO_ORIGIN ?? "http://localhost:51925";
+const urls = {
+	loja: process.env.CHAMA_QA_LOJA_URL ?? `${origin}/loja/`,
+	entregador: process.env.CHAMA_QA_ENTREGADOR_URL ?? `${origin}/entregador/`,
+	admin: process.env.CHAMA_QA_ADMIN_URL ?? `${origin}/admin/`,
+};
+const bypass = JSON.parse(process.env.CHAMA_QA_BYPASS_MAP ?? "{}");
 const output = process.env.CHAMA_QA_OUTPUT ?? "output/playwright/shared-pwa";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({
@@ -25,13 +31,17 @@ const errors = [],
 	insecure = [],
 	results = [];
 for (const context of contexts) {
-	if (process.env.CHAMA_VERCEL_BYPASS)
+	if (process.env.CHAMA_VERCEL_BYPASS || Object.keys(bypass).length)
 		await context.route("**/*", (route) =>
-			new URL(route.request().url()).origin === origin
+			bypass[new URL(route.request().url()).origin] ||
+			(process.env.CHAMA_VERCEL_BYPASS &&
+				new URL(route.request().url()).origin === origin)
 				? route.continue({
 						headers: {
 							...route.request().headers(),
-							"x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS,
+							"x-vercel-protection-bypass":
+								bypass[new URL(route.request().url()).origin] ??
+								process.env.CHAMA_VERCEL_BYPASS,
 						},
 					})
 				: route.continue(),
@@ -66,7 +76,7 @@ const ready = async (page) => {
 	});
 };
 const reset = async (mode) => {
-	await admin.goto(`${origin}/admin/__demo`);
+	await admin.goto(new URL("__demo", urls.admin).href);
 	await ready(admin);
 	await admin
 		.getByRole("button", {
@@ -113,7 +123,7 @@ try {
 		async () => {
 			await Promise.all(
 				[store, courier, admin].map((page, i) =>
-					page.goto(`${origin}/${["loja", "entregador", "admin"][i]}/`),
+					page.goto(urls[["loja", "entregador", "admin"][i]]),
 				),
 			);
 			await Promise.all([store, courier, admin].map(ready));
@@ -137,7 +147,7 @@ try {
 			for (const field of ["id", "scope", "start_url"])
 				assert.equal(
 					new URL(manifest.data[field], manifest.url).pathname,
-					"/entregador/",
+					new URL(urls.entregador).pathname,
 				);
 			assert.equal(manifest.data.display, "standalone");
 			for (const size of [192, 512]) {
@@ -204,28 +214,26 @@ try {
 		"Loja cria, celular recebe e confirmação atualiza o Admin",
 		async () => {
 			await reset("empty");
-			await admin.goto(`${origin}/admin/contatos`);
+			await admin.goto(new URL("contatos", urls.admin).href);
 			await ready(admin);
-			await expect(
-				courier.getByText("Nenhum retorno pendente", { exact: true }),
-			).toBeVisible({ timeout: 10000 });
+			await expect(courier.locator("#empty-heading")).toBeVisible({
+				timeout: 10000,
+			});
 			await fill(ref);
 			const start = Date.now();
 			await send();
-			await expect(courier.getByRole("heading", { level: 1 })).toHaveText(
-				`Pedido ${ref}`,
-				{ timeout: 15000 },
-			);
+			await expect(courier.locator("#contact-heading")).toContainText(ref, {
+				timeout: 15000,
+			});
 			const row = admin.getByRole("row").filter({ hasText: ref });
 			await expect(row).toContainText("Aguardando retorno", { timeout: 15000 });
 			const createMs = Date.now() - start;
-			await courier
-				.getByRole("button", { name: "Já falei com a loja", exact: true })
-				.click();
 			const confirmed = Date.now();
 			await courier
-				.getByRole("button", { name: "Sim, já falei", exact: true })
-				.click();
+				.getByRole("slider", {
+					name: new RegExp(`Confirmar conversa do pedido ${ref}`),
+				})
+				.press("Enter");
 			await expect(row).toContainText("Conversa confirmada", {
 				timeout: 15000,
 			});
@@ -248,9 +256,9 @@ try {
 		async () => {
 			await fill(`${ref}-pause`);
 			const before = await snapshot(store);
-			await admin.goto(`${origin}/admin/configuracoes`);
+			await admin.goto(new URL("configuracoes", urls.admin).href);
 			await admin
-				.getByRole("button", { name: "Pausar Loja da Esquina", exact: true })
+				.getByRole("button", { name: "Pausar Z Deli", exact: true })
 				.click();
 			await admin
 				.getByLabel("Motivo da pausa")
@@ -260,7 +268,7 @@ try {
 				.click();
 			await expect(
 				admin.getByRole("button", {
-					name: "Retomar Loja da Esquina",
+					name: "Retomar Z Deli",
 					exact: true,
 				}),
 			).toBeVisible();
@@ -274,14 +282,14 @@ try {
 			);
 			assert.deepEqual((await snapshot(store)).contacts, before.contacts);
 			await admin
-				.getByRole("button", { name: "Retomar Loja da Esquina", exact: true })
+				.getByRole("button", { name: "Retomar Z Deli", exact: true })
 				.click();
 			await admin
 				.getByRole("button", { name: "Confirmar retomada", exact: true })
 				.click();
 			await expect(
 				admin.getByRole("button", {
-					name: "Pausar Loja da Esquina",
+					name: "Pausar Z Deli",
 					exact: true,
 				}),
 			).toBeVisible();
@@ -302,9 +310,11 @@ try {
 					const response = await route.fetch({
 						headers: {
 							...route.request().headers(),
-							...(process.env.CHAMA_VERCEL_BYPASS
+							...(process.env.CHAMA_VERCEL_BYPASS ||
+							bypass[new URL(urls.loja).origin]
 								? {
 										"x-vercel-protection-bypass":
+											bypass[new URL(urls.loja).origin] ??
 											process.env.CHAMA_VERCEL_BYPASS,
 									}
 								: {}),
@@ -356,9 +366,9 @@ try {
 		await fill(`${ref}-draft`);
 		const old = await snapshot(store);
 		await reset("empty");
-		await expect(
-			courier.getByText("Nenhum retorno pendente", { exact: true }),
-		).toBeVisible({ timeout: 15000 });
+		await expect(courier.locator("#empty-heading")).toBeVisible({
+			timeout: 15000,
+		});
 		await expect(store.getByLabel("Referência do pedido")).toHaveValue(
 			`${ref}-draft`,
 		);
@@ -376,7 +386,7 @@ try {
 		async () => {
 			if (process.env.CHAMA_SSE_SOAK !== "true")
 				return { skipped: "Enable CHAMA_SSE_SOAK=true for the deployed check" };
-			await admin.goto(`${origin}/admin/contatos`);
+			await admin.goto(new URL("contatos", urls.admin).href);
 			await ready(admin);
 			for (let minute = 0; minute < 3; minute++) {
 				for (let quarter = 0; quarter < 4; quarter++)
@@ -414,7 +424,7 @@ try {
 	);
 	await reset("examples");
 	for (const [i, page] of [store, courier, admin].entries()) {
-		await page.goto(`${origin}/${["loja", "entregador", "admin"][i]}/`);
+		await page.goto(urls[["loja", "entregador", "admin"][i]]);
 		await ready(page);
 		await page.screenshot({
 			path: `${output}/${["loja", "entregador", "admin"][i]}.png`,
@@ -430,6 +440,7 @@ try {
 			{
 				observedAt: new Date().toISOString(),
 				origin,
+				urls,
 				build,
 				results,
 				errors,

@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-11-16T14:03:32.138Z",
+  "url": "http://localhost:51931/",
+  "checks": [
+    "Approved dark interface, three restaurant brands, 320/360/390/430px without overflow or header collisions; accessibility audit",
+    "Carousel changes selection; older history loads on demand; confirmed contact exposes Brasília timestamps",
+    "Shared attention setting updates the interface; arrival creates an internal notification; reading selects the order without confirming it"
+  ],
+  "audits": [
+    {
+      "name": "screen",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "physicalPhone": false
+}
