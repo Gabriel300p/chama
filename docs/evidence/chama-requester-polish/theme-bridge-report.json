@@ -1,0 +1,23 @@
+{
+  "origin": "http://localhost:4533",
+  "results": [
+    {
+      "theme": "light",
+      "colors": [
+        "rgb(22, 101, 52)",
+        "rgb(133, 77, 14)",
+        "rgb(29, 78, 216)"
+      ],
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "colors": [
+        "rgb(134, 211, 167)",
+        "rgb(243, 204, 121)",
+        "rgb(165, 200, 232)"
+      ],
+      "passed": true
+    }
+  ]
+}

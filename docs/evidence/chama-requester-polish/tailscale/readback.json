@@ -1,0 +1,38 @@
+{
+  "liveCsv": {
+    "bytes": 9712,
+    "sha256": "9d4c6772beeab3bf7a39e8a73efa99fd090ad2d5ea518d3f53a6ca2f8aa841b0"
+  },
+  "at": "2026-11-16T05:07:23.252Z",
+  "origin": "https://pure-pandora.tail323ebb.ts.net:17443",
+  "sourceRevision": "23d246748807571657e8c5ec7c4782eeaba0de9a",
+  "tlsVerified": true,
+  "indexSha256": "846f867183af4131c921b57291d0942d1e206f3ee531d964f0f9a48480571e11",
+  "assets": [
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/assets/index-RY4doSK6.js",
+      "sha256": "9bfabd165b2c1f3bace9ffe541db8242711994edbf64b47dab570205ca0bd629"
+    },
+    {
+      "path": "/assets/index-Br1OpvJn.css",
+      "sha256": "257978c21d794125b87edb066793de4827b1e26dee22de79899971e0846667cd"
+    }
+  ],
+  "routes": [
+    "/",
+    "/contatos"
+  ],
+  "normalRuntime": "shared API",
+  "apiStatus": 200,
+  "storeContacts": 93,
+  "sessionSameAsBefore": true,
+  "apiSameProcess": true,
+  "apiMainPid": "586309",
+  "rulesDownloadMatchesSource": true,
+  "errors": [],
+  "insecureRequests": []
+}
