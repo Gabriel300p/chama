@@ -19,7 +19,7 @@ function Evidence() {
 						</li>
 					</ul>
 					<a
-						className="editorial-text-link"
+						className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
 						href={report}
 						target="_blank"
 						rel="noreferrer"
@@ -75,7 +75,10 @@ function Evidence() {
 				veem a mesma demonstração. Os registros são fictícios.
 			</p>
 			<DemoLinks />
-			<Link className="editorial-text-link" to="/product/delivery">
+			<Link
+				className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+				to="/product/delivery"
+			>
 				Explorar entrega, evidências e limites →
 			</Link>
 		</>

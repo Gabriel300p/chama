@@ -29,7 +29,7 @@ function ToastControls() {
 				/>
 				Manter aviso até fechar
 			</label>
-			<div className="editorial-actions">
+			<div className="flex flex-wrap items-center gap-3">
 				<Button
 					type="button"
 					onClick={() => {

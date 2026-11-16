@@ -1,0 +1,36 @@
+@import "@chama/ui/styles.css";
+
+/* Central-only theme tokens: approved brand typography and app-action glow.
+   Layout and component states use Tailwind utilities directly in JSX. */
+@theme inline {
+	--color-brand-link: var(--chama-ui-link);
+	--font-weight-brand-lead: 450;
+	--font-weight-brand-heading: 550;
+	--text-case-title: clamp(40px, 4.8vw, 70px);
+	--text-case-title--line-height: 0.99;
+	--text-case-title--letter-spacing: -0.06em;
+	--text-case-title-mobile: clamp(30px, 11vw, 44px);
+	--text-case-title-mobile--line-height: 0.99;
+	--text-case-title-mobile--letter-spacing: -0.06em;
+	--text-case-tagline: clamp(24px, 2.4vw, 32px);
+	--text-case-tagline--line-height: 1.25;
+	--text-case-tagline--letter-spacing: -0.035em;
+	--text-app-title: clamp(23px, 1.9vw, 26px);
+	--text-app-title--line-height: 1.2;
+	--text-app-title--letter-spacing: -0.025em;
+	--text-case-section: clamp(26px, 2.6vw, 34px);
+	--text-case-section--line-height: 1.15;
+	--text-case-section--letter-spacing: -0.03em;
+	--background-image-app-action: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--card) 95%, var(--chama-ui-link)),
+		var(--card)
+	);
+	--shadow-app-action: 0 4px 20px -8px
+		color-mix(in srgb, var(--chama-ui-link) 28%, transparent);
+	--shadow-app-action-active: 0 6px 24px -7px
+		color-mix(in srgb, var(--chama-ui-link) 45%, transparent);
+	--ease-action: cubic-bezier(0.22, 1, 0.36, 1);
+	--breakpoint-reading: 56.25rem;
+	--breakpoint-compact: 40.625rem;
+}

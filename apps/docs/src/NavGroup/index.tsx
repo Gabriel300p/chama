@@ -21,7 +21,7 @@ function NavGroup({
 		<div className="docs-nav-group">
 			<button
 				type="button"
-				className="docs-nav-group-toggle"
+				className="docs-nav-group-toggle transition-colors duration-160 ease-action motion-reduce:transition-none"
 				aria-expanded={open}
 				aria-controls={`nav-${group}`}
 				onClick={() => setOpen(!open)}
@@ -32,6 +32,7 @@ function NavGroup({
 			<div id={`nav-${group}`} hidden={!open}>
 				{Navigation.filter((item) => item.group === group).map((item) => (
 					<Link
+						className="transition-colors duration-160 ease-action motion-reduce:transition-none"
 						key={item.path}
 						to={item.path}
 						aria-current={path === item.path ? "page" : undefined}
@@ -42,7 +43,7 @@ function NavGroup({
 				))}
 				{group === "Marca" && (
 					<a
-						className="docs-nav-brand"
+						className="docs-nav-brand transition-colors duration-160 ease-action motion-reduce:transition-none"
 						href={brandLandingUrl()}
 						target="_blank"
 						rel="noreferrer"

@@ -36,7 +36,10 @@ function Decisions() {
 				Confirmar conversa não significa resolver a entrega. O Admin acompanha,
 				sem confirmar pelo Entregador.
 			</p>
-			<Link className="editorial-text-link" to="/product/decisions">
+			<Link
+				className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+				to="/product/decisions"
+			>
 				Consultar decisões e suas consequências →
 			</Link>
 		</>

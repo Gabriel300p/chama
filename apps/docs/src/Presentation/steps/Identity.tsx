@@ -40,7 +40,10 @@ function Identity() {
 					A Central usa os dois temas. A Loja já tem uma revisão escura própria;
 					Entregador e Admin ainda conservam a identidade anterior.
 				</p>
-				<Link className="editorial-text-link" to="/brand">
+				<Link
+					className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+					to="/brand"
+				>
 					Consultar identidade e aplicações →
 				</Link>
 			</div>

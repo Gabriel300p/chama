@@ -18,9 +18,28 @@
 ## React and styling
 - No any or suppressed TypeScript errors. Use schema-derived types, React Hook Form and Zod.
 - Fetch with React Query. Derive values during render and handle actions in event handlers. Effects are reserved for external systems.
-- Use semantic Tailwind tokens and CVA variants. Keep recipes beside components in styles.ts; avoid global screen selectors and runtime class inspection.
+- Put Tailwind utility classes directly in JSX `className`. Use `cn` for conditional composition and CVA only for reusable components with real variants; variant definitions may live beside that component. Do not create `styles.ts` objects or named strings that merely alias the classes of each element.
+- Prefer semantic theme tokens and Tailwind's spacing, sizing and responsive scales. Use arbitrary values only for a concrete requirement that the existing scale cannot express; do not reproduce a stylesheet as long arbitrary-value utilities.
+- Handwritten CSS is reserved for specific needs such as font registration, theme token definitions or a browser feature without an adequate utility. Keep each exception narrow and explain its purpose. Do not use CSS selectors, `@apply`, inline `style` objects or `!important` as the default way to style layouts and components.
+- Use Tailwind for simple state transitions and Framer Motion for coordinated interaction and route animation. Motion-generated inline transforms are expected; preserve reduced-motion behavior.
+- This agreement applies across the monorepo. Migrate existing code when it is touched for the current task; do not rewrite unrelated apps or concurrent changes.
 - Reuse accessible Radix primitives and Phosphor icons. Preserve focus, error descriptions and reduced motion.
 - Adapt B-Boss patterns; do not copy its product rules, credentials or tooling wholesale.
+
+### Tailwind examples
+
+```tsx
+<section className="grid gap-6 lg:grid-cols-3">
+  <article className="rounded-lg bg-card p-6 text-foreground">
+    <h2 className="font-display text-2xl font-medium">Loja</h2>
+  </article>
+</section>
+<div className={cn("grid gap-6", compact && "gap-4")} />
+```
+
+Keep these utilities at their element. Do not replace them with `styles.section`,
+`styles.card` and `styles.title`. A Button with explicit size and appearance
+variants is an appropriate use of CVA; a page's unrelated elements are not.
 
 ## Verification
 - Test behavior and architectural boundaries. Use Chrome sandboxing under an unprivileged user.
