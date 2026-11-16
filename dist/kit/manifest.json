@@ -1,0 +1,199 @@
+{
+  "version": "2.0.0",
+  "selected_direction": "C — Assinatura",
+  "selection_evidence": "Gabriel aprovou o refinamento C revisão 02: Beleza está bom.",
+  "palette": {
+    "laranja": "#EA580C",
+    "teal": "#134E4A",
+    "salvia": "#A7C4B5",
+    "creme": "#FEF3C7",
+    "slate": "#334155",
+    "navy": "#0F172A",
+    "laranja-luz": "#F5A261"
+  },
+  "logo_font": {
+    "base": "Bricolage Grotesque",
+    "weight": 680,
+    "opsz": 24,
+    "custom_glyphs": "dois a de um andar, somente no letreiro vetorial"
+  },
+  "assets": [
+    {
+      "name": "chama-horizontal-colorido",
+      "kind": "horizontal",
+      "variant": "colorido",
+      "width": 856.178,
+      "height": 256,
+      "png_widths": [
+        800,
+        1600
+      ]
+    },
+    {
+      "name": "chama-vertical-colorido",
+      "kind": "vertical",
+      "variant": "colorido",
+      "width": 420,
+      "height": 430,
+      "png_widths": [
+        420,
+        840
+      ]
+    },
+    {
+      "name": "chama-simbolo-colorido",
+      "kind": "simbolo",
+      "variant": "colorido",
+      "width": 256,
+      "height": 256,
+      "png_widths": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "chama-horizontal-reverso",
+      "kind": "horizontal",
+      "variant": "reverso",
+      "width": 856.178,
+      "height": 256,
+      "png_widths": [
+        800,
+        1600
+      ]
+    },
+    {
+      "name": "chama-vertical-reverso",
+      "kind": "vertical",
+      "variant": "reverso",
+      "width": 420,
+      "height": 430,
+      "png_widths": [
+        420,
+        840
+      ]
+    },
+    {
+      "name": "chama-simbolo-reverso",
+      "kind": "simbolo",
+      "variant": "reverso",
+      "width": 256,
+      "height": 256,
+      "png_widths": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "chama-horizontal-preto",
+      "kind": "horizontal",
+      "variant": "preto",
+      "width": 856.178,
+      "height": 256,
+      "png_widths": [
+        800,
+        1600
+      ]
+    },
+    {
+      "name": "chama-vertical-preto",
+      "kind": "vertical",
+      "variant": "preto",
+      "width": 420,
+      "height": 430,
+      "png_widths": [
+        420,
+        840
+      ]
+    },
+    {
+      "name": "chama-simbolo-preto",
+      "kind": "simbolo",
+      "variant": "preto",
+      "width": 256,
+      "height": 256,
+      "png_widths": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "chama-horizontal-branco",
+      "kind": "horizontal",
+      "variant": "branco",
+      "width": 856.178,
+      "height": 256,
+      "png_widths": [
+        800,
+        1600
+      ]
+    },
+    {
+      "name": "chama-vertical-branco",
+      "kind": "vertical",
+      "variant": "branco",
+      "width": 420,
+      "height": 430,
+      "png_widths": [
+        420,
+        840
+      ]
+    },
+    {
+      "name": "chama-simbolo-branco",
+      "kind": "simbolo",
+      "variant": "branco",
+      "width": 256,
+      "height": 256,
+      "png_widths": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "chama-horizontal-teal",
+      "kind": "horizontal",
+      "variant": "teal",
+      "width": 856.178,
+      "height": 256,
+      "png_widths": [
+        800,
+        1600
+      ]
+    },
+    {
+      "name": "chama-vertical-teal",
+      "kind": "vertical",
+      "variant": "teal",
+      "width": 420,
+      "height": 430,
+      "png_widths": [
+        420,
+        840
+      ]
+    },
+    {
+      "name": "chama-simbolo-teal",
+      "kind": "simbolo",
+      "variant": "teal",
+      "width": 256,
+      "height": 256,
+      "png_widths": [
+        256,
+        512
+      ]
+    }
+  ],
+  "source_sha256": {
+    "logo-c.svg": "195b2c521f175a5b29644552e9fe6c61d8201539fe77d2b04cd59eccb7c8012c",
+    "simbolo-c.svg": "2c28ae0aa8c65bd7a9ca448135f9a02a65455099f9cc3fe3bc95486a7771f192"
+  },
+  "print_profile": {
+    "name": "Artifex CMYK SWOP Profile",
+    "sha256": "8472fa1493a024b800b67dee9424835ec0c41ab79490200ae8ec4a689fd1b9a9",
+    "input": "sRGB",
+    "intent": "Perceptual (0)",
+    "black_monochrome": "0/0/0/100 K",
+    "note": "Conversões de referência. A gráfica deve usar seu perfil de saída para produção; os PDFs não são certificados PDF/X."
+  }
+}
