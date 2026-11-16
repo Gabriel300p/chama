@@ -1,0 +1,39 @@
+{
+  "origin": "https://chama-entregador.vercel.app",
+  "release": {
+    "revision": "956c84fcad3b3c7ba7006ecd9b1cc5f4b2defbfe",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T23:20:07.787Z",
+    "app": "entregador"
+  },
+  "files": [
+    {
+      "path": "/index.html",
+      "sha256": "9779b6724c7257582784150827174e29f8f02aea2b9ad102c95e51dfdb8ae5ef"
+    },
+    {
+      "path": "/release.json",
+      "sha256": "d3e4b848dd0ecf1b6f4c2bf12ce0ac763cba258e7ff455e2a49eb53a986592f1"
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    },
+    {
+      "path": "/assets/index-bL2-iSm9.js",
+      "sha256": "ec556017c2fb224b890b209ebfc005947bda85ec138c564021f37db6ae9de369"
+    },
+    {
+      "path": "/assets/index-BnSO_e1l.css",
+      "sha256": "acd7d6a696a674087b50ad3db8cf068b57110e6138fc1d0f872714d2cd5eb9c5"
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "mode": "public"
+  }
+}

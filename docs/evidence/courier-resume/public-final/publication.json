@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-11-16T23:22:33.413691+00:00",
+  "origin": "https://chama-entregador.vercel.app",
+  "deploymentId": "dpl_5CjR7VfNERX2YCDF1ak4g7CMeiTb",
+  "previousDeploymentId": "dpl_tam1u6k276HeqruzWEMEHfndpqgY",
+  "sourceRevision": "956c84fcad3b3c7ba7006ecd9b1cc5f4b2defbfe",
+  "sourceDirtyAtBuild": false,
+  "integratedConsumerRevision": "9c5df3289994fc0a1453a77eed98c03358cb2df8",
+  "identicalChangedCodeFilesInConsumer": 26,
+  "publicChecks": [
+    "attention notices appear in drawer; reading one keeps arrival independent and never confirms",
+    "every foreground return gates actions until contacts AND settings refresh, retaining selection and read notices",
+    "failed resume blocks old actions and manual retry recovers without mutation replay",
+    "settings failure does not release actions with an old attention threshold",
+    "bfcache restoration revalidates and stale push URL is consumed once",
+    "header is smaller and full 40-character references fit without clipping on mobile and desktop"
+  ],
+  "publicSessionId": "31108aa6-5454-4645-8cb4-f161a1c143c3",
+  "apiRestarted": false,
+  "newPaidServices": false,
+  "physicalSuspensionValidation": "pending on user device",
+  "reference": "../admin-reference.json"
+}

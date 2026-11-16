@@ -7,3 +7,6 @@ Os avisos de tempo voltaram ao drawer com leitura própria. A entrada por push �
 Fundos alinhados à referência do Admin publicado, inspecionada visualmente: #101112, #17191b e #252729. [Origem e contribuição](admin-reference.json). O refinamento está em [capturas e oito casos locais](final-style/report.json). Tipos e lint passaram; os 46 testes de lógica e as fronteiras foram verificados na implementação da retomada. A checagem Axe do drawer voltou a passar após ajustar o contraste do texto de confirmação na nova paleta.
 
 O primeiro deploy e seus seis casos públicos ficam preservados em public-v1. O recibo final identifica a publicação seguinte, feita a partir de fonte limpa. A API existente e os dados públicos não são reiniciados nem alterados pelos testes; as falhas e pedidos longos são controlados nas respostas do navegador de QA. Nenhum serviço pago novo. A reprodução física no celular de Gabriel continua distinta da automação em viewport móvel.
+
+
+Publicação final verificada: [recibo](public-final/publication.json), [seis casos no destino público](public-final/report.json) e [hashes dos arquivos servidos](public-final/readback.json). Origem limpa 956c84f; implementação integrada na frente do Entregador em 9c5df32. A comparação confirmou os mesmos 26 arquivos de código alterados na frente consumidora, preservando sua base de demonstração pendente.
