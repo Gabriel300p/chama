@@ -11,7 +11,7 @@
 
 Projeto desenvolvido para o desafio de Engenharia de Produto da **WeFit**. Três experiências conectadas por uma API em memória, com marca, componentes e documentação no mesmo monorepo.
 
-## Acessar a demonstração
+## Acessar a versão publicada
 
 | Experiência | Link público |
 | --- | --- |
@@ -47,6 +47,8 @@ Capturas das frentes públicas em 16/11/2026. Os registros e indicadores são ex
 
 ## Experimente o fluxo
 
+Os links abaixo mostram a evolução pública. Para avaliar o recorte original da WeFit, com notificações sempre simuladas, use o mock integrado desta branch conforme [Executar localmente](#executar-localmente). A [seção 7 das regras](regras.md#7-recorte-de-avaliação-e-evolução-publicada) explica a diferença.
+
 1. Abra a [Loja](https://chama-loja.vercel.app) e, se já houver uma pendência selecionada, escolha **Nova solicitação**. Informe referência, mensagem e um telefone fictício com DDD; revise e envie.
 2. Abra o [Entregador](https://chama-entregador.vercel.app), localize a referência e confira os dados. Para demonstrar o encerramento, confirme a conversa pela ação explícita do app.
 3. Abra o [Admin](https://chama-admin.vercel.app), encontre o mesmo contato e confira a mudança de status. Os três apps recebem atualizações pelo serviço compartilhado.
@@ -57,7 +59,7 @@ A operação pública é comum a todas as pessoas e dispositivos. Use dados fict
 
 - A referência identifica o assunto; não consulta uma base de pedidos. O entregador já está associado à loja.
 - **Atendido significa conversa confirmada pelo Entregador**, sem comprovar a solução ou conclusão da entrega.
-- O aviso interno é simulado. A versão pública também oferece **Web Push opcional**, sujeito a permissão e compatibilidade. Recebimento com tela bloqueada e validação no iPhone permanecem pendentes.
+- No desafio, o aviso é interno e **sempre simulado**. A publicação acrescentou **Web Push real opcional**, fora do escopo original; ela não representa um ambiente de notificações exclusivamente simuladas. Recebimento com tela bloqueada e validação no iPhone permanecem pendentes.
 - A API guarda dados em memória, sem banco e sem autenticação de produção. Recarregar a página reconsulta os registros; reiniciar o processo pode perdê-los. Não há fila de envios offline.
 - Foram feitas verificações técnicas. Não houve pesquisa com usuários nem medição de benefício operacional.
 

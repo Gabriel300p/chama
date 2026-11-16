@@ -112,16 +112,27 @@ function DecisionsPage() {
 							<p>
 								Prazo e dinâmica da avaliação dependem de alinhamento com o
 								recrutador (L07). A revisão com usuários permanece pendente. O
-								Entregador tem PWA e Web Push opcional publicados. Instalação e
-								permissão no Android foram relatadas por Gabriel; recebimento
-								com tela bloqueada e validação no iPhone permanecem pendentes. O
-								serviço em memória integra os três apps por HTTP e SSE.
+								Entregador tem PWA e Web Push real opcional publicados, como
+								evolução fora do escopo original. O briefing exige notificações
+								sempre simuladas; esse recorte usa o mock integrado do checkout,
+								sem provedor externo. Instalação e permissão no Android foram
+								relatadas por Gabriel; recebimento com tela bloqueada e
+								validação no iPhone permanecem pendentes.
 							</p>
 							<p>
 								Espera de 15 minutos não é SLA validado. Jornadas não são
 								pesquisa de campo. Pausa por loja e tempo de atenção já usam o
 								serviço compartilhado; apoio ao Admin ainda depende de
 								integração.
+							</p>
+							<p>
+								As perguntas para alinhamento sobre vínculo com o entregador,
+								tempo de espera, correção de confirmação e canal fora do app
+								estão no{" "}
+								<Link to="/rules" hash="source">
+									regras.md
+								</Link>
+								.
 							</p>
 							<p>
 								O <Link to="/product/backlog">backlog e evoluções</Link> reúne

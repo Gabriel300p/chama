@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-11-16T23:08:44.262642+00:00",
+  "baseRevision": "b28648ae37d56ead1beed55f9d82cb567ec7a04a",
+  "briefing": "https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view",
+  "scope": "Alinhamento documental ao briefing; nenhuma alteração de runtime, envio externo ou deploy.",
+  "decisions": {
+    "P03": "Texto do vazio conferido em apps/entregador/src/Workspace/index.tsx.",
+    "P04": "Canal interno simulado; implementação, custo de provedor e experiência dos dois lados explicitados.",
+    "productAlignment": "Quatro perguntas registradas na seção 8.",
+    "history": "Resumo das mudanças na seção 9; histórico integral preservado."
+  },
+  "assessmentRuntime": "Mock integrado deste checkout, sem integração de envio externo; não são os cenários locais isolados por app.",
+  "publicRuntime": "Web Push real da evolução pública permanece sem alteração; operação pública não é declarada exclusivamente simulada.",
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "browser": {
+      "checks": [
+        {
+          "route": "/rules",
+          "width": 1440,
+          "rulesAndDownload": true,
+          "axeViolations": 0,
+          "overflow": false
+        },
+        {
+          "route": "/product/decisions",
+          "width": 1440,
+          "rulesAndDownload": false,
+          "axeViolations": 0,
+          "overflow": false
+        },
+        {
+          "route": "README preview",
+          "width": 1440,
+          "colorScheme": "light",
+          "images": 4,
+          "overflow": false
+        },
+        {
+          "route": "README preview",
+          "width": 1440,
+          "colorScheme": "dark",
+          "images": 4,
+          "overflow": false
+        },
+        {
+          "route": "/rules",
+          "width": 390,
+          "rulesAndDownload": true,
+          "axeViolations": 0,
+          "overflow": false
+        },
+        {
+          "route": "/product/decisions",
+          "width": 390,
+          "rulesAndDownload": false,
+          "axeViolations": 0,
+          "overflow": false
+        },
+        {
+          "route": "README preview",
+          "width": 390,
+          "colorScheme": "light",
+          "images": 4,
+          "overflow": false
+        },
+        {
+          "route": "README preview",
+          "width": 390,
+          "colorScheme": "dark",
+          "images": 4,
+          "overflow": false
+        }
+      ],
+      "pageErrors": []
+    }
+  },
+  "sourceSha256": {
+    "regras.md": "24ceff3e0c34bada86dce8073936d9672630caa19a1ff7cc8726f0f647966bf6",
+    "README.md": "afc69f61acc444a495c41a827ba74d4ecd08cf0364c686934ba986a9071216c2",
+    "docs/product/README.md": "07b4071f3c50bf3c08af020dd6703c78883478b5b6b4ddcf1ff4ca5bbcabe4fb",
+    "docs/product/criterios-aceite.md": "3fdd5e916e6d2ec49c53c2330d91dc74d45ae934215a6ad8b7707b19aecced40",
+    "apps/docs/src/DecisionsPage/index.tsx": "26afec6e2c296862ead1e784211b1dc413d156ccb4a4503d3b7438e407a53f50"
+  }
+}

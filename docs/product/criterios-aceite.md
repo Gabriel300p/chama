@@ -6,6 +6,8 @@ Base: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_M
 
 Classificações: **obrigatório** vem do briefing; **dependente de decisão** exige resolver a pendência indicada antes de fechar o resultado. Para registrar execução, incluir data, resultado, evidência e eventual pendência.
 
+**Recorte da avaliação:** o briefing exige notificações sempre simuladas. Para CA03 e CA11, usar o serviço mockado integrado desta branch, sem envio externo. A evolução pública na Vercel tem Web Push real opcional e não comprova esse recorte de aceite. A [seção 7 das regras](../../regras.md#7-recorte-de-avaliação-e-evolução-publicada) registra a distinção; esta revisão documental não desabilita o push público.
+
 **Fechamento atual do Admin (16/11/2026):** [avaliação e cobertura CA01–CA11](https://chama-portfolio.vercel.app/engineering/admin), [evidências desta revisão](https://chama-portfolio.vercel.app/engineering/admin). Publicação na Vercel não comprova submissão ao Classroom, que está fora deste fechamento.
 
 ## 1. Cenários funcionais
@@ -88,6 +90,7 @@ Classificações: **obrigatório** vem do briefing; **dependente de decisão** e
 **Dependente de P03 — RF05.**
 
 - Dada uma sessão sem solicitações para o Entregador, quando ele abre sua visão, então vê o estado vazio definido em P03.
+- Com dados carregados, o estado vazio mostra “Por aqui, tudo em dia.”, “Nenhum contato pendente.” e “Se uma loja chamar, você vê por aqui.”, acompanhados de ilustração.
 - A interface distingue ausência de solicitações de falha de carregamento.
 - Após o Solicitante criar um contato, o estado vazio dá lugar à solicitação recebida na mesma sessão.
 
@@ -98,6 +101,7 @@ Classificações: **obrigatório** vem do briefing; **dependente de decisão** e
 - Dado o canal escolhido, quando uma solicitação é enviada, então seu aviso é demonstrável sem mensagem externa real, credenciais de provedor ou telefone real.
 - O canal e sua justificativa constam de `regras.md`.
 - O fluxo compartilhado funciona durante a sessão; persistência após reinício não é condição de aceite.
+- Não interpretar a recusa de permissão em um navegador como garantia de ausência de envio externo: outros aparelhos podem estar inscritos na operação pública. Verificar o canal simulado na execução do mock indicado acima.
 
 ## 2. Cenários condicionais e cuidados sugeridos
 
