@@ -1,0 +1,60 @@
+{
+  "at": "2026-11-16T18:53:27.624Z",
+  "project": {
+    "name": "chama-entregador",
+    "id": "prj_IbheTh8CPOkwWJVK2dAAyFF7A0KB",
+    "scope": "gabriel300ps-projects"
+  },
+  "environment": "production",
+  "state": "READY",
+  "domain": "https://chama-entregador.vercel.app",
+  "shop": "https://chama-loja.vercel.app",
+  "deploymentId": "dpl_GYZgQqGRvoKh8kKixdSn2TijSKpM",
+  "stagedUrl": "https://chama-entregador-anu5c5zk6-gabriel300ps-projects.vercel.app",
+  "promotion": "promoted",
+  "release": {
+    "revision": "f1d19f532d56baffd230e392a32dd60ef00955e9",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T18:24:47.905Z",
+    "app": "entregador"
+  },
+  "previousDeploymentId": "dpl_FvnXthW3MMRct7StE1RLSE6Htuo1",
+  "apiMigration": {
+    "at": "2026-11-16T18:29:51.573Z",
+    "sourceRevision": "f1d19f532d56baffd230e392a32dd60ef00955e9",
+    "sessionPreserved": true,
+    "revisionPreserved": true,
+    "contactsPreserved": 184,
+    "settingsPreserved": true,
+    "pushEnabled": true,
+    "vapidPrivateKeyExposed": false,
+    "tailscaleHandlersUnchanged": true
+  },
+  "protection": {
+    "cliCreatedTestBypassRevoked": true,
+    "originalSsoAndGitForkProtectionPreserved": true,
+    "at": "2026-11-16T18:34:54.517Z"
+  },
+  "checks": [
+    {
+      "group": "packaging",
+      "checks": 2,
+      "axe": 2,
+      "errors": [],
+      "httpErrors": [],
+      "installability": {
+        "installabilityErrors": []
+      }
+    },
+    {
+      "group": "flow",
+      "checks": 3,
+      "axe": 1,
+      "errors": [],
+      "httpErrors": []
+    }
+  ],
+  "physicalDeviceDeliveryVerified": false,
+  "otherFrontendsDeployed": false,
+  "newPaidService": false
+}

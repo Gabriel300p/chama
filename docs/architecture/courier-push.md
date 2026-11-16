@@ -129,3 +129,12 @@ fluxo e acesso, e `CHAMA_PUSH_QA_OUTPUT` separa os relatórios.
 entrada, histórico e escopo do worker, sem alterar o limite no Admin ou reiniciar
 a API. A mudança da operação invalida também as consultas de push:
 um aviso aberto não deve manter a validade antiga depois de reset.
+
+## Disponibilidade pública para teste
+
+Após autorização de Gabriel para publicar o PWA, o Entregador na Vercel e a API
+pública também receberam este fluxo. A API antiga não tinha as rotas de push;
+a migração validada preservou contatos e configurações. Runtime público em 4331
+com chaves próprias em `public.env`, sem alterar o preview de 4334. O checkout
+`chama-courier-push` é consumidor vivo dos dois processos. [Recibo e teste no
+aparelho](../evidence/courier-push/public-pwa/README.md).

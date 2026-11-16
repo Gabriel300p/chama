@@ -94,3 +94,30 @@ A evidência técnica comprova o comportamento nos cenários executados. Não co
 ## Evidência histórica da publicação anterior
 
 Domínio público conferido sem autenticação: https://chama-portfolio.vercel.app. [Evidência da publicação](../evidence/chama-portfolio/publication.json), [navegador](../evidence/chama-portfolio/public-browser-report.json) e [readback HTTP](../evidence/chama-portfolio/public-readback.json). A unit instalada coincide com a fonte versionada e permanece ativa/habilitada.
+
+## Entregador com Web Push · publicação de 16/11/2026
+
+A revisão pública atual do Entregador substitui a ausência de service worker/push
+registrada acima. A origem independente é `https://chama-entregador.vercel.app/`,
+com worker e manifesto na raiz. A oferta de permissão aparece na entrada, e o
+pedido nativo ocorre no toque. No iPhone, abrir pela tela inicial. O fluxo usa
+os contratos de [courier-push.md](courier-push.md), mantendo a operação pública
+compartilhada e as rotas antigas.
+
+A unit pública mantém porta 4331 e Funnel 10000, com o drop-in
+`ops/push/chama-public-push.conf`: seu consumidor atual passa a ser
+`/root/workspaces/chama-courier-push`. Preservar esse checkout e o anterior.
+`/root/.config/chama-push/public.env` guarda as chaves VAPID e origens autorizadas,
+separadas do preview. `CHAMA_STARTUP_SNAPSHOT` permite um handoff validado e
+consumido uma vez após o listener abrir; não oferece persistência contínua nem
+conserva inscrições de push entre reinícios.
+
+`node tools/portfolio/build-vercel-front.mjs entregador` prepara um artefato limpo
+em `output/vercel/entregador`. A CLI resolve explicitamente o projeto existente,
+constrói sem reinstalar dependências no checkout vivo, faz deploy de produção
+com `--prebuilt --skip-domain` e promove o deployment escolhido. As proteções do
+projeto não são desativadas. A validação pública usa o domínio permanente sem
+bypass, e os grupos `CHAMA_PWA_GROUP=packaging|flow` de
+`tools/quality/public-pwa.mjs`. Não publicar as pastas de ambiente da CLI.
+
+[Publicação, verificações e limites físicos](../evidence/courier-push/public-pwa/README.md).

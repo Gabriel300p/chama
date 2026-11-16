@@ -1,0 +1,87 @@
+{
+  "startedAt": "2026-11-16T18:38:25.205Z",
+  "checks": [
+    "public production serves the reviewed artifact and push configuration without Vercel authentication",
+    "root-scoped PWA manifest, icons, worker and entry permission are valid on the public origin",
+    "Loja submission reaches the courier toast and inbox across public origins without confirming on view"
+  ],
+  "files": [
+    {
+      "path": "/index.html",
+      "sha256": "13a604e1b03e072b395e0537f9579dbfa71fa817ca99705b7301fa1110cd6942"
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    },
+    {
+      "path": "/icons/chama-192.png",
+      "sha256": "612e92c81f83267c0e7baac01eecd524f8c27e3a554cda91fbb4097e9b8d5248"
+    },
+    {
+      "path": "/icons/chama-512.png",
+      "sha256": "a961ce5cfd4502528b7c53d4a62bab7033a403017f05869961f2c506bd7450fd"
+    },
+    {
+      "path": "/assets/index-CPj4NVyr.js",
+      "sha256": "9858c1fbab41deffc50c450fcb54c10eecec4b52adf8ec9af953d88973ff6d50"
+    },
+    {
+      "path": "/assets/index-CfjW2a6I.css",
+      "sha256": "894f2e3fc0dd66e49e2822acecedcaf6472a2ba3395411dc7db47527cd58a5e4"
+    }
+  ],
+  "axe": [
+    {
+      "label": "public entry permission",
+      "violations": []
+    },
+    {
+      "label": "public QR drawer",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "physicalDeviceDeliveryVerified": false,
+  "release": {
+    "revision": "f1d19f532d56baffd230e392a32dd60ef00955e9",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T18:24:47.905Z",
+    "app": "entregador"
+  },
+  "sharedOperation": "8be2acbe-ce65-4b29-b44d-7854ca9fe060",
+  "beforeCount": 184,
+  "worker": {
+    "scope": "https://chama-entregador.vercel.app/",
+    "script": "https://chama-entregador.vercel.app/sw.js",
+    "controller": "https://chama-entregador.vercel.app/sw.js"
+  },
+  "installability": {
+    "installabilityErrors": [
+      {
+        "errorId": "in-incognito",
+        "errorArguments": []
+      }
+    ]
+  },
+  "manifest": {
+    "url": "https://chama-entregador.vercel.app/manifest.webmanifest",
+    "name": "Chama · Entregador",
+    "display": "standalone",
+    "icons": [
+      "192x192",
+      "512x512"
+    ]
+  },
+  "invitationAndBearerProxyVerified": true,
+  "contact": {
+    "id": "CH-230FFFCC",
+    "reference": "QA-PWA-MWJLWTDQ",
+    "statusAfterView": "pending"
+  }
+}

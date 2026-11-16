@@ -1,0 +1,17 @@
+{
+  "staticFilesChecked": 18,
+  "vapidPrivateKeyAbsentFromStaticArtifacts": true,
+  "providers": [
+    {
+      "host": "fcm.googleapis.com",
+      "tlsReachable": true,
+      "status": 404
+    },
+    {
+      "host": "web.push.apple.com",
+      "tlsReachable": true,
+      "status": 405
+    }
+  ],
+  "actualPushDeliveryVerified": false
+}

@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-11-16T18:46:22.775Z",
+  "checks": [
+    "Loja submission reaches the courier toast and inbox across public origins without confirming on view",
+    "explicit confirmation returns to Loja and previous conversation timestamps use Brasilia time",
+    "notification deep link opens the current conversation without adding another confirmation"
+  ],
+  "files": [],
+  "axe": [
+    {
+      "label": "public courier after confirmation",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "physicalDeviceDeliveryVerified": false,
+  "sharedOperation": "8be2acbe-ce65-4b29-b44d-7854ca9fe060",
+  "contact": {
+    "id": "CH-2F08C5B1",
+    "reference": "QA-PWA-MWJM71XA",
+    "statusAfterView": "pending",
+    "statusAfterConfirmation": "attended",
+    "createdAt": "2026-11-16T18:46:33.266Z",
+    "attendedAt": "2026-11-16T18:46:40.002Z"
+  },
+  "finishedAt": "2026-11-16T18:46:46.297Z"
+}

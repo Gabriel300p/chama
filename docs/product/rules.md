@@ -265,3 +265,9 @@ virtualizado; selecionar pelo carrossel não depende da paginação visual. Sem
 pendências, a seção correspondente é omitida. O empty state ganha respiro e só
 anima texto e ilustração juntos, com tratamento de imagem pronta/falha e movimento
 reduzido. [Recorte e verificação](../evidence/courier-push/history-motion/README.md).
+
+Publicação autorizada: Gabriel pediu subir o Entregador na Vercel para testar o
+fluxo completo como PWA. Web Push passa a estar habilitado também na operação
+pública demonstrativa, com adesão explícita do aparelho, sem transformar o
+protótipo em operação de produção. Contatos e configurações existentes foram
+preservados na migração. [Verificação pública e roteiro físico](../evidence/courier-push/public-pwa/README.md).
