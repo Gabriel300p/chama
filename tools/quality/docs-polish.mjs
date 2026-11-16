@@ -91,6 +91,15 @@ try {
 				),
 				false,
 			);
+			const cardImages = page.locator(".app-card img");
+			await expect(cardImages).toHaveCount(3);
+			await expect
+				.poll(() =>
+					cardImages.evaluateAll((items) =>
+						items.every((img) => img.complete && img.naturalWidth > 0),
+					),
+				)
+				.toBe(true);
 			const cards = await page.locator(".app-card").evaluateAll((items) =>
 				items.map((e) => ({
 					radius: getComputedStyle(e).borderRadius,

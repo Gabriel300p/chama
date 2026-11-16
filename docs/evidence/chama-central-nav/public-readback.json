@@ -1,0 +1,223 @@
+{
+  "origin": "https://chama-portfolio.vercel.app",
+  "at": "2026-11-16T22:21:25.355Z",
+  "anonymous": true,
+  "checks": [
+    {
+      "path": "assets/AdminPage-DW7NN3OE.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/BacklogPage-DOsbTyia.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/BrandMotion-C_3va0N4.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/AdminEngineeringPage-DETAC5fp.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/BrandPage-TfVhnibg.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/BacklogDetailPage-IV0UkruW.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/DemoLinks-Ds8Y5k-h.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/ComponentDocPage-H1wXP55Z.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/CourierEngineeringPage-Dgjbj-cn.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/DeliveryPage-CCvyJl_y.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/CourierEvolutionPage-BYNNAJxa.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/DiagramExplorer-C0M2eHY0.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/FeedbackPage-Ca9LgV-J.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/InputPage-9uGYKrOe.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/JourneyPage-BgHRXOtq.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/ExpandedPage-DhUY3uI2.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/LibraryPage-MWN3cg29.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/RequestPage-C4zJlxvM.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/StatusPage-mBwsCE8o.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/ReturnPage-CDeYywkc.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/TechnicalPage-uFu_Kox_.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/TraceabilityPage-D3p_HQnh.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/TechnicalHistory-m2LmCCEH.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/index-BR7-mQkf.css",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/index-BtrP2nCM.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/backlog-highlights-plRcewCP.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "assets/demos-BA-5Gf0e.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "loja/index.html",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "loja/assets/index-B0T3DgA8.css",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "entregador/assets/index-CpLQ2yiA.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "loja/assets/index-D8cfMNIT.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "release.json",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "entregador/index.html",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "entregador/assets/index-3PW9TAPS.css",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "admin/index.html",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "marca/index.html",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "admin/assets/index-DbC39F1X.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "marca/assets/index-zkp9qXKR.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "admin/assets/index-s2-eobsM.css",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "kit/manifest.json",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "marca/assets/index-pLavkYvK.css",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "path": "kit/chama-brand-kit-v2-1-3.zip.sha256",
+      "status": 200,
+      "identical": true
+    }
+  ],
+  "passed": true
+}
