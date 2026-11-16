@@ -58,3 +58,5 @@ A publicação seguinte usa o runtime de `f0586d87f201f426273a4548a0016f36fd7ab3
 A correção posterior do título completo e destaque da landing usa o runtime `0e7f5a2f38ccbff2d4d91410a2ae1adc4235e434`, deployment `dpl_9KMqkMV7CMawQbxx6w7yeWm8Ayyz`, no mesmo domínio. [Registro e verificações](../evidence/chama-home-brand-links/hero-emphasis/README.md).
 
 A revisão tipográfica seguinte usa o runtime de árvore limpa `0e8f59032b299757d28db4cb07ac991aaba37064`, deployment `dpl_6TXdaEJGHjaouYqyzBbppszGce5c`, no mesmo domínio: título em uma linha e pesos/ajustes da hero iguais aos da landing. [Verificação renderizada e publicação](../evidence/chama-home-brand-links/typography/README.md).
+
+A revisão da navegação, hierarquia e ações dos apps usa o runtime de árvore limpa `f4810a0f6994172557dbc335918357bf061ece52`, deployment `dpl_E6ev9jAShEvfFM5UVaiHwdsYaMDd`, no mesmo domínio. [Implementação, capturas e verificações](../evidence/chama-home-navigation/README.md).

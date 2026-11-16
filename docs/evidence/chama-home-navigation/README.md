@@ -1,0 +1,11 @@
+# Home — navegação, ações e hierarquia
+
+Pedido de Gabriel: landing no fim de Marca sem borda/fundo; retirar apresentação da visão geral; aproximar documentação da marca; refinar ações dos apps com glow e textos específicos; rever a hierarquia.
+
+Implementado na [Central pública](https://chama-portfolio.vercel.app/) e no [Tailscale](https://pure-pandora.tail323ebb.ts.net:14443/). A apresentação permanece no menu. Marca e documentação compartilham uma linha a partir de 390px; em 320px as ações se acomodam verticalmente. Cards identificam apps para celular e painel, com nomes claros nas ações, fundo sutil, borda translúcida e halo laranja que aumenta no hover/foco. Título e frase de apoio mantêm a tipografia da landing; introdução, metadados e títulos de seção têm níveis distintos. As ilustrações e destinos são os mesmos.
+
+Referência reinspecionada: captura anterior da home em `docs/evidence/chama-home-brand-links/typography/dark-1440.png`, para preservar identidade, cores e ilustrações. Capturas desta revisão: [desktop escuro](dark-1440.png), [desktop claro](light-1440.png), [celular](dark-390.png), [Marca no desktop](navigation-brand-desktop.png) e [Marca no celular](navigation-brand-mobile.png). A revisão observou alinhamento das ações, diferença entre metadados/títulos/descrições, halo discreto e link final simples. Isso não constitui aprovação visual de Gabriel ou pesquisa de uso.
+
+[Navegador privado](private-browser-report.json) e [público](public-browser-report.json): 1440, 1024, 768, 390 e 320px nos dois temas; onze auditorias Axe sem violações por destino; sem overflow; cards completos; ordem e foco de teclado; reforço do glow; título em uma linha; tipografia comparada com a landing. [Apresentação](presentation-report.json): três grupos de interação e três auditorias passaram após adaptar a entrada ao menu. [Navegação móvel até a landing](navigation-review.json) também passou.
+
+[Publicação](publication.json), [readback público](public-readback.json), [privado](private-readback.json) e [entradas dos outros apps preservadas](other-apps-entries.json). Runtime de revisão limpa. A integração preserva o trabalho paralelo da Central e do Admin; o registro da direção desta home está na continuidade da tarefa, pois o arquivo geral de design está sendo editado por outra frente. Usa cotas existentes, sem novo servidor ou plano pago.

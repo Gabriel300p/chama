@@ -61,6 +61,10 @@ try {
 			"A conversa começa.",
 		);
 		await expect(
+			page.locator("main").getByRole("link", { name: "Apresentar o case" }),
+		).toHaveCount(0);
+		await page.getByRole("button", { name: "Marca", exact: true }).click();
+		await expect(
 			page.getByRole("link", {
 				name: "Ver landing da marca (abre em nova aba)",
 				exact: true,
@@ -72,6 +76,21 @@ try {
 		});
 		await expect(brandLink).toHaveAttribute("target", "_blank");
 		await expect(brandLink).toHaveAttribute("rel", "noreferrer");
+		assert.equal(
+			await brandLink.evaluate(
+				(link) =>
+					link.parentElement.id === "nav-Marca" &&
+					link.parentElement.lastElementChild === link,
+			),
+			true,
+		);
+		assert.deepEqual(
+			await brandLink.evaluate((link) => ({
+				background: getComputedStyle(link).backgroundColor,
+				border: getComputedStyle(link).borderTopWidth,
+			})),
+			{ background: "rgba(0, 0, 0, 0)", border: "0px" },
+		);
 		const expectedBrand =
 			process.env.CHAMA_PUBLIC_DEMO === "true"
 				? "/marca/"
@@ -121,6 +140,30 @@ try {
 				"Entregador",
 				"Operação",
 			]);
+			await expect(
+				page.locator(".app-card-action > span:first-child"),
+			).toHaveText([
+				"Abrir app da loja",
+				"Abrir app do entregador",
+				"Abrir painel de operação",
+			]);
+			await expect(page.locator(".app-card-platform")).toHaveText([
+				"App para celular",
+				"App para celular",
+				"Painel de gestão",
+			]);
+			if (width >= 390) {
+				const positions = await page
+					.locator(".case-hero-actions > a")
+					.evaluateAll((links) =>
+						links.map((link) => link.getBoundingClientRect().y),
+					);
+				assert.equal(positions.length, 2);
+				assert.ok(
+					Math.abs(positions[0] - positions[1]) < 4,
+					"Brand and documentation actions share a row",
+				);
+			}
 			assert.equal(
 				await page.locator("main .demo-links").count(),
 				0,
@@ -203,7 +246,22 @@ try {
 			console.log(`PASS ${theme} ${width}`);
 		}
 	}
+	await page.mouse.move(1, 1);
+	const baseGlow = await page
+		.locator(".app-card-action")
+		.first()
+		.evaluate((element) => getComputedStyle(element).boxShadow);
 	await page.locator(".app-card").first().focus();
+	const focusGlow = await page
+		.locator(".app-card-action")
+		.first()
+		.evaluate((element) => getComputedStyle(element).boxShadow);
+	assert.notEqual(baseGlow, "none");
+	assert.notEqual(
+		baseGlow,
+		focusGlow,
+		"Keyboard focus strengthens the subtle glow",
+	);
 	await page.keyboard.press("Tab");
 	await expect(page.locator(".app-card").nth(1)).toBeFocused();
 	assert.ok(

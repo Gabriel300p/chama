@@ -41,3 +41,11 @@ Gabriel especificou a composição completa: “O bairro” / “chama.” / “
 ### Título em uma linha e fidelidade tipográfica
 
 Gabriel pediu depois “O bairro chama.” em uma linha e os pesos da landing. O h1 usa peso 500, eixo óptico fixo em 24, entreletras −0,06em e entrelinha 0,99; a frase de apoio usa 450, −0,035em e 1,25. A fonte WOFF2 é a mesma nos dois apps (SHA-256 `045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb`), apesar dos aliases CSS diferentes. O tamanho se adapta para manter a linha inteira no celular. O destaque do link continua. O navegador compara os valores computados com a landing e verifica ausência de quebra e overflow até 320px. Evidências: `docs/evidence/chama-home-brand-links/typography`.
+
+### Navegação, ações dos apps e hierarquia
+
+Gabriel pediu a landing como última opção da seção Marca, sem borda ou fundo; retirada de “Apresentar o case” da visão geral; documentação ao lado do botão da marca; ações específicas com glow e revisão da hierarquia. O menu Marca agora termina no link externo simples. A apresentação continua acessível pelo menu, enquanto a abertura reúne apenas marca/documentação em uma linha de ações.
+
+Os cards identificam Loja/Entregador como apps para celular e Operação como painel de gestão. As ações são “Abrir app da loja”, “Abrir app do entregador” e “Abrir painel de operação”, com superfície sutil, borda translúcida, halo laranja discreto e reforço no hover/foco. São links para os destinos existentes no navegador; não indicam instalação nativa. Cada card mantém uma parada de teclado, foco visível e preferência de movimento reduzido.
+
+A hero mantém os pesos/eixo óptico já conferidos com a landing. Introdução e marcadores ficam secundários; títulos dos apps passam a 500 e títulos das seções usam escala menor com eixo óptico fixo. A numeração decorativa dos cards dá lugar à identificação do tipo de experiência. Referência visual reinspecionada: captura anterior da home em `docs/evidence/chama-home-brand-links/typography/dark-1440.png`, para preservar as ilustrações, a paleta e a identidade editorial. Evidências desta rodada em `docs/evidence/chama-home-navigation`. A decisão desta home fica neste registro enquanto o arquivo geral de direção visual recebe alterações de outra frente.
