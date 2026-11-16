@@ -9,14 +9,17 @@
 
 <p align="center">A loja pede retorno. O entregador recebe o contexto e confirma que conversou.<br>A operação acompanha tudo, sem expor o telefone pessoal do entregador à loja.</p>
 
-<p align="center">
-  <a href="https://chama-portfolio.vercel.app">Conhecer o projeto</a> ·
-  <a href="https://chama-loja.vercel.app">Abrir Loja</a> ·
-  <a href="https://chama-entregador.vercel.app">Abrir Entregador</a> ·
-  <a href="https://chama-admin.vercel.app">Abrir Admin</a>
-</p>
-
 Projeto desenvolvido para o desafio de Engenharia de Produto da **WeFit**. Três experiências conectadas por uma API em memória, com marca, componentes e documentação no mesmo monorepo.
+
+## Acessar a demonstração
+
+| Experiência | Link público |
+| --- | --- |
+| Loja | [chama-loja.vercel.app](https://chama-loja.vercel.app) |
+| Entregador | [chama-entregador.vercel.app](https://chama-entregador.vercel.app) |
+| Admin | [chama-admin.vercel.app](https://chama-admin.vercel.app) |
+| Central do projeto | [chama-portfolio.vercel.app](https://chama-portfolio.vercel.app) |
+| Marca | [chama-marca-jade.vercel.app](https://chama-marca-jade.vercel.app) |
 
 ## Três visões do mesmo contato
 
@@ -44,9 +47,9 @@ Capturas das frentes públicas em 16/11/2026. Os registros e indicadores são ex
 
 ## Experimente o fluxo
 
-1. Abra a **Loja** e, se já houver uma pendência selecionada, escolha **Nova solicitação**. Informe referência, mensagem e um telefone fictício com DDD; revise e envie.
-2. Abra o **Entregador**, localize a referência e confira os dados. Para demonstrar o encerramento, confirme a conversa pela ação explícita do app.
-3. Abra o **Admin**, encontre o mesmo contato e confira a mudança de status. Os três apps recebem atualizações pelo serviço compartilhado.
+1. Abra a [Loja](https://chama-loja.vercel.app) e, se já houver uma pendência selecionada, escolha **Nova solicitação**. Informe referência, mensagem e um telefone fictício com DDD; revise e envie.
+2. Abra o [Entregador](https://chama-entregador.vercel.app), localize a referência e confira os dados. Para demonstrar o encerramento, confirme a conversa pela ação explícita do app.
+3. Abra o [Admin](https://chama-admin.vercel.app), encontre o mesmo contato e confira a mudança de status. Os três apps recebem atualizações pelo serviço compartilhado.
 
 A operação pública é comum a todas as pessoas e dispositivos. Use dados fictícios. Limpar ou restaurar exemplos no Admin afeta todos os participantes e exige confirmação.
 
@@ -71,15 +74,7 @@ npm run dev
 
 O comando inicia a API em `127.0.0.1:4330` e os três apps de produto. Cada app encaminha `/api` para esse processo.
 
-| Experiência | Endereço local |
-| --- | --- |
-| Loja | [localhost:4320](http://localhost:4320) |
-| Entregador | [localhost:4321](http://localhost:4321) |
-| Admin | [localhost:4322](http://localhost:4322) |
-| Central | [localhost:4323](http://localhost:4323) |
-| Marca | [localhost:4324](http://localhost:4324) |
-
-Para iniciar também a Central ou a Marca, execute `npm run dev:docs` ou `npm run dev:marca` em outro terminal.
+No desenvolvimento, Loja, Entregador e Admin usam as portas `4320`, `4321` e `4322`. Para iniciar também a Central (`4323`) ou a Marca (`4324`), execute `npm run dev:docs` ou `npm run dev:marca` em outro terminal.
 
 **Local e publicado têm revisões diferentes.** Este checkout ainda não inclui a integração Web Push. Os frontends e a API publicados têm revisões próprias. Executar os comandos acima não reproduz integralmente esses componentes publicados. As [fichas técnicas](https://chama-portfolio.vercel.app/engineering/architecture) e suas [fontes por componente](https://chama-portfolio.vercel.app/engineering/architecture) registram a revisão examinada; os `release.json` das frentes identificam os builds publicados, que podem ser posteriores.
 
