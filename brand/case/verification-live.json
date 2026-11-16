@@ -1,0 +1,53 @@
+{
+  "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
+  "deployment_id": "appgdep_6afa5a3040a88191bb32d1d2657ea5d0",
+  "status": "passed",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 16629
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 15988
+    },
+    {
+      "path": "/components/device-mockup.js",
+      "status": 200,
+      "bytes": 875
+    },
+    {
+      "path": "/assets/photos/encontro-bairro.webp",
+      "status": 200,
+      "bytes": 265940
+    },
+    {
+      "path": "/assets/graphics/camiseta.svg",
+      "status": 200,
+      "bytes": 717112
+    },
+    {
+      "path": "/kit/chama-brand-kit-v2.zip",
+      "status": 200,
+      "bytes": 7864131
+    },
+    {
+      "path": "/estudos/",
+      "status": 200,
+      "bytes": 22231
+    },
+    {
+      "path": "/refino-c/",
+      "status": 200,
+      "bytes": 12451
+    },
+    {
+      "path": "/historico/v1/",
+      "status": 200,
+      "bytes": 29678
+    }
+  ],
+  "zip_sha256": "d75f98ed5c3fe89d1238c12829e45ec3ad7cbb2e033921e400e5aab1ff31b87b"
+}
