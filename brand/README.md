@@ -12,5 +12,6 @@ A direção **B — Ritmo de bairro**, da rodada 03, foi o ponto de partida. Sí
 
 - [Vetores, fonte licenciada e prévias da direção B](ritmo-de-bairro/README.md)
 - [Histórico das propostas que ficaram para trás](ritmo-de-bairro/historico.md)
+- [Briefing inicial](brief.md) e [referências visuais consultadas](../human/brand-references.md)
 
 As rodadas antigas não selecionadas permanecem fora dos commits. A rodada 06 documenta a escolha e `final/` reúne a identidade fechada, as aplicações, os mínimos e as evidências de verificação.
