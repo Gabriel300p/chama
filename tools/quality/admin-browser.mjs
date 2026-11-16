@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
@@ -234,6 +234,100 @@ async function verifyAdmin({ page, origin, output }) {
 					.locator("#admin-scroll")
 					.evaluate((element) => element.scrollTop);
 				assert.equal(after, before);
+			},
+		);
+		await check(
+			"CSV e filtros pesquisáveis: teclado, chips e consulta completa",
+			async () => {
+				await page.setViewportSize({ width: 1440, height: 1080 });
+				await visit("/contatos?period=all");
+				await page.getByRole("button", { name: /^Loja(?:\s|$)/ }).click();
+				const search = page.getByPlaceholder("Buscar loja…");
+				await search.fill("Nenhuma loja aqui");
+				await expect(
+					page.getByText("Nenhuma opção encontrada", { exact: true }),
+				).toBeVisible();
+				await search.fill("Esquina");
+				await expect(
+					page.getByRole("option", { name: "Loja da Esquina", exact: true }),
+				).toBeVisible();
+				await audit("filter-popover");
+				await capture("filter-popover");
+				await search.press("ArrowDown");
+				await search.press("Enter");
+				await page.keyboard.press("Escape");
+				await expect(page).toHaveURL(/store=esquina/);
+				await page
+					.getByRole("button", {
+						name: "Remover filtro: Loja da Esquina",
+						exact: true,
+					})
+					.click();
+				await expect(page).toHaveURL(/store=all/);
+				const total = Number(
+					(
+						await page.getByText(/^\d+ contatos encontrados$/).innerText()
+					).match(/^\d+/)[0],
+				);
+				assert(total > 25);
+				await page
+					.getByRole("button", { name: "Ir para página 3", exact: true })
+					.click();
+				await expect(page).toHaveURL(/page=3/);
+				const download = page.waitForEvent("download");
+				await page
+					.getByRole("button", { name: "Exportar CSV", exact: true })
+					.click();
+				const file = await download;
+				assert.match(
+					file.suggestedFilename(),
+					/^chama-contatos-\d{4}-\d{2}-\d{2}\.csv$/,
+				);
+				const csv = await readFile(await file.path(), "utf8");
+				assert(csv.startsWith("\uFEFF"));
+				assert.equal(csv.split("\r\n").filter(Boolean).length, total + 1);
+				assert(csv.includes('"Contato da loja"'));
+				assert(csv.includes('"Entregador"'));
+				assert(!csv.includes('"Detalhes"'));
+				await visit("/configuracoes?section=table");
+				await page
+					.getByRole("checkbox", { name: "Loja / contato", exact: true })
+					.uncheck();
+				await page
+					.getByRole("checkbox", { name: "Entregador", exact: true })
+					.uncheck();
+				await page
+					.getByRole("button", { name: "Salvar alterações", exact: true })
+					.click();
+				await expect(
+					page.getByText("Preferências da tabela salvas neste navegador."),
+				).toBeVisible();
+				await visit("/contatos?period=all&status=pending");
+				const nextDownload = page.waitForEvent("download");
+				await page
+					.getByRole("button", { name: "Exportar CSV", exact: true })
+					.click();
+				const hiddenCsv = await readFile(
+					await (await nextDownload).path(),
+					"utf8",
+				);
+				assert.equal(hiddenCsv.split("\r\n").filter(Boolean).length, 4);
+				assert(!hiddenCsv.includes('"Loja"'));
+				assert(!hiddenCsv.includes('"Entregador"'));
+				assert(!hiddenCsv.includes("Rafael Oliveira"));
+				await visit("/configuracoes?section=table");
+				await page
+					.getByRole("checkbox", { name: "Loja / contato", exact: true })
+					.check();
+				await page
+					.getByRole("checkbox", { name: "Entregador", exact: true })
+					.check();
+				await page
+					.getByRole("button", { name: "Salvar alterações", exact: true })
+					.click();
+				await expect(
+					page.getByText("Preferências da tabela salvas neste navegador."),
+				).toBeVisible();
 			},
 		);
 		await check(

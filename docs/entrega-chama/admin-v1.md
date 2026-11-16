@@ -71,3 +71,13 @@ O alvo `admin:settings-e2e` usa o runner do projeto. `CHAMA_SETTINGS_CHECK` sele
 [Abrir Configurações no Tailscale](https://pure-pandora.tail323ebb.ts.net:19443/configuracoes). [Registro de verificação](../evidence/admin-settings/verification.json), [Operação](../evidence/admin-settings/operation-desktop.png), [pausa com motivo](../evidence/admin-settings/pause-dialog.png), [preferências](../evidence/admin-settings/table-settings-desktop.png) e [preferências no celular](../evidence/admin-settings/table-settings-mobile.png).
 
 O resultado permanece no checkout e no preview existente; sem commit ou push nesta evolução. Pausas e tempo de atenção continuam simulados no Admin. Somente as preferências da tabela ficam salvas neste navegador.
+
+## Consolidação e adoção da biblioteca B-Boss
+
+Plano aprovado nesta conversa: sincronizar primeiro, preservar as entregas anteriores do Admin e adotar a biblioteca entregue pela frente `chama-bboss-components`. Esta frente é responsável pela integração/Admin/limpeza; a outra mantém a biblioteca. A base integrada observada inicialmente era `4c66cf470f42ceb7fc3599861dce6d529b71673b`. O trabalho do Admin veio de `chama-requester-architecture`, sobre `18a420b566aaf88aaa2552c0e3e05cb48bd95983`, sem editar sua worktree original. A Central concluída em `7f4512c8c72d1759d394d7f270a6e1e4314052f0` foi conciliada preservando ambas as decisões de design.
+
+Decisões: consulta completa sem seleção em massa; filtros em popover pesquisável com um valor por filtro; preservar parâmetros e preferências; CSV de todos os resultados filtrados e ordenados, conforme colunas visíveis; avisos de conexão e toasts compartilhados. A identidade permanece Chama. Referência visual recuperada e inspecionada: captura anterior `docs/evidence/admin-v1/contatos-desktop.png`, para shell, superfícies, tipografia e conteúdo. A origem de código portado é registrada pela biblioteca, sem dependência de execução do repositório doador.
+
+Conciliação operacional: a entrada normal do Admin passa a usar a API HTTP/SSE existente; cenários explícitos continuam isolados. Pausas e limiar continuam temporários neste Admin. Reinício da sessão compartilhada permanece disponível somente por confirmação em `/__demo`. Exportar não modifica contatos; o CSV exclui ações, IDs técnicos e campos não presentes nas colunas. Confirmações de gravação usam toasts, preservando foco e os erros dos formulários.
+
+A validação desta consolidação, revisão publicada, readback da PR/previews e inventário da limpeza serão acrescentados após os checks finais. Resultados das seções anteriores descrevem suas revisões históricas.

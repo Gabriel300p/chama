@@ -1,6 +1,6 @@
 import { useContacts } from "@chama/data";
 import { dayKey } from "@chama/domain";
-import { downloadCsv, ExportCsv, useToast } from "@chama/ui/composites";
+import { downloadCsv, useToast } from "@chama/ui/composites";
 import { useCallback, useState } from "react";
 import { ContactDialog } from "../../../shared/components/ContactDialog";
 import { PageHeader } from "../../../shared/components/PageHeader";
@@ -46,23 +46,19 @@ function ContactsPage() {
 						clear={clear}
 						active={active}
 					/>
-					<div className="flex justify-end border-t border-border/50 px-5 py-3 sm:px-6">
-						<ExportCsv
-							disabled={!results.total}
-							onExport={() => {
-								downloadCsv(
-									exportContacts(results.filtered, preferences),
-									`chama-contatos-${dayKey(new Date())}.csv`,
-								);
-								showToast({
-									type: "success",
-									title: "Exportação iniciada",
-									message: `${results.total} contatos na consulta atual.`,
-								});
-							}}
-						/>
-					</div>
 					<ContactResults
+						refreshing={query.isFetching}
+						onExport={() => {
+							downloadCsv(
+								exportContacts(results.filtered, preferences),
+								`chama-contatos-${dayKey(new Date())}.csv`,
+							);
+							showToast({
+								type: "success",
+								title: "Exportação iniciada",
+								message: `${results.total} contatos na consulta atual.`,
+							});
+						}}
 						rows={results.rows}
 						total={results.total}
 						page={results.page}
