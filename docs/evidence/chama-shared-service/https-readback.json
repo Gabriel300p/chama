@@ -1,0 +1,80 @@
+{
+  "observedAt": "2026-11-16T04:37:32.160045+00:00",
+  "sourceRevision": "099d96a0dab0a2662fe87ac3f9d1b4859eacacda",
+  "tlsVerification": true,
+  "dnsResolution": {
+    "source": "Tailscale Self.TailscaleIPs",
+    "address": "100.64.50.73"
+  },
+  "apps": [
+    {
+      "app": "loja",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:17443",
+      "htmlSha256": "d0a3ea48f8cee1735d0d26aa1eb0eafbbf7d9b51889b6eaec9aca446ba3963b2",
+      "matchesBuild": true,
+      "assets": [
+        {
+          "path": "/assets/favicon-Di0KMHha.svg",
+          "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/index-C59RPTcj.css",
+          "sha256": "5d46261942b65a1b4928435e3fe3410acd9b9734a18af79bea63bb3b8ad759a1",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/index-DP70Y1RZ.js",
+          "sha256": "bebae7f0de98518d000d0e6488cef935c289aec81199bbe1f9f7ad322708b664",
+          "matchesBuild": true
+        }
+      ],
+      "sessionId": "88f84003-aa0a-48d4-bc6c-1653c395c86d",
+      "revision": 0,
+      "contacts": 184
+    },
+    {
+      "app": "entregador",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:21443",
+      "htmlSha256": "a4f5c0a19650aee4014031e02c01a5560cbc0cb6a5a1dddfe6dc7e55363f5066",
+      "matchesBuild": true,
+      "assets": [
+        {
+          "path": "/assets/index-BDTPjUkT.js",
+          "sha256": "cdaacaecf95493117c5c7907053208d66be981180f71bdd9cc5b6ae731429a7e",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/index-D0LH-2nU.css",
+          "sha256": "1da21457b84122b5934c8fb978a42ae72f1eb8a169e71b36575642eaffd2cfb9",
+          "matchesBuild": true
+        }
+      ],
+      "sessionId": "88f84003-aa0a-48d4-bc6c-1653c395c86d",
+      "revision": 0,
+      "contacts": 184
+    },
+    {
+      "app": "admin",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:20443",
+      "htmlSha256": "18b60a37115c38c67db752e46f4152be8240089b8be6ae7d76a1fd82168c79fe",
+      "matchesBuild": true,
+      "assets": [
+        {
+          "path": "/assets/index-DQ22qn8h.css",
+          "sha256": "4a416d18ddaf338661e12b73c12271841d8102d32f32502c458a14eac1c017f8",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/index-Sq4FMB_R.js",
+          "sha256": "6f7512409be723d251fc87d3ee2dfc6c75c848d491a779241176debc9ab99949",
+          "matchesBuild": true
+        }
+      ],
+      "sessionId": "88f84003-aa0a-48d4-bc6c-1653c395c86d",
+      "revision": 0,
+      "contacts": 184
+    }
+  ],
+  "sameSnapshotAcrossApps": true
+}

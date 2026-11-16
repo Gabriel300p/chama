@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-11-16T04:37:58.034640+00:00",
+  "beforeSession": "88f84003-aa0a-48d4-bc6c-1653c395c86d",
+  "afterSession": "b06a856c-327e-4fe4-8de3-10e445f5f7ba",
+  "seedCount": 184,
+  "discardedContactAbsent": true,
+  "sameSnapshotAcrossApps": true
+}
