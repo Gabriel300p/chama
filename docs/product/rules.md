@@ -240,3 +240,8 @@ registro. Exemplos iniciais não são reenviados. O preview não é evidência d
 funcionamento físico em Android/iPhone ou de entrega garantida.
 
 [Contrato, configuração e validação](../architecture/courier-push.md).
+
+Revisão de localização: Gabriel pediu remover o botão e o modal de conexão da
+Loja e colocá-los no PWA do Entregador. A ação “QR Code” fica ao lado das
+notificações; o convite usa a origem/basepath do próprio PWA. A geração, validade
+e vinculação ao destinatário continuam com os contratos existentes.

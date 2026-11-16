@@ -67,3 +67,10 @@ A captura privada oculta o campo do convite. A revisão final de React preserva 
 ## Mudança de localização do QR Code
 
 Pedido de Gabriel: remover o botão/modal de conexão da Loja e colocá-lo no PWA do Entregador, junto ao sino. O cabeçalho oferece QR Code com ícone no celular e rótulo em telas maiores; instalação fica no modal. O link usa origem/basepath do PWA. A biblioteca de QR foi movida para as dependências do Entregador; os contratos da API permanecem iguais.
+
+Validação da mudança: [layout no destino privado](qr-relocation/live-layout.json)
+em 320/390/768px, sem sobreposição ou rolagem horizontal; botão/modal ausentes
+na Loja. [Fluxo atualizado](qr-relocation/flow/report.json) cobre geração no
+Entregador e abertura/ativação em outro contexto, com três análises Axe sem
+violações. As capturas do cabeçalho e do modal foram inspecionadas. A publicação
+foi feita por troca do artefato, sem reiniciar a API ou invalidar vínculos ativos.

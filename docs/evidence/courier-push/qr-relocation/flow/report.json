@@ -1,0 +1,22 @@
+{
+  "scope": "Browser → API → in-memory delivery adapter; real Service Worker. Push subscription and provider delivery are controlled, not a physical-device test.",
+  "checks": [
+    "PC courier creates one-use invitation and renders QR + copyable link",
+    "separate phone context opens invitation; activation is explicit and service worker scoped"
+  ],
+  "axe": [
+    {
+      "label": "invitation desktop",
+      "violations": []
+    },
+    {
+      "label": "activation mobile",
+      "violations": []
+    },
+    {
+      "label": "activated mobile",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
