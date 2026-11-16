@@ -1,0 +1,20 @@
+{
+  "api": {
+    "tests": 25,
+    "passed": true
+  },
+  "dependencies": {
+    "projects": [
+      "chama-domain",
+      "chama-mock",
+      "chama-transport"
+    ],
+    "passed": true,
+    "note": "Nx reused six unchanged task results; new mock fixture expectations passed."
+  },
+  "boundaries": {
+    "files": 408,
+    "passed": true
+  },
+  "typecheckAndLintPassed": true
+}
