@@ -12,7 +12,7 @@ import { Navigation } from "./Navigation";
 import { sidebar } from "./styles";
 
 function AdminLayout() {
-	const { connection, service } = useContactRuntime();
+	const { service, connection } = useContactRuntime();
 	const [collapsed, setCollapsed] = useState(false);
 	const path = useRouterState({
 		select: (state) => appPathname(state.location.pathname),
@@ -114,7 +114,7 @@ function AdminLayout() {
 								<div className="flex gap-5">
 									<span>Horários de Brasília</span>
 									<Link className="underline underline-offset-4" to="/__demo">
-										Demonstração
+										Demonstração local
 									</Link>
 								</div>
 							</footer>

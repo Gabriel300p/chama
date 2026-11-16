@@ -1,14 +1,19 @@
 import { useAdminOperationSettings } from "@chama/data";
 import type { Contact } from "@chama/domain";
 import { DEFAULT_ATTENTION_MINUTES } from "@chama/domain";
-import { DataPagination, DataTable } from "@chama/ui/composites";
+import {
+	DataPagination,
+	ExportCsv,
+	ResponsiveCrudDataTable,
+} from "@chama/ui/composites";
 import { Select } from "@chama/ui/primitives";
 import { ChatsCircleIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
 import { useTablePreferences } from "../../../shared/preferences/context";
 import type { ContactSearch } from "../schemas/search";
-import { ContactCard } from "./ContactCard";
 import { contactColumns } from "./columns";
+import { contactMobileCard, contactMobileLabels } from "./mobile-card";
+import { contactTable } from "./styles";
 
 const sorts: { value: ContactSearch["sort"]; label: string }[] = [
 	{ value: "createdAt", label: "Data de criação" },
@@ -25,7 +30,11 @@ function ContactResults({
 	filters,
 	update,
 	open,
+	onExport,
+	refreshing,
 }: {
+	onExport: () => void;
+	refreshing: boolean;
 	rows: Contact[];
 	total: number;
 	page: number;
@@ -43,12 +52,13 @@ function ContactResults({
 	);
 	const sorting = [{ id: filters.sort, desc: filters.direction === "desc" }];
 	return (
-		<>
-			<div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/50 px-5 py-3 sm:px-6">
+		<div className={contactTable({ density: preferences.density })}>
+			<div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/50 py-3">
 				<output className="text-xs text-muted-foreground">
 					{total} {total === 1 ? "contato encontrado" : "contatos encontrados"}
 				</output>
 				<div className="flex flex-wrap gap-2">
+					<ExportCsv disabled={!total} onExport={onExport} />
 					<label className="sr-only" htmlFor="sort-contacts">
 						Ordenar por
 					</label>
@@ -85,10 +95,32 @@ function ContactResults({
 				</div>
 			</div>
 			{total ? (
-				<DataTable
+				<ResponsiveCrudDataTable
 					columns={columns}
-					density={preferences.density}
-					visibility={preferences.columns}
+					enableAnimations={false}
+					isFiltering={refreshing}
+					manualSorting
+					isBulkSelectionEnabled={false}
+					mobileLabels={contactMobileLabels}
+					pagination={{
+						page,
+						limit: filters.pageSize,
+						total,
+						total_pages: Math.max(1, Math.ceil(total / filters.pageSize)),
+					}}
+					onPageChange={(value) => update({ page: value })}
+					onPageSizeChange={(size) =>
+						update({ pageSize: size as ContactSearch["pageSize"] })
+					}
+					pageSizeOptions={[10, 25, 50]}
+					paginationLabels={{
+						items: "contatos",
+						rowsPerPage: "Contatos por página",
+						page: (current, pages) => `${current} de ${pages}`,
+						previous: "Página anterior",
+						next: "Próxima página",
+					}}
+					columnVisibility={preferences.columns}
 					data={rows}
 					caption="Solicitações de contato e situação do retorno"
 					getRowId={(contact) => contact.id}
@@ -97,43 +129,42 @@ function ContactResults({
 						const next =
 							typeof change === "function" ? change(sorting) : change;
 						const first = next[0];
+						if (!first) update({ sort: "createdAt", direction: "desc" });
 						if (first)
 							update({
 								sort: first.id as ContactSearch["sort"],
 								direction: first.desc ? "desc" : "asc",
 							});
 					}}
-					renderMobile={(contact) => (
-						<ContactCard
-							contact={contact}
-							open={open}
-							attentionMinutes={attentionMinutes}
-						/>
-					)}
+					renderMobileCard={(contact) =>
+						contactMobileCard(contact, open, attentionMinutes, preferences)
+					}
 				/>
 			) : (
-				<div className="flex min-h-64 flex-col items-center justify-center px-6 py-10 text-center">
-					<ChatsCircleIcon className="mb-4 size-8 text-muted-foreground" />
-					<h2 className="font-display text-lg font-[550]">
-						Nenhum contato corresponde aos filtros
-					</h2>
-					<p className="mt-2 max-w-sm text-sm text-muted-foreground">
-						Experimente outro período ou limpe os filtros para ampliar a
-						consulta.
-					</p>
-				</div>
+				<>
+					<div className="flex min-h-64 flex-col items-center justify-center px-6 py-10 text-center">
+						<ChatsCircleIcon className="mb-4 size-8 text-muted-foreground" />
+						<h2 className="font-display text-lg font-[550]">
+							Nenhum contato corresponde aos filtros
+						</h2>
+						<p className="mt-2 max-w-sm text-sm text-muted-foreground">
+							Experimente outro período ou limpe os filtros para ampliar a
+							consulta.
+						</p>
+					</div>
+					<DataPagination
+						page={1}
+						pageSize={filters.pageSize}
+						total={0}
+						itemLabel="contatos"
+						onPageChange={(value) => update({ page: value })}
+						onPageSizeChange={(size) =>
+							update({ pageSize: size as ContactSearch["pageSize"] })
+						}
+					/>
+				</>
 			)}
-			<DataPagination
-				itemLabel="contatos"
-				page={page}
-				pageSize={filters.pageSize}
-				total={total}
-				onPageChange={(value) => update({ page: value })}
-				onPageSizeChange={(size) =>
-					update({ pageSize: size as ContactSearch["pageSize"] })
-				}
-			/>
-		</>
+		</div>
 	);
 }
 export { ContactResults };

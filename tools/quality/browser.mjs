@@ -235,16 +235,27 @@ try {
 			fullPage: true,
 		});
 	});
-	await check("Admin: dashboard e consulta de contatos", () =>
-		verifyAdmin({ page, origin: Origins.admin, output: `${OUTPUT}/admin` }),
-	);
-	await check("Admin: configurações operacionais e preferências", () =>
-		verifyAdminSettings({
-			page,
-			origin: Origins.admin,
-			output: `${OUTPUT}/settings`,
-		}),
-	);
+	for (const [verify, folder] of [
+		[verifyAdmin, "admin"],
+		[verifyAdminSettings, "admin-settings"],
+	]) {
+		const adminContext = await browser.newContext({
+			locale: "pt-BR",
+			reducedMotion: "reduce",
+		});
+		try {
+			results.push(
+				...(await verify({
+					page: await adminContext.newPage(),
+					origin: Origins.admin,
+					output: `${OUTPUT}/${folder}`,
+				})),
+			);
+		} finally {
+			await adminContext.close();
+		}
+	}
+
 	await check(
 		"Estados vazios, opção de tentar novamente e dupla independente",
 		async () => {

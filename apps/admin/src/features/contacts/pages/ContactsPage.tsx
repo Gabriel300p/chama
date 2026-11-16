@@ -1,14 +1,20 @@
 import { useContacts } from "@chama/data";
+import { dayKey } from "@chama/domain";
+import { downloadCsv, useToast } from "@chama/ui/composites";
 import { useCallback, useState } from "react";
 import { ContactDialog } from "../../../shared/components/ContactDialog";
 import { PageHeader } from "../../../shared/components/PageHeader";
 import { QueryNotice } from "../../../shared/components/QueryNotice";
+import { useTablePreferences } from "../../../shared/preferences/context";
 import { ContactFilters } from "../components/ContactFilters";
 import { ContactResults } from "../components/ContactResults";
 import { useContactFilters } from "../hooks/useContactFilters";
 import { selectContacts } from "../models/contacts";
+import { exportContacts } from "../models/export";
 
 function ContactsPage() {
+	const { preferences } = useTablePreferences();
+	const { showToast } = useToast();
 	const query = useContacts();
 	const { filters, update, clear, active } = useContactFilters();
 	const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -41,6 +47,18 @@ function ContactsPage() {
 						active={active}
 					/>
 					<ContactResults
+						refreshing={query.isFetching}
+						onExport={() => {
+							downloadCsv(
+								exportContacts(results.filtered, preferences),
+								`chama-contatos-${dayKey(new Date())}.csv`,
+							);
+							showToast({
+								type: "success",
+								title: "Exportação iniciada",
+								message: `${results.total} contatos na consulta atual.`,
+							});
+						}}
 						rows={results.rows}
 						total={results.total}
 						page={results.page}

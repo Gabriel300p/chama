@@ -1,5 +1,5 @@
-export type { AdminSettingsScenario } from "./admin-operation-service";
-export { LocalAdminOperationService } from "./admin-operation-service";
+export type { AdminSettingsScenario } from "@chama/mock";
+export { LocalAdminOperationService } from "@chama/mock";
 export { DemoControls } from "./Controls";
 export { useDemoService } from "./context";
 export {

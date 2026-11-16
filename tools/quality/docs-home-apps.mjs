@@ -144,10 +144,17 @@ try {
 					"All cards remain visible in a vertical sequence",
 				);
 			const local = /^(localhost|127\.0\.0\.1)$/.test(new URL(origin).hostname);
-			assert.deepEqual(
-				cards.map((card) => new URL(card.href).port),
-				local ? ["4320", "4321", "4322"] : ["17443", "21443", "20443"],
-			);
+			if (process.env.CHAMA_PUBLIC_DEMO === "true") {
+				assert(cards.every((card) => new URL(card.href).origin === origin));
+				assert.deepEqual(
+					cards.map((card) => new URL(card.href).pathname),
+					["/loja/", "/entregador/", "/admin/"],
+				);
+			} else
+				assert.deepEqual(
+					cards.map((card) => new URL(card.href).port),
+					local ? ["4320", "4321", "4322"] : ["17443", "21443", "20443"],
+				);
 			await audit(`${theme}-${width}-home`);
 			await page.screenshot({
 				path: `${output}/${theme}-${width}.png`,

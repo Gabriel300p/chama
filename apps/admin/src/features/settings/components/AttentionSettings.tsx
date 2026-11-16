@@ -49,11 +49,6 @@ function AttentionSettings({
 						Não foi possível salvar o tempo de atenção. Tente novamente.
 					</p>
 				)}
-				{forms.attentionSaved && !attention.formState.isDirty && (
-					<output className="mt-4 text-sm text-[var(--status-attended)]">
-						Tempo de atenção atualizado.
-					</output>
-				)}
 				<FormActions
 					dirty={attention.formState.isDirty}
 					busy={mutation.isPending}

@@ -1,4 +1,5 @@
 import { type Contact, minutesWaiting } from "@chama/domain";
+import { TableSort } from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -13,8 +14,14 @@ function contactColumns(
 	return [
 		{
 			id: "reference",
+			enableHiding: false,
 			accessorKey: "reference",
-			header: "Pedido",
+			meta: { label: "Pedido" },
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Pedido">
+					Pedido
+				</TableSort>
+			),
 			cell: ({ row: { original: contact } }) => (
 				<div>
 					<button
@@ -36,7 +43,12 @@ function contactColumns(
 		{
 			id: "store",
 			accessorKey: "store",
-			header: "Loja / contato",
+			meta: { label: "Loja / contato" },
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Loja / contato">
+					Loja / contato
+				</TableSort>
+			),
 			cell: ({ row: { original: contact } }) => (
 				<div>
 					<p className="font-medium">{contact.store}</p>
@@ -49,7 +61,12 @@ function contactColumns(
 		{
 			id: "courier",
 			accessorKey: "courier",
-			header: "Entregador",
+			meta: { label: "Entregador" },
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Entregador">
+					Entregador
+				</TableSort>
+			),
 			cell: ({ row: { original: contact } }) => (
 				<div className="flex items-center gap-2.5">
 					<span
@@ -68,8 +85,14 @@ function contactColumns(
 		},
 		{
 			id: "status",
+			enableHiding: false,
 			accessorKey: "status",
-			header: "Situação",
+			meta: { label: "Situação" },
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Situação">
+					Situação
+				</TableSort>
+			),
 			cell: ({ row }) => (
 				<div className="space-y-2">
 					<ContactStatus status={row.original.status} />
@@ -80,7 +103,12 @@ function contactColumns(
 		{
 			id: "waiting",
 			accessorFn: (contact) => contact.createdAt,
-			header: "Espera",
+			meta: { label: "Espera" },
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Espera">
+					Espera
+				</TableSort>
+			),
 			cell: ({ row }) => (
 				<span className="whitespace-nowrap text-xs tabular-nums text-muted-foreground">
 					{row.original.status === "pending"
@@ -91,6 +119,7 @@ function contactColumns(
 		},
 		{
 			id: "details",
+			meta: { label: "Detalhes" },
 			header: () => <span className="sr-only">Detalhes</span>,
 			enableSorting: false,
 			cell: ({ row }) => (

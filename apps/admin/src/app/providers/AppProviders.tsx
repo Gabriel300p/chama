@@ -1,6 +1,7 @@
 import { AdminOperationProvider, ContactProvider } from "@chama/data";
 import { DemoProvider, LocalAdminOperationService } from "@chama/demo";
 import { HttpContactService } from "@chama/transport";
+import { ToastProvider } from "@chama/ui/composites";
 import { type ReactNode, useState } from "react";
 import { AdminSearchSchema } from "../search";
 import { TablePreferencesProvider } from "./TablePreferencesProvider";
@@ -21,11 +22,13 @@ function AppProviders({ children }: { children: ReactNode }) {
 		};
 	});
 	const content = (
-		<AdminOperationProvider
-			service={runtime.isolated ? runtime.local : runtime.http}
-		>
-			<TablePreferencesProvider>{children}</TablePreferencesProvider>
-		</AdminOperationProvider>
+		<ToastProvider>
+			<AdminOperationProvider
+				service={runtime.isolated ? runtime.local : runtime.http}
+			>
+				<TablePreferencesProvider>{children}</TablePreferencesProvider>
+			</AdminOperationProvider>
+		</ToastProvider>
 	);
 	return runtime.isolated ? (
 		<DemoProvider scenario={runtime.scenario ?? "normal"}>

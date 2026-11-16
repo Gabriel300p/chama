@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
+import { chooseFilter, choosePageSize } from "./admin-controls.mjs";
 
 async function verifyAdmin({ page, origin, output }) {
 	const results = [];
@@ -18,8 +19,7 @@ async function verifyAdmin({ page, origin, output }) {
 	const now = new Date("2026-11-16T15:00:00Z");
 	await page.clock.setFixedTime(now);
 	const visit = async (path = "/") => {
-		const target = new URL(`${origin}${path}`);
-		// This suite exercises deterministic local review scenarios; the portfolio suite verifies HTTP.
+		const target = new URL(path, origin);
 		if (!target.searchParams.has("scenario"))
 			target.searchParams.set("scenario", "normal");
 		await page.goto(target.toString());
@@ -46,7 +46,7 @@ async function verifyAdmin({ page, origin, output }) {
 	};
 	const capture = async (name) => {
 		await page.evaluate(() => document.fonts.ready);
-		await page.screenshot({ path: `${output}/${name}.png`, fullPage: true });
+		await page.screenshot({ path: `${output}/${name}.png`, fullPage: false });
 	};
 	const check = async (name, run) => {
 		if (
@@ -142,9 +142,7 @@ async function verifyAdmin({ page, origin, output }) {
 				await page.reload();
 				await expect(rows()).toHaveCount(10);
 				assert.equal(await rows().first().textContent(), secondPage);
-				await page
-					.getByRole("combobox", { name: "Contatos por página" })
-					.selectOption("25");
+				await choosePageSize(page, 25);
 				await expect(page).toHaveURL(/pageSize=25/);
 				await expect(rows()).toHaveCount(25);
 				await page
@@ -158,15 +156,15 @@ async function verifyAdmin({ page, origin, output }) {
 				await expect(
 					page.getByRole("columnheader", { name: "Pedido", exact: true }),
 				).toHaveAttribute("aria-sort", "descending");
-				await page
-					.getByRole("combobox", { name: "Status", exact: true })
-					.selectOption("pending");
+				await chooseFilter(page, "Status", "Aguardando retorno");
 				await expect(rows()).toHaveCount(3);
 				await page.goBack();
 				await expect(rows()).toHaveCount(25);
 				await page.goForward();
 				await expect(rows()).toHaveCount(3);
-				await page.getByRole("button", { name: "Limpar", exact: true }).click();
+				await page
+					.getByRole("button", { name: "Limpar filtros", exact: true })
+					.click();
 				await expect(rows()).toHaveCount(25);
 				await audit("table-desktop");
 				await capture("table-desktop");
@@ -176,15 +174,9 @@ async function verifyAdmin({ page, origin, output }) {
 			"Filtros combinados e diálogo: dados, foco, scroll e consulta preservados",
 			async () => {
 				await visit("/contatos?period=30d");
-				await page
-					.getByRole("combobox", { name: "Status", exact: true })
-					.selectOption("pending");
-				await page
-					.getByRole("combobox", { name: "Loja", exact: true })
-					.selectOption("esquina");
-				await page
-					.getByRole("combobox", { name: "Entregador", exact: true })
-					.selectOption("rafael");
+				await chooseFilter(page, "Status", "Aguardando retorno");
+				await chooseFilter(page, "Loja", "Loja da Esquina");
+				await chooseFilter(page, "Entregador", "Rafael Oliveira");
 				await page
 					.getByRole("textbox", { name: "Buscar referência" })
 					.fill("1042");
@@ -216,20 +208,16 @@ async function verifyAdmin({ page, origin, output }) {
 				await page.keyboard.press("Escape");
 				await expect(trigger).toBeFocused();
 				assert.equal(page.url(), query);
-				await page
-					.getByRole("combobox", { name: "Entregador", exact: true })
-					.selectOption("luana");
+				await chooseFilter(page, "Entregador", "Luana Santos");
 				await expect(
 					page.getByText("Nenhum contato corresponde aos filtros"),
 				).toBeVisible();
-				await page.getByRole("button", { name: "Limpar", exact: true }).click();
-				await expect(rows()).toHaveCount(10);
-				await expect(
-					page.getByRole("combobox", { name: "Período de criação" }),
-				).toHaveValue("30d");
 				await page
-					.getByRole("combobox", { name: "Contatos por página" })
-					.selectOption("10");
+					.getByRole("button", { name: "Limpar filtros", exact: true })
+					.click();
+				await expect(rows()).toHaveCount(10);
+				assert.equal(new URL(page.url()).searchParams.get("period"), "30d");
+				await choosePageSize(page, 10);
 				await page.getByRole("button", { name: "Próxima página" }).click();
 				await page.locator("#admin-scroll").evaluate((element) => {
 					element.scrollTop = 420;
@@ -246,6 +234,100 @@ async function verifyAdmin({ page, origin, output }) {
 					.locator("#admin-scroll")
 					.evaluate((element) => element.scrollTop);
 				assert.equal(after, before);
+			},
+		);
+		await check(
+			"CSV e filtros pesquisáveis: teclado, chips e consulta completa",
+			async () => {
+				await page.setViewportSize({ width: 1440, height: 1080 });
+				await visit("/contatos?period=all");
+				await page.getByRole("button", { name: "Loja", exact: true }).click();
+				const search = page.getByPlaceholder("Buscar loja…");
+				await search.fill("Nenhuma loja aqui");
+				await expect(
+					page.getByText("Nenhuma opção encontrada", { exact: true }),
+				).toBeVisible();
+				await search.fill("Esquina");
+				await expect(
+					page.getByRole("option", { name: "Loja da Esquina", exact: true }),
+				).toBeVisible();
+				await audit("filter-popover");
+				await capture("filter-popover");
+				await search.press("ArrowDown");
+				await search.press("Enter");
+				await page.keyboard.press("Escape");
+				await expect(page).toHaveURL(/store=esquina/);
+				await page
+					.getByRole("button", {
+						name: "Remover filtro: Loja da Esquina",
+						exact: true,
+					})
+					.click();
+				await expect(page).toHaveURL(/store=all/);
+				const total = Number(
+					(
+						await page.getByText(/^\d+ contatos encontrados$/).innerText()
+					).match(/^\d+/)[0],
+				);
+				assert(total > 25);
+				await page
+					.getByRole("button", { name: "Ir para página 3", exact: true })
+					.click();
+				await expect(page).toHaveURL(/page=3/);
+				const download = page.waitForEvent("download");
+				await page
+					.getByRole("button", { name: "Exportar CSV", exact: true })
+					.click();
+				const file = await download;
+				assert.match(
+					file.suggestedFilename(),
+					/^chama-contatos-\d{4}-\d{2}-\d{2}\.csv$/,
+				);
+				const csv = await readFile(await file.path(), "utf8");
+				assert(csv.startsWith("\uFEFF"));
+				assert.equal(csv.split("\r\n").filter(Boolean).length, total + 1);
+				assert(csv.includes('"Contato da loja"'));
+				assert(csv.includes('"Entregador"'));
+				assert(!csv.includes('"Detalhes"'));
+				await visit("/configuracoes?section=table");
+				await page
+					.getByRole("checkbox", { name: "Loja / contato", exact: true })
+					.uncheck();
+				await page
+					.getByRole("checkbox", { name: "Entregador", exact: true })
+					.uncheck();
+				await page
+					.getByRole("button", { name: "Salvar alterações", exact: true })
+					.click();
+				await expect(
+					page.getByText("Preferências da tabela salvas neste navegador."),
+				).toBeVisible();
+				await visit("/contatos?period=all&status=pending");
+				const nextDownload = page.waitForEvent("download");
+				await page
+					.getByRole("button", { name: "Exportar CSV", exact: true })
+					.click();
+				const hiddenCsv = await readFile(
+					await (await nextDownload).path(),
+					"utf8",
+				);
+				assert.equal(hiddenCsv.split("\r\n").filter(Boolean).length, 4);
+				assert(!hiddenCsv.includes('"Loja"'));
+				assert(!hiddenCsv.includes('"Entregador"'));
+				assert(!hiddenCsv.includes("Rafael Oliveira"));
+				await visit("/configuracoes?section=table");
+				await page
+					.getByRole("checkbox", { name: "Loja / contato", exact: true })
+					.check();
+				await page
+					.getByRole("checkbox", { name: "Entregador", exact: true })
+					.check();
+				await page
+					.getByRole("button", { name: "Salvar alterações", exact: true })
+					.click();
+				await expect(
+					page.getByText("Preferências da tabela salvas neste navegador."),
+				).toBeVisible();
 			},
 		);
 		await check(
@@ -367,6 +449,10 @@ if (
 	const browser = await chromium.launch({
 		executablePath: process.env.CHAMA_CHROME ?? "/usr/bin/google-chrome",
 		chromiumSandbox: true,
+		downloadsPath: process.env.CHAMA_DOWNLOADS_DIR,
+		args: process.env.CHAMA_BROWSER_HOST_RESOLVER
+			? [`--host-resolver-rules=${process.env.CHAMA_BROWSER_HOST_RESOLVER}`]
+			: [],
 	});
 	const context = await browser.newContext({
 		locale: "pt-BR",

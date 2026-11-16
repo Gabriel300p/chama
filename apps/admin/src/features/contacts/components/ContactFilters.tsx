@@ -1,135 +1,145 @@
 import { Participants } from "@chama/domain";
-import { Button, Input, Select } from "@chama/ui/primitives";
-import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
-import type { ContactSearch } from "../schemas/search";
+import {
+	CrudTableFilters,
+	FunnelFilter,
+	TextFilter,
+} from "@chama/ui/composites";
+import {
+	CalendarIcon,
+	CheckCircleIcon,
+	StorefrontIcon,
+	UserIcon,
+} from "@phosphor-icons/react";
+import { type ContactSearch, ContactSearchSchema } from "../schemas/search";
 
 function ContactFilters({
 	filters,
 	update,
 	clear,
-	active,
 }: {
 	filters: ContactSearch;
 	update: (patch: Partial<ContactSearch>) => void;
 	clear: () => void;
 	active: boolean;
 }) {
+	const chips = [
+		...(filters.search.trim()
+			? [
+					{
+						id: "search",
+						label: `Busca: ${filters.search.trim()}`,
+						onRemove: () => update({ search: "" }),
+					},
+				]
+			: []),
+		...(filters.status !== "all"
+			? [
+					{
+						id: "status",
+						label:
+							filters.status === "pending"
+								? "Aguardando retorno"
+								: "Conversa confirmada",
+						onRemove: () => update({ status: "all" }),
+					},
+				]
+			: []),
+		...(filters.store !== "all"
+			? [
+					{
+						id: "store",
+						label:
+							Participants.find((p) => p.id === filters.store)?.store ??
+							filters.store,
+						onRemove: () => update({ store: "all" }),
+					},
+				]
+			: []),
+		...(filters.courier !== "all"
+			? [
+					{
+						id: "courier",
+						label:
+							Participants.find((p) => p.courierId === filters.courier)
+								?.courier ?? filters.courier,
+						onRemove: () => update({ courier: "all" }),
+					},
+				]
+			: []),
+	].map((chip) => ({ ...chip, removeLabel: `Remover filtro: ${chip.label}` }));
+	const controls = [
+		{
+			key: "status",
+			title: "Status",
+			icon: CheckCircleIcon,
+			options: [
+				{ value: "pending", label: "Aguardando retorno" },
+				{ value: "attended", label: "Conversa confirmada" },
+			],
+		},
+		{
+			key: "store",
+			title: "Loja",
+			icon: StorefrontIcon,
+			options: Participants.map((p) => ({ value: p.id, label: p.store })),
+		},
+		{
+			key: "courier",
+			title: "Entregador",
+			icon: UserIcon,
+			options: Participants.map((p) => ({
+				value: p.courierId,
+				label: p.courier,
+			})),
+		},
+		{
+			key: "period",
+			title: "Período de criação",
+			icon: CalendarIcon,
+			options: [
+				{ value: "today", label: "Hoje" },
+				{ value: "7d", label: "7 dias" },
+				{ value: "30d", label: "30 dias" },
+			],
+		},
+	] as const;
 	return (
-		<div className="space-y-4 p-5 sm:p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<div className="w-full sm:max-w-sm">
-					<label htmlFor="contact-search" className="sr-only">
-						Buscar referência
-					</label>
-					<Input
-						id="contact-search"
-						variant="filled"
-						className="pl-11 text-sm"
-						placeholder="Buscar referência do pedido"
-						leftIcon={
-							<MagnifyingGlassIcon className="size-4 text-muted-foreground" />
-						}
+		<div className="p-5 sm:p-6">
+			<CrudTableFilters
+				chips={chips}
+				hasActiveFilters={chips.length > 0}
+				onReset={clear}
+				resetLabel="Limpar filtros"
+				search={
+					<TextFilter
 						value={filters.search}
-						onChange={(event) => update({ search: event.target.value })}
+						onChange={(search) => update({ search })}
+						placeholder="Buscar referência do pedido"
+						aria-label="Buscar referência"
+						clearLabel="Limpar busca"
+						className="w-full sm:w-80"
 					/>
-				</div>
-				<div className="flex items-center gap-3">
-					<span className="text-xs text-muted-foreground">
-						Filtre para encontrar um contato
-					</span>
-					{active && (
-						<Button
-							className="min-h-12 text-xs"
-							variant="ghost"
-							onClick={clear}
-						>
-							<XIcon />
-							Limpar
-						</Button>
-					)}
-				</div>
-			</div>
-			<div className="grid gap-3 min-[360px]:grid-cols-2 xl:grid-cols-4">
-				<label
-					htmlFor="filter-status"
-					className="space-y-2 text-xs text-muted-foreground"
-				>
-					<span>Status</span>
-					<Select
-						id="filter-status"
-						aria-label="Status"
-						className="text-sm"
-						value={filters.status}
-						onChange={(event) =>
-							update({ status: event.target.value as ContactSearch["status"] })
-						}
-					>
-						<option value="all">Todos</option>
-						<option value="pending">Aguardando retorno</option>
-						<option value="attended">Conversa confirmada</option>
-					</Select>
-				</label>
-				<label
-					htmlFor="filter-store"
-					className="space-y-2 text-xs text-muted-foreground"
-				>
-					<span>Loja</span>
-					<Select
-						id="filter-store"
-						aria-label="Loja"
-						className="text-sm"
-						value={filters.store}
-						onChange={(event) => update({ store: event.target.value })}
-					>
-						<option value="all">Todas</option>
-						{Participants.map((pair) => (
-							<option key={pair.id} value={pair.id}>
-								{pair.store}
-							</option>
-						))}
-					</Select>
-				</label>
-				<label
-					htmlFor="filter-courier"
-					className="space-y-2 text-xs text-muted-foreground"
-				>
-					<span>Entregador</span>
-					<Select
-						id="filter-courier"
-						aria-label="Entregador"
-						className="text-sm"
-						value={filters.courier}
-						onChange={(event) => update({ courier: event.target.value })}
-					>
-						<option value="all">Todos</option>
-						{Participants.map((pair) => (
-							<option key={pair.courierId} value={pair.courierId}>
-								{pair.courier}
-							</option>
-						))}
-					</Select>
-				</label>
-				<label
-					htmlFor="filter-period"
-					className="space-y-2 text-xs text-muted-foreground"
-				>
-					<span>Período de criação</span>
-					<Select
-						id="filter-period"
-						aria-label="Período de criação"
-						className="text-sm"
-						value={filters.period}
-						onChange={(event) =>
-							update({ period: event.target.value as ContactSearch["period"] })
-						}
-					>
-						<option value="today">Hoje</option>
-						<option value="7d">7 dias</option>
-						<option value="30d">30 dias</option>
-						<option value="all">Todos</option>
-					</Select>
-				</label>
-			</div>
+				}
+			>
+				{controls.map(({ key, title, icon: Icon, options }) => (
+					<FunnelFilter
+						key={key}
+						title={title}
+						icon={<Icon aria-hidden="true" />}
+						options={[...options]}
+						value={filters[key] === "all" ? [] : [filters[key]]}
+						selectionMode="single"
+						onChange={(values) => {
+							const value = typeof values[0] === "string" ? values[0] : "all";
+							update({ [key]: ContactSearchSchema.shape[key].parse(value) });
+						}}
+						placeholder={`Buscar ${title.toLocaleLowerCase("pt-BR")}…`}
+						emptyLabel="Nenhuma opção encontrada"
+						clearLabel={`Limpar ${title.toLocaleLowerCase("pt-BR")}`}
+						selectedCountLabel={(count) => `${count} selecionados`}
+					/>
+				))}
+			</CrudTableFilters>
 		</div>
 	);
 }

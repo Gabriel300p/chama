@@ -1,4 +1,5 @@
 import { useSetAttentionMinutes } from "@chama/data";
+import { useToast } from "@chama/ui/composites";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -10,6 +11,7 @@ import {
 import { type AttentionForm, attentionFormSchema } from "../schemas/forms";
 
 function useSettingsForms(initialMinutes: number) {
+	const { showToast } = useToast();
 	const { preferences, save } = useTablePreferences();
 	const attention = useForm<AttentionForm>({
 		resolver: zodResolver(attentionFormSchema),
@@ -21,25 +23,24 @@ function useSettingsForms(initialMinutes: number) {
 		defaultValues: preferences,
 	});
 	const mutation = useSetAttentionMinutes();
-	const [attentionSaved, setAttentionSaved] = useState(false);
-	const [tableSaved, setTableSaved] = useState(false);
 	const [tableError, setTableError] = useState<string | null>(null);
 	const submitAttention = attention.handleSubmit((data) => {
-		setAttentionSaved(false);
 		mutation.mutate(data.attentionMinutes, {
 			onSuccess: (minutes) => {
 				attention.reset({ attentionMinutes: minutes });
-				setAttentionSaved(true);
+				showToast({ type: "success", title: "Tempo de atenção atualizado." });
 			},
 		});
 	});
 	const submitTable = table.handleSubmit((data) => {
-		setTableSaved(false);
 		setTableError(null);
 		try {
 			save(data);
 			table.reset(data);
-			setTableSaved(true);
+			showToast({
+				type: "success",
+				title: "Preferências da tabela salvas neste navegador.",
+			});
 		} catch {
 			setTableError(
 				"Não foi possível salvar neste navegador. Suas alterações continuam no formulário.",
@@ -50,20 +51,16 @@ function useSettingsForms(initialMinutes: number) {
 		attention,
 		table,
 		mutation,
-		attentionSaved,
-		tableSaved,
 		tableError,
 		submitAttention,
 		submitTable,
 		discardAttention: () => {
 			attention.reset();
 			mutation.reset();
-			setAttentionSaved(false);
 		},
 		discardTable: () => {
 			table.reset(preferences);
 			setTableError(null);
-			setTableSaved(false);
 		},
 		dirty: attention.formState.isDirty || table.formState.isDirty,
 	};

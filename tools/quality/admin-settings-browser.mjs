@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
+import { chooseFilter } from "./admin-controls.mjs";
 
 async function verifyAdminSettings({ page, origin, output }) {
 	const results = [],
@@ -13,10 +14,9 @@ async function verifyAdminSettings({ page, origin, output }) {
 	await page.clock.setFixedTime(new Date("2026-11-16T15:00:00Z"));
 	await page.setViewportSize({ width: 1440, height: 1080 });
 	const visit = async (path = "/configuracoes") => {
-		const target = new URL(`${origin}${path}`);
-		// This suite exercises deterministic local review scenarios; the portfolio suite verifies HTTP.
-		if (!target.searchParams.has("settingsScenario"))
-			target.searchParams.set("settingsScenario", "normal");
+		const target = new URL(path, origin);
+		if (!target.searchParams.has("scenario"))
+			target.searchParams.set("scenario", "normal");
 		await page.goto(target.toString());
 		await expect(page.getByRole("main")).toBeVisible({ timeout: 15000 });
 		await expect(page.getByText("Carregando configurações…")).toHaveCount(0);
@@ -185,8 +185,9 @@ async function verifyAdminSettings({ page, origin, output }) {
 				await page.getByRole("button", { name: "Continuar editando" }).click();
 				await expect(input).toHaveValue("30");
 				await save("Operação").click();
+				await expect(save("Operação")).toBeDisabled();
 				await expect(
-					page.getByText("Tempo de atenção atualizado."),
+					page.getByText("Tempo de atenção atualizado.").last(),
 				).toBeVisible();
 				await page.getByRole("tab", { name: "Tabela", exact: true }).click();
 				await panel("Tabela")
@@ -207,8 +208,9 @@ async function verifyAdminSettings({ page, origin, output }) {
 					.click();
 				await input.fill("10");
 				await save("Operação").click();
+				await expect(save("Operação")).toBeDisabled();
 				await expect(
-					page.getByText("Tempo de atenção atualizado."),
+					page.getByText("Tempo de atenção atualizado.").last(),
 				).toBeVisible();
 				await page.getByRole("link", { name: "Contatos", exact: true }).click();
 				await expect(page.locator("[data-attention]:visible")).toHaveCount(3);
@@ -258,9 +260,11 @@ async function verifyAdminSettings({ page, origin, output }) {
 					page.getByRole("checkbox", { name: "Entregador", exact: true }),
 				).not.toBeChecked();
 				await page.getByRole("link", { name: "Contatos", exact: true }).click();
-				await page
-					.getByRole("combobox", { name: "Período de criação" })
-					.selectOption("all");
+				await chooseFilter(
+					page,
+					"Período de criação",
+					"Limpar período de criação",
+				);
 				await expect(rows()).toHaveCount(25);
 				await expect(
 					page.getByRole("columnheader", { name: "Entregador", exact: true }),
@@ -290,10 +294,12 @@ async function verifyAdminSettings({ page, origin, output }) {
 				await expect(rows()).toHaveCount(25);
 				await page.setViewportSize({ width: 390, height: 900 });
 				await visit("/contatos?period=all&status=pending");
-				const cards = page.getByRole("list", {
+				const cards = page.getByRole("region", {
 					name: "Solicitações de contato e situação do retorno",
 				});
-				await expect(cards.getByRole("button")).toHaveCount(3);
+				await expect(
+					cards.getByRole("button", { name: /^Ver pedido/ }),
+				).toHaveCount(3);
 				await expect(cards.getByText("Rafael Oliveira")).toHaveCount(0);
 				await expect(cards.getByText(/^Há /)).toHaveCount(0);
 				await expect(cards.locator("[data-attention]")).toHaveCount(2);

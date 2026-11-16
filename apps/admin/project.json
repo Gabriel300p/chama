@@ -49,7 +49,7 @@
     "format": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "biome check --write apps/admin/src packages/ui/src/composites/DataTable packages/ui/src/composites/DataPagination packages/ui/src/composites/index.ts tools/quality/admin-browser.mjs tools/quality/browser.mjs apps/admin/vitest.config.ts packages/domain/src/admin-settings.ts packages/domain/src/admin-settings.test.ts packages/domain/src/index.ts packages/demo/src/admin-operation-service.ts packages/demo/src/admin-operation-service.test.ts packages/demo/src/index.ts packages/data/src/AdminOperationProvider.tsx packages/data/src/admin-operation-context.ts packages/data/src/admin-operation-hooks.ts packages/data/src/index.ts tools/quality/admin-settings-browser.mjs"
+        "command": "biome check --write apps/admin/src packages/ui/src/composites/DataTable packages/ui/src/composites/DataPagination packages/ui/src/composites/index.ts tools/quality/admin-browser.mjs tools/quality/browser.mjs apps/admin/vitest.config.ts packages/domain/src/admin-settings.ts packages/domain/src/admin-settings.test.ts packages/domain/src/index.ts packages/mock/src/admin-operation-service.ts packages/mock/src/admin-operation-service.test.ts packages/demo/src/index.ts packages/data/src/AdminOperationProvider.tsx packages/data/src/admin-operation-context.ts packages/data/src/admin-operation-hooks.ts packages/data/src/index.ts tools/quality/admin-settings-browser.mjs"
       }
     },
     "e2e": {

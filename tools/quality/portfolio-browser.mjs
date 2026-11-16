@@ -245,7 +245,7 @@ try {
 			await store
 				.getByRole("button", { name: "Pedir retorno", exact: true })
 				.click();
-			await expect(store.getByRole("alert")).toContainText(
+			await expect(store.locator("form").getByRole("alert")).toContainText(
 				"Intervalo da demonstração",
 			);
 			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
@@ -344,7 +344,7 @@ try {
 		await store
 			.getByRole("button", { name: "Pedir retorno", exact: true })
 			.click();
-		await expect(store.getByRole("alert")).toContainText(
+		await expect(store.locator("form").getByRole("alert")).toContainText(
 			"Sem confirmação do serviço",
 		);
 		await expect(store.getByLabel("Referência do pedido")).toHaveValue(
@@ -381,7 +381,7 @@ try {
 			await store
 				.getByRole("button", { name: "Pedir retorno", exact: true })
 				.click();
-			await expect(store.getByRole("alert")).toContainText(
+			await expect(store.locator("form").getByRole("alert")).toContainText(
 				"Sem confirmação do serviço",
 			);
 			await expect(store.getByText(/Atualização interrompida/)).toBeVisible();

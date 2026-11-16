@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LocalAdminOperationService } from "./admin-operation-service";
-import { LocalContactService } from "./service";
+import { seedContacts } from "./fixtures";
+import { ContactStore } from "./store";
 
 describe("mock de operação exclusivo do Admin", () => {
 	it("inicia disponível, isola lojas e remove o motivo ao retomar", async () => {
@@ -83,7 +84,7 @@ describe("mock de operação exclusivo do Admin", () => {
 		).rejects.toThrow("Loja não encontrada");
 	});
 	it("não altera contatos existentes nem bloqueia o serviço de contatos", async () => {
-		const contacts = new LocalContactService();
+		const contacts = new ContactStore(seedContacts());
 		const before = await contacts.list();
 		await new LocalAdminOperationService().setAvailability({
 			storeId: "esquina",

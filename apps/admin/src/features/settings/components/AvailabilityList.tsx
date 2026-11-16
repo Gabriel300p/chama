@@ -1,5 +1,5 @@
-import { useContactRuntime } from "@chama/data";
 import { type AdminOperationSettings, Participants } from "@chama/domain";
+import { useToast } from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
 import {
 	PauseCircleIcon,
@@ -11,9 +11,8 @@ import { panel, sectionHeading } from "../../../shared/components/styles";
 import { AvailabilityDialog } from "./AvailabilityDialog";
 
 function AvailabilityList({ settings }: { settings: AdminOperationSettings }) {
-	const { service } = useContactRuntime();
+	const { showToast } = useToast();
 	const [selected, setSelected] = useState<string | null>(null);
-	const [saved, setSaved] = useState(false);
 	const store = settings.stores.find((item) => item.storeId === selected);
 	const pair = Participants.find((item) => item.id === selected);
 	return (
@@ -65,7 +64,6 @@ function AvailabilityList({ settings }: { settings: AdminOperationSettings }) {
 								className="min-h-12"
 								aria-label={`${item.paused ? "Retomar" : "Pausar"} ${participant.store}`}
 								onClick={() => {
-									setSaved(false);
 									setSelected(item.storeId);
 								}}
 							>
@@ -75,19 +73,18 @@ function AvailabilityList({ settings }: { settings: AdminOperationSettings }) {
 					);
 				})}
 			</ul>
-			{saved && (
-				<output className="mt-5 text-sm text-[var(--status-attended)]">
-					{service.subscribe
-						? "Disponibilidade atualizada na sua demonstração."
-						: "Disponibilidade atualizada neste Admin."}
-				</output>
-			)}
 			{store && pair && (
 				<AvailabilityDialog
 					key={store.storeId}
 					store={store}
 					pair={pair}
-					saved={() => setSaved(true)}
+					saved={() =>
+						showToast({
+							type: "success",
+							title: "Disponibilidade atualizada neste Admin.",
+							message: pair.store,
+						})
+					}
 					close={() => {
 						setSelected(null);
 					}}

@@ -86,11 +86,6 @@ function TableSettings({
 						{forms.tableError}
 					</p>
 				)}
-				{forms.tableSaved && !table.formState.isDirty && (
-					<output className="mt-4 text-sm text-[var(--status-attended)]">
-						Preferências da tabela salvas neste navegador.
-					</output>
-				)}
 				<FormActions
 					dirty={table.formState.isDirty}
 					discard={forms.discardTable}
