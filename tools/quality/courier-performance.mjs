@@ -74,11 +74,13 @@ try {
 	});
 	const anchor = await browser.newContext();
 	await anchor.newPage();
-	for (const count of [20, 200, 2000])
+	for (const count of process.env.CHAMA_PERF_GESTURE ? [2000] : [20, 200, 2000])
 		for (let attempt = 1; attempt <= 3; attempt++) {
 			const c = await browser.newContext({
 				viewport: { width: 390, height: 844 },
-				reducedMotion: "reduce",
+				reducedMotion: process.env.CHAMA_PERF_GESTURE
+					? "no-preference"
+					: "reduce",
 			});
 			await c.addInitScript(() =>
 				Object.defineProperty(Notification, "permission", {
@@ -106,10 +108,53 @@ try {
 				p.locator(".history-section .conversation-item[aria-current=true]"),
 			).toHaveCount(1);
 			await expect(p.locator(".cd-card")).toHaveCount(4);
+			let gesture;
+			if (process.env.CHAMA_PERF_GESTURE) {
+				await expect(p.locator(".cd-card[data-top='1']")).toHaveCSS(
+					"transform",
+					"matrix(1, 0, 0, 1, 0, 0)",
+				);
+				const box = await p.locator(".cd-card[data-top='1']").boundingBox();
+				const before = await cdp.send("Performance.getMetrics");
+				await p.evaluate(() => {
+					window.__frameGaps = [];
+					window.__recordFrames = true;
+					let last = performance.now();
+					const frame = (now) => {
+						if (!window.__recordFrames) return;
+						window.__frameGaps.push(now - last);
+						last = now;
+						requestAnimationFrame(frame);
+					};
+					requestAnimationFrame(frame);
+				});
+				await p.mouse.move(box.x + 40, box.y + 120);
+				await p.mouse.down();
+				for (let step = 1; step <= 30; step++)
+					await p.mouse.move(box.x + 40 + step * 3, box.y + 120);
+				await p.mouse.up();
+				await delay(400);
+				const gaps = await p.evaluate(() => {
+					window.__recordFrames = false;
+					return window.__frameGaps;
+				});
+				const after = await cdp.send("Performance.getMetrics");
+				const task = (m) =>
+					m.metrics.find((x) => x.name === "TaskDuration").value;
+				gesture = {
+					samples: gaps.length,
+					medianFrameGapMs: gaps.toSorted((a, b) => a - b)[
+						Math.floor(gaps.length / 2)
+					],
+					longFramesOver50ms: gaps.filter((x) => x > 50).length,
+					taskMs: Math.round((task(after) - task(before)) * 1000),
+				};
+			}
 			await cdp.send("HeapProfiler.collectGarbage");
 			const { metrics } = await cdp.send("Performance.getMetrics");
 			const m = Object.fromEntries(metrics.map((x) => [x.name, x.value]));
 			report.samples.push({
+				gesture,
 				count,
 				attempt,
 				readyMs: Math.round(readyMs),

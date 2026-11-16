@@ -50,7 +50,7 @@ for (const rule of [...ast.nodes].reverse())
 await mkdir("docs/evidence/courier-finalization/css", { recursive: true });
 await writeFile(
 	"docs/evidence/courier-finalization/css/audit.json",
-	JSON.stringify(
+	`${JSON.stringify(
 		{
 			revision,
 			sourceFiles: files.length,
@@ -62,10 +62,16 @@ await writeFile(
 		},
 		null,
 		2,
-	) + "\n",
+	)}\n`,
 );
-if (process.argv.includes("--apply"))
+if (process.argv.includes("--apply")) {
+	const current = await readFile("apps/entregador/src/courier.css", "utf8");
+	if (current !== css)
+		throw new Error(
+			"Migration only applies to the recorded baseline; do not overwrite later refactors.",
+		);
 	await writeFile("apps/entregador/src/courier.css", ast.toString());
+}
 console.log(
 	JSON.stringify({
 		removedRules: removed.length,

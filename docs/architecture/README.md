@@ -49,7 +49,7 @@ Foram adaptados os padrões de composição; não foram copiados singleton de Qu
 
 ## Operação e limites
 
-[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação ou banco durável. O Entregador possui Web Push opt-in; instalação e entrega em aparelho real ainda precisam de validação física. [Serviço compartilhado e HTTPS](shared-service.md).
+[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação ou banco durável. O Entregador possui Web Push opt-in; instalação e permissão no Android foram relatadas por Gabriel; o ciclo completo de push e o iPhone ainda precisam de validação física. [Serviço compartilhado e HTTPS](shared-service.md).
 
 ## Admin consolidado
 
@@ -60,4 +60,4 @@ A consulta consome os componentes portados da B-Boss em `@chama/ui/composites`: 
 Disponibilidade e tempo visual de atenção são contratos próprios do domínio, com provider/hooks aditivos em data e serviço isolado no mock, reexportado por demo. São temporários e não bloqueiam envios da loja. Os contatos continuam pertencendo à API compartilhada. Preferências visuais usam `chama.admin.table-preferences.v1`; URL válida prevalece sobre o tamanho salvo. Rascunhos e Salvar/Descartar permanecem sob responsabilidade do Admin. Confirmações de sucesso usam o provider compartilhado de toasts; erros permanecem no formulário.
 
 
-[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e salas por visitante.
+[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e uma operação fictícia compartilhada entre dispositivos.

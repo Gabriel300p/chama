@@ -1,6 +1,6 @@
 # Entregador: engenharia e acabamento
 
-Revisão da demonstração integrada. A interface e os gestos aprovados permanecem; o trabalho concentra responsabilidades, corrige recuperação de conexão e registra o que foi comprovado. Instalação física e recebimento de push em Android e iPhone continuam critérios obrigatórios, ainda pendentes de execução nos aparelhos.
+Revisão da demonstração integrada. A interface e os gestos aprovados permanecem; o trabalho concentra responsabilidades, corrige recuperação de conexão e registra o que foi comprovado. Gabriel confirmou instalação e permissão de notificações no Android. O recebimento com tela bloqueada e o ciclo completo no iPhone continuam critérios obrigatórios pendentes.
 
 ## O problema que este código resolve
 
@@ -168,7 +168,21 @@ Usar o runner courier-performance com três contextos novos por volume: 20, 200 
 
 A linha de base mantém quatro cards e cerca de seis linhas de histórico nos três volumes. Medianas de abertura: 1.823 ms, 1.691 ms e 3.009 ms. Medianas de heap: aproximadamente 6,55 MB, 6,67 MB e 7,52 MB. São bytes de heap JavaScript observados, não memória total do navegador.
 
-Os resultados após a implementação serão incorporados a esta seção com o mesmo método antes do encerramento técnico. Uma redução de bundle ou aprovação de testes não será apresentada como prova isolada de experiência melhor.
+Comparação com o mesmo método, três amostras por volume:
+
+| Conversas | Abertura antes / depois | Heap antes / depois | Cards / linhas de histórico depois |
+| --- | --- | --- | --- |
+| 20 | 1.823 / 1.733 ms | 6,55 / 6,56 MB | 4 / 6 |
+| 200 | 1.691 / 1.711 ms | 6,67 / 6,72 MB | 4 / 6 |
+| 2.000 | 3.009 / 2.044 ms | 7,52 / 7,57 MB | 4 / 6 |
+
+As leituras observadas permaneceram em duas por abertura. Houve melhora no maior conjunto, variação pequena e não uniforme nos menores e um pequeno custo adicional de heap pelos índices. Não há redução geral de memória nem prova de melhora causal em aparelhos. O JS inicial passou de aproximadamente 818,35 para 814,57 kB e o CSS de 136,43 para 130,27 kB; chunks opcionais continuam existindo e seu download depende do fluxo. Uma redução de bundle ou aprovação de testes não é apresentada como prova isolada de experiência melhor.
+
+### Medição do gesto
+
+Três execuções adicionais com 2.000 conversas, CPU 4×, movimento normal e trinta movimentos de mouse automatizados coletaram intervalos de requestAnimationFrame e tempo de tarefas do renderer. A mediana do tempo de tarefas durante o gesto foi de 1.179 para 965 ms. A mediana dos intervalos por execução variou de 16,7 a 49,9 ms; os resultados de frames não mostram melhora uniforme. O protocolo da automação e o host compartilhado participam dessa observação: ela não comprova FPS melhor nem substitui inspeção e teste no aparelho.
+
+Os relatórios contêm as amostras completas. A coleta de algumas execuções terminou com código 143 no encerramento do processo, depois de salvar todas as amostras e errors vazio; isso é registrado como limitação do runner, sem transformar encerramento interrompido em teste aprovado.
 
 ### Cache, memória e próxima escala
 
@@ -195,12 +209,12 @@ A ilustração e os estados de erro foram inspecionados no navegador. Cada recib
 5. Ligar se necessário e confirmar explicitamente; conferir horário e histórico na mesma operação.
 6. Repetir com recusa/permissão alterada e interrupção de rede; conferir recuperação e ausência de confirmação automática.
 
-Situação atual dos aparelhos: pendente. Resultados de eventos simulados, testes do worker e aceite do provedor não substituem essa etapa. Nenhuma taxa de entrega ou benefício com usuários é afirmada sem evidência.
+Situação atual: instalação e permissão no Android confirmadas por Gabriel; o teste ANDROID-01 com tela bloqueada aguarda resultado. Modelo/versões não foram informados. iPhone indisponível nesta rodada e ainda pendente. Resultados de eventos simulados, testes do worker e aceite do provedor não substituem essa etapa. Nenhuma taxa de entrega ou benefício com usuários é afirmada sem evidência.
 
 ## Fontes e continuidade
 
 A revisão parte do Entregador em 54aaacaa e do artefato publicado b55ad690. O código das versões anteriores é preservado no Git; as capturas históricas da evolução não são reescritas para parecerem atuais.
 
-A Central atual foi recuperada a partir de c77e9b3 e da evolução pendente no checkout principal, copiada para uma frente isolada sem alterar os arquivos de origem. A manifestação de origem conserva os hashes desses arquivos. O conteúdo desta página é renderizado da mesma fonte versionada, sem manter uma segunda explicação manual no componente.
+A Central atual foi recuperada a partir de c77e9b3 e da evolução pendente no checkout principal, copiada para uma frente isolada sem alterar os arquivos de origem. A manifestação de origem conserva os hashes desses arquivos. A atualização concorrente a13446ff, com rotas de backlog e ajustes de enquadramento da marca, foi incorporada antes da publicação para preservar a Central atual. A implementação refatorada está em 1abc97b. O conteúdo desta página é renderizado da mesma fonte versionada, sem manter uma segunda explicação manual no componente.
 
 Leituras relacionadas: regras canônicas do produto, arquitetura de Web Push, evolução do Entregador, entrega atual e relatórios de validação. A documentação separa implementação, automação, inspeção visual e validação física pendente.

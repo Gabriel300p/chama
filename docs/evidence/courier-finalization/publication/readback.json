@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-11-16T20:27:32.772Z",
+  "origin": "https://chama-entregador.vercel.app",
+  "release": {
+    "revision": "1abc97b65331254f499d09e668d5184d2a826d52",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T20:17:43.319Z",
+    "app": "entregador"
+  },
+  "deploymentId": "dpl_DoKXAJyDqa3BM4zV7etrchLwXyXS",
+  "previousDeploymentId": "dpl_8G3VeUBBvZsTypassZtv4cikcSUG",
+  "files": [
+    {
+      "path": "/index.html",
+      "sha256": "0acc095f014fe98b9c08ddbd64068b7cf3e1708a6939771e42c3876e4bc13013"
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    },
+    {
+      "path": "/assets/index-BEXF9z3N.js",
+      "sha256": "d6c7ffe2d3c3f9cd204729048bfed6bfd4171e8623d6ece1b7235b7883b2641f"
+    },
+    {
+      "path": "/assets/index-Cs3h4Hvi.css",
+      "sha256": "b1cd81dfafe5f3be5a366bc248d3353d0c77e03510a913eea144449748c9b413"
+    }
+  ],
+  "pushEnabled": true,
+  "services": "MainPID=874175\nId=chama-portfolio-api.service\nActiveEnterTimestamp=Mon 2026-11-16 18:29:50 UTC\n\nMainPID=818324\nId=chama-push-api-preview.service\nActiveEnterTimestamp=Mon 2026-11-16 14:30:24 UTC\n",
+  "physical": {
+    "android": {
+      "installation": "user-confirmed",
+      "permission": "user-confirmed",
+      "lockedPush": "pending",
+      "hardwareVersion": "not provided"
+    },
+    "iphone": "pending"
+  }
+}

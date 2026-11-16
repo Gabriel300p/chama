@@ -109,7 +109,7 @@ adaptador de entrega são controlados; o Service Worker é real. Os testes do wo
 cobrem apresentação e navegação; o teste do sender cria uma requisição VAPID
 criptografada com a biblioteca instalada.
 
-O Chrome automatizado recusou a inscrição nativa. Não houve demonstração em
+Na evidência automatizada original, o Chrome recusou a inscrição nativa. Naquela etapa não houve demonstração em
 Android/iPhone físico, instalação física, tela bloqueada ou confirmação de entrega
 por Google/Apple. Esses testes precisam ocorrer no preview com aparelho real:
 ativar na entrada ou pelo convite, bloquear a tela, criar pedido na Loja, tocar no
@@ -138,3 +138,7 @@ a migração validada preservou contatos e configurações. Runtime público em 
 com chaves próprias em `public.env`, sem alterar o preview de 4334. O checkout
 `chama-courier-push` é consumidor vivo dos dois processos. [Recibo e teste no
 aparelho](../evidence/courier-push/public-pwa/README.md).
+
+## Revisão de acabamento
+
+A instalação ganhou ação direta no drawer, e a recuperação distingue espera, dados anteriores e indisponibilidade. Gabriel relatou instalação e permissão de notificações no Android; o teste com tela bloqueada aguarda resultado e o iPhone permanece pendente. A avaliação completa está em [Finalização do Entregador](entregador-finalizacao.md). Os testes controlados não substituem esses resultados físicos.
