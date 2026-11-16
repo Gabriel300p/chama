@@ -1,38 +1,39 @@
-import { type Contact, timeLabel } from "@chama/domain";
+import type { Contact } from "@chama/domain";
 import { Status } from "@chama/ui/composites";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { formatRequestedAt } from "../../model/history";
 import { Styles } from "./styles";
 
 function HistoryRow({
 	contact,
 	open,
+	hidden = [],
 }: {
 	contact: Contact;
 	open: (id: string) => void;
+	hidden?: string[];
 }) {
 	return (
-		<li>
-			<button
-				type="button"
-				className={Styles.historyRow}
-				onClick={() => open(contact.id)}
-			>
-				<div className={Styles.historyCopy}>
-					<strong>Pedido {contact.reference}</strong>
+		<button
+			type="button"
+			className={Styles.historyRow}
+			onClick={() => open(contact.id)}
+			aria-label={`Ver pedido ${contact.reference}`}
+		>
+			<div className={Styles.historyCopy}>
+				<strong>Pedido {contact.reference}</strong>
+				{!hidden.includes("message") && (
 					<p className={Styles.historyMessage}>{contact.message}</p>
-				</div>
-				<Status status={contact.status} />
+				)}
+			</div>
+			{!hidden.includes("status") && <Status status={contact.status} />}
+			{!hidden.includes("createdAt") && (
 				<time className={Styles.historyTime} dateTime={contact.createdAt}>
-					{new Date(contact.createdAt).toLocaleDateString("pt-BR", {
-						timeZone: "America/Sao_Paulo",
-						day: "2-digit",
-						month: "2-digit",
-					})}{" "}
-					· {timeLabel(contact.createdAt)}
+					{formatRequestedAt(contact.createdAt)}
 				</time>
-				<ArrowUpRightIcon size={18} aria-hidden="true" />
-			</button>
-		</li>
+			)}
+			<ArrowUpRightIcon size={18} aria-hidden="true" />
+		</button>
 	);
 }
 export { HistoryRow };

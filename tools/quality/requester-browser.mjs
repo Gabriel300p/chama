@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
+import { verifyRequesterPolish } from "./requester-polish-browser.mjs";
 
 async function verifyRequester({ page, origin, output }) {
 	const results = [];
@@ -59,7 +60,9 @@ async function verifyRequester({ page, origin, output }) {
 		page.getByRole("button", { name: "Pedir retorno", exact: true }).click();
 	const success = (reference) =>
 		expect(
-			page.getByText(`Pronto! Retorno solicitado para ${reference}.`),
+			page
+				.locator('[data-slot="toast"]')
+				.filter({ hasText: `Pedido ${reference}.` }),
 		).toBeVisible();
 	try {
 		await run(
@@ -159,6 +162,9 @@ async function verifyRequester({ page, origin, output }) {
 					path: `${output}/all-pending.png`,
 					fullPage: true,
 				});
+				await expect(
+					page.getByText("Informe a referência do pedido.", { exact: true }),
+				).toHaveCount(0);
 			},
 		);
 		await run(
@@ -204,14 +210,14 @@ async function verifyRequester({ page, origin, output }) {
 					.click();
 				await expect(
 					page
-						.getByRole("list", { name: "Contatos no histórico" })
-						.getByRole("button"),
+						.getByRole("table", { name: "Histórico de contatos" })
+						.getByRole("button", { name: /^Ver pedido / }),
 				).toHaveCount(6);
-				await page.getByLabel("Buscar referência").fill("NEW-4");
+				await page.getByLabel("Buscar pedido ou mensagem").fill("NEW-4");
 				await expect(
 					page
-						.getByRole("list", { name: "Contatos no histórico" })
-						.getByRole("button"),
+						.getByRole("table", { name: "Histórico de contatos" })
+						.getByRole("button", { name: /^Ver pedido / }),
 				).toHaveCount(2);
 				await audit("history");
 				await page
@@ -256,8 +262,8 @@ async function verifyRequester({ page, origin, output }) {
 					.click();
 				await expect(
 					page
-						.getByRole("list", { name: "Contatos no histórico" })
-						.getByRole("button"),
+						.getByRole("table", { name: "Histórico de contatos" })
+						.getByRole("button", { name: /^Ver pedido / }),
 				).toHaveCount(10);
 				await page
 					.getByRole("button", { name: "Próxima página", exact: true })
@@ -300,6 +306,13 @@ async function verifyRequester({ page, origin, output }) {
 				).toBeFocused();
 			},
 		);
+		results.push(
+			...(await verifyRequesterPolish({
+				page,
+				origin,
+				output: `${output}/polish`,
+			})),
+		);
 		assert.equal(errors.length, 0, errors.join("\n"));
 	} finally {
 		await writeFile(
@@ -321,6 +334,7 @@ if (
 	const browser = await chromium.launch({
 		executablePath: process.env.CHAMA_CHROME ?? "/usr/bin/google-chrome",
 		chromiumSandbox: true,
+		downloadsPath: process.env.CHAMA_DOWNLOADS_DIR,
 	});
 	const context = await browser.newContext({
 		locale: "pt-BR",

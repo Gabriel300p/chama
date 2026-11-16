@@ -1,6 +1,6 @@
-import { ContactDetail } from "@chama/ui/composites";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
+	RequestDetails,
 	useRequesterController,
 	WorkspaceContext,
 } from "../../features/requests";
@@ -18,7 +18,7 @@ function RequesterLayout() {
 				Pular para conteúdo
 			</a>
 			<Header store={workspace.pair.store} />
-			<main id="content" className={LayoutStyles.main}>
+			<main id="content" tabIndex={-1} className={LayoutStyles.main}>
 				<div className={LayoutStyles.heading}>
 					<h1 className={LayoutStyles.title}>
 						{history ? "Meus contatos" : "Pedir retorno"}
@@ -37,7 +37,7 @@ function RequesterLayout() {
 					</Link>
 				</footer>
 			</main>
-			<ContactDetail
+			<RequestDetails
 				contact={workspace.query.data?.find(
 					(contact) => contact.id === workspace.detail,
 				)}

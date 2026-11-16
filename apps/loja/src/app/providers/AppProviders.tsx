@@ -1,4 +1,5 @@
 import { DemoProvider } from "@chama/demo";
+import { ToastProvider } from "@chama/ui/composites";
 import type { ReactNode } from "react";
 import { RequesterSearchSchema } from "../../features/requests";
 import { RequesterSessionProvider } from "./RequesterSessionProvider";
@@ -9,7 +10,9 @@ function AppProviders({ children }: { children: ReactNode }) {
 	);
 	return (
 		<DemoProvider scenario={search.scenario}>
-			<RequesterSessionProvider>{children}</RequesterSessionProvider>
+			<ToastProvider>
+				<RequesterSessionProvider>{children}</RequesterSessionProvider>
+			</ToastProvider>
 		</DemoProvider>
 	);
 }

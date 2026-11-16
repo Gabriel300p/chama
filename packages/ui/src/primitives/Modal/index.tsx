@@ -9,12 +9,14 @@ function Modal({
 	title,
 	description,
 	children,
+	restoreFocus,
 }: {
 	open: boolean;
 	onOpenChange: (value: boolean) => void;
 	title: string;
 	description: string;
 	children: ReactNode;
+	restoreFocus?: (opener: HTMLElement | null) => void;
 }) {
 	const opener = useRef<HTMLElement | null>(null);
 	return (
@@ -31,7 +33,8 @@ function Modal({
 					}}
 					onCloseAutoFocus={(event) => {
 						event.preventDefault();
-						if (opener.current?.isConnected) opener.current.focus();
+						if (restoreFocus) restoreFocus(opener.current);
+						else if (opener.current?.isConnected) opener.current.focus();
 					}}
 				>
 					<div className="modal-heading">

@@ -17,6 +17,12 @@
       "options": {
         "command": "biome check packages/ui/src"
       }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config packages/ui/vitest.config.ts"
+      }
     }
   }
 }

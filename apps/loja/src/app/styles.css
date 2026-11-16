@@ -17,6 +17,7 @@
 	--destructive: #f09898;
 	--status-pending: #f3cc79;
 	--status-attended: #86d3a7;
+	--status-info: #93c5fd;
 	--input-autofill: #292929;
 	--glow: 0 4px 24px -8px #ea580c66;
 }
