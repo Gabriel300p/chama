@@ -174,3 +174,15 @@ Escolhas confirmadas por Gabriel nesta entrega: um serviço em memória comparti
 RN03 passa a ser atendida pelo transporte compartilhado. Escopo: criar contato, receber aviso interno simulado, confirmar conversa e atualizar histórico e métricas. Reenvios da mesma operação não duplicam registros; uma sessão reiniciada rejeita tentativas antigas. Falha de rede mantém os últimos dados com aviso, preserva o formulário e não enfileira envios nem apresenta sucesso sem confirmação. Reconectar busca o estado atual completo.
 
 Cenários explícitos `scenario` permanecem locais e identificados, sem alterar a sessão compartilhada. Sem banco, autenticação de produção, notificações externas, pausa, apoio ou publicação pública nesta entrega. O adiamento de deploy da decisão D19 é substituído apenas para o preview privado autorizado nesta conversa. [Contrato e verificação](../architecture/shared-service.md).
+
+## 13. Acabamento do solicitante — 16/11/2026
+
+Gabriel escolheu concluir a experiência completa do solicitante para demonstração, priorizando desktop e lapidando a composição existente. Histórico em tabela no desktop e cartões abaixo de 768 px; detalhes permanecem em modal. Tabela, filtros e toasts da B-Boss orientam componentes compartilhados em `packages/ui`, disponíveis para adoção posterior pelo admin, sem migrá-lo nesta etapa.
+
+Histórico: busca por pedido ou mensagem, situação, períodos Todos/Hoje/7/30 dias, filtros ativos removíveis, limpeza, ordenação e páginas de 10/25/50 registros. Padrão: todos os períodos/situações, dez registros e criação decrescente. Pedido e Ação são colunas fixas; Mensagem, Situação e Solicitado em podem ser ocultadas. Filtros, ordenação, página, tamanho e colunas ficam na URL, sem localStorage. Alterar consulta/ordenação/tamanho retorna à primeira página; alterar colunas preserva a página. Limpar filtros preserva apresentação e ordenação.
+
+CSV exporta todos os resultados filtrados, na ordenação atual e somente com as colunas de dados visíveis, sem Ação. Mensagens são completas; aspas/quebras são preservadas e conteúdo interpretável como fórmula é tratado como texto. Sem resultados, a exportação fica indisponível. O histórico distingue ausência inicial de contatos e consulta sem correspondências.
+
+Sucesso do envio usa toast com identificação do pedido e ação “Ver solicitação”, mantendo o formulário pronto para novo pedido. Nome/telefone permanecem na sessão; referência/mensagem são limpas e as pendências atualizadas. Validação e falhas de envio continuam junto do formulário. Toasts não tomam foco ao aparecer, pausam por hover/foco e permitem fechamento; abrir/fechar o detalhe por essa ação mantém uma rota de foco utilizável.
+
+A API compartilhada integrada em paralelo foi preservada conforme a seção 12. Esta etapa não acrescenta serviço, autenticação, notificações externas ou ações de cancelar/editar/confirmar pelo solicitante. [Componentes e contratos](../../packages/ui/README.md).

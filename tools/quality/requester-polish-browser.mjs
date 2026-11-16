@@ -22,7 +22,13 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 		page.getByRole("table", { name: "Histórico de contatos" });
 	const rows = () => table().locator("tbody tr");
 	const total = async () =>
-		Number.parseInt(await page.locator("output").innerText(), 10);
+		Number.parseInt(
+			await page
+				.getByRole("region", { name: "Histórico de contatos", exact: true })
+				.locator("output")
+				.innerText(),
+			10,
+		);
 	const parameter = (key) => new URL(page.url()).searchParams.get(key);
 	const audit = async (name) => {
 		const result = await new AxeBuilder({ page })

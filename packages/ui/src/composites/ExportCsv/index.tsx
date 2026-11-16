@@ -12,6 +12,7 @@ function ExportCsv({
 		<Button
 			type="button"
 			variant="secondary"
+			className="min-h-12"
 			onClick={onExport}
 			disabled={disabled}
 		>

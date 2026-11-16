@@ -338,6 +338,11 @@ if (
 		executablePath: process.env.CHAMA_CHROME ?? "/usr/bin/google-chrome",
 		chromiumSandbox: true,
 		downloadsPath: process.env.CHAMA_DOWNLOADS_DIR,
+		args: process.env.CHAMA_TAILNET_IP
+			? [
+					`--host-resolver-rules=MAP pure-pandora.tail323ebb.ts.net ${process.env.CHAMA_TAILNET_IP}`,
+				]
+			: [],
 	});
 	const context = await browser.newContext({
 		locale: "pt-BR",

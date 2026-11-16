@@ -21,7 +21,7 @@ function ColumnVisibility({
 	return (
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger asChild>
-				<Button type="button" variant="secondary">
+				<Button type="button" variant="secondary" className="min-h-12">
 					<ColumnsIcon aria-hidden="true" />
 					Colunas
 				</Button>
