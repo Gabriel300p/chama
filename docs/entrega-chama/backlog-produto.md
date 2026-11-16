@@ -23,3 +23,11 @@ Resultados e leitura do destino serão registrados em `docs/evidence/chama-produ
 Sem novo provedor ou contratação. A construção e publicação usam recursos/cotas existentes da VPS e da Vercel; não demonstram benefício de uso. Pesquisa com usuários e validação física permanecem pendentes.
 
 Revisão local concluída: tipos/lint/build e fronteiras passaram; quatro auditorias de acessibilidade sem violações, com fichas expandidas, e navegação validada em claro/escuro, 390/1440 px. [Relatório e capturas](../evidence/chama-product-backlog/README.md). Revisão React pela skill `vercel:react-best-practices`: composição estática, sem estado ou efeitos novos, expansão nativa e carregamento por rota.
+
+## V2 · mosaico editorial
+
+Gabriel escolheu o mosaico após comparação HTTPS e confirmou conceitos visuais com movimento sutil, sem simular fluxos. A implementação foi isolada em `feat/chama-backlog-mosaic`, baseada na revisão pública `d9901258d54ac4efaf79283c16420dad87cac325`, preservando o capítulo de movimento da marca e o trabalho concorrente.
+
+A página mantém `/product/backlog` e os identificadores/âncoras das fichas. Apresentação em `backlog-highlights.ts`; conteúdo integral continua em `backlog.ts`. Miniinterfaces são decorativas, sem controles fictícios acionáveis. A ficha abre em modal central e pode ser compartilhada por âncora; fechar restaura foco e navegador Voltar continua utilizável. Os demais grupos usam expansão nativa e abrem as mesmas fichas. Sem mudança em regras de atendimento, contratos, dados ou apps.
+
+Direção e feedback estão registrados em `docs/design/README.md`; referência escolhida e verificação em `docs/evidence/chama-backlog-mosaic/`. A publicação será somente da Central, mantendo os artefatos dos apps byte a byte e sem reiniciar a API.
