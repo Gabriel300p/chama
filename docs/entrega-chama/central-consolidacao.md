@@ -37,3 +37,10 @@ Fechamento: identificar uma revisão de entrega, confrontar os pontos acima com 
 ## Verificação e publicação
 
 Resultados da etapa atual ficam em `docs/evidence/chama-central-consolidation/`. O build de publicação parte do artefato público verificado, atualiza somente a Central e compara os hashes dos apps e do kit. Não altera API, dados de demonstração ou frentes em andamento. A publicação deve ser conferida por HTTPS no domínio permanente.
+
+
+### Primeira etapa concluída
+
+Publicada e verificada em https://chama-portfolio.vercel.app/, fonte `a150b3702d0d8cae07c6013b06257c53ef575997`. A abertura, os quatro grupos com submenus completos, as sete sínteses e os redirects estão no destino permanente. Tipos, lint, build, fronteiras, navegação, acessibilidade e regressão do backlog/motion passaram nos recortes registrados. Apps e kit foram preservados byte a byte. [Publicação e evidências](../evidence/chama-central-consolidation/README.md).
+
+A etapa factual final permanece pendente até a conclusão dos ajustes dos apps; a matriz acima é o ponto de retomada. A próxima atualização deve partir da revisão publicada, preservando esta estrutura e as frentes posteriormente integradas.

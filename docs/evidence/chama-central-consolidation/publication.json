@@ -1,0 +1,25 @@
+{
+  "status": "READY",
+  "at": "2026-11-16T21:27:56.997977+00:00",
+  "url": "https://chama-portfolio.vercel.app/",
+  "deploymentId": "dpl_8KPw3Lvcsg5cGo61gskRePyWrsCY",
+  "deploymentUrl": "https://chama-portfolio-6k87jtca3-gabriel300ps-projects.vercel.app",
+  "sourceRevision": "a150b3702d0d8cae07c6013b06257c53ef575997",
+  "previousPublicRevision": "67f044670f88165406ffa03c57658c0c208b43af",
+  "sourceDirty": false,
+  "brandKit": "2.1.3",
+  "candidateFilesVerified": 690,
+  "anonymousPublicFilesVerified": 39,
+  "retainedAppFiles": 229,
+  "retainedKitFiles": 151,
+  "publicBrowserInteraction": "passed",
+  "publicNativePortalNavigation": "passed",
+  "sourceBranch": "feat/chama-central-consolidation",
+  "scope": "First stage: structure, narrative and navigation.",
+  "mainCheckout": "Concurrent work preserved; not modified. Future releases must incorporate the source revision above.",
+  "remainingWork": [
+    "Final factual reconciliation, screenshots and evidence after the app adjustments are complete, as agreed."
+  ],
+  "continuity": "docs/entrega-chama/central-consolidacao.md",
+  "newServices": []
+}

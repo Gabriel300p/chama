@@ -1,0 +1,67 @@
+{
+  "origin": "https://chama-portfolio.vercel.app",
+  "at": "2026-11-16T21:25:39.728Z",
+  "checks": [
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "passed": true
+}

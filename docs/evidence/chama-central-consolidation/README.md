@@ -28,3 +28,18 @@ Tipos, lint e build de docs passaram. Fronteiras passaram em 408 arquivos. O avi
 O runner de motion passou em movimento normal e reduzido: hover/press dos cards, transição por rota, shell estável, query/hash, histórico, foco, redirects e exemplos isolados. A regressão do backlog passou para as 15 páginas, oito campos, grupos, foco/rolagem, histórico, hashes legados e redução de movimento. Nenhuma ação de negócio foi realizada contra a API em uso.
 
 Foram inspecionadas capturas da home clara desktop e escura móvel, Visão do produto móvel, Jornada desktop e Decisões desktop. A síntese aparece antes do detalhe; as cenas 3D existentes, hierarquia e duas aparências foram preservadas. Os resumos e navegação foram exercitados no navegador. Não houve pesquisa com usuários ou teste em aparelho físico. Chrome usou sandbox sob usuário sem privilégios.
+
+
+## Publicação e conferência do destino
+
+Primeira etapa publicada em https://chama-portfolio.vercel.app/, fonte limpa `a150b3702d0d8cae07c6013b06257c53ef575997`, deployment READY `dpl_8KPw3Lvcsg5cGo61gskRePyWrsCY`. O `release.json` público confirma fonte, revisão anterior e kit 2.1.3.
+
+O artefato exato de produção passou pela verificação de interação antes da promoção. O inventário autenticado da Vercel confirmou os hashes de todos os 690 arquivos estáticos enviados. Foi promovido o mesmo candidato, sem reconstrução e sem criar bypass de proteção. A comparação recursiva preservou os 229 arquivos dos quatro apps e os 151 do kit; os assets anteriores da Central também foram mantidos para páginas abertas.
+
+Depois da promoção, um navegador novo, sem autenticação, verificou a interação da nova Central e os redirects (`public-interaction.json`). Sem erros de página ou HTTP nos cenários. A leitura anônima comparou 39 arquivos por HTTPS com o artefato local: novos arquivos da Central, entradas/scripts/estilos dos apps e manifesto/checksum do kit (`public-readback.json`). A checagem visual capturou home, marca, construção, arquitetura e entrega em desktop escuro e celular claro, sem overflow. Foram inspecionadas as capturas públicas da home escura, guia da marca e menu completo de componentes; as capturas locais já cobriam celular e ambos os temas.
+
+O recorte nativo de navegação do portal também passou no domínio público: links entre diagramas, hashes, critérios, decisões, fonte canônica, ampliação e fechamento de diagrama, menu móvel e acesso a Input, com duas auditorias Axe sem violações. Seu acesso ao catálogo foi adaptado ao novo grupo Design e ao summary do submenu Componentes; os demais checks nativos foram preservados.
+
+Tipos, lint, build, fronteiras, verificações de navegação e inspeção visual comprovam os cenários executados, não benefício de uso medido. A revisão factual completa e as novas capturas dos apps seguem pendentes, conforme a segunda etapa acordada. A matriz está no registro de entrega. Nenhuma nova contratação, geração paga ou dependência; recursos e hospedagem usam cotas existentes.
+
+A fonte permanece na branch isolada `feat/chama-central-consolidation`; o checkout principal e suas alterações pendentes não foram modificados. Próximas publicações devem incorporar a revisão fonte acima. Este fechamento acrescenta evidências e adapta o teste do portal, sem mudar o runtime já publicado.
