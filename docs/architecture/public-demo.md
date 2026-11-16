@@ -142,7 +142,7 @@ O acesso público compartilha dados entre visitantes e usa identidades fictícia
 
 O systemd bloqueia acesso a diretórios pessoais, escrita no sistema e elevação de privilégios; arquivos temporários são privados. A configuração privada fica fora do Git e é carregada antes da troca de usuário. A saída de rede necessária ao Web Push é mantida. A API escuta apenas no loopback; Vercel e Funnel conservam os mesmos endereços.
 
-A base pública atual contém cinco lojas e dois entregadores: Gabriel nas três lojas anteriores e Lucas em Buzina Burgers/Patties. Restaurar exemplos cria dez contatos, uma pendência e um atendimento por loja. Isso continua sendo identidade fictícia, sem login.
+A base pública atual contém três lojas com Gabriel: Z Deli, Holy Burger e Osnir Hamburger. Restaurar exemplos cria seis contatos, uma pendência e um atendimento por loja. Isso continua sendo identidade fictícia, sem login.
 
 ## Parecer técnico e fontes
 
@@ -150,7 +150,7 @@ Os cenários examinados sustentam separação de camadas, registro comum entre c
 
 Foram encontradas divergências documentais: proposta de app único junto da arquitetura atual; salas por visitante; ausência de push em trechos históricos; configurações descritas como locais apesar da API compartilhada. Esta leitura substitui essas descrições como referência principal. Os originais anteriores continuam identificados como históricos.
 
-Na revisão documental inicial, 60 testes de Domain, Mock, Data, Transport, Demo e API passaram na fonte pública examinada, incluindo 24 testes da API. Tipos e lint dos seis módulos também passaram. O parecer detalhado e os checks acompanham as fichas. Checks aprovados não demonstram ausência de erros. Validação física de push e benefício operacional permanecem sem comprovação. Na publicação de isolamento, os 25 testes da API passaram, incluindo contenção e recuperação de SSE; o pacote também restaurou uma cópia exata do estado público antes da troca. A manutenção final preservou os dez contatos, operação e ajustes. As fontes de código são fixadas por revisão, com frontends e API identificados separadamente. Publicações posteriores de frontend com fonte local são registradas como observações distintas do inventário examinado.
+Na revisão documental inicial, 60 testes de Domain, Mock, Data, Transport, Demo e API passaram na fonte pública examinada, incluindo 24 testes da API. Tipos e lint dos seis módulos também passaram. O parecer detalhado e os checks acompanham as fichas. Checks aprovados não demonstram ausência de erros. Validação física de push e benefício operacional permanecem sem comprovação. Na publicação de isolamento, os 25 testes da API passaram, incluindo contenção e recuperação de SSE; o pacote também restaurou uma cópia exata do estado público antes da troca. A manutenção de isolamento preservou os dez contatos existentes naquele momento, operação e ajustes. Depois, outra tarefa publicou a remoção das duas lojas adicionais; essa revisão mantém as mesmas proteções. As fontes de código são fixadas por revisão, com frontends e API identificados separadamente. Publicações posteriores de frontend com fonte local são registradas como observações distintas do inventário examinado.
 
 ## Como manter esta ficha
 

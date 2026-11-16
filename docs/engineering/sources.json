@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-16T22:41:49.773263+00:00",
+  "checkedAt": "2026-11-16T22:49:51.160643+00:00",
   "owner": "Gabriel",
   "environment": "Demonstração pública",
   "repository": "https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto",
@@ -10,8 +10,8 @@
       "id": "central",
       "label": "Central antes desta revisão",
       "url": "https://chama-portfolio.vercel.app",
-      "revision": "493a4f68e94af85fdb83c454fb09a13f31f08701",
-      "builtAt": "2026-11-16T22:40:24.234921+00:00",
+      "revision": "eae22ba0a7c3c142599c8bc5f81341371d868a7d",
+      "builtAt": "2026-11-16T22:45:13.571Z",
       "sourceDirty": false
     },
     {
@@ -70,9 +70,10 @@
       "id": "api",
       "label": "Fonte do processo público da API",
       "url": "https://chama-portfolio.vercel.app/api/health",
-      "revision": "811b35b425fb16e1fd35b48234d80199ecb2817f",
+      "revision": "3cd4283871501d60cec663f5cc582a872fdc7989",
       "binding": "Unit pública chama-portfolio-api.service, usuário chama-api, artefato CommonJS somente leitura em /opt/chama-api; release e SHA-256 conferidos. /health não fornece revisão de código.",
-      "runtimeSha256": "45da4d32e5b6a63839d6075e253525a544866f35282c3b24b07eae9b3a438a4d"
+      "runtimeSha256": "0ae4db34e682418bf8a8880ffd2232eb49a18f2c33f5baed9ab0cb82cf6c4a71",
+      "initialIsolationRevision": "811b35b425fb16e1fd35b48234d80199ecb2817f"
     }
   ],
   "runtime": {

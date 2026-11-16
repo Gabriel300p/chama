@@ -48,3 +48,7 @@ A primeira tentativa recusou um handoff com lojas recém-adicionadas e foi rever
 O enunciado pede notificações sempre simuladas. Manter push real é uma extensão deliberada autorizada pelo responsável, e não aderência literal a esse requisito. Recebimento físico permanece pendente; recuperação de vínculo e envio são verificações distintas.
 
 O fluxo publicado Loja → API → SSE → Entregador/Admin → confirmação passou no navegador, preservando os dez contatos anteriores e confirmando o único registro de QA criado. A recuperação de vínculo foi exercitada com API real e PushManager substituído. Os quatro módulos de backend passaram 49 testes, tipos e lint; o check de fronteiras passou com 408 arquivos. [Recibos e limites da verificação](https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/tree/f302f14/docs/evidence/chama-api-isolation).
+
+### Estado atual após a atualização da base
+
+A API atualmente executa a revisão 3cd4283871501d60cec663f5cc582a872fdc7989, descendente direta da release isolada. Outra tarefa removeu as duas lojas adicionais por pedido do responsável, mantendo três lojas e seis exemplos ao restaurar a base. O runtime, seu hash e as restrições foram novamente conferidos após esse reinício. Os quatro módulos de backend passaram 52 testes, tipos e lint na fonte reconciliada. Essa atualização não foi um reset da tarefa de isolamento e não desfaz a preservação comprovada na troca inicial.
