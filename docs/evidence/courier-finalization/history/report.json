@@ -1,0 +1,61 @@
+{
+  "checks": [
+    "empty preserves readable copy while the image loads and omits the pending section",
+    "drawer fits content without phantom scroll and still scrolls on short screens",
+    "carousel and list keep one focused row beyond a page; second click dismisses to empty",
+    "gesture with normal motion preserves focus and dismisses smoothly",
+    "infinite history advances automatically while the DOM stays bounded for 1000 conversations",
+    "new pending contact enters and last confirmation returns to the spaced empty state"
+  ],
+  "axe": [
+    {
+      "label": "empty with large history",
+      "violations": []
+    },
+    {
+      "label": "notifications drawer",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "metrics": {
+    "empty": {
+      "paddingTop": 59.08,
+      "paddingBottom": 67.52,
+      "imageReady": true
+    },
+    "drawers": [
+      {
+        "width": 390,
+        "height": 844,
+        "drawerScroll": 0,
+        "bodyOverflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 1000,
+        "drawerScroll": 0,
+        "bodyOverflow": 0
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "drawerScroll": 0,
+        "bodyOverflow": 144
+      }
+    ],
+    "history": {
+      "total": 1000,
+      "batches": [
+        20,
+        60,
+        100,
+        140,
+        180,
+        220,
+        260
+      ],
+      "maxMountedRows": 23
+    }
+  }
+}

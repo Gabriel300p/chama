@@ -216,3 +216,37 @@ it("não enfileira envio offline para executar quando a rede voltar", async () =
 	}
 	expect(calls).toBe(1);
 });
+
+it("groups a synchronous SSE burst into one refresh and discards the previous operation before replacement", async () => {
+	let listener: ((event: ContactServiceEvent) => void) | undefined;
+	const service = Object.assign(
+		new TestService([makeContact("esquina", "old")]),
+		{
+			subscribe(callback: (event: ContactServiceEvent) => void) {
+				listener = callback;
+				return () => {};
+			},
+		},
+	);
+	const hook = renderHook(() => useContacts(), { wrapper: wrapper(service) });
+	await waitFor(() => expect(hook.result.current.isSuccess).toBe(true));
+	await act(async () => {
+		for (let i = 0; i < 10; i++) listener?.({ type: "changed" });
+	});
+	await waitFor(() => expect(service.reads).toBe(2));
+	let release: ((rows: Contact[]) => void) | undefined;
+	service.list = () =>
+		new Promise<Contact[]>((resolve) => {
+			release = resolve;
+		});
+	await act(async () => {
+		listener?.({ type: "changed", operationChanged: true });
+	});
+	await waitFor(() => expect(hook.result.current.data).toBeUndefined());
+	await act(async () => {
+		release?.([makeContact("esquina", "new")]);
+	});
+	await waitFor(() =>
+		expect(hook.result.current.data?.[0].reference).toBe("new"),
+	);
+});

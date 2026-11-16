@@ -1,26 +1,27 @@
-import { DemoControls } from "@chama/demo";
 import {
 	createRootRoute,
 	createRoute,
 	createRouter,
+	lazyRouteComponent,
 	Outlet,
 	RouterProvider,
 } from "@tanstack/react-router";
 import { StrictMode } from "react";
-import { preload } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { ContactRuntimeProvider } from "./app/providers/ContactRuntimeProvider";
-import emptyArt from "./assets/empty-3d.webp";
 import { pwaInstaller } from "./InstallApp/installer";
 import "@chama/ui/styles.css";
 import "./courier.css";
+import "./ConfirmConversation/styles.css";
+import "./ContactFocus/styles.css";
+import "./Notifications/styles.css";
 import "./PushNotifications/styles.css";
 import "./QrCode/styles.css";
 const rootRoute = createRootRoute({ component: Outlet });
 const stopInstallCapture = pwaInstaller.start();
 import.meta.hot?.dispose(stopInstallCapture);
-preload(emptyArt, { as: "image", fetchPriority: "high" });
+
 const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/",
@@ -30,7 +31,7 @@ const indexRoute = createRoute({
 const demoRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/__demo",
-	component: DemoControls,
+	component: lazyRouteComponent(() => import("@chama/demo"), "DemoControls"),
 });
 const router = createRouter({
 	basepath: import.meta.env.BASE_URL,

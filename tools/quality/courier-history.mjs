@@ -9,7 +9,8 @@ import { generateVAPIDKeys } from "web-push";
 import { createContactServer } from "../../apps/api/src/server.ts";
 import { ContactStore } from "../../packages/mock/src/store.ts";
 
-const origin = "http://127.0.0.1:51938";
+const previewPort = Number(process.env.CHAMA_HISTORY_PORT ?? 51938);
+const origin = `http://127.0.0.1:${previewPort}`;
 const output =
 	process.env.CHAMA_HISTORY_QA_OUTPUT ??
 	"docs/evidence/courier-push/history-motion";
@@ -43,7 +44,7 @@ const preview = spawn(process.execPath, ["tools/portfolio/preview.mjs"], {
 	env: {
 		...process.env,
 		CHAMA_PORTFOLIO_API_PORT: String(app.server.address().port),
-		CHAMA_PORTFOLIO_PREVIEW_PORT: "51938",
+		CHAMA_PORTFOLIO_PREVIEW_PORT: String(previewPort),
 	},
 	stdio: ["ignore", "pipe", "inherit"],
 });
@@ -105,7 +106,7 @@ try {
 		chromiumSandbox: true,
 	});
 	await check(
-		"empty waits for the image, enters as one composition and omits the pending section",
+		"empty preserves readable copy while the image loads and omits the pending section",
 		async () => {
 			const context = await pageContext({ reducedMotion: "no-preference" });
 			const page = await context.newPage();
@@ -128,12 +129,13 @@ try {
 				await page.locator(".empty-card img").evaluate((el) => el.complete),
 				false,
 			);
-			assert.equal(
-				await page
-					.locator("#empty-heading")
-					.evaluate((el) => getComputedStyle(el.parentElement).opacity),
-				"0",
-			);
+			await expect
+				.poll(() =>
+					page
+						.locator("#empty-heading")
+						.evaluate((el) => getComputedStyle(el.parentElement).opacity),
+				)
+				.toBe("1");
 			await expect(page.locator(".pending-section")).toHaveCount(0);
 			release();
 			await expect(page.locator(".empty-card")).toHaveAttribute(

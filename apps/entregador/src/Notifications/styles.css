@@ -1,0 +1,193 @@
+/* Notifications: unread arrivals in the inbox; threshold warnings stay transient. */
+.notice-trigger.notification-trigger {
+	width: 48px;
+	height: 48px;
+	border: 0;
+	background: #343a37;
+	color: #7cc9b7;
+}
+.notice-trigger.notification-trigger svg {
+	width: 22px;
+	height: 22px;
+}
+.notice-trigger #notice-count {
+	background: #a7c4b5;
+	color: #134e4a;
+	border-color: var(--bg);
+}
+.notice-trigger[data-pulsing="true"] {
+	animation: notification-pulse 450ms ease-in-out 2;
+}
+@keyframes notification-pulse {
+	0%,
+	100% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 #7cc9b700;
+	}
+	50% {
+		transform: scale(1.08);
+		box-shadow:
+			0 0 0 6px #7cc9b722,
+			0 0 20px #7cc9b733;
+	}
+}
+.courier-drawer-overlay {
+	background: #000c;
+}
+.courier-drawer {
+	background: #111412;
+	color: var(--text);
+	font-family: var(--font-body);
+	box-shadow: 0 -16px 64px #0008;
+	border-radius: 28px 28px 0 0;
+}
+.courier-drawer .drawer-heading h2 {
+	font-family: var(--font-display);
+	font-size: 25px;
+	font-weight: 650;
+}
+.courier-drawer .drawer-heading p {
+	color: #aaafac;
+}
+.courier-drawer-handle {
+	background: #606b65;
+}
+.notice-scroll {
+	padding: 0 2px 2px;
+}
+.notice-group h3 {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	font: 650 16px / 1.4 var(--font-display);
+	color: var(--text);
+	margin: 0 0 8px;
+}
+.notice-group h3 > span {
+	color: #aab4ae;
+	font: 500 11px / 1 var(--font-body);
+}
+.notice-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.notice-group .notice-row {
+	min-height: 94px;
+	border-bottom-color: #ffffff0c;
+	padding: 16px 0;
+	gap: 12px;
+}
+.notice-row .notice-copy > span {
+	color: #d3d8d5;
+	font-size: 12px;
+	line-height: 1.45;
+	margin-top: 4px;
+}
+.notice-row .notice-copy small {
+	color: #aab4ae;
+	font-size: 11px;
+	line-height: 1.5;
+	margin-top: 5px;
+}
+.notice-row i {
+	background: #7cc9b7;
+	flex: 0 0 6px;
+}
+.notice-row[data-read="true"] {
+	opacity: 1;
+}
+.notice-read-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+.notice-read-heading h3 {
+	margin: 0;
+}
+.notice-empty {
+	color: #aab4ae;
+	font-size: 13px;
+	line-height: 1.6;
+	padding: 16px 0;
+}
+.notice-row:focus-visible {
+	outline: 2px solid #7cc9b7;
+	outline-offset: -2px;
+	border-radius: 10px;
+}
+.notification-toast-layer {
+	position: fixed;
+	top: calc(env(safe-area-inset-top, 0px) + 12px);
+	left: 50%;
+	translate: -50% 0;
+	width: min(100%, 480px);
+	padding: 0 16px;
+	z-index: 80;
+	pointer-events: none;
+}
+.notification-toast {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid #ffffff0c;
+	border-radius: 18px;
+	background: #202623;
+	box-shadow: 0 12px 28px #0006;
+	color: #f2f1ef;
+	font-family: var(--font-body);
+}
+.notification-toast > div {
+	min-width: 0;
+}
+.notification-toast strong {
+	display: block;
+	font: 650 15px / 1.35 var(--font-display);
+}
+.notification-toast > div > span {
+	display: block;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #ccd7cf;
+	margin-top: 3px;
+	overflow-wrap: anywhere;
+}
+.notification-toast .store-logo {
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+}
+.notification-toast .store-brand-mark {
+	width: 24px;
+	height: 24px;
+}
+.toast-bell {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+	background: #343f39;
+	color: #7cc9b7;
+}
+.notification-toast .toast-bell svg {
+	width: 21px;
+	height: 21px;
+	stroke: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.notice-trigger[data-pulsing="true"] {
+		animation-name: notification-pulse-reduced;
+	}
+	@keyframes notification-pulse-reduced {
+		0%,
+		100% {
+			background: #343a37;
+		}
+		50% {
+			background: #496255;
+		}
+	}
+}

@@ -1,7 +1,7 @@
 "use client";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import * as React from "react";
-import { type LandPalette, paintLandscape } from "./card-deck-landscapes";
+import type { LandPalette } from "./card-deck-landscapes";
 import "./card-deck-carousel.css";
 
 export type { LandPalette } from "./card-deck-landscapes";
@@ -167,26 +167,45 @@ export default function CardDeckCarousel({
 	const callback = React.useRef(onChange);
 	callback.current = onChange;
 	const reduce = useReducedMotion();
+	const slideIndexes = React.useMemo(
+		() =>
+			new Map(slides.map((slide, index) => [slide.id ?? String(index), index])),
+		[slides],
+	);
 	const keyFor = (index: number) => slides[index]?.id ?? String(index);
-	const keys = slides
-		.map((slide, index) => slide.id ?? String(index))
-		.join("|");
-	const paintingKey = renderSlide
-		? ""
-		: slides
-				.map((s, i) =>
-					s.image ? "" : `${s.palette ?? "dawn"}:${s.seed ?? i + 1}`,
-				)
-				.join("|");
+	const keys = React.useMemo(
+		() => slides.map((slide, index) => slide.id ?? String(index)).join("|"),
+		[slides],
+	);
+	const paintingKey = React.useMemo(
+		() =>
+			renderSlide
+				? ""
+				: slides
+						.map((s, i) =>
+							s.image ? "" : `${s.palette ?? "dawn"}:${s.seed ?? i + 1}`,
+						)
+						.join("|"),
+		[slides, renderSlide],
+	);
+
 	React.useEffect(() => {
 		if (!paintingKey) return;
-		const images: Record<string, string> = {};
-		for (const key of new Set(paintingKey.split("|").filter(Boolean))) {
-			const [palette, seed] = key.split(":");
-			images[key] = paintLandscape(Number(seed), palette as LandPalette);
-		}
-		setPainted(images);
+		let alive = true;
+		void import("./card-deck-landscapes").then(({ paintLandscape }) => {
+			if (!alive) return;
+			const images: Record<string, string> = {};
+			for (const key of new Set(paintingKey.split("|").filter(Boolean))) {
+				const [palette, seed] = key.split(":");
+				images[key] = paintLandscape(Number(seed), palette as LandPalette);
+			}
+			setPainted(images);
+		});
+		return () => {
+			alive = false;
+		};
 	}, [paintingKey]);
+
 	const cancel = React.useCallback(() => {
 		if (timer.current) clearTimeout(timer.current);
 		timer.current = null;
@@ -366,6 +385,12 @@ export default function CardDeckCarousel({
 		else setOver(null);
 	}
 	const active = slides[top];
+	const visibleIndexes = Array.from({ length: Math.min(n, 4) }, (_, depth) =>
+		wrap(top + depth, n),
+	);
+	const overrideIndex = over ? (slideIndexes.get(over.key) ?? -1) : -1;
+	if (overrideIndex >= 0 && !visibleIndexes.includes(overrideIndex))
+		visibleIndexes.push(overrideIndex);
 	const labels = renderSlide
 		? { previous: "Contato anterior", next: "Próximo contato" }
 		: { previous: "Imagem anterior", next: "Próxima imagem" };
@@ -412,7 +437,8 @@ export default function CardDeckCarousel({
 				data-content={autoHeight || undefined}
 				style={autoHeight ? { height: deckHeight } : undefined}
 			>
-				{slides.map((slide, i) => {
+				{visibleIndexes.map((i) => {
+					const slide = slides[i];
 					const depth = wrap(i - top, n),
 						p = deckPose(depth, tiltFor(i, scatter), reduce),
 						o = over?.key === keyFor(i) ? over : null,

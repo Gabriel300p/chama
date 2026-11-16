@@ -1,6 +1,6 @@
 import type { Contact } from "@chama/domain";
 import { BellIcon, CaretDownIcon, XIcon } from "@phosphor-icons/react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Drawer } from "vaul";
 import { StoreMark } from "../StoreMark";
 import { formatBrasiliaTime } from "../time";
@@ -28,6 +28,10 @@ export function NotificationCenter({
 	const [readOpen, setReadOpen] = useState(false);
 	const selection = useRef<string | null>(null);
 	const navigating = useRef(false);
+	const contactsById = useMemo(
+		() => new Map(contacts.map((contact) => [contact.id, contact])),
+		[contacts],
+	);
 	const unread = notifications.unread.length;
 	const select = (notice: ArrivalNotice) => {
 		if (busy) return;
@@ -43,7 +47,7 @@ export function NotificationCenter({
 		onSelect(id);
 	};
 	const row = (notice: ArrivalNotice) => {
-		const contact = contacts.find((item) => item.id === notice.contactId);
+		const contact = contactsById.get(notice.contactId);
 		if (!contact) return null;
 		return (
 			<li key={notice.id}>
@@ -188,7 +192,7 @@ export function NotificationCenter({
 									>
 										<div className="pending-accordion-content">
 											<ul className="notice-list">
-												{notifications.read.map(row)}
+												{readOpen && notifications.read.map(row)}
 											</ul>
 										</div>
 									</div>

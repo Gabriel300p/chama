@@ -1,3 +1,5 @@
+[Avaliação e finalização do Entregador](entregador-finalizacao.md): responsabilidades, exemplos antes/depois, recuperação e performance.
+
 # Arquitetura do Chama
 
 [Web Push do Entregador: prova de conceito, operação e limites de validação](courier-push.md).
@@ -47,7 +49,7 @@ Foram adaptados os padrões de composição; não foram copiados singleton de Qu
 
 ## Operação e limites
 
-[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação, banco ou notificações externas. [Serviço compartilhado e HTTPS](shared-service.md).
+[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação ou banco durável. O Entregador possui Web Push opt-in; instalação e entrega em aparelho real ainda precisam de validação física. [Serviço compartilhado e HTTPS](shared-service.md).
 
 ## Admin consolidado
 

@@ -141,9 +141,12 @@ try {
 				return route.continue();
 			});
 			await p.goto(origin + base, { waitUntil: "domcontentloaded" });
-			await expect(p.getByRole("alert")).toContainText(
-				"Não foi possível carregar seus contatos.",
-			);
+			await expect(
+				p.getByRole("heading", {
+					name: "A conexão deu uma pausa.",
+					exact: true,
+				}),
+			).toBeVisible({ timeout: 15000 });
 			await expect(p.locator(".courier-skeleton")).toHaveCount(0);
 			mode = "retry";
 			await p

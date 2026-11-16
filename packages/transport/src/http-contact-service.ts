@@ -13,6 +13,7 @@ import {
 	settingsResultSchema,
 	snapshotSchema,
 } from "./protocol";
+import { requestLifetime } from "./request-lifetime";
 
 class HttpContactService implements ContactService, AdminOperationService {
 	private sessionId: string | undefined;
@@ -49,8 +50,10 @@ class HttpContactService implements ContactService, AdminOperationService {
 		for (const listener of this.listeners) listener(event);
 	}
 	private observe(sessionId: string) {
-		if (this.sessionId && this.sessionId !== sessionId) this.epoch += 1;
+		const changed = !!this.sessionId && this.sessionId !== sessionId;
+		if (changed) this.epoch += 1;
 		this.sessionId = sessionId;
+		if (changed) this.emit({ type: "changed", operationChanged: true });
 	}
 	private markExpired() {
 		this.expired = true;
@@ -101,59 +104,73 @@ class HttpContactService implements ContactService, AdminOperationService {
 			throw error;
 		}
 	}
-	private async request(path: string, input?: unknown): Promise<unknown> {
-		let response: Response;
+	private async request(
+		path: string,
+		input?: unknown,
+		signal?: AbortSignal,
+	): Promise<unknown> {
+		const lifetime = requestLifetime(signal);
 		try {
-			response = await fetch(`${this.baseUrl}${path}`, {
-				method: input === undefined ? "GET" : "POST",
-				headers:
-					input === undefined
-						? undefined
-						: { "Content-Type": "application/json" },
-				body: input === undefined ? undefined : JSON.stringify(input),
-				cache: "no-store",
-				signal: AbortSignal.timeout(10000),
-			});
-		} catch {
-			this.emit({ type: "connection", status: "reconnecting" });
-			throw new ContactServiceError(
-				"Sem confirmação do serviço. Seus dados foram preservados; tente novamente.",
-				undefined,
-				"unavailable",
-			);
-		}
-		let payload: unknown;
-		try {
-			payload = await response.json();
-		} catch {
-			this.emit({ type: "connection", status: "reconnecting" });
-			throw new ContactServiceError(
-				"A resposta do serviço foi interrompida. Confira os dados e tente novamente.",
-				undefined,
-				"unavailable",
-			);
-		}
-		if (!response.ok) {
-			if (response.status >= 500)
+			signal?.throwIfAborted();
+			let response: Response;
+			try {
+				response = await fetch(`${this.baseUrl}${path}`, {
+					method: input === undefined ? "GET" : "POST",
+					headers:
+						input === undefined
+							? undefined
+							: { "Content-Type": "application/json" },
+					body: input === undefined ? undefined : JSON.stringify(input),
+					cache: "no-store",
+					signal: lifetime.signal,
+				});
+			} catch {
+				if (signal?.aborted)
+					throw signal.reason ?? new DOMException("Cancelled", "AbortError");
 				this.emit({ type: "connection", status: "reconnecting" });
-			const error = errorSchema.safeParse(payload);
-			if (error.success) {
-				if (error.data.code === "session_expired") this.markExpired();
-				if (error.data.code === "session_changed")
-					this.emit({ type: "changed" });
 				throw new ContactServiceError(
-					error.data.message,
-					error.data.existingId,
-					error.data.code,
+					"Sem confirmação do serviço. Seus dados foram preservados; tente novamente.",
+					undefined,
+					"unavailable",
 				);
 			}
-			throw new ContactServiceError(
-				"Não foi possível consultar o serviço. Tente novamente.",
-				undefined,
-				"unavailable",
-			);
+			let payload: unknown;
+			try {
+				payload = await response.json();
+			} catch {
+				if (signal?.aborted)
+					throw signal.reason ?? new DOMException("Cancelled", "AbortError");
+				this.emit({ type: "connection", status: "reconnecting" });
+				throw new ContactServiceError(
+					"A resposta do serviço foi interrompida. Confira os dados e tente novamente.",
+					undefined,
+					"unavailable",
+				);
+			}
+			if (!response.ok) {
+				if (response.status >= 500)
+					this.emit({ type: "connection", status: "reconnecting" });
+				const error = errorSchema.safeParse(payload);
+				if (error.success) {
+					if (error.data.code === "session_expired") this.markExpired();
+					if (error.data.code === "session_changed")
+						this.emit({ type: "changed" });
+					throw new ContactServiceError(
+						error.data.message,
+						error.data.existingId,
+						error.data.code,
+					);
+				}
+				throw new ContactServiceError(
+					"Não foi possível consultar o serviço. Tente novamente.",
+					undefined,
+					"unavailable",
+				);
+			}
+			return payload;
+		} finally {
+			lifetime.dispose();
 		}
-		return payload;
 	}
 	async read() {
 		if (this.visitorSession) await this.ensureVisitor();
@@ -199,10 +216,12 @@ class HttpContactService implements ContactService, AdminOperationService {
 		return (await this.changeSettings("/settings/attention", { minutes }))
 			.attentionMinutes;
 	}
-	async list() {
+	async list(options?: { signal?: AbortSignal }) {
 		if (this.visitorSession) await this.ensureVisitor();
 		const epoch = this.epoch;
-		const snapshot = snapshotSchema.parse(await this.request("/contacts"));
+		const snapshot = snapshotSchema.parse(
+			await this.request("/contacts", undefined, options?.signal),
+		);
 		if (epoch !== this.epoch && snapshot.sessionId !== this.sessionId)
 			throw new ContactServiceError(
 				"A demonstração foi reiniciada. Atualizando os contatos.",

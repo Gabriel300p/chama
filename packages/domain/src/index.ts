@@ -31,12 +31,12 @@ type ContactConnectionStatus =
 	| "reconnecting"
 	| "expired";
 type ContactServiceEvent =
-	| { type: "changed" }
+	| { type: "changed"; operationChanged?: true }
 	| { type: "connection"; status: ContactConnectionStatus };
 interface ContactService {
 	renewSession?(): Promise<void>;
 	subscribe?(listener: (event: ContactServiceEvent) => void): () => void;
-	list(): Promise<Contact[]>;
+	list(options?: { signal?: AbortSignal }): Promise<Contact[]>;
 	create(
 		storeId: string,
 		data: RequestData,

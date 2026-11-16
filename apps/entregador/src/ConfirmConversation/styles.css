@@ -1,0 +1,46 @@
+/* Chama teal belongs to the explicit confirmation action. */
+.courier-confirm {
+	min-width: 0;
+	--stc-font: Manrope, sans-serif;
+	--stc-track: #282523;
+	--stc-fill: #a7c4b5;
+	--stc-knob-ink: #f2f1ef;
+	--stc-label-color: #ddd8d2;
+	--stc-label-size: 12px;
+	--stc-success: var(--brand-teal);
+	--stc-success-ink: var(--brand-cream);
+	--stc-success-icon: var(--brand-sage);
+	--stc-focus: #f2f1ef;
+	--stc-error-ink: #ffc5bb;
+}
+.courier-confirm .stc-track {
+	box-shadow: inset 0 1px #ffffff0d;
+}
+.courier-confirm .stc-knob {
+	box-shadow:
+		0 4px 12px #0004,
+		inset 0 1px #ffffff1a;
+}
+.courier-confirm .stc-fill-mask {
+	opacity: 0;
+}
+.courier-confirm .stc-track[data-dragging] {
+	background: #142622;
+}
+.courier-confirm .stc-track[data-dragging] .stc-fill-mask {
+	opacity: 1;
+}
+.courier-confirm .stc-track[data-dragging] .stc-knob {
+	background: var(--brand-teal);
+	color: var(--brand-cream);
+}
+.courier-confirm .stc-label,
+.courier-confirm .stc-track[data-armed] .stc-label,
+.courier-confirm[data-state="error"] .stc-label {
+	padding-left: 56px;
+	padding-right: 8px;
+}
+.courier-confirm .stc-track[data-armed] .stc-label,
+.courier-confirm[data-state="error"] .stc-label {
+	font-size: 11px;
+}

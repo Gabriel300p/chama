@@ -53,7 +53,7 @@ export function EmptyState({
 			{!ready && <output className="sr-only">Preparando seus contatos…</output>}
 			<motion.div
 				initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-				animate={{ opacity: ready ? 1 : 0, y: ready || reduced ? 0 : 12 }}
+				animate={{ opacity: 1, y: 0 }}
 				transition={{ duration: reduced ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
 			>
 				<img
@@ -65,6 +65,10 @@ export function EmptyState({
 					decoding="async"
 					loading="eager"
 					hidden={failed}
+					style={{
+						opacity: ready ? 1 : 0,
+						transition: reduced ? "none" : "opacity .2s ease",
+					}}
 				/>
 				<h1 id="empty-heading" tabIndex={-1}>
 					{hasPending ? "Escolha uma conversa." : "Por aqui, tudo em dia."}

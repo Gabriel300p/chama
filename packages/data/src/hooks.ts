@@ -1,19 +1,37 @@
-import type { RequestData } from "@chama/domain";
+import { ContactServiceError, type RequestData } from "@chama/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContactRuntime } from "./context";
 import { contactKeys } from "./query-keys";
 
-function useContacts(storeId?: string) {
+function useContacts(
+	storeId?: string,
+	{ recovery = false }: { recovery?: boolean } = {},
+) {
 	const { service, id } = useContactRuntime();
 	return useQuery({
 		queryKey: contactKeys.list(id, storeId),
-		queryFn: async () => {
-			const contacts = await service.list();
+		queryFn: async ({ signal }) => {
+			const contacts = await service.list({ signal });
 			return storeId
 				? contacts.filter((contact) => contact.storeId === storeId)
 				: contacts;
 		},
-		refetchInterval: service.subscribe ? false : 15000,
+		refetchInterval: (query) =>
+			recovery && query.state.status === "error"
+				? 15000
+				: service.subscribe
+					? false
+					: 15000,
+		refetchOnWindowFocus: !(recovery && service.subscribe),
+		refetchOnReconnect: !(recovery && service.subscribe),
+		networkMode: recovery ? "online" : "always",
+		retry: recovery
+			? (failures, error) =>
+					failures < 2 &&
+					error instanceof ContactServiceError &&
+					["unavailable", "session_changed"].includes(error.code)
+			: false,
+		retryDelay: (attempt) => (attempt === 0 ? 1000 : 3000),
 	});
 }
 function useCreateContact() {
@@ -44,6 +62,7 @@ function useConfirmContact() {
 			service.confirm(input.id, input.courierId),
 		onSuccess: () =>
 			client.invalidateQueries({ queryKey: contactKeys.all(id) }),
+		onError: () => client.invalidateQueries({ queryKey: contactKeys.all(id) }),
 	});
 }
 export { useContacts, useCreateContact, useConfirmContact };

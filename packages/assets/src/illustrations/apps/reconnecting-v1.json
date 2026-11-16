@@ -1,0 +1,8 @@
+{
+  "source": "Built-in image generation, existing empty-3d.webp as style reference",
+  "referenceSha256": "62d1c1fb428c9d5f07e29adb386cb62cc903ec15e37c29b970b14a9eb5b50480",
+  "originalSha256": "3291a7d4f9c8aa36075b1e6bf816370e2aacd911504e507cc142bd0bb20196f4",
+  "productionSha256": "d6414be3c9c11cb1cf66c1da889e183805bd8a2bc3e440d11d40754822e5edeb",
+  "adaptation": "Production derivative: encode and downsample to max 640px, preserve alpha; canonical image unchanged.",
+  "direction": "Rounded matte 3D smartphone reconnecting; deep teal, sage, charcoal and cream, transparent. Generated asset is not a new approval by Gabriel."
+}

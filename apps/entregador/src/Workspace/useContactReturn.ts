@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useRef } from "react";
+import { type RefObject, useCallback, useEffect, useRef } from "react";
 
 /** A return to the hero is interruptible; a later choice owns its focus and scroll. */
-export function useContactReturn(reduced: boolean) {
+export function useContactReturn(
+	reduced: boolean,
+	scope: RefObject<HTMLElement | null>,
+	hero: RefObject<HTMLElement | null>,
+) {
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const frame = useRef<number | null>(null);
 	const request = useRef<{
@@ -49,10 +53,11 @@ export function useContactReturn(reduced: boolean) {
 			const finish = () => {
 				frame.current = null;
 				request.current = null;
-				const hero = document.querySelector<HTMLElement>(".hero-stage");
-				if (hero) hero.inert = false;
+				if (hero.current) hero.current.inert = false;
 				if (focus)
-					document.getElementById(headingId)?.focus({ preventScroll: true });
+					scope.current
+						?.querySelector<HTMLElement>(`#${headingId}`)
+						?.focus({ preventScroll: true });
 			};
 			const start = () => {
 				timer.current = null;
@@ -76,7 +81,7 @@ export function useContactReturn(reduced: boolean) {
 			if (delay > 0 && !reduced) timer.current = setTimeout(start, delay);
 			else start();
 		},
-		[cancelReturn, reduced],
+		[cancelReturn, reduced, scope, hero],
 	);
 
 	useEffect(() => {

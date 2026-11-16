@@ -2,6 +2,7 @@ import type { Contact } from "@chama/domain";
 import {
 	useCallback,
 	useEffect,
+	useMemo,
 	useReducer,
 	useSyncExternalStore,
 } from "react";
@@ -68,12 +69,20 @@ export function useCourierNotifications(
 		(id: number) => dispatch({ type: "exited", id }),
 		[],
 	);
-	const unread = state.notices
-		.filter((notice) => notice.readAt === null)
-		.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-	const read = state.notices
-		.filter((notice) => notice.readAt !== null)
-		.sort((a, b) => (b.readAt ?? 0) - (a.readAt ?? 0));
+	const unread = useMemo(
+		() =>
+			state.notices
+				.filter((notice) => notice.readAt === null)
+				.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+		[state.notices],
+	);
+	const read = useMemo(
+		() =>
+			state.notices
+				.filter((notice) => notice.readAt !== null)
+				.sort((a, b) => (b.readAt ?? 0) - (a.readAt ?? 0)),
+		[state.notices],
+	);
 	return {
 		unread,
 		read,

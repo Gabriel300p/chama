@@ -1,0 +1,38 @@
+{
+  "scope": "Controlled subscription and provider; real UI/API/Service Worker. No physical-device delivery assertion.",
+  "checks": [
+    "entry offers permission without a menu action or a premature native request",
+    "gray circular QR opens a minimal drawer with inline copy and no extra actions",
+    "a direct browser entry activates after one user tap without requiring a QR invitation",
+    "previous conversations share pending focus and all four are navigable in the deck",
+    "Loja request reaches toast, inbox and enrolled device while previous cards stay available",
+    "push URL selects without confirming; one reminder stops after explicit confirmation",
+    "confirmed and expired push links consult current state without auto-confirmation",
+    "denied permission is requested once and never creates a device credential",
+    "iPhone browser explains installation without download dialogs or a premature permission call",
+    "installed PWA with permission already granted connects quietly without another prompt"
+  ],
+  "axe": [
+    {
+      "label": "permission entry desktop",
+      "violations": []
+    },
+    {
+      "label": "QR drawer",
+      "violations": []
+    },
+    {
+      "label": "history focus",
+      "violations": []
+    },
+    {
+      "label": "notifications without settings action",
+      "violations": []
+    },
+    {
+      "label": "iPhone entry instructions",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
