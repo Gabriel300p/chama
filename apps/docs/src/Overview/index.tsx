@@ -168,6 +168,14 @@ function Overview() {
 						</span>
 					</Link>
 				</div>
+				<p>
+					<Link
+						className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+						to="/design/evolution/entregador"
+					>
+						Uma tela, muitas decisões: explorar a evolução do Entregador →
+					</Link>
+				</p>
 			</section>
 			<section
 				className="case-home-section border-t border-border py-12 max-compact:py-8"

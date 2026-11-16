@@ -17,19 +17,20 @@ function NavGroup({
 	const [open, setOpen] = useState(
 		group === activeGroup || group === "Produto",
 	);
+	const groupId = `nav-${group.replaceAll(" ", "-")}`;
 	return (
 		<div className="docs-nav-group">
 			<button
 				type="button"
 				className="docs-nav-group-toggle transition-colors duration-160 ease-action motion-reduce:transition-none"
 				aria-expanded={open}
-				aria-controls={`nav-${group}`}
+				aria-controls={groupId}
 				onClick={() => setOpen(!open)}
 			>
 				<span>{group}</span>
 				<span aria-hidden="true">{open ? "−" : "+"}</span>
 			</button>
-			<div id={`nav-${group}`} hidden={!open}>
+			<div id={groupId} hidden={!open}>
 				{Navigation.filter((item) => item.group === group).map((item) => (
 					<Link
 						className="transition-colors duration-160 ease-action motion-reduce:transition-none"

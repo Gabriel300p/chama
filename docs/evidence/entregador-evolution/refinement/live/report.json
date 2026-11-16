@@ -1,0 +1,27 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "checks": [
+    "documentary integrity and lazy entry from the existing Central",
+    "mobile navigation, route reload, presentation and contextual entry points"
+  ],
+  "audits": [
+    {
+      "name": "construction-light-1440",
+      "violations": []
+    },
+    {
+      "name": "construction-light-390",
+      "violations": []
+    },
+    {
+      "name": "construction-dark-1440",
+      "violations": []
+    },
+    {
+      "name": "construction-dark-390",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

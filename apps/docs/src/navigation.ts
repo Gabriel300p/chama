@@ -10,9 +10,15 @@ const Navigation = [
 		path: "/product/traceability",
 	},
 	{ group: "Produto", label: "Decisões", path: "/product/decisions" },
+
 	{ group: "Produto", label: "Entrega atual", path: "/product/delivery" },
 	{ group: "Produto", label: "Backlog e evoluções", path: "/product/backlog" },
 	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
+	{
+		group: "Processo de design",
+		label: "Evolução do Entregador",
+		path: "/design/evolution/entregador",
+	},
 	{
 		group: "Engenharia",
 		label: "Construção com IA",
@@ -22,6 +28,11 @@ const Navigation = [
 		group: "Engenharia",
 		label: "Arquitetura e responsabilidades",
 		path: "/engineering/architecture",
+	},
+	{
+		group: "Engenharia",
+		label: "Entregador: código e qualidade",
+		path: "/engineering/entregador",
 	},
 	{ group: "Marca", label: "Visão geral", path: "/brand" },
 	...[

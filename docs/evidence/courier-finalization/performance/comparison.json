@@ -1,0 +1,44 @@
+{
+  "method": "3 fresh contexts per volume, sandboxed Chrome, viewport 390x844, CPU throttle 4x, local fixture; wall time includes automation. Heap after forced GC. Not physical-device or user-research evidence.",
+  "beforeRevision": "b55ad69036d4e191020c9a05d253b3a4a4eb595b",
+  "afterRevision": "1abc97b65331254f499d09e668d5184d2a826d52",
+  "volumes": [
+    {
+      "count": 20,
+      "beforeReadyMs": 1823,
+      "afterReadyMs": 1733,
+      "beforeHeap": 6547388,
+      "afterHeap": 6559384,
+      "beforeTaskSeconds": 2.286248,
+      "afterTaskSeconds": 2.183635,
+      "cards": 4,
+      "historyRows": 6,
+      "reads": 2
+    },
+    {
+      "count": 200,
+      "beforeReadyMs": 1691,
+      "afterReadyMs": 1711,
+      "beforeHeap": 6670956,
+      "afterHeap": 6715048,
+      "beforeTaskSeconds": 2.385857,
+      "afterTaskSeconds": 2.101244,
+      "cards": 4,
+      "historyRows": 6,
+      "reads": 2
+    },
+    {
+      "count": 2000,
+      "beforeReadyMs": 3009,
+      "afterReadyMs": 2044,
+      "beforeHeap": 7523948,
+      "afterHeap": 7567164,
+      "beforeTaskSeconds": 3.742569,
+      "afterTaskSeconds": 2.524082,
+      "cards": 4,
+      "historyRows": 6,
+      "reads": 2
+    }
+  ],
+  "limitations": "Three samples, shared host and simulated CPU. Median observations only; not causal proof or physical-device performance."
+}

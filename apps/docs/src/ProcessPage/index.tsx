@@ -54,6 +54,25 @@ function ProcessPage() {
 					),
 				},
 				{
+					id: "evolucao",
+					title: "As decisões aparecem na tela",
+					content: (
+						<>
+							<p>
+								O Entregador passou por explorações, uma direção retomada e
+								refinamentos de gesto, confirmação e leitura. Sete marcos
+								conectam as mudanças aos motivos; o arquivo preserva 26
+								revisões.
+							</p>
+							<p>
+								<Link to="/design/evolution/entregador">
+									Percorrer a evolução do Entregador →
+								</Link>
+							</p>
+						</>
+					),
+				},
+				{
 					id: "verificacao",
 					title: "Do código à evidência",
 					content: (

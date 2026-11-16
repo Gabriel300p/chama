@@ -4,6 +4,26 @@ import { ProcessExamples } from "../../content/process";
 function Construction() {
 	return (
 		<>
+			<section
+				className="docs-callout"
+				aria-labelledby="construction-evolution-title"
+			>
+				<h2 id="construction-evolution-title">
+					Voltar também faz parte de evoluir.
+				</h2>
+				<p>
+					Uma composição do Entregador foi rejeitada; o carrossel voltou e
+					ganhou refinamentos de gesto, confirmação e notificações. A evolução
+					mostra o critério de Gabriel nas escolhas, não uma sequência
+					automática de acertos da IA.
+				</p>
+				<Link
+					className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+					to="/design/evolution/entregador"
+				>
+					Sete marcos. 27 revisões. Entender a evolução →
+				</Link>
+			</section>
 			<div className="process-examples">
 				{ProcessExamples.map((example, index) => (
 					<section key={example.title}>

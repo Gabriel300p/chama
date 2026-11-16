@@ -1,0 +1,64 @@
+{
+  "phase": "gesture-refactored",
+  "release": {
+    "revision": "1abc97b65331254f499d09e668d5184d2a826d52",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T20:17:43.319Z",
+    "app": "entregador"
+  },
+  "method": "3 fresh contexts per volume, sandboxed Chrome, viewport 390x844, CPU throttle 4x, local fixture; wall time includes automation. Heap after forced GC. Not physical-device or user-research evidence.",
+  "samples": [
+    {
+      "gesture": {
+        "samples": 85,
+        "medianFrameGapMs": 16.700000000000728,
+        "longFramesOver50ms": 25,
+        "taskMs": 1121
+      },
+      "count": 2000,
+      "attempt": 1,
+      "readyMs": 1825,
+      "heapBytes": 8320212,
+      "nodes": 549,
+      "taskSeconds": 4.021756,
+      "reads": 2,
+      "cards": 4,
+      "historyRows": 6
+    },
+    {
+      "gesture": {
+        "samples": 69,
+        "medianFrameGapMs": 49.899999999999636,
+        "longFramesOver50ms": 12,
+        "taskMs": 962
+      },
+      "count": 2000,
+      "attempt": 2,
+      "readyMs": 1767,
+      "heapBytes": 8349860,
+      "nodes": 549,
+      "taskSeconds": 3.850105,
+      "reads": 2,
+      "cards": 4,
+      "historyRows": 6
+    },
+    {
+      "gesture": {
+        "samples": 63,
+        "medianFrameGapMs": 49.90000000000009,
+        "longFramesOver50ms": 23,
+        "taskMs": 965
+      },
+      "count": 2000,
+      "attempt": 3,
+      "readyMs": 2033,
+      "heapBytes": 8841340,
+      "nodes": 549,
+      "taskSeconds": 4.513367,
+      "reads": 2,
+      "cards": 4,
+      "historyRows": 6
+    }
+  ],
+  "errors": []
+}

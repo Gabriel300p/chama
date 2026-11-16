@@ -39,6 +39,14 @@ const ProcessPage = lazyRouteComponent(
 	() => import("./ProcessPage"),
 	"ProcessPage",
 );
+const CourierEngineeringPage = lazyRouteComponent(
+	() => import("./CourierEngineeringPage"),
+	"CourierEngineeringPage",
+);
+const CourierEvolutionPage = lazyRouteComponent(
+	() => import("./CourierEvolutionPage"),
+	"CourierEvolutionPage",
+);
 const JourneyPage = lazyRouteComponent(
 	() => import("./JourneyPage"),
 	"JourneyPage",
@@ -145,6 +153,8 @@ const Pages = [
 		component: Presentation,
 	})),
 	{ path: "/engineering/process", component: ProcessPage },
+	{ path: "/engineering/entregador", component: CourierEngineeringPage },
+	{ path: "/design/evolution/entregador", component: CourierEvolutionPage },
 	...[
 		"/brand/identidade",
 		"/brand/expressao",
@@ -245,6 +255,17 @@ const router = createRouter({
 		...Pages.map((page) =>
 			createRoute({ getParentRoute: () => rootRoute, ...page }),
 		),
+		createRoute({
+			getParentRoute: () => rootRoute,
+			path: "/product/evolution/entregador",
+			beforeLoad: ({ location }) => {
+				throw redirect({
+					to: "/design/evolution/entregador",
+					hash: location.hash,
+					replace: true,
+				});
+			},
+		}),
 	]),
 });
 const container = document.getElementById("root");

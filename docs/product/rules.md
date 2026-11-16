@@ -234,3 +234,8 @@ O alinhamento reúne: auxílio solicitado pelo entregador com orientação human
 Cadastros/vínculos (B02), reabertura/correção (B05) e data/intervalo no histórico da Loja (B08) permanecem oportunidades. B03 já é parcialmente contemplado pelas três lojas fixas do mesmo entregador; B07 já tem Central e apresentação, sem alegar pesquisa ou impacto medido. A página separa pesquisa/uso móvel, preparação para operação real e frentes existentes: PWA publicado com validação física pendente; Web Push em prova de conceito isolada, sem alegação de entrega em celular bloqueado ou integração pública nesta revisão.
 
 As perguntas pertencem ao detalhamento futuro de cada item. A tarefa atual autoriza documentação e publicação na Central existente, sem implementar as funcionalidades, alterar os apps, contratar infraestrutura ou promover mapas, rastreamento e avaliações a compromissos de backlog.
+
+
+## Recuperação do Entregador
+
+Leitura lenta usa skeleton; com dados disponíveis, falhas curtas preservam a tela. Após cinco segundos de interrupção, mostrar um único aviso neutro no contato selecionado ou a ilustração de reconexão na área vazia, sem afirmar “tudo em dia”. Leituras transitórias admitem duas tentativas adicionais (1 e 3 segundos), pausam sem rede e repetem a consulta a cada quinze segundos somente enquanto houver erro. Confirmação não tem fila ou retry automático; resposta incerta exige reconsulta. Mudança de operação descarta snapshots anteriores e revalida alvos de push. Sem dados, erro final tem explicação e tentativa manual; imagem nunca bloqueia texto/ação.

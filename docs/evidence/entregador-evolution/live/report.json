@@ -1,0 +1,53 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "checks": [
+    "documentary integrity and lazy entry from the existing Central",
+    "editorial layout and accessibility in both themes and three widths",
+    "keyboard archive, 26 original image hashes, historical links and enlargement",
+    "mobile navigation, route reload, presentation and contextual entry points"
+  ],
+  "audits": [
+    {
+      "name": "light-1440",
+      "violations": []
+    },
+    {
+      "name": "light-390",
+      "violations": []
+    },
+    {
+      "name": "dark-1440",
+      "violations": []
+    },
+    {
+      "name": "dark-390",
+      "violations": []
+    },
+    {
+      "name": "archive-dark-mobile",
+      "violations": []
+    },
+    {
+      "name": "archive-light-mobile",
+      "violations": []
+    },
+    {
+      "name": "construction-light-1440",
+      "violations": []
+    },
+    {
+      "name": "construction-light-390",
+      "violations": []
+    },
+    {
+      "name": "construction-dark-1440",
+      "violations": []
+    },
+    {
+      "name": "construction-dark-390",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

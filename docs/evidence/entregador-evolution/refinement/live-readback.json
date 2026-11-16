@@ -1,0 +1,277 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "observedAt": "2026-11-16T13:30:58.011408+00:00",
+  "sourceHead": "7f3b60e893c60def3ce94dfca476387c2765518e",
+  "sourceHasTaskChanges": true,
+  "oldHtmlSha256": "62ad70fbb3ae90a75256032c1cb4eaae692cec6d4d7e42aeec29e2903a321c17",
+  "rollbackIndex": "/root/.cache/chama-central-wefit/index-before-evolution-20261116T133055Z.html",
+  "retainedIdenticalFiles": 217,
+  "copiedFiles": [
+    "assets/ComponentDocPage-UQ-RYwZ8.js",
+    "assets/RequestPage-CsSPBcVn.js",
+    "assets/ReturnPage-DTZuduha.js",
+    "assets/index-Dn1lF9lR.js",
+    "assets/ArtifactLinks-CB153bdW.js",
+    "assets/AdminPage-DgF9jWnK.js",
+    "assets/DeliveryPage-1Lm7Ok8N.js",
+    "assets/ProcessPage-KHXEMFDV.js",
+    "assets/LibraryPage-BjWGwkmH.js",
+    "assets/DemoLinks-gwM0fIXi.js",
+    "assets/InputPage-B69TNINl.js",
+    "assets/TraceabilityPage-BggnNG0X.js",
+    "assets/StatusPage-CMWCevkS.js",
+    "assets/Presentation-uED-gV1E.js",
+    "assets/demos-BVryPnkC.js",
+    "assets/CourierEvolutionPage-DuTVThro.js",
+    "assets/JourneyPage-CRVlQE5G.js",
+    "assets/index-_yI3q6BX.css",
+    "assets/DiagramExplorer-22r_QeSs.js",
+    "assets/InlineContent-BegpFdkB.js",
+    "assets/CourierEvolutionPage-BrOaVGmE.css",
+    "assets/FeedbackPage-D21hqktK.js",
+    "assets/BrandPage-VL68X3-S.js",
+    "assets/ExpandedPage-CViG-6sy.js"
+  ],
+  "oldAssetsRetained": true,
+  "indexReplacedLast": true,
+  "serviceRestarted": false,
+  "files": [
+    {
+      "path": "/index.html",
+      "bytes": 969,
+      "sha256": "f41105c4334bcc7f902a080cbe935c5eecf097681bd366dccce6cf2a1c9de87c",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "bytes": 1129,
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/index-Dn1lF9lR.js",
+      "bytes": 781386,
+      "sha256": "774e28f4f545437f863c3e81e2906e269973ac48300ea15af6b9359e7d6d6f19",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/react-dom-NcVFnNBJ.js",
+      "bytes": 12201,
+      "sha256": "8d1c5c4b3f310b065d90df13406df9d73e6bcc71eaf2951997e78b1e71b8f800",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/index-_yI3q6BX.css",
+      "bytes": 126628,
+      "sha256": "437fdf5f465bc963ad993869150663848c002516014c9eaf9bf0542fcdbbb232",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/CourierEvolutionPage-DuTVThro.js",
+      "bytes": 23401,
+      "sha256": "fc2d38479c8f43fb1f663ea94de0c2790e7e1484d669e8e79a15265a8fa4ba76",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/CourierEvolutionPage-BrOaVGmE.css",
+      "bytes": 4994,
+      "sha256": "ad0a8fd34e4a3e6eb3ca3c4285855ddc74c7b8d0d463f1c02a8426d560aa4ce0",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/Presentation-uED-gV1E.js",
+      "bytes": 14352,
+      "sha256": "cf3f023a5873756502b2eaa7fdf3460ef3324497e4a0edca2a905a52abd7fcbd",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/ProcessPage-KHXEMFDV.js",
+      "bytes": 3749,
+      "sha256": "949b60afb7bbb129e9b59b6fc2fd06cfbbfcbfc18afc6f3c7115e17bffcf1b2d",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/DeliveryPage-1Lm7Ok8N.js",
+      "bytes": 5495,
+      "sha256": "a0c33756ee3f173797c5f1fb3b78ac043f7bc4fbcd8d052ac31503cc5cc514c1",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/17-lista-em-foco-DHebzGgi.png",
+      "bytes": 57892,
+      "sha256": "fb2fb0150a98fa21bc6d03f977ee3faa5d48d8ee8804e23b5210e7b57af33154",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/05-b-C59M1Miv.png",
+      "bytes": 118803,
+      "sha256": "3153ab86a32a2397a8ba73ea5ff854a6a0040800a0acab16491d75bcf9b90071",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/26-cinza-brasilia-CtrPvxWI.png",
+      "bytes": 103922,
+      "sha256": "7b4738064b305bb5a896ce8022a5635c35d051a2644044f439a4c004f4e5c6a1",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/23-secoes-CUa2mPF2.png",
+      "bytes": 80918,
+      "sha256": "d5fe814a50fda943006222f16d19a307e87c6bd0ae4adaf35aacc110b98fbdb1",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/24-historico-B4Ny_IC8.png",
+      "bytes": 75727,
+      "sha256": "5370b4e404dbbf9355ee55bf6c590cec5248c77b47d6f827a656c1c89ab9495a",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/03-noturno-DNetUUep.png",
+      "bytes": 178632,
+      "sha256": "b86181c5796a092590d44074f4eb7b44289edda447da199e0ce609b64a7d10b3",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/15-restaurado-DqapuuS-.png",
+      "bytes": 79062,
+      "sha256": "bf80914d82dbe9bc551a31926c0bea73060c5de14668b152bd662b4c49de42ed",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/19-deslize-BNR0gWUC.png",
+      "bytes": 76076,
+      "sha256": "b7e5a7043be0715ca28730e4781a6285a9fdd4123c08e8ef6f5655a80cb0ae81",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/16-card-deck-AMYCPHRN.png",
+      "bytes": 100327,
+      "sha256": "92bad7b82f77ffb7541328987d78e0228d531289a5dfabf4c7233a9eb8d24c58",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/20-hierarquia-card-CaH-K1RS.png",
+      "bytes": 72546,
+      "sha256": "1b0ae9c31aaea73527c46f7fb40606e748caea14d9a609dfcbf329ac3caa2095",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/02-clara-ClhUwhF-.png",
+      "bytes": 40968,
+      "sha256": "29e41bbee5c79b05a14998c4d7a74ac0aa45aba8d210327cc0a3fba4831088f4",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/22-brand-myTkh842.png",
+      "bytes": 79890,
+      "sha256": "93213b4b394cf21c631269321346da95bf3de6c2e730c475d69fcec81664337e",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/01-inicial-UycVsX7F.png",
+      "bytes": 50357,
+      "sha256": "cffae18f1dfe1bd559f40ec9cf0c92e2ddbba7146bca14fe241b3abbe76d433a",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/07-vidro-CY-hvo7K.png",
+      "bytes": 66710,
+      "sha256": "6c815372815918bf670bff6a67985629ac6069bde42a43cab68853ce42432705",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/06-hierarquia-m9yfC9rl.png",
+      "bytes": 101731,
+      "sha256": "ec89dd635603d9630921acf7680b41e1c6d6d645a3b04430ac169036acf327bf",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/12-drawer-u5caI7g0.png",
+      "bytes": 200307,
+      "sha256": "11bc965f65afdb6c8e965997ae071c6893beb5be587ca245cf2ceaaa4545d518",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/08-carrossel-CaJ6Zfei.png",
+      "bytes": 79279,
+      "sha256": "82c00a73322cd91358e47c5553afe0922708b5bcda273767d67bbaaf1a2c7308",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/21-respiro-B97ANP8V.png",
+      "bytes": 77496,
+      "sha256": "89bf73bd2386cb0d33455ff426d9a8c21a0a01b9a509dba2d46307b23e752801",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/04-a-CqgiSA2a.png",
+      "bytes": 103295,
+      "sha256": "2fae29232a61c384e8ee9c39a85ceb003263fb195dd148ac39a542c2f7182262",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/11-integrado-C0XeHCTC.png",
+      "bytes": 184349,
+      "sha256": "66f16963d60031e6611c03b5a14951959a90b02e343d4717462c9009c96bccbf",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/25-notificacoes-BMegVcwb.png",
+      "bytes": 66693,
+      "sha256": "f0d54b9c2e6116eb0252334e49da1a0773b335a12cf83c256e8638b8e475360f",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/09-acabamento-C-qEkh01.png",
+      "bytes": 105962,
+      "sha256": "c64ddfd1f40197cd1cc3be37a5c8432c46fdff7b076d5191bb782c0ad9f5a95d",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/18-gesto-rapido-Ct54t6Sl.png",
+      "bytes": 57588,
+      "sha256": "2a4e862d7d3a43035c2016bc088a6a96bfe8018faed4a8884bdf2cc4c1150293",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/13-glow-CTNBICWH.png",
+      "bytes": 194206,
+      "sha256": "5da9bf3d86ceb56e677bb4e7651db9cd416b15da00ec7dc43378b5757576b01f",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/10-continuo-2a4vdRpw.png",
+      "bytes": 129399,
+      "sha256": "ff5650120e8114072605b00740cc243b9f6c8780586455ad178ea05ecb7671e4",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/14-react-CpNjg7Gf.png",
+      "bytes": 140738,
+      "sha256": "2d01380c551d0d62ac509f9762bcbdca377079b42a2411b45ec0430b1f0b1160",
+      "matchesBuild": true
+    },
+    {
+      "path": "/kit/fonts/bricolage.woff2",
+      "bytes": 205156,
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb",
+      "matchesBuild": true
+    },
+    {
+      "path": "/kit/fonts/manrope.woff2",
+      "bytes": 53696,
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e",
+      "matchesBuild": true
+    }
+  ],
+  "deepRoutes": [
+    "/",
+    "/design/evolution/entregador",
+    "/product/evolution/entregador",
+    "/apresentacao/construcao",
+    "/engineering/process",
+    "/product/delivery"
+  ],
+  "passed": true
+}

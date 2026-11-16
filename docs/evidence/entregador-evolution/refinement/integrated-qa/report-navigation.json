@@ -1,0 +1,26 @@
+{
+  "origin": "http://127.0.0.1:47631",
+  "checks": [
+    "mobile navigation, route reload, presentation and contextual entry points"
+  ],
+  "audits": [
+    {
+      "name": "construction-light-1440",
+      "violations": []
+    },
+    {
+      "name": "construction-light-390",
+      "violations": []
+    },
+    {
+      "name": "construction-dark-1440",
+      "violations": []
+    },
+    {
+      "name": "construction-dark-390",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

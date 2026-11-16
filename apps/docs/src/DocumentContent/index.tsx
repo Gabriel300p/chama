@@ -6,6 +6,20 @@ function DocumentContent({ markdown }: { markdown: string }) {
 		<div className="document-content">
 			{parseDocument(markdown).map((block) => {
 				const key = block.lines.join("\n");
+				if (block.kind === "code")
+					return (
+						<section
+							key={key}
+							className="document-code"
+							aria-label={`Código ${block.language || "de exemplo"}`}
+							// biome-ignore lint/a11y/noNoninteractiveTabindex: code examples can overflow and need keyboard scrolling.
+							tabIndex={0}
+						>
+							<pre>
+								<code>{block.lines.join("\n")}</code>
+							</pre>
+						</section>
+					);
 				if (block.kind === "heading")
 					return <h3 key={key}>{block.lines[0]}</h3>;
 				if (block.kind === "paragraph")

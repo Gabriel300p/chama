@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "full audit and six literal code examples render on desktop and 320/390px without document overflow",
+    "preserved /design/evolution/entregador",
+    "preserved /brand",
+    "preserved /product/backlog"
+  ],
+  "axe": [
+    {
+      "label": "engineering desktop",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

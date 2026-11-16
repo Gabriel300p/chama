@@ -245,7 +245,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Revisar instalação, acesso pelo navegador, retomada de conexão e uso das ações em dispositivos reais.",
 				current:
-					"O Entregador publicado possui manifesto e instruções de instalação PWA, exige conexão e não oferece funcionamento offline. As verificações técnicas não provam uso em Android/iPhone físico.",
+					"O Entregador publicado possui ação de instalação e recuperação de conexão. Há relato de instalação e permissão no Android, sem modelo/versões informados; o restante do ciclo e o iPhone ainda precisam de evidência. Isso não equivale a pesquisa em contexto com entregadores.",
 				dependencies:
 					"Acesso a dispositivos e definição dos cenários; relacionar os testes de notificações à frente H02.",
 				questions: [
@@ -348,7 +348,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Manter a experiência instalável e também acessível pelo navegador.",
 				current:
-					"Manifesto, ícones e instruções de instalação já estão publicados. O app depende de conexão; essa entrega não inclui cache offline ou push. A validação física está em V02.",
+					"Manifesto, ícones, ação de instalar e Web Push estão publicados. Gabriel confirmou instalação e permissão no Android; recebimento bloqueado e iPhone seguem em validação. O app depende de conexão e não tem cache offline.",
 				dependencies:
 					"Concluir evidência em aparelhos reais antes de declarar instalação e uso comprovados nesses dispositivos.",
 				questions: [
@@ -359,7 +359,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "H02",
 				title: "Web Push para o Entregador",
-				status: "Prova de conceito isolada",
+				status: "Publicado; validação física em andamento",
 				problem:
 					"A atualização por SSE exige o app aberto e não demonstra aviso com o celular bloqueado.",
 				audience: "Entregadores; Loja e Admin no fluxo de demonstração.",
@@ -368,14 +368,19 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Dar continuidade à prova de conceito existente e verificar permissão, entrega e abertura do contato em um telefone real.",
 				current:
-					"Há uma implementação em frente e preview próprios, com testes controlados. Não há evidência de entrega externa, tela bloqueada ou toque no aviso em Android/iPhone físico. Ela não está integrada à publicação usada como base desta página.",
+					"Web Push está integrado ao Entregador e à API públicos, com testes controlados de envio, worker, toque e reconciliação. Instalação e permissão no Android foram confirmadas por Gabriel; o teste de aviso com tela bloqueada e o ciclo no iPhone permanecem pendentes.",
 				dependencies:
-					"Reconciliar a frente existente e sua configuração, validar em aparelhos e decidir integração e custos antes de publicar a funcionalidade.",
+					"Concluir o roteiro físico em Android e iPhone e registrar chegada, abertura e confirmação. O aceite do provedor e os testes controlados não comprovam recebimento no aparelho.",
 				questions: [
 					"Os avisos chegam e abrem o contato correto com a tela bloqueada?",
 					"Como comunicar permissão negada e indisponibilidade sem prometer entrega garantida?",
 				],
-				sources: [{ label: "Registro da prova de conceito · 16/11/2026" }],
+				sources: [
+					{
+						label: "Engenharia, publicação e validação do Entregador",
+						to: "/engineering/entregador",
+					},
+				],
 			},
 		],
 	},

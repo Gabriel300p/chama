@@ -1,0 +1,21 @@
+{
+  "source": "1abc97b65331254f499d09e668d5184d2a826d52",
+  "unitTests": {
+    "entregador": 25,
+    "domain": 9,
+    "data": 6,
+    "transport": 8,
+    "ui": 24,
+    "total": 72
+  },
+  "typecheckLint": "passed for five changed projects",
+  "consumerTypes": "loja and admin passed",
+  "boundaries": 408,
+  "limitations": "Some browser/benchmark runners returned 143 during teardown after saving complete observations; see raw reports. Android installation/permission user-confirmed; locked push and iPhone pending.",
+  "physical": {
+    "androidInstallation": "user-confirmed",
+    "androidPermission": "user-confirmed",
+    "lockedPush": "pending ANDROID-01",
+    "iphone": "unavailable, pending"
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "base": "c77e9b30505271e72f21f304e41e9abc5f2fec5f",
+  "source": "Existing welearn-chama working tree; pending evolution preserved without mutating source",
+  "files": [
+    {
+      "path": "apps/docs/project.json",
+      "sha256": "654effed337c101c494eba0e3281fbf3fa7f1d6615f7854d53a7abc967ea829c"
+    },
+    {
+      "path": "apps/docs/src/main.tsx",
+      "sha256": "2ed1901e19c0803ffe339e4511e09cba885fbedf9dce52dc94795358b810efd2"
+    },
+    {
+      "path": "apps/docs/src/navigation.ts",
+      "sha256": "87e815d5cd76374c34eff74640390227b2816af62b941eaae8de46e40218ff44"
+    },
+    {
+      "path": "apps/docs/src/DeliveryPage/index.tsx",
+      "sha256": "04e380685fb95ee77b43e55c1f98d05c67964f4ae018020ad1657805a9d8c1e4"
+    },
+    {
+      "path": "apps/docs/src/NavGroup/index.tsx",
+      "sha256": "395476c06e8576d066cbfd227b51298dd1272d2a633788627fda23eafc2b7917"
+    },
+    {
+      "path": "apps/docs/src/Overview/index.tsx",
+      "sha256": "a291224b2b07d366d341438c37538cf6664661cb60224a0a11125d8cb7ca8eba"
+    },
+    {
+      "path": "apps/docs/src/Presentation/steps/Construction.tsx",
+      "sha256": "8bb8cd1659161320f93a430645bfc04f97e2502834619088464e329e08324502"
+    },
+    {
+      "path": "apps/docs/src/ProcessPage/index.tsx",
+      "sha256": "a8e80b47a345b0cee58848d6a68ccac74f6b1e98d2adb29ea95c7d4c2ce0c0d9"
+    },
+    {
+      "path": "apps/docs/src/CourierEvolutionPage/MilestoneRecord.tsx",
+      "sha256": "4c31ab63fc9189ad0470b0b88d2790ad3e6444c81b09235504ceddab5bf1cf02"
+    },
+    {
+      "path": "apps/docs/src/CourierEvolutionPage/styles.module.css",
+      "sha256": "6d2d92c917dfdfffc9e46a8ce38c634b75c20458b448bd6fa3cfb55aaecdfa9f"
+    },
+    {
+      "path": "apps/docs/src/CourierEvolutionPage/index.tsx",
+      "sha256": "304a4fbaee03393a121ef75f001cab0571859ba8baf9a687a4f6cb968e25b13a"
+    },
+    {
+      "path": "apps/docs/src/CourierEvolutionPage/RevisionFigure.tsx",
+      "sha256": "f3916c2da64bbe5bdc25308102691465da9430188da52925d40d8432f92a5f15"
+    },
+    {
+      "path": "apps/docs/src/CourierEvolutionPage/RevisionArchive.tsx",
+      "sha256": "f7885f9d55736613eb05ac061d540c7b3b9d776768a8772ab20079f9f3cbf97b"
+    },
+    {
+      "path": "apps/docs/src/content/courier-evolution.ts",
+      "sha256": "38ad4999be5bc0a498a26838b86ab9ca87a9e1e4fef4d2afe1a8ef5440bc540a"
+    },
+    {
+      "path": "apps/docs/src/content/courier-milestones.ts",
+      "sha256": "205173948536b6a386e54f4ff8e21562299585559e016965e2600690a0a6c267"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/README.md",
+      "sha256": "48d58af19aafd413c19dfea3cea84cfca73f2faa6f8c91819d9ba2d23b5b01db"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live-readback.json",
+      "sha256": "00515245d0bd3fa3f0ff1fc85aec73838e9ab65bba5c30fa60ba58d78434dcc1"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/manifest.json",
+      "sha256": "e8cceeb1cbc46378ddb075a3df8a212c5578fb484731b003a52a61ae34ed4304"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/23-secoes.png",
+      "sha256": "d5fe814a50fda943006222f16d19a307e87c6bd0ae4adaf35aacc110b98fbdb1"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/09-acabamento.png",
+      "sha256": "c64ddfd1f40197cd1cc3be37a5c8432c46fdff7b076d5191bb782c0ad9f5a95d"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/18-gesto-rapido.png",
+      "sha256": "2a4e862d7d3a43035c2016bc088a6a96bfe8018faed4a8884bdf2cc4c1150293"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/07-vidro.png",
+      "sha256": "6c815372815918bf670bff6a67985629ac6069bde42a43cab68853ce42432705"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/03-noturno.png",
+      "sha256": "b86181c5796a092590d44074f4eb7b44289edda447da199e0ce609b64a7d10b3"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/11-integrado.png",
+      "sha256": "66f16963d60031e6611c03b5a14951959a90b02e343d4717462c9009c96bccbf"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/14-react.png",
+      "sha256": "2d01380c551d0d62ac509f9762bcbdca377079b42a2411b45ec0430b1f0b1160"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/08-carrossel.png",
+      "sha256": "82c00a73322cd91358e47c5553afe0922708b5bcda273767d67bbaaf1a2c7308"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/21-respiro.png",
+      "sha256": "89bf73bd2386cb0d33455ff426d9a8c21a0a01b9a509dba2d46307b23e752801"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/26-cinza-brasilia.png",
+      "sha256": "7b4738064b305bb5a896ce8022a5635c35d051a2644044f439a4c004f4e5c6a1"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/17-lista-em-foco.png",
+      "sha256": "fb2fb0150a98fa21bc6d03f977ee3faa5d48d8ee8804e23b5210e7b57af33154"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/22-brand.png",
+      "sha256": "93213b4b394cf21c631269321346da95bf3de6c2e730c475d69fcec81664337e"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/13-glow.png",
+      "sha256": "5da9bf3d86ceb56e677bb4e7651db9cd416b15da00ec7dc43378b5757576b01f"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/06-hierarquia.png",
+      "sha256": "ec89dd635603d9630921acf7680b41e1c6d6d645a3b04430ac169036acf327bf"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/01-inicial.png",
+      "sha256": "cffae18f1dfe1bd559f40ec9cf0c92e2ddbba7146bca14fe241b3abbe76d433a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/15-restaurado.png",
+      "sha256": "bf80914d82dbe9bc551a31926c0bea73060c5de14668b152bd662b4c49de42ed"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/20-hierarquia-card.png",
+      "sha256": "1b0ae9c31aaea73527c46f7fb40606e748caea14d9a609dfcbf329ac3caa2095"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/19-deslize.png",
+      "sha256": "b7e5a7043be0715ca28730e4781a6285a9fdd4123c08e8ef6f5655a80cb0ae81"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/02-clara.png",
+      "sha256": "29e41bbee5c79b05a14998c4d7a74ac0aa45aba8d210327cc0a3fba4831088f4"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/10-continuo.png",
+      "sha256": "ff5650120e8114072605b00740cc243b9f6c8780586455ad178ea05ecb7671e4"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/16-card-deck.png",
+      "sha256": "92bad7b82f77ffb7541328987d78e0228d531289a5dfabf4c7233a9eb8d24c58"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/04-a.png",
+      "sha256": "2fae29232a61c384e8ee9c39a85ceb003263fb195dd148ac39a542c2f7182262"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/25-notificacoes.png",
+      "sha256": "f0d54b9c2e6116eb0252334e49da1a0773b335a12cf83c256e8638b8e475360f"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/12-drawer.png",
+      "sha256": "11bc965f65afdb6c8e965997ae071c6893beb5be587ca245cf2ceaaa4545d518"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/24-historico.png",
+      "sha256": "5370b4e404dbbf9355ee55bf6c590cec5248c77b47d6f827a656c1c89ab9495a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/images/05-b.png",
+      "sha256": "3153ab86a32a2397a8ba73ea5ff854a6a0040800a0acab16491d75bcf9b90071"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/archive-mobile.png",
+      "sha256": "6dd238cf882fac49a0f2162d6a6673040b36d30ee2c043bf7e9b5cc0037f4373"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-archive-dark-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-construction-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-construction-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/light-1440.png",
+      "sha256": "0e38d7f03a6dbf6c7997d99429b5e178521d245bec6e9c2e59f6f8bc1526472f"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/construction-light-390.png",
+      "sha256": "13af00c10ca7cddbdbf4d417567e6dbb5cc2e6f6891e4fe92bfdaf343f4ba7d0"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/dark-1440.png",
+      "sha256": "ec4b2cc70af12d7d67e5af17989d8446c9807f30de650d014b0a6b79376b279c"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/light-milestone.png",
+      "sha256": "1fdfc8ae5292d6f12af028fdbc3a29fab77acd7e35dd95482cd05e5cafe24b1a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/construction-light-1440.png",
+      "sha256": "c61ccc0afceea42546e06975eab6f2dd1f5a27ab4162eaa9c8060cdd6be5a57a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/dark-1024.png",
+      "sha256": "afe837dbbe1ee27791f803f4a7b0b145bbcd712aadcd2df966d3913eed8b1c29"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/report.json",
+      "sha256": "5239cbb9c78c20673bb71a5b345945825f8d704ef078d421a52f7e39888b8b3d"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-construction-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/dark-390.png",
+      "sha256": "d0f36e7c3386babb305d51b0e571a0c0f4416da993f3870ff1fa5a1e5221593f"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-archive-light-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/construction-dark-390.png",
+      "sha256": "b05cd4f56ab2b4f37d639ec6caf651283b96c7cc600a038b3ca4fb19aaac9b12"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/construction-dark-1440.png",
+      "sha256": "6908b8b68b2f8d3dfba6ec6b75b27f1975ef5312716582d87793f5bfb6b7b4f8"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/light-1024.png",
+      "sha256": "b9d52112a1d3147782815e86226e43ec517d5138dafeb547c9088352017bc3a7"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/light-390.png",
+      "sha256": "81200c65ffa2cdd321c6c3a29e1f9e494de2f8d6a22caa527de4623dad2b2ccc"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/axe-construction-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/live/dark-milestone.png",
+      "sha256": "8e9ae25a0ed46e066465bbbc28e1ff5f7a538a1b3ed8bde6a4f380d08e9ee203"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/README.md",
+      "sha256": "3253f9d1005f57e41ada0fa160a661feb7a59d8f5c5a5612c04dbca4fdf08de5"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live-readback.json",
+      "sha256": "3858a61010552bf6dab83e72d3173b46c7673b620650b47e7e5bb00c05a00edb"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/archive-mobile.png",
+      "sha256": "6dd238cf882fac49a0f2162d6a6673040b36d30ee2c043bf7e9b5cc0037f4373"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-archive-dark-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-construction-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-construction-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/light-1440.png",
+      "sha256": "0e38d7f03a6dbf6c7997d99429b5e178521d245bec6e9c2e59f6f8bc1526472f"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/construction-light-390.png",
+      "sha256": "13af00c10ca7cddbdbf4d417567e6dbb5cc2e6f6891e4fe92bfdaf343f4ba7d0"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/dark-1440.png",
+      "sha256": "ec4b2cc70af12d7d67e5af17989d8446c9807f30de650d014b0a6b79376b279c"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/light-milestone.png",
+      "sha256": "1fdfc8ae5292d6f12af028fdbc3a29fab77acd7e35dd95482cd05e5cafe24b1a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/construction-light-1440.png",
+      "sha256": "c61ccc0afceea42546e06975eab6f2dd1f5a27ab4162eaa9c8060cdd6be5a57a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/dark-1024.png",
+      "sha256": "afe837dbbe1ee27791f803f4a7b0b145bbcd712aadcd2df966d3913eed8b1c29"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/report.json",
+      "sha256": "90f8d557539c06ed4c4aa98cb2acfc9bb3a3cda96e3e57f0d487dafdf4073edb"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-construction-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/dark-390.png",
+      "sha256": "d0f36e7c3386babb305d51b0e571a0c0f4416da993f3870ff1fa5a1e5221593f"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-archive-light-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/construction-dark-390.png",
+      "sha256": "b05cd4f56ab2b4f37d639ec6caf651283b96c7cc600a038b3ca4fb19aaac9b12"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/construction-dark-1440.png",
+      "sha256": "6908b8b68b2f8d3dfba6ec6b75b27f1975ef5312716582d87793f5bfb6b7b4f8"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/light-1024.png",
+      "sha256": "b9d52112a1d3147782815e86226e43ec517d5138dafeb547c9088352017bc3a7"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/light-390.png",
+      "sha256": "81200c65ffa2cdd321c6c3a29e1f9e494de2f8d6a22caa527de4623dad2b2ccc"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/axe-construction-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/dark-milestone.png",
+      "sha256": "8e9ae25a0ed46e066465bbbc28e1ff5f7a538a1b3ed8bde6a4f380d08e9ee203"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/axe-construction-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/axe-construction-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/construction-light-390.png",
+      "sha256": "13af00c10ca7cddbdbf4d417567e6dbb5cc2e6f6891e4fe92bfdaf343f4ba7d0"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/construction-light-1440.png",
+      "sha256": "c61ccc0afceea42546e06975eab6f2dd1f5a27ab4162eaa9c8060cdd6be5a57a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/report.json",
+      "sha256": "b5e34c04e4a0637986adca5ad1092a71ee62d78e9dd55c2b994c6ada2a276ea7"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/axe-construction-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/construction-dark-390.png",
+      "sha256": "b05cd4f56ab2b4f37d639ec6caf651283b96c7cc600a038b3ca4fb19aaac9b12"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/construction-dark-1440.png",
+      "sha256": "6908b8b68b2f8d3dfba6ec6b75b27f1975ef5312716582d87793f5bfb6b7b4f8"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/live/axe-construction-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/archive-mobile.png",
+      "sha256": "39d6f05c6284b12ee41f28c44efa98c351c455803c251554ef9da072f5425f4a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-archive-dark-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-construction-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-construction-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/light-1440.png",
+      "sha256": "35d537dfb16e4d8901801e62b6d6f243d0d52c1e366b31adc5df8b5d3edd5038"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/construction-light-390.png",
+      "sha256": "13af00c10ca7cddbdbf4d417567e6dbb5cc2e6f6891e4fe92bfdaf343f4ba7d0"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/dark-1440.png",
+      "sha256": "a82df8957ebbaf8e6f84de0508da0a9b6bd789cf1bf46f67a1cd28040d9228b5"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/light-milestone.png",
+      "sha256": "b020504280136467bdbbeb1b5e20b40a1482ef5f96342fb97d9732af1af96738"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/construction-light-1440.png",
+      "sha256": "c61ccc0afceea42546e06975eab6f2dd1f5a27ab4162eaa9c8060cdd6be5a57a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/dark-1024.png",
+      "sha256": "35fd68fcc6fc3407ca33c624f3081fdc3f7b0b4a18a5f354a1e8912ab415fd93"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/report.json",
+      "sha256": "90f8d557539c06ed4c4aa98cb2acfc9bb3a3cda96e3e57f0d487dafdf4073edb"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-construction-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/dark-390.png",
+      "sha256": "06d689ec7edcaf2d104747e9f1f8b6bd281453a16fff5a07fc9e8d05227796d8"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-archive-light-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/construction-dark-390.png",
+      "sha256": "b05cd4f56ab2b4f37d639ec6caf651283b96c7cc600a038b3ca4fb19aaac9b12"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/construction-dark-1440.png",
+      "sha256": "6908b8b68b2f8d3dfba6ec6b75b27f1975ef5312716582d87793f5bfb6b7b4f8"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/light-1024.png",
+      "sha256": "efb73c845126377d08a226407c5902c8c59fb4123a20d846e8a9e10cea66f2ce"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/light-390.png",
+      "sha256": "c205a9df382f4d04a79dfb5ce83c471fef16740716fbf7e3bae65607ec402520"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/axe-construction-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/qa/dark-milestone.png",
+      "sha256": "bb2cdacb66fb517a3994988dfdf2bb64b35e4006cf32f6df71917e6a6c66dd20"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/archive-mobile.png",
+      "sha256": "39d6f05c6284b12ee41f28c44efa98c351c455803c251554ef9da072f5425f4a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-archive-dark-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-construction-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/report-archive.json",
+      "sha256": "b2b57f46863c5cf7c1fbcc919a4b7348c52f86a09538511de9b9b5d58e889d23"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-light-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-construction-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/report-navigation.json",
+      "sha256": "754c9bc0b7c6f1c9fad2164f5550af2cb13aeff111b917a78ac8916b51c238c4"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/light-1440.png",
+      "sha256": "35d537dfb16e4d8901801e62b6d6f243d0d52c1e366b31adc5df8b5d3edd5038"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/construction-light-390.png",
+      "sha256": "13af00c10ca7cddbdbf4d417567e6dbb5cc2e6f6891e4fe92bfdaf343f4ba7d0"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/dark-1440.png",
+      "sha256": "a82df8957ebbaf8e6f84de0508da0a9b6bd789cf1bf46f67a1cd28040d9228b5"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/light-milestone.png",
+      "sha256": "b020504280136467bdbbeb1b5e20b40a1482ef5f96342fb97d9732af1af96738"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/construction-light-1440.png",
+      "sha256": "c61ccc0afceea42546e06975eab6f2dd1f5a27ab4162eaa9c8060cdd6be5a57a"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-dark-390.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/dark-1024.png",
+      "sha256": "35fd68fcc6fc3407ca33c624f3081fdc3f7b0b4a18a5f354a1e8912ab415fd93"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-construction-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/dark-390.png",
+      "sha256": "06d689ec7edcaf2d104747e9f1f8b6bd281453a16fff5a07fc9e8d05227796d8"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-archive-light-mobile.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/construction-dark-390.png",
+      "sha256": "b05cd4f56ab2b4f37d639ec6caf651283b96c7cc600a038b3ca4fb19aaac9b12"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/construction-dark-1440.png",
+      "sha256": "6908b8b68b2f8d3dfba6ec6b75b27f1975ef5312716582d87793f5bfb6b7b4f8"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/light-1024.png",
+      "sha256": "efb73c845126377d08a226407c5902c8c59fb4123a20d846e8a9e10cea66f2ce"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-light-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/light-390.png",
+      "sha256": "c205a9df382f4d04a79dfb5ce83c471fef16740716fbf7e3bae65607ec402520"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/axe-construction-dark-1440.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/report-layout.json",
+      "sha256": "f9918e60c10f364350d51f5d87dfe91a0f0ae827816dc6a3e757835b6bab1ef1"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/refinement/integrated-qa/dark-milestone.png",
+      "sha256": "bb2cdacb66fb517a3994988dfdf2bb64b35e4006cf32f6df71917e6a6c66dd20"
+    },
+    {
+      "path": "docs/evidence/entregador-evolution/qa/presentation/interaction-report.json",
+      "sha256": "8930076af7aa53b8324161fcd71cb4a25d10747a11e9488a238f6a5b72e6e7b8"
+    }
+  ],
+  "reconciliations": [
+    {
+      "integratedCommit": "a13446ff5a62b9f1314eb3db2cb4f44d2d2332a8",
+      "reason": "Preserve concurrent backlog routes and balanced brand frames before publishing the courier audit. Merged in isolated checkout; main working tree untouched.",
+      "changedSnapshotFiles": [
+        {
+          "path": "apps/docs/src/main.tsx",
+          "previousSha256": "099cf2a06693f5610339268cccf8bf426bc4bb5fa9cd34f5c990a4e085af5a83",
+          "currentSha256": "2ed1901e19c0803ffe339e4511e09cba885fbedf9dce52dc94795358b810efd2"
+        },
+        {
+          "path": "apps/docs/src/navigation.ts",
+          "previousSha256": "f7a10a00f15303f9394e223c7d8520f9669a07fa04e9802281c93f5c4421bcaa",
+          "currentSha256": "87e815d5cd76374c34eff74640390227b2816af62b941eaae8de46e40218ff44"
+        }
+      ]
+    }
+  ]
+}
