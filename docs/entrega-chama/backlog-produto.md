@@ -31,3 +31,8 @@ Gabriel escolheu o mosaico após comparação HTTPS e confirmou conceitos visuai
 A página mantém `/product/backlog` e os identificadores/âncoras das fichas. Apresentação em `backlog-highlights.ts`; conteúdo integral continua em `backlog.ts`. Miniinterfaces são decorativas, sem controles fictícios acionáveis. A ficha abre em modal central e pode ser compartilhada por âncora; fechar restaura foco e navegador Voltar continua utilizável. Os demais grupos usam expansão nativa e abrem as mesmas fichas. Sem mudança em regras de atendimento, contratos, dados ou apps.
 
 Direção e feedback estão registrados em `docs/design/README.md`; referência escolhida e verificação em `docs/evidence/chama-backlog-mosaic/`. A publicação será somente da Central, mantendo os artefatos dos apps byte a byte e sem reiniciar a API.
+
+
+## Detalhes em páginas próprias
+
+O ajuste seguinte mantém o mosaico aprovado e substitui as 15 fichas em modal por páginas `/product/backlog/<slug>`, cada uma com conceito visual específico e amplo. A largura de galeria/detalhe é 1100px, alinhada ao shell. Fichas canônicas continuam integrais, como apoio recolhível; os cinco conceitos principais têm destaque editorial. Navegação, compatibilidade de hashes antigos e retorno ao ponto de leitura fazem parte do recorte. Apps e contratos operacionais não mudam. [Direção, validação e publicação](../evidence/chama-backlog-pages/README.md).

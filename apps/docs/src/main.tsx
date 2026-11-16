@@ -3,6 +3,7 @@ import {
 	createRoute,
 	createRouter,
 	lazyRouteComponent,
+	notFound,
 	Outlet,
 	RouterProvider,
 	redirect,
@@ -11,6 +12,13 @@ import {
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ButtonPage } from "./ButtonPage";
+import {
+	BACKLOG_PATH,
+	BacklogRoutes,
+	backlogHref,
+	backlogRoute,
+	isBacklogPath,
+} from "./content/backlog-routes";
 import { PresentationSteps } from "./content/presentation";
 import { DecisionsPage } from "./DecisionsPage";
 import { FoundationPage } from "./FoundationPage";
@@ -51,6 +59,10 @@ const DeliveryPage = lazyRouteComponent(
 const BacklogPage = lazyRouteComponent(
 	() => import("./BacklogPage"),
 	"BacklogPage",
+);
+const BacklogDetailPage = lazyRouteComponent(
+	() => import("./BacklogDetailPage"),
+	"BacklogDetailPage",
 );
 const ExpandedPage = lazyRouteComponent(
 	() => import("./ExpandedPage"),
@@ -185,7 +197,6 @@ const Pages = [
 	{ path: "/product/journey", component: JourneyPage },
 	{ path: "/product/decisions", component: DecisionsPage },
 	{ path: "/product/delivery", component: DeliveryPage },
-	{ path: "/product/backlog", component: BacklogPage },
 	{ path: "/patterns/return-and-confirm", component: ReturnPage },
 	{ path: "/patterns/admin-follow-up", component: AdminPage },
 	{ path: "/", component: Overview },
@@ -196,7 +207,28 @@ const Pages = [
 	{ path: "/rules", component: RulesPage },
 ];
 const router = createRouter({
+	scrollRestoration: ({ location }) => isBacklogPath(location.pathname),
+	scrollRestorationBehavior: "instant",
 	routeTree: rootRoute.addChildren([
+		createRoute({
+			getParentRoute: () => rootRoute,
+			path: BACKLOG_PATH,
+			component: BacklogPage,
+			beforeLoad: ({ location }) => {
+				const legacy = backlogRoute(location.hash);
+				if (legacy)
+					throw redirect({ to: backlogHref(legacy.id), replace: true });
+			},
+		}),
+		createRoute({
+			getParentRoute: () => rootRoute,
+			path: "/product/backlog/$slug",
+			component: BacklogDetailPage,
+			beforeLoad: ({ params }) => {
+				if (!BacklogRoutes.some((item) => item.slug === params.slug))
+					throw notFound();
+			},
+		}),
 		...LegacyBrandRoutes.map(({ path, to, hash, anchors }) =>
 			createRoute({
 				getParentRoute: () => rootRoute,

@@ -1,3 +1,5 @@
+import { BACKLOG_PATH, BacklogRoutes } from "./content/backlog-routes";
+
 const Navigation = [
 	{ group: "Início", label: "Product Case", path: "/" },
 	{ group: "Produto", label: "Visão do produto", path: "/product/overview" },
@@ -107,6 +109,11 @@ const ReadingOrder = Navigation.filter((item) => item.path !== "/rules");
 const SOURCE =
 	"https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-v1/";
 const PageNavigation = [
+	...BacklogRoutes.map((item) => ({
+		group: "Produto",
+		label: item.label,
+		path: `${BACKLOG_PATH}/${item.slug}`,
+	})),
 	...Navigation,
 	{ group: "Marca", label: "Movimento da marca", path: "/brand/movimento" },
 ];

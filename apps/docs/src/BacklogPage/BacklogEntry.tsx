@@ -1,24 +1,25 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { Link } from "@tanstack/react-router";
+import { backlogHref } from "../content/backlog-routes";
 import type { BacklogItem } from "../content/backlog-types";
 
 export function BacklogEntry({
 	item,
-	onOpen,
+	onNavigate,
 }: {
 	item: BacklogItem;
-	onOpen: (id: string) => void;
+	onNavigate: (id: string) => void;
 }) {
 	return (
 		<li
-			id={item.id.toLowerCase()}
+			id={`ideia-${item.id.toLowerCase()}`}
 			data-backlog-id={item.id}
 			className="min-w-0 scroll-mt-24"
 		>
-			<button
-				type="button"
+			<Link
+				to={backlogHref(item.id)}
 				data-backlog-open={item.id}
-				aria-haspopup="dialog"
-				onClick={() => onOpen(item.id)}
+				onClick={() => onNavigate(item.id)}
 				className="group flex min-h-14 w-full items-center justify-between gap-4 rounded-xl px-3 py-4 text-left transition-colors duration-200 hover:bg-secondary focus-visible:bg-secondary motion-reduce:transition-none"
 			>
 				<span className="min-w-0">
@@ -34,7 +35,7 @@ export function BacklogEntry({
 					size={18}
 					aria-hidden="true"
 				/>
-			</button>
+			</Link>
 		</li>
 	);
 }
