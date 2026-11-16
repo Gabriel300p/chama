@@ -1,7 +1,7 @@
 import { type Contact, timeLabel } from "@chama/domain";
 import { Status } from "@chama/ui/composites";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
-import { RequestStyles } from "../../styles";
+import { Styles } from "./styles";
 
 function HistoryRow({
 	contact,
@@ -14,18 +14,15 @@ function HistoryRow({
 		<li>
 			<button
 				type="button"
-				className={RequestStyles.historyRow}
+				className={Styles.historyRow}
 				onClick={() => open(contact.id)}
 			>
-				<div className={RequestStyles.historyCopy}>
+				<div className={Styles.historyCopy}>
 					<strong>Pedido {contact.reference}</strong>
-					<p className={RequestStyles.historyMessage}>{contact.message}</p>
+					<p className={Styles.historyMessage}>{contact.message}</p>
 				</div>
 				<Status status={contact.status} />
-				<time
-					className={RequestStyles.historyTime}
-					dateTime={contact.createdAt}
-				>
+				<time className={Styles.historyTime} dateTime={contact.createdAt}>
 					{new Date(contact.createdAt).toLocaleDateString("pt-BR", {
 						timeZone: "America/Sao_Paulo",
 						day: "2-digit",

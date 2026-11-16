@@ -55,11 +55,11 @@ function DocumentContent({ markdown }: { markdown: string }) {
 									<tr key={row.join("|")}>
 										{row.map((cell, i) =>
 											i === 0 ? (
-												<th key={cell} scope="row">
+												<th key={rows[0][i]} scope="row">
 													<InlineContent text={cell} />
 												</th>
 											) : (
-												<td key={cell}>
+												<td key={rows[0][i]}>
 													<InlineContent text={cell} />
 												</td>
 											),

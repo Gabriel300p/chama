@@ -4,6 +4,7 @@ import { RequestStyles } from "../../styles";
 import { DuplicateRequestDialog } from "../DuplicateRequestDialog";
 import { RequestField } from "../RequestField";
 import { ReturnDetails } from "../ReturnDetails";
+import { Styles } from "./styles";
 import type { RequestFormProps } from "./types";
 import { useRequestForm } from "./useRequestForm";
 
@@ -13,7 +14,7 @@ function RequestForm({ pair, onExisting }: RequestFormProps) {
 	return (
 		<section className={RequestStyles.panel} aria-label="Pedir retorno">
 			{success && (
-				<div className={RequestStyles.success} aria-live="polite">
+				<div className={Styles.success} aria-live="polite">
 					<CheckCircleIcon size={22} aria-hidden="true" />
 					<div>
 						<strong>Pronto! Retorno solicitado para {success}.</strong>
@@ -22,7 +23,7 @@ function RequestForm({ pair, onExisting }: RequestFormProps) {
 				</div>
 			)}
 			<form onSubmit={form.handleSubmit((data) => send(data))} noValidate>
-				<fieldset disabled={mutation.isPending} className={RequestStyles.form}>
+				<fieldset disabled={mutation.isPending} className={Styles.form}>
 					<RequestField
 						control={form.control}
 						name="reference"
@@ -41,17 +42,17 @@ function RequestForm({ pair, onExisting }: RequestFormProps) {
 						onEdit={saveDraft}
 					/>
 					<ReturnDetails form={form} onEdit={saveDraft} />
-					<p className={RequestStyles.recipient}>
+					<p className={Styles.recipient}>
 						Quem recebe:{" "}
 						<strong className="text-foreground">{pair.courier}</strong>
 					</p>
 					{mutation.isError && !duplicateId && (
-						<p className={RequestStyles.error} role="alert">
+						<p className={Styles.error} role="alert">
 							{mutation.error.message} Seus dados foram mantidos.
 						</p>
 					)}
 					<Button
-						className={RequestStyles.submit}
+						className={Styles.submit}
 						variant="brand"
 						type="submit"
 						disabled={mutation.isPending}

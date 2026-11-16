@@ -1,5 +1,7 @@
 # Arquitetura do Chama
 
+[Entrega e evidências da reconstrução do solicitante em 16/11/2026](refactor-20261116.md).
+
 ## Dependências e responsabilidade
 
 | Módulo | Responsabilidade | Dependências internas |

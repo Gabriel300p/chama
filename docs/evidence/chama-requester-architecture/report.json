@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-16T03:49:54.329Z",
+  "origin": "http://localhost:4520",
+  "results": [
+    {
+      "name": "Solicitante: composição, campos sem borda e acessibilidade",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: vazio, validação, contato mantido e todas as pendências",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: duplicidade, consulta sem perder texto e reenvio explícito",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: rascunho no histórico, busca e isolamento por loja",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: carregamento, erro recuperável e mensagem longa",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

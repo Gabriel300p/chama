@@ -11,5 +11,12 @@ const LayoutStyles = {
 		"grid size-10 place-items-center rounded-xl bg-[#173b38] text-[#a7c4b5]",
 	accountText: "hidden text-xs text-muted-foreground min-[1000px]:block",
 	store: "block font-semibold text-foreground",
+	main: "mx-auto w-full max-w-[1264px] px-4 pb-6 pt-8 md:px-8 md:pt-10",
+	heading: "mb-7 space-y-2",
+	title:
+		"font-display text-[34px] font-[550] leading-tight tracking-[-0.04em] md:text-[38px]",
+	subtitle: "max-w-[56ch] text-sm leading-relaxed text-muted-foreground",
+	footer:
+		"flex flex-wrap justify-between gap-3 pt-6 text-xs text-muted-foreground",
 };
 export { LayoutStyles };

@@ -1,0 +1,221 @@
+{
+  "checkpoint": "ab34973",
+  "equalFiles": 43,
+  "files": [
+    {
+      "source": "brand/final/fonts/BricolageGrotesque-OFL.txt",
+      "canonical": "packages/assets/src/fonts/BricolageGrotesque-OFL.txt",
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba"
+    },
+    {
+      "source": "brand/final/fonts/BricolageGrotesque-Variable.ttf",
+      "canonical": "packages/assets/src/fonts/BricolageGrotesque-Variable.ttf",
+      "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682"
+    },
+    {
+      "source": "brand/final/fonts/Manrope-OFL.txt",
+      "canonical": "packages/assets/src/fonts/Manrope-OFL.txt",
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    {
+      "source": "brand/final/fonts/Manrope-Variable.ttf",
+      "canonical": "packages/assets/src/fonts/Manrope-Variable.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    {
+      "source": "brand/final/fonts/bricolage.woff2",
+      "canonical": "packages/assets/src/fonts/bricolage.woff2",
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    {
+      "source": "brand/final/fonts/manrope.woff2",
+      "canonical": "packages/assets/src/fonts/manrope.woff2",
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    {
+      "source": "brand/final/tokens/contrastes.json",
+      "canonical": "packages/assets/src/tokens/contrastes.json",
+      "sha256": "3793770735293f245f61e771eb113965b8213c43fad07dc6136847fd8e0b65f4"
+    },
+    {
+      "source": "brand/final/tokens/cores.json",
+      "canonical": "packages/assets/src/tokens/cores.json",
+      "sha256": "eaf65ab87e315ae57da0f8c598571a125753dbf17f7a0e74886749862c99f95a"
+    },
+    {
+      "source": "brand/final/tokens/impressao.json",
+      "canonical": "packages/assets/src/tokens/impressao.json",
+      "sha256": "4ab263df6438d7d0647827d5e77886606895c080239068a4987c27b0a3214ab0"
+    },
+    {
+      "source": "brand/final/tokens/tokens.css",
+      "canonical": "packages/assets/src/tokens/tokens.css",
+      "sha256": "43a7bae740eee1d37cbd16df37d4016727c3b34bd0ac06887894da57eebbaa58"
+    },
+    {
+      "source": "brand/final/tokens/tokens.json",
+      "canonical": "packages/assets/src/tokens/tokens.json",
+      "sha256": "4ef15cbefe50d149b2075d6a405529f16f150d0fd3ba8be55ac7a4674da46dee"
+    },
+    {
+      "source": "brand/final/tokens/ui-dark-contrastes.json",
+      "canonical": "packages/assets/src/tokens/ui-dark-contrastes.json",
+      "sha256": "df29613397f9be4cfee1d7a7692d9f01c8a386e7b3148ea835a76d70be2517a5"
+    },
+    {
+      "source": "brand/final/tokens/ui-dark.css",
+      "canonical": "packages/assets/src/tokens/ui-dark.css",
+      "sha256": "6e9ffc723bfbf98cf06a77cd312c579877543e6646ce2d0c9cb6a0118e32d0ab"
+    },
+    {
+      "source": "brand/final/tokens/ui-dark.json",
+      "canonical": "packages/assets/src/tokens/ui-dark.json",
+      "sha256": "9dfe37d3dcc9cccb0b0b17eb4c4150696b7335d23a18245c3497736ec8e87475"
+    },
+    {
+      "source": "brand/final/source/logo-c.svg",
+      "canonical": "packages/assets/src/source/logo-c.svg",
+      "sha256": "195b2c521f175a5b29644552e9fe6c61d8201539fe77d2b04cd59eccb7c8012c"
+    },
+    {
+      "source": "brand/final/source/simbolo-c.svg",
+      "canonical": "packages/assets/src/source/simbolo-c.svg",
+      "sha256": "2c28ae0aa8c65bd7a9ca448135f9a02a65455099f9cc3fe3bc95486a7771f192"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-horizontal-branco.svg",
+      "canonical": "packages/assets/src/logos/chama-horizontal-branco.svg",
+      "sha256": "3014af9415da2d321123aac0f6dcaa9858579acda03b184850b2581647cdc12e"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-horizontal-colorido.svg",
+      "canonical": "packages/assets/src/logos/chama-horizontal-colorido.svg",
+      "sha256": "7dbc2528deed8cc993624f4086e854fc04a3517b734b8b0888bb3f0552007176"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-horizontal-preto.svg",
+      "canonical": "packages/assets/src/logos/chama-horizontal-preto.svg",
+      "sha256": "cfcc416f05db9182657b7e38bd1e6d4955ee7a66a5529fe9359308580b0631d1"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-horizontal-reverso.svg",
+      "canonical": "packages/assets/src/logos/chama-horizontal-reverso.svg",
+      "sha256": "cc287ce33ff5fec0decaea4076adfcec8536566f62a3a14c910b8db4a0cbcec7"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-horizontal-teal.svg",
+      "canonical": "packages/assets/src/logos/chama-horizontal-teal.svg",
+      "sha256": "8e2fe90e3b21b7d8c21a533cc007afade2ee4b527fe8af91574d5560fa6934b4"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-simbolo-branco.svg",
+      "canonical": "packages/assets/src/logos/chama-simbolo-branco.svg",
+      "sha256": "5f3628f4a069be1748d78a4c8485562b76fd2f75cdbc8f1babf5b8c3d42db347"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-simbolo-colorido.svg",
+      "canonical": "packages/assets/src/logos/chama-simbolo-colorido.svg",
+      "sha256": "cffedd11a1f3953597d6023e7e40a10ec0e78a4635e67f646f6b42a00bf0615d"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-simbolo-preto.svg",
+      "canonical": "packages/assets/src/logos/chama-simbolo-preto.svg",
+      "sha256": "3aac838ab1d7d52518dada19ab6406dc16298c48203e4ff8c4add7a041f18bb5"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-simbolo-reverso.svg",
+      "canonical": "packages/assets/src/logos/chama-simbolo-reverso.svg",
+      "sha256": "dbb005ad630be3c531120ed3f9fa27e1434829fd0bb4df03f732065660b6902f"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-simbolo-teal.svg",
+      "canonical": "packages/assets/src/logos/chama-simbolo-teal.svg",
+      "sha256": "302dacfd0d01e3e032e38af57cb428a40ff91be4cac553c9cb1ddb628195ac64"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-vertical-branco.svg",
+      "canonical": "packages/assets/src/logos/chama-vertical-branco.svg",
+      "sha256": "02c9d44f30a0b8e4211ba2e4d27fc6a6d63a55c21d6a1a5e4357594297556cc0"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-vertical-colorido.svg",
+      "canonical": "packages/assets/src/logos/chama-vertical-colorido.svg",
+      "sha256": "2260fe7813c396b041dd6275f25ba32cd6812afc3eb4514e46047fb6b7758dc6"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-vertical-preto.svg",
+      "canonical": "packages/assets/src/logos/chama-vertical-preto.svg",
+      "sha256": "ba2d6d11a6007ca34d2a174c6e7222f10a3d0039f17c06c982020004bd0730c4"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-vertical-reverso.svg",
+      "canonical": "packages/assets/src/logos/chama-vertical-reverso.svg",
+      "sha256": "0990afab8bf72523ab9962358848b9dac4cce9cc98587a35efbde3b8c0fb4d14"
+    },
+    {
+      "source": "brand/final/logos/svg/chama-vertical-teal.svg",
+      "canonical": "packages/assets/src/logos/chama-vertical-teal.svg",
+      "sha256": "e597874e8b20ded4c5ffafcad32bc89cb720461feb453a38c67fec98473a16a5"
+    },
+    {
+      "source": "brand/final/icones/apple-touch-icon.png",
+      "canonical": "packages/assets/src/icons/apple-touch-icon.png",
+      "sha256": "5a1d79a272e7be1048532bc51764ecb998fe224013181e1b9eb7429ad9db49cc"
+    },
+    {
+      "source": "brand/final/icones/apple-touch-icon.svg",
+      "canonical": "packages/assets/src/icons/apple-touch-icon.svg",
+      "sha256": "24d95f58b8e8aa8ee102a0159a4050d63f03e7ee56496b8ec38ded971ec15b52"
+    },
+    {
+      "source": "brand/final/icones/avatar-creme.png",
+      "canonical": "packages/assets/src/icons/avatar-creme.png",
+      "sha256": "7490cc4a2b7c14c577266f133e01d26ef99b2b5b231f931fa157e6a7747cf5f8"
+    },
+    {
+      "source": "brand/final/icones/avatar-creme.svg",
+      "canonical": "packages/assets/src/icons/avatar-creme.svg",
+      "sha256": "7406352e398c373e6197b10291ae45d0c1ad6b24357e1c5d649dd37cb4439754"
+    },
+    {
+      "source": "brand/final/icones/avatar-teal.png",
+      "canonical": "packages/assets/src/icons/avatar-teal.png",
+      "sha256": "18c09e6b5f97b4c8d4181276c1f4c3b4783b0520ac66d0ae80b4351f141b5667"
+    },
+    {
+      "source": "brand/final/icones/avatar-teal.svg",
+      "canonical": "packages/assets/src/icons/avatar-teal.svg",
+      "sha256": "240de2c71e9e7d0a45906378ce968d6545935e0d5cbe47f7c2217582f9c5f0b8"
+    },
+    {
+      "source": "brand/final/icones/favicon-16.png",
+      "canonical": "packages/assets/src/icons/favicon-16.png",
+      "sha256": "0f6d8cf3db68401d786f36ce99558406a20fe400057bf21e3f1bdbeac740d547"
+    },
+    {
+      "source": "brand/final/icones/favicon-32.png",
+      "canonical": "packages/assets/src/icons/favicon-32.png",
+      "sha256": "7869b8f87f51d7acc72806f301e3c5bd973cfd8df95e9a0390dbff565c847880"
+    },
+    {
+      "source": "brand/final/icones/favicon-48.png",
+      "canonical": "packages/assets/src/icons/favicon-48.png",
+      "sha256": "1e35a55a08d3b5b9a314f89499650b0ce1e0b90011c7f055be1b81bbd2888158"
+    },
+    {
+      "source": "brand/final/icones/favicon.ico",
+      "canonical": "packages/assets/src/icons/favicon.ico",
+      "sha256": "36f23345972a13eb25a62b2b00aadf6de3f134964edb07eae0ca93c061e0b15b"
+    },
+    {
+      "source": "brand/final/icones/favicon.svg",
+      "canonical": "packages/assets/src/icons/favicon.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "source": "brand/final/icones/simbolo-micro.svg",
+      "canonical": "packages/assets/src/icons/simbolo-micro.svg",
+      "sha256": "a032874134e442f77243312b02bf68a7b8d826b9fed81826e32eb993cebad3de"
+    }
+  ]
+}

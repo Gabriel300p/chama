@@ -6,6 +6,7 @@ import { RequesterSearchSchema } from "../../schemas/search";
 import { RequestStyles } from "../../styles";
 import { JourneyCard } from "../JourneyCard";
 import { PendingRequestRow } from "../PendingRequestRow";
+import { Styles } from "./styles";
 
 function PendingRequests({
 	contacts,
@@ -17,17 +18,17 @@ function PendingRequests({
 	const pending = pendingContacts(contacts);
 	return (
 		<aside className={RequestStyles.panel} aria-labelledby="pending-title">
-			<div className={RequestStyles.waitingHeader}>
-				<h2 id="pending-title" className={RequestStyles.waitingTitle}>
+			<div className={Styles.waitingHeader}>
+				<h2 id="pending-title" className={Styles.waitingTitle}>
 					Aguardando retorno
 				</h2>
-				<span className={RequestStyles.count}>
+				<span className={Styles.count}>
 					{pending.length}
 					<span className="sr-only"> solicitações pendentes</span>
 				</span>
 			</div>
 			{pending.length > 0 ? (
-				<ul className={RequestStyles.list} aria-label="Solicitações pendentes">
+				<ul className={Styles.list} aria-label="Solicitações pendentes">
 					{pending.map((contact) => (
 						<PendingRequestRow key={contact.id} contact={contact} open={open} />
 					))}
@@ -36,7 +37,7 @@ function PendingRequests({
 				<JourneyCard />
 			)}
 			<Link
-				className={RequestStyles.historyLink}
+				className={Styles.historyLink}
 				to="/contatos"
 				search={(previous) => RequesterSearchSchema.parse(previous)}
 			>
@@ -44,7 +45,7 @@ function PendingRequests({
 				<ArrowUpRightIcon size={16} aria-hidden="true" />
 			</Link>
 			{pending.length > 0 && (
-				<p className={RequestStyles.secondary}>
+				<p className={Styles.secondary}>
 					Conversa confirmada? O contato fica salvo no histórico.
 				</p>
 			)}

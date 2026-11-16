@@ -1,11 +1,11 @@
 import { ContactDetail } from "@chama/ui/composites";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
-	RequestStyles,
 	useRequesterController,
 	WorkspaceContext,
 } from "../../features/requests";
 import { Header } from "./Header";
+import { LayoutStyles } from "./styles";
 
 function RequesterLayout() {
 	const workspace = useRequesterController();
@@ -18,19 +18,19 @@ function RequesterLayout() {
 				Pular para conteúdo
 			</a>
 			<Header store={workspace.pair.store} />
-			<main id="content" className={RequestStyles.main}>
-				<div className={RequestStyles.heading}>
-					<h1 className={RequestStyles.title}>
+			<main id="content" className={LayoutStyles.main}>
+				<div className={LayoutStyles.heading}>
+					<h1 className={LayoutStyles.title}>
 						{history ? "Meus contatos" : "Pedir retorno"}
 					</h1>
-					<p className={RequestStyles.subtitle}>
+					<p className={LayoutStyles.subtitle}>
 						{history
 							? "Acompanhe suas solicitações, do envio à conversa."
 							: "Conte o que precisa e peça um retorno ao entregador."}
 					</p>
 				</div>
 				<Outlet />
-				<footer className={RequestStyles.footer}>
+				<footer className={LayoutStyles.footer}>
 					<span>Chama · {workspace.pair.store}</span>
 					<Link to="/__demo" search={workspace.search}>
 						Dados de demonstração

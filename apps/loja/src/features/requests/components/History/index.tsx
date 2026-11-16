@@ -1,9 +1,9 @@
 import type { Contact } from "@chama/domain";
 import { Feedback, Pagination } from "@chama/ui/composites";
 import { useHistory } from "../../hooks/useHistory";
-import { RequestStyles } from "../../styles";
 import { HistoryRow } from "../HistoryRow";
 import { HistoryToolbar } from "../HistoryToolbar";
+import { Styles } from "./styles";
 
 function History({
 	contacts,
@@ -17,10 +17,7 @@ function History({
 		<section className="rounded-2xl bg-card" aria-label="Histórico de contatos">
 			<HistoryToolbar value={history.value} update={history.update} />
 			{history.rows.length > 0 ? (
-				<ul
-					className={RequestStyles.historyRows}
-					aria-label="Contatos no histórico"
-				>
+				<ul className={Styles.historyRows} aria-label="Contatos no histórico">
 					{history.visible.map((contact) => (
 						<HistoryRow key={contact.id} contact={contact} open={open} />
 					))}

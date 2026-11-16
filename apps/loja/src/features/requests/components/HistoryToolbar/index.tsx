@@ -4,7 +4,7 @@ import {
 	type RequesterSearch,
 	RequesterSearchSchema,
 } from "../../schemas/search";
-import { RequestStyles } from "../../styles";
+import { Styles } from "./styles";
 
 function HistoryToolbar({
 	value,
@@ -14,7 +14,7 @@ function HistoryToolbar({
 	update: (patch: Partial<RequesterSearch>) => void;
 }) {
 	return (
-		<div className={RequestStyles.historyToolbar}>
+		<div className={Styles.historyToolbar}>
 			<Input
 				variant="filled"
 				aria-label="Buscar referência"

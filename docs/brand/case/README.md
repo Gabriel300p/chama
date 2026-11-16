@@ -50,6 +50,6 @@ Gabriel pediu: “Volte para a versão inical, com o hero com o bike”. A hero 
 
 ## App React no monorepo · 16/11/2026
 
-A implementação atual do case está em React/TypeScript em [`apps/marca`](../../apps/marca/README.md), com seções nativas, demonstrações em estado React e `DeviceMockup` reutilizável. Preserva a hero com a bike e a lojista em seguida. Os estilos, tokens, fontes, fotografias e arquivos do kit continuam canônicos em `brand/`; o app os empacota no build, sem duplicação rastreada de imagens. A adaptação da marca e do design system na Central do Produto fica para uma conversa posterior; não faz parte desta migração.
+A implementação atual do case está em React/TypeScript em [`apps/marca`](../../../apps/marca/README.md), com seções nativas, demonstrações em estado React e `DeviceMockup` reutilizável. Preserva a hero com a bike e a lojista em seguida. Os estilos, tokens, fontes, fotografias e arquivos do kit continuam canônicos em `brand/`; o app os empacota no build, sem duplicação rastreada de imagens. A adaptação da marca e do design system na Central do Produto fica para uma conversa posterior; não faz parte desta migração.
 
 Para editar o conteúdo da landing publicada, use `apps/marca/src/`; este HTML estático permanece como referência de migração. A publicação atual usa `apps/marca/dist` e `apps/marca/tools/export-site.mjs`. Os geradores dos arquivos da marca continuam neste diretório e em `brand/final`; o kit e os estilos aprovados seguem compartilhados com o app.

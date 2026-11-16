@@ -3,8 +3,8 @@ import { Button } from "@chama/ui/primitives";
 import { PencilSimpleIcon, PhoneIcon } from "@phosphor-icons/react";
 import { useId, useRef, useState } from "react";
 import { useWatch } from "react-hook-form";
-import { RequestStyles } from "../../styles";
 import { RequestField } from "../RequestField";
+import { Styles } from "./styles";
 import type { ReturnDetailsProps } from "./types";
 
 function ReturnDetails({ form, onEdit }: ReturnDetailsProps) {
@@ -26,17 +26,14 @@ function ReturnDetails({ form, onEdit }: ReturnDetailsProps) {
 		editButton.current?.focus();
 	};
 	return (
-		<section
-			className={RequestStyles.returnFields}
-			aria-label="Dados para o retorno"
-		>
-			<div className={RequestStyles.summary}>
+		<section className={Styles.returnFields} aria-label="Dados para o retorno">
+			<div className={Styles.summary}>
 				<PhoneIcon size={20} aria-hidden="true" />
-				<div className={RequestStyles.summaryText}>
-					<span className={RequestStyles.secondary}>
+				<div className={Styles.summaryText}>
+					<span className={Styles.secondary}>
 						Retorno para {name || "a loja"}
 					</span>
-					<strong className={RequestStyles.strong}>
+					<strong className={Styles.strong}>
 						{formatPhone(phone.replace(/\D/g, "")) || "Informe o telefone"}
 					</strong>
 				</div>
@@ -53,8 +50,8 @@ function ReturnDetails({ form, onEdit }: ReturnDetailsProps) {
 				</Button>
 			</div>
 			{open && (
-				<div id={id} className={RequestStyles.returnFields}>
-					<div className={RequestStyles.editFields}>
+				<div id={id} className={Styles.returnFields}>
+					<div className={Styles.editFields}>
 						<RequestField
 							control={form.control}
 							name="contactName"
