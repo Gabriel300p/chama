@@ -106,18 +106,22 @@ function DecisionsPage() {
 						<>
 							<p>
 								Prazo e dinâmica da avaliação dependem de alinhamento com o
-								recrutador (L07). A instalação PWA e a revisão humana dos novos
-								fluxos continuam pendentes. O mock compartilhado integra os três
-								apps por HTTP e SSE.
+								recrutador (L07). A revisão com usuários permanece pendente. O
+								Entregador já tem PWA instalável publicado; instalação e uso em
+								celulares físicos ainda precisam de evidência. O serviço em
+								memória integra os três apps por HTTP e SSE.
 							</p>
 							<p>
 								Espera de 15 minutos não é SLA validado. Jornadas não são
-								pesquisa de campo. Apoio e pausa pertencem à evolução
-								especificada, ainda sem execução nos apps Nx.
+								pesquisa de campo. Pausa por loja e tempo de atenção já usam o
+								serviço compartilhado; apoio ao Admin ainda depende de
+								integração.
 							</p>
 							<p>
-								O kit de marca C foi finalizado em uma frente própria. Sua
-								existência não aplica a identidade automaticamente ao produto.
+								O <Link to="/product/backlog">backlog e evoluções</Link> reúne
+								perfis, orientação pelo Admin, confirmação bilateral, chat com
+								IA e temas, além de ideias recuperadas. Esses registros não
+								alteram as regras em funcionamento nem prometem prazo.
 							</p>
 						</>
 					),

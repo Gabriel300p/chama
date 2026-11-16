@@ -27,6 +27,7 @@
 				"^default",
 				"shared",
 				"{workspaceRoot}/docs/product/rules.md",
+				"{workspaceRoot}/docs/definicao-chama/04-decisoes-backlog.md",
 				"{workspaceRoot}/docs/brand/ritmo-de-bairro/assets/lockup-b-organic-lower-ink.svg",
 				"{workspaceRoot}/docs/brand/ritmo-de-bairro/previews/round-03-board-b.png",
 				"{workspaceRoot}/docs/entrega-chama/diagramas-v04/*.pdf",

@@ -43,6 +43,8 @@ Priorizar aderência ao briefing, compreensão por pessoas não técnicas, esfor
 
 ## Backlog de ideias — sem compromisso de implementação
 
+> Histórico preservado. A consolidação de 16/11/2026 está na [Central · Backlog e evoluções](https://chama-portfolio.vercel.app/product/backlog). B01–B08 mantêm seus identificadores; as fichas atuais distinguem oportunidades, implementação parcial, validação e frentes existentes. A tabela abaixo registra o contexto original, não o estado atual de entrega.
+
 | ID | Ideia | Benefício a investigar | Condição para priorizar |
 | --- | --- | --- | --- |
 | B01 | Detalhes próprios de lojas e entregadores | Consultar contexto do participante além de um contato. | Demonstrar necessidade que o detalhe da solicitação não atende. |

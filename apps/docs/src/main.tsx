@@ -47,6 +47,10 @@ const DeliveryPage = lazyRouteComponent(
 	() => import("./DeliveryPage"),
 	"DeliveryPage",
 );
+const BacklogPage = lazyRouteComponent(
+	() => import("./BacklogPage"),
+	"BacklogPage",
+);
 const ExpandedPage = lazyRouteComponent(
 	() => import("./ExpandedPage"),
 	"ExpandedPage",
@@ -156,6 +160,7 @@ const Pages = [
 	{ path: "/product/journey", component: JourneyPage },
 	{ path: "/product/decisions", component: DecisionsPage },
 	{ path: "/product/delivery", component: DeliveryPage },
+	{ path: "/product/backlog", component: BacklogPage },
 	{ path: "/patterns/return-and-confirm", component: ReturnPage },
 	{ path: "/patterns/admin-follow-up", component: AdminPage },
 	{ path: "/", component: Overview },

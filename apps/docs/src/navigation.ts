@@ -9,6 +9,7 @@ const Navigation = [
 	},
 	{ group: "Produto", label: "Decisões", path: "/product/decisions" },
 	{ group: "Produto", label: "Entrega atual", path: "/product/delivery" },
+	{ group: "Produto", label: "Backlog e evoluções", path: "/product/backlog" },
 	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
 	{
 		group: "Engenharia",

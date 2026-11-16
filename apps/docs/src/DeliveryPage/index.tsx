@@ -34,9 +34,11 @@ function DeliveryPage() {
 								<div>
 									<h3>Entregador</h3>
 									<p>
-										Contexto do pedido, lista inferior, abertura do discador e
-										confirmação explícita. Apoio integrado e instalação como PWA
-										ainda estão pendentes.
+										Contexto do pedido, carrossel de contatos, abertura do
+										discador e confirmação explícita pelo entregador. PWA
+										instalável e instruções já publicados; uso em celulares
+										físicos e apoio integrado ainda precisam de validação ou
+										construção, respectivamente.
 									</p>
 								</div>
 								<div>
@@ -53,8 +55,9 @@ function DeliveryPage() {
 									<p>
 										Landing React, identidade aprovada, temas claro e escuro,
 										diagramas e 24 componentes e composições documentados. A
-										Loja e o Admin têm revisão escura; o Entregador mantém a
-										identidade anterior.
+										Loja, Admin e Entregador têm interfaces escuras; a
+										alternância claro/escuro na Central não significa que os
+										três apps já ofereçam essa escolha.
 									</p>
 								</div>
 							</div>
@@ -77,16 +80,18 @@ function DeliveryPage() {
 							</div>
 							<p>
 								Recarregar o navegador preserva os registros no servidor. No
-								portfólio, cada visitante tem uma sala isolada, compartilhada
-								entre suas abas. Reiniciar o serviço encerra as salas e requer
-								retomada explícita. Cenários explícitos de demonstração
-								continuam locais e isolados.
+								portfólio, todas as pessoas e dispositivos compartilham a mesma
+								operação fictícia. O Entregador pode ser instalado no celular e
+								precisa de conexão. Reiniciar no Admin ou no serviço afeta
+								todos. Cenários explícitos de demonstração continuam locais e
+								isolados.
 							</p>
 							<p>
 								A integração tem evidência nos previews privados e no portfólio
-								por HTTPS, com dois visitantes e seis abas. A existência de
-								código compartilhado, sozinha, não seria evidência dessa
-								integração.
+								por HTTPS. Os registros anteriores com dois visitantes e seis
+								abas documentam a versão histórica com salas separadas. A
+								existência de código compartilhado, sozinha, não seria evidência
+								dessa integração.
 							</p>
 						</>
 					),
@@ -159,8 +164,8 @@ function DeliveryPage() {
 									confirmação.
 								</li>
 								<li>
-									Concluir a adoção da marca nas interfaces que ainda usam a
-									identidade anterior.
+									Detalhar as evoluções registradas no backlog, distinguindo
+									intenção, implementação e benefício a investigar.
 								</li>
 								<li>
 									Definir persistência, acesso e operação antes de uma
@@ -173,6 +178,8 @@ function DeliveryPage() {
 								fictícios.
 							</p>
 							<p>
+								<Link to="/product/backlog">Consultar backlog e evoluções</Link>
+								{" · "}
 								<Link to="/apresentacao">Percorrer a apresentação do case</Link>{" "}
 								· <Link to="/product/traceability">Consultar critérios</Link>
 							</p>

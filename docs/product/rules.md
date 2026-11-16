@@ -204,3 +204,33 @@ A interface da frente própria do Admin foi integrada a partir de cópia somente
 Neste recorte, L02 passa a ser disponibilidade por loja com motivo obrigatório para pausa e um tempo de atenção inteiro positivo para a operação. Isso substitui os campos de nome/telefone configuráveis da primeira v1: participantes continuam fictícios e fixos. Pausar bloqueia novos registros no servidor; retomar permite enviar o formulário preservado. Outra loja continua disponível, contatos anteriores podem ser confirmados e retries de uma operação já aceita devolvem o mesmo registro mesmo durante a pausa. O tempo de atenção apenas destaca pendências; não é SLA nem confirmação automática.
 
 Configurações acompanham a sala do visitante e são atualizadas por SSE. Recarregar preserva os valores enquanto a sala existir; limpar/restaurar a demonstração os reinicia. Preferências de colunas/densidade/página pertencem ao navegador e não alteram dados operacionais. Sem apoio integrado ou edição/cancelamento de contatos pelo Admin.
+
+
+## 16. Operação pública única e Entregador instalável — 16/11/2026
+
+Escolha explícita de Gabriel: Loja e Admin no computador e Entregador no celular compartilham a mesma operação fictícia, sem login, código ou pareamento. Isso substitui o isolamento por visitante e a expiração após duas horas das seções 14–15. Todos os navegadores veem contatos e configurações comuns, respeitando os participantes fixos. O limite é de 500 contatos na operação pública; retry idempotente permanece válido no limite.
+
+Limpar ou restaurar é manual no Admin, com aviso e confirmação de que afeta todas as pessoas e dispositivos. Reiniciar o processo também restaura exemplos e configurações. A memória não persiste após reinício; não há banco ou serviço pago novo. O identificador da operação muda no reset e rejeita escritas antigas. `POST /api/demo/session` permanece compatível como leitura dos metadados comuns, sem cookie de isolamento.
+
+O Entregador é um PWA instalável no Android e iPhone, permanece acessível pelo navegador e exige conexão. Manifesto, ícones e instruções seguem a identidade existente. Sem service worker, cache offline, push ou fila de mutações. Ao voltar ao primeiro plano ou recuperar conexão, os apps consultam dados atuais e recuperam o SSE; reenvio após falha continua explícito. A publicação pública e os previews privados mantêm processos separados.
+
+
+## 17. Entregador atualizado e frentes separadas — 16/11/2026
+
+Gabriel confirmou o preview de 15443 como interface correta: superfícies cinza escuras, carrossel, confirmação por gesto/teclado, notificações internas e horários de Brasília. Essa interface substitui o Entregador claro da publicação anterior. Seus componentes passam a consumir a API comum, inclusive o tempo de atenção do Admin. Conversas recentes mostram três itens inicialmente e permitem carregar mais, sem descartar o histórico analítico da API. Ler um aviso ou abrir o discador continua separado da confirmação de conversa. Avisos locais de registros removidos são descartados no reset.
+
+Escolha explícita: adotar Gabriel, Z Deli, Holy Burger e Osnir Hamburger nos três apps. Dados e telefones continuam fictícios, sem integração com essas empresas. Os identificadores de loja existentes são preservados, com jardim acrescentado; o identificador técnico anterior do entregador é mantido para compatibilidade. Os três restaurantes estão vinculados ao mesmo entregador.
+
+As frentes usam endereços separados da Vercel, sem compra de domínio. Loja, Entregador e Admin mantêm /api na própria origem, encaminhando para a mesma operação pública em memória. A Central mantém o endereço existente e passa a apontar para as frentes; as rotas anteriores continuam acessíveis. Manifesto do Entregador usa a raiz do seu endereço. PWA continua online, sem push, service worker ou fila automática.
+
+## 18. Backlog consolidado na Central — 16/11/2026
+
+Gabriel escolheu documentar as evoluções futuras em uma página própria da Central, `/product/backlog`, com fichas de produto: problema, públicos, benefício esperado, comportamento pretendido, situação atual, origem, dependências e perguntas abertas. A organização é temática, sem prioridade, prazo ou compromisso de implementação. A fonte editorial das fichas é `apps/docs/src/content/backlog.ts`; a matriz histórica B01–B08 permanece preservada.
+
+O alinhamento reúne: auxílio solicitado pelo entregador com orientação humana do Admin (B04, ampliando o sinal e ciência de D25); perfil para usuários dos três apps (B01); chat Loja–Entregador com auxílio de IA, cujo papel permanece em exploração (B10); e alternância claro/escuro nos apps (B06, retomando a intenção de D22 sem confundir o seletor existente na Central com entrega nos três apps).
+
+**B09 é uma evolução futura, não uma alteração da regra atual:** Loja e Entregador deverão confirmar que conversaram para encerrar a solicitação de contato. Não se exige solucionar o problema da entrega. A declaração bilateral não comprova automaticamente uma ligação. Até uma implementação autorizada dessa evolução, o comportamento atual continua sendo confirmação explícita e exclusiva pelo entregador; RN01–RN09, contratos, estados e indicadores não são modificados por esta documentação. Divergência e ausência de resposta ficam para detalhamento futuro.
+
+Cadastros/vínculos (B02), reabertura/correção (B05) e data/intervalo no histórico da Loja (B08) permanecem oportunidades. B03 já é parcialmente contemplado pelas três lojas fixas do mesmo entregador; B07 já tem Central e apresentação, sem alegar pesquisa ou impacto medido. A página separa pesquisa/uso móvel, preparação para operação real e frentes existentes: PWA publicado com validação física pendente; Web Push em prova de conceito isolada, sem alegação de entrega em celular bloqueado ou integração pública nesta revisão.
+
+As perguntas pertencem ao detalhamento futuro de cada item. A tarefa atual autoriza documentação e publicação na Central existente, sem implementar as funcionalidades, alterar os apps, contratar infraestrutura ou promover mapas, rastreamento e avaliações a compromissos de backlog.

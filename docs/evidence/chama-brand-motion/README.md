@@ -20,3 +20,7 @@ Referências visuais inspecionadas: home escura da entrega `chama-central-motion
 - Lint, typecheck, build da Central e fronteiras passaram. O aviso de bundle principal acima de 500 KB já existia e permanece.
 
 A integração e a verificação dos destinos são registradas em `publication.json` ao concluir a publicação. Somente a Central é atualizada; os artefatos publicados dos demais apps e a configuração de API permanecem preservados.
+
+## Concorrência durante a publicação
+
+A Central recebeu o backlog de produto em `6463257` durante a preparação. A entrega incorporou esse capítulo e preservou os links públicos independentes e o contexto atual da demonstração, usando os objetos Git disponíveis. O pacote final parte do artefato dessa revisão e mantém os 202 arquivos dos outros apps idênticos. O primeiro candidato não foi promovido; foi substituído pelo pacote reconciliado. A leitura autenticada usa arquivo de saída do curl, pois a saída textual do CLI pode acrescentar uma quebra de linha aos bytes recebidos.

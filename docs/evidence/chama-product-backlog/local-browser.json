@@ -1,0 +1,44 @@
+{
+  "origin": "http://127.0.0.1:4639",
+  "observedAt": "2026-11-16T18:22:47.039Z",
+  "checks": [
+    "light/1440: five requests, keyboard expansion, all expanded accessibility, no horizontal overflow",
+    "light/390: five requests, keyboard expansion, all expanded accessibility, no horizontal overflow",
+    "dark/1440: five requests, keyboard expansion, all expanded accessibility, no horizontal overflow",
+    "dark/390: five requests, keyboard expansion, all expanded accessibility, no horizontal overflow",
+    "direct item anchor and canonical rules source",
+    "/product/decisions: article link and browser back",
+    "/product/delivery: article link and browser back",
+    "sidebar, route focus and reading sequence",
+    "mobile menu and chapter anchors",
+    "regression: /product/overview",
+    "regression: /product/journey",
+    "regression: /product/traceability",
+    "regression: /engineering/process",
+    "regression: /apresentacao/decisoes"
+  ],
+  "audits": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
