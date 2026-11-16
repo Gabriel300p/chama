@@ -203,7 +203,15 @@ try {
 			const handler = async (route) => {
 				if (route.request().method() === "POST" && lost) {
 					lost = false;
-					await route.fetch();
+					const status = await admin.evaluate(async (payload) => {
+						const response = await fetch("/api/contacts", {
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify(payload),
+						});
+						return response.status;
+					}, route.request().postDataJSON());
+					assert.equal(status, 201);
 					await route.abort("failed");
 				} else await route.continue();
 			};
@@ -259,10 +267,35 @@ try {
 				`${prefix}-draft`,
 			);
 			assert.equal((await snapshot()).contacts.length, existing);
+			const missedReference = `${prefix}-missed`;
+			const otherStore = await contexts[2].newPage();
+			await otherStore.goto(origins.loja);
+			await ready(otherStore);
+			await otherStore.getByLabel("Referência do pedido").fill(missedReference);
+			await otherStore
+				.getByLabel("O que precisa combinar?")
+				.fill("Contato criado durante a desconexão.");
+			await otherStore
+				.getByRole("button", { name: "Pedir retorno", exact: true })
+				.click();
+			await expect(
+				otherStore.getByText(
+					`Pronto! Retorno solicitado para ${missedReference}.`,
+					{ exact: true },
+				),
+			).toBeVisible();
+			await otherStore.close();
+			await expect(
+				store.getByText(`Pedido ${missedReference}`, { exact: true }),
+			).toHaveCount(0);
 			await storeContext.setOffline(false);
 			await expect(store.getByText(/Atualização interrompida/)).toHaveCount(0, {
 				timeout: 15000,
 			});
+			await expect(
+				store.getByRole("list", { name: "Solicitações pendentes" }),
+			).toContainText(missedReference, { timeout: 2000 });
+			assert.equal((await snapshot()).contacts.length, existing + 1);
 			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
 				`${prefix}-draft`,
 			);
