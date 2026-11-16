@@ -89,3 +89,6 @@ A Central também oferece uma [trilha de apresentação para a WeFit](https://pu
 ## Portfólio público
 
 Central e apresentação em `https://chama-portfolio.vercel.app`, com os apps em `/loja/`, `/entregador/` e `/admin/`. Todas as pessoas e dispositivos compartilham uma única operação fictícia. O Entregador pode ser instalado como PWA no Android e no iPhone e precisa de conexão. Reiniciar pelo Admin afeta todos, com confirmação explícita. A API continua em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites](docs/architecture/public-portfolio.md).
+
+
+As frentes públicas também têm endereços próprios: [Loja](https://chama-loja.vercel.app), [Entregador](https://chama-entregador.vercel.app), [Admin](https://chama-admin.vercel.app) e [Marca](https://chama-marca-jade.vercel.app). Todos os apps usam a mesma operação fictícia em memória. O Entregador usa a interface escura com carrossel e notificações internas, agora integrada à API. `npm run build:front -- loja|entregador|admin|marca` gera um build com base na raiz; configs em `ops/fronts`.

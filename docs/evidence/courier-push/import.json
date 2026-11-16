@@ -1,7 +1,7 @@
 {
   "source": "/root/workspaces/chama-courier-public",
   "revision": "126bc19",
-  "pendingVisualSnapshot": true,
+  "pendingVisualSnapshot": false,
   "files": [
     {
       "path": "apps/entregador/src/time.test.ts",
@@ -227,5 +227,6 @@
       "path": "apps/api/src/server.test.ts",
       "sha256": "1a47d2b559b91f3a193f5576b949c0e6a11ac7741fd4878585639cfcb6d8b275"
     }
-  ]
+  ],
+  "integratedRevision": "bbdcf1fb572abf19842771981f300477261d787d"
 }

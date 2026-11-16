@@ -1,6 +1,6 @@
 # Portfólio público do Chama
 
-A Central e os três apps são um build estático Vite na Vercel. `/api/*` é encaminhado por HTTPS ao processo em memória na VPS existente. O contrato das operações continua em [shared-service.md](shared-service.md); esta publicação compartilha a operação entre dispositivos.
+A Central e as rotas compatíveis são um build estático Vite na Vercel. As frentes também têm projetos estáticos próprios, publicados na raiz de endereços separados. `/api/*` é encaminhado por HTTPS ao processo em memória na VPS existente. O contrato das operações continua em [shared-service.md](shared-service.md); esta publicação compartilha a operação entre dispositivos.
 
 ## Rotas e fronteira da demonstração
 
@@ -11,6 +11,18 @@ A Central e os três apps são um build estático Vite na Vercel. `/api/*` é en
 - O projeto Vercel é `chama-portfolio`, no escopo `gabriel300ps-projects`, plano Hobby. Domínio atribuído pela plataforma: `https://chama-portfolio.vercel.app`.
 
 O modo público não pede login ou pareamento. Todas as pessoas e dispositivos usam uma única operação fictícia. Perfis são perspectivas da mesma demonstração, sem autorização operacional. Não usar dados reais. Cenários explicitamente selecionados continuam locais e isolados. A regra vigente é a seção 16 de [rules.md](../product/rules.md); registros de salas por visitante são históricos.
+
+## Endereços por frente
+
+- Central: https://chama-portfolio.vercel.app
+- Loja: https://chama-loja.vercel.app
+- Entregador: https://chama-entregador.vercel.app
+- Admin: https://chama-admin.vercel.app
+- Marca: https://chama-marca-jade.vercel.app
+
+`packages/config/public-fronts.json` é o mapa consumido pela Central. Os quatro projetos usam `ops/fronts/NOME.json` e `npm run build:front -- NOME`; cada build gera `output/fronts/NOME`, com base `/` e release identificada. A raiz e deep links pertencem ao app correspondente. Os caminhos antigos na Central continuam compatíveis. `/api` em cada origem encaminha para o mesmo processo público de 4331; somente essas origens e os endereços efetivos de validação entram na whitelist. Não há cookie de pareamento ou isolamento entre subdomínios.
+
+O Entregador incorpora a interface aprovada de 15443, preservando carrossel, confirmação por gesto/teclado e notificações internas. O provedor HTTP substitui o mock local no acesso normal; `scenario` explícito continua local. O tempo de atenção vem do Admin. Gabriel e os três restaurantes fictícios são comuns aos apps. O histórico mostra três conversas na abertura e carrega mais sob demanda, mantendo todo o histórico analítico da API.
 
 ## Estado e atualizações
 
@@ -46,7 +58,7 @@ O build público gera `output/portfolio` e grava `release.json` com revisão Git
 
 ## Operação na VPS
 
-A unit versionada [chama-portfolio-api.service](../../ops/portfolio/chama-portfolio-api.service) mantém o processo público separado dos previews privados. O checkout `/root/workspaces/chama-shared-pwa` é um consumidor vivo dessa unit e deve ser preservado. `/etc/chama-portfolio-api.env` define `CHAMA_ALLOWED_ORIGINS` com a origem permanente e o endereço de validação efetivo; não usa wildcard. Alterar o arquivo exige reiniciar apenas essa unit.
+A unit versionada [chama-portfolio-api.service](../../ops/portfolio/chama-portfolio-api.service) mantém o processo público separado dos previews privados. O checkout `/root/workspaces/chama-courier-public` é um consumidor vivo dessa unit e deve ser preservado. `/etc/chama-portfolio-api.env` define `CHAMA_ALLOWED_ORIGINS` com a origem permanente e o endereço de validação efetivo; não usa wildcard. Alterar o arquivo exige reiniciar apenas essa unit.
 
 ```sh
 systemctl status chama-portfolio-api.service

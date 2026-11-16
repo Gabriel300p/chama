@@ -2162,3 +2162,11 @@ html[data-chama-surface="courier"] {
 		font-size: 18px;
 	}
 }
+.history-more {
+	min-height: 48px;
+	padding: 8px 0;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	font-size: 13px;
+}

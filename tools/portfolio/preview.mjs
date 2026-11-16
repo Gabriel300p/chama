@@ -2,7 +2,7 @@ import { readFile, stat } from "node:fs/promises";
 import { createServer, request } from "node:http";
 import { extname, resolve, sep } from "node:path";
 
-const root = resolve("output/portfolio");
+const root = resolve(process.env.CHAMA_PORTFOLIO_ROOT ?? "output/portfolio");
 const apiPort = Number(process.env.CHAMA_PORTFOLIO_API_PORT ?? 4331);
 const previewPort = Number(process.env.CHAMA_PORTFOLIO_PREVIEW_PORT ?? 51925);
 const types = {

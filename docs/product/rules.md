@@ -213,3 +213,12 @@ Escolha explícita de Gabriel: Loja e Admin no computador e Entregador no celula
 Limpar ou restaurar é manual no Admin, com aviso e confirmação de que afeta todas as pessoas e dispositivos. Reiniciar o processo também restaura exemplos e configurações. A memória não persiste após reinício; não há banco ou serviço pago novo. O identificador da operação muda no reset e rejeita escritas antigas. `POST /api/demo/session` permanece compatível como leitura dos metadados comuns, sem cookie de isolamento.
 
 O Entregador é um PWA instalável no Android e iPhone, permanece acessível pelo navegador e exige conexão. Manifesto, ícones e instruções seguem a identidade existente. Sem service worker, cache offline, push ou fila de mutações. Ao voltar ao primeiro plano ou recuperar conexão, os apps consultam dados atuais e recuperam o SSE; reenvio após falha continua explícito. A publicação pública e os previews privados mantêm processos separados.
+
+
+## 17. Entregador atualizado e frentes separadas — 16/11/2026
+
+Gabriel confirmou o preview de 15443 como interface correta: superfícies cinza escuras, carrossel, confirmação por gesto/teclado, notificações internas e horários de Brasília. Essa interface substitui o Entregador claro da publicação anterior. Seus componentes passam a consumir a API comum, inclusive o tempo de atenção do Admin. Conversas recentes mostram três itens inicialmente e permitem carregar mais, sem descartar o histórico analítico da API. Ler um aviso ou abrir o discador continua separado da confirmação de conversa. Avisos locais de registros removidos são descartados no reset.
+
+Escolha explícita: adotar Gabriel, Z Deli, Holy Burger e Osnir Hamburger nos três apps. Dados e telefones continuam fictícios, sem integração com essas empresas. Os identificadores de loja existentes são preservados, com jardim acrescentado; o identificador técnico anterior do entregador é mantido para compatibilidade. Os três restaurantes estão vinculados ao mesmo entregador.
+
+As frentes usam endereços separados da Vercel, sem compra de domínio. Loja, Entregador e Admin mantêm /api na própria origem, encaminhando para a mesma operação pública em memória. A Central mantém o endereço existente e passa a apontar para as frentes; as rotas anteriores continuam acessíveis. Manifesto do Entregador usa a raiz do seu endereço. PWA continua online, sem push, service worker ou fila automática.

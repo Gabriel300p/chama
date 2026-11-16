@@ -53,6 +53,7 @@ function Workspace({
 	const [open, setOpen] = useState(false);
 	const [pendingOpen, setPendingOpen] = useState(true);
 	const [historyOpen, setHistoryOpen] = useState(true);
+	const [historyLimit, setHistoryLimit] = useState(3);
 	const [lastConfirmedId, setLastConfirmedId] = useState<string | null>(null);
 	const [tick, setTick] = useState(0);
 	const successTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -72,8 +73,7 @@ function Workspace({
 		.filter((c) => c.status === "attended")
 		.sort((a, b) =>
 			(b.attendedAt ?? b.createdAt).localeCompare(a.attendedAt ?? a.createdAt),
-		)
-		.slice(0, 6);
+		);
 	const selected = contacts.find((c) => c.id === selectedId) ?? pending[0];
 	const attention = pending.some((c) => minutesWaiting(c) >= threshold);
 	const notifications = useCourierNotifications(contacts, threshold, tick);
@@ -354,7 +354,20 @@ function Workspace({
 						}}
 					>
 						{history.length ? (
-							<ul className="contact-list">{history.map(row)}</ul>
+							<>
+								<ul className="contact-list">
+									{history.slice(0, historyLimit).map(row)}
+								</ul>
+								{historyLimit < history.length && (
+									<button
+										type="button"
+										className="history-more"
+										onClick={() => setHistoryLimit((limit) => limit + 10)}
+									>
+										Ver mais conversas
+									</button>
+								)}
+							</>
 						) : (
 							<p className="queue-empty">
 								Suas conversas confirmadas aparecerão aqui.
