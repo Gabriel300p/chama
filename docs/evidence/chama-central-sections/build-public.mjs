@@ -5,9 +5,9 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const evidence = 'output/central-sections';
-const baseline = resolve(evidence, 'baseline');
+const baseline = resolve(evidence, 'baseline-current');
 const previous = JSON.parse(await readFile(resolve(baseline, 'release.json'), 'utf8'));
-assert.equal(previous.revision, 'f1cf3245da308719fc0cd6e1c034b8ce624c8161');
+assert.equal(previous.revision, '493a4f68e94af85fdb83c454fb09a13f31f08701');
 const response = await fetch('https://chama-portfolio.vercel.app/release.json', { cache: 'no-store' });
 assert.equal(response.status, 200);
 assert.deepEqual(await response.json(), previous, 'Public release changed; reconcile before building.');
