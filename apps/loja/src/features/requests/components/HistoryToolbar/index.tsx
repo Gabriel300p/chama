@@ -5,6 +5,7 @@ import {
 	TextFilter,
 } from "@chama/ui/composites";
 import { CalendarBlankIcon, CircleHalfIcon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import { PeriodLabels } from "../../model/history";
 import {
 	type RequesterSearch,
@@ -15,10 +16,12 @@ function HistoryToolbar({
 	value,
 	update,
 	clear,
+	actions,
 }: {
 	value: RequesterSearch;
 	update: (patch: Partial<RequesterSearch>) => void;
 	clear: () => void;
+	actions: ReactNode;
 }) {
 	const chips: CrudTableFilterChip[] = [];
 	if (value.search.trim())
@@ -48,6 +51,7 @@ function HistoryToolbar({
 	return (
 		<section aria-label="Filtros do histórico">
 			<CrudTableFilters
+				actions={actions}
 				chips={chips}
 				hasActiveFilters={chips.length > 0}
 				onReset={clear}

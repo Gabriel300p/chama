@@ -36,7 +36,45 @@ function History({
 	return (
 		<section className={Styles.panel} aria-label="Histórico de contatos">
 			<div className={Styles.toolbar}>
-				<HistoryToolbar value={value} update={update} clear={history.clear} />
+				<HistoryToolbar
+					value={value}
+					update={update}
+					clear={history.clear}
+					actions={
+						<div className={Styles.actions}>
+							<ColumnVisibility
+								iconOnly
+								columns={HistoryColumns.map((column) => ({
+									...column,
+									visible: visibility[column.id],
+								}))}
+								onChange={(id, visible) =>
+									update({
+										hidden: HistoryColumns.filter(
+											(column) =>
+												!column.required &&
+												(column.id === id
+													? !visible
+													: hidden.includes(column.id)),
+										)
+											.map((column) => column.id)
+											.join(","),
+									})
+								}
+								onReset={() => update({ hidden: "" })}
+							/>
+							<ExportCsv
+								disabled={!history.rows.length}
+								onExport={() =>
+									downloadCsv(
+										exportHistory(history.rows, value.hidden),
+										`chama-contatos-${dayKey(new Date())}.csv`,
+									)
+								}
+							/>
+						</div>
+					}
+				/>
 			</div>
 			<div className={Styles.results}>
 				<output className={Styles.count} aria-live="polite">
@@ -45,35 +83,6 @@ function History({
 						? "contato encontrado"
 						: "contatos encontrados"}
 				</output>
-				<div className={Styles.actions}>
-					<ColumnVisibility
-						columns={HistoryColumns.map((column) => ({
-							...column,
-							visible: visibility[column.id],
-						}))}
-						onChange={(id, visible) =>
-							update({
-								hidden: HistoryColumns.filter(
-									(column) =>
-										!column.required &&
-										(column.id === id ? !visible : hidden.includes(column.id)),
-								)
-									.map((column) => column.id)
-									.join(","),
-							})
-						}
-						onReset={() => update({ hidden: "" })}
-					/>
-					<ExportCsv
-						disabled={!history.rows.length}
-						onExport={() =>
-							downloadCsv(
-								exportHistory(history.rows, value.hidden),
-								`chama-contatos-${dayKey(new Date())}.csv`,
-							)
-						}
-					/>
-				</div>
 			</div>
 			<div className={Styles.mobileSort}>
 				<Funnel

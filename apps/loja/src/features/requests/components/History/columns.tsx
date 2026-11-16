@@ -32,7 +32,7 @@ function historyColumns(
 			id: "message",
 			meta: { label: "Mensagem" },
 			accessorKey: "message",
-			header: "Mensagem",
+			header: () => <span className={Styles.messageHeader}>Mensagem</span>,
 			enableSorting: false,
 			cell: ({ row }) => (
 				<p className={Styles.message}>{row.original.message}</p>

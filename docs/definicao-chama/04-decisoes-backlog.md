@@ -52,6 +52,7 @@ Priorizar aderência ao briefing, compreensão por pessoas não técnicas, esfor
 | B05 | Reabrir ou corrigir atendimento | Recuperar confirmação equivocada. | Definir responsabilidade, histórico e efeito nas filas. |
 | B06 | Dois temas implementados | Adaptar preferência de uso. | Validar benefício e orçamento de teste após escolher o tema principal. |
 | B07 | Case de portfólio aprofundado | Explicar exploração, aprendizados e resultados. | Entrega WeFit concluída; evidências reais disponíveis. |
+| B08 | Filtrar o histórico do solicitante por data específica ou intervalo personalizado, além dos períodos prontos. | Consultar solicitações de um dia ou intervalo escolhido. | Melhoria futura solicitada por Gabriel em 16/11/2026; definir seleção, limites e combinação com os demais filtros antes de implementar. Os períodos atuais permanecem disponíveis. |
 
 ## Questões para a revisão dos materiais e das telas
 

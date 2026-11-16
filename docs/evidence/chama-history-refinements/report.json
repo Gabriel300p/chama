@@ -1,0 +1,45 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:17443",
+  "results": [
+    {
+      "width": 1440,
+      "firstRow": true,
+      "iconOnly": true,
+      "neutralSearchFocus": true,
+      "columnsAndCsvWorking": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1024,
+      "firstRow": true,
+      "iconOnly": true,
+      "neutralSearchFocus": true,
+      "columnsAndCsvWorking": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "firstRow": false,
+      "iconOnly": true,
+      "neutralSearchFocus": true,
+      "columnsAndCsvWorking": true,
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "firstRow": false,
+      "iconOnly": true,
+      "neutralSearchFocus": true,
+      "columnsAndCsvWorking": true,
+      "noOverflow": true
+    }
+  ],
+  "errors": [],
+  "audits": [
+    {
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "passed": true
+}
