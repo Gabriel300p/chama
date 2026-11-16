@@ -1,0 +1,5221 @@
+{
+	"schemaVersion": 2,
+	"sheets": [
+		{
+			"id": "V00",
+			"category": "flow",
+			"title": "Da solicitação à conversa confirmada",
+			"description": "Visão do serviço · quem faz o quê e como a informação circula entre as três experiências.",
+			"entry": "",
+			"source": "docs/entrega-chama/diagramas-v04/originais/v00-visao-do-servico.drawio",
+			"sha256": "5751d1f5834d7909b045d6d77974ef79dedca1534543eba8f8417667cbe160c6",
+			"bounds": {
+				"x": 40,
+				"y": 222.0,
+				"width": 1680,
+				"height": 836.0
+			},
+			"lanes": [
+				{
+					"id": "loja",
+					"label": "LOJA",
+					"description": "Web desktop\nresponsiva",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 280.0,
+					"width": 1648.0,
+					"height": 180.0
+				},
+				{
+					"id": "entregador",
+					"label": "ENTREGADOR",
+					"description": "PWA no celular",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 460.0,
+					"width": 1648.0,
+					"height": 280.0
+				},
+				{
+					"id": "operacao",
+					"label": "OPERAÇÃO",
+					"description": "Admin web",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 740.0,
+					"width": 1648.0,
+					"height": 160.0
+				},
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Cenário simulado",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 900.0,
+					"width": 1648.0,
+					"height": 142.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "phase-01",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "01  /  PEDIR RETORNO",
+					"labelBox": null,
+					"fontSize": 13.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 280.0,
+					"y": 238.0,
+					"width": 250.0,
+					"height": 26.0
+				},
+				{
+					"id": "phase-02",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "02  /  AGUARDAR",
+					"labelBox": null,
+					"fontSize": 13.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 610.0,
+					"y": 238.0,
+					"width": 250.0,
+					"height": 26.0
+				},
+				{
+					"id": "phase-03",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "03  /  RETORNAR",
+					"labelBox": null,
+					"fontSize": 13.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 900.0,
+					"y": 238.0,
+					"width": 250.0,
+					"height": 26.0
+				},
+				{
+					"id": "phase-04",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "04  /  CONFIRMAR",
+					"labelBox": null,
+					"fontSize": 13.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1440.0,
+					"y": 238.0,
+					"width": 250.0,
+					"height": 26.0
+				},
+				{
+					"id": "v-start",
+					"lane": "loja",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Precisa de retorno",
+					"labelBox": {
+						"x": 157.0,
+						"y": 399.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 232.0,
+					"y": 352.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "v-request",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "input",
+					"end": false,
+					"label": "Solicitar retorno\ncom contexto",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 300.0,
+					"y": 328.0,
+					"width": 210.0,
+					"height": 84.0
+				},
+				{
+					"id": "v-wait",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Acompanhar\no contato",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 610.0,
+					"y": 328.0,
+					"width": 210.0,
+					"height": 84.0
+				},
+				{
+					"id": "v-store-done",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Ver contato\natendido",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1440.0,
+					"y": 328.0,
+					"width": 210.0,
+					"height": 84.0
+				},
+				{
+					"id": "v-read",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Ler a solicitação",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 900.0,
+					"y": 506.0,
+					"width": 200.0,
+					"height": 84.0
+				},
+				{
+					"id": "v-call",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Retornar à loja",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1160.0,
+					"y": 506.0,
+					"width": 200.0,
+					"height": 84.0
+				},
+				{
+					"id": "v-confirm",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Confirmar que\nconversou",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1440.0,
+					"y": 506.0,
+					"width": 210.0,
+					"height": 84.0
+				},
+				{
+					"id": "v-support",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Solicitar apoio",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1160.0,
+					"y": 644.0,
+					"width": 200.0,
+					"height": 66.0
+				},
+				{
+					"id": "v-ack",
+					"lane": "operacao",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Registrar ciência\nse desejar",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1160.0,
+					"y": 782.0,
+					"width": 200.0,
+					"height": 74.0
+				},
+				{
+					"id": "v-admin-context",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Consulta pendências\ne histórico durante\ntoda a jornada.",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 910.0,
+					"y": 775.0,
+					"width": 220.0,
+					"height": 91.0
+				},
+				{
+					"id": "v-pending",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Registrar pendente",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 610.0,
+					"y": 932.0,
+					"width": 210.0,
+					"height": 74.0
+				},
+				{
+					"id": "v-attended",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Atender contato e\npreservar histórico",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1440.0,
+					"y": 932.0,
+					"width": 210.0,
+					"height": 74.0
+				}
+			],
+			"edges": [
+				{
+					"id": "v-e01",
+					"source": "v-start",
+					"target": "v-request",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e02",
+					"source": "v-request",
+					"target": "v-pending",
+					"label": "Envio",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 405.0,
+							"y": 969.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e03",
+					"source": "v-pending",
+					"target": "v-wait",
+					"label": "Situação disponível",
+					"exit": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e04",
+					"source": "v-pending",
+					"target": "v-read",
+					"label": "Aviso interno simulado",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 860.0,
+							"y": 969.0
+						},
+						{
+							"x": 860.0,
+							"y": 548.0
+						}
+					],
+					"dashed": true,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e05",
+					"source": "v-read",
+					"target": "v-call",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e06",
+					"source": "v-call",
+					"target": "v-confirm",
+					"label": "Após conversar",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e07",
+					"source": "v-call",
+					"target": "v-support",
+					"label": "Se precisar de apoio",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e08",
+					"source": "v-support",
+					"target": "v-ack",
+					"label": "Ação opcional",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e09",
+					"source": "v-confirm",
+					"target": "v-attended",
+					"label": "Confirmação explícita",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "v-e10",
+					"source": "v-attended",
+					"target": "v-store-done",
+					"label": "Atualização",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 1680.0,
+							"y": 969.0
+						},
+						{
+							"x": 1680.0,
+							"y": 370.0
+						}
+					],
+					"dashed": true,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "v-state-kicker",
+					"title": "REGRA CENTRAL",
+					"body": "O contato só muda de pendente para atendido quando o entregador confirma a conversa."
+				},
+				{
+					"id": "v-legend-kicker",
+					"title": "LEITURA",
+					"body": "Linha contínua: ação ou sequência. Tracejada: informação. Apoio é opcional e paralelo."
+				}
+			]
+		},
+		{
+			"id": "F02.1",
+			"category": "flow",
+			"title": "Ler, escolher e retornar à loja",
+			"description": "F02 · leitura em curso tem precedência sobre a chegada de novos contatos.",
+			"entry": "ENTRADA  /  Entregador selecionado · consulta da loja vinculada · aparelho parado para interação",
+			"source": "docs/entrega-chama/marco-02/originais/f02-1-leitura-retorno.drawio",
+			"sha256": "f91765e769398f7a21545194326d9617174ef4384cc5a00f2f19758772a3a930",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 700.0
+			},
+			"lanes": [
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Recorte e atualização",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 230.0
+				},
+				{
+					"id": "entregador",
+					"label": "ENTREGADOR",
+					"description": "Leitura e ligação",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 520.0,
+					"width": 1648.0,
+					"height": 438.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "start",
+					"lane": "sistema",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Consultar contatos",
+					"labelBox": {
+						"x": 159.0,
+						"y": 429.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 234.0,
+					"y": 382.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "pending",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Há contatos\npendentes?",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 340.0,
+					"y": 338.0,
+					"width": 158.0,
+					"height": 124.0
+				},
+				{
+					"id": "oldest",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Destacar o pendente\nmais antigo",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 650.0,
+					"y": 358.0,
+					"width": 230.0,
+					"height": 84.0
+				},
+				{
+					"id": "read",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Ler contexto e\ntelefone de retorno",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1000.0,
+					"y": 578.0,
+					"width": 240.0,
+					"height": 84.0
+				},
+				{
+					"id": "dial",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Abrir o discador",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1390.0,
+					"y": 578.0,
+					"width": 230.0,
+					"height": 84.0
+				},
+				{
+					"id": "empty",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Informar ausência\nde pendências",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 309.0,
+					"y": 592.0,
+					"width": 220.0,
+					"height": 84.0
+				},
+				{
+					"id": "attended",
+					"lane": "entregador",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Consultar atendidos",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 309.0,
+					"y": 804.0,
+					"width": 220.0,
+					"height": 66.0
+				},
+				{
+					"id": "choose",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Manter destaque ou\nescolher na lista",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 650.0,
+					"y": 578.0,
+					"width": 230.0,
+					"height": 84.0
+				},
+				{
+					"id": "return",
+					"lane": "entregador",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F02.2\nVoltar ao mesmo contato",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1370.0,
+					"y": 804.0,
+					"width": 270.0,
+					"height": 82.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "start",
+					"target": "pending",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "pending",
+					"target": "oldest",
+					"label": "Sim",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "pending",
+					"target": "empty",
+					"label": "Não",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "empty",
+					"target": "attended",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "oldest",
+					"target": "choose",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "choose",
+					"target": "read",
+					"label": "Contato escolhido",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e07",
+					"source": "read",
+					"target": "dial",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e08",
+					"source": "dial",
+					"target": "return",
+					"label": "Ao retornar",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "CONTINUIDADE",
+					"body": "Lista abre por botão ou gesto. Novo contato atualiza aviso sem trocar a seleção nem a leitura atual."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "EVIDÊNCIA LIMITADA",
+					"body": "Abrir discador não comprova ligação realizada e não muda o contato para atendido."
+				}
+			]
+		},
+		{
+			"id": "F02.2",
+			"category": "flow",
+			"title": "Confirmar a conversa com segurança",
+			"description": "F02 · cancelar ou falhar mantém o contato pendente; só o entregador confirma a conversa.",
+			"entry": "ENTRADA  /  Mesmo contato preservado após o discador · situação reconciliada antes da ação",
+			"source": "docs/entrega-chama/marco-02/originais/f02-2-confirmacao.drawio",
+			"sha256": "d714372447fcc93a0350b6e2c78ea39138bb723eb030625d99b2d9b375c7cfdf",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 700.0
+			},
+			"lanes": [
+				{
+					"id": "entregador",
+					"label": "ENTREGADOR",
+					"description": "Confirmação explícita",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 260.0
+				},
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Registro e resultado",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 550.0,
+					"width": 1648.0,
+					"height": 408.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "from",
+					"lane": "entregador",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F02.1\nContato em leitura",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 246.0,
+					"y": 368.0,
+					"width": 200.0,
+					"height": 76.0
+				},
+				{
+					"id": "action",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "input",
+					"end": false,
+					"label": "Acionar\n“Já conversei”",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 520.0,
+					"y": 364.0,
+					"width": 220.0,
+					"height": 84.0
+				},
+				{
+					"id": "confirm",
+					"lane": "entregador",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Confirmar\na conversa?",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 865.0,
+					"y": 344.0,
+					"width": 180.0,
+					"height": 124.0
+				},
+				{
+					"id": "cancel",
+					"lane": "entregador",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Cancelar\nContinuar pendente",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1200.0,
+					"y": 368.0,
+					"width": 300.0,
+					"height": 76.0
+				},
+				{
+					"id": "persist",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Registrar confirmação\nsem evento repetido",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 835.0,
+					"y": 620.0,
+					"width": 240.0,
+					"height": 84.0
+				},
+				{
+					"id": "success",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Registro\nconfirmado?",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1190.0,
+					"y": 600.0,
+					"width": 180.0,
+					"height": 124.0
+				},
+				{
+					"id": "done",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Mostrar atendido\ne preservar histórico",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1440.0,
+					"y": 620.0,
+					"width": 210.0,
+					"height": 84.0
+				},
+				{
+					"id": "failure",
+					"lane": "sistema",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Falha: manter pendente\ne permitir nova tentativa",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1000.0,
+					"y": 812.0,
+					"width": 300.0,
+					"height": 82.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "from",
+					"target": "action",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "action",
+					"target": "confirm",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "confirm",
+					"target": "cancel",
+					"label": "Não",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "confirm",
+					"target": "persist",
+					"label": "Sim",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "persist",
+					"target": "success",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "success",
+					"target": "done",
+					"label": "Sim",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e07",
+					"source": "success",
+					"target": "failure",
+					"label": "Não",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 1280.0,
+							"y": 780.0
+						},
+						{
+							"x": 1150.0,
+							"y": 780.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "DEPOIS DO SUCESSO",
+					"body": "Mostrar primeiro o resultado do contato atual; só depois oferecer a próxima pendência."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "SEM DEPENDÊNCIA DE APOIO",
+					"body": "A confirmação não exige pedido de apoio nem ciência do Admin. Apoio deixa de exigir ação ao atender."
+				}
+			]
+		},
+		{
+			"id": "F03",
+			"category": "flow",
+			"title": "Pedir apoio sem bloquear o atendimento",
+			"description": "F03 · pedido único por contato; ciência opcional; histórico preservado após a conversa.",
+			"entry": "ENTRADA  /  Contato pendente · ações são válidas somente enquanto o contato continuar pendente",
+			"source": "docs/entrega-chama/marco-02/originais/f03-apoio-ciencia.drawio",
+			"sha256": "484ec6ccadb621e0e8f1c316f13e8ecb21ed606c0078eeac2317d29c0ed2d82c",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 700.0
+			},
+			"lanes": [
+				{
+					"id": "entregador",
+					"label": "ENTREGADOR",
+					"description": "Escolha de apoio",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 216.0
+				},
+				{
+					"id": "operacao",
+					"label": "OPERAÇÃO",
+					"description": "Ciência opcional",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 506.0,
+					"width": 1648.0,
+					"height": 228.0
+				},
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Sinais e histórico",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 734.0,
+					"width": 1648.0,
+					"height": 224.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "start",
+					"lane": "entregador",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Contato pendente",
+					"labelBox": {
+						"x": 157.0,
+						"y": 425.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 232.0,
+					"y": 378.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "ask",
+					"lane": "entregador",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Solicitar apoio\nse necessário",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 330.0,
+					"y": 354.0,
+					"width": 220.0,
+					"height": 84.0
+				},
+				{
+					"id": "request",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Registrar pedido único\ne avisar a operação",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 650.0,
+					"y": 794.0,
+					"width": 250.0,
+					"height": 84.0
+				},
+				{
+					"id": "ack",
+					"lane": "operacao",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Registrar ciência\nse desejar",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1020.0,
+					"y": 566.0,
+					"width": 240.0,
+					"height": 84.0
+				},
+				{
+					"id": "ack-record",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Guardar ciência\numa única vez",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1015.0,
+					"y": 794.0,
+					"width": 250.0,
+					"height": 84.0
+				},
+				{
+					"id": "talk",
+					"lane": "entregador",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F02.2\nConfirmar conversa",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1390.0,
+					"y": 354.0,
+					"width": 250.0,
+					"height": 84.0
+				},
+				{
+					"id": "close",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Encerrar necessidade\nde apoio; manter eventos",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1390.0,
+					"y": 794.0,
+					"width": 250.0,
+					"height": 84.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "start",
+					"target": "ask",
+					"label": "Opcional",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "ask",
+					"target": "request",
+					"label": "Após sucesso",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 440.0,
+							"y": 836.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "request",
+					"target": "ack",
+					"label": "Se o Admin agir",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 950.0,
+							"y": 836.0
+						},
+						{
+							"x": 950.0,
+							"y": 608.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "ack",
+					"target": "ack-record",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "start",
+					"target": "talk",
+					"label": "Pode confirmar sem apoio ou ciência",
+					"exit": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 250.0,
+							"y": 322.0
+						},
+						{
+							"x": 1515.0,
+							"y": 322.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "talk",
+					"target": "close",
+					"label": "Atendimento confirmado",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "O QUE CADA PESSOA VÊ",
+					"body": "Entregador: “Apoio solicitado”. Loja: “Operação avisada”. Ciência não comprova ajuda externa."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "GUARDAS E RECUPERAÇÃO",
+					"body": "Falha não antecipa sucesso. Sem apoio ou ciência repetidos; contato atendido não aceita ações tardias."
+				}
+			]
+		},
+		{
+			"id": "F04.1",
+			"category": "flow",
+			"title": "Localizar contatos na operação",
+			"description": "F04 · busca por referência e filtros separados combinam resultados sem mudar o cenário.",
+			"entry": "ENTRADA  /  Admin selecionado · referência vazia e filtros em “Todos” no estado inicial",
+			"source": "docs/entrega-chama/marco-02/originais/f04-1-busca-filtros.drawio",
+			"sha256": "2fa111d47f8d0562a60e4e79e1459d29a08a35fe1faca1819c7b73d73eecc7e8",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 700.0
+			},
+			"lanes": [
+				{
+					"id": "admin",
+					"label": "OPERAÇÃO",
+					"description": "Busca e filtros",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 250.0
+				},
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Recorte da consulta",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 540.0,
+					"width": 1648.0,
+					"height": 418.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "start",
+					"lane": "admin",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Abrir consulta",
+					"labelBox": {
+						"x": 157.0,
+						"y": 429.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 232.0,
+					"y": 382.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "filter",
+					"lane": "admin",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Informar referência,\nstatus, loja e entregador",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 330.0,
+					"y": 358.0,
+					"width": 260.0,
+					"height": 84.0
+				},
+				{
+					"id": "query",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Combinar os filtros\nsem alterar registros",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 700.0,
+					"y": 604.0,
+					"width": 240.0,
+					"height": 84.0
+				},
+				{
+					"id": "found",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Consulta\nbem-sucedida?",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1060.0,
+					"y": 584.0,
+					"width": 180.0,
+					"height": 124.0
+				},
+				{
+					"id": "results",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Mostrar resultados\nou vazio da combinação",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1390.0,
+					"y": 604.0,
+					"width": 250.0,
+					"height": 84.0
+				},
+				{
+					"id": "retry",
+					"lane": "sistema",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Falha de consulta\nOferecer tentar novamente",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1020.0,
+					"y": 808.0,
+					"width": 300.0,
+					"height": 82.0
+				},
+				{
+					"id": "detail",
+					"lane": "admin",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F04.2\nAbrir detalhe",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1400.0,
+					"y": 358.0,
+					"width": 230.0,
+					"height": 84.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "start",
+					"target": "filter",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "filter",
+					"target": "query",
+					"label": "Aplicar consulta",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 635.0,
+							"y": 400.0
+						},
+						{
+							"x": 635.0,
+							"y": 646.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "query",
+					"target": "found",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "found",
+					"target": "results",
+					"label": "Sim",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "found",
+					"target": "retry",
+					"label": "Não",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "results",
+					"target": "detail",
+					"label": "Escolher resultado",
+					"exit": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "COMBINAÇÃO SEM VÍNCULO",
+					"body": "Mostrar vazio; não corrigir filtros silenciosamente. “Limpar filtros” restaura referência vazia e “Todos”."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "INDICADORES E CONTAGEM",
+					"body": "Indicadores do cenário não mudam por acidente. Identificar o recorte e informar a quantidade de resultados."
+				}
+			]
+		},
+		{
+			"id": "F04.2",
+			"category": "flow",
+			"title": "Inspecionar o histórico e voltar à consulta",
+			"description": "F04 · fatos registrados na linha do tempo; retorno preserva o contexto da operação.",
+			"entry": "ENTRADA  /  Contato escolhido nos resultados de F04.1 · busca, filtros, foco e posição preservados",
+			"source": "docs/entrega-chama/marco-02/originais/f04-2-detalhe-retorno.drawio",
+			"sha256": "38e28176a6d7baa64478b9ce2c2925f0d445084f1e1649e17c4039e11ccfcdeb",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 700.0
+			},
+			"lanes": [
+				{
+					"id": "admin",
+					"label": "OPERAÇÃO",
+					"description": "Inspeção do contato",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 260.0
+				},
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Conteúdo e continuidade",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 550.0,
+					"width": 1648.0,
+					"height": 408.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "from",
+					"lane": "admin",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F04.1\nContato escolhido",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 245.0,
+					"y": 368.0,
+					"width": 200.0,
+					"height": 76.0
+				},
+				{
+					"id": "inspect",
+					"lane": "admin",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Ler contexto, responsáveis\ne linha do tempo",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 540.0,
+					"y": 364.0,
+					"width": 270.0,
+					"height": 84.0
+				},
+				{
+					"id": "action",
+					"lane": "admin",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Há ação\nnecessária?",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 950.0,
+					"y": 344.0,
+					"width": 180.0,
+					"height": 124.0
+				},
+				{
+					"id": "support",
+					"lane": "admin",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F03 · ciência opcional\nF05 · disponibilidade",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1360.0,
+					"y": 368.0,
+					"width": 280.0,
+					"height": 76.0
+				},
+				{
+					"id": "close",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Receber fechamento\ndo detalhe",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 565.0,
+					"y": 654.0,
+					"width": 220.0,
+					"height": 84.0
+				},
+				{
+					"id": "restore",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Restaurar busca, filtros,\nfoco e posição da lista",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 950.0,
+					"y": 654.0,
+					"width": 300.0,
+					"height": 84.0
+				},
+				{
+					"id": "back",
+					"lane": "sistema",
+					"kind": "event",
+					"tone": "success",
+					"end": true,
+					"label": "Mesma consulta",
+					"labelBox": {
+						"x": 1377.0,
+						"y": 725.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1452.0,
+					"y": 678.0,
+					"width": 36.0,
+					"height": 36.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "from",
+					"target": "inspect",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "inspect",
+					"target": "action",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "action",
+					"target": "support",
+					"label": "Sim",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "action",
+					"target": "close",
+					"label": "Fechar após consulta",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 1040.0,
+							"y": 600.0
+						},
+						{
+							"x": 675.0,
+							"y": 600.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "close",
+					"target": "restore",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "restore",
+					"target": "back",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "FATOS, SEM INFERÊNCIA",
+					"body": "Não inventar leitura, ligação realizada, ajuda prestada ou solução da entrega. Mostrar ator e horário dos eventos."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "APÓS UMA AÇÃO",
+					"body": "Ação concluída ou cancelada retorna ao detalhe e permite fechá-lo preservando o contexto. Falha tem recuperação própria."
+				}
+			]
+		},
+		{
+			"id": "F05",
+			"category": "flow",
+			"title": "Pausar ou retomar uma loja",
+			"description": "F05 · disponibilidade muda somente após confirmação do registro; outras lojas seguem independentes.",
+			"entry": "ENTRADA  /  Uma loja selecionada pelo Admin · contatos anteriores continuam disponíveis",
+			"source": "docs/entrega-chama/marco-02/originais/f05-disponibilidade.drawio",
+			"sha256": "a97803bdbe761fdeed462c45c565325572f56a5e7ed59af8087dacd9dd3b7d3a",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 700.0
+			},
+			"lanes": [
+				{
+					"id": "admin",
+					"label": "OPERAÇÃO",
+					"description": "Uma loja por ação",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 250.0
+				},
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Disponibilidade e eventos",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 540.0,
+					"width": 1648.0,
+					"height": 418.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "start",
+					"lane": "admin",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Selecionar loja",
+					"labelBox": {
+						"x": 157.0,
+						"y": 429.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 232.0,
+					"y": 382.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "review",
+					"lane": "admin",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Escolher pausar/retomar\ne conferir o efeito",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 335.0,
+					"y": 358.0,
+					"width": 260.0,
+					"height": 84.0
+				},
+				{
+					"id": "confirm",
+					"lane": "admin",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Confirmar\na alteração?",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 760.0,
+					"y": 338.0,
+					"width": 180.0,
+					"height": 124.0
+				},
+				{
+					"id": "cancel",
+					"lane": "admin",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Cancelar\nManter disponibilidade",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1220.0,
+					"y": 358.0,
+					"width": 310.0,
+					"height": 84.0
+				},
+				{
+					"id": "persist",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Registrar mudança\nsomente da loja escolhida",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 730.0,
+					"y": 624.0,
+					"width": 260.0,
+					"height": 84.0
+				},
+				{
+					"id": "success",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Registro\nconfirmado?",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1110.0,
+					"y": 604.0,
+					"width": 180.0,
+					"height": 124.0
+				},
+				{
+					"id": "changed",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Atualizar disponibilidade\ne guardar evento",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1390.0,
+					"y": 624.0,
+					"width": 260.0,
+					"height": 84.0
+				},
+				{
+					"id": "failure",
+					"lane": "sistema",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Falha: manter estado\ne permitir nova tentativa",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1050.0,
+					"y": 818.0,
+					"width": 300.0,
+					"height": 82.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "start",
+					"target": "review",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "review",
+					"target": "confirm",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "confirm",
+					"target": "cancel",
+					"label": "Não",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "confirm",
+					"target": "persist",
+					"label": "Sim",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "persist",
+					"target": "success",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "success",
+					"target": "changed",
+					"label": "Sim",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e07",
+					"source": "success",
+					"target": "failure",
+					"label": "Não",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "PAUSAR NÃO APAGA",
+					"body": "Bloquear novas solicitações nessa loja; preservar rascunho e contatos. Retomar libera envio sem recriar registros."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "PAUSA COM FORMULÁRIO ABERTO",
+					"body": "Revalidar disponibilidade ao enviar. Se a loja foi pausada, recusar sem perder dados. Outra loja não é afetada."
+				}
+			]
+		},
+		{
+			"id": "B01",
+			"category": "blueprint",
+			"title": "Onde a experiência depende da operação",
+			"description": "B01 · blueprint proposto: ações no produto, processamento e trabalho fora do aplicativo.",
+			"entry": "LEITURA  /  Colunas são etapas; linhas separam camadas. Apoio é opcional, sem bloquear a confirmação.",
+			"source": "docs/entrega-chama/marco-02/originais/b01-blueprint.drawio",
+			"sha256": "1623e57226491279783d417a9b3a1fd0b195d432838c37efd62eff5d9f3a7a5b",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 668.0
+			},
+			"lanes": [
+				{
+					"id": "visible",
+					"label": "NO PRODUTO",
+					"description": "Camada do serviço",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 350.0,
+					"width": 1648.0,
+					"height": 144.0
+				},
+				{
+					"id": "system",
+					"label": "SISTEMA",
+					"description": "Camada do serviço",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 494.0,
+					"width": 1648.0,
+					"height": 144.0
+				},
+				{
+					"id": "outside",
+					"label": "FORA DO APP",
+					"description": "Camada do serviço",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 638.0,
+					"width": 1648.0,
+					"height": 144.0
+				},
+				{
+					"id": "recovery",
+					"label": "RECUPERAÇÃO",
+					"description": "Camada do serviço",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 782.0,
+					"width": 1648.0,
+					"height": 144.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "phase-0",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "SOLICITAR",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 256.0,
+					"y": 290.0,
+					"width": 346.0,
+					"height": 40.0
+				},
+				{
+					"id": "phase-1",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "LER E RETORNAR",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 626.0,
+					"y": 290.0,
+					"width": 346.0,
+					"height": 40.0
+				},
+				{
+					"id": "phase-2",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "APOIAR, SE PRECISAR",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 996.0,
+					"y": 290.0,
+					"width": 346.0,
+					"height": 40.0
+				},
+				{
+					"id": "phase-3",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "CONFIRMAR",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1366.0,
+					"y": 290.0,
+					"width": 338.0,
+					"height": 40.0
+				},
+				{
+					"id": "visible0",
+					"lane": "visible",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Loja preenche e envia;\nacompanha pendência.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 268.0,
+					"y": 374.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "visible1",
+					"lane": "visible",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Entregador lê contexto,\nescolhe contato e abre discador.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 638.0,
+					"y": 374.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "visible2",
+					"lane": "visible",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Entregador pede apoio.\nAdmin pode registrar ciência.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1008.0,
+					"y": 374.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "visible3",
+					"lane": "visible",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Entregador confirma conversa.\nLoja vê contato atendido.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1378.0,
+					"y": 374.0,
+					"width": 314.0,
+					"height": 88.0
+				},
+				{
+					"id": "system0",
+					"lane": "system",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Validar, reconhecer tentativa\ne registrar no mock.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 268.0,
+					"y": 518.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "system1",
+					"lane": "system",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Disponibilizar consulta e aviso\ninterno simulado.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 638.0,
+					"y": 518.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "system2",
+					"lane": "system",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Registrar sinais únicos\ncom ator e horário.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1008.0,
+					"y": 518.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "system3",
+					"lane": "system",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Registrar atendimento, atualizar\nconsultas e manter histórico.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1378.0,
+					"y": 518.0,
+					"width": 314.0,
+					"height": 88.0
+				},
+				{
+					"id": "outside0",
+					"lane": "outside",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Ocorrência e contexto\nexistem na operação da loja.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 268.0,
+					"y": 662.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "outside1",
+					"lane": "outside",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Ligação e conversa\nacontecem fora do produto.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 638.0,
+					"y": 662.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "outside2",
+					"lane": "outside",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Ajuda operacional externa\nnão é comprovada pela ciência.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1008.0,
+					"y": 662.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "outside3",
+					"lane": "outside",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Resolver a entrega continua\nfora do escopo do piloto.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1378.0,
+					"y": 662.0,
+					"width": 314.0,
+					"height": 88.0
+				},
+				{
+					"id": "recovery0",
+					"lane": "recovery",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Preservar dados se houver\npausa, erro ou resposta incerta.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 268.0,
+					"y": 806.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "recovery1",
+					"lane": "recovery",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Preservar leitura ao chegar\nnovo aviso ou voltar do discador.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 638.0,
+					"y": 806.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "recovery2",
+					"lane": "recovery",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Não antecipar sucesso nem\nrepetir pedido ou ciência.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1008.0,
+					"y": 806.0,
+					"width": 322.0,
+					"height": 88.0
+				},
+				{
+					"id": "recovery3",
+					"lane": "recovery",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Cancelar ou falhar mantém\no contato pendente.",
+					"labelBox": null,
+					"fontSize": 18.0,
+					"bold": false,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": true,
+					"x": 1378.0,
+					"y": 806.0,
+					"width": 314.0,
+					"height": 88.0
+				}
+			],
+			"edges": [],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "PROPOSTA, NÃO PESQUISA OBSERVADA",
+					"body": "Jornadas são hipóteses documentadas. Não atribuir emoções, médias de tempo ou resultados de entrevistas inexistentes."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "SEM PROMESSAS EXTERNAS",
+					"body": "Não há chat, push externo comprovado ou solução de entrega registrada. Ciência não equivale a ajuda prestada."
+				}
+			]
+		},
+		{
+			"id": "A01",
+			"category": "architecture",
+			"title": "Três experiências, três pontos de entrada",
+			"description": "A01 · mapa de navegação proposto; não são telas nem rotas já implementadas.",
+			"entry": "LEITURA  /  Cada coluna é um app; áreas secundárias retornam à tarefa principal preservando o contexto",
+			"source": "docs/entrega-chama/marco-02/originais/a01-navegacao.drawio",
+			"sha256": "ee82fd5a420c5e5e9cc967baf52b9df3571716596c62b8f1f10a809b4743a26c",
+			"bounds": {
+				"x": 40,
+				"y": 284.0,
+				"width": 1680,
+				"height": 690.0
+			},
+			"lanes": [],
+			"nodes": [
+				{
+					"id": "loja",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 56.0,
+					"y": 300.0,
+					"width": 520.0,
+					"height": 658.0
+				},
+				{
+					"id": "loja-title",
+					"lane": "loja",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "LOJA · WEB DESKTOP RESPONSIVA",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 76.0,
+					"y": 316.0,
+					"width": 480.0,
+					"height": 32.0
+				},
+				{
+					"id": "loja0",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "input",
+					"end": false,
+					"label": "Solicitar e acompanhar",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 132.0,
+					"y": 370.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "loja1",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Detalhe do contato",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 132.0,
+					"y": 555.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "loja2",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Contato habitual / Aparência",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 132.0,
+					"y": 740.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "lojaidentity",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Entrada própria → identidade fictícia deste app",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 81.0,
+					"y": 888.0,
+					"width": 470.0,
+					"height": 36.0
+				},
+				{
+					"id": "courier",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 620.0,
+					"y": 300.0,
+					"width": 520.0,
+					"height": 658.0
+				},
+				{
+					"id": "courier-title",
+					"lane": "courier",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "ENTREGADOR · PWA NO CELULAR",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 640.0,
+					"y": 316.0,
+					"width": 480.0,
+					"height": 32.0
+				},
+				{
+					"id": "courier0",
+					"lane": "courier",
+					"kind": "action",
+					"tone": "input",
+					"end": false,
+					"label": "Contato em destaque + lista",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 696.0,
+					"y": 370.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "courier1",
+					"lane": "courier",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Detalhe / Discador / Confirmação",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 696.0,
+					"y": 555.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "courier2",
+					"lane": "courier",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Apoio / Aparência / Instalação",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 696.0,
+					"y": 740.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "courieridentity",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Entrada própria → identidade fictícia deste app",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 645.0,
+					"y": 888.0,
+					"width": 470.0,
+					"height": 36.0
+				},
+				{
+					"id": "admin",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 1184.0,
+					"y": 300.0,
+					"width": 520.0,
+					"height": 658.0
+				},
+				{
+					"id": "admin-title",
+					"lane": "admin",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "OPERAÇÃO · WEB DESKTOP RESPONSIVA",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1204.0,
+					"y": 316.0,
+					"width": 480.0,
+					"height": 32.0
+				},
+				{
+					"id": "admin0",
+					"lane": "admin",
+					"kind": "action",
+					"tone": "input",
+					"end": false,
+					"label": "Agora e contatos",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1260.0,
+					"y": 370.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "admin1",
+					"lane": "admin",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Detalhe e linha do tempo",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1260.0,
+					"y": 555.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "admin2",
+					"lane": "admin",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Atividade / Loja / Aparência",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1260.0,
+					"y": 740.0,
+					"width": 368.0,
+					"height": 94.0
+				},
+				{
+					"id": "adminidentity",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Entrada própria → identidade fictícia deste app",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1209.0,
+					"y": 888.0,
+					"width": 470.0,
+					"height": 36.0
+				}
+			],
+			"edges": [
+				{
+					"id": "lojae1",
+					"source": "loja0",
+					"target": "loja1",
+					"label": "Abrir detalhe",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "lojae2",
+					"source": "loja0",
+					"target": "loja2",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 536.0,
+							"y": 417.0
+						},
+						{
+							"x": 536.0,
+							"y": 787.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "couriere1",
+					"source": "courier0",
+					"target": "courier1",
+					"label": "Abrir detalhe",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "couriere2",
+					"source": "courier0",
+					"target": "courier2",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 1100.0,
+							"y": 417.0
+						},
+						{
+							"x": 1100.0,
+							"y": 787.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "admine1",
+					"source": "admin0",
+					"target": "admin1",
+					"label": "Abrir detalhe",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "admine2",
+					"source": "admin0",
+					"target": "admin2",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 1664.0,
+							"y": 417.0
+						},
+						{
+							"x": 1664.0,
+							"y": 787.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "RETORNOS PRESERVADOS",
+					"body": "Loja: rascunho. Entregador: leitura e seleção. Operação: busca, filtros, foco e posição. Áreas secundárias têm retorno explícito."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "INDEPENDÊNCIA",
+					"body": "Não há troca global de papel. A coluna do Admin consulta o cenário sem assumir a identidade de outra pessoa."
+				}
+			]
+		},
+		{
+			"id": "A02",
+			"category": "architecture",
+			"title": "Compartilhar contratos, separar contextos",
+			"description": "A02 · arquitetura alvo para engenharia futura; o piloto atual ainda tem um único app.",
+			"entry": "LEITURA  /  Contínua: acesso ao mock. Tracejada: dependência de código. Nenhum transporte ou deploy foi escolhido.",
+			"source": "docs/entrega-chama/marco-02/originais/a02-arquitetura-alvo.drawio",
+			"sha256": "ae36fdb8520ab5e0930f033f6712ccc5f44601222dc9eecf3da57d6bc098851b",
+			"bounds": {
+				"x": 40,
+				"y": 284.0,
+				"width": 1680,
+				"height": 662.0
+			},
+			"lanes": [],
+			"nodes": [
+				{
+					"id": "loja",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 56.0,
+					"y": 300.0,
+					"width": 520.0,
+					"height": 250.0
+				},
+				{
+					"id": "loja-title",
+					"lane": "loja",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "LOJA · APP PRÓPRIO",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 76.0,
+					"y": 316.0,
+					"width": 480.0,
+					"height": 32.0
+				},
+				{
+					"id": "loja-runtime",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Identidade e navegação\nQueryClient e tema próprios",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 116.0,
+					"y": 370.0,
+					"width": 400.0,
+					"height": 104.0
+				},
+				{
+					"id": "loja-pref",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Preferências com namespace do app",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 86.0,
+					"y": 490.0,
+					"width": 460.0,
+					"height": 30.0
+				},
+				{
+					"id": "courier",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 620.0,
+					"y": 300.0,
+					"width": 520.0,
+					"height": 250.0
+				},
+				{
+					"id": "courier-title",
+					"lane": "courier",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "ENTREGADOR · APP PRÓPRIO",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 640.0,
+					"y": 316.0,
+					"width": 480.0,
+					"height": 32.0
+				},
+				{
+					"id": "courier-runtime",
+					"lane": "courier",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Identidade e navegação\nQueryClient e tema próprios",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 680.0,
+					"y": 370.0,
+					"width": 400.0,
+					"height": 104.0
+				},
+				{
+					"id": "courier-pref",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Preferências com namespace do app",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 650.0,
+					"y": 490.0,
+					"width": 460.0,
+					"height": 30.0
+				},
+				{
+					"id": "admin",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 1184.0,
+					"y": 300.0,
+					"width": 520.0,
+					"height": 250.0
+				},
+				{
+					"id": "admin-title",
+					"lane": "admin",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "OPERAÇÃO · APP PRÓPRIO",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1204.0,
+					"y": 316.0,
+					"width": 480.0,
+					"height": 32.0
+				},
+				{
+					"id": "admin-runtime",
+					"lane": "admin",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Identidade e navegação\nQueryClient e tema próprios",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1244.0,
+					"y": 370.0,
+					"width": 400.0,
+					"height": 104.0
+				},
+				{
+					"id": "admin-pref",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "Preferências com namespace do app",
+					"labelBox": null,
+					"fontSize": 15.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1214.0,
+					"y": 490.0,
+					"width": 460.0,
+					"height": 30.0
+				},
+				{
+					"id": "shared",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 56.0,
+					"y": 650.0,
+					"width": 1648.0,
+					"height": 280.0
+				},
+				{
+					"id": "shared-title",
+					"lane": "shared",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "CÓDIGO REUTILIZÁVEL · NÃO É ESTADO DE APRESENTAÇÃO COMPARTILHADO",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 76.0,
+					"y": 666.0,
+					"width": 1608.0,
+					"height": 32.0
+				},
+				{
+					"id": "ui",
+					"lane": "shared",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "UI: shadcn e composições\nSem acesso aos dados",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 110.0,
+					"y": 748.0,
+					"width": 400.0,
+					"height": 104.0
+				},
+				{
+					"id": "domain",
+					"lane": "shared",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Domínio e contratos\nValidação, eventos e regras",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 630.0,
+					"y": 748.0,
+					"width": 400.0,
+					"height": 104.0
+				},
+				{
+					"id": "mock",
+					"lane": "shared",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Cliente + serviço mockado\nRegistros em memória por sessão",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1150.0,
+					"y": 748.0,
+					"width": 480.0,
+					"height": 104.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "loja-runtime",
+					"target": "ui",
+					"label": "Importa UI",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "courier-runtime",
+					"target": "domain",
+					"label": "Importa contratos",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "admin-runtime",
+					"target": "mock",
+					"label": "Consulta / ação",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "DEPENDÊNCIAS DOS TRÊS APPS",
+					"body": "Todos podem usar UI, domínio e cliente do mock. Setas mostram exemplos, não dependências exclusivas por público."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "REFERÊNCIA B-BOSS",
+					"body": "Aproveitar separação apps/pacotes e providers; adaptar namespace e atualização. Não copiar auth, banco ou marca."
+				}
+			]
+		},
+		{
+			"id": "A03",
+			"category": "sequence",
+			"title": "Uma confirmação só produz efeito após registro",
+			"description": "A03 · sequência proposta de uma ação; chamadas representam responsabilidades, não endpoints.",
+			"entry": "CENÁRIO  /  Entregador confirma conversa · cancelar o diálogo encerra antes de enviar a ação",
+			"source": "docs/entrega-chama/marco-02/originais/a03-sequencia-confirmacao.drawio",
+			"sha256": "86e4795e3c244707c60b70ef298628cccac6a7c0fb185810b9829b148ddf0794",
+			"bounds": {
+				"x": 40,
+				"y": 284.0,
+				"width": 1680,
+				"height": 681.0
+			},
+			"lanes": [],
+			"nodes": [
+				{
+					"id": "success-fragment",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 190.0,
+					"y": 666.0,
+					"width": 1400.0,
+					"height": 220.0
+				},
+				{
+					"id": "success-guard",
+					"lane": "1",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "SE a confirmação foi registrada com sucesso",
+					"labelBox": null,
+					"fontSize": 14.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 210.0,
+					"y": 670.0,
+					"width": 1120.0,
+					"height": 30.0
+				},
+				{
+					"id": "person",
+					"lane": "1",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "ENTREGADOR",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 165.0,
+					"y": 300.0,
+					"width": 350.0,
+					"height": 72.0
+				},
+				{
+					"id": "person-end",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 340.0,
+					"y": 948.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "app",
+					"lane": "1",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "APP DO ENTREGADOR",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 705.0,
+					"y": 300.0,
+					"width": 350.0,
+					"height": 72.0
+				},
+				{
+					"id": "app-end",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 880.0,
+					"y": 948.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "mock",
+					"lane": "1",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "MOCK DO CENÁRIO",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1245.0,
+					"y": 300.0,
+					"width": 350.0,
+					"height": 72.0
+				},
+				{
+					"id": "mock-end",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1420.0,
+					"y": 948.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m1s",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 340.0,
+					"y": 430.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m1t",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 880.0,
+					"y": 430.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m2s",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 880.0,
+					"y": 525.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m2t",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1420.0,
+					"y": 525.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m3s",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1420.0,
+					"y": 620.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m3t",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 880.0,
+					"y": 620.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m4s",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 880.0,
+					"y": 715.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m4t",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 1420.0,
+					"y": 715.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m5s",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 880.0,
+					"y": 810.0,
+					"width": 1.0,
+					"height": 1.0
+				},
+				{
+					"id": "m5t",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "transparent",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 340.0,
+					"y": 810.0,
+					"width": 1.0,
+					"height": 1.0
+				}
+			],
+			"edges": [
+				{
+					"id": "person-life",
+					"source": "person",
+					"target": "person-end",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": false,
+					"labelAbove": true
+				},
+				{
+					"id": "app-life",
+					"source": "app",
+					"target": "app-end",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": false,
+					"labelAbove": true
+				},
+				{
+					"id": "mock-life",
+					"source": "mock",
+					"target": "mock-end",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": false,
+					"labelAbove": true
+				},
+				{
+					"id": "m1",
+					"source": "m1s",
+					"target": "m1t",
+					"label": "Confirmar “Já conversei”",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": true
+				},
+				{
+					"id": "m2",
+					"source": "m2s",
+					"target": "m2t",
+					"label": "Validar sessão, vínculo e ação; registrar uma vez",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": true
+				},
+				{
+					"id": "m3",
+					"source": "m3s",
+					"target": "m3t",
+					"label": "Retornar resultado confirmado ou falha",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": true,
+					"labelAbove": true
+				},
+				{
+					"id": "m4",
+					"source": "m4s",
+					"target": "m4t",
+					"label": "Após sucesso: atualizar consultas pertinentes",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": true
+				},
+				{
+					"id": "m5",
+					"source": "m5s",
+					"target": "m5t",
+					"label": "Mostrar atendido; preservar histórico",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": true,
+					"endArrow": true,
+					"labelAbove": true
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "CAMINHO DE FALHA",
+					"body": "Sem confirmação do mock: manter pendente e oferecer recuperação. Não executar o trecho “após sucesso” nem mostrar atendido."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "CONTRATO, SEM WIRE FORMAT",
+					"body": "Reconhecer tentativas repetidas para não duplicar eventos. API, transporte e estratégia de atualização serão definidos na engenharia."
+				}
+			]
+		},
+		{
+			"id": "S01",
+			"category": "state",
+			"title": "Contato e apoio têm ciclos diferentes",
+			"description": "S01 · atendimento muda por confirmação do entregador; apoio é um sinal paralelo.",
+			"entry": "NOTAÇÃO  /  Caixas representam estados; setas nomeiam os eventos que produzem a transição",
+			"source": "docs/entrega-chama/marco-02/originais/s01-contato-apoio.drawio",
+			"sha256": "57fdbf05c5b2bbbd75cdd3b6a4d188c15b8f2f9c2266772c002d3fb2fc79f56c",
+			"bounds": {
+				"x": 40,
+				"y": 274.0,
+				"width": 1680,
+				"height": 700.0
+			},
+			"lanes": [
+				{
+					"id": "contact",
+					"label": "CONTATO",
+					"description": "Estado do atendimento",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 240.0
+				},
+				{
+					"id": "support",
+					"label": "APOIO",
+					"description": "Sinal paralelo",
+					"headerWidth": 160.0,
+					"x": 56.0,
+					"y": 530.0,
+					"width": 1648.0,
+					"height": 428.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "created",
+					"lane": "contact",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Criação confirmada",
+					"labelBox": {
+						"x": 157.0,
+						"y": 431.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 232.0,
+					"y": 384.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "pending",
+					"lane": "contact",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Pendente",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 440.0,
+					"y": 360.0,
+					"width": 260.0,
+					"height": 84.0
+				},
+				{
+					"id": "attended",
+					"lane": "contact",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Atendida",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1320.0,
+					"y": 360.0,
+					"width": 260.0,
+					"height": 84.0
+				},
+				{
+					"id": "none",
+					"lane": "support",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Sem pedido",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 300.0,
+					"y": 616.0,
+					"width": 240.0,
+					"height": 84.0
+				},
+				{
+					"id": "asked",
+					"lane": "support",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Apoio solicitado",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 710.0,
+					"y": 616.0,
+					"width": 250.0,
+					"height": 84.0
+				},
+				{
+					"id": "ack",
+					"lane": "support",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Ciência registrada",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1160.0,
+					"y": 616.0,
+					"width": 250.0,
+					"height": 84.0
+				},
+				{
+					"id": "closed",
+					"lane": "support",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Sem ação de apoio exigida\nHistórico preservado",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 920.0,
+					"y": 824.0,
+					"width": 360.0,
+					"height": 84.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "created",
+					"target": "pending",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "pending",
+					"target": "attended",
+					"label": "Entregador confirma que conversou",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "none",
+					"target": "asked",
+					"label": "Entregador pede apoio",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "asked",
+					"target": "ack",
+					"label": "Admin registra ciência (opcional)",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "asked",
+					"target": "closed",
+					"label": "Atendimento confirmado",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.25,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 835.0,
+							"y": 770.0
+						},
+						{
+							"x": 1010.0,
+							"y": 770.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "ack",
+					"target": "closed",
+					"label": "Atendimento confirmado",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.75,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 1285.0,
+							"y": 770.0
+						},
+						{
+							"x": 1190.0,
+							"y": 770.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "NÃO SÃO TRANSIÇÕES DE ATENDIMENTO",
+					"body": "Ler, abrir discador, solicitar apoio e registrar ciência mantêm o contato pendente."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "GUARDAS",
+					"body": "Um pedido e uma ciência por contato. Atendida não aceita apoio ou ciência tardia. Não há reabertura nesta versão."
+				}
+			]
+		},
+		{
+			"id": "S02",
+			"category": "state",
+			"title": "Disponível e pausada: efeitos da mudança",
+			"description": "S02 · pausa bloqueia novas criações; não modifica o ciclo dos contatos já registrados.",
+			"entry": "NOTAÇÃO  /  Estados confirmados; ações canceladas ou falhas não produzem transição",
+			"source": "docs/entrega-chama/marco-02/originais/s02-disponibilidade.drawio",
+			"sha256": "ca1b0230caceaac73d801cf688783ca27841cf037a6c05983236d239c244e840",
+			"bounds": {
+				"x": 40,
+				"y": 284.0,
+				"width": 1680,
+				"height": 442.0
+			},
+			"lanes": [],
+			"nodes": [
+				{
+					"id": "store",
+					"lane": "1",
+					"kind": "frame",
+					"tone": "frame",
+					"end": false,
+					"label": "",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": false,
+					"x": 56.0,
+					"y": 300.0,
+					"width": 1648.0,
+					"height": 410.0
+				},
+				{
+					"id": "store-title",
+					"lane": "store",
+					"kind": "text",
+					"tone": "transparent",
+					"end": false,
+					"label": "DISPONIBILIDADE DA LOJA ESCOLHIDA",
+					"labelBox": null,
+					"fontSize": 17.0,
+					"bold": true,
+					"align": "left",
+					"dashed": false,
+					"borderless": true,
+					"interactive": false,
+					"x": 76.0,
+					"y": 316.0,
+					"width": 1608.0,
+					"height": 32.0
+				},
+				{
+					"id": "available",
+					"lane": "store",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Disponível\nPode solicitar novo contato",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 310.0,
+					"y": 460.0,
+					"width": 350.0,
+					"height": 100.0
+				},
+				{
+					"id": "paused",
+					"lane": "store",
+					"kind": "action",
+					"tone": "decision",
+					"end": false,
+					"label": "Pausada\nNovas solicitações bloqueadas",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1120.0,
+					"y": 460.0,
+					"width": 350.0,
+					"height": 100.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "available",
+					"target": "paused",
+					"label": "Admin confirma pausa + registro bem-sucedido",
+					"exit": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 485.0,
+							"y": 412.0
+						},
+						{
+							"x": 1295.0,
+							"y": 412.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "paused",
+					"target": "available",
+					"label": "Admin confirma retomada + registro bem-sucedido",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"points": [
+						{
+							"x": 1295.0,
+							"y": 640.0
+						},
+						{
+							"x": 485.0,
+							"y": 640.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "preserve-kicker",
+					"title": "O QUE PERMANECE",
+					"body": "Contatos anteriores, histórico e rascunho da loja. Outras lojas não mudam de disponibilidade."
+				},
+				{
+					"id": "race-kicker",
+					"title": "AÇÃO EM ANDAMENTO",
+					"body": "Formulário aberto não garante envio. Revalidar disponibilidade no registro e preservar dados se houver recusa."
+				},
+				{
+					"id": "note-left-kicker",
+					"title": "SEM TRANSIÇÃO",
+					"body": "Cancelar a confirmação ou receber falha mantém o estado anterior."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "REFERÊNCIA",
+					"body": "F05 descreve escolha, confirmação e recuperação. Não há pausa automática por tempo ou quantidade."
+				}
+			]
+		},
+		{
+			"id": "S03",
+			"category": "state",
+			"title": "Consulta vazia não é consulta com falha",
+			"description": "S03 · o estado informa o que sabemos sobre os dados e quando podemos agir.",
+			"entry": "NOTAÇÃO  /  Estados de consulta; um resultado atualizado pode conter zero registros",
+			"source": "docs/entrega-chama/marco-02/originais/s03-estados-consulta.drawio",
+			"sha256": "61b20bd6a1a6b6d786151027823ba5b71a507f33c24f9c5ed47ae3362dc72c37",
+			"bounds": {
+				"x": 40,
+				"y": 334.0,
+				"width": 1680,
+				"height": 506.0
+			},
+			"lanes": [],
+			"nodes": [
+				{
+					"id": "loading",
+					"lane": "1",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Carregando\nAguardando resposta",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 260.0,
+					"y": 350.0,
+					"width": 280.0,
+					"height": 94.0
+				},
+				{
+					"id": "fresh",
+					"lane": "1",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Atualizada\nCom ou sem resultados",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1150.0,
+					"y": 350.0,
+					"width": 310.0,
+					"height": 94.0
+				},
+				{
+					"id": "failed",
+					"lane": "1",
+					"kind": "action",
+					"tone": "decision",
+					"end": false,
+					"label": "Falha\nSem consulta anterior válida",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 260.0,
+					"y": 730.0,
+					"width": 310.0,
+					"height": 94.0
+				},
+				{
+					"id": "stale",
+					"lane": "1",
+					"kind": "action",
+					"tone": "decision",
+					"end": false,
+					"label": "Desatualizada\nÚltima consulta identificada",
+					"labelBox": null,
+					"fontSize": 19.0,
+					"bold": false,
+					"align": "center",
+					"dashed": false,
+					"borderless": false,
+					"interactive": true,
+					"x": 1150.0,
+					"y": 730.0,
+					"width": 310.0,
+					"height": 94.0
+				}
+			],
+			"edges": [
+				{
+					"id": "e01",
+					"source": "loading",
+					"target": "fresh",
+					"label": "Resposta válida",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e02",
+					"source": "loading",
+					"target": "failed",
+					"label": "Falha sem dados prévios",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e03",
+					"source": "fresh",
+					"target": "stale",
+					"label": "Perda de atualização / conexão",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e04",
+					"source": "failed",
+					"target": "loading",
+					"label": "Tentar novamente",
+					"exit": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 180.0,
+							"y": 777.0
+						},
+						{
+							"x": 180.0,
+							"y": 397.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e05",
+					"source": "stale",
+					"target": "fresh",
+					"label": "Reconciliação bem-sucedida",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 1550.0,
+							"y": 777.0
+						},
+						{
+							"x": 1550.0,
+							"y": 397.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				},
+				{
+					"id": "e06",
+					"source": "loading",
+					"target": "stale",
+					"label": "Falha com dados prévios",
+					"exit": {
+						"x": 1.0,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 830.0,
+							"y": 550.0
+						},
+						{
+							"x": 1080.0,
+							"y": 550.0
+						}
+					],
+					"dashed": false,
+					"endArrow": true,
+					"labelAbove": false
+				}
+			],
+			"references": [],
+			"annotations": [
+				{
+					"id": "note-left-kicker",
+					"title": "VAZIO É RESULTADO VÁLIDO",
+					"body": "“Nenhum resultado” pertence a Atualizada. Não esconder erro atrás de uma lista vazia."
+				},
+				{
+					"id": "note-right-kicker",
+					"title": "NOVA SESSÃO",
+					"body": "Registros da sessão anterior não são uma consulta válida da sessão atual. F08.2 invalida e recarrega o contexto."
+				}
+			]
+		}
+	]
+}

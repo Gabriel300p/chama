@@ -96,3 +96,7 @@ A migração do essencial do Notion, definida com Gabriel, está em [Central de 
 ## Evolução — F01 completo
 
 A reconstrução das três vistas do draw.io para leitura web, com navegação entre subprocessos, está em [F01 completo](f01-completo.md). Este recorte antecipa a estrutura de documentação enquanto os apps evoluem; não expande os outros fluxos nem declara funcionalidades do produto concluídas.
+
+## Evolução — central ampliada
+
+Experiência F02–F05, jornadas/blueprint, arquitetura, estados, rastreabilidade e três novos componentes reais estão registrados em [Central ampliada](central-ampliada.md), com fontes, validação e próximo marco. A estrutura acompanha a construção dos apps; os resultados desta rodada dizem respeito ao portal.

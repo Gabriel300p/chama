@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "theme": "dark",
+  "part": "layout",
+  "offset": 10,
+  "collection": "journey",
+  "checkedAt": "2026-11-16T01:46:57.472Z",
+  "checks": [
+    "/patterns/return-and-confirm: direct load, layout, Axe 1440",
+    "/patterns/admin-follow-up: direct load, layout, Axe 1440",
+    "/patterns/operational-support: direct load, layout, Axe 1440",
+    "/patterns/store-availability: direct load, layout, Axe 1440",
+    "/patterns/states: direct load, layout, Axe 1440",
+    "/patterns/return-and-confirm: direct load, layout, Axe 390",
+    "/patterns/admin-follow-up: direct load, layout, Axe 390",
+    "/patterns/operational-support: direct load, layout, Axe 390",
+    "/patterns/store-availability: direct load, layout, Axe 390",
+    "/patterns/states: direct load, layout, Axe 390"
+  ],
+  "audits": [
+    {
+      "name": "/patterns/return-and-confirm-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/operational-support-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/store-availability-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/states-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/operational-support-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/store-availability-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/states-390",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

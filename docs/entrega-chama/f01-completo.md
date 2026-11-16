@@ -57,3 +57,7 @@ O serviço transitório `chama-docs-preview.service` e a rota Tailscale HTTPS 14
 ## Próximo marco
 
 Revisão humana deste F01: fidelidade ao draw.io, leitura e explicações. Após essa revisão, aplicar o modelo aos demais fluxos escolhidos, conforme os apps evoluírem. Refinar conteúdo, decisões de engenharia e evidências com base no produto efetivamente construído; não expandir automaticamente todos os diagramas ou preparar um deck final nesta entrega.
+
+## Continuidade — central ampliada
+
+O visualizador foi generalizado para `DiagramExplorer` e compartilhado com os novos capítulos. O F01 conserva suas fontes e passa na regressão dos dois temas. A evolução e as evidências atuais estão em [Central ampliada](central-ampliada.md); os registros anteriores permanecem históricos.

@@ -40,7 +40,13 @@
         "{workspaceRoot}/docs/entrega-chama/marco-02/pacotes/*.zip",
         "{workspaceRoot}/docs/evidence/chama-foundation-v01/product-smoke.json",
         "{workspaceRoot}/docs/evidence/chama-docs-animated-theme/report.json",
-        "{workspaceRoot}/docs/entrega-chama/portal-notion.md"
+        "{workspaceRoot}/docs/entrega-chama/portal-notion.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/conteudo/*.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/jornadas.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/matrizes.md",
+        "{workspaceRoot}/docs/entrega-chama/central-ampliada/*.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/originais/*.drawio",
+        "{workspaceRoot}/docs/entrega-chama/diagramas-v04/originais/*.drawio"
       ]
     },
     "typecheck": {

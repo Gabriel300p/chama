@@ -1,0 +1,761 @@
+{
+  "checkedAt": "2026-11-16T02:02:54.825152+00:00",
+  "featureCommit": "ecb44d2ec48fa63e517de8c416a395f51f9aa1e1",
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443/",
+  "destination": {
+    "status": 200,
+    "tls": "verified",
+    "service": "chama-docs-preview.service active",
+    "servedHtmlMatchesBuild": true,
+    "htmlSha256": "6d3ef78ab42b6218e76c08cf9c817c1e2891612cfcd121850cda8e13ce0671ee"
+  },
+  "totals": {
+    "routes": 20,
+    "newViews": 14,
+    "allViews": 17,
+    "sourceCellsNewViews": 150,
+    "sourceConnectorsNewViews": 81,
+    "sourceNotesNewViews": 30,
+    "criteria": 16,
+    "canonicalDecisionsDisplayed": 11,
+    "reports": 31,
+    "testGroups": 138,
+    "axeAudits": 184,
+    "axeViolations": 0
+  },
+  "sourceParity": [
+    {
+      "id": "V00",
+      "source": "docs/entrega-chama/diagramas-v04/originais/v00-visao-do-servico.drawio",
+      "sha256": "5751d1f5834d7909b045d6d77974ef79dedca1534543eba8f8417667cbe160c6",
+      "cells": 16,
+      "connectors": 10,
+      "notes": 2
+    },
+    {
+      "id": "F02.1",
+      "source": "docs/entrega-chama/marco-02/originais/f02-1-leitura-retorno.drawio",
+      "sha256": "f91765e769398f7a21545194326d9617174ef4384cc5a00f2f19758772a3a930",
+      "cells": 9,
+      "connectors": 8,
+      "notes": 2
+    },
+    {
+      "id": "F02.2",
+      "source": "docs/entrega-chama/marco-02/originais/f02-2-confirmacao.drawio",
+      "sha256": "d714372447fcc93a0350b6e2c78ea39138bb723eb030625d99b2d9b375c7cfdf",
+      "cells": 8,
+      "connectors": 7,
+      "notes": 2
+    },
+    {
+      "id": "F03",
+      "source": "docs/entrega-chama/marco-02/originais/f03-apoio-ciencia.drawio",
+      "sha256": "484ec6ccadb621e0e8f1c316f13e8ecb21ed606c0078eeac2317d29c0ed2d82c",
+      "cells": 7,
+      "connectors": 6,
+      "notes": 2
+    },
+    {
+      "id": "F04.1",
+      "source": "docs/entrega-chama/marco-02/originais/f04-1-busca-filtros.drawio",
+      "sha256": "2fa111d47f8d0562a60e4e79e1459d29a08a35fe1faca1819c7b73d73eecc7e8",
+      "cells": 7,
+      "connectors": 6,
+      "notes": 2
+    },
+    {
+      "id": "F04.2",
+      "source": "docs/entrega-chama/marco-02/originais/f04-2-detalhe-retorno.drawio",
+      "sha256": "38e28176a6d7baa64478b9ce2c2925f0d445084f1e1649e17c4039e11ccfcdeb",
+      "cells": 7,
+      "connectors": 6,
+      "notes": 2
+    },
+    {
+      "id": "F05",
+      "source": "docs/entrega-chama/marco-02/originais/f05-disponibilidade.drawio",
+      "sha256": "a97803bdbe761fdeed462c45c565325572f56a5e7ed59af8087dacd9dd3b7d3a",
+      "cells": 8,
+      "connectors": 7,
+      "notes": 2
+    },
+    {
+      "id": "B01",
+      "source": "docs/entrega-chama/marco-02/originais/b01-blueprint.drawio",
+      "sha256": "1623e57226491279783d417a9b3a1fd0b195d432838c37efd62eff5d9f3a7a5b",
+      "cells": 20,
+      "connectors": 0,
+      "notes": 2
+    },
+    {
+      "id": "A01",
+      "source": "docs/entrega-chama/marco-02/originais/a01-navegacao.drawio",
+      "sha256": "ee82fd5a420c5e5e9cc967baf52b9df3571716596c62b8f1f10a809b4743a26c",
+      "cells": 18,
+      "connectors": 6,
+      "notes": 2
+    },
+    {
+      "id": "A02",
+      "source": "docs/entrega-chama/marco-02/originais/a02-arquitetura-alvo.drawio",
+      "sha256": "ae36fdb8520ab5e0930f033f6712ccc5f44601222dc9eecf3da57d6bc098851b",
+      "cells": 17,
+      "connectors": 3,
+      "notes": 2
+    },
+    {
+      "id": "A03",
+      "source": "docs/entrega-chama/marco-02/originais/a03-sequencia-confirmacao.drawio",
+      "sha256": "86e4795e3c244707c60b70ef298628cccac6a7c0fb185810b9829b148ddf0794",
+      "cells": 18,
+      "connectors": 8,
+      "notes": 2
+    },
+    {
+      "id": "S01",
+      "source": "docs/entrega-chama/marco-02/originais/s01-contato-apoio.drawio",
+      "sha256": "57fdbf05c5b2bbbd75cdd3b6a4d188c15b8f2f9c2266772c002d3fb2fc79f56c",
+      "cells": 7,
+      "connectors": 6,
+      "notes": 2
+    },
+    {
+      "id": "S02",
+      "source": "docs/entrega-chama/marco-02/originais/s02-disponibilidade.drawio",
+      "sha256": "ca1b0230caceaac73d801cf688783ca27841cf037a6c05983236d239c244e840",
+      "cells": 4,
+      "connectors": 2,
+      "notes": 4
+    },
+    {
+      "id": "S03",
+      "source": "docs/entrega-chama/marco-02/originais/s03-estados-consulta.drawio",
+      "sha256": "61b20bd6a1a6b6d786151027823ba5b71a507f33c24f9c5ed47ae3362dc72c37",
+      "cells": 4,
+      "connectors": 6,
+      "notes": 2
+    }
+  ],
+  "technicalChecks": [
+    {
+      "command": "python3 tools/docs/convert_diagrams.py --check",
+      "result": "PASS: exact normalized model, 14 sources; no waypoints outside canvas bounds"
+    },
+    {
+      "command": "python3 tools/docs/convert_f01.py --check",
+      "result": "PASS: F01 originals intact, 28 nodes and 27 connectors"
+    },
+    {
+      "command": "npm run typecheck",
+      "result": "PASS: 7 projects; 6 executed, docs valid cached output. Docs also typechecked directly after final UI corrections."
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS: 7 projects; docs 59 files. Final direct biome check also passed."
+    },
+    {
+      "command": "npm run check:boundaries",
+      "result": "PASS: 112 source files"
+    },
+    {
+      "command": "npm test",
+      "result": "PASS: 12 tests executed, 6 domain and 6 mock"
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS: 4 apps; docs valid cached build, 3 product apps built. Existing chunk size warnings retained."
+    },
+    {
+      "command": "node tools/quality/docs-central.mjs (segmented)",
+      "result": "PASS: 31 reports / 184 Axe audits across both themes; no console, page or HTTP errors"
+    },
+    {
+      "command": "CHAMA_PORTAL_PART=navigation npm run test:docs:portal",
+      "result": "PASS: compatibility command delegates to expanded checks"
+    }
+  ],
+  "coverage": [
+    "20 routes at 1440 and 390 px, light and dark",
+    "All 14 source cell IDs, kinds, visible labels, connectors, endpoints, labels, dashed strokes and arrow presence; editable source SHA256 in both themes",
+    "Blueprint table and conditional sequence textual alternatives; all interactive elements selected by keyboard",
+    "Cross-page and sheet links, back/history, mobile nav/modal/focus, canonical rules and 11 decisions, all 16 criteria",
+    "F01 regression, zoom/pan/fit, selection, continuity, modal/focus, complete text and normal/reduced theme motion",
+    "32 Input variant/size demonstrations across themes, error/focus, zero and disabled; Status values; Feedback states and keyboard retry",
+    "16 PDF/ZIP download links matched source SHA256; 14 editable source download hashes per theme",
+    "Property and blueprint tables keyboard-scrollable on mobile"
+  ],
+  "limits": [
+    "No functional development or new three-profile smoke of the apps; no changes to product apps or shared packages",
+    "Original documents and brand preserved; current architecture reading reconciles historical proposal with code",
+    "No human evaluator presentation or user research performed",
+    "A chained check attempt terminated with SIGTERM after typecheck/lint; remaining checks completed separately",
+    "A download attempt lost browser before completion; final successful run computed hashes in browser and returned digest only; cause unconfirmed",
+    "Completed reports include targeted reruns after accessibility and focus fixes; raw attempts remain under ignored output",
+    "Some unchanged-view checks precede final changes limited to property/blueprint table focus and decisions list; affected layouts/navigation were verified afterward"
+  ],
+  "reports": [
+    {
+      "path": "reports/dark/diagrams-admin.json",
+      "theme": "dark",
+      "part": "diagrams",
+      "collection": "admin",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:45:46.151Z",
+      "groups": 3,
+      "audits": 3
+    },
+    {
+      "path": "reports/dark/diagrams-architecture.json",
+      "theme": "dark",
+      "part": "diagrams",
+      "collection": "architecture",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:45:47.947Z",
+      "groups": 4,
+      "audits": 4
+    },
+    {
+      "path": "reports/dark/diagrams-availability.json",
+      "theme": "dark",
+      "part": "diagrams",
+      "collection": "availability",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:45:44.370Z",
+      "groups": 2,
+      "audits": 2
+    },
+    {
+      "path": "reports/dark/diagrams-journey.json",
+      "theme": "dark",
+      "part": "diagrams",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:45:36.758Z",
+      "groups": 3,
+      "audits": 3
+    },
+    {
+      "path": "reports/dark/diagrams-return.json",
+      "theme": "dark",
+      "part": "diagrams",
+      "collection": "return",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:45:35.048Z",
+      "groups": 3,
+      "audits": 3
+    },
+    {
+      "path": "reports/dark/diagrams-states.json",
+      "theme": "dark",
+      "part": "diagrams",
+      "collection": "states",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:45:59.071Z",
+      "groups": 4,
+      "audits": 4
+    },
+    {
+      "path": "reports/dark/diagrams-support.json",
+      "theme": "dark",
+      "part": "diagrams",
+      "collection": "support",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:45:33.073Z",
+      "groups": 2,
+      "audits": 2
+    },
+    {
+      "path": "reports/dark/f01-0.json",
+      "theme": "dark",
+      "part": "f01",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:46:09.515Z",
+      "groups": 1,
+      "audits": 7
+    },
+    {
+      "path": "reports/dark/feedback-status-0.json",
+      "theme": "dark",
+      "part": "feedback-status",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:46:18.536Z",
+      "groups": 1,
+      "audits": 5
+    },
+    {
+      "path": "reports/dark/input-0.json",
+      "theme": "dark",
+      "part": "input",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:46:08.430Z",
+      "groups": 1,
+      "audits": 17
+    },
+    {
+      "path": "reports/dark/layout-0.json",
+      "theme": "dark",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:46:56.966Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/dark/layout-10.json",
+      "theme": "dark",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 10,
+      "checkedAt": "2026-11-16T01:46:57.472Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/dark/layout-15.json",
+      "theme": "dark",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 15,
+      "checkedAt": "2026-11-16T01:49:59.868Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/dark/layout-5.json",
+      "theme": "dark",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 5,
+      "checkedAt": "2026-11-16T01:46:54.681Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/dark/navigation-0.json",
+      "theme": "dark",
+      "part": "navigation",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:50:10.578Z",
+      "groups": 1,
+      "audits": 2
+    },
+    {
+      "path": "reports/light/diagrams-admin.json",
+      "theme": "light",
+      "part": "diagrams",
+      "collection": "admin",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:42:16.305Z",
+      "groups": 3,
+      "audits": 3
+    },
+    {
+      "path": "reports/light/diagrams-architecture.json",
+      "theme": "light",
+      "part": "diagrams",
+      "collection": "architecture",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:34:59.963Z",
+      "groups": 4,
+      "audits": 4
+    },
+    {
+      "path": "reports/light/diagrams-availability.json",
+      "theme": "light",
+      "part": "diagrams",
+      "collection": "availability",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:43:47.120Z",
+      "groups": 2,
+      "audits": 2
+    },
+    {
+      "path": "reports/light/diagrams-journey.json",
+      "theme": "light",
+      "part": "diagrams",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:38:28.961Z",
+      "groups": 3,
+      "audits": 3
+    },
+    {
+      "path": "reports/light/diagrams-return.json",
+      "theme": "light",
+      "part": "diagrams",
+      "collection": "return",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:32:43.989Z",
+      "groups": 3,
+      "audits": 3
+    },
+    {
+      "path": "reports/light/diagrams-states.json",
+      "theme": "light",
+      "part": "diagrams",
+      "collection": "states",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:43:50.412Z",
+      "groups": 4,
+      "audits": 4
+    },
+    {
+      "path": "reports/light/diagrams-support.json",
+      "theme": "light",
+      "part": "diagrams",
+      "collection": "support",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:42:14.501Z",
+      "groups": 2,
+      "audits": 2
+    },
+    {
+      "path": "reports/light/downloads-0.json",
+      "theme": "light",
+      "part": "downloads",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:54:38.210Z",
+      "groups": 8,
+      "audits": 0
+    },
+    {
+      "path": "reports/light/f01-0.json",
+      "theme": "light",
+      "part": "f01",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:38:36.091Z",
+      "groups": 1,
+      "audits": 7
+    },
+    {
+      "path": "reports/light/feedback-status-0.json",
+      "theme": "light",
+      "part": "feedback-status",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:50:10.824Z",
+      "groups": 1,
+      "audits": 5
+    },
+    {
+      "path": "reports/light/input-0.json",
+      "theme": "light",
+      "part": "input",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:42:23.502Z",
+      "groups": 1,
+      "audits": 17
+    },
+    {
+      "path": "reports/light/layout-0.json",
+      "theme": "light",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:46:23.918Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/light/layout-10.json",
+      "theme": "light",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 10,
+      "checkedAt": "2026-11-16T01:46:40.475Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/light/layout-15.json",
+      "theme": "light",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 15,
+      "checkedAt": "2026-11-16T01:49:59.711Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/light/layout-5.json",
+      "theme": "light",
+      "part": "layout",
+      "collection": "journey",
+      "offset": 5,
+      "checkedAt": "2026-11-16T01:46:38.155Z",
+      "groups": 10,
+      "audits": 10
+    },
+    {
+      "path": "reports/light/navigation-0.json",
+      "theme": "light",
+      "part": "navigation",
+      "collection": "journey",
+      "offset": 0,
+      "checkedAt": "2026-11-16T01:58:29.150Z",
+      "groups": 1,
+      "audits": 2
+    }
+  ],
+  "screenshots": [
+    "blueprint-light.png",
+    "architecture-dark.png",
+    "states-light.png",
+    "return-light.png",
+    "admin-dark.png",
+    "traceability-dark.png",
+    "input-mobile-dark.png",
+    "feedback-light.png"
+  ],
+  "files": [
+    "tools/quality/docs-central.mjs",
+    "tools/quality/docs-portal.mjs",
+    "tools/docs/convert_diagrams.py"
+  ],
+  "buildAssetsSha256": {
+    "assets/AdminPage-MD7FBO43.js": "504ae93a2594b5b75cbd3a1d0b94974e789e027eee864736fe46dc27e4712f38",
+    "assets/ArtifactLinks-CrLXvhUG.js": "7e27473145ea9000c44d70f80184c68d013faca3c731e1268fad44985189b2dc",
+    "assets/BrandPage-D2gvwILl.js": "de47660af0b25d9b99b90c7f9c44a2f897d82b2f2291e2f5a1a45d815dd860c3",
+    "assets/ComponentDocPage-CdrNNFav.js": "df57e298fadc8974bffe04eca05087c614beeb741745e5ac6f5d62c463f848b7",
+    "assets/DeliveryPage-DsbDeUXf.js": "fd711108fa4b9575ed2ac16560faeff4b373bb53939ca2276a0fb83896158d79",
+    "assets/DiagramExplorer-BRRJt02f.css": "b027742c351fcfd2843f4c3fa107cb1ac75b5114ee9b1235897a468bbbdc3f22",
+    "assets/DiagramExplorer-CEM2bTVD.js": "9b3545425adc032d642985651eb69989057cab36f9fe6846dd376c42b3e48f83",
+    "assets/DocPage-ClBOyrar.js": "456cfb41cc698080863121b07687a57eef3a0d7d7f8853f49481e39911289e41",
+    "assets/ExpandedPage-B5TWvQAD.js": "5f5e2785a1c48cc7c2d81ab95d57073b6e81e9ec5a6a808d7c7930b3315cde4f",
+    "assets/FeedbackPage-B_YTddEf.js": "ed1782c384e751d81f979033e0d95e0b1f991e7b172ad19aeef6e9095c7c3948",
+    "assets/InlineContent-CKpviTMz.js": "5d5868a05a51b745da92d2c45076d775d306d82fbdbf22f1a8f5bb7cbcf062fe",
+    "assets/InputPage-CfMuB71-.js": "cb05c72f500d83ee038179dcb54528e7fcce94dfcee79e4d14e8034a6ff8e06c",
+    "assets/JourneyPage-BigRFdFo.js": "f3b1340978bb276b32b1581ee04c34073e1833ae6c1663a6854e5538e36c154f",
+    "assets/RequestPage-C95Z8Jid.js": "567371bde9e7a92dcd8538d163bec98b6e64d83dffe98314849b0c78d6e44be0",
+    "assets/ReturnPage-Betm-a0l.js": "a797f8a87a38a6eb1ee86d0164cf12407a1284487062d1b10337216a12438a4f",
+    "assets/StatusPage-Ds0lPt2W.js": "3b46fdd6b6762e2293751c6f81dd33ba25735072ca3fe66f56609c5825ee93aa",
+    "assets/TraceabilityPage-DWMAxCZ9.js": "ff121f35ab6877facadcbdef8234a31da02885ddae39904bc943362e49be2027",
+    "assets/index-BKGuqI8n.js": "d27fd0b41db2c9782e7f117f155f4b4fdd933cfc63026f82da2e9b75ad012397",
+    "assets/index-Ci6tK9fR.css": "0b126e0e040381568bb5ac61288d6d06c705fe7366984913177d3a380c1d2927"
+  },
+  "next": "Human review of enlarged portal, then refine content and add evidence alongside app implementation.",
+  "featureFiles": [
+    [
+      "M",
+      "apps/docs/project.json"
+    ],
+    [
+      "M",
+      "apps/docs/src/AdminPage/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/ArtifactLinks/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/ComponentDocPage/index.tsx"
+    ],
+    [
+      "R088",
+      "apps/docs/src/F01Canvas/index.tsx",
+      "apps/docs/src/DiagramCanvas/index.tsx"
+    ],
+    [
+      "R059",
+      "apps/docs/src/F01Detail/index.tsx",
+      "apps/docs/src/DiagramDetail/index.tsx"
+    ],
+    [
+      "R097",
+      "apps/docs/src/F01Edge/geometry.ts",
+      "apps/docs/src/DiagramEdge/geometry.ts"
+    ],
+    [
+      "R062",
+      "apps/docs/src/F01Edge/index.tsx",
+      "apps/docs/src/DiagramEdge/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/DiagramExplorer/index.tsx"
+    ],
+    [
+      "R091",
+      "apps/docs/src/F01Explorer/styles.css",
+      "apps/docs/src/DiagramExplorer/styles.css"
+    ],
+    [
+      "A",
+      "apps/docs/src/DiagramNode/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/DiagramText/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/DocumentContent/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/DocumentContent/parse.ts"
+    ],
+    [
+      "A",
+      "apps/docs/src/ExpandedPage/index.tsx"
+    ],
+    [
+      "M",
+      "apps/docs/src/F01Explorer/index.tsx"
+    ],
+    [
+      "D",
+      "apps/docs/src/F01Node/index.tsx"
+    ],
+    [
+      "D",
+      "apps/docs/src/F01Text/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/FeedbackPage/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/FeedbackPlayground/index.tsx"
+    ],
+    [
+      "D",
+      "apps/docs/src/FlowDetail/index.tsx"
+    ],
+    [
+      "D",
+      "apps/docs/src/FlowDiagram/index.tsx"
+    ],
+    [
+      "D",
+      "apps/docs/src/FlowExplorer/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/InlineContent/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/InputPage/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/InputPlayground/index.tsx"
+    ],
+    [
+      "M",
+      "apps/docs/src/JourneyPage/index.tsx"
+    ],
+    [
+      "M",
+      "apps/docs/src/Overview/index.tsx"
+    ],
+    [
+      "D",
+      "apps/docs/src/PatternPage/index.tsx"
+    ],
+    [
+      "M",
+      "apps/docs/src/ReturnPage/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/StatusPage/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/StatusPlayground/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/TraceabilityPage/index.tsx"
+    ],
+    [
+      "A",
+      "apps/docs/src/content/artifacts.ts"
+    ],
+    [
+      "M",
+      "apps/docs/src/content/decisions.ts"
+    ],
+    [
+      "A",
+      "apps/docs/src/content/diagram-downloads.ts"
+    ],
+    [
+      "A",
+      "apps/docs/src/content/diagram-explanations.ts"
+    ],
+    [
+      "R078",
+      "apps/docs/src/content/f01-types.ts",
+      "apps/docs/src/content/diagram-types.ts"
+    ],
+    [
+      "A",
+      "apps/docs/src/content/diagrams.generated.json"
+    ],
+    [
+      "A",
+      "apps/docs/src/content/diagrams.ts"
+    ],
+    [
+      "A",
+      "apps/docs/src/content/expanded-documents.ts"
+    ],
+    [
+      "M",
+      "apps/docs/src/content/f01.ts"
+    ],
+    [
+      "D",
+      "apps/docs/src/content/flows.ts"
+    ],
+    [
+      "M",
+      "apps/docs/src/content/resources.ts"
+    ],
+    [
+      "D",
+      "apps/docs/src/content/types.ts"
+    ],
+    [
+      "M",
+      "apps/docs/src/main.tsx"
+    ],
+    [
+      "M",
+      "apps/docs/src/navigation.ts"
+    ],
+    [
+      "M",
+      "apps/docs/src/styles.css"
+    ],
+    [
+      "A",
+      "docs/entrega-chama/central-ampliada/arquitetura.md"
+    ],
+    [
+      "M",
+      "regras.md"
+    ],
+    [
+      "A",
+      "tools/docs/convert_diagrams.py"
+    ]
+  ],
+  "verificationCommit": "830ad27",
+  "featureParent": "036895ff1e1cbee88df62f786255891de4be1911",
+  "coordination": "Brand work entered the shared history independently before the feature commit (d784335, 8d24f23, 036895f). Preserved; this task performed no merge or push. Inventory is the feature commit against its direct parent."
+}

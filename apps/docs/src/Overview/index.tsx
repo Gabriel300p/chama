@@ -116,8 +116,8 @@ function Overview() {
 										Percorra a jornada do contato →
 									</Link>
 									<p>
-										Uma visão integrada e quatro diagramas web exploráveis,
-										incluindo a jornada.
+										Jornadas, blueprint e diagramas completos de fluxos, estados
+										e arquitetura.
 									</p>
 								</div>
 							</li>
@@ -128,13 +128,33 @@ function Overview() {
 										Aprofunde nos padrões de interação →
 									</Link>
 									<p>
-										Do envio à confirmação e à consulta, com exceções sob
-										demanda.
+										Do envio à confirmação, apoio, disponibilidade e consulta,
+										com decisões e retornos visíveis.
 									</p>
 								</div>
 							</li>
 							<li>
 								<span>04</span>
+								<div>
+									<Link to="/engineering/architecture">
+										Conecte experiência e engenharia →
+									</Link>
+									<p>Responsabilidades, estados e sequência da confirmação.</p>
+								</div>
+							</li>
+							<li>
+								<span>05</span>
+								<div>
+									<Link to="/product/traceability">
+										Confira critérios e relações →
+									</Link>
+									<p>
+										Regras, artefatos e verificações previstas para o produto.
+									</p>
+								</div>
+							</li>
+							<li>
+								<span>06</span>
 								<div>
 									<Link to="/product/delivery">
 										Veja o que está construído →

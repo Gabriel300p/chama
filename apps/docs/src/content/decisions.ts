@@ -10,6 +10,8 @@ const DecisionIds = [
 	"D34",
 	"D35",
 	"D36",
+	"D37",
+	"D38",
 ];
 const rows = rules
 	.split("\n")
