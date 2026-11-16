@@ -110,6 +110,26 @@ try {
 		Navigation.length,
 		"unique menu paths",
 	);
+	await expect(
+		nav.getByRole("button", { name: "Entrega", exact: true }),
+	).toHaveCount(0);
+	const productGroup = nav.locator(".docs-nav-group").filter({
+		has: page.getByRole("button", { name: "Produto", exact: true }),
+	});
+	for (const label of [
+		"Versão atual",
+		"Critérios e rastreabilidade",
+		"Backlog e evoluções",
+	])
+		await expect(
+			productGroup.getByRole("link", { name: label, exact: true }),
+		).toBeVisible();
+	await expect(productGroup.locator('a[href^="/patterns/"]')).toHaveCount(0);
+	const experienceGroup = nav.locator(".docs-nav-group").filter({
+		has: page.getByRole("button", { name: "Experiência de uso", exact: true }),
+	});
+	await expect(experienceGroup.locator('a[href^="/patterns/"]')).toHaveCount(6);
+	await expect(nav.locator('[data-nav-section="Processos"]')).toHaveCount(1);
 	if (!process.env.CHAMA_CENTRAL_INTERACTION_ONLY) {
 		for (const width of [320, 390, 768, 1024, 1440, 1920]) {
 			await page.setViewportSize({ width, height: 1100 });
@@ -236,8 +256,10 @@ try {
 	await expect(toggle).toBeFocused();
 	await expect(toggle).toHaveAttribute("aria-expanded", "false");
 	await toggle.click();
-	await nav.getByRole("button", { name: "Entrega", exact: false }).click();
-	await nav.getByRole("link", { name: "Entrega atual", exact: true }).click();
+	await expect(
+		nav.getByRole("button", { name: "Produto", exact: true }),
+	).toHaveAttribute("aria-expanded", "true");
+	await nav.getByRole("link", { name: "Versão atual", exact: true }).click();
 	await expect(toggle).toHaveAttribute("aria-expanded", "false");
 	await expect(page.locator("main")).toBeFocused();
 	report.checks.push(
@@ -276,7 +298,7 @@ try {
 		"data-concept-screen",
 		"B10",
 	);
-	await expect(page.locator(".docs-breadcrumbs")).toContainText("Entrega");
+	await expect(page.locator(".docs-breadcrumbs")).toContainText("Produto");
 	await toggle.click();
 	await expect(
 		nav.getByRole("link", { name: "Backlog e evoluções", exact: true }),

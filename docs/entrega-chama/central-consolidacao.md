@@ -4,7 +4,7 @@
 
 A Central explica o Chama para a banca e leitores futuros, com uma síntese na home e aprofundamento nos capítulos. A etapa atual consolida estrutura, narrativa e navegação. A conferência factual final ocorre após Gabriel informar que os ajustes dos apps terminaram; publicar esta etapa não declara o produto finalizado.
 
-A home mantém os três cards ilustrados e usa “Precisou? Chama.” como título único, com uma explicação funcional. Visão do produto continua separada. Produto, Design, Engenharia e Entrega organizam o menu, com submenus completos para Padrões, Marca, Fundamentos e Componentes. A apresentação separada é absorvida; os sete endereços anteriores redirecionam para os capítulos correspondentes.
+A home mantém os três cards ilustrados e usa “Precisou? Chama.” como título único, com uma explicação funcional. Visão do produto continua separada. A organização atual usa Produto, Experiência de uso, Design e Engenharia. Experiência de uso reúne os seis capítulos antes em Padrões de uso; Produto incorpora Versão atual, critérios e backlog. Design mantém os submenus completos de Marca, Fundamentos, Componentes e Processos. A apresentação separada é absorvida; os sete endereços anteriores redirecionam para os capítulos correspondentes.
 
 A base desta etapa é a revisão pública `67f044670f88165406ffa03c57658c0c208b43af`, com kit 2.1.3. O checkout principal possui trabalho de outras frentes; esta implementação ocorre em `feat/chama-central-consolidation`, sem editar ou incorporar arquivos locais pendentes dos apps.
 

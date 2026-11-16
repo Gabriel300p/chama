@@ -230,7 +230,7 @@ export const BacklogGroups: BacklogGroup[] = [
 					"Encontram a próxima ação sem ajuda?",
 				],
 				sources: [
-					{ label: "Entrega atual", to: "/product/delivery", hash: "proximo" },
+					{ label: "Versão atual", to: "/product/delivery", hash: "proximo" },
 				],
 			},
 			{
@@ -254,7 +254,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				],
 				sources: [
 					currentRules,
-					{ label: "Entrega atual", to: "/product/delivery" },
+					{ label: "Versão atual", to: "/product/delivery" },
 				],
 			},
 		],

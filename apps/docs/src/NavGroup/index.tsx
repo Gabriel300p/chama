@@ -21,10 +21,13 @@ function NavGroup({
 }) {
 	const [open, toggle] = useNavExpansion(
 		path,
-		group === activeGroup || group === "Produto",
+		group === activeGroup ||
+			group === "Produto" ||
+			group === "Experiência de uso",
 	);
 	const reduced = useMotionPreference();
 	const Icon = navigationIcon(group);
+	const id = `nav-${group.replaceAll(" ", "-")}`;
 	const items = Navigation.filter((item) => item.group === group);
 	const sections = [
 		...new Set(items.flatMap((item) => (item.section ? [item.section] : []))),
@@ -35,7 +38,7 @@ function NavGroup({
 				type="button"
 				className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
 				aria-expanded={open}
-				aria-controls={`nav-${group}`}
+				aria-controls={id}
 				onClick={toggle}
 			>
 				<span className="flex min-w-0 items-center gap-3">
@@ -54,7 +57,7 @@ function NavGroup({
 					<CaretDownIcon size={13} />
 				</motion.span>
 			</button>
-			<AnimatedNavContent id={`nav-${group}`} open={open}>
+			<AnimatedNavContent id={id} open={open}>
 				{items
 					.filter((item) => !item.section)
 					.map((item) => (

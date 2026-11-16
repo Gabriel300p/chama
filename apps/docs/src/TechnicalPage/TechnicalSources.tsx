@@ -140,7 +140,7 @@ function TechnicalSources({
 				<Link to="/engineering/architecture">Arquitetura</Link> ·{" "}
 				<Link to="/engineering/technologies">Tecnologias</Link> ·{" "}
 				<Link to="/engineering/process">Inteligência artificial</Link> ·{" "}
-				<Link to="/product/delivery">Entrega atual</Link>
+				<Link to="/product/delivery">Versão atual</Link>
 			</p>
 		</div>
 	);

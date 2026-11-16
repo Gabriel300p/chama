@@ -78,7 +78,7 @@ function ExpandedPage() {
 							<p className="docs-note">
 								{document.id === "Arquitetura"
 									? "Leitura da arquitetura atual. Os diagramas preservam a proposta de origem, identificada nas fontes."
-									: "Especificação de experiência dos marcos de produto. Consulte Entrega atual para distinguir o comportamento previsto do já implementado."}
+									: "Especificação de experiência dos marcos de produto. Consulte a versão atual do produto para distinguir o comportamento previsto do já implementado."}
 							</p>
 							<DocumentContent markdown={document.body} />
 						</>
@@ -103,7 +103,7 @@ function ExpandedPage() {
 								</Link>{" "}
 								·{" "}
 								<Link to="/product/delivery">
-									Entrega atual e evidências dos apps
+									Versão atual e evidências dos apps
 								</Link>
 							</p>
 							<p>

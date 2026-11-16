@@ -8,7 +8,7 @@ function RequestPage() {
 	return (
 		<DocPage
 			wide
-			category="Padrões / F01"
+			category="Experiência de uso / F01"
 			title="Solicitar contato"
 			description="Da ocorrência ao pedido de retorno: preenchimento, decisões de validação e recuperação do envio."
 			sections={[

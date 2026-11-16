@@ -14,7 +14,7 @@ export function CourierEvolutionPage() {
 		<div className={styles.page}>
 			<DocPage
 				wide
-				category="Processo de design"
+				category="Design / Processos"
 				title="Evolução do Entregador"
 				description="O que testamos, o que mantivemos e por que voltamos a algumas escolhas. Sete etapas conectam as telas às decisões."
 				sections={[

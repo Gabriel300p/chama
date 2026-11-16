@@ -204,7 +204,7 @@ function Overview() {
 				className="border-t border-border py-10 sm:py-12"
 			>
 				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
-					05 / A entrega
+					05 / O produto hoje
 				</p>
 				<h2
 					id="entrega-title"
@@ -216,14 +216,14 @@ function Overview() {
 					<div>
 						<p className="text-base leading-relaxed text-muted-foreground">
 							Os apps permitem percorrer o pedido de retorno entre as três
-							experiências. A página de entrega reúne o funcionamento disponível
-							e as evidências técnicas.
+							experiências. A visão da versão atual reúne o funcionamento
+							disponível e as evidências técnicas.
 						</p>
 						<Link
 							to="/product/delivery"
 							className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-brand-link underline underline-offset-4"
 						>
-							Conferir entrega e evidências →
+							Explorar versão atual e evidências →
 						</Link>
 					</div>
 					<div>

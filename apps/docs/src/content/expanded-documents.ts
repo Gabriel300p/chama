@@ -38,7 +38,7 @@ const ExpandedDocuments: Record<string, ExpandedDocument> = {
 	"/patterns/return-and-confirm": {
 		id: "F02",
 		title: "Retornar e confirmar conversa",
-		category: "Padrões / Entregador",
+		category: "Experiência de uso / Entregador",
 		description:
 			"Ler o contexto, retornar à loja e declarar a conversa, preservando a leitura e a pendência nas alternativas.",
 		sheets: ["F02.1", "F02.2"],
@@ -51,7 +51,7 @@ const ExpandedDocuments: Record<string, ExpandedDocument> = {
 	"/patterns/operational-support": {
 		id: "F03",
 		title: "Apoio e ciência",
-		category: "Padrões / Operação e Entregador",
+		category: "Experiência de uso / Operação e Entregador",
 		description:
 			"Sinais opcionais e únicos, em paralelo ao atendimento e preservados no histórico.",
 		sheets: ["F03"],
@@ -64,7 +64,7 @@ const ExpandedDocuments: Record<string, ExpandedDocument> = {
 	"/patterns/admin-follow-up": {
 		id: "F04",
 		title: "Acompanhar na operação",
-		category: "Padrões / Admin",
+		category: "Experiência de uso / Admin",
 		description:
 			"Localizar contatos com filtros combinados, inspecionar fatos e voltar à consulta preservando o contexto.",
 		sheets: ["F04.1", "F04.2"],
@@ -77,7 +77,7 @@ const ExpandedDocuments: Record<string, ExpandedDocument> = {
 	"/patterns/store-availability": {
 		id: "F05",
 		title: "Disponibilidade da loja",
-		category: "Padrões / Admin",
+		category: "Experiência de uso / Admin",
 		description:
 			"Pausar ou retomar uma loja com confirmação explícita, sem apagar rascunho, contatos ou histórico.",
 		sheets: ["F05"],
@@ -103,7 +103,7 @@ const ExpandedDocuments: Record<string, ExpandedDocument> = {
 	"/patterns/states": {
 		id: "Estados",
 		title: "Estados e transições",
-		category: "Padrões / Comportamento",
+		category: "Experiência de uso / Comportamento",
 		description:
 			"Contato e apoio, disponibilidade e consulta têm ciclos próprios. As transições dependem de fatos registrados.",
 		sheets: ["S01", "S02", "S03"],

@@ -4,15 +4,15 @@ const ExistingPages = [
 	{ group: "Início", label: "Visão geral do Chama", path: "/" },
 	{ group: "Produto", label: "Visão do produto", path: "/product/overview" },
 	{ group: "Produto", label: "Jornada do contato", path: "/product/journey" },
+	{ group: "Produto", label: "Decisões", path: "/product/decisions" },
+	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
+	{ group: "Produto", label: "Versão atual", path: "/product/delivery" },
 	{
 		group: "Produto",
 		label: "Critérios e rastreabilidade",
 		path: "/product/traceability",
 	},
-	{ group: "Produto", label: "Decisões", path: "/product/decisions" },
-	{ group: "Produto", label: "Entrega atual", path: "/product/delivery" },
 	{ group: "Produto", label: "Backlog e evoluções", path: "/product/backlog" },
-	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
 	{
 		group: "Engenharia",
 		label: "Ficha de inteligência artificial",
@@ -35,7 +35,7 @@ const ExistingPages = [
 	},
 	{
 		group: "Design",
-		section: "Processo de design",
+		section: "Processos",
 		label: "Evolução do Entregador",
 		path: "/design/evolution/entregador",
 	},
@@ -95,31 +95,35 @@ const ExistingPages = [
 		path: `/components/${path}`,
 	})),
 	{
-		group: "Padrões",
+		group: "Experiência de uso",
 		label: "Solicitar contato",
 		path: "/patterns/contact-request",
 	},
 	{
-		group: "Padrões",
+		group: "Experiência de uso",
 		label: "Retornar e confirmar",
 		path: "/patterns/return-and-confirm",
 	},
 	{
-		group: "Padrões",
+		group: "Experiência de uso",
 		label: "Acompanhar na operação",
 		path: "/patterns/admin-follow-up",
 	},
 	{
-		group: "Padrões",
+		group: "Experiência de uso",
 		label: "Apoio e ciência",
 		path: "/patterns/operational-support",
 	},
 	{
-		group: "Padrões",
+		group: "Experiência de uso",
 		label: "Disponibilidade da loja",
 		path: "/patterns/store-availability",
 	},
-	{ group: "Padrões", label: "Estados e transições", path: "/patterns/states" },
+	{
+		group: "Experiência de uso",
+		label: "Estados e transições",
+		path: "/patterns/states",
+	},
 ];
 export interface NavigationItem {
 	group: string;
@@ -127,36 +131,22 @@ export interface NavigationItem {
 	path: string;
 	section?: string;
 }
-const Groups = ["Produto", "Design", "Engenharia", "Entrega"];
-const delivery = [
-	"/product/delivery",
-	"/product/traceability",
-	"/product/backlog",
-];
+const Groups = ["Produto", "Experiência de uso", "Design", "Engenharia"];
 const pages: NavigationItem[] = ExistingPages.map((item) => {
-	if (delivery.includes(item.path)) return { ...item, group: "Entrega" };
 	if (["Marca", "Fundamentos", "Componentes"].includes(item.group))
 		return { ...item, group: "Design", section: item.group };
-	if (item.group === "Padrões")
-		return { ...item, group: "Produto", section: "Padrões de uso" };
 	return item;
 });
 const Navigation = [
 	...pages.filter((item) => item.path === "/"),
-	...Groups.flatMap((group) =>
-		group === "Entrega"
-			? delivery
-					.map((path) => pages.find((item) => item.path === path))
-					.filter((item): item is NavigationItem => !!item)
-			: pages.filter((item) => item.group === group),
-	),
+	...Groups.flatMap((group) => pages.filter((item) => item.group === group)),
 ];
 const ReadingOrder = Navigation.filter((item) => item.path !== "/rules");
 const SOURCE =
 	"https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-v1/";
 const PageNavigation: NavigationItem[] = [
 	...BacklogRoutes.map((item) => ({
-		group: "Entrega",
+		group: "Produto",
 		label: item.label,
 		path: `${BACKLOG_PATH}/${item.slug}`,
 	})),

@@ -11,9 +11,9 @@ import { DocPage } from "../DocPage";
 function DeliveryPage() {
 	return (
 		<DocPage
-			category="Entrega"
+			category="Produto / Versão atual"
 			title="O que está construído hoje"
-			description="Três apps conectados a um serviço em memória, uma identidade aprovada e uma Central com componentes reais. O recorte é demonstrativo, com limites explícitos."
+			description="Explore os três apps, entenda como se conectam e confira o que já foi verificado. Esta versão é demonstrativa, com limites e próximos passos explícitos."
 			sections={[
 				{
 					id: "atual",

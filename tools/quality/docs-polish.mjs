@@ -127,7 +127,7 @@ try {
 				nav.getByRole("button", { name: "Design", exact: true }),
 			).toHaveAttribute("aria-expanded", "false");
 			await expect(
-				nav.getByRole("button", { name: "Padrões de uso", exact: true }),
+				nav.getByRole("button", { name: "Experiência de uso", exact: true }),
 			).toHaveAttribute("aria-expanded", "true");
 			for (const name of [
 				"Solicitar contato",
@@ -246,7 +246,7 @@ try {
 		exact: true,
 	});
 	const patterns = nav.getByRole("button", {
-		name: "Padrões de uso",
+		name: "Experiência de uso",
 		exact: true,
 	});
 	const closing = await disclosureFrames(patterns);
@@ -276,7 +276,7 @@ try {
 	await patterns.click();
 	await expect(patterns).toHaveAttribute("aria-expanded", "true");
 	await patterns.click();
-	const panel = page.locator('[id="nav-section-Padrões-de-uso"]');
+	const panel = page.locator('[id="nav-Experiência-de-uso"]');
 	await expect(panel).toHaveAttribute("inert", "");
 	await expect
 		.poll(() => panel.evaluate((e) => e.getBoundingClientRect().height))

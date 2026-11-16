@@ -5,7 +5,6 @@ import {
 	FlameIcon,
 	PaletteIcon,
 	PathIcon,
-	RocketIcon,
 	RulerIcon,
 	SquaresFourIcon,
 } from "@phosphor-icons/react";
@@ -14,12 +13,11 @@ const Icons: Record<string, typeof CubeIcon> = {
 	Produto: CubeIcon,
 	Design: PaletteIcon,
 	Engenharia: CodeIcon,
-	Entrega: RocketIcon,
 	Marca: FlameIcon,
 	Fundamentos: RulerIcon,
 	Componentes: SquaresFourIcon,
-	"Padrões de uso": PathIcon,
-	"Processo de design": PaletteIcon,
+	"Experiência de uso": PathIcon,
+	Processos: PaletteIcon,
 };
 export function navigationIcon(key: string) {
 	return Icons[key] ?? ChartBarIcon;

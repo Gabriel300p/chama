@@ -1,4 +1,3 @@
-import { cn } from "@chama/ui";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
 import { useMotionPreference } from "../BrandMotion/useMotionPreference";
@@ -18,11 +17,9 @@ export function NavSection({
 	path: string;
 	onNavigate: () => void;
 }) {
-	const prominent = label === "Padrões de uso";
 	const [open, toggle] = useNavExpansion(
 		path,
-		prominent ||
-			items.some((item) => item.path === path) ||
+		items.some((item) => item.path === path) ||
 			(label === "Marca" && path === "/brand/movimento"),
 	);
 	const reduced = useMotionPreference();
@@ -31,19 +28,14 @@ export function NavSection({
 	return (
 		<div
 			data-nav-section={label}
-			className={cn("pt-1", !prominent && "ml-2 border-l border-border pl-2")}
+			className="ml-2 border-l border-border pl-2 pt-1"
 		>
 			<button
 				type="button"
 				aria-expanded={open}
 				aria-controls={id}
 				onClick={toggle}
-				className={cn(
-					"flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold transition-colors hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
-					prominent
-						? "bg-primary/5 text-brand-link"
-						: "text-muted-foreground hover:text-foreground",
-				)}
+				className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
 			>
 				<Icon size={18} aria-hidden="true" className="shrink-0" />
 				<span className="min-w-0 flex-1">{label}</span>
