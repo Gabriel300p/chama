@@ -69,6 +69,9 @@ function Shell() {
 					aria-expanded={expanded}
 					aria-controls="docs-navigation"
 					onClick={() => setExpanded(!expanded)}
+					onKeyDown={(event) => {
+						if (event.key === "Escape" && expanded) setExpanded(false);
+					}}
 				>
 					Menu
 				</Button>
@@ -94,18 +97,10 @@ function Shell() {
 					>
 						Visão geral do Chama
 					</Link>
-					<Link
-						className="docs-nav-present transition-colors duration-160 ease-action motion-reduce:transition-none"
-						to="/apresentacao"
-						onClick={() => setExpanded(false)}
-					>
-						<span>Apresentar o case</span>
-						<span aria-hidden="true">↗</span>
-					</Link>
 					<p className="docs-nav-caption">Explorar documentação</p>
 					{Groups.map((group) => (
 						<NavGroup
-							key={`${group}-${current?.group}`}
+							key={`${group}-${path}`}
 							group={group}
 							path={detail ? BACKLOG_PATH : path}
 							activeGroup={current?.group ?? ""}
@@ -120,6 +115,12 @@ function Shell() {
 							<span aria-hidden="true">/</span>
 							<span>{current.group}</span>
 							<span aria-hidden="true">/</span>
+							{current.section && (
+								<>
+									<span>{current.section}</span>
+									<span aria-hidden="true">/</span>
+								</>
+							)}
 							{detail && (
 								<>
 									<Link to={BACKLOG_PATH}>Backlog e evoluções</Link>

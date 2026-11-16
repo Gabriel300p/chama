@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { demoOrigin, ProductApps } from "../content/presentation";
+import { demoOrigin, ProductApps } from "../content/product-apps";
 import { actionTransition } from "../motion";
 import { AppIllustration } from "./illustrations/AppIllustration";
 

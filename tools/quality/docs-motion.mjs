@@ -38,7 +38,7 @@ try {
 		const page = await context.newPage();
 		page.on("pageerror", (error) => report.errors.push(error.message));
 		await page.goto(origin);
-		await expect(page.locator("main h1")).toHaveText("O bairro chama.");
+		await expect(page.locator("main h1")).toHaveText("Precisou? Chama.");
 		await page.evaluate(() => document.fonts.ready);
 		await page.waitForTimeout(250);
 		const card = page.locator(".app-card").first();
@@ -88,7 +88,7 @@ try {
 				return frames;
 			}),
 			page
-				.getByRole("link", { name: "Explorar documentação", exact: true })
+				.getByRole("link", { name: "Entender o produto →", exact: true })
 				.click(),
 		]);
 		await expect(page).toHaveURL(`${origin}/product/overview`);
@@ -147,36 +147,18 @@ try {
 		await expect(page).toHaveURL(`${origin}/product/decisions`);
 		await page.reload();
 		await expect(page.locator("main h1")).toHaveCount(1);
-		await page
-			.getByRole("link", { name: "Apresentar o case", exact: true })
-			.click();
-		await expect(page.locator(".presentation-heading h1")).toBeFocused();
-		await page.evaluate(() => {
-			window.presentationHeader = document.querySelector(
-				".presentation-topbar",
-			);
-		});
-		for (const slug of [
-			"decisoes",
-			"solucao",
-			"marca",
-			"construcao",
-			"evidencias",
+		for (const [slug, target] of [
+			["problema", "/product/overview"],
+			["decisoes", "/product/decisions"],
+			["solucao", "/product/journey"],
+			["marca", "/brand"],
+			["construcao", "/engineering/process"],
+			["evidencias", "/product/delivery"],
 		]) {
-			const link = page.locator(
-				`.presentation-chapters a[href='/apresentacao/${slug}']`,
-			);
-			await link.click();
-			await expect(page.locator(".presentation-heading h1")).toBeFocused();
+			await page.goto(`${origin}/apresentacao/${slug}`);
+			await expect(page).toHaveURL(`${origin}${target}`);
 			await expect(page.locator("main h1")).toHaveCount(1);
-			assert.equal(
-				await page.evaluate(
-					() =>
-						window.presentationHeader ===
-						document.querySelector(".presentation-topbar"),
-				),
-				true,
-			);
+			await expect(page.locator(".docs-topbar")).toBeVisible();
 		}
 		await page.goto(`${origin}/examples/app-home-header`);
 		await expect(page.locator(".docs-page-motion")).toHaveCount(0);
@@ -186,7 +168,7 @@ try {
 			pressScale,
 			frames,
 			historyAndFocus: true,
-			presentationSteps: 6,
+			legacyPresentationRedirects: 6,
 			video: await page.video().path(),
 		});
 		await context.close();
@@ -194,7 +176,7 @@ try {
 	assert.deepEqual(report.errors, []);
 	report.passed = true;
 	console.log(
-		"PASS motion: normal/reduced, hover/press, routes, stable shell, query/hash, focus/history/reload, presentation, isolated examples",
+		"PASS motion: normal/reduced, hover/press, routes, stable shell, query/hash, focus/history/reload, legacy redirects, isolated examples",
 	);
 } finally {
 	await browser.close();

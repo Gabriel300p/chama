@@ -1,0 +1,39 @@
+# Central · consolidação para a entrega
+
+## Decisões confirmadas
+
+A Central explica o Chama para a banca e leitores futuros, com uma síntese na home e aprofundamento nos capítulos. A etapa atual consolida estrutura, narrativa e navegação. A conferência factual final ocorre após Gabriel informar que os ajustes dos apps terminaram; publicar esta etapa não declara o produto finalizado.
+
+A home mantém os três cards ilustrados e usa “Precisou? Chama.” como título único, com uma explicação funcional. Visão do produto continua separada. Produto, Design, Engenharia e Entrega organizam o menu, com submenus completos para Padrões, Marca, Fundamentos e Componentes. A apresentação separada é absorvida; os sete endereços anteriores redirecionam para os capítulos correspondentes.
+
+A base desta etapa é a revisão pública `67f044670f88165406ffa03c57658c0c208b43af`, com kit 2.1.3. O checkout principal possui trabalho de outras frentes; esta implementação ocorre em `feat/chama-central-consolidation`, sem editar ou incorporar arquivos locais pendentes dos apps.
+
+## Consolidado nesta etapa
+
+- Problema do briefing, públicos e separação de responsabilidades; produto organiza o contato, pessoas conduzem a conversa.
+- Síntese da home: problema, funcionamento, decisões, design/construção e entrega, com acesso direto aos capítulos.
+- Aberturas de Produto, Jornada, Decisões, Marca, Construção com IA, Arquitetura e Entrega. A essência vem antes das tabelas e relatórios; os detalhes continuam acessíveis.
+- Decisões antes das convenções históricas. Foto ilustrativa do problema e roteiro de demonstração reaproveitados da apresentação; o guia da marca e os exemplos de processo já preservam os demais conteúdos úteis.
+- Utilitários de acesso aos apps/landing separados da apresentação. Redirecionamentos, menu completo, breadcrumbs e leitura anterior/próxima preservam a navegação; backlog conserva sua sequência própria.
+- Correção factual pontual: manifesto/instruções PWA publicados, com validação física pendente. A home não afirma mais que a demonstração inteira depende de Tailscale.
+
+## Conferência final após os ajustes dos apps
+
+Esta é a continuidade da mesma entrega, não uma nova fila operacional. Manter os itens abaixo pendentes até revisar a implementação efetivamente integrada e seus destinos publicados.
+
+| Assunto | Conferência necessária | Atualizar na Central |
+|---|---|---|
+| Loja | Envio, revisão, acompanhamento, participantes, erros e pausa no fluxo final | Visão, Jornada, padrões, Entrega e capturas |
+| Entregador | Recebimento, leitura, retorno, confirmação, estados e instalação na revisão final | Jornada, padrões, Entrega e eventual capítulo de evolução já integrado |
+| Admin | Dashboard, consulta, filtros, exportação, cadastro e configurações realmente publicados | Padrões, Entrega, arquitetura e exemplos de componentes utilizados |
+| Integração e acesso | URLs públicas/privadas, compartilhamento da sessão, reconexão e persistência no destino | Roteiro, arquitetura, Entrega e instruções de demonstração |
+| Componentes e marca | Componentes de fato utilizados, contagens, identidade adotada e arquivos do kit | Home, catálogo, fundamentos e guia da marca |
+| Evidências | Revisão fonte, cenários e destino de cada relatório; imagens condizentes com a versão final | Entrega, critérios e capturas da demonstração |
+| Backlog | Separar o que continua futuro, o que virou implementação e o que ainda exige validação | Fichas canônicas e links de origem, mantendo IDs/rotas |
+| Avaliação | Confirmar se houve pesquisa ou teste físico novo; registrar apenas resultados comprovados | Hipóteses, limitações e próximos aprendizados |
+
+Fechamento: identificar uma revisão de entrega, confrontar os pontos acima com a implementação e os destinos, substituir as capturas necessárias, corrigir contradições e repetir os fluxos afetados. Preservar o histórico e as origens dos relatórios anteriores. Testes técnicos não equivalem a benefício operacional ou pesquisa com usuários.
+
+## Verificação e publicação
+
+Resultados da etapa atual ficam em `docs/evidence/chama-central-consolidation/`. O build de publicação parte do artefato público verificado, atualiza somente a Central e compara os hashes dos apps e do kit. Não altera API, dados de demonstração ou frentes em andamento. A publicação deve ser conferida por HTTPS no domínio permanente.

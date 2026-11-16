@@ -332,10 +332,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				dependencies:
 					"Reaproveitar o material existente e incorporar apenas aprendizados confirmados.",
 				questions: ["Que aprendizados novos justificam aprofundar o case?"],
-				sources: [
-					historicalMatrix,
-					{ label: "Apresentação do case", to: "/apresentacao" },
-				],
+				sources: [historicalMatrix, { label: "Central do Produto", to: "/" }],
 			},
 			{
 				id: "H01",

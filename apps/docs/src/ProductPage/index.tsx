@@ -1,3 +1,4 @@
+import photo from "@chama/assets/brand/photos/loja-editorial-v21.webp";
 import { Link } from "@tanstack/react-router";
 import { DocPage } from "../DocPage";
 import { SourceNote } from "../SourceNote";
@@ -14,6 +15,19 @@ function ProductPage() {
 					title: "Problema e oportunidade",
 					content: (
 						<>
+							<figure className="mb-6 overflow-hidden rounded-xl">
+								<img
+									src={photo}
+									width="1122"
+									height="1402"
+									alt="Lojista na entrada do comércio, em cena ilustrativa criada com IA"
+									className="max-h-80 w-full object-cover object-center"
+								/>
+								<figcaption className="mt-2 text-xs text-muted-foreground">
+									Cena ilustrativa criada com IA. O contexto vem do briefing do
+									desafio.
+								</figcaption>
+							</figure>
 							<p>
 								No cenário last-mile da WeFind, lojas parceiras entram em
 								contato pelo telefone pessoal dos entregadores. O histórico fica
@@ -124,8 +138,9 @@ function ProductPage() {
 							</p>
 							<p>
 								Loja e Admin são experiências web desktop responsivas.
-								Entregador é orientado ao celular; PWA é uma intenção
-								especificada, ainda sem instalação implementada na revisão Nx.
+								Entregador é orientado ao celular e possui manifesto e
+								instruções de instalação PWA publicados. A validação em
+								aparelhos reais segue pendente.
 							</p>
 							<p>
 								Não fazem parte deste recorte: mapa, rastreamento, catálogo de
