@@ -1,8 +1,8 @@
 # Serviço compartilhado — evidências de 16/11/2026
 
-O fluxo foi verificado em três contextos independentes de Chrome, com sandbox e TLS verificado, no HTTPS privado dos três apps. [Relatório integrado](https-report.json): nove grupos passaram, sem erros de página ou requisições HTTP inseguras. Criação e confirmação nas duas duplas propagaram em 225–275 ms nesta execução; isso não constitui benchmark ou SLA.
+O fluxo foi verificado em três contextos independentes de Chrome, com sandbox e TLS verificado, no HTTPS privado dos três apps. [Relatório integrado](https-report.json): oito grupos passaram, sem erros de página ou requisições HTTP inseguras. Criação e confirmação nas duas duplas propagaram em 225–275 ms nesta execução; isso não constitui benchmark ou SLA.
 
-Os grupos incluem cancelamento/confirmacão do reinício, preservação ao recarregar, confirmação manual, métricas do admin, perda simulada de resposta com retry sem duplicação, tentativa offline sem fila, recuperação de contatos criados durante a desconexão e isolamento dos cenários locais. O conjunto final foi restaurado para os 184 registros de exemplo.
+Os grupos incluem cancelamento/confirmação do reinício, preservação ao recarregar, confirmação manual, métricas do admin, perda simulada de resposta com retry sem duplicação, tentativa offline sem fila, recuperação de contatos criados durante a desconexão e isolamento dos cenários locais. O conjunto final foi restaurado para os 184 registros de exemplo.
 
 [Readback dos arquivos publicados](https-readback.json): HTML e sete assets de entrada idênticos aos builds locais, com o mesmo snapshot consultado pelas três origens. [Reinício do processo](process-restart.json): uma solicitação descartável criada antes do restart desapareceu, uma nova sessão restaurou os exemplos e os três apps consultaram o mesmo conjunto. Os snapshots têm horários distintos porque o teste de processo ocorreu depois do teste de navegador.
 
