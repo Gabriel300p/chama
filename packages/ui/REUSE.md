@@ -38,3 +38,13 @@ Os toasts preservam a assinatura de cartões, ícone de tipo, ação e duração
 ## Tema opcional da marca · 16/11/2026
 
 `@chama/ui/brand-theme.css` acrescenta claro/escuro sob `data-chama-theme`, com valores escuros conciliados com os tokens canônicos de `@chama/assets` e fontes locais sob OFL. A Central é o primeiro consumidor; os apps mantêm os estilos existentes. Brand preserva o padrão e acrescenta `variant="approved"`. Button/MetricCard acrescentam atributos de apresentação para o tema opcional. [Contrato e evidências](../../docs/entrega-chama/central-marca.md).
+
+## Correção: port direto da família CRUD e toast — 16/11/2026
+
+A entrega anterior desta seção adaptava os padrões e recriava componentes simplificados; não usava as implementações originais de tabela/filtros/toast. A correção aprovada porta os módulos inteiros do checkout local em `c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6`, sem afirmar atualização do remoto. O [manifesto](bboss-port.json) identifica cada origem/destino, SHA-256 original/final e adaptações.
+
+Agora o solicitante usa diretamente `ResponsiveCrudDataTable` → `OptimizedTable`/`CrudMobileList`/`CrudPagination`, `TableSort`, `CrudTableFilters`, `TextFilter`, `Funnel` e a família original de toast com seu provider. Primitivas Table, Popover, Command, Checkbox, Switch, Select, Badge, Separator e Dialog e wrappers de Motion acompanham esses módulos. Preservam-se composição, estados, busca de opções, modos de seleção, expansão e APIs da origem.
+
+As diferenças são imports locais, Radix já instalado, tokens Chama, textos em português e correções necessárias de acessibilidade, movimento reduzido e timers. A tabela recebe estado controlado de colunas, caption, tamanhos de página e slot de vazio. Vibração foi retirada, sem instalar hooks da B-Boss. Não há credenciais, serviços ou regras do produto doador. O único pacote novo é cmdk, usado pela implementação original do filtro. Adaptadores antigos delegam aos módulos portados e preservam consumidores externos ao solicitante.
+
+Esta revisão substitui a afirmação anterior sobre toast Radix e fechamento automático por ação: o toast usa Motion e região live do original; o consumidor fecha por ID quando necessário. [Contrato atual](README.md), [validação e limites](../../docs/entrega-chama/bboss-components.md).
