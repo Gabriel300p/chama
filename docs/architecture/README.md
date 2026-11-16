@@ -1,0 +1,41 @@
+# Arquitetura do Chama
+
+[Entrega e evidências da reconstrução do solicitante em 16/11/2026](refactor-20261116.md).
+
+## Dependências e responsabilidade
+
+| Módulo | Responsabilidade | Dependências internas |
+| --- | --- | --- |
+| Apps | Rotas, composição e providers por experiência | UI, data, domain, demo e assets conforme uso |
+| UI | Primitivas, forms e composições de apresentação | Assets e config; nenhum serviço |
+| Data | Consultas/mutações sobre ContactService | Domain |
+| Domain | Contratos, schemas e cálculos | Nenhum runtime React |
+| Demo | Implementação em memória e cenários | Domain; adaptador React usa data |
+| Assets | Vetores, fontes e tokens aprovados | Nenhum runtime |
+| Config | TypeScript, Biome e portas | Nenhum runtime |
+
+`npm run check:boundaries` verifica esses limites. Não existem imports de um app em outro nem dependência de execução da B-Boss.
+
+## Solicitante
+
+`apps/loja/src/app` contém router, layout e providers. `features/requests` contém páginas, componentes, schemas, hooks e modelos puros. O módulo expõe sua API em `index.ts`; o app não precisa conhecer seus arquivos internos. Componentes não fazem transporte e os hooks de dados não importam fixtures.
+
+Cada app cria seu próprio serviço e QueryClient. Consultas incluem runtime e loja; uma mutação invalida o runtime pertinente. O serviço implementa `ContactService`; trocar o transporte não exige substituir controles ou formular regras dentro da UI. Os exports existentes de `@chama/demo` e `@chama/ui` continuam disponíveis para entregador/admin.
+
+Rascunhos e contato editado vivem no provider da sessão, separados por loja. Navegar entre formulário e histórico não perde os dados; recarregar os remove. O envio mantém o contato, limpa referência/mensagem e mostra todas as pendências recentes primeiro. Duplicidade continua exigindo confirmação explícita e o serviço reconhece repetições da mesma operação.
+
+## Estilos e assets
+
+UI exporta `@chama/ui/primitives`, `/forms` e `/composites`. Variantes usam CVA e classes Tailwind com tokens semânticos. O CSS da loja contém apenas tema e base; não há uma camada de seletores para sobrescrever controles compartilhados.
+
+Estilos específicos de entregador/admin vivem nesses apps. A ordem de camadas Tailwind é explícita nos arquivos de entrada. Documentação mantém seu próprio tema. `@chama/assets` é a fonte dos logos, fontes e tokens; `npm run brand:exports` prepara cópias de distribuição ignoradas em `docs/brand/final`. Os geradores do kit consomem esses mesmos arquivos, preservando fontes/licenças e arte aprovada.
+
+## Referência B-Boss
+
+Inspeção estática do checkout local `gabriel300p/bboss`, revisão `c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6`: organização `app/features/shared`, providers por app, fronteiras públicas de funcionalidades, separação primitives/forms/composites, variantes CVA e chaves de consulta por escopo. Exemplos lidos: AppProviders, QueryProvider, StaffForm, staff-query-keys e primitivas Input/Button.
+
+Foram adaptados os padrões de composição; não foram copiados singleton de QueryClient, retries de mutação, políticas de staleTime, auth, vibração, traduções ou regras de barbearia. Não se afirma que essa revisão local equivale ao remoto atual. npm, Nx, Biome e a identidade Chama foram preservados.
+
+## Operação e limites
+
+[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O mock continua local por aplicação, sem autenticação ou sincronização entre perfis.

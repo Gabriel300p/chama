@@ -11,6 +11,8 @@ const Roots = [
 	"packages/ui",
 	"packages/domain",
 	"packages/demo",
+	"packages/data",
+	"packages/assets",
 ];
 const Owners = new Map(
 	Roots.map((root) => [
@@ -53,9 +55,19 @@ function inspect(file, root, specifier) {
 	if (
 		root === "packages/ui" &&
 		target &&
-		!["packages/ui", "packages/config"].includes(target)
+		!["packages/ui", "packages/config", "packages/assets"].includes(target)
 	) {
 		violations.push(`${file}: UI depends on business/data ${specifier}`);
+	}
+	if (
+		root === "packages/data" &&
+		target &&
+		!["packages/data", "packages/domain"].includes(target)
+	) {
+		violations.push(`${file}: data depends on implementation/UI: ${specifier}`);
+	}
+	if (root === "packages/assets" && target && target !== root) {
+		violations.push(`${file}: assets depend on runtime: ${specifier}`);
 	}
 	const importsRuntime = [
 		"react",

@@ -75,7 +75,7 @@ try {
 			checks.push(`Route, layout and Axe: ${name}`);
 		}
 	}
-	const rules = await readFile("regras.md", "utf8");
+	const rules = await readFile("docs/product/rules.md", "utf8");
 	assert.equal(await page.getByTestId("canonical-rules").textContent(), rules);
 	const downloadPromise = page.waitForEvent("download");
 	await page.getByRole("link", { name: "Baixar regras.md" }).click();

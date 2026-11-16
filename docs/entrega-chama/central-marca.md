@@ -1,10 +1,10 @@
 # Central do Produto · marca e design system
 
-A Central reúne a marca Chama aprovada, dois temas de interface e o catálogo dos 12 componentes existentes. A atualização foi alinhada com Gabriel: Central completa, temas claro e escuro, capítulos de consulta, estrutura de navegação preservada e uma base reutilizável preparada para os próximos apps. A referência publicada permanece em https://pure-pandora.tail323ebb.ts.net:14443/.
+A Central reúne a marca Chama aprovada, dois temas de interface e o catálogo dos 15 componentes existentes. A atualização foi alinhada com Gabriel: Central completa, temas claro e escuro, capítulos de consulta, estrutura de navegação preservada e uma base reutilizável preparada para os próximos apps. A referência publicada permanece em https://pure-pandora.tail323ebb.ts.net:14443/.
 
 ## Conteúdo e direção
 
-A marca tem capítulos de visão geral, logo e proteção, paleta, tipografia, grafismos, oito aplicações e arquivos. O histórico continua acessível em uma seção recolhida. O kit publicado 2.1.1, seus vetores, fotografias, fontes e ZIP permanecem em `brand/final`; não houve nova geração de imagens, alteração do símbolo ou atualização do ZIP.
+A marca tem capítulos de visão geral, logo e proteção, paleta, tipografia, grafismos, oito aplicações e arquivos. O histórico continua acessível em uma seção recolhida. O kit publicado 2.1.1, seus vetores, fotografias, fontes e ZIP permanecem em `docs/brand/final`; não houve nova geração de imagens, alteração do símbolo ou atualização do ZIP.
 
 Fundamentos reúne adoção, tokens computados, cores, tipografia, espaço, superfícies, foco, estados e movimento. Os valores da tabela e o JSON são lidos do CSS efetivo, sem uma tabela manual paralela. O CSS baixado acompanha instrução de colocar os WOFF2 do kit em `fonts/`; o import da biblioteca resolve as fontes diretamente no monorepo.
 
@@ -26,7 +26,7 @@ O atributo aceita `light` ou `dark`. Para cobrir os diálogos renderizados em po
 
 `Brand` aceita `variant="legacy" | "approved"`, mantendo `legacy` como padrão. `compact` permanece compatível e usa o símbolo vetorial na variante aprovada. Button recebe atributos de apresentação de variante/tamanho; MetricCard identifica os tons para o tema opcional. As APIs e os comportamentos anteriores são preservados. Os estilos anteriores e os três apps não importam nem ativam o novo tema.
 
-O catálogo documenta Brand, Button, Input, Status, Feedback, Modal, Pagination, MetricCard, ContactDetail, AppHomeHeader, DashboardShell e StateTransition. As demonstrações importam os componentes reais. Cabeçalho e estrutura de tela têm exemplos isolados dentro da própria Central, com sincronização de tema e sem aninhar regiões principais. Os exemplos não acessam os dados dos apps nem criam novos estados de negócio.
+O recorte inicial tinha 12 componentes. A reorganização integrada na mesma sessão acrescentou Select, Textarea e Field, também documentados para manter o catálogo completo. O catálogo documenta Brand, Button, Input, Status, Feedback, Modal, Pagination, MetricCard, ContactDetail, AppHomeHeader, DashboardShell, StateTransition, Select, Textarea e Field. As demonstrações importam os componentes reais. Cabeçalho e estrutura de tela têm exemplos isolados dentro da própria Central, com sincronização de tema e sem aninhar regiões principais. Os exemplos não acessam os dados dos apps nem criam novos estados de negócio.
 
 ## Compatibilidade e manutenção
 

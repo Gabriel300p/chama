@@ -1,18 +1,6 @@
+@import "@chama/assets/fonts.css";
 /* Opt in by importing this file and setting data-chama-theme on a theme root.
    No selector changes an application that has not opted in. */
-@font-face {
-	font-family: "Chama Display";
-	src: url("../../../brand/final/fonts/bricolage.woff2") format("woff2");
-	font-weight: 200 800;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Chama Text";
-	src: url("../../../brand/final/fonts/manrope.woff2") format("woff2");
-	font-weight: 200 800;
-	font-display: swap;
-}
-
 [data-chama-theme="light"] {
 	color-scheme: light;
 	--chama-ui-background: #f7f7f7;
@@ -65,6 +53,10 @@
 
 [data-chama-theme] {
 	--background: var(--chama-ui-background);
+	--destructive: var(--chama-ui-error);
+	--focus: var(--chama-ui-focus);
+	--primary-foreground: var(--chama-ui-action-text);
+	--field: var(--chama-ui-surface);
 	--card: var(--chama-ui-surface);
 	--foreground: var(--chama-ui-text-primary);
 	--muted-foreground: var(--chama-ui-text-secondary);
@@ -74,7 +66,7 @@
 	--color-primary-foreground: var(--chama-ui-action-text);
 	--color-destructive: var(--chama-ui-error);
 	--color-ring: var(--chama-ui-focus);
-	--font-sans: "Chama Text", "Manrope Variable", sans-serif;
+	--font-sans: "Manrope Variable", "Manrope Variable", sans-serif;
 	--docs-link: var(--chama-ui-link);
 	--docs-focus: var(--chama-ui-focus);
 	background: var(--background);
@@ -178,7 +170,7 @@
 	-webkit-text-fill-color: var(--foreground);
 	box-shadow: 0 0 0 100px var(--card) inset;
 }
-[data-chama-theme] .ui-input[aria-invalid="true"] {
+[data-chama-theme] :is(.ui-input, textarea, select)[aria-invalid="true"] {
 	border-color: var(--chama-ui-error);
 }
 [data-chama-theme] :is(.field-error, .docs-demo-error) {

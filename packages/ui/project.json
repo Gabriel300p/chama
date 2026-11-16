@@ -28,8 +28,8 @@
   "namedInputs": {
     "default": [
       "{projectRoot}/**/*",
-      "{workspaceRoot}/brand/final/logos/svg/*.svg",
-      "{workspaceRoot}/brand/final/fonts/*.woff2"
+      "{workspaceRoot}/packages/assets/src/logos/*.svg",
+      "{workspaceRoot}/packages/assets/src/fonts/*.woff2"
     ]
   }
 }

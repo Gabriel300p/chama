@@ -1,0 +1,19 @@
+# Chama · contexto aprovado
+
+## Platform
+Web. Loja e admin desktop responsivos; entregador orientado ao celular.
+
+## Público e tarefa
+Pessoas não técnicas. A loja pede retorno sem expor o celular pessoal do entregador. O entregador lê o contexto, liga e confirma que conversou. O admin acompanha os registros. Atendimento significa conversa realizada, não entrega concluída.
+
+## Stack
+Nx, npm workspaces, React, TanStack Router/Query, shadcn/Radix; arquitetura e componentes reaproveitados da B-Boss.
+
+## Decisões confirmadas nesta conversa
+Loja com formulário curto, resumo editável de telefone/nome, só pendências na entrada e histórico separado. Entregador com contato destacado e painel inferior sempre parcialmente visível; gesto e botão; cenário prioritário de 1–3 pendências. Admin com dashboard completo e página de listagem com métricas próprias; períodos Hoje/7/30 dias.
+
+## Direção aprovada
+Solicitante (16/11/2026): app atual da loja com top bar, tema escuro, brand kit 2.1, laranja predominante, teal de apoio e glow localizado. Formulário maior à esquerda; todas as pendências à direita, recentes primeiro; com zero pendências, passo a passo recuperado da primeira versão. Histórico e interações existentes preservados. Entregador e admin mantêm a direção clara anterior em Manrope, grafite e coral. Implementação autorizada pelo usuário após plano aprovado.
+
+## Limites e evidência
+Fixtures locais por app; sem backend compartilhado, autenticação ou notificações reais. Nenhum teste com usuários reais foi realizado. Sem suporte do admin, pausa da loja ou deploy neste recorte. Marca final aplicada somente à loja.

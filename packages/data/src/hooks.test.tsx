@@ -1,0 +1,95 @@
+import type { Contact, ContactService, RequestData } from "@chama/domain";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { afterEach, describe, expect, it } from "vitest";
+import { ContactProvider } from "./ContactProvider";
+import { useContacts, useCreateContact } from "./hooks";
+
+function makeContact(storeId: string, reference: string): Contact {
+	return {
+		id: `${storeId}-${reference}`,
+		storeId,
+		courierId: "courier",
+		store: storeId,
+		courier: "Entregador",
+		phone: "11900000001",
+		contactName: "Ana",
+		reference,
+		message: "Combinar acesso.",
+		status: "pending",
+		createdAt: new Date().toISOString(),
+		attendedAt: null,
+		events: [],
+	};
+}
+class TestService implements ContactService {
+	reads = 0;
+	constructor(private contacts: Contact[]) {}
+	async list() {
+		this.reads += 1;
+		return structuredClone(this.contacts);
+	}
+	async create(storeId: string, data: RequestData) {
+		const contact = { ...makeContact(storeId, data.reference), ...data };
+		this.contacts.push(contact);
+		return structuredClone(contact);
+	}
+	async confirm(id: string) {
+		const contact = this.contacts.find((row) => row.id === id);
+		if (!contact) throw new Error("Contato não encontrado");
+		return contact;
+	}
+}
+const wrapper = (service: ContactService) =>
+	function Runtime({ children }: { children: ReactNode }) {
+		return <ContactProvider service={service}>{children}</ContactProvider>;
+	};
+afterEach(cleanup);
+describe("Dados injetados por runtime", () => {
+	it("filtra consultas por loja sem depender de fixtures de demonstração", async () => {
+		const service = new TestService([
+			makeContact("esquina", "1"),
+			makeContact("central", "2"),
+		]);
+		const hook = renderHook(() => useContacts("central"), {
+			wrapper: wrapper(service),
+		});
+		await waitFor(() => expect(hook.result.current.isSuccess).toBe(true));
+		expect(hook.result.current.data?.map((row) => row.storeId)).toEqual([
+			"central",
+		]);
+	});
+	it("invalida as consultas do próprio runtime sem contaminar outro app", async () => {
+		const a = new TestService([]);
+		const b = new TestService([]);
+		const first = renderHook(
+			() => ({ query: useContacts("esquina"), mutation: useCreateContact() }),
+			{ wrapper: wrapper(a) },
+		);
+		const second = renderHook(() => useContacts("esquina"), {
+			wrapper: wrapper(b),
+		});
+		await waitFor(() =>
+			expect(
+				first.result.current.query.isSuccess && second.result.current.isSuccess,
+			).toBe(true),
+		);
+		await act(async () => {
+			await first.result.current.mutation.mutateAsync({
+				storeId: "esquina",
+				data: {
+					reference: "0",
+					message: "Combinar acesso.",
+					contactName: "Ana",
+					phone: "11900000001",
+				},
+				operationId: "operation",
+			});
+		});
+		await waitFor(() =>
+			expect(first.result.current.query.data).toHaveLength(1),
+		);
+		expect(second.result.current.data).toEqual([]);
+		expect(b.reads).toBe(1);
+	});
+});

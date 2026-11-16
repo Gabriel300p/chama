@@ -1,12 +1,15 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import curves from "../../../../brand/case/assets/graphics/grafismo-encontro.svg";
-import pattern from "../../../../brand/case/assets/graphics/padrao-chama.svg";
-import hero from "../../../../brand/case/assets/photos/hero-bairro-v21.webp";
-import shop from "../../../../brand/case/assets/photos/loja-editorial-v21.webp";
+import curves from "../../../../docs/brand/case/assets/graphics/grafismo-encontro.svg";
+import pattern from "../../../../docs/brand/case/assets/graphics/padrao-chama.svg";
+import hero from "../../../../docs/brand/case/assets/photos/hero-bairro-v21.webp";
+import shop from "../../../../docs/brand/case/assets/photos/loja-editorial-v21.webp";
 import { DocPage } from "../DocPage";
 import type { DocPageProps } from "../DocPage/types";
+import { kit } from "./assets";
+import { BrandDevice } from "./BrandDevice";
+import { ChapterLinks } from "./ChapterLinks";
+import { LogoPanel } from "./LogoPanel";
 
-const kit = (path: string) => `${import.meta.env.BASE_URL}kit/${path}`;
 const palette = [
 	["Laranja", "#EA580C", "Principal e ação"],
 	["Teal", "#134E4A", "Apoio contextual"],
@@ -15,87 +18,6 @@ const palette = [
 	["Navy", "#0F172A", "Assinatura em fundo claro"],
 	["Slate", "#334155", "Apoio"],
 ];
-const chapterLinks = [
-	["logotipo", "Logo e proteção", "Assinaturas, proporção, respiro e mínimos."],
-	["cores", "Paleta da marca", "Cores de identidade e seus papéis."],
-	["tipografia", "Tipografia", "Bricolage Grotesque e Manrope."],
-	["grafismos", "Grafismos", "Curvas de encontro e repetição do símbolo."],
-	["aplicacoes", "Aplicações", "Oito cenas, da tela à rua."],
-	[
-		"arquivos",
-		"Arquivos e downloads",
-		"Kit, fontes, vetores e artes editáveis.",
-	],
-];
-function ChapterLinks() {
-	return (
-		<div className="brand-chapter-grid">
-			{chapterLinks.map(([path, title, text]) => (
-				<Link key={path} to={`/brand/${path}`}>
-					<strong>{title}</strong>
-					<span>{text}</span>
-					<span aria-hidden="true">↗</span>
-				</Link>
-			))}
-		</div>
-	);
-}
-function BrandDevice({ tablet }: { tablet: boolean }) {
-	return (
-		<div
-			className="docs-brand-device"
-			data-device={tablet ? "tablet" : "phone"}
-		>
-			<img
-				src={kit(`aplicacoes/${tablet ? "tablet" : "celular"}-restaurado.webp`)}
-				width="1448"
-				height="1086"
-				loading="lazy"
-				alt={
-					tablet
-						? "Tablet no balcão, em base criada com IA"
-						: "Celular na mão do entregador, em base criada com IA"
-				}
-			/>
-			<div data-screen-slot>
-				<img
-					src={kit("logos/svg/chama-horizontal-reverso.svg")}
-					width="856"
-					height="256"
-					alt="chama"
-					loading="lazy"
-				/>
-				<p>
-					{tablet ? "A conversa começa aqui." : "Gente perto. Conversa aberta."}
-				</p>
-			</div>
-		</div>
-	);
-}
-function LogoPanel() {
-	return (
-		<div className="brand-logo-grid">
-			<figure className="brand-panel brand-panel-light">
-				<img
-					src={kit("logos/svg/chama-horizontal-colorido.svg")}
-					width="856"
-					height="256"
-					alt="Símbolo laranja com abertura na base e letreiro chama em navy"
-				/>
-				<figcaption>Principal · sobre fundo claro</figcaption>
-			</figure>
-			<figure className="brand-panel brand-panel-dark">
-				<img
-					src={kit("logos/svg/chama-horizontal-reverso.svg")}
-					width="856"
-					height="256"
-					alt="Símbolo laranja e letreiro creme"
-				/>
-				<figcaption>Reversa · sobre fundo escuro</figcaption>
-			</figure>
-		</div>
-	);
-}
 const chapters: Record<string, DocPageProps> = {
 	"/brand": {
 		category: "Marca / Chama",

@@ -1,0 +1,42 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+	.demo-caption {
+		font-size: 12px;
+	}
+	.demo-page {
+		max-width: 840px;
+		margin: 64px auto;
+		padding: 32px;
+	}
+	.demo-page > p {
+		margin-top: 16px;
+		color: var(--muted-foreground);
+	}
+	.demo-page h1 {
+		margin: 24px 0;
+	}
+	.demo-page h2 {
+		margin-top: 32px;
+	}
+	.demo-page label {
+		display: block;
+		margin: 24px 0 8px;
+	}
+	.demo-page select {
+		width: 100%;
+	}
+	.demo-apps {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 20px;
+	}
+	.demo-apps a {
+		display: block;
+		padding: 14px 20px;
+		background: #fff;
+		border: 1px solid var(--border);
+		border-radius: 10px;
+	}
+}

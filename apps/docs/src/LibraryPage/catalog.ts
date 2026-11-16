@@ -8,6 +8,87 @@ interface Entry {
 	code: string;
 }
 export const LibraryEntries: Record<string, Entry> = {
+	"/components/select": {
+		name: "Select",
+		description: "Seleção nativa com a receita preenchida da biblioteca.",
+		usage:
+			"Escolher uma opção em um conjunto curto. O componente encaminha os atributos nativos e não contém regras de negócio.",
+		variants: [
+			"Usa a apresentação filled de Input.",
+			"Valor, onChange, disabled, required e opções são fornecidos pela composição.",
+		],
+		accessibility: [
+			"Associe label por id/htmlFor.",
+			"Preserva navegação nativa por teclado e leitura das opções.",
+			"Descreva erros com aria-invalid e aria-describedby quando necessário.",
+		],
+		properties: [
+			[
+				"Atributos de select",
+				"Nativos",
+				"value, defaultValue, onChange, disabled, id e demais atributos",
+			],
+			["children", "Opções", "Elementos option ou optgroup"],
+			["className", "—", "Personalização da composição"],
+		],
+		code: '<Select id="situacao" value={value} onChange={onChange}>\n  <option value="pending">Aguardando retorno</option>\n</Select>',
+	},
+	"/components/textarea": {
+		name: "Textarea",
+		description: "Entrada nativa de texto com múltiplas linhas.",
+		usage:
+			"Registrar uma mensagem ou contexto que precisa de mais espaço. A composição define limites, validação e ajuda.",
+		variants: [
+			"Apresentação preenchida, altura inicial mínima e redimensionamento vertical.",
+			"Encaminha rows, value, onChange, disabled, readOnly e atributos de acessibilidade.",
+		],
+		accessibility: [
+			"Mantenha um rótulo visível e ajuda relacionada.",
+			"Mensagens longas continuam editáveis e roláveis.",
+			"O componente não impõe um limite de caracteres próprio.",
+		],
+		properties: [
+			[
+				"Atributos de textarea",
+				"Nativos",
+				"rows, value, defaultValue, onChange, disabled, maxLength e demais atributos",
+			],
+			["className", "—", "Personalização da composição"],
+		],
+		code: '<Textarea id="mensagem" rows={4} value={value}\n  onChange={onChange} aria-describedby="mensagem-help" />',
+	},
+	"/components/field": {
+		name: "Field",
+		description:
+			"Rótulo, controle e mensagem de ajuda ou erro em uma composição.",
+		usage:
+			"Agrupar a identificação do campo e a mensagem relacionada. O controle é fornecido como children; a validação pertence ao formulário.",
+		variants: [
+			"description mostra ajuda quando não existe erro.",
+			"error substitui a ajuda e é anunciado como alerta.",
+			"O componente não modifica automaticamente os atributos do controle filho.",
+		],
+		accessibility: [
+			"O id fornecido relaciona o label ao controle.",
+			"No filho, forneça id, aria-describedby com o sufixo -help e aria-invalid quando houver erro.",
+			"O conteúdo de erro deve explicar como recuperar o preenchimento.",
+		],
+		properties: [
+			[
+				"id / label",
+				"Obrigatórias",
+				"Identificação do controle e rótulo visível",
+			],
+			["description / error", "—", "Ajuda ou erro, com prioridade para error"],
+			[
+				"children",
+				"Obrigatória",
+				"Controle React com seus atributos acessíveis",
+			],
+		],
+		code: '<Field id="referencia" label="Referência" error={error}>\n  <Input id="referencia" aria-describedby="referencia-help"\n    aria-invalid={Boolean(error)} />\n</Field>',
+	},
+
 	"/components/brand": {
 		name: "Brand",
 		description:
@@ -26,6 +107,11 @@ export const LibraryEntries: Record<string, Entry> = {
 		],
 		properties: [
 			["variant", "legacy", "legacy | approved; apresentação opcional"],
+			[
+				"linked",
+				"true",
+				"false renderiza sem link para composições com um link externo",
+			],
 			[
 				"compact",
 				"false",

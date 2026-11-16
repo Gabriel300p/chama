@@ -1,7 +1,8 @@
+import fontCss from "@chama/assets/fonts.css?raw";
+import reference from "@chama/assets/tokens/ui-dark.json";
 import { Button } from "@chama/ui";
 import themeCss from "@chama/ui/brand-theme.css?raw";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import reference from "../../../../brand/final/tokens/ui-dark.json";
 import { getTheme, subscribeTheme } from "../theme";
 
 const labels: Record<string, string> = {
@@ -129,7 +130,10 @@ export function ThemeTokens() {
 					type="button"
 					onClick={() =>
 						saveFile(
-							themeCss.replaceAll("../../../brand/final/fonts/", "fonts/"),
+							themeCss.replace(
+								'@import "@chama/assets/fonts.css";',
+								fontCss.replaceAll("./fonts/", "fonts/"),
+							),
 							"text/css",
 							"chama-brand-theme.css",
 						)

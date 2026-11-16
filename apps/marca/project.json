@@ -31,10 +31,10 @@
         "default",
         "^default",
         "shared",
-        "{workspaceRoot}/brand/case/assets/**/*",
-        "{workspaceRoot}/brand/case/styles.css",
-        "{workspaceRoot}/brand/case/components/guide.css",
-        "{workspaceRoot}/brand/final/**/*",
+        "{workspaceRoot}/docs/brand/case/assets/**/*",
+        "{workspaceRoot}/docs/brand/case/styles.css",
+        "{workspaceRoot}/docs/brand/case/components/guide.css",
+        "{workspaceRoot}/docs/brand/final/**/*",
         "!{projectRoot}/.brand-assets/**/*"
       ]
     },

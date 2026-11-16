@@ -1,0 +1,28 @@
+{
+  "name": "chama-data",
+  "projectType": "library",
+  "sourceRoot": "packages/data/src",
+  "tags": [
+    "type:data"
+  ],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/data/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check packages/data/src"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config packages/data/vitest.config.ts"
+      }
+    }
+  }
+}

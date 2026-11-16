@@ -93,6 +93,9 @@ const Pages = [
 	...[
 		"/components",
 		"/components/brand",
+		"/components/select",
+		"/components/textarea",
+		"/components/field",
 		"/components/modal",
 		"/components/pagination",
 		"/components/metric-card",

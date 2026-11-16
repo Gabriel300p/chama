@@ -1,0 +1,12 @@
+{
+  "name": "@chama/assets",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens/ui-dark.css",
+    "./fonts.css": "./src/fonts.css",
+    "./*": "./src/*"
+  }
+}

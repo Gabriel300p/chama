@@ -10,7 +10,7 @@ function InputPage() {
 			usage="Use para referência, telefone, busca e outros dados curtos. Rótulo, descrição e validação são responsabilidades da composição; Input não consulta pedidos nem contém regras de negócio."
 			demo={<InputPlayground />}
 			variants={[
-				"Variantes: default, form, search e login; padrão default.",
+				"Variantes: default, form, search, login e filled; padrão default.",
 				"Tamanhos: sm, md, lg e login; padrão md.",
 				"Valor, placeholder, disabled, readOnly e aria-invalid usam atributos nativos encaminhados ao input.",
 				"leftIcon e rightIcon aceitam conteúdo React. O ícone direito é um botão com nome e ação próprios.",
@@ -22,7 +22,7 @@ function InputPage() {
 				"O ref é encaminhado ao input, permitindo foco pelo formulário. A demonstração usa o mesmo componente dos apps.",
 			]}
 			properties={[
-				["variant", "default", "default | form | search | login"],
+				["variant", "default", "default | form | search | login | filled"],
 				["size", "md", "sm | md | lg | login"],
 				["leftIcon / rightIcon", "—", "Conteúdo React para ícones opcionais"],
 				[

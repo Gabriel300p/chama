@@ -299,7 +299,7 @@ try {
 		await visit("/components/input");
 		const demo = page.getByTestId("input-demo");
 		const input = demo.getByRole("textbox");
-		for (const variant of ["default", "form", "search", "login"]) {
+		for (const variant of ["default", "form", "search", "login", "filled"]) {
 			await demo.getByLabel("Variante", { exact: true }).selectOption(variant);
 			for (const size of ["sm", "md", "lg", "login"]) {
 				await demo.getByLabel("Tamanho", { exact: true }).selectOption(size);
@@ -320,7 +320,7 @@ try {
 		await input.fill("001");
 		await page.screenshot({ path: `${OUTPUT}/input.png`, fullPage: true });
 		checks.push(
-			"16 real Input combinations, required example/focus, zero reference, disabled and accessibility",
+			"20 real Input combinations, required example/focus, zero reference, disabled and accessibility",
 		);
 	}
 	if (PART === "feedback-status") {
@@ -465,7 +465,7 @@ try {
 		await visit("/rules");
 		assert.equal(
 			await page.getByTestId("canonical-rules").textContent(),
-			await readFile("regras.md", "utf8"),
+			await readFile("docs/product/rules.md", "utf8"),
 		);
 		await page.setViewportSize({ width: 390, height: 844 });
 		await visit("/engineering/architecture#diagram-A03");

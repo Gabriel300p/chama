@@ -22,6 +22,13 @@ function ComponentDocPage({
 	properties: [string, string, string][];
 	related: ReactNode;
 }) {
+	const implementation = ["Input", "Button", "Modal"].includes(name)
+		? `primitives/${name}/index.tsx`
+		: ["Select", "Textarea"].includes(name)
+			? `primitives/${name}.tsx`
+			: name === "Field"
+				? "forms/Field.tsx"
+				: `composites/${name}/index.tsx`;
 	return (
 		<DocPage
 			category="Componentes / @chama/ui"
@@ -85,7 +92,7 @@ function ComponentDocPage({
 								</table>
 							</section>
 							<p>
-								<a href={`${SOURCE}packages/ui/src/${name}/index.tsx`}>
+								<a href={`${SOURCE}packages/ui/src/${implementation}`}>
 									Consultar implementação real de {name} ↗
 								</a>
 							</p>

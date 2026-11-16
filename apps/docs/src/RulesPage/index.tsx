@@ -1,4 +1,4 @@
-import rules from "../../../../regras.md?raw";
+import rules from "../../../../docs/product/rules.md?raw";
 import { DocPage } from "../DocPage";
 import { SOURCE } from "../navigation";
 
@@ -26,7 +26,10 @@ function RulesPage() {
 								>
 									Baixar regras.md
 								</a>{" "}
-								· <a href={`${SOURCE}regras.md`}>Abrir no repositório ↗</a>
+								·{" "}
+								<a href={`${SOURCE}docs/product/rules.md`}>
+									Abrir no repositório ↗
+								</a>
 							</p>
 						</>
 					),

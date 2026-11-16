@@ -188,7 +188,7 @@ try {
 		page.getByRole("link", { name: "Baixar brand kit" }).click(),
 	]);
 	const downloaded = await readFile(await download.path());
-	const canonical = await readFile("brand/final/chama-brand-kit-v2-1-1.zip");
+	const canonical = await readFile("docs/brand/final/chama-brand-kit-v2-1-1.zip");
 	assert.equal(sha(downloaded), sha(canonical));
 	report.zip = { bytes: downloaded.length, sha256: sha(downloaded) };
 	const localLinks = await page

@@ -8,7 +8,8 @@
     ],
     "shared": [
       "{workspaceRoot}/package-lock.json",
-      "{workspaceRoot}/packages/config/**/*"
+      "{workspaceRoot}/packages/config/**/*",
+      "{workspaceRoot}/packages/assets/src/**/*"
     ]
   },
   "targetDefaults": {

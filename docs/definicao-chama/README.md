@@ -30,7 +30,7 @@ Um serviço para a loja solicitar contato, o entregador retornar e a operação 
 
 ## Fontes e governança
 
-- **S01 — demanda:** [briefing WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), consultado durante o alinhamento; regras fixas RN01–RN09 em [regras.md](../../regras.md).
+- **S01 — demanda:** [briefing WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), consultado durante o alinhamento; regras fixas RN01–RN09 em [regras.md](../product/rules.md).
 - **S02 — decisões:** conversa de definição com Gabriel, consolidada em 15/11/2026. As revisões são preservadas na matriz de decisões; não são validação externa de produto.
 - **S03 — piloto:** documentos de requisitos, implementação e evidências de 12/11/2026, preservados como histórico.
 

@@ -6,14 +6,20 @@ import {
 	BrandDemo,
 	ContactDemo,
 	DashboardDemo,
+	FieldDemo,
 	HeaderDemo,
 	MetricDemo,
 	ModalDemo,
 	PaginationDemo,
+	SelectDemo,
+	TextareaDemo,
 	TransitionDemo,
 } from "./demos";
 
 const Demos = {
+	Select: SelectDemo,
+	Textarea: TextareaDemo,
+	Field: FieldDemo,
 	Brand: BrandDemo,
 	ContactDetail: ContactDemo,
 	DashboardShell: DashboardDemo,
@@ -31,7 +37,7 @@ export function LibraryPage() {
 			<DocPage
 				category="Componentes / Biblioteca"
 				title="Componentes para construir."
-				description="Os 12 componentes existentes, com exemplos reais nos dois temas. A Central usa o tema opcional da marca; os apps mantêm sua apresentação atual."
+				description="Os 15 componentes existentes, com exemplos reais nos dois temas. A Central usa o tema opcional da marca; os apps mantêm sua apresentação atual."
 				sections={[
 					{
 						id: "catalogo",

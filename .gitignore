@@ -15,8 +15,8 @@ todos.json
 # Browser QA output (reviewed evidence is committed under docs/evidence).
 test-results/
 
-# Brand work area: renders, reviews, tooling (finals live in brand/final).
-brand/.work/
+# Brand work area: renders, reviews, tooling.
+/docs/brand/.work/
 
 # Nx local task cache
 .nx/
@@ -36,7 +36,14 @@ brand/.work/
 
 # Unselected design explorations remain available locally.
 /designs/
-/brand/concepts/
-/brand/identity-v1/
-/brand/identity-v2/
-/brand/identity-v3/
+/docs/brand/concepts/
+/docs/brand/identity-v1/
+/docs/brand/identity-v2/
+/docs/brand/identity-v3/
+
+# Generated brand-kit distribution; canonical runtime assets live in packages/assets.
+/docs/brand/final/fonts/
+/docs/brand/final/tokens/
+/docs/brand/final/source/
+/docs/brand/final/logos/svg/
+/docs/brand/final/icones/

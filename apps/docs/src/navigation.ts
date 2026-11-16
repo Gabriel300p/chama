@@ -42,6 +42,9 @@ const Navigation = [
 	{ group: "Componentes", label: "Feedback", path: "/components/feedback" },
 	...[
 		["brand", "Brand"],
+		["select", "Select"],
+		["textarea", "Textarea"],
+		["field", "Field"],
 		["modal", "Modal"],
 		["pagination", "Pagination"],
 		["metric-card", "MetricCard"],

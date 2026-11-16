@@ -5,7 +5,7 @@ function InputPlayground() {
 	const id = useId();
 	const field = useRef<HTMLInputElement>(null);
 	const [variant, setVariant] = useState<
-		"default" | "form" | "search" | "login"
+		"default" | "form" | "search" | "login" | "filled"
 	>("form");
 	const [size, setSize] = useState<"sm" | "md" | "lg" | "login">("md");
 	const [disabled, setDisabled] = useState(false);
@@ -24,7 +24,7 @@ function InputPlayground() {
 							setVariant(event.target.value as typeof variant)
 						}
 					>
-						{["default", "form", "search", "login"].map((item) => (
+						{["default", "form", "search", "login", "filled"].map((item) => (
 							<option key={item}>{item}</option>
 						))}
 					</select>

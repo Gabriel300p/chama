@@ -208,6 +208,44 @@ try {
 				await page.getByRole("button", { name: "Próxima página" }).count(),
 				0,
 			);
+
+			await visit("/components/select");
+			await page.getByLabel("Situação de exemplo").selectOption("attended");
+			assert.match(
+				await page.locator(".docs-component-demo output").textContent(),
+				/conversa confirmada/,
+			);
+			await audit(`${mode}-select`);
+			await page.getByLabel("Desabilitar seleção").check();
+			assert.ok(await page.getByLabel("Situação de exemplo").isDisabled());
+			await visit("/components/textarea");
+			await page
+				.getByLabel("Contexto de exemplo")
+				.fill("Mensagem de exemplo\nCom contexto em outra linha.");
+			assert.match(
+				await page.getByLabel("Contexto de exemplo").inputValue(),
+				/outra linha/,
+			);
+			await audit(`${mode}-textarea`);
+			await page.getByLabel("Desabilitar mensagem").check();
+			assert.ok(await page.getByLabel("Contexto de exemplo").isDisabled());
+			await visit("/components/field");
+			await page
+				.getByRole("button", { name: "Validar exemplo de Field" })
+				.click();
+			await expect(page.getByLabel("Referência no Field")).toHaveAttribute(
+				"aria-invalid",
+				"true",
+			);
+			await audit(`${mode}-field-error`);
+			await page.getByLabel("Referência no Field").fill("0");
+			await page
+				.getByRole("button", { name: "Validar exemplo de Field" })
+				.click();
+			assert.match(
+				await page.locator(".docs-component-demo output").textContent(),
+				/preenchida/,
+			);
 			await visit("/components/brand");
 			await page.getByLabel("Símbolo compacto").check();
 			assert.equal(
@@ -311,7 +349,7 @@ try {
 			}
 			if (mode === "dark") {
 				const expected = JSON.parse(
-					await readFile("brand/final/tokens/ui-dark.json", "utf8"),
+					await readFile("packages/assets/src/tokens/ui-dark.json", "utf8"),
 				).roles;
 				for (const [key, value] of Object.entries(expected))
 					assert.equal(
@@ -337,7 +375,7 @@ try {
 			]);
 			assert.equal(
 				hash(await readFile(await kit.path())),
-				hash(await readFile("brand/final/chama-brand-kit-v2-1-1.zip")),
+				hash(await readFile("docs/brand/final/chama-brand-kit-v2-1-1.zip")),
 			);
 			const links = await page
 				.locator("main a[download]")

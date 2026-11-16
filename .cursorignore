@@ -1,2 +1,4 @@
-./src/scripts/*
-./src/routes/xprints/*
+node_modules/
+.nx/
+output/
+**/dist/

@@ -16,7 +16,7 @@ O build padrão do monorepo inclui `marca`. Os servidores padrão dos três apps
 
 - `src/sections/`: hero, contexto, personalidade, marca, paleta, tipografia, grafismos, aplicações, guia interativo e kit.
 - `src/components/`: cabeçalho, rodapé e `DeviceMockup`. Estado das demonstrações com React; sem iframe, HTML injetado ou custom element legado.
-- `src/styles.css`: importa composição aprovada de `brand/case`, regras do guia e tokens canônicos de `brand/final`. O Vite empacota as duas fontes locais com hash.
+- `src/styles.css`: importa composição aprovada de `brand/case`, regras do guia e tokens canônicos de `docs/brand/final`. O Vite empacota as duas fontes locais com hash.
 - `tools/brand-assets.ts`: prepara fotos WebP, composições SVG e kit a partir de `brand/`. `.brand-assets/` e `dist/` são gerados e ignorados. Não há cópia rastreada das imagens nem geração por IA durante o build.
 - `dist/`: saída estática independente, com assets, fontes e downloads. Pode ser hospedada sem acesso ao checkout ou a serviços de dados. Caminhos respeitam `base` do Vite.
 

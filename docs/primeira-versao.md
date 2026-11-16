@@ -11,7 +11,7 @@ Implementação na branch `feat/chama-v1`, a partir de `5febcb5e6d808a134fcb1ed3
 | Admin `/admin` | Indicadores calculados sobre os registros; tabela em desktop/lista no celular; status, busca e período combinados; detalhes com telefones distintos e horários do aviso e atendimento. |
 | Configurações `/configuracoes` | Nome da loja, nome/telefone do entregador e pausa/retomada de novos contatos; efeito nos próximos registros sem reescrever os anteriores; reinício com confirmação. |
 
-P01–P04 e L01–L06/L08 estão decididas na seção 5 de [regras.md](../regras.md). L07, sobre o prazo e a sessão de construção, depende de alinhamento com a pessoa recrutadora.
+P01–P04 e L01–L06/L08 estão decididas na seção 5 de [regras.md](./product/rules.md). L07, sobre o prazo e a sessão de construção, depende de alinhamento com a pessoa recrutadora.
 
 ## Arquitetura e limites
 
@@ -24,7 +24,7 @@ P01–P04 e L01–L06/L08 estão decididas na seção 5 de [regras.md](../regras
 
 ## Referência visual e qualidade
 
-A direção e as contribuições concretas de Nexus e B-Boss estão em [DESIGN.md](../DESIGN.md). Cores de suporte foram corrigidas após auditoria de contraste. Fontes são locais. Layout revisado em desktop e celular, com foco visível e respeito a movimento reduzido.
+A direção e as contribuições concretas de Nexus e B-Boss estão em [DESIGN.md](./design/README.md). Cores de suporte foram corrigidas após auditoria de contraste. Fontes são locais. Layout revisado em desktop e celular, com foco visível e respeito a movimento reduzido.
 
 A referência quebrada do preview foi resolvida com um alias exato para `public/data/xprints.json` e metadados completos no catálogo. Nenhum arquivo em `src/scripts` ou `src/routes/xprints` foi editado. Os componentes do template fora do escopo não foram submetidos a uma reformatação geral.
 

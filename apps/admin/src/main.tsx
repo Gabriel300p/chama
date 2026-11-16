@@ -11,6 +11,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { FilterSchema } from "./hooks/useFilters";
 import "@chama/ui/styles.css";
+import "./styles.css";
 const Params = new URLSearchParams(location.search);
 const scenario = Params.get("scenario");
 const allowed: DemoScenario[] = [

@@ -1,0 +1,25 @@
+{
+  "url": "https://pure-pandora.tail323ebb.ts.net:17443",
+  "sourceRevision": "9cbc20969b3c91170ab9bfbd2bff7251b8e1d95e",
+  "indexSha256": "6ad9d44eff5efe198ae4505283e8b376b86acea2d92dddfdcd35adff3408271d",
+  "assets": [
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/assets/index-8ZtzHCeJ.js",
+      "sha256": "f0ad10c8a82d6819769c189819e3f52d0491bcd32b87b321493bb955d6f01a8e"
+    },
+    {
+      "path": "/assets/index-C6cQCMxm.css",
+      "sha256": "55c94a49616a71f9ff840ff4c0db50134f6dc2951cd18894d3d2d3b2b532eb4f"
+    }
+  ],
+  "routes": [
+    "/",
+    "/contatos",
+    "/?scenario=empty"
+  ],
+  "tlsVerified": true
+}
