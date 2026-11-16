@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-16T23:28:36.877578+00:00",
+  "checkedAt": "2026-11-16T23:33:18.701863+00:00",
   "owner": "Gabriel",
   "environment": "Demonstração pública",
   "repository": "https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto",
@@ -10,8 +10,8 @@
       "id": "central",
       "label": "Central antes desta revisão",
       "url": "https://chama-portfolio.vercel.app",
-      "revision": "608f2a0c4503c2dd88a20562ce1f78eeb3a68e66",
-      "builtAt": "2026-11-16T22:54:22.382627+00:00",
+      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "builtAt": "2026-11-16T23:29:18.493Z",
       "sourceDirty": false
     },
     {
@@ -36,16 +36,16 @@
       "id": "entregador",
       "label": "Entregador",
       "url": "https://chama-entregador.vercel.app",
-      "revision": "5c6fd5854a0b151fd4afb5f3ac13306feb8b091b",
-      "builtAt": "2026-11-16T23:25:23.889Z",
+      "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
+      "builtAt": "2026-11-16T23:32:44.010Z",
       "sourceDirty": false,
       "observedPublicRelease": {
         "app": "entregador",
-        "revision": "5c6fd5854a0b151fd4afb5f3ac13306feb8b091b",
+        "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
         "sourceDirty": false,
-        "builtAt": "2026-11-16T23:25:23.889Z",
+        "builtAt": "2026-11-16T23:32:44.010Z",
         "mockBase": "three-stores-completed-history",
-        "previousPublishedRevision": "a94d95d7ae0be112bfdb726e5a7195d8266575fa",
+        "previousPublishedRevision": "5c6fd5854a0b151fd4afb5f3ac13306feb8b091b",
         "completedExamples": 60
       },
       "inventoryNote": "Revisão limpa preparada para a publicação da base com histórico atendido."
