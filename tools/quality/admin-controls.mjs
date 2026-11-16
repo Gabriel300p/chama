@@ -3,6 +3,7 @@ import { expect } from "playwright/test";
 async function chooseFilter(page, title, option, search) {
 	await page
 		.getByRole("button", { name: new RegExp(`^${title}(?:\\s|$)`) })
+		.and(page.locator("[data-slot=funnel-filter]"))
 		.click();
 	if (search)
 		await page

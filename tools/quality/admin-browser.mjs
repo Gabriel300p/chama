@@ -46,7 +46,7 @@ async function verifyAdmin({ page, origin, output }) {
 	};
 	const capture = async (name) => {
 		await page.evaluate(() => document.fonts.ready);
-		await page.screenshot({ path: `${output}/${name}.png`, fullPage: true });
+		await page.screenshot({ path: `${output}/${name}.png`, fullPage: false });
 	};
 	const check = async (name, run) => {
 		if (
@@ -241,7 +241,7 @@ async function verifyAdmin({ page, origin, output }) {
 			async () => {
 				await page.setViewportSize({ width: 1440, height: 1080 });
 				await visit("/contatos?period=all");
-				await page.getByRole("button", { name: /^Loja(?:\s|$)/ }).click();
+				await page.getByRole("button", { name: "Loja", exact: true }).click();
 				const search = page.getByPlaceholder("Buscar loja…");
 				await search.fill("Nenhuma loja aqui");
 				await expect(
@@ -449,6 +449,7 @@ if (
 	const browser = await chromium.launch({
 		executablePath: process.env.CHAMA_CHROME ?? "/usr/bin/google-chrome",
 		chromiumSandbox: true,
+		downloadsPath: process.env.CHAMA_DOWNLOADS_DIR,
 		args: process.env.CHAMA_BROWSER_HOST_RESOLVER
 			? [`--host-resolver-rules=${process.env.CHAMA_BROWSER_HOST_RESOLVER}`]
 			: [],

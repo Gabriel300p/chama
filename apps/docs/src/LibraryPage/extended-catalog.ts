@@ -76,7 +76,7 @@ export const ExtendedEntries: Record<string, Entry> = {
 	},
 	"/components/text-filter": {
 		name: "TextFilter",
-		description: "Busca textual com rótulo persistente e ação de limpeza.",
+		description: "Busca textual com nome acessível e ação de limpeza.",
 		usage:
 			"Receber uma busca em listas e tabelas. A composição aplica a consulta e decide se deve sincronizá-la com a URL.",
 		variants: [
@@ -84,7 +84,7 @@ export const ExtendedEntries: Record<string, Entry> = {
 			"Limpar aparece quando há texto e devolve foco ao campo.",
 		],
 		accessibility: [
-			"O rótulo está associado ao input por um ID próprio.",
+			"O campo recebe um nome acessível por aria-label.",
 			"Placeholder complementa o rótulo, sem substituí-lo.",
 			"A limpeza mantém o contexto de teclado.",
 		],
@@ -94,10 +94,10 @@ export const ExtendedEntries: Record<string, Entry> = {
 				"Obrigatórias",
 				"Texto controlado e callback de alteração",
 			],
-			["label", "Buscar", "Rótulo visível"],
+			["aria-label", "Obrigatória no uso", "Nome acessível da busca"],
 			["placeholder", "Buscar…", "Exemplo ou orientação curta"],
 		],
-		code: '<TextFilter label="Buscar contatos" value={search}\n  onChange={setSearch} placeholder="Referência ou mensagem" />',
+		code: '<TextFilter aria-label="Buscar contatos" value={search}\n  onChange={setSearch} placeholder="Referência ou mensagem" />',
 	},
 	"/components/select-filter": {
 		name: "SelectFilter",
