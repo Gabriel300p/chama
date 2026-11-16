@@ -1,36 +1,20 @@
-import body from "../../../../docs/architecture/loja-finalizacao.md?raw";
 import source from "../../../../docs/architecture/loja-finalizacao.md?url&no-inline";
 import benchmark from "../../../../docs/evidence/chama-loja-card-flow/final-review/benchmark.json?url&no-inline";
 import publication from "../../../../docs/evidence/chama-loja-card-flow/final-review/public-readback.json?url&no-inline";
 import verification from "../../../../docs/evidence/chama-loja-card-flow/final-review/verification.json?url&no-inline";
+import body from "../content/engineering/loja.md?raw";
 import { DocPage } from "../DocPage";
-import { DocumentContent } from "../DocumentContent";
+import { documentSections } from "../DocumentContent/sections";
 import { LojaShowcase } from "./LojaShowcase";
 
-const sections = body
-	.split(/^## /m)
-	.slice(1)
-	.map((part) => {
-		const newline = part.indexOf("\n");
-		const title = part.slice(0, newline);
-		return {
-			id: title
-				.normalize("NFD")
-				.replace(/[\u0300-\u036f]/g, "")
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, "-")
-				.replace(/-$/, ""),
-			title,
-			content: <DocumentContent markdown={part.slice(newline + 1)} />,
-		};
-	});
+const sections = documentSections(body);
 
 export function LojaEngineeringPage() {
 	return (
 		<DocPage
 			category="Engenharia / Loja"
 			title="Um pedido. O retorno mais perto."
-			description="A evolução da Loja, da experiência de pedir retorno à revisão do código. Interface, antes/depois, decisões de arquitetura e performance com evidências."
+			description="Como a Loja organiza o pedido de retorno, ajuda a conferir os dados e acompanha a conversa. Veja a experiência e as mudanças por trás dela."
 			sections={[
 				{
 					id: "demonstracao",
@@ -82,9 +66,8 @@ export function LojaEngineeringPage() {
 					content: (
 						<>
 							<p>
-								Relatórios do fechamento de 16/11/2026. As medições são
-								microbenchmarks locais; os testes cobrem os cenários registrados
-								e não substituem avaliação com pessoas.
+								Para aprofundar: a avaliação completa, os testes e as medições
+								da revisão de 16/11/2026.
 							</p>
 							<ul>
 								<li>

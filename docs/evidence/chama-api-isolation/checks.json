@@ -1,0 +1,32 @@
+{
+  "api": {
+    "tests": 25,
+    "passed": true
+  },
+  "dependencies": {
+    "projects": [
+      "chama-domain",
+      "chama-mock",
+      "chama-transport"
+    ],
+    "passed": true,
+    "note": "Nx reused six unchanged task results; new mock fixture expectations passed."
+  },
+  "boundaries": {
+    "files": 408,
+    "passed": true
+  },
+  "typecheckAndLintPassed": true,
+  "currentRelease": {
+    "revision": "3cd4283871501d60cec663f5cc582a872fdc7989",
+    "tests": 52,
+    "modules": [
+      "api",
+      "chama-domain",
+      "chama-mock",
+      "chama-transport"
+    ],
+    "typecheckAndLintPassed": true,
+    "note": "7 of 12 unchanged task results reused by Nx; changed tasks executed."
+  }
+}

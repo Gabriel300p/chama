@@ -34,7 +34,7 @@ try {
 		"Um pedido. O retorno mais perto.",
 	);
 	await expect(page).toHaveTitle("Loja: código e qualidade · Chama");
-	await expect(page.locator(".document-code")).toHaveCount(9);
+	await expect(page.locator(".document-code")).toHaveCount(2);
 	await expect(
 		page.locator('a[href="https://chama-loja.vercel.app/"]'),
 	).toHaveAttribute("target", "_blank");
@@ -65,7 +65,7 @@ try {
 		assert.deepEqual(await response.body(), await readFile(source));
 	}
 	report.checks.push(
-		"Rota direta, título, nove exemplos, índice e quatro downloads idênticos à fonte",
+		"Rota direta, título, dois exemplos, índice e quatro downloads idênticos à fonte",
 	);
 	for (const theme of ["light", "dark"]) {
 		const toggle = page.getByRole("switch", {

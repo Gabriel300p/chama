@@ -35,9 +35,9 @@ export function AuditEvidence() {
 				</figure>
 			</div>
 			<p>
-				Os cenários de falha foram controlados no navegador. A captura anterior
-				parte do app publicado antes da refatoração; a atual foi conferida na
-				Vercel. A criação de uma ilustração não comprova benefício com usuários.
+				O antes/depois mostra a recuperação de conexão: a explicação fica em um
+				só lugar e as conversas carregadas continuam disponíveis. A falha foi
+				simulada no navegador para conferir esse comportamento.
 			</p>
 			<ul>
 				<li>

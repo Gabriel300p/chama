@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-16T21:28:53.196955+00:00",
+  "checkedAt": "2026-11-16T22:52:10.760065+00:00",
   "owner": "Gabriel",
   "environment": "Demonstração pública",
   "repository": "https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto",
@@ -10,8 +10,8 @@
       "id": "central",
       "label": "Central antes desta revisão",
       "url": "https://chama-portfolio.vercel.app",
-      "revision": "a150b3702d0d8cae07c6013b06257c53ef575997",
-      "builtAt": "2026-11-16T21:23:13.676Z",
+      "revision": "1191bc1a1e5770cdcaaf245f53843bddd79f9a94",
+      "builtAt": "2026-11-16T22:50:07.431Z",
       "sourceDirty": false
     },
     {
@@ -20,7 +20,16 @@
       "url": "https://chama-loja.vercel.app",
       "revision": "900956372600f10973cab204657bd9f82f798866",
       "builtAt": "2026-11-16T20:27:24.757462+00:00",
-      "sourceDirty": false
+      "sourceDirty": false,
+      "observedPublicRelease": {
+        "app": "loja",
+        "parentRevision": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+        "sourceDirty": true,
+        "sourceDigest": "7bc83d5d660953e9e63f159d46ea2f0211c8ba2a7342f25d0a032c7f8b5eb360",
+        "builtAt": "2026-11-16T22:39:50.723583+00:00",
+        "mockBase": "three-stores-gabriel-six-contacts"
+      },
+      "inventoryNote": "A revisão acima fixa o código examinado no inventário; a publicação posterior de fonte local é registrada separadamente e foi exercitada pelo navegador nesta correção."
     },
     {
       "id": "entregador",
@@ -28,7 +37,16 @@
       "url": "https://chama-entregador.vercel.app",
       "revision": "1abc97b65331254f499d09e668d5184d2a826d52",
       "builtAt": "2026-11-16T20:17:43.319Z",
-      "sourceDirty": false
+      "sourceDirty": false,
+      "observedPublicRelease": {
+        "app": "entregador",
+        "parentRevision": "3a2185bb3cad09e2dadb0df17822aa7b8a656e57",
+        "sourceDirty": true,
+        "sourceDigest": "f22a1713d9e7a4c35d06d6f60443156149817d6eded6553c39e94b1d8d47c793",
+        "builtAt": "2026-11-16T22:39:51.129010+00:00",
+        "mockBase": "three-stores-gabriel-six-contacts"
+      },
+      "inventoryNote": "A revisão acima fixa o código examinado no inventário; a publicação posterior de fonte local é registrada separadamente e foi exercitada pelo navegador nesta correção."
     },
     {
       "id": "admin",
@@ -37,14 +55,25 @@
       "revision": "e5253f4a03e3f24ff29e7a5cb66a3681918c9d8f",
       "builtAt": "2026-11-16T20:27:24.757462+00:00",
       "sourceDirty": false,
-      "binding": "Dependências examinadas nesta revisão histórica. O frontend atual do Admin foi fechado depois, com árvore local revisada e alterações não commitadas; a versão e as evidências atuais estão em /engineering/admin e no release.json do Admin. Não equiparar esta revisão do inventário ao bundle atual."
+      "binding": "Dependências examinadas nesta revisão histórica. O frontend atual do Admin foi fechado depois, com árvore local revisada e alterações não commitadas; a versão e as evidências atuais estão em /engineering/admin e no release.json do Admin. Não equiparar esta revisão do inventário ao bundle atual.",
+      "observedPublicRelease": {
+        "app": "admin",
+        "parentRevision": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+        "sourceDirty": true,
+        "sourceDigest": "8da4c02a6087dbebf68c34639b43b099c8453050082d57e63c1eb514ba7e11e9",
+        "builtAt": "2026-11-16T22:39:50.846664+00:00",
+        "mockBase": "three-stores-gabriel-six-contacts"
+      },
+      "inventoryNote": "A revisão acima fixa o código examinado no inventário; a publicação posterior de fonte local é registrada separadamente e foi exercitada pelo navegador nesta correção."
     },
     {
       "id": "api",
       "label": "Fonte do processo público da API",
       "url": "https://chama-portfolio.vercel.app/api/health",
-      "revision": "e4ca3f2ab480bebb2d2620d554fd0b3d2ec350b2",
-      "binding": "Unit ativa em chama-courier-push; árvore limpa; código conferido com o release do Entregador. /health não fornece revisão de código."
+      "revision": "3cd4283871501d60cec663f5cc582a872fdc7989",
+      "binding": "Unit pública chama-portfolio-api.service, usuário chama-api, artefato CommonJS somente leitura em /opt/chama-api; release e SHA-256 conferidos. /health não fornece revisão de código.",
+      "runtimeSha256": "0ae4db34e682418bf8a8880ffd2232eb49a18f2c33f5baed9ab0cb82cf6c4a71",
+      "initialIsolationRevision": "811b35b425fb16e1fd35b48234d80199ecb2817f"
     }
   ],
   "runtime": {

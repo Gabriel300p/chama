@@ -1,0 +1,45 @@
+{
+  "publishedAt": "2026-11-16T22:42:28.963797+00:00",
+  "origin": "https://chama-portfolio.vercel.app/engineering/loja",
+  "private": "https://pure-pandora.tail323ebb.ts.net:14443/engineering/loja",
+  "sourceRevision": "493a4f68e94af85fdb83c454fb09a13f31f08701",
+  "sourceDirty": false,
+  "previousCentralRevision": "f1cf3245da308719fc0cd6e1c034b8ce624c8161",
+  "deployment": {
+    "id": "dpl_2j4mEYgGroPVbbCq2U89RbfU3vmp",
+    "url": "https://chama-portfolio-q9brdnlth-gabriel300ps-projects.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "retained": {
+    "loja": {
+      "files": 12,
+      "identical": true
+    },
+    "entregador": {
+      "files": 21,
+      "identical": true
+    },
+    "admin": {
+      "files": 22,
+      "identical": true
+    },
+    "marca": {
+      "files": 180,
+      "identical": true
+    },
+    "kit": {
+      "files": 151,
+      "identical": true
+    }
+  },
+  "localChecks": 9,
+  "localAxeAudits": 6,
+  "publicChecks": 9,
+  "publicAxeAudits": 6,
+  "publicAnonymousReadbackFiles": 20,
+  "privateHtmlMatches": true,
+  "newDependencies": 0,
+  "newPermanentServices": 0,
+  "backendRestarted": false
+}

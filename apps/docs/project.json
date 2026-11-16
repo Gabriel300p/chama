@@ -57,7 +57,8 @@
 				"{workspaceRoot}/docs/evidence/admin-finalization/**/*",
 				"{workspaceRoot}/docs/architecture/loja-finalizacao.md",
 				"{workspaceRoot}/docs/evidence/chama-loja-card-flow/final-review/**/*",
-				"{workspaceRoot}/docs/evidence/chama-loja-central/*.png"
+				"{workspaceRoot}/docs/evidence/chama-loja-central/*.png",
+				"{workspaceRoot}/docs/evidence/chama-engineering-showcases/*.png"
 			]
 		},
 		"typecheck": {
