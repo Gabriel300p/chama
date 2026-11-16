@@ -1,0 +1,81 @@
+import {
+	createRootRoute,
+	createRoute,
+	createRouter,
+	lazyRouteComponent,
+	redirect,
+} from "@tanstack/react-router";
+import { ContactsPage } from "../features/contacts";
+import { AdminLayout } from "./layout/AdminLayout";
+import { AdminDemoPage } from "./pages/AdminDemoPage";
+import { AdminSearchSchema } from "./search";
+
+const rootRoute = createRootRoute({
+	component: AdminLayout,
+	validateSearch: (search: Record<string, unknown>) => ({
+		...search,
+		...AdminSearchSchema.parse(search),
+	}),
+});
+const indexRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/",
+	component: lazyRouteComponent(
+		() => import("../features/dashboard"),
+		"DashboardPage",
+	),
+	beforeLoad: ({ search }) => {
+		if (search.view === "contacts" || search.view === "activity")
+			throw redirect({
+				to: search.view === "contacts" ? "/contatos" : "/atividade",
+				search: { ...search, view: undefined },
+				replace: true,
+			});
+	},
+});
+const contactsRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/contatos",
+	component: ContactsPage,
+});
+const activityRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/atividade",
+	component: lazyRouteComponent(
+		() => import("../features/dashboard"),
+		"ActivityPage",
+	),
+});
+const settingsRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/configuracoes",
+	component: lazyRouteComponent(
+		() => import("../features/settings"),
+		"SettingsPage",
+	),
+});
+const demoRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/__demo",
+	component: AdminDemoPage,
+});
+const router = createRouter({
+	routeTree: rootRoute.addChildren([
+		indexRoute,
+		contactsRoute,
+		activityRoute,
+		settingsRoute,
+		demoRoute,
+	]),
+	scrollRestoration: true,
+	scrollToTopSelectors: ["#admin-scroll"],
+	defaultNotFoundComponent: () => (
+		<div className="rounded-2xl bg-card p-8">
+			<h1 className="font-display">Página não encontrada</h1>
+			<a className="mt-4 inline-flex min-h-12 items-center underline" href="/">
+				Voltar à visão geral
+			</a>
+		</div>
+	),
+});
+export { router };

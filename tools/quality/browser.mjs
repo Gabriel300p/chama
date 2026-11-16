@@ -3,6 +3,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
+import { verifyAdmin } from "./admin-browser.mjs";
+import { verifyAdminSettings } from "./admin-settings-browser.mjs";
 import { verifyRequester } from "./requester-browser.mjs";
 
 const OUTPUT = "output/playwright/chama-ui-review/after";
@@ -233,111 +235,27 @@ try {
 			fullPage: true,
 		});
 	});
-	await check(
-		"Admin: painel, períodos reais, paginação e métricas do conjunto completo",
-		async () => {
-			await page.setViewportSize({ width: 1440, height: 1000 });
-			await visit("admin");
-			await expect(
-				page.getByRole("heading", { name: "Visão geral", exact: true }),
-			).toBeVisible();
-			await expect(page.locator(".contacts-panel")).toHaveCount(0);
-			const total = async () =>
-				Number(
-					await page
-						.locator(".metrics article")
-						.first()
-						.locator("p")
-						.nth(1)
-						.innerText(),
-				);
-			const today = await total();
-			await page.getByRole("button", { name: "7 dias", exact: true }).click();
-			const week = await total();
-			assert(week > today);
-			await page.getByRole("button", { name: "30 dias", exact: true }).click();
-			const month = await total();
-			assert(month > week);
-			await page.getByText("Ver valores", { exact: true }).click();
-			const values = await page
-				.locator(".chart-values tbody tr td:last-child")
-				.allTextContents();
-			assert.equal(
-				values.reduce((sum, n) => sum + Number(n), 0),
-				month,
+	for (const [verify, folder] of [
+		[verifyAdmin, "admin"],
+		[verifyAdminSettings, "admin-settings"],
+	]) {
+		const adminContext = await browser.newContext({
+			locale: "pt-BR",
+			reducedMotion: "reduce",
+		});
+		try {
+			results.push(
+				...(await verify({
+					page: await adminContext.newPage(),
+					origin: Origins.admin,
+					output: `${OUTPUT}/${folder}`,
+				})),
 			);
-			await page.getByText("Ver valores", { exact: true }).click();
-			await page.screenshot({
-				path: `${OUTPUT}/admin-30dias.png`,
-				fullPage: true,
-			});
-			await page.getByRole("link", { name: "Contatos", exact: true }).click();
-			await expect(page.locator("tbody tr")).toHaveCount(10);
-			assert.equal(await total(), month);
-			await page.getByRole("button", { name: "Próxima página" }).click();
-			await expect(page).toHaveURL(/page=2/);
-			assert.equal(await total(), month);
-			await page.reload();
-			await expect(page.locator("tbody tr")).toHaveCount(10);
-			assert.equal(await total(), month);
-			await audit("admin-contatos");
-			await page.screenshot({
-				path: `${OUTPUT}/admin-contatos.png`,
-				fullPage: true,
-			});
-			await visit("admin", "?view=activity&period=7d");
-			await expect(page).toHaveURL(/\/atividade/);
-			await expect(page.locator(".activity-panel")).toBeVisible();
-		},
-	);
-	await check(
-		"Admin: filtros combinados, URL e detalhe de operação",
-		async () => {
-			await page.setViewportSize({ width: 1440, height: 1000 });
-			await visit("admin", "contatos?period=30d");
-			await expect(page.locator("tbody tr")).toHaveCount(10);
-			await page
-				.getByRole("combobox", { name: "Status", exact: true })
-				.selectOption("pending");
-			await page
-				.getByRole("combobox", { name: "Loja", exact: true })
-				.selectOption("esquina");
-			await page
-				.getByRole("combobox", { name: "Entregador", exact: true })
-				.selectOption("rafael");
-			await page
-				.getByRole("textbox", { name: "Buscar referência" })
-				.fill("1042");
-			await expect(page.locator("tbody tr")).toHaveCount(1);
-			await page.reload();
-			await expect(page.locator("tbody tr")).toHaveCount(1);
-			await expect(
-				page.getByRole("textbox", { name: "Buscar referência" }),
-			).toHaveValue("1042");
-			await page
-				.getByRole("button", { name: "Ver pedido 1042", exact: true })
-				.click();
-			await expect(
-				page.getByText("Telefone interno do entregador"),
-			).toBeVisible();
-			await audit("admin-detalhe");
-			await page.getByRole("button", { name: "Fechar", exact: true }).click();
-			await expect(
-				page.getByRole("button", { name: "Ver pedido 1042", exact: true }),
-			).toBeFocused();
-			await page
-				.getByRole("combobox", { name: "Entregador", exact: true })
-				.selectOption("luana");
-			await expect(
-				page.getByText("Nenhum contato corresponde aos filtros"),
-			).toBeVisible();
-			await page.getByRole("button", { name: "Limpar", exact: true }).click();
-			await expect(page.locator("tbody tr")).toHaveCount(10);
-			await page.getByRole("button", { name: "Recolher navegação" }).click();
-			await page.getByRole("link", { name: "Atividade", exact: true }).click();
-			await expect(page.locator(".activity-panel")).toBeVisible();
-		},
-	);
+		} finally {
+			await adminContext.close();
+		}
+	}
+
 	await check(
 		"Estados vazios, opção de tentar novamente e dupla independente",
 		async () => {

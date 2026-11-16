@@ -1,0 +1,174 @@
+{
+  "scope": "Admin Chama — consulta sobre mock por app; sem sincronização ou envio real",
+  "base_revision": "18a420b566aaf88aaa2552c0e3e05cb48bd95983",
+  "browser": "Chrome com chromiumSandbox=true, executado como nobody pelo launcher existente do host",
+  "checks": [
+    {
+      "group": "queries",
+      "at": "2026-11-16T04:00:41.203Z",
+      "origin": "http://localhost:4322",
+      "results": [
+        {
+          "name": "Dashboard: períodos, gráfico, brand e pendências independentes do período",
+          "passed": true
+        },
+        {
+          "name": "Tabela: paginação, tamanho, ordenação, reload e histórico do navegador",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "failures": []
+    },
+    {
+      "group": "responsive",
+      "at": "2026-11-16T04:00:58.505Z",
+      "origin": "http://localhost:4322",
+      "results": [
+        {
+          "name": "Filtros combinados e diálogo: dados, foco, scroll e consulta preservados",
+          "passed": true
+        },
+        {
+          "name": "Responsivo: shell, navegação móvel, cards e mensagem longa",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "failures": []
+    },
+    {
+      "group": "production",
+      "at": "2026-11-16T04:02:36.554Z",
+      "origin": "http://127.0.0.1:4425",
+      "results": [
+        {
+          "name": "Vazio, carregamento, nova tentativa e links anteriores",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "failures": []
+    }
+  ],
+  "accessibility": [
+    {
+      "group": "queries",
+      "name": "axe-dashboard-desktop",
+      "violations": 0
+    },
+    {
+      "group": "queries",
+      "name": "axe-table-desktop",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-dashboard-1024",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-dashboard-320",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-dashboard-390",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-detail-long-mobile",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-detail",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-navigation-320",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-navigation-390",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-table-1024",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-table-320",
+      "violations": 0
+    },
+    {
+      "group": "responsive",
+      "name": "axe-table-390",
+      "violations": 0
+    },
+    {
+      "group": "production",
+      "name": "axe-activity",
+      "violations": 0
+    },
+    {
+      "group": "production",
+      "name": "axe-empty-dashboard",
+      "violations": 0
+    },
+    {
+      "group": "production",
+      "name": "axe-empty-table",
+      "violations": 0
+    },
+    {
+      "group": "production",
+      "name": "axe-error",
+      "violations": 0
+    },
+    {
+      "group": "production",
+      "name": "axe-loading",
+      "violations": 0
+    }
+  ],
+  "production_inspection": {
+    "at": "2026-11-16T04:03:59.596Z",
+    "origin": "http://127.0.0.1:4425",
+    "errors": [],
+    "search": {
+      "padding": "44px",
+      "family": "\"Manrope Variable\", Manrope, system-ui, sans-serif"
+    },
+    "focusTrap": true,
+    "initialScripts": [
+      "http://127.0.0.1:4425/assets/index-Bt7Dcxi8.js"
+    ],
+    "scripts": [
+      "http://127.0.0.1:4425/assets/index-Bt7Dcxi8.js",
+      "http://127.0.0.1:4425/assets/dashboard-QxP9VTD3.js",
+      "http://127.0.0.1:4425/assets/index-Bt7Dcxi8.js",
+      "http://127.0.0.1:4425/assets/dashboard-QxP9VTD3.js",
+      "http://127.0.0.1:4425/assets/index-Bt7Dcxi8.js"
+    ],
+    "chartDeferredOnTable": true,
+    "brandLogo": "/assets/chama-horizontal-reverso-mj5TEslh.svg"
+  },
+  "unit_tests": {
+    "admin": 10,
+    "domain": 6,
+    "data": 2,
+    "demo": 6
+  },
+  "validation": [
+    "typecheck/lint/test/build admin e chama-ui",
+    "typecheck/lint/build loja, entregador e docs; testes disponíveis da loja",
+    "check:boundaries: 203 arquivos sem violações"
+  ]
+}
