@@ -1,0 +1,1025 @@
+{
+	"schemaVersion": 1,
+	"sheets": [
+		{
+			"id": "F01.1",
+			"title": "Solicitar contato: percurso principal",
+			"description": "F01 · a loja envia uma solicitação curta e acompanha somente um registro confirmado.",
+			"entry": "ENTRADA  /  Loja selecionada · entregador vinculado pelo cenário · referência livre",
+			"source": "docs/entrega-chama/diagramas-v04/originais/f01-1-percurso-principal.drawio",
+			"sha256": "807f48fe1740d3f1dcadb344e7f02521da7cc50b1ebf9f99ef442ae5e736b7f0",
+			"bounds": {
+				"x": 40,
+				"y": 274,
+				"width": 1680,
+				"height": 532.0
+			},
+			"lanes": [
+				{
+					"id": "loja",
+					"label": "LOJA",
+					"description": "Pessoa solicitante",
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 230.0,
+					"headerWidth": 160.0
+				},
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Experiência + mock",
+					"x": 56.0,
+					"y": 520.0,
+					"width": 1648.0,
+					"height": 270.0,
+					"headerWidth": 160.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "f-start",
+					"lane": "loja",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Precisa de retorno",
+					"labelBox": {
+						"x": 159.0,
+						"y": 419.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"x": 234.0,
+					"y": 372.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "f-open",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Abrir solicitação",
+					"labelBox": null,
+					"x": 310.0,
+					"y": 348.0,
+					"width": 210.0,
+					"height": 84.0
+				},
+				{
+					"id": "f-fill",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "input",
+					"end": false,
+					"label": "Preencher e conferir\nos dados de retorno",
+					"labelBox": null,
+					"x": 600.0,
+					"y": 348.0,
+					"width": 240.0,
+					"height": 84.0
+				},
+				{
+					"id": "f-validate",
+					"lane": "sistema",
+					"kind": "subprocess",
+					"tone": "system",
+					"end": false,
+					"label": "Validar dados e\nrevisar repetição",
+					"labelBox": null,
+					"x": 910.0,
+					"y": 578.0,
+					"width": 230.0,
+					"height": 98.0
+				},
+				{
+					"id": "f-send",
+					"lane": "sistema",
+					"kind": "subprocess",
+					"tone": "system",
+					"end": false,
+					"label": "Enviar e confirmar\no registro",
+					"labelBox": null,
+					"x": 1220.0,
+					"y": 578.0,
+					"width": 230.0,
+					"height": 98.0
+				},
+				{
+					"id": "f-watch",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Acompanhar\no contato pendente",
+					"labelBox": null,
+					"x": 1220.0,
+					"y": 348.0,
+					"width": 230.0,
+					"height": 84.0
+				},
+				{
+					"id": "f-end",
+					"lane": "loja",
+					"kind": "event",
+					"tone": "success",
+					"end": true,
+					"label": "Solicitação criada",
+					"labelBox": {
+						"x": 1477.0,
+						"y": 419.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"x": 1552.0,
+					"y": 372.0,
+					"width": 36.0,
+					"height": 36.0
+				}
+			],
+			"edges": [
+				{
+					"id": "f-e01",
+					"source": "f-start",
+					"target": "f-open",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "f-e02",
+					"source": "f-open",
+					"target": "f-fill",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "f-e03",
+					"source": "f-fill",
+					"target": "f-validate",
+					"label": "Solicitar envio",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": [
+						{
+							"x": 870.0,
+							"y": 390.0
+						},
+						{
+							"x": 870.0,
+							"y": 627.0
+						}
+					]
+				},
+				{
+					"id": "f-e04",
+					"source": "f-validate",
+					"target": "f-send",
+					"label": "Liberado",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "f-e05",
+					"source": "f-send",
+					"target": "f-watch",
+					"label": "Criação confirmada",
+					"exit": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"points": []
+				},
+				{
+					"id": "f-e06",
+					"source": "f-watch",
+					"target": "f-end",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				}
+			],
+			"annotations": [
+				{
+					"id": "f-fields-kicker",
+					"title": "O QUE A LOJA INFORMA",
+					"body": "Referência e mensagem; telefone de retorno editável. Nome é opcional. Não escolhe entregador."
+				},
+				{
+					"id": "f-success-kicker",
+					"title": "DEPOIS DA CRIAÇÃO",
+					"body": "Oferecer salvar o contato habitual quando cabível. “Agora não” e falha ao salvar não desfazem o pedido. F06."
+				},
+				{
+					"id": "f-recovery-kicker",
+					"title": "ALTERNATIVAS DETALHADAS NAS PRÓXIMAS PÁGINAS",
+					"body": "Pausa, correção de campos e consulta de repetidos preservam o rascunho. Falha ou resposta incerta nunca exibem sucesso antecipado."
+				}
+			],
+			"references": [
+				{
+					"id": "f-ref02",
+					"label": "F01.2  /  VALIDAÇÃO E DUPLICIDADE",
+					"x": 906.0,
+					"y": 704.0,
+					"width": 266.0,
+					"height": 34.0
+				},
+				{
+					"id": "f-ref03",
+					"label": "F01.3  /  RESULTADO E RECUPERAÇÃO",
+					"x": 1206.0,
+					"y": 704.0,
+					"width": 270.0,
+					"height": 34.0
+				}
+			]
+		},
+		{
+			"id": "F01.2",
+			"title": "Validar dados e decidir sobre repetição",
+			"description": "F01 · impedir erros sem perder o rascunho; permitir reenvio somente por escolha consciente.",
+			"entry": "ENTRADA  /  A loja solicitou o envio no formulário · nenhum novo contato foi criado nesta página",
+			"source": "docs/entrega-chama/diagramas-v04/originais/f01-2-validacao-duplicidade.drawio",
+			"sha256": "e496c970d1293dec99c3a55f93c5d3050d12314eb5226941ed8b58c777a73281",
+			"bounds": {
+				"x": 40,
+				"y": 274,
+				"width": 1680,
+				"height": 708.0
+			},
+			"lanes": [
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Checagens no envio",
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 240.0,
+					"headerWidth": 160.0
+				},
+				{
+					"id": "loja",
+					"label": "LOJA",
+					"description": "Escolha e correção",
+					"x": 56.0,
+					"y": 530.0,
+					"width": 1648.0,
+					"height": 436.0,
+					"headerWidth": 160.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "d-start",
+					"lane": "sistema",
+					"kind": "event",
+					"tone": "neutral",
+					"end": false,
+					"label": "Envio solicitado",
+					"labelBox": {
+						"x": 159.0,
+						"y": 439.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"x": 234.0,
+					"y": 392.0,
+					"width": 36.0,
+					"height": 36.0
+				},
+				{
+					"id": "d-available",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Loja\ndisponível?",
+					"labelBox": null,
+					"x": 340.0,
+					"y": 348.0,
+					"width": 158.0,
+					"height": 124.0
+				},
+				{
+					"id": "d-valid",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Dados\nválidos?",
+					"labelBox": null,
+					"x": 650.0,
+					"y": 348.0,
+					"width": 158.0,
+					"height": 124.0
+				},
+				{
+					"id": "d-duplicate",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Já existe\npendente?",
+					"labelBox": null,
+					"x": 960.0,
+					"y": 348.0,
+					"width": 158.0,
+					"height": 124.0
+				},
+				{
+					"id": "d-send",
+					"lane": "sistema",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F01.3\nSeguir para envio",
+					"labelBox": null,
+					"x": 1430.0,
+					"y": 377.0,
+					"width": 214.0,
+					"height": 66.0
+				},
+				{
+					"id": "d-paused",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "decision",
+					"end": false,
+					"label": "Informar pausa e\npreservar rascunho",
+					"labelBox": null,
+					"x": 309.0,
+					"y": 584.0,
+					"width": 220.0,
+					"height": 84.0
+				},
+				{
+					"id": "d-wait",
+					"lane": "loja",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Aguardar retomada\nNovos envios bloqueados",
+					"labelBox": null,
+					"x": 294.0,
+					"y": 778.0,
+					"width": 250.0,
+					"height": 82.0
+				},
+				{
+					"id": "d-correct",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Indicar campos inválidos\ne preservar os demais",
+					"labelBox": null,
+					"x": 619.0,
+					"y": 584.0,
+					"width": 220.0,
+					"height": 84.0
+				},
+				{
+					"id": "d-back",
+					"lane": "loja",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F01.1\nVoltar ao formulário",
+					"labelBox": null,
+					"x": 619.0,
+					"y": 778.0,
+					"width": 220.0,
+					"height": 82.0
+				},
+				{
+					"id": "d-choice",
+					"lane": "loja",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Como\ncontinuar?",
+					"labelBox": null,
+					"x": 960.0,
+					"y": 564.0,
+					"width": 158.0,
+					"height": 124.0
+				},
+				{
+					"id": "d-consult",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "neutral",
+					"end": false,
+					"label": "Consultar o contato\nexistente",
+					"labelBox": null,
+					"x": 929.0,
+					"y": 778.0,
+					"width": 220.0,
+					"height": 84.0
+				},
+				{
+					"id": "d-no-new",
+					"lane": "loja",
+					"kind": "event",
+					"tone": "success",
+					"end": true,
+					"label": "Sem criar novo contato\nRascunho preservado",
+					"labelBox": {
+						"x": 1197.0,
+						"y": 849.0,
+						"width": 186.0,
+						"height": 44.0
+					},
+					"x": 1272.0,
+					"y": 802.0,
+					"width": 36.0,
+					"height": 36.0
+				}
+			],
+			"edges": [
+				{
+					"id": "d-e01",
+					"source": "d-start",
+					"target": "d-available",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "d-e02",
+					"source": "d-available",
+					"target": "d-valid",
+					"label": "Sim",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "d-e03",
+					"source": "d-available",
+					"target": "d-paused",
+					"label": "Não",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "d-e04",
+					"source": "d-paused",
+					"target": "d-wait",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "d-e05",
+					"source": "d-valid",
+					"target": "d-duplicate",
+					"label": "Sim",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "d-e06",
+					"source": "d-valid",
+					"target": "d-correct",
+					"label": "Não",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "d-e07",
+					"source": "d-correct",
+					"target": "d-back",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "d-e08",
+					"source": "d-duplicate",
+					"target": "d-send",
+					"label": "Não",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "d-e09",
+					"source": "d-duplicate",
+					"target": "d-choice",
+					"label": "Sim",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "d-e10",
+					"source": "d-choice",
+					"target": "d-consult",
+					"label": "Consultar",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "d-e11",
+					"source": "d-choice",
+					"target": "d-send",
+					"label": "Enviar novamente",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"points": [
+						{
+							"x": 1537.0,
+							"y": 626.0
+						}
+					]
+				},
+				{
+					"id": "d-e12",
+					"source": "d-consult",
+					"target": "d-no-new",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				}
+			],
+			"annotations": [
+				{
+					"id": "d-rules-kicker",
+					"title": "CAMPOS",
+					"body": "Referência 1–40 · mensagem 5–500 · nome opcional até 60. Telefone: DDD + número, 10–11 dígitos. Primeiro inválido recebe foco."
+				},
+				{
+					"id": "d-compare-kicker",
+					"title": "COMPARAÇÃO DE REPETIÇÃO",
+					"body": "Mesma loja + referência literal, sem espaços nas pontas. Preservar caixa e zeros: “001” ≠ “1”; “ABC” ≠ “abc”; “0” é válido."
+				}
+			],
+			"references": []
+		},
+		{
+			"id": "F01.3",
+			"title": "Confirmar o envio ou recuperar a tentativa",
+			"description": "F01 · sucesso exige registro confirmado; uma resposta incerta não autoriza criar outra solicitação.",
+			"entry": "ENTRADA  /  Dados válidos · revisão de repetição concluída · revalidar disponibilidade ao efetivar o envio",
+			"source": "docs/entrega-chama/diagramas-v04/originais/f01-3-resultado-recuperacao.drawio",
+			"sha256": "016e5a8d327737bbafb0aa5064b5b743db33dc315ae337bfe06db3de39ed318c",
+			"bounds": {
+				"x": 40,
+				"y": 274,
+				"width": 1680,
+				"height": 708.0
+			},
+			"lanes": [
+				{
+					"id": "sistema",
+					"label": "SISTEMA",
+					"description": "Experiência + mock",
+					"x": 56.0,
+					"y": 290.0,
+					"width": 1648.0,
+					"height": 256.0,
+					"headerWidth": 160.0
+				},
+				{
+					"id": "loja",
+					"label": "LOJA",
+					"description": "Resultado e continuidade",
+					"x": 56.0,
+					"y": 546.0,
+					"width": 1648.0,
+					"height": 420.0,
+					"headerWidth": 160.0
+				}
+			],
+			"nodes": [
+				{
+					"id": "r-from",
+					"lane": "sistema",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F01.2\nEnvio liberado",
+					"labelBox": null,
+					"x": 245.0,
+					"y": 368.0,
+					"width": 190.0,
+					"height": 76.0
+				},
+				{
+					"id": "r-process",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "system",
+					"end": false,
+					"label": "Revalidar loja e\nprocessar o envio",
+					"labelBox": null,
+					"x": 510.0,
+					"y": 364.0,
+					"width": 240.0,
+					"height": 84.0
+				},
+				{
+					"id": "r-result",
+					"lane": "sistema",
+					"kind": "decision",
+					"tone": "decision",
+					"end": false,
+					"label": "Qual foi\no resultado?",
+					"labelBox": null,
+					"x": 870.0,
+					"y": 344.0,
+					"width": 180.0,
+					"height": 124.0
+				},
+				{
+					"id": "r-created",
+					"lane": "sistema",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Disponibilizar\ncontato pendente",
+					"labelBox": null,
+					"x": 1300.0,
+					"y": 364.0,
+					"width": 280.0,
+					"height": 84.0
+				},
+				{
+					"id": "r-known-failure",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "decision",
+					"end": false,
+					"label": "Informar falha ou pausa\ne preservar rascunho",
+					"labelBox": null,
+					"x": 560.0,
+					"y": 624.0,
+					"width": 260.0,
+					"height": 84.0
+				},
+				{
+					"id": "r-uncertain",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "decision",
+					"end": false,
+					"label": "Informar resultado incerto\ne preservar rascunho",
+					"labelBox": null,
+					"x": 910.0,
+					"y": 624.0,
+					"width": 270.0,
+					"height": 84.0
+				},
+				{
+					"id": "r-watch",
+					"lane": "loja",
+					"kind": "action",
+					"tone": "success",
+					"end": false,
+					"label": "Mostrar acompanhamento\ne oferecer salvar contato",
+					"labelBox": null,
+					"x": 1300.0,
+					"y": 624.0,
+					"width": 280.0,
+					"height": 84.0
+				},
+				{
+					"id": "r-retry",
+					"lane": "loja",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "Nova tentativa\ndo mesmo envio",
+					"labelBox": null,
+					"x": 754.0,
+					"y": 824.0,
+					"width": 270.0,
+					"height": 82.0
+				},
+				{
+					"id": "r-complete",
+					"lane": "loja",
+					"kind": "continuation",
+					"tone": "system",
+					"end": false,
+					"label": "F01.1\nSolicitação criada",
+					"labelBox": null,
+					"x": 1320.0,
+					"y": 824.0,
+					"width": 240.0,
+					"height": 82.0
+				}
+			],
+			"edges": [
+				{
+					"id": "r-e01",
+					"source": "r-from",
+					"target": "r-process",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "r-e02",
+					"source": "r-process",
+					"target": "r-result",
+					"label": "",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "r-e03",
+					"source": "r-result",
+					"target": "r-created",
+					"label": "Criação confirmada",
+					"exit": {
+						"x": 1.0,
+						"y": 0.5
+					},
+					"entry": {
+						"x": 0.0,
+						"y": 0.5
+					},
+					"points": []
+				},
+				{
+					"id": "r-e04",
+					"source": "r-result",
+					"target": "r-known-failure",
+					"label": "Falha conhecida / loja pausada",
+					"exit": {
+						"x": 0.25,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 915.0,
+							"y": 580.0
+						},
+						{
+							"x": 690.0,
+							"y": 580.0
+						}
+					]
+				},
+				{
+					"id": "r-e05",
+					"source": "r-result",
+					"target": "r-uncertain",
+					"label": "Sem resposta conclusiva",
+					"exit": {
+						"x": 0.75,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 1005.0,
+							"y": 578.0
+						},
+						{
+							"x": 1045.0,
+							"y": 578.0
+						}
+					]
+				},
+				{
+					"id": "r-e06",
+					"source": "r-created",
+					"target": "r-watch",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "r-e07",
+					"source": "r-watch",
+					"target": "r-complete",
+					"label": "",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.5,
+						"y": 0.0
+					},
+					"points": []
+				},
+				{
+					"id": "r-e08",
+					"source": "r-known-failure",
+					"target": "r-retry",
+					"label": "Quando disponível",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.25,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 690.0,
+							"y": 770.0
+						},
+						{
+							"x": 821.5,
+							"y": 770.0
+						}
+					]
+				},
+				{
+					"id": "r-e09",
+					"source": "r-uncertain",
+					"target": "r-retry",
+					"label": "Tentar novamente",
+					"exit": {
+						"x": 0.5,
+						"y": 1.0
+					},
+					"entry": {
+						"x": 0.75,
+						"y": 0.0
+					},
+					"points": [
+						{
+							"x": 1045.0,
+							"y": 770.0
+						},
+						{
+							"x": 956.5,
+							"y": 770.0
+						}
+					]
+				}
+			],
+			"annotations": [
+				{
+					"id": "r-idempotency-kicker",
+					"title": "CONTRATO PARA A ENGENHARIA",
+					"body": "A nova tentativa retorna ao processamento desta página. Reconhecer o mesmo envio para impedir duplicação; reenvio consciente é outra solicitação."
+				},
+				{
+					"id": "r-limits-kicker",
+					"title": "SEM SUCESSO ANTECIPADO",
+					"body": "Bloquear clique repetido durante o envio. Salvar preferência é independente da criação. Loja pausada precisa estar disponível antes de tentar de novo."
+				}
+			],
+			"references": []
+		}
+	]
+}

@@ -152,6 +152,7 @@ As decisões posteriores registradas no Notion são incorporadas sem alterar RN0
 | D34 | Padrão do Marco 01 aprovado e continuidade autorizada. | A expansão de fluxos, estados, jornadas, arquitetura e matrizes foi entregue para revisão; não equivale a requisitos aprovados ou implementação concluída. |
 | D35 | Consolidação e apresentação final foram adiadas naquele marco. | Esta migração não cria deck final nem retoma funcionalidades dos apps por consequência editorial. |
 | D36 | Gabriel escolheu central de produto no portal, com case na entrada, essencial conectado e manutenção futura no repositório. | O Notion é preservado como fonte histórica; sem sincronização automática. Carbon orienta árvore lateral e hierarquia. Diagramas web exploráveis mostram caminho principal e exceções sob demanda. |
+| D37 | F01 web com três diagramas completos e conectados, preservando a estrutura dos originais draw.io e explicações junto às decisões. | Primeiro fluxo exemplar para revisão antes de expandir os demais. Preparar a documentação enquanto os apps são construídos, sem novos selos de construção nem aprofundamento editorial nesta rodada. Não altera regras de negócio. |
 
 Regras de negócio continuam canônicas neste arquivo. A página de decisões do portal extrai seus trechos daqui. O conteúdo editorial fica versionado com o app docs; fontes e revisões são identificadas. A interpretação atual distingue piloto histórico, especificação de evolução e implementação Nx.
 

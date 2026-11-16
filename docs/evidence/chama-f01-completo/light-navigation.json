@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "part": "navigation",
+  "theme": "light",
+  "checkedAt": "2026-11-16T00:54:22.032Z",
+  "checks": [
+    "Canonical rules/decisions, invariants, mobile tree navigation, history, focus, real Button and reading order"
+  ],
+  "audits": [
+    {
+      "name": "F01-mobile-expanded",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

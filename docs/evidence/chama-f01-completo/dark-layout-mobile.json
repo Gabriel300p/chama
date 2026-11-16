@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "part": "layout-mobile",
+  "theme": "dark",
+  "checkedAt": "2026-11-16T00:53:19.368Z",
+  "checks": [
+    "All 12 routes, direct loads, layout and Axe at 390px"
+  ],
+  "audits": [
+    {
+      "name": "/-390",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-390",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-390",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-390",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-390",
+      "violations": []
+    },
+    {
+      "name": "/rules-390",
+      "violations": []
+    },
+    {
+      "name": "/brand-390",
+      "violations": []
+    },
+    {
+      "name": "/foundations-390",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-390",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
