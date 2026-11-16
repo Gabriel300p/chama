@@ -81,7 +81,7 @@ function Shell() {
 			<div className="docs-layout">
 				<nav
 					id="docs-navigation"
-					className="docs-nav"
+					className="docs-nav min-[761px]:flex min-[761px]:flex-col"
 					aria-label="Documentação"
 					data-open={expanded}
 					onKeyDown={(event) => {
@@ -98,8 +98,7 @@ function Shell() {
 						home
 						onNavigate={() => setExpanded(false)}
 					/>
-					<SidebarLanding onNavigate={() => setExpanded(false)} />
-					<p className="docs-nav-caption">Explorar documentação</p>
+					<p className="docs-nav-caption shrink-0">Explorar documentação</p>
 					{Groups.map((group) => (
 						<NavGroup
 							key={group}
@@ -109,6 +108,9 @@ function Shell() {
 							onNavigate={() => setExpanded(false)}
 						/>
 					))}
+					<footer className="mt-auto shrink-0 border-t border-border pt-4">
+						<SidebarLanding onNavigate={() => setExpanded(false)} />
+					</footer>
 				</nav>
 				<main id="content" tabIndex={-1} ref={main}>
 					{current && path !== "/" && (

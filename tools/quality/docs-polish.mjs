@@ -134,11 +134,23 @@ try {
 			assert.equal(
 				await nav
 					.locator("a")
+					.evaluateAll((items) => items.every((e) => !e.querySelector("svg"))),
+				true,
+			);
+			assert.equal(
+				await nav
+					.getByRole("button")
 					.evaluateAll((items) =>
 						items.every((e) => !!e.querySelector('svg[aria-hidden="true"]')),
 					),
 				true,
 			);
+			await expect(
+				nav.locator(":scope > footer:last-child").getByRole("link", {
+					name: "Landing da marca (abre em nova aba)",
+					exact: true,
+				}),
+			).toBeVisible();
 			if (width === 1440 || width === 390) {
 				await audit(`home/menu/${theme}/${width}`);
 				await page.screenshot({

@@ -30,7 +30,7 @@ function NavGroup({
 		...new Set(items.flatMap((item) => (item.section ? [item.section] : []))),
 	];
 	return (
-		<div className="docs-nav-group">
+		<div className="docs-nav-group shrink-0">
 			<button
 				type="button"
 				className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
