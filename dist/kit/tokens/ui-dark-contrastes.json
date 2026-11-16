@@ -1,0 +1,77 @@
+{
+  "mode": "dark",
+  "pairs": [
+    {
+      "foreground": "textPrimary",
+      "background": "background",
+      "ratio": 17.18,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "textSecondary",
+      "background": "surface",
+      "ratio": 8.31,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "actionText",
+      "background": "actionBackground",
+      "ratio": 5.26,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "actionText",
+      "background": "actionHover",
+      "ratio": 6.55,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "actionText",
+      "background": "actionPressed",
+      "ratio": 4.58,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "borderControl",
+      "background": "surface",
+      "ratio": 3.59,
+      "minimum": 3
+    },
+    {
+      "foreground": "focus",
+      "background": "background",
+      "ratio": 5.26,
+      "minimum": 3
+    },
+    {
+      "foreground": "supportText",
+      "background": "supportBackground",
+      "ratio": 8.69,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "success",
+      "background": "surface",
+      "ratio": 9.65,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "warning",
+      "background": "surface",
+      "ratio": 11.14,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "error",
+      "background": "surface",
+      "ratio": 7.83,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "info",
+      "background": "surface",
+      "ratio": 9.76,
+      "minimum": 4.5
+    }
+  ]
+}

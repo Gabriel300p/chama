@@ -1,13 +1,13 @@
-# Créditos e imagens
+# Créditos · Chama 2.1
 
-Chama / WeFind é um projeto fictício de portfólio de Gabriel Andrade. Aplicações conceituais, sem resultados ou depoimentos de operação real.
+Chama / WeFind é um projeto fictício de portfólio de Gabriel Andrade. Aplicações conceituais, sem métricas ou depoimentos de operação real.
 
-Identidade própria: símbolo C refinado com base aberta, letreiro vetorial com dois “a” personalizados, grafismos e artes. Fontes Bricolage Grotesque e Manrope: licenças OFL incluídas em `fonts/`.
+Identidade própria: símbolo C refinado com abertura na base, letreiro vetorial com dois “a” personalizados, grafismos e artes. Fontes Bricolage Grotesque e Manrope, sob licenças OFL incluídas em `fonts/`.
 
-As bases de loja, camiseta, bolsa, placa, vitrine, celular e tablet foram criadas com o gerador de imagens integrado da OpenAI. Os vetores da marca foram aplicados separadamente. As pessoas e estabelecimentos dessas cenas são sintéticos. Prompts e proveniência permanecem no repositório em `brand/case/assets/`.
+Todas as fotografias e bases de mockup desta revisão foram criadas com `image_gen.imagegen`, o gerador integrado da OpenAI. São nove imagens novas: entregador em movimento, lojista, celular, tablet, placa de balcão, vitrine, camiseta, bolsa e parede. Pessoas, objetos e estabelecimentos são sintéticos. Não há fotografia ou textura de banco na entrega atual.
 
-Fotografia de rua na página: Hugo Cornuel, Urca / Rio de Janeiro, https://unsplash.com/photos/a-man-walking-down-a-street-next-to-a-tree-bt-D5801tLA. Textura nos cartazes: Ingmar, https://unsplash.com/photos/concrete-wall-texture-is-seen-up-close-v8o8Fvxxnto. Ambas gratuitas sob https://unsplash.com/license (consultada em 16/11/2026). A textura é incorporada à composição dos cartazes; a foto de rua não é distribuída como recurso avulso no ZIP. Não revenda ou redistribua as fotos isoladamente como um banco de imagens.
+O logo e os textos foram aplicados separadamente com os vetores e fontes aprovados. As composições SVG e os dispositivos permanecem editáveis. Os arquivos de geração, prompts completos e hashes estão no repositório em `brand/case/assets/`.
 
-Referências fornecidas por Gabriel: Vakeso, Flaren, Tempo, Homly, Minto e Uncommon. Contribuíram para a apresentação, a materialidade e o enquadramento. Nenhuma imagem desses projetos integra o kit.
+Referência principal: Tempo / Run Event Brand, https://www.behance.net/gallery/249464269/Tempo-Run-Event-Brand. Contribuições observadas: fotografia de ação enquadrada, tipografia limpa e espaço entre elementos. A página completa retornou 403; a inspeção foi da imagem pública do projeto. A marca da Chama não foi redesenhada para imitar o logo Tempo. As referências anteriores Vakeso, Flaren, Homly, Minto e Uncommon permanecem no histórico.
 
-Não foram compradas fontes, imagens ou mockups. O uso futuro de serviços de geração/hospedagem segue as condições da conta do usuário.
+Nenhuma imagem dos projetos de referência é redistribuída. Os materiais de banco da versão 2.0 ficaram restritos ao histórico. Não foram comprados recursos; geração e hospedagem usam os serviços já disponíveis na conta.
