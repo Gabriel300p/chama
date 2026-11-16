@@ -276,5 +276,27 @@
     "Only visual preferences persist in browser.",
     "Vite initial chunk still exceeds 500 kB.",
     "Tests and screenshot review do not constitute user research."
-  ]
+  ],
+  "concurrentIntegration": {
+    "sourceRevision": "862463dbd43bcba37d71af510a4c19b42deb0649",
+    "checksPassed": true,
+    "testCounts": [
+      9,
+      7,
+      22,
+      4,
+      4,
+      6,
+      8,
+      11,
+      17,
+      2
+    ],
+    "totalTests": 90,
+    "projects": 12,
+    "tasks": 40,
+    "cachedTasks": 34,
+    "privatePreviewSourceRevision": "738c117",
+    "note": "Preserved the completed portfolio work and its runtime contracts. Private preview evidence binds the earlier Admin deployment; no shared API restart was performed."
+  }
 }

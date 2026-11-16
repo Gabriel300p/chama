@@ -98,3 +98,9 @@ A publicação desta consolidação tem como destino `feat/chama-v1` e a [PR #1 
 ## Integração posterior no portfólio público — 16/11/2026
 
 O relato acima preserva o recorte e o preview da frente do Admin. Na integração posterior, o acesso normal passou ao HttpContactService compartilhado. Disponibilidade e tempo de atenção ficam na sala em memória do visitante, persistem ao recarregar e atualizam por SSE. Pausa é revalidada na criação de contatos da Loja; retomada permite usar o rascunho preservado. Cenários explícitos continuam locais e isolados. A interface foi importada por cópia somente leitura, sem alterar o checkout de origem. [Entrega integrada, critérios e evidências](portfolio-publico.md).
+
+### Conciliação da publicação concorrente
+
+Durante o fechamento, a frente de portfólio incorporou seu trabalho concluído ao checkout principal (`09426acc1345348635eafcdfd16a4314740307c2`). O histórico e os contratos dessa frente foram preservados, e o registro desta consolidação foi conciliado por merge. Typecheck/lint/test/build dos 12 projetos passaram novamente sobre o conjunto, com logs e contagem em `concurrentIntegration` nas evidências. O aviso de tarefas classificadas como instáveis pelo cache Nx foi mantido no log; a execução final terminou com sucesso.
+
+O preview privado conferido nesta entrega continua vinculado ao build do Admin `738c117` e à API privada cuja sessão foi preservada. A versão posterior do portfólio possui runtime e evidências próprios, incluindo operações compartilhadas por sala, descritos acima e em `portfolio-publico.md`. Não foi reiniciada a API privada para trocar esse recorte durante uma demonstração em uso. Assim, o estado publicado no Git e a revisão efetivamente verificada no preview ficam explicitamente distinguidos.
