@@ -1,0 +1,109 @@
+import { Link, useLocation } from "@tanstack/react-router";
+import { ComponentDocPage } from "../ComponentDocPage";
+import { DocPage } from "../DocPage";
+import { LibraryEntries } from "./catalog";
+import {
+	BrandDemo,
+	ContactDemo,
+	DashboardDemo,
+	FieldDemo,
+	HeaderDemo,
+	MetricDemo,
+	ModalDemo,
+	PaginationDemo,
+	SelectDemo,
+	TextareaDemo,
+	TransitionDemo,
+} from "./demos";
+
+const Demos = {
+	Select: SelectDemo,
+	Textarea: TextareaDemo,
+	Field: FieldDemo,
+	Brand: BrandDemo,
+	ContactDetail: ContactDemo,
+	DashboardShell: DashboardDemo,
+	AppHomeHeader: HeaderDemo,
+	MetricCard: MetricDemo,
+	Modal: ModalDemo,
+	Pagination: PaginationDemo,
+	StateTransition: TransitionDemo,
+};
+export function LibraryPage() {
+	const path = useLocation({ select: (location) => location.pathname });
+	const entry = LibraryEntries[path];
+	if (!entry)
+		return (
+			<DocPage
+				category="Componentes / Biblioteca"
+				title="Componentes para construir."
+				description="Os 15 componentes existentes, com exemplos reais nos dois temas. A Central usa o tema opcional da marca; os apps mantêm sua apresentação atual."
+				sections={[
+					{
+						id: "catalogo",
+						title: "Catálogo completo",
+						content: (
+							<div className="brand-chapter-grid">
+								{[
+									["button", "Button", "Ações, variantes e estados."],
+									["input", "Input", "Entrada e validação na composição."],
+									["status", "Status", "Situação do contato em texto e ícone."],
+									[
+										"feedback",
+										"Feedback",
+										"Vazio, carregamento, erro e nova tentativa.",
+									],
+									...Object.entries(LibraryEntries).map(([route, item]) => [
+										route.replace("/components/", ""),
+										item.name,
+										item.description,
+									]),
+								].map(([route, name, description]) => (
+									<Link key={route} to={`/components/${route}`}>
+										<strong>{name}</strong>
+										<span>{description}</span>
+										<span aria-hidden="true">↗</span>
+									</Link>
+								))}
+							</div>
+						),
+					},
+					{
+						id: "adotar",
+						title: "Reutilizar com a marca",
+						content: (
+							<p>
+								Importe o tema opcional e ative no documento ou no contêiner que
+								recebe a interface. Consulte{" "}
+								<Link to="/foundations">fundamentos e tokens</Link> para
+								limites, foco, contraste e adoção gradual.
+							</p>
+						),
+					},
+				]}
+			/>
+		);
+	const Demo = Demos[entry.name as keyof typeof Demos];
+	return (
+		<ComponentDocPage
+			{...entry}
+			demo={
+				<>
+					<Demo />
+					<pre>
+						<code>{entry.code}</code>
+					</pre>
+				</>
+			}
+			related={
+				<p>
+					<Link to="/components">Catálogo completo</Link>
+					{" · "}
+					<Link to="/foundations">Fundamentos e adoção do tema</Link>
+					{" · "}
+					<Link to="/product/journey">Jornada do contato</Link>
+				</p>
+			}
+		/>
+	);
+}

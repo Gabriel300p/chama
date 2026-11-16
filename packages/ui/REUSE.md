@@ -29,3 +29,7 @@ Os controles seguem a composição shadcn/Radix/Tailwind/CVA já presente na B-B
 ## Reconstrução do solicitante — 16/11/2026
 
 A referência arquitetural posterior foi o checkout local B-Boss em `c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6`. A [arquitetura atual](../../docs/architecture/README.md) distingue essa revisão do reuso original acima. UI agora expõe primitives/forms/composites, dados têm pacote próprio e os assets pertencem a `@chama/assets`. Não se copiaram políticas de cache/retry, providers globais ou regras do negócio doador. A loja usa a marca final escura; entregador/admin preservam sua apresentação anterior.
+
+## Tema opcional da marca · 16/11/2026
+
+`@chama/ui/brand-theme.css` acrescenta claro/escuro sob `data-chama-theme`, com valores escuros conciliados com os tokens canônicos de `@chama/assets` e fontes locais sob OFL. A Central é o primeiro consumidor; os apps mantêm os estilos existentes. Brand preserva o padrão e acrescenta `variant="approved"`. Button/MetricCard acrescentam atributos de apresentação para o tema opcional. [Contrato e evidências](../../docs/entrega-chama/central-marca.md).

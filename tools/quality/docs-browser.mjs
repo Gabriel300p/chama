@@ -154,7 +154,7 @@ try {
 			.trim(),
 	);
 	await expect(
-		page.getByRole("row").filter({ hasText: "--primary" }),
+		page.getByRole("row").filter({ hasText: "--chama-ui-action-background" }),
 	).toContainText(primary);
 	await page.goto(`${ORIGIN}/missing-page`);
 	await expect(page.locator("h1")).toHaveText("Página não encontrada");

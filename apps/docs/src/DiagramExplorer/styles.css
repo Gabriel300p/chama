@@ -1,32 +1,34 @@
 .f01-explorer,
 .f01-expanded {
-	--f01-edge: #526873;
-	--f01-neutral: #fff;
-	--f01-lane: #fafcfd;
-	--f01-header: #eef2f4;
-	--f01-decision: #fff7e8;
-	--f01-system: #eff5fa;
-	--f01-success: #ecf6f2;
-	--f01-input: #fff3ec;
-	--f01-decision-stroke: #987439;
-	--f01-system-stroke: #668eab;
-	--f01-success-stroke: #176e63;
-	--f01-input-stroke: #b6755e;
+	--f01-edge: var(--chama-ui-text-secondary);
+	--f01-neutral: var(--chama-ui-surface);
+	--f01-lane: var(--chama-ui-background);
+	--f01-header: var(--chama-ui-surface-raised);
+	--f01-decision: color-mix(
+		in srgb,
+		var(--chama-ui-warning) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-system: color-mix(
+		in srgb,
+		var(--chama-ui-info) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-success: color-mix(
+		in srgb,
+		var(--chama-ui-success) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-input: color-mix(
+		in srgb,
+		var(--chama-ui-action-background) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-decision-stroke: var(--chama-ui-warning);
+	--f01-system-stroke: var(--chama-ui-info);
+	--f01-success-stroke: var(--chama-ui-success);
+	--f01-input-stroke: var(--chama-ui-focus);
 	min-width: 0;
-}
-[data-docs-theme="dark"] :is(.f01-explorer, .f01-expanded) {
-	--f01-edge: #b4c2ce;
-	--f01-neutral: #202832;
-	--f01-lane: #191f27;
-	--f01-header: #262f3a;
-	--f01-decision: #393124;
-	--f01-system: #243546;
-	--f01-success: #1c3934;
-	--f01-input: #422e27;
-	--f01-decision-stroke: #c4a36c;
-	--f01-system-stroke: #93b4cd;
-	--f01-success-stroke: #71b8a9;
-	--f01-input-stroke: #d59f87;
 }
 .f01-sheets {
 	display: flex;

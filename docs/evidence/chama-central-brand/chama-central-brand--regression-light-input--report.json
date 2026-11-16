@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "origin": "http://localhost:4623",
+  "theme": "light",
+  "part": "input",
+  "offset": 0,
+  "collection": "journey",
+  "checkedAt": "2026-11-16T04:06:06.816Z",
+  "checks": [
+    "16 real Input combinations, required example/focus, zero reference, disabled and accessibility"
+  ],
+  "audits": [
+    {
+      "name": "Input-default-sm",
+      "violations": []
+    },
+    {
+      "name": "Input-default-md",
+      "violations": []
+    },
+    {
+      "name": "Input-default-lg",
+      "violations": []
+    },
+    {
+      "name": "Input-default-login",
+      "violations": []
+    },
+    {
+      "name": "Input-form-sm",
+      "violations": []
+    },
+    {
+      "name": "Input-form-md",
+      "violations": []
+    },
+    {
+      "name": "Input-form-lg",
+      "violations": []
+    },
+    {
+      "name": "Input-form-login",
+      "violations": []
+    },
+    {
+      "name": "Input-search-sm",
+      "violations": []
+    },
+    {
+      "name": "Input-search-md",
+      "violations": []
+    },
+    {
+      "name": "Input-search-lg",
+      "violations": []
+    },
+    {
+      "name": "Input-search-login",
+      "violations": []
+    },
+    {
+      "name": "Input-login-sm",
+      "violations": []
+    },
+    {
+      "name": "Input-login-md",
+      "violations": []
+    },
+    {
+      "name": "Input-login-lg",
+      "violations": []
+    },
+    {
+      "name": "Input-login-login",
+      "violations": []
+    },
+    {
+      "name": "Input-disabled",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -26,7 +26,8 @@
     "preview:marca": "nx run marca:preview",
     "test:marca:e2e": "nx run marca:e2e",
     "dev:api": "nx run api:dev",
-    "test:integration:e2e": "node tools/quality/integration-browser.mjs"
+    "test:integration:e2e": "node tools/quality/integration-browser.mjs",
+    "test:docs:brand": "node tools/quality/docs-brand.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

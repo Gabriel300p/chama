@@ -69,3 +69,7 @@ Cenários de demonstração em `/__demo`: normal, vazio, carregamento, falha, ch
 A B-Boss é referência de organização e composição, não dependência do build. Os estudos históricos não representam funcionalidades implementadas. Nenhum teste com usuários reais foi realizado.
 
 A landing de marca permanece em [apps/marca](apps/marca/README.md), com sua composição aprovada e publicação própria. A reorganização adapta os caminhos sem redesenhar esse app.
+
+## Marca e design system na Central
+
+A Central reúne a identidade aprovada, fundamentos, style guide claro/escuro e os 15 componentes da biblioteca, com tema opcional pronto para adoção futura. [Contrato e validação](docs/entrega-chama/central-marca.md). Os apps de produto preservam suas revisões atuais.

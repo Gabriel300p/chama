@@ -83,3 +83,7 @@ Próximo marco: revisão humana da central ampliada, principalmente leitura do b
 - `ecb44d2`: implementação integrada das três frentes e conversor; 51 arquivos, com renomeações do visualizador e remoção dos resumos antigos.
 - `830ad27`: roteiro de validação, compatibilidade do comando existente, relatórios e capturas.
 - O registro de continuidade acompanha estes commits em uma etapa documental própria. O inventário de criação, alteração, remoção e renomeação está em `featureFiles` do arquivo de evidências `checks.json`.
+
+## Evolução · marca e design system
+
+A atualização da identidade, dos temas e do catálogo completo está em [Central · marca e design system](central-marca.md). Este documento preserva o contexto da ampliação de produto e engenharia.

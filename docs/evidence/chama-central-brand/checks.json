@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "reference_revision": "e27ca62a7d96a01dec7da716bc268a00a267fa10",
+  "implementation_revision": "09dfefd",
+  "page_routes": 42,
+  "catalog_components": 15,
+  "viewports": [
+    1440,
+    390
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "integrated_reports": [
+    {
+      "path": "integrated-layout-a-layout-report.json",
+      "audits": 84,
+      "passed": true
+    },
+    {
+      "path": "integrated-layout-b-layout-report.json",
+      "audits": 84,
+      "passed": true
+    },
+    {
+      "path": "integrated-interactions-interaction-report.json",
+      "audits": 16,
+      "passed": true
+    }
+  ],
+  "integrated_axe_audits": 184,
+  "contrast_pairs": 48,
+  "pre_integration_axe_audits": 298,
+  "compatibility": "Fresh builds of the current baseline and candidate: all 3 app opening screenshots byte-identical. Legacy/default, compact and unlinked Brand contracts covered by 3 tests.",
+  "scope_note": "The concurrent architecture introduced Select, Textarea and Field; all 15 components are documented. Apps and canonical assets have no changes relative to the integrated baseline.",
+  "app_smoke_limit": "A broader app smoke encountered Admin expected 6 default rows but got 5. Fresh baseline and candidate both show 5; no app data or logic changed."
+}
