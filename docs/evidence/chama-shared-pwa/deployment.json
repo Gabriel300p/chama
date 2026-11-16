@@ -1,0 +1,41 @@
+{
+  "api": {
+    "unit": "chama-portfolio-api.service",
+    "workingDirectory": "/root/workspaces/chama-shared-pwa",
+    "port": 4331,
+    "sourceRevision": "17e2ca2f229afb4d35af592f4462e37aef72fd4f",
+    "installedUnitSha256": "7d1f72fda0904b557cc7ef38b6204a055f331b2dbf8a07abfdd2d129c46395db",
+    "unitMatchesSource": true,
+    "privateApiUnchanged": true
+  },
+  "funnel": {
+    "configUnchanged": true,
+    "publicEndpoint": "https://pure-pandora.tail323ebb.ts.net:10000",
+    "destination": "http://127.0.0.1:4331"
+  },
+  "staging": {
+    "id": "dpl_35SRxpcbzRFFN8yGEtzmQQAnz2R5",
+    "url": "https://chama-portfolio-if8o7251l-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/35SRxpcbzRFFN8yGEtzmQQAnz2R5",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_35SRxpcbzRFFN8yGEtzmQQAnz2R5",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "dependencyReuse": {
+    "installCommandOverride": "true for local prebuilt build only",
+    "reason": "Reuse existing lockfile-matched dependencies in the isolated checkout without replacing shared workspace links. No dependency added; repository keeps npm ci."
+  },
+  "costs": "No new paid resource. Existing Vercel Hobby, VPS and Funnel usage continues."
+}

@@ -1,0 +1,23 @@
+{
+  "lockfileVersion": 3,
+  "packages": {
+    "vite": {
+      "locked": "8.1.0",
+      "installed": "8.1.0"
+    },
+    "vitest": {
+      "locked": "4.1.9",
+      "installed": "4.1.9"
+    },
+    "react": {
+      "locked": "19.2.7",
+      "installed": "19.2.7"
+    },
+    "tsx": {
+      "locked": "4.22.4",
+      "installed": "4.22.4"
+    }
+  },
+  "installOverride": "true only for this local prebuilt validation; versioned vercel.json retains npm ci",
+  "newDependencies": []
+}
