@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-16T22:42:04.998Z",
+  "reference": "QA-ISOLATION-MWJUM62U",
+  "checks": [
+    "Loja form → public API → SSE → Entregador and Admin; viewing remains pending",
+    "Explicit courier confirmation → API → Loja and Admin",
+    "Expired in-memory push device → automatic invitation/redeem/subscription recovery (browser push substituted, isolated API)"
+  ],
+  "pageErrors": [],
+  "physicalPushDeliveryVerified": false,
+  "previousContactsPreserved": 10,
+  "createdContact": {
+    "id": "CH-13054881",
+    "status": "attended"
+  },
+  "pushRecoveryWithBrowserSubstitution": true
+}

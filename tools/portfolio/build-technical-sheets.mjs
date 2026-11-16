@@ -95,6 +95,8 @@ const release = {
 	sourceDirty: false,
 	builtAt: new Date().toISOString(),
 	previousCentralRevision: expected,
+	previousDocumentationRevision: expected,
+	integratedDocumentationRevision: revision,
 	updatedApps: ["docs"],
 	technicalSheets: 1,
 	apiSourceRevision: sources.sources.find((source) => source.id === "api")

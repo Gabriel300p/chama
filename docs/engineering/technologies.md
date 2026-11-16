@@ -17,9 +17,9 @@ Os manifests examinados exigem Node.js a partir de 22.12.0. A execução da API 
 | Parte | Tecnologia / mecanismo | Uso e limite |
 | --- | --- | --- |
 | Frontends | Vercel, build estático Vite | Central e apps têm artefatos e revisões próprios. Rotas antigas do portfólio permanecem compatíveis. |
-| API | Node.js, node:http, TypeScript executado com tsx | Um processo na VPS conserva a operação fictícia. Não existe banco durável ou coordenação entre réplicas. |
+| API | Node.js, node:http, JavaScript CommonJS empacotado com esbuild | Um processo sem privilégios na VPS conserva a operação fictícia. TypeScript é empacotado antes da instalação; tsx continua disponível no desenvolvimento. Não existe banco durável ou coordenação entre réplicas. |
 | Publicação da API | Tailscale Funnel e encaminhamento HTTPS da Vercel | O navegador usa /api na própria origem. A API permanece no loopback da VPS; o caminho público depende dos serviços existentes. |
-| Supervisão | systemd | Mantém o processo da API ativo. Reiniciá-lo pode descartar a memória e encerra vínculos de push. |
+| Supervisão | systemd | Mantém usuário exclusivo, código somente leitura e restrições de arquivos/privilégios. Limites de 512 MiB, uma CPU, 64 tarefas e 4.096 arquivos. Reiniciar encerra vínculos de push; handoff único pode transferir contatos/ajustes. |
 | APIs do navegador | fetch, EventSource, Service Worker, Push API e Notifications API | HTTP e SSE atendem os apps online; o worker do Entregador recebe avisos. Compatibilidade e permissão dependem do navegador. |
 | Código e dependências | Git e npm workspaces | O lockfile fixa a resolução por revisão. Artefatos publicados precisam ser vinculados à fonte correspondente. |
 

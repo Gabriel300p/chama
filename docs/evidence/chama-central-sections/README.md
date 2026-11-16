@@ -10,4 +10,6 @@ Verificação local: tipos, lint e build de Docs passam. [Leitura](reading.json)
 
 Publicação: base pública `6b56d8c77a2223c349a2ef6952e7499bdc376cce`, implantação anterior `dpl_H5R2SwEmA3EZEK2KRXjq1vETXLpU`, 942 arquivos já conferidos. O objeto de release inteiro foi reconciliado com a saída local verificada. O build atualiza apenas Docs e compara todos os arquivos dos quatro apps e do kit por SHA-256. A árvore compartilhada com alterações de outras frentes permanece intocada. Não houve nova dependência ou geração paga. A conferência factual final permanece na continuidade da entrega.
 
-A implantação e o readback serão registrados após a promoção.
+A inspeção pública alinhou também quatro referências textuais à antiga entrega, em Solicitar contato, Critérios, Backlog e Evolução do Entregador. Antes da promoção desta correção, o guard detectou a publicação concorrente `493a4f68e94af85fdb83c454fb09a13f31f08701`, com o capítulo de experiência e engenharia da Loja. A candidata anterior não foi promovida. O commit publicado foi incorporado por merge, preservando a nova rota `/engineering/loja`, o resumo em Versão atual e suas evidências. O artefato dessa nova base foi recuperado pela API autenticada da implantação `dpl_2j4mEYgGroPVbbCq2U89RbfU3vmp`, comparando o UID SHA-1 de cada arquivo; o guard continua comparando o release inteiro. Tipos e lint passam na base integrada. Há agora 56 destinos no menu; o relatório completo acima cobre os 55 anteriores à incorporação da Loja.
+
+A implantação final e o readback serão registrados após a promoção.
