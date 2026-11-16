@@ -127,7 +127,7 @@ try {
 	assert.equal(worker.script, `${origin}/entregador/sw.js`);
 	await phone.screenshot({
 		path: `${output}/private-activation-390.png`,
-		mask: [phone.getByRole("textbox", { name: "Convite da Loja" })],
+		mask: [phone.getByRole("textbox", { name: "Convite de conexão" })],
 	});
 	await pc.goto(`${origin}/admin/configuracoes`);
 	const minutes = pc.getByRole("spinbutton", {

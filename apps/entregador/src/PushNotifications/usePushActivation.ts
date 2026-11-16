@@ -63,7 +63,7 @@ export function usePushActivation() {
 			return;
 		const token = invitationToken(invite);
 		if (!device && !/^[a-f0-9]{48}$/.test(token)) {
-			setMessage("Abra o convite da Loja ou cole o link abaixo.");
+			setMessage("Abra um convite pelo QR Code ou cole o link abaixo.");
 			return;
 		}
 		// Invoke synchronously from the tap, before any network await (required on iOS).
@@ -84,7 +84,9 @@ export function usePushActivation() {
 				setInvite("");
 			}
 			if (!current)
-				throw new Error("Peça um convite à Loja para conectar este aparelho.");
+				throw new Error(
+					"Gere um convite pelo QR Code do Entregador para conectar este aparelho.",
+				);
 			await binding.mutateAsync({
 				token: current.token,
 				subscription: subscriptionSchema.parse(subscription.toJSON()),
@@ -95,11 +97,13 @@ export function usePushActivation() {
 			);
 		} catch (error) {
 			setMessage(
-				error instanceof DOMException
-					? "O navegador não conseguiu ativar o push. Tente pelo Chrome no Android ou pelo app instalado no iPhone."
-					: error instanceof Error
-						? error.message
-						: "Não foi possível ativar. Tente novamente.",
+				error instanceof ContactServiceError && error.code === "session_expired"
+					? "O convite ou vínculo expirou. Gere outro pelo botão QR Code do Entregador."
+					: error instanceof DOMException
+						? "O navegador não conseguiu ativar o push. Tente pelo Chrome no Android ou pelo app instalado no iPhone."
+						: error instanceof Error
+							? error.message
+							: "Não foi possível ativar. Tente novamente.",
 			);
 		} finally {
 			setPermission(Notification.permission);
@@ -119,9 +123,11 @@ export function usePushActivation() {
 			setMessage("Avisos desativados neste aparelho.");
 		} catch (error) {
 			setMessage(
-				error instanceof Error
-					? error.message
-					: "Não foi possível desativar. Tente novamente.",
+				error instanceof ContactServiceError && error.code === "session_expired"
+					? "O vínculo expirou. Gere outro pelo botão QR Code do Entregador."
+					: error instanceof Error
+						? error.message
+						: "Não foi possível desativar. Tente novamente.",
 			);
 		} finally {
 			setPending(false);

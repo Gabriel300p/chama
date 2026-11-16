@@ -79,13 +79,13 @@ export function PushNotifications({
 				)}
 				{push.expired && (
 					<p className="push-feedback">
-						O vínculo expirou ou a demonstração foi reiniciada. Peça um novo
-						convite à Loja.
+						O vínculo expirou ou a demonstração foi reiniciada. Gere outro
+						convite pelo botão QR Code do Entregador.
 					</p>
 				)}
 				{(!push.device || push.expired || push.invite) && (
 					<label className="push-invite-label">
-						Convite da Loja
+						Convite de conexão
 						<input
 							type="text"
 							autoComplete="off"
