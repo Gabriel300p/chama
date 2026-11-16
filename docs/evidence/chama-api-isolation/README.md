@@ -57,3 +57,13 @@ publicado. Não houve erros JavaScript no roteiro concluído.
 Também foi exercitada a recuperação automática de um vínculo expirado: navegador
 com PushManager substituído para a sondagem e API isolada real, passando por
 convite, resgate e inscrição. Isso não comprova entrega nativa/física.
+
+## Revisão posterior da base
+
+A outra tarefa publicou `3cd4283871501d60cec663f5cc582a872fdc7989`, descendente
+direta da release isolada 811b35b, removendo as duas lojas adicionais por pedido
+do responsável. Os exemplos voltaram a três lojas com Gabriel e seis registros.
+Não foi feita nova troca ou reset por esta tarefa de isolamento. O recibo
+`current-runtime.json` confere a release atual, hash do runtime, UID, restrições e
+saúde pelos quatro domínios. As proteções permaneceram ativas após o reinício
+posterior da base. Os quatro módulos de backend passaram 52 testes, tipos e lint.
