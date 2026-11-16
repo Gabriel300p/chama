@@ -4,12 +4,12 @@ import { appPathname } from "@chama/config/navigation";
 import { useContactRuntime } from "@chama/data";
 import { ServiceNotice } from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
-import { SidebarSimpleIcon } from "@phosphor-icons/react";
+import { FlaskIcon, SidebarSimpleIcon } from "@phosphor-icons/react";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { MobileNavigation } from "./MobileNavigation";
 import { Navigation } from "./Navigation";
-import { sidebar } from "./styles";
+import { account, sidebar } from "./styles";
 
 function AdminLayout() {
 	const { service, connection } = useContactRuntime();
@@ -30,24 +30,24 @@ function AdminLayout() {
 				<aside className={sidebar({ collapsed })}>
 					<Link
 						to="/"
-						className="mb-12 flex min-h-12 items-center justify-center"
+						className="mb-7 flex h-[76px] shrink-0 items-center justify-center rounded-xl"
 						aria-label="Chama · Visão geral"
 					>
 						<img
 							src={collapsed ? symbol : logo}
 							alt="Chama"
-							className={collapsed ? "h-9 w-8" : "h-auto w-36"}
+							className={collapsed ? "h-9 w-8" : "h-auto w-[120px]"}
 						/>
 					</Link>
 					<p
-						className={`mb-4 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground ${collapsed ? "sr-only" : ""}`}
+						className={`mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground ${collapsed ? "sr-only" : ""}`}
 					>
 						Operação
 					</p>
 					<Navigation collapsed={collapsed} />
 					<div className="mt-auto pt-8">
-						<div className="flex items-center gap-3 rounded-xl bg-secondary/60 p-3">
-							<span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--chama-ui-support-background)] text-xs font-semibold text-[var(--chama-ui-support-text)]">
+						<div className={account({ collapsed })}>
+							<span className="grid size-9 shrink-0 place-items-center rounded-full bg-admin-sage/15 text-xs font-semibold text-admin-sage">
 								OP
 							</span>
 							{!collapsed && (
@@ -62,8 +62,8 @@ function AdminLayout() {
 					</div>
 				</aside>
 				<div className="flex min-w-0 flex-1 flex-col">
-					<header className="flex h-[76px] shrink-0 items-center justify-between gap-3 bg-card/60 px-4 sm:px-8">
-						<div className="flex items-center gap-3">
+					<header className="flex h-[76px] shrink-0 items-center justify-between gap-2 bg-admin-shell/60 px-4 sm:px-8">
+						<div className="flex min-w-0 items-center gap-2 sm:gap-3">
 							<Button
 								variant="ghost"
 								size="icon"
@@ -71,6 +71,8 @@ function AdminLayout() {
 								aria-label={
 									collapsed ? "Expandir navegação" : "Recolher navegação"
 								}
+								aria-expanded={!collapsed}
+								aria-controls="admin-navigation"
 								onClick={() => setCollapsed((value) => !value)}
 							>
 								<SidebarSimpleIcon />
@@ -81,16 +83,17 @@ function AdminLayout() {
 								alt="Chama"
 								className="h-auto w-[120px] lg:hidden"
 							/>
-							<span className="hidden text-sm text-muted-foreground lg:inline">
-								Central de operação
+							<span className="hidden text-sm font-medium text-foreground lg:inline">
+								Operação
 							</span>
 						</div>
-						<span className="flex items-center gap-2 text-[11px] text-muted-foreground">
-							<span
+						<span className="flex shrink-0 items-center gap-2 rounded-full bg-secondary/60 px-3 py-2 text-[11px] text-muted-foreground">
+							<FlaskIcon
 								aria-hidden="true"
-								className="size-1.5 rounded-full bg-[var(--chama-ui-support-text)]"
+								className="size-3.5 text-admin-sage"
 							/>
-							Dados de demonstração
+							<span className="sm:hidden">Demo</span>
+							<span className="hidden sm:inline">Dados de demonstração</span>
 						</span>
 					</header>
 					<main
@@ -101,7 +104,7 @@ function AdminLayout() {
 						<div
 							id="admin-content"
 							tabIndex={-1}
-							className="mx-auto max-w-[1560px] px-4 pb-6 pt-8 outline-none sm:px-8 lg:px-10 lg:pt-10"
+							className="mx-auto max-w-[1560px] px-4 pb-6 pt-7 outline-none sm:px-8 lg:pt-8"
 						>
 							<ServiceNotice
 								status={connection}

@@ -15,6 +15,16 @@ Filtros de negócio, URL, conjuntos exportados e tradução pertencem ao app. O 
 
 Os módulos portados mantêm seus arquivos e exports relacionados para permitir comparação direta com a origem. Essa organização preserva a unidade dos módulos Table/Command/Select da B-Boss; novas composições específicas seguem a organização nativa do Chama.
 
+## Opções de apresentação usadas pelo Admin
+
+As opções são aditivas; omiti-las preserva a apresentação dos outros apps.
+
+- `TableSort.presentation="compact"` mantém o ciclo de ordenação em um único botão com indicador de direção. O padrão `"arrows"` mantém os controles ASC/DESC. `aria-sort` continua no cabeçalho da tabela.
+- `FunnelFilter.className` e `contentClassName` personalizam gatilho e popover. `TextFilter.id` permite associar um rótulo visível ao campo.
+- `CrudMobileCardConfig.className`, `subtitleClassName` e `appearance="soft"` permitem superfícies e datas com quebra no cartão. A opção soft troca a divisória tracejada por uma linha simples.
+- `ExportCsv.variant` aceita `secondary` (padrão), `ghost` e `outline`, além de `className`. `compact` mantém só o ícone no celular, preservando o nome acessível “Exportar CSV”.
+- Os aliases Tailwind `admin-*` de cor, superfície e luz são opcionais. As variáveis são fornecidas pelo documento do Admin; não redefinem os temas dos demais apps. `MetricCard` é consumido com `layout="inline"` e classes locais do Admin.
+
 ## Toasts da B-Boss
 
 Envolva o app uma vez em `ToastProvider` e use `useToast` em handlers. O provider monta o viewport em portal com o tema do documento.
@@ -41,3 +51,17 @@ O aviso não toma foco ao aparecer. O app deve fornecer um destino de foco ao fe
 ## Verificar
 
 `npm exec nx -- run chama-ui:test` cobre filtros, expansão móvel, compatibilidade da tabela, CSV e ciclo de vida dos toasts. `npm run test:loja:e2e` verifica uso real no produto, teclado, responsividade, URL e downloads. Use Chrome com sandbox sob usuário sem privilégios; `CHAMA_CHROME` informa o launcher e `CHAMA_DOWNLOADS_DIR` uma pasta gravável por esse usuário.
+
+### Variante request dos campos
+
+`Input` aceita `variant="request"`; `Textarea` aceita `variant="filled" | "request"` e mantém filled como padrão. A variante request, adotada inicialmente na Loja, oferece superfície escura discreta, altura mínima de 52px, tipografia de 16px, foco visível e estados de erro/desabilitado. Input reserva espaço para leftIcon nessa variante; descrições, obrigatoriedade e erros ficam com a composição do formulário. As variantes existentes mantêm seu comportamento.
+
+
+## Opções de composição acrescentadas na revisão da Loja
+
+Todas preservam o comportamento anterior por padrão:
+
+- `CrudTableFilters.inlineActions` (padrão `false`): busca na primeira linha no mobile e filtros/ações na mesma coleção flexível. Controles podem quebrar juntos quando não couberem.
+- `TableQueryActions.exportIconOnly` e `ExportCsv.iconOnly` (padrão `false`): exportação apenas por ícone em todas as larguras, com nome acessível e título. `compact` mantém sua semântica anterior, de ocultar o texto apenas no mobile.
+- `CrudMobileCardConfig.hidePreviewWhenExpanded` (padrão `false`): permite que o card expandido mostre a mensagem completa sem repetir a prévia. `layout: "stacked"` é respeitado tanto na prévia quanto na expansão; o recuo do valor só existe se houver ícone.
+- `ToastData.variant: "brand"` (opcional): apresentação de apoio definida pelo app com `--toast-brand-background`, `--toast-brand-foreground`, `--toast-brand-muted` e `--toast-brand-accent`. A Loja fornece o tema teal escuro. Sem a opção, o toast padrão continua ativo. Duração, pausa e ações seguem o mesmo contrato.

@@ -1,71 +1,82 @@
-import type { Contact } from "@chama/domain";
-import { StorefrontIcon } from "@phosphor-icons/react";
-import { panel, sectionHeading } from "../../../shared/components/styles";
+import { motion, useReducedMotion } from "framer-motion";
+import { EntityLink } from "../../../shared/components/EntityLink";
+import type { StoreSummary } from "../models/dashboard";
+import { DashboardEmptyState } from "./DashboardEmptyState";
 
-function StoreDistribution({ contacts }: { contacts: Contact[] }) {
-	const stores = Array.from(new Set(contacts.map((contact) => contact.storeId)))
-		.map((id) => ({
-			id,
-			name: contacts.find((contact) => contact.storeId === id)?.store ?? id,
-			count: contacts.filter((contact) => contact.storeId === id).length,
-		}))
-		.sort((a, b) => b.count - a.count);
+function StoreDistribution({
+	stores,
+	total,
+}: {
+	stores: StoreSummary[];
+	total: number;
+}) {
+	const reduced = useReducedMotion();
 	return (
-		<section className={panel}>
-			<div className="flex items-start justify-between gap-4">
-				<div>
-					<h2 className={sectionHeading}>Contatos por loja</h2>
-					<p className="mt-1 text-xs text-muted-foreground">
-						Participação no período
-					</p>
-				</div>
-				<StorefrontIcon className="size-5 shrink-0 text-muted-foreground" />
-			</div>
+		<section
+			aria-labelledby="stores-heading"
+			className="h-full min-w-0 rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
+		>
+			<h2 id="stores-heading" className="font-display text-lg font-semibold">
+				Solicitações por loja
+			</h2>
+			<p className="mt-2 text-xs text-muted-foreground">
+				Participação no período.
+			</p>
 			{stores.length ? (
-				<ul className="mt-8 space-y-7">
-					{stores.map((store, index) => (
+				<ul className="mt-5 space-y-5">
+					{stores.map((store) => (
 						<li key={store.id}>
-							<div className="mb-3 flex items-center justify-between gap-3 text-sm">
-								<span>{store.name}</span>
-								<strong className="font-semibold tabular-nums">
-									{store.count}
-								</strong>
-							</div>
-							<div>
-								<meter
-									min={0}
-									max={contacts.length}
-									value={store.count}
-									aria-label={`${store.name}: solicitações`}
-									className="sr-only"
-								/>
-								<div
-									aria-hidden="true"
-									className="h-1.5 overflow-hidden rounded-full bg-secondary"
+							<div className="mb-2 flex min-w-0 items-center justify-between gap-2 text-xs">
+								<EntityLink
+									compact
+									kind="stores"
+									id={store.id}
+									name={store.name}
+									className="min-h-8 min-w-0 flex-1 sm:min-h-8"
 								>
-									<div
-										className={`h-full rounded-full ${index === 0 ? "bg-primary" : "bg-[var(--chama-ui-info)]"}`}
-										style={{
-											width: `${(store.count / contacts.length) * 100}%`,
-										}}
-									/>
-								</div>
+									<span className="truncate">{store.name}</span>
+								</EntityLink>
+								<span className="shrink-0 whitespace-nowrap text-[10px] tabular-nums text-muted-foreground sm:text-[11px]">
+									{Math.round((store.count / total) * 100)}% do volume ·{" "}
+									{store.confirmed}{" "}
+									{store.confirmed === 1 ? "confirmada" : "confirmadas"}
+								</span>
 							</div>
-							<p className="mt-2 text-[11px] text-muted-foreground">
-								{Math.round((store.count / contacts.length) * 100)}% das
-								solicitações
-							</p>
+							<svg
+								viewBox="0 0 100 2"
+								role="img"
+								aria-label={`${store.name}: ${store.count} solicitações, ${Math.round((store.count / total) * 100)}% do volume`}
+								preserveAspectRatio="none"
+								className="block h-2 w-full overflow-visible"
+							>
+								<rect
+									width="100"
+									height="2"
+									rx="1"
+									className="fill-secondary"
+								/>
+								<motion.rect
+									initial={reduced ? false : { width: 0 }}
+									animate={{ width: (store.count / total) * 100 }}
+									transition={{
+										duration: reduced ? 0 : 0.55,
+										ease: [0.22, 1, 0.36, 1],
+									}}
+									height="2"
+									rx="1"
+									className="fill-primary"
+								/>
+							</svg>
 						</li>
 					))}
 				</ul>
 			) : (
-				<p className="py-12 text-sm text-muted-foreground">
-					Ainda não há contatos neste período.
-				</p>
+				<DashboardEmptyState
+					illustration="store"
+					title="Nenhuma solicitação no período."
+					description="A participação de cada loja aparece assim que houver pedidos."
+				/>
 			)}
-			<p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-				Cada solicitação é direcionada ao entregador vinculado à loja.
-			</p>
 		</section>
 	);
 }

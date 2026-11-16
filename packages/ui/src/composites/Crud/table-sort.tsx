@@ -1,4 +1,8 @@
-import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react";
+import {
+	CaretDownIcon,
+	CaretUpDownIcon,
+	CaretUpIcon,
+} from "@phosphor-icons/react";
 import type { Column } from "@tanstack/react-table";
 import { type ReactNode, useId } from "react";
 
@@ -15,6 +19,7 @@ export interface TableSortProps<TData, TValue = unknown> {
 	ariaLabel?: string;
 	align?: TableSortAlignment;
 	className?: string;
+	presentation?: "arrows" | "compact";
 }
 
 const alignmentClasses: Record<TableSortAlignment, string> = {
@@ -59,10 +64,17 @@ export function TableSort<TData, TValue = unknown>({
 	ariaLabel,
 	align = "left",
 	className,
+	presentation = "arrows",
 }: TableSortProps<TData, TValue>) {
 	const labelId = useId();
 	const canSort = column.getCanSort();
 	const sortState = column.getIsSorted() as SortState;
+	const SortIcon =
+		sortState === "asc"
+			? CaretUpIcon
+			: sortState === "desc"
+				? CaretDownIcon
+				: CaretUpDownIcon;
 
 	const applySort = (nextSort: SortState) => {
 		if (!canSort) {
@@ -101,46 +113,58 @@ export function TableSort<TData, TValue = unknown>({
 					canSort
 						? "cursor-pointer hover:text-foreground"
 						: "cursor-default opacity-60",
+					presentation === "compact" &&
+						"-ml-2 min-h-12 rounded-lg px-2 hover:bg-secondary/70",
 				)}
 			>
 				<span id={labelId} className="truncate select-none">
 					{children}
 				</span>
+				{presentation === "compact" && canSort && (
+					<SortIcon
+						aria-hidden="true"
+						className={`size-3.5 shrink-0 ${sortState ? "text-foreground" : "text-muted-foreground"}`}
+					/>
+				)}
 			</button>
 
-			<div className="flex shrink-0 flex-col overflow-hidden rounded-md border border-border/40 bg-secondary">
-				{sortControlConfig.map(({ direction, label, Icon, iconClassName }) => {
-					const isActive = sortState === direction;
+			{presentation === "arrows" && (
+				<div className="flex shrink-0 flex-col overflow-hidden rounded-md border border-border/40 bg-secondary">
+					{sortControlConfig.map(
+						({ direction, label, Icon, iconClassName }) => {
+							const isActive = sortState === direction;
 
-					return (
-						<button
-							key={direction}
-							type="button"
-							onClick={(event) => {
-								event.preventDefault();
-								event.stopPropagation();
-								applySort(direction);
-							}}
-							disabled={!canSort}
-							aria-pressed={isActive}
-							aria-label={getSortControlLabel(ariaLabel, label)}
-							className={cn(
-								"focus-visible:ring-primary/70 flex items-center justify-center p-0.5 transition-colors outline-none focus-visible:z-10 focus-visible:ring-2",
-								direction === "asc" && "border-b border-border/70",
-								canSort
-									? "cursor-pointer text-muted-foreground hover:text-foreground"
-									: "cursor-default text-muted-foreground",
-								isActive && "bg-primary/10 text-primary",
-							)}
-						>
-							<Icon
-								aria-hidden="true"
-								className={cn("h-2.5 w-2.5", iconClassName)}
-							/>
-						</button>
-					);
-				})}
-			</div>
+							return (
+								<button
+									key={direction}
+									type="button"
+									onClick={(event) => {
+										event.preventDefault();
+										event.stopPropagation();
+										applySort(direction);
+									}}
+									disabled={!canSort}
+									aria-pressed={isActive}
+									aria-label={getSortControlLabel(ariaLabel, label)}
+									className={cn(
+										"focus-visible:ring-primary/70 flex items-center justify-center p-0.5 transition-colors outline-none focus-visible:z-10 focus-visible:ring-2",
+										direction === "asc" && "border-b border-border/70",
+										canSort
+											? "cursor-pointer text-muted-foreground hover:text-foreground"
+											: "cursor-default text-muted-foreground",
+										isActive && "bg-primary/10 text-primary",
+									)}
+								>
+									<Icon
+										aria-hidden="true"
+										className={cn("h-2.5 w-2.5", iconClassName)}
+									/>
+								</button>
+							);
+						},
+					)}
+				</div>
+			)}
 		</fieldset>
 	);
 }

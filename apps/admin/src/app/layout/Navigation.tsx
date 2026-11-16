@@ -1,9 +1,10 @@
 import { appPathname } from "@chama/config/navigation";
 import {
 	ChatsCircleIcon,
-	ClockCounterClockwiseIcon,
 	GearSixIcon,
 	SquaresFourIcon,
+	StorefrontIcon,
+	UserIcon,
 } from "@phosphor-icons/react";
 import { Link, useRouterState, useSearch } from "@tanstack/react-router";
 import { navLink } from "./styles";
@@ -11,7 +12,8 @@ import { navLink } from "./styles";
 const items = [
 	{ path: "/", label: "Visão geral", icon: SquaresFourIcon },
 	{ path: "/contatos", label: "Contatos", icon: ChatsCircleIcon },
-	{ path: "/atividade", label: "Atividade", icon: ClockCounterClockwiseIcon },
+	{ path: "/lojas", label: "Lojas", icon: StorefrontIcon },
+	{ path: "/entregadores", label: "Entregadores", icon: UserIcon },
 	{ path: "/configuracoes", label: "Configurações", icon: GearSixIcon },
 ] as const;
 function Navigation({
@@ -26,23 +28,31 @@ function Navigation({
 	});
 	const search = useSearch({ strict: false });
 	return (
-		<nav aria-label="Navegação da operação" className="space-y-2">
+		<nav
+			id={close ? undefined : "admin-navigation"}
+			aria-label="Navegação da operação"
+			className="space-y-1.5"
+		>
 			{items.map(({ path: target, label, icon: Icon }) => (
 				<Link
 					key={target}
 					to={target}
 					search={{
-						...search,
+						...(path === target
+							? search
+							: {
+									scenario: search.scenario,
+									settingsScenario: search.settingsScenario,
+									period: search.period,
+								}),
 						view: undefined,
 						page: 1,
 						pageSize:
 							path === "/configuracoes" || target === "/configuracoes"
 								? undefined
 								: search.pageSize,
-						section: target === "/configuracoes" ? search.section : undefined,
 						period:
-							(target === "/" || target === "/atividade") &&
-							search.period === "all"
+							target === "/" && search.period === "all"
 								? "today"
 								: search.period,
 					}}

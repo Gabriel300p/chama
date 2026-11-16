@@ -5,6 +5,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { AttentionBadge } from "../../../shared/components/AttentionBadge";
 import { ContactStatus } from "../../../shared/components/ContactStatus";
+import { EntityLink } from "../../../shared/components/EntityLink";
 import { dateTime, waitingLabel } from "../../../shared/format";
 
 function contactColumns(
@@ -27,17 +28,29 @@ function contactColumns(
 					<button
 						type="button"
 						onClick={() => open(contact.id)}
-						className="inline-flex min-h-12 items-center font-semibold underline-offset-4 hover:underline"
+						className="inline-flex min-h-12 items-center font-semibold text-foreground underline-offset-4 hover:underline"
 					>
 						#{contact.reference}
 					</button>
-					<time
-						dateTime={contact.createdAt}
-						className="block text-xs text-muted-foreground"
-					>
-						{dateTime(contact.createdAt)}
-					</time>
 				</div>
+			),
+		},
+		{
+			id: "createdAt",
+			accessorKey: "createdAt",
+			meta: { label: "Data de criação" },
+			header: ({ column }) => (
+				<TableSort column={column} ariaLabel="Data de criação">
+					Data
+				</TableSort>
+			),
+			cell: ({ row: { original: contact } }) => (
+				<time
+					dateTime={contact.createdAt}
+					className="text-xs tabular-nums text-muted-foreground"
+				>
+					{dateTime(contact.createdAt)}
+				</time>
 			),
 		},
 		{
@@ -51,7 +64,7 @@ function contactColumns(
 			),
 			cell: ({ row: { original: contact } }) => (
 				<div>
-					<p className="font-medium">{contact.store}</p>
+					<EntityLink kind="stores" id={contact.storeId} name={contact.store} />
 					<p className="mt-1 text-xs text-muted-foreground">
 						{contact.contactName || "Equipe da loja"}
 					</p>
@@ -79,13 +92,16 @@ function contactColumns(
 							.slice(0, 2)
 							.join("")}
 					</span>
-					<span>{contact.courier}</span>
+					<EntityLink
+						kind="couriers"
+						id={contact.courierId}
+						name={contact.courier}
+					/>
 				</div>
 			),
 		},
 		{
 			id: "status",
-			enableHiding: false,
 			accessorKey: "status",
 			meta: { label: "Situação" },
 			header: ({ column }) => (
@@ -119,6 +135,7 @@ function contactColumns(
 		},
 		{
 			id: "details",
+			enableHiding: false,
 			meta: { label: "Detalhes" },
 			header: () => <span className="sr-only">Detalhes</span>,
 			enableSorting: false,

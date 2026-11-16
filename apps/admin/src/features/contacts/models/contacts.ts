@@ -20,7 +20,9 @@ function selectContacts(
 			(filters.status === "all" || contact.status === filters.status) &&
 			(filters.store === "all" || contact.storeId === filters.store) &&
 			(filters.courier === "all" || contact.courierId === filters.courier) &&
-			contact.reference.toLocaleLowerCase("pt-BR").includes(reference),
+			[contact.reference, contact.message].some((value) =>
+				value.toLocaleLowerCase("pt-BR").includes(reference),
+			),
 	);
 	const direction = filters.direction === "asc" ? 1 : -1;
 	const sorted = filtered.sort((a, b) => {

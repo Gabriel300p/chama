@@ -5,7 +5,7 @@ import { inputVariants } from "./styles";
 
 interface InputProps
 	extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
-	variant?: "default" | "form" | "search" | "login" | "filled";
+	variant?: "default" | "form" | "search" | "login" | "filled" | "request";
 	size?: "sm" | "md" | "lg" | "login";
 	leftIcon?: ReactNode;
 	rightIcon?: ReactNode;
@@ -38,7 +38,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 			)}
 			<input
 				ref={ref}
-				className={cn("ui-input", inputVariants({ variant }), className)}
+				className={cn(
+					"ui-input",
+					inputVariants({ variant }),
+					variant === "request" && leftIcon && "pl-11",
+					className,
+				)}
 				data-variant={variant}
 				data-size={size}
 				{...props}

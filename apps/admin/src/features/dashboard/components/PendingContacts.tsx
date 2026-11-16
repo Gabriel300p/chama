@@ -1,97 +1,80 @@
-import { useAdminOperationSettings } from "@chama/data";
-import {
-	type Contact,
-	DEFAULT_ATTENTION_MINUTES,
-	minutesWaiting,
-} from "@chama/domain";
-import { ArrowUpRightIcon, CheckCircleIcon } from "@phosphor-icons/react";
-import { Link } from "@tanstack/react-router";
-import { AttentionBadge } from "../../../shared/components/AttentionBadge";
-import {
-	panel,
-	sectionHeading,
-	textLink,
-} from "../../../shared/components/styles";
+import { type Contact, needsAttention } from "@chama/domain";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { waitingLabel } from "../../../shared/format";
+import { DashboardEmptyState } from "./DashboardEmptyState";
 
 function PendingContacts({
 	pending,
 	open,
+	attentionMinutes,
+	now,
 }: {
 	pending: Contact[];
 	open: (id: string) => void;
+	attentionMinutes: number;
+	now: Date;
 }) {
-	const operation = useAdminOperationSettings();
-	const attentionMinutes =
-		operation.data?.attentionMinutes ?? DEFAULT_ATTENTION_MINUTES;
 	return (
-		<section className={panel}>
-			<div className="flex flex-wrap items-start justify-between gap-2">
-				<div>
-					<h2 className={sectionHeading}>Aguardando uma conversa</h2>
-					<p className="mt-1 text-xs text-muted-foreground">
-						Todas as pendências, das mais antigas às mais recentes.
-					</p>
-				</div>
-				<Link
-					className={textLink}
-					to="/contatos"
-					search={{
-						status: "pending",
-						period: "all",
-						page: 1,
-						sort: "createdAt",
-						direction: "asc",
-					}}
-				>
-					Ver todos <ArrowUpRightIcon className="size-4" />
-				</Link>
-			</div>
+		<section
+			aria-labelledby="pending-heading"
+			className="h-full min-w-0 rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
+		>
+			<h2 id="pending-heading" className="font-display text-lg font-semibold">
+				Mais tempo aguardando
+			</h2>
+			<p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+				Agora · pendências de qualquer data.
+			</p>
 			{pending.length ? (
-				<ul
+				<ol
 					aria-label="Contatos aguardando conversa"
-					className="mt-4 divide-y divide-border/40"
+					className="mt-3 divide-y divide-border/50"
 				>
 					{pending.slice(0, 3).map((contact) => (
 						<li key={contact.id}>
 							<button
 								type="button"
 								onClick={() => open(contact.id)}
-								className="flex w-full items-center gap-3 rounded-lg py-5 text-left transition-colors hover:bg-secondary/50"
+								aria-label={`Ver pedido ${contact.reference}`}
+								className="flex min-h-20 w-full items-center justify-between gap-3 rounded-lg py-3 text-left transition-colors hover:bg-secondary/50 motion-reduce:transition-none"
 							>
-								<span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-xs font-medium text-muted-foreground">
-									{contact.store
-										.split(" ")
-										.map((part) => part[0])
-										.slice(0, 2)
-										.join("")}
-								</span>
-								<div className="min-w-0 flex-1">
-									<p className="text-sm font-semibold">
+								<span className="min-w-0">
+									<span className="inline-flex items-center gap-1.5 text-sm font-semibold">
 										Pedido {contact.reference}
-									</p>
-									<p className="mt-1 text-xs text-muted-foreground">
-										{contact.store} · {contact.courier.split(" ")[0]}
-									</p>
-									<AttentionBadge
-										contact={contact}
-										minutes={attentionMinutes}
-									/>
-								</div>
-								<span className="shrink-0 text-xs text-[var(--status-pending)]">
-									Há {waitingLabel(minutesWaiting(contact))}
+										<ArrowUpRightIcon
+											aria-hidden="true"
+											className="size-3 shrink-0"
+										/>
+									</span>
+									<span className="mt-2 block text-xs leading-relaxed text-muted-foreground">
+										{contact.store}
+									</span>
 								</span>
-								<ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground" />
+								<span
+									className={`shrink-0 text-right text-xs font-semibold tabular-nums ${needsAttention(contact, attentionMinutes, now.getTime()) ? "text-warning" : "text-foreground"}`}
+								>
+									{waitingLabel(
+										Math.max(
+											0,
+											Math.floor(
+												(now.getTime() - Date.parse(contact.createdAt)) / 60000,
+											),
+										),
+									)}
+								</span>
 							</button>
 						</li>
 					))}
-				</ul>
+				</ol>
 			) : (
-				<p className="flex items-center gap-3 py-10 text-sm text-muted-foreground">
-					<CheckCircleIcon className="size-5 shrink-0 text-[var(--status-attended)]" />
-					Tudo em dia por aqui. Nenhum retorno pendente.
-				</p>
+				<DashboardEmptyState
+					title="Nenhum retorno pendente."
+					description="Quando uma loja pedir retorno, você acompanha a espera por aqui."
+				/>
 			)}
+			<p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+				Atenção após {attentionMinutes} min.
+			</p>
 		</section>
 	);
 }

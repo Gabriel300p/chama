@@ -33,7 +33,9 @@ type ContactConnectionStatus =
 type ContactServiceEvent =
 	| { type: "changed" }
 	| { type: "connection"; status: ContactConnectionStatus };
+type ResetMode = "empty" | "examples";
 interface ContactService {
+	reset?(mode: ResetMode): Promise<void>;
 	renewSession?(): Promise<void>;
 	subscribe?(listener: (event: ContactServiceEvent) => void): () => void;
 	list(): Promise<Contact[]>;
@@ -48,21 +50,30 @@ interface ContactService {
 const Participants: Participant[] = [
 	{
 		id: "esquina",
-		store: "Loja da Esquina",
-		courier: "Rafael Oliveira",
+		store: "Z Deli",
+		courier: "Gabriel",
 		courierId: "rafael",
 		phone: "11900000001",
 		internalPhone: "11900000011",
-		initials: "LE",
+		initials: "ZD",
 	},
 	{
 		id: "central",
-		store: "Mercado Central",
-		courier: "Luana Santos",
-		courierId: "luana",
+		store: "Holy Burger",
+		courier: "Gabriel",
+		courierId: "rafael",
 		phone: "11900000002",
-		internalPhone: "11900000012",
-		initials: "MC",
+		internalPhone: "11900000011",
+		initials: "HB",
+	},
+	{
+		id: "jardim",
+		store: "Osnir Hamburger",
+		courier: "Gabriel",
+		courierId: "rafael",
+		phone: "11900000003",
+		internalPhone: "11900000011",
+		initials: "OH",
 	},
 ];
 function minutesWaiting(contact: Contact) {
@@ -82,7 +93,7 @@ function timeLabel(date: string) {
 	});
 }
 export { Participants, minutesWaiting, formatPhone, timeLabel };
-export type { Participant, Contact, ContactEvent, ContactService };
+export type { Participant, Contact, ContactEvent, ContactService, ResetMode };
 export type { Period } from "./analytics";
 export {
 	contactMetrics,

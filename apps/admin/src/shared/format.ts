@@ -15,4 +15,13 @@ function waitingLabel(minutes: number) {
 		return `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
 	return `${Math.floor(minutes / 1440)} d ${Math.floor((minutes % 1440) / 60)} h`;
 }
-export { dateTime, waitingLabel };
+const calendar = new Intl.DateTimeFormat("pt-BR", {
+	timeZone: "America/Sao_Paulo",
+	day: "numeric",
+	month: "long",
+	year: "numeric",
+});
+function calendarDate(value: string) {
+	return calendar.format(new Date(value));
+}
+export { dateTime, waitingLabel, calendarDate };

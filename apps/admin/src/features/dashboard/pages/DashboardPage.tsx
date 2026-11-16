@@ -1,30 +1,42 @@
-import { useContacts } from "@chama/data";
+import { useAdminOperationSettings, useContacts } from "@chama/data";
+import { DEFAULT_ATTENTION_MINUTES } from "@chama/domain";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ContactDialog } from "../../../shared/components/ContactDialog";
 import { PageHeader } from "../../../shared/components/PageHeader";
 import { PeriodPicker } from "../../../shared/components/PeriodPicker";
 import { QueryNotice } from "../../../shared/components/QueryNotice";
 import { ActivityList } from "../components/ActivityList";
+import { DashboardSection } from "../components/DashboardSection";
 import { MetricStrip } from "../components/MetricStrip";
 import { PendingContacts } from "../components/PendingContacts";
+import { PendingOverview } from "../components/PendingOverview";
+import { StatusDistribution } from "../components/StatusDistribution";
 import { StoreDistribution } from "../components/StoreDistribution";
 import { VolumeChart } from "../components/VolumeChart";
+import { useDashboardClock } from "../hooks/useDashboardClock";
 import { dashboardPeriod, selectDashboard } from "../models/dashboard";
 
 function DashboardPage() {
 	const query = useContacts();
+	const operation = useAdminOperationSettings();
+	const now = useDashboardClock(query.dataUpdatedAt);
 	const search = useSearch({ strict: false });
 	const navigate = useNavigate();
 	const period = dashboardPeriod(search.period);
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const contacts = query.data ?? [];
-	const dashboard = selectDashboard(contacts, period);
+	const nowStamp = now.getTime();
+	const dashboard = useMemo(
+		() => selectDashboard(query.data ?? [], period, new Date(nowStamp)),
+		[query.data, period, nowStamp],
+	);
+	const attentionMinutes =
+		operation.data?.attentionMinutes ?? DEFAULT_ATTENTION_MINUTES;
 	return (
-		<>
+		<div className="chama-dashboard">
 			<PageHeader
 				title="Visão geral"
-				description="Um olhar sobre os retornos da sua operação."
 				refresh={() => void query.refetch()}
 				refreshing={query.isFetching}
 				updatedAt={query.dataUpdatedAt}
@@ -44,29 +56,59 @@ function DashboardPage() {
 			<QueryNotice
 				loading={query.isPending}
 				error={query.isError}
+				hasData={query.data !== undefined}
 				retry={() => void query.refetch()}
 			/>
 			{query.data && (
-				<>
-					<MetricStrip metrics={dashboard.metrics} />
-					<p className="mb-6 mt-3 text-xs text-muted-foreground">
-						Indicadores dos contatos criados no período selecionado.
-					</p>
-					<div className="grid gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]">
-						<VolumeChart contacts={contacts} period={period} />
-						<StoreDistribution contacts={dashboard.selected} />
+				<div className="flex flex-col gap-5">
+					<DashboardSection className="order-2 lg:order-1">
+						<MetricStrip metrics={dashboard.metrics} period={period} />
+					</DashboardSection>
+					<DashboardSection className="order-1 lg:order-2" delay={0.04}>
+						<PendingOverview
+							pending={dashboard.pending}
+							attentionMinutes={attentionMinutes}
+							now={now}
+						/>
+					</DashboardSection>
+					<div className="order-3 grid gap-5 lg:grid-cols-12">
+						<DashboardSection className="min-w-0 lg:col-span-8" delay={0.08}>
+							<VolumeChart
+								data={dashboard.volume}
+								period={period}
+								averageMinutes={dashboard.metrics.averageMinutes}
+							/>
+						</DashboardSection>
+						<DashboardSection className="min-w-0 lg:col-span-4" delay={0.1}>
+							<StatusDistribution metrics={dashboard.metrics} period={period} />
+						</DashboardSection>
 					</div>
-					<div className="mt-5 grid gap-5 xl:grid-cols-2">
-						<PendingContacts pending={dashboard.pending} open={setSelectedId} />
-						<ActivityList contacts={contacts} period={period} />
+					<div className="order-4 grid gap-5 xl:grid-cols-3">
+						<DashboardSection className="min-w-0" delay={0.12}>
+							<StoreDistribution
+								stores={dashboard.stores}
+								total={dashboard.metrics.total}
+							/>
+						</DashboardSection>
+						<DashboardSection className="min-w-0" delay={0.14}>
+							<PendingContacts
+								pending={dashboard.pending}
+								open={setSelectedId}
+								attentionMinutes={attentionMinutes}
+								now={now}
+							/>
+						</DashboardSection>
+						<DashboardSection className="min-w-0" delay={0.16}>
+							<ActivityList events={dashboard.activity} open={setSelectedId} />
+						</DashboardSection>
 					</div>
-				</>
+				</div>
 			)}
 			<ContactDialog
 				contact={contacts.find((contact) => contact.id === selectedId)}
 				close={() => setSelectedId(null)}
 			/>
-		</>
+		</div>
 	);
 }
 export { DashboardPage };

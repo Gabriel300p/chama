@@ -9,19 +9,22 @@ function SettingsPage() {
 	return (
 		<>
 			<header className="mb-7">
-				<h1 className="font-display text-[28px] font-[550] tracking-tight sm:text-[32px]">
+				<h1 className="font-display text-[28px] font-[650] tracking-tight sm:text-[32px]">
 					Configurações
 				</h1>
 				<p className="mt-2 text-sm text-muted-foreground">
-					Organize a operação e ajuste sua área de trabalho.
+					Gerencie lojas e ajustes da plataforma.
 				</p>
 			</header>
-			<div className="mb-7 flex items-start gap-3 rounded-xl bg-[var(--chama-ui-support-background)]/25 p-4 text-sm">
-				<InfoIcon className="mt-0.5 size-5 shrink-0 text-[var(--chama-ui-info)]" />
+			<div className="mb-7 flex items-start gap-3 rounded-2xl bg-admin-cool p-4 text-sm">
+				<InfoIcon
+					aria-hidden="true"
+					className="mt-0.5 size-5 shrink-0 text-admin-sage"
+				/>
 				<p className="text-muted-foreground">
 					{service.subscribe
-						? "A pausa bloqueia novos envios da loja na sua demonstração. Disponibilidade e tempo de atenção permanecem enquanto a sessão estiver ativa; preferências da tabela ficam salvas neste navegador."
-						: "A disponibilidade é simulada neste Admin e ainda não altera o app da loja. Pausas e tempo de atenção reiniciam ao recarregar; preferências da tabela ficam salvas neste navegador."}
+						? "Pausas e tempo de atenção são compartilhados entre os apps desta demonstração e valem para a sessão."
+						: "Pausas e atenção são simuladas somente neste Admin e reiniciam ao recarregar."}
 				</p>
 			</div>
 			{query.isPending && (

@@ -28,6 +28,20 @@
 	--color-primary-hover: var(--primary-hover, var(--primary));
 	--color-primary-pressed: var(--primary-pressed, var(--primary));
 	--shadow-glow: var(--glow, none);
+	--color-admin-shell: var(--admin-shell, var(--card));
+	--color-admin-cream: var(--admin-cream, var(--foreground));
+	--color-admin-sage: var(--admin-sage, var(--foreground));
+	--color-admin-selection: var(--admin-selection, var(--secondary));
+	--shadow-admin-nav: var(--admin-nav-light, none);
+	--shadow-admin-shell: var(--admin-shell-light, none);
+	--background-image-admin-warm: var(--admin-warm-surface, none);
+	--background-image-admin-cool: var(--admin-cool-surface, none);
+	--shadow-admin-warm: var(--admin-warm-light, none);
+	--shadow-admin-cool: var(--admin-cool-light, none);
+	--drop-shadow-admin-confirmed: var(
+		--admin-confirmed-light,
+		0 0 0 transparent
+	);
 	--font-display: "Chama Display", sans-serif;
 	--color-popover: var(--card);
 	--color-popover-foreground: var(--foreground);

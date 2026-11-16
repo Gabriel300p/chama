@@ -48,3 +48,7 @@ Agora o solicitante usa diretamente `ResponsiveCrudDataTable` → `OptimizedTabl
 As diferenças são imports locais, Radix já instalado, tokens Chama, textos em português e correções necessárias de acessibilidade, movimento reduzido e timers. A tabela recebe estado controlado de colunas, caption, tamanhos de página e slot de vazio. Vibração foi retirada, sem instalar hooks da B-Boss. Não há credenciais, serviços ou regras do produto doador. O único pacote novo é cmdk, usado pela implementação original do filtro. Adaptadores antigos delegam aos módulos portados e preservam consumidores externos ao solicitante.
 
 Esta revisão substitui a afirmação anterior sobre toast Radix e fechamento automático por ação: o toast usa Motion e região live do original; o consumidor fecha por ID quando necessário. [Contrato atual](README.md), [validação e limites](../../docs/entrega-chama/bboss-components.md).
+
+## Refinamento compartilhado de Contatos · 16/11/2026
+
+Admin e Loja passam a consumir `TableQueryActions`, `TableSortControls` e o mesmo `ContactDetail`. O detalhe é de apresentação: não consulta serviços nem decide permissões; os apps fornecem telefone interno, slots de referência e restauração de foco. Toast preserva a família original e ganha controles compactos com min-height explícito, tokens Chama e anúncio por item, evitando região live duplicada. [Contrato e evidências](../../docs/entrega-chama/admin-contacts-refinement.md).

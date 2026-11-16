@@ -4,10 +4,12 @@ import { WarningCircleIcon } from "@phosphor-icons/react";
 function QueryNotice({
 	loading,
 	error,
+	hasData,
 	retry,
 }: {
 	loading: boolean;
 	error: boolean;
+	hasData: boolean;
 	retry: () => void;
 }) {
 	if (loading)
@@ -34,9 +36,15 @@ function QueryNotice({
 			>
 				<WarningCircleIcon className="size-6 shrink-0 text-destructive" />
 				<div className="flex-1">
-					<h2 className="text-base">Não conseguimos atualizar os contatos</h2>
+					<h2 className="text-base">
+						{hasData
+							? "Não conseguimos atualizar os contatos"
+							: "Não conseguimos carregar os contatos"}
+					</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
-						Tente novamente. Seus dados continuam aqui.
+						{hasData
+							? "Os últimos dados recebidos continuam visíveis. Tente atualizar novamente."
+							: "Tente novamente para consultar os contatos da operação."}
 					</p>
 				</div>
 				<Button variant="outline" className="min-h-12" onClick={retry}>

@@ -179,3 +179,52 @@ it("não enfileira envio offline para executar quando a rede voltar", async () =
 	}
 	expect(calls).toBe(1);
 });
+
+it("mantém o contato aceito no cache se a leitura seguinte falhar, sem contaminar outra loja", async () => {
+	const service = new TestService([
+		makeContact("esquina", "old"),
+		makeContact("central", "other"),
+	]);
+	const hook = renderHook(
+		() => ({
+			own: useContacts("esquina"),
+			other: useContacts("central"),
+			all: useContacts(),
+			create: useCreateContact(),
+		}),
+		{ wrapper: wrapper(service) },
+	);
+	await waitFor(() =>
+		expect(
+			hook.result.current.own.isSuccess &&
+				hook.result.current.other.isSuccess &&
+				hook.result.current.all.isSuccess,
+		).toBe(true),
+	);
+	service.list = async () => {
+		throw new Error("Falha ao atualizar a lista");
+	};
+	await act(async () => {
+		await hook.result.current.create.mutateAsync({
+			storeId: "esquina",
+			data: {
+				reference: "new",
+				message: "Combinar acesso.",
+				contactName: "Ana",
+				phone: "11900000001",
+			},
+			operationId: "receipt",
+		});
+	});
+	await waitFor(() => expect(hook.result.current.own.isError).toBe(true));
+	expect(hook.result.current.own.data?.map((row) => row.reference)).toEqual([
+		"new",
+		"old",
+	]);
+	expect(hook.result.current.other.data?.map((row) => row.reference)).toEqual([
+		"other",
+	]);
+	expect(hook.result.current.all.data?.map((row) => row.reference)).toContain(
+		"new",
+	);
+});

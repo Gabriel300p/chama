@@ -120,19 +120,19 @@
       "origin": "packages/ui/src/composites/toast/toast-item.tsx",
       "target": "packages/ui/src/composites/Toast/ToastItem.tsx",
       "originSha256": "e8705cdf53e1573965d7a9990b89ee3575c9da88c3e93bb07a57a8c253f2d803",
-      "targetSha256": "cf42e13d30e4b3f8bf75a25242211205d0e03337b77aef2f43fb5557abed67c5"
+      "targetSha256": "6f5dc654d12f34886abc8e39b3e4fd2e413a36b0406e36097a01f8f9c1a3a2d1"
     },
     {
       "origin": "packages/ui/src/composites/toast/toast-viewport.tsx",
       "target": "packages/ui/src/composites/Toast/ToastViewport.tsx",
       "originSha256": "ee75f3c0605e289843873be74ebe880b8c333efdb276166a8347f288ac344ed1",
-      "targetSha256": "a3f0692699039b2011b2f0e392623cb94d866c9b5e877a35dae610bf341afb5f"
+      "targetSha256": "8b002d0840418f566258d3affeba4efb9e356a3a7594155ae4a1f98f7c0d95de"
     },
     {
       "origin": "packages/ui/src/composites/toast/toast.types.ts",
       "target": "packages/ui/src/composites/Toast/types.ts",
       "originSha256": "2cc870c8840d8cb935dfe18883399098de6d88d6b70825f0c05c069a8debb403",
-      "targetSha256": "a604f4586fc5d7c707c0839f3c632a4113c6c850f483552c6d4c3c4abbd312c5"
+      "targetSha256": "0c5825568e805ac2b813fcae655c570d3753b9d7412d896e4f8973a5aaa958b9"
     },
     {
       "origin": "packages/contexts/src/toast-provider.tsx",
@@ -179,7 +179,8 @@
       "Vibração retirada; prop opcional preservada com padrão false."
     ],
     "toast": [
-      "Pausa por foco além de mouse; timers idempotentes com cleanup ao desmontar/descartar; estado sem efeitos dentro de updater; labels e aria-expanded; movimento reduzido; viewport móvel sem overflow."
+      "Pausa por foco além de mouse; timers idempotentes com cleanup ao desmontar/descartar; estado sem efeitos dentro de updater; labels e aria-expanded; movimento reduzido; viewport móvel sem overflow.",
+      "Refinamento Admin/Loja: controles de 24px sem min-height global; cores Chama; anúncio único por toast com status/alert; classes diretamente no JSX."
     ],
     "animations": [
       "Apenas imports locais; wrappers e variantes originais mantidos."

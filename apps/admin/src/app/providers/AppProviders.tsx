@@ -4,7 +4,6 @@ import { HttpContactService } from "@chama/transport";
 import { ToastProvider } from "@chama/ui/composites";
 import { type ReactNode, useState } from "react";
 import { AdminSearchSchema } from "../search";
-import { TablePreferencesProvider } from "./TablePreferencesProvider";
 
 function AppProviders({ children }: { children: ReactNode }) {
 	const [runtime] = useState(() => {
@@ -26,7 +25,7 @@ function AppProviders({ children }: { children: ReactNode }) {
 			<AdminOperationProvider
 				service={runtime.isolated ? runtime.local : runtime.http}
 			>
-				<TablePreferencesProvider>{children}</TablePreferencesProvider>
+				{children}
 			</AdminOperationProvider>
 		</ToastProvider>
 	);

@@ -6,6 +6,7 @@ import {
 	redirect,
 } from "@tanstack/react-router";
 import { ContactsPage } from "../features/contacts";
+import { resolveDirectorySearch } from "../features/directory/schemas/search";
 import { AdminLayout } from "./layout/AdminLayout";
 import { AdminDemoPage } from "./pages/AdminDemoPage";
 import { AdminSearchSchema } from "./search";
@@ -27,7 +28,7 @@ const indexRoute = createRoute({
 	beforeLoad: ({ search }) => {
 		if (search.view === "contacts" || search.view === "activity")
 			throw redirect({
-				to: search.view === "contacts" ? "/contatos" : "/atividade",
+				to: "/contatos",
 				search: { ...search, view: undefined },
 				replace: true,
 			});
@@ -41,9 +42,34 @@ const contactsRoute = createRoute({
 const activityRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/atividade",
+	beforeLoad: ({ search }) => {
+		throw redirect({
+			to: "/contatos",
+			search: {
+				scenario: search.scenario,
+				settingsScenario: search.settingsScenario,
+				period: search.period,
+			},
+			replace: true,
+		});
+	},
+});
+const storesRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/lojas",
+	validateSearch: resolveDirectorySearch,
 	component: lazyRouteComponent(
-		() => import("../features/dashboard"),
-		"ActivityPage",
+		() => import("../features/directory"),
+		"StoresPage",
+	),
+});
+const couriersRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/entregadores",
+	validateSearch: resolveDirectorySearch,
+	component: lazyRouteComponent(
+		() => import("../features/directory"),
+		"CouriersPage",
 	),
 });
 const settingsRoute = createRoute({
@@ -65,6 +91,8 @@ const router = createRouter({
 		indexRoute,
 		contactsRoute,
 		activityRoute,
+		storesRoute,
+		couriersRoute,
 		settingsRoute,
 		demoRoute,
 	]),

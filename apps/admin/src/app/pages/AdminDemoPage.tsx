@@ -1,5 +1,3 @@
-import { SharedDemoReset } from "./SharedDemoReset";
-
 const contactScenarios = [
 	["normal", "Contatos de exemplo"],
 	["empty", "Nenhum contato"],
@@ -28,11 +26,15 @@ function AdminDemoPage() {
 			</h1>
 			<p className="text-sm text-muted-foreground">
 				A entrada normal acompanha os contatos da sessão compartilhada. Os
-				cenários abaixo usam contatos locais isolados. Pausas e tempo de atenção
-				são temporários neste Admin; as preferências da tabela permanecem neste
-				navegador.
+				cenários abaixo usam contatos locais isolados. Os ajustes da plataforma
+				e o reinício dos dados ficam em Configurações.
 			</p>
-			<SharedDemoReset />
+			<a
+				href={`${import.meta.env.BASE_URL}configuracoes#ajustes-da-plataforma`}
+				className="inline-flex min-h-12 items-center underline underline-offset-4"
+			>
+				Abrir ajustes da plataforma
+			</a>
 			<section className="rounded-2xl bg-card p-6">
 				<h2 className="font-display text-lg font-[550]">Contatos</h2>
 				<ul className="mt-4 space-y-2">

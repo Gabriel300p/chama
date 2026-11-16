@@ -1,103 +1,98 @@
-import type { Contact, Period } from "@chama/domain";
-import { Button } from "@chama/ui/primitives";
-import {
-	BellRingingIcon,
-	CheckCircleIcon,
-	PaperPlaneTiltIcon,
-} from "@phosphor-icons/react";
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
-import {
-	panel,
-	sectionHeading,
-	textLink,
-} from "../../../shared/components/styles";
+import { TIME_ZONE } from "@chama/domain";
+import { CheckIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
+import { EntityLink } from "../../../shared/components/EntityLink";
 import { dateTime } from "../../../shared/format";
-import { selectActivity } from "../models/dashboard";
+import type { selectActivity } from "../models/dashboard";
+import { DashboardEmptyState } from "./DashboardEmptyState";
 
-const labels = {
-	created: "pediu um retorno",
-	notified: "recebeu um aviso simulado",
-	confirmed: "confirmou a conversa",
-};
-const icons = {
-	created: PaperPlaneTiltIcon,
-	notified: BellRingingIcon,
-	confirmed: CheckCircleIcon,
-};
+const eventTime = new Intl.DateTimeFormat("pt-BR", {
+	timeZone: TIME_ZONE,
+	day: "2-digit",
+	month: "2-digit",
+	hour: "2-digit",
+	minute: "2-digit",
+});
 function ActivityList({
-	contacts,
-	period,
-	full = false,
+	events,
+	open,
 }: {
-	contacts: Contact[];
-	period: Period;
-	full?: boolean;
+	events: ReturnType<typeof selectActivity>;
+	open: (id: string) => void;
 }) {
-	const [limit, setLimit] = useState(60);
-	const events = selectActivity(contacts, period);
 	return (
-		<section className={`activity-panel ${panel}`}>
-			<div className="flex flex-wrap items-start justify-between gap-2">
-				<div>
-					<h2 className={sectionHeading}>
-						{full ? "Atividade da operação" : "Atividade recente"}
-					</h2>
-					<p className="mt-1 text-xs text-muted-foreground">
-						Eventos registrados no período selecionado.
-					</p>
-				</div>
-				{!full && (
-					<Link to="/atividade" search={{ period }} className={textLink}>
-						Ver todas
-					</Link>
-				)}
-			</div>
+		<section
+			aria-labelledby="activity-heading"
+			className="flex h-full min-w-0 flex-col rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
+		>
+			<h2 id="activity-heading" className="font-display text-lg font-semibold">
+				Atividade recente
+			</h2>
+			<p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+				Última mudança de cada contato no período.
+			</p>
 			{events.length ? (
-				<ol className="mt-5 space-y-5">
-					{events.slice(0, full ? limit : 4).map((event) => {
-						const Icon = icons[event.kind];
-						return (
-							<li key={event.id} className="flex items-start gap-3">
-								<span className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary">
-									<Icon
-										className={`size-4 ${event.kind === "confirmed" ? "text-[var(--status-attended)]" : "text-muted-foreground"}`}
-									/>
-								</span>
-								<div className="min-w-0 flex-1">
-									<p className="text-xs leading-relaxed">
-										<strong className="font-semibold">
-											{event.kind === "notified" ? event.courier : event.actor}
-										</strong>{" "}
-										{labels[event.kind]}
-									</p>
-									<p className="mt-1 text-[11px] text-muted-foreground">
-										Pedido {event.reference}
-									</p>
-									<time
-										className="mt-1 block text-[11px] text-muted-foreground"
-										dateTime={event.at}
+				<ol className="mt-4 divide-y divide-border/50">
+					{events.map((event) => (
+						<li key={event.contactId} className="flex items-center gap-3 py-4">
+							<span
+								aria-hidden="true"
+								className={`flex size-8 shrink-0 items-center justify-center rounded-full ${event.kind === "confirmed" ? "bg-success/10 text-success" : "bg-secondary text-muted-foreground"}`}
+							>
+								{event.kind === "confirmed" ? (
+									<CheckIcon className="size-4" />
+								) : (
+									<PaperPlaneTiltIcon className="size-4" />
+								)}
+							</span>
+							<div className="min-w-0 flex-1">
+								<div className="flex min-w-0 items-center justify-between gap-2">
+									<button
+										type="button"
+										onClick={() => open(event.contactId)}
+										aria-label={`Ver pedido ${event.reference}`}
+										title={`Pedido ${event.reference}`}
+										className="min-h-6 min-w-0 truncate rounded text-left text-xs font-semibold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
 									>
-										{dateTime(event.at)}
+										Pedido {event.reference}
+									</button>
+									<time
+										dateTime={event.at}
+										title={dateTime(event.at)}
+										className="shrink-0 whitespace-nowrap text-[10px] tabular-nums text-muted-foreground"
+									>
+										{eventTime.format(new Date(event.at))}
 									</time>
 								</div>
-							</li>
-						);
-					})}
+								<div className="mt-1 flex min-w-0 items-center gap-1.5 text-[11px]">
+									<span
+										className={`shrink-0 ${event.kind === "confirmed" ? "text-success" : "text-muted-foreground"}`}
+									>
+										{event.kind === "confirmed"
+											? "Conversa confirmada"
+											: "Solicitação registrada"}
+									</span>
+									<span aria-hidden="true" className="text-muted-foreground">
+										·
+									</span>
+									<EntityLink
+										compact
+										kind="stores"
+										id={event.storeId}
+										name={event.store}
+										className="min-h-6 min-w-0 truncate text-[11px] font-normal text-muted-foreground sm:min-h-6"
+									>
+										<span className="truncate">{event.store}</span>
+									</EntityLink>
+								</div>
+							</div>
+						</li>
+					))}
 				</ol>
 			) : (
-				<p className="py-10 text-sm text-muted-foreground">
-					As novidades aparecem com os primeiros contatos.
-				</p>
-			)}
-			{full && events.length > limit && (
-				<Button
-					className="mt-6 min-h-12"
-					variant="outline"
-					onClick={() => setLimit((value) => value + 60)}
-				>
-					Ver mais atividades
-				</Button>
+				<DashboardEmptyState
+					title="Nenhuma atividade no período"
+					description="Os próximos pedidos e confirmações aparecem por aqui."
+				/>
 			)}
 		</section>
 	);
