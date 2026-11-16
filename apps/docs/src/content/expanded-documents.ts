@@ -1,4 +1,4 @@
-import architecture from "../../../../docs/architecture/README.md?raw";
+import architecture from "../../../../docs/architecture/public-demo.md?raw";
 import f02 from "../../../../docs/entrega-chama/marco-02/conteudo/f02.md?raw";
 import f03 from "../../../../docs/entrega-chama/marco-02/conteudo/f03.md?raw";
 import f04 from "../../../../docs/entrega-chama/marco-02/conteudo/f04.md?raw";

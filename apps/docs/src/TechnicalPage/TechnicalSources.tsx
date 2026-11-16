@@ -1,0 +1,137 @@
+import { Link } from "@tanstack/react-router";
+import aiSynthesis from "../../../../docs/definicao-chama/08-ia-sintese.md?url&no-inline";
+import aiDiary from "../../../../docs/definicao-chama/09-ia-diario.md?url&no-inline";
+import aiReview from "../../../../docs/definicao-chama/10-revisao-entrega.md?url&no-inline";
+import Sources from "../../../../docs/engineering/sources.json";
+import sourceDownload from "../../../../docs/engineering/sources.json?url&no-inline";
+import { ProcessExamples } from "../content/process";
+
+const ApiSources = [
+	["Servidor HTTP e SSE", "apps/api/src/server.ts"],
+	["Store e idempotência", "packages/mock/src/store.ts"],
+	["Schemas de contato", "packages/transport/src/protocol.ts"],
+	["Schemas e contratos de push", "packages/domain/src/push.ts"],
+	["Envio e lembretes", "apps/api/src/push/hub.ts"],
+	["Handoff de memória", "apps/api/src/startup-snapshot.ts"],
+] as const;
+
+function TechnicalSources({
+	kind,
+}: {
+	kind: "architecture" | "technologies" | "ai";
+}) {
+	const api = Sources.sources.find((source) => source.id === "api");
+	return (
+		<div>
+			<p>
+				Observação registrada em{" "}
+				<time dateTime={Sources.checkedAt}>
+					{new Date(Sources.checkedAt).toLocaleString("pt-BR", {
+						timeZone: "UTC",
+					})}{" "}
+					UTC
+				</time>
+				. As fontes são fixadas por revisão; o repositório pode exigir acesso.
+				Os downloads desta página permanecem disponíveis na Central.
+			</p>
+			<section
+				className="diagram-table mt-5"
+				aria-label="Revisões examinadas por componente"
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: the table scrolls horizontally and needs keyboard access.
+				tabIndex={0}
+			>
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Componente</th>
+							<th scope="col">Revisão e vínculo</th>
+						</tr>
+					</thead>
+					<tbody>
+						{Sources.sources.map((source) => (
+							<tr key={source.id}>
+								<th scope="row">{source.label}</th>
+								<td>
+									<a href={`${Sources.repository}/tree/${source.revision}`}>
+										<code>{source.revision.slice(0, 12)}</code> ↗
+									</a>
+									<p className="mt-2 text-xs text-muted-foreground">
+										{"binding" in source
+											? source.binding
+											: "Identidade observada no release.json do destino público."}
+									</p>
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</section>
+			<p className="docs-note mt-4">
+				A linha da Central registra a base observada antes desta atualização. A
+				revisão documental publicada está no release.json atual. /api/health não
+				fornece hash de código: o vínculo da API usa a unit ativa, a árvore de
+				fonte e os registros de publicação. Isso não transforma a resposta de
+				saúde em atestado de versão.
+			</p>
+			{kind === "architecture" && api ? (
+				<ul className="mt-5">
+					{ApiSources.map(([label, path]) => (
+						<li key={path}>
+							<a href={`${Sources.repository}/blob/${api.revision}/${path}`}>
+								{label} ↗
+							</a>
+						</li>
+					))}
+				</ul>
+			) : null}
+			{kind === "ai" ? (
+				<>
+					<h3 className="mt-8 font-display text-lg">Registros do processo</h3>
+					<ul>
+						<li>
+							<a href={aiSynthesis} download>
+								Síntese da definição inicial · Markdown
+							</a>
+						</li>
+						<li>
+							<a href={aiDiary} download>
+								Diário seletivo · Markdown
+							</a>
+						</li>
+						<li>
+							<a href={aiReview} download>
+								Revisão independente e seus limites · Markdown
+							</a>
+						</li>
+					</ul>
+					<details className="mt-5">
+						<summary className="cursor-pointer py-2">
+							Três exemplos documentados de decisão
+						</summary>
+						{ProcessExamples.map((example) => (
+							<div key={example.title} className="mt-5">
+								<h3 className="font-semibold">{example.title}</h3>
+								<p>{example.proposal}</p>
+								<p>{example.judgment}</p>
+								<p>{example.result}</p>
+								<p className="docs-note">{example.source}</p>
+							</div>
+						))}
+					</details>
+				</>
+			) : null}
+			<p className="mt-5">
+				<a href={sourceDownload} download>
+					Baixar proveniência da conferência · JSON
+				</a>
+			</p>
+			<p className="mt-5">
+				<Link to="/engineering/architecture">Arquitetura</Link> ·{" "}
+				<Link to="/engineering/technologies">Tecnologias</Link> ·{" "}
+				<Link to="/engineering/process">Inteligência artificial</Link> ·{" "}
+				<Link to="/product/delivery">Entrega atual</Link>
+			</p>
+		</div>
+	);
+}
+export { TechnicalSources };

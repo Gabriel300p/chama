@@ -35,9 +35,9 @@ const Presentation = lazyRouteComponent(
 	() => import("./Presentation"),
 	"Presentation",
 );
-const ProcessPage = lazyRouteComponent(
-	() => import("./ProcessPage"),
-	"ProcessPage",
+const TechnicalPage = lazyRouteComponent(
+	() => import("./TechnicalPage"),
+	"TechnicalPage",
 );
 const CourierEngineeringPage = lazyRouteComponent(
 	() => import("./CourierEngineeringPage"),
@@ -152,7 +152,9 @@ const Pages = [
 		path: `/apresentacao/${slug}`,
 		component: Presentation,
 	})),
-	{ path: "/engineering/process", component: ProcessPage },
+	{ path: "/engineering/process", component: TechnicalPage },
+	{ path: "/engineering/architecture", component: TechnicalPage },
+	{ path: "/engineering/technologies", component: TechnicalPage },
 	{ path: "/engineering/entregador", component: CourierEngineeringPage },
 	{ path: "/design/evolution/entregador", component: CourierEvolutionPage },
 	...[
@@ -201,7 +203,6 @@ const Pages = [
 		"/patterns/operational-support",
 		"/patterns/store-availability",
 		"/patterns/states",
-		"/engineering/architecture",
 	].map((path) => ({ path, component: ExpandedPage })),
 	{ path: "/product/overview", component: ProductPage },
 	{ path: "/product/journey", component: JourneyPage },

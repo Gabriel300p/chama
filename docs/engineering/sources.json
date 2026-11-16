@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-16T21:23:51.564956+00:00",
+  "owner": "Gabriel",
+  "environment": "Demonstração pública",
+  "repository": "https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto",
+  "documentationBase": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+  "sources": [
+    {
+      "id": "central",
+      "label": "Central antes desta revisão",
+      "url": "https://chama-portfolio.vercel.app",
+      "revision": "67f044670f88165406ffa03c57658c0c208b43af",
+      "builtAt": "2026-11-16T20:27:24.757462+00:00",
+      "sourceDirty": false
+    },
+    {
+      "id": "loja",
+      "label": "Loja",
+      "url": "https://chama-loja.vercel.app",
+      "revision": "900956372600f10973cab204657bd9f82f798866",
+      "builtAt": "2026-11-16T20:27:24.757462+00:00",
+      "sourceDirty": false
+    },
+    {
+      "id": "entregador",
+      "label": "Entregador",
+      "url": "https://chama-entregador.vercel.app",
+      "revision": "1abc97b65331254f499d09e668d5184d2a826d52",
+      "builtAt": "2026-11-16T20:17:43.319Z",
+      "sourceDirty": false
+    },
+    {
+      "id": "admin",
+      "label": "Admin",
+      "url": "https://chama-admin.vercel.app",
+      "revision": "e5253f4a03e3f24ff29e7a5cb66a3681918c9d8f",
+      "builtAt": "2026-11-16T20:27:24.757462+00:00",
+      "sourceDirty": false
+    },
+    {
+      "id": "api",
+      "label": "Fonte do processo público da API",
+      "url": "https://chama-portfolio.vercel.app/api/health",
+      "revision": "e4ca3f2ab480bebb2d2620d554fd0b3d2ec350b2",
+      "binding": "Unit ativa em chama-courier-push; árvore limpa; código conferido com o release do Entregador. /health não fornece revisão de código."
+    }
+  ],
+  "runtime": {
+    "node": "v22.23.3",
+    "binding": "Executável /usr/bin/node da unit pública; observação do ambiente, separada da versão mínima do manifesto."
+  }
+}

@@ -21,13 +21,18 @@ const Navigation = [
 	},
 	{
 		group: "Engenharia",
-		label: "Construção com IA",
+		label: "Ficha de inteligência artificial",
 		path: "/engineering/process",
 	},
 	{
 		group: "Engenharia",
 		label: "Arquitetura e responsabilidades",
 		path: "/engineering/architecture",
+	},
+	{
+		group: "Engenharia",
+		label: "Ficha de tecnologias",
+		path: "/engineering/technologies",
 	},
 	{
 		group: "Engenharia",

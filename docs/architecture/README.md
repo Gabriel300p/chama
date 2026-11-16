@@ -1,3 +1,9 @@
+# Arquitetura do Chama — índice e histórico
+
+A referência atual da demonstração pública é [Arquitetura da API e dos apps](public-demo.md), conferida em 16/11/2026. Ela distingue os releases de cada frontend, o processo público e os cenários locais.
+
+As seções abaixo preservam o registro da integração e do preview privado. Descrições anteriores de configurações locais, salas por visitante ou ausência de push não devem ser usadas para caracterizar o público atual. O código compartilhado e os ambientes podem estar em revisões diferentes.
+
 [Avaliação e finalização do Entregador](entregador-finalizacao.md): exemplos antes/depois, estados, performance e validação.
 
 # Arquitetura do Chama
