@@ -18,6 +18,7 @@ await mkdir(OUTPUT, { recursive: true });
 const browser = await chromium.launch({
 	executablePath: process.env.CHAMA_CHROME ?? "/usr/bin/google-chrome",
 	chromiumSandbox: true,
+	downloadsPath: process.env.CHAMA_DOWNLOADS_DIR,
 });
 const context = await browser.newContext({
 	viewport: { width: 1440, height: 1000 },

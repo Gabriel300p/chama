@@ -2,6 +2,10 @@
 
 [Entrega e evidências da reconstrução do solicitante em 16/11/2026](refactor-20261116.md).
 
+[Fechamento do solicitante: tabela, filtros, CSV, toasts e evidências](../entrega-chama/solicitante-demonstracao.md).
+
+[API de tabela, filtros, CSV e toasts compartilhados](../../packages/ui/README.md). O solicitante controla a consulta e sua URL; a UI recebe dados, estado e callbacks. Ação de sucesso usa `ToastProvider` no escopo do app; validações permanecem no formulário. Colunas opcionais ampliam a API da tabela iniciada no admin sem alterar os parâmetros existentes.
+
 ## Dependências e responsabilidade
 
 | Módulo | Responsabilidade | Dependências internas |

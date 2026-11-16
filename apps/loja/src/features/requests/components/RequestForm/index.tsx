@@ -1,5 +1,5 @@
 import { Button } from "@chama/ui/primitives";
-import { CheckCircleIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { RequestStyles } from "../../styles";
 import { DuplicateRequestDialog } from "../DuplicateRequestDialog";
 import { RequestField } from "../RequestField";
@@ -9,19 +9,12 @@ import type { RequestFormProps } from "./types";
 import { useRequestForm } from "./useRequestForm";
 
 function RequestForm({ pair, onExisting }: RequestFormProps) {
-	const { form, mutation, success, duplicateId, send, saveDraft } =
-		useRequestForm(pair);
+	const { form, mutation, duplicateId, send, saveDraft } = useRequestForm(
+		pair,
+		onExisting,
+	);
 	return (
 		<section className={RequestStyles.panel} aria-label="Pedir retorno">
-			{success && (
-				<div className={Styles.success} aria-live="polite">
-					<CheckCircleIcon size={22} aria-hidden="true" />
-					<div>
-						<strong>Pronto! Retorno solicitado para {success}.</strong>
-						<p>Você acompanha o pedido ao lado.</p>
-					</div>
-				</div>
-			)}
 			<form onSubmit={form.handleSubmit((data) => send(data))} noValidate>
 				<fieldset disabled={mutation.isPending} className={Styles.form}>
 					<RequestField

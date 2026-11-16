@@ -140,7 +140,7 @@ try {
 			const started = Date.now();
 			await send();
 			await expect(
-				store.getByText(`Pronto! Retorno solicitado para ${reference}.`, {
+				store.getByText(`Pedido ${reference}.`, {
 					exact: true,
 				}),
 			).toBeVisible();
@@ -174,7 +174,10 @@ try {
 			await store.goto(`${origins.loja}/contatos?participant=${participant}`);
 			await ready(store);
 			await expect(
-				store.getByText(`Pedido ${reference}`, { exact: true }),
+				store.getByRole("button", {
+					name: `Ver pedido ${reference}`,
+					exact: true,
+				}),
 			).toBeVisible();
 			const contacts = (await snapshot()).contacts;
 			const contact = contacts.find(
@@ -232,7 +235,7 @@ try {
 			await store.unroute("**/api/contacts", handler);
 			await send();
 			await expect(
-				store.getByText(`Pronto! Retorno solicitado para ${reference}.`, {
+				store.getByText(`Pedido ${reference}.`, {
 					exact: true,
 				}),
 			).toBeVisible();
@@ -279,10 +282,7 @@ try {
 				.getByRole("button", { name: "Pedir retorno", exact: true })
 				.click();
 			await expect(
-				otherStore.getByText(
-					`Pronto! Retorno solicitado para ${missedReference}.`,
-					{ exact: true },
-				),
+				otherStore.getByText(`Pedido ${missedReference}.`, { exact: true }),
 			).toBeVisible();
 			await otherStore.close();
 			await expect(

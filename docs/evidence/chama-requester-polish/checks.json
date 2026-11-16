@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-11-16T04:59:24.222641+00:00",
+  "codeRevision": "a6d661225a8e0c02569e7858c8b35a4bf183592e",
+  "targets": [
+    "lint",
+    "typecheck",
+    "test",
+    "build"
+  ],
+  "projects": 13,
+  "tasks": 41,
+  "cachedTasks": 29,
+  "uiTests": 19,
+  "requesterModelTests": 8,
+  "boundarySourceFiles": 252,
+  "productGroups": 8,
+  "requesterGroups": 13,
+  "polishGroups": 8,
+  "integrationGroups": 8,
+  "docsChecks": 16,
+  "browsers": {
+    "chromiumSandbox": true,
+    "browserOsUser": "nobody",
+    "ownRunner": true
+  },
+  "csv": {
+    "visible-columns.csv": {
+      "bytes": 2633,
+      "sha256": "c402f7938990c9e7567c2ff4eead74aa386e1bab07f5f63e679244f990be873b",
+      "utf8Bom": true
+    },
+    "special-characters.csv": {
+      "bytes": 145,
+      "sha256": "7cd3e21a50c506c7dbaba4e84ae31e9dbe107286c9f07f95d963f2b82e2cd245",
+      "utf8Bom": true
+    }
+  }
+}

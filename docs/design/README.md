@@ -15,6 +15,10 @@ Direção solicitada por Gabriel e plano aprovado para atualizar o app atual da 
 - Refinamento solicitado em 16/11: “Tire esse tanto de borda. Deixe mais clean”. Escopo: área do solicitante do Chama. Removidos contornos dos painéis, divisórias da lista e do resumo de contato, molduras dos ícones e bordas decorativas de histórico/diálogos. Formulário em superfície sem sombra, acompanhamento aberto sobre o fundo; agrupamento por espaço. Bordas funcionais de campos e ações secundárias, foco e indicação da navegação ativa preservados.
 - Ajuste posterior do solicitante: removidos o título “Um novo chama”, o subtítulo e o ícone de abertura do formulário. “Aguardando retorno” volta a ter superfície #1C1C1C sem contorno. Inputs, textarea e select usam preenchimento #292929 sem bordas em repouso; foco por outline e erro por mensagem/realce de estado. Esta revisão substitui a decisão anterior de manter bordas nos campos.
 
+## Solicitante · tabela e toasts de 16/11/2026
+
+A revisão seguinte do solicitante mantém a top bar, as duas superfícies sem contornos e os campos preenchidos sem borda. O histórico passa a usar tabela com cabeçalhos ordenáveis no desktop e cartões no celular; filtros têm rótulos, chips removíveis e ações neutras de colunas/exportação. O sucesso usa toast no canto superior direito, com ícone semântico, identificação do pedido e ação para abrir o modal, sem mover o foco ao surgir. A referência de composição é a família de toasts da B-Boss; cores, fontes, superfícies e movimento reduzido continuam Chama. Detalhes ocultam o identificador técnico, formatam telefone e organizam mensagem/atividade por espaço. Esta decisão é específica do solicitante; os componentes compartilhados não impõem uma migração ao admin.
+
 ## Direção anterior · entregador e admin
 
 Substituiu a direção do piloto e a primeira composição escura Nx. Plano anterior aprovado pelo usuário: interface clara, acolhedora, Manrope, texto grafite, ação coral; voz descontraída e movimento fluido.
