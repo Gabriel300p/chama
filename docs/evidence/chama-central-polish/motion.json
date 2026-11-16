@@ -1,0 +1,335 @@
+{
+  "origin": "http://127.0.0.1:4676",
+  "observedAt": "2026-11-16T21:56:46.254Z",
+  "scenarios": [
+    {
+      "reducedMotion": "no-preference",
+      "hover": {
+        "y": -4,
+        "scale": 1
+      },
+      "pressScale": 0.99,
+      "frames": [
+        {
+          "ms": 0.20000004768371582,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 28.200000047683716,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 68.20000004768372,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 93.40000009536743,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 125.30000019073486,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 168.70000004768372,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 333.5,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 404.10000014305115,
+          "route": "/product/overview",
+          "opacity": 0,
+          "y": 8,
+          "headings": 1
+        },
+        {
+          "ms": 415.80000019073486,
+          "route": "/product/overview",
+          "opacity": 0,
+          "y": 6.62791,
+          "headings": 1
+        },
+        {
+          "ms": 469.40000009536743,
+          "route": "/product/overview",
+          "opacity": 0.719472,
+          "y": 2.02026,
+          "headings": 1
+        },
+        {
+          "ms": 507.10000014305115,
+          "route": "/product/overview",
+          "opacity": 0.875,
+          "y": 0.794716,
+          "headings": 1
+        },
+        {
+          "ms": 545,
+          "route": "/product/overview",
+          "opacity": 0.947701,
+          "y": 0.292192,
+          "headings": 1
+        },
+        {
+          "ms": 553,
+          "route": "/product/overview",
+          "opacity": 0.967564,
+          "y": 0.230113,
+          "headings": 1
+        },
+        {
+          "ms": 602.3000001907349,
+          "route": "/product/overview",
+          "opacity": 0.99417,
+          "y": 0.0407922,
+          "headings": 1
+        },
+        {
+          "ms": 642.7000000476837,
+          "route": "/product/overview",
+          "opacity": 0.998928,
+          "y": 0.0039963,
+          "headings": 1
+        },
+        {
+          "ms": 706.2000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 741,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 781.8000001907349,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        }
+      ],
+      "historyAndFocus": true,
+      "legacyPresentationRedirects": 6,
+      "video": "/root/workspaces/chama-central-polish/output/central-polish/motion/video/page@2231a424bad403d5be2e16fbcc4601be.webm"
+    },
+    {
+      "reducedMotion": "reduce",
+      "hover": {
+        "y": 0,
+        "scale": 1
+      },
+      "pressScale": 1,
+      "frames": [
+        {
+          "ms": 0,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 19.90000009536743,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 30.40000009536743,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 39.200000047683716,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 161,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 232.10000014305115,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 249.70000004768372,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 289.10000014305115,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 359,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 364.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 387.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 421.2000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 422.5,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 441.90000009536743,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 456.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 474,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 491.10000014305115,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 507.60000014305115,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 526,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 539,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 557.2000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 572.6000001430511,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 590.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 609.3000001907349,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 623.8000001907349,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        }
+      ],
+      "historyAndFocus": true,
+      "legacyPresentationRedirects": 6,
+      "video": "/root/workspaces/chama-central-polish/output/central-polish/motion/video/page@80f92d54a11af6436fb0e01e294a4577.webm"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

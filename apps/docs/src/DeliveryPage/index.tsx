@@ -44,10 +44,11 @@ function DeliveryPage() {
 								<div>
 									<h3>Admin</h3>
 									<p>
-										Indicadores, filtros, detalhe, atividade, preferências de
-										tabela e configurações operacionais. Pausa por loja e tempo
-										de atenção usam o mesmo serviço dos contatos. Apoio
-										integrado continua pendente.
+										Dashboard visual, contatos, lojas e entregadores com
+										filtros, detalhe e exportação. Atividade recente integra o
+										dashboard; ajustes de tabela ficam na própria listagem.
+										Pausa por loja, reinício e tempo de atenção usam o mesmo
+										serviço dos contatos. Apoio integrado continua pendente.
 									</p>
 								</div>
 								<div>
@@ -63,6 +64,30 @@ function DeliveryPage() {
 								</div>
 							</div>
 							<DemoLinks />
+						</>
+					),
+				},
+				{
+					id: "admin-qualidade",
+					title: "Admin: fechamento técnico e teste prático",
+					content: (
+						<>
+							<p>
+								O visual aprovado foi preservado. A revisão concentra os
+								cálculos e links dos cards, sincroniza configurações entre abas
+								sem apagar rascunhos e esclarece o alcance compartilhado do
+								reinício.
+							</p>
+							<p>
+								<Link to="/engineering/admin">
+									Antes/depois, SOLID, riscos, critérios do teste e evidências →
+								</Link>
+							</p>
+							<p>
+								Publicação do Admin e da Central na Vercel. Submissão ao
+								Classroom está fora deste fechamento; publicação não comprova
+								entrega acadêmica.
+							</p>
 						</>
 					),
 				},

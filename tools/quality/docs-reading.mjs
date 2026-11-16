@@ -119,7 +119,7 @@ try {
 			for (const image of await page.locator(".app-card img").all())
 				assert.equal(
 					await image.evaluate((e) => e.complete && e.naturalWidth > 0),
-					"true",
+					true,
 				);
 		}
 		for (const theme of ["light", "dark"]) {

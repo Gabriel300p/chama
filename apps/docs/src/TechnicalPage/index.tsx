@@ -1,4 +1,4 @@
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import {
 	TechnicalDocuments,
 	technicalSections,
@@ -40,6 +40,31 @@ function TechnicalPage() {
 						</>
 					),
 				})),
+				...(document.kind === "ai"
+					? [
+							{
+								id: "admin-qualidade",
+								title: "Admin: decisão humana e refatoração focada",
+								content: (
+									<>
+										<p>
+											Gabriel rejeitou alternativas de dashboard, escolheu a
+											direção visual e pediu preservar a edição local durante
+											mudanças entre abas. A IA apoiou a inspeção do código, a
+											refatoração e os testes. O fechamento registra intenção
+											inferida, antes/depois e limites sem alegar pesquisa ou
+											ganho de performance não medido.
+										</p>
+										<p>
+											<Link to="/engineering/admin">
+												Consultar o fechamento do Admin →
+											</Link>
+										</p>
+									</>
+								),
+							},
+						]
+					: []),
 				{
 					id: "fontes",
 					title: "Fontes e revisões",

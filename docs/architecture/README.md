@@ -4,6 +4,8 @@ A referência atual da demonstração pública é [Arquitetura da API e dos apps
 
 As seções abaixo preservam o registro da integração e do preview privado. Descrições anteriores de configurações locais, salas por visitante ou ausência de push não devem ser usadas para caracterizar o público atual. O código compartilhado e os ambientes podem estar em revisões diferentes.
 
+[Fechamento do Admin](admin-finalizacao.md): avaliação, engenharia reversa, SOLID, antes/depois e cobertura do teste prático.
+
 [Avaliação e finalização do Entregador](entregador-finalizacao.md): exemplos antes/depois, estados, performance e validação.
 
 # Arquitetura do Chama
@@ -57,11 +59,13 @@ Foram adaptados os padrões de composição; não foram copiados singleton de Qu
 
 ## Admin consolidado
 
-O Admin organiza rotas/providers/layout em `app`, consulta e dashboard em `features`, e preferências de apresentação em `shared`. O provider de contatos mantém a entrada normal por HTTP/SSE; somente cenários conhecidos e explícitos usam a instância local. O `/__demo` preserva o reinício confirmado da sessão compartilhada. Atualizações de frontend não exigem reiniciar a API.
+O Admin organiza rotas/providers/layout em `app`, funcionalidades em `features` e composições comuns em `shared`. O provider de contatos mantém a entrada normal por HTTP/SSE; somente cenários conhecidos e explícitos usam a instância local. O reinício confirmado fica em Configurações; `/__demo` reúne cenários e um acesso aos ajustes. Atualizações de frontend não exigem reiniciar a API.
 
-A consulta consome os componentes portados da B-Boss em `@chama/ui/composites`: tabela responsiva, cards, filtros pesquisáveis, busca, chips e paginação. O app controla filtros/ordenação/URL e fornece o conjunto já paginado. CSV usa o conjunto filtrado e ordenado inteiro, com os dados das colunas visíveis; não exporta a ação de detalhes ou dados ocultos. A UI não conhece contatos, serviços ou fixtures.
+A consulta consome os componentes portados da B-Boss em `@chama/ui/composites`: tabela responsiva, cards, filtros pesquisáveis, busca, chips e paginação. O app controla filtros/ordenação/URL e fornece o conjunto já paginado. Todas as colunas e informações dos cards ficam disponíveis, com densidade padrão. A URL controla 10/25/50 registros por página, com padrão de dez; preferências antigas do navegador não são mais lidas. CSV usa o conjunto filtrado e ordenado inteiro com as colunas de dados visíveis, excluindo ações e identificadores técnicos. A UI não conhece serviços ou fixtures.
 
-Disponibilidade e tempo visual de atenção são contratos próprios do domínio, com provider/hooks aditivos em data e serviço isolado no mock, reexportado por demo. São temporários e não bloqueiam envios da loja. Os contatos continuam pertencendo à API compartilhada. Preferências visuais usam `chama.admin.table-preferences.v1`; URL válida prevalece sobre o tamanho salvo. Rascunhos e Salvar/Descartar permanecem sob responsabilidade do Admin. Confirmações de sucesso usam o provider compartilhado de toasts; erros permanecem no formulário.
+Disponibilidade e tempo visual de atenção são contratos próprios do domínio, com provider/hooks em data. No acesso normal, a API compartilha os ajustes da sessão e pausas bloqueiam novos pedidos da loja. Cenários explícitos mantêm o serviço local isolado. Rascunhos e Salvar/Descartar permanecem sob responsabilidade do Admin; sucesso usa toasts e falhas ficam no formulário. Formulário limpo acompanha o valor salvo recebido; edição local é preservada com aviso de atualização externa. Descartar restaura o último valor recebido. Escritas continuam sem controle de concorrência por versão.
+
+`ContactService.reset` é uma capacidade opcional com modos `empty` e `examples`. `useResetPlatform` cancela leituras em curso, executa a mutação sem repetição automática e reconcilia consultas de contatos e operação, inclusive se a resposta se perder. O HTTP reutiliza `POST /api/demo/reset`; a apresentação não testa classes de transporte. Em Configurações, Ajustes da plataforma reúne atenção e reinício em linhas compactas, após o grid de lojas. [Entrega e validação](../entrega-chama/admin-platform-settings.md).
 
 
 [Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e uma operação fictícia compartilhada entre dispositivos.

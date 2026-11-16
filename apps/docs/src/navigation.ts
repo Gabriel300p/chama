@@ -39,6 +39,11 @@ const ExistingPages = [
 		label: "Evolução do Entregador",
 		path: "/design/evolution/entregador",
 	},
+	{
+		group: "Engenharia",
+		label: "Admin: código e qualidade",
+		path: "/engineering/admin",
+	},
 	{ group: "Marca", label: "Visão geral", path: "/brand" },
 	...[
 		["identidade", "Identidade visual"],

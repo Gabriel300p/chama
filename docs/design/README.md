@@ -155,3 +155,9 @@ Referência reutilizada e inspecionada: `docs/evidence/chama-home-navigation/dar
 ## Central · fichas técnicas · 16/11/2026
 
 Gabriel escolheu manter a linguagem atual da Central nas páginas de arquitetura, tecnologias e IA. Reutilizados shell, temas, tipografia, abertura em camadas, tabelas e navegação; o mapa atual usa blocos de responsabilidades expansíveis. Referências inspecionadas: Fundamentos no celular para hierarquia editorial e legibilidade; Construção para a relação entre participação da IA, decisão humana e resultado; Central a150b37 para a organização vigente. Não foi escolhida outra direção visual. Origem, contribuições e verificações em [evidências das fichas](../evidence/chama-technical-sheets/README.md).
+
+## Central · acabamento visual e navegação · 16/11/2026
+
+Gabriel pediu a foto de Problema e oportunidade vertical com texto ao lado, o cinza do Admin, mais visibilidade para Padrões de uso e landing, ícones e navegação mais fluida. Sobre os cards da home: “Gosto das ilutrações mas o resto queria mudar”; rejeitou o raio inconsistente e o botão com sombra. O feedback vale para esta Central.
+
+Referências efetivamente inspecionadas: Admin/Configurações para fundo grafite e hierarquia de superfícies; Central anterior para grade, ilustrações e shell. A revisão preserva os objetos 3D, usa cards com raio de 16px e ação integrada sem sombra, retrato sem recorte e navegação com ícones Phosphor. Padrões inicia aberto; a landing ganha painel próprio abaixo de Visão geral. Framer Motion coordena páginas, cards e expansão, respeitando a preferência de movimento reduzido inclusive quando muda com a sessão aberta. As quatro famílias e os submenus completos continuam. Não há nova aprovação estética do resultado nem medição de benefício. [Fontes, hashes e verificação](../evidence/chama-central-polish/README.md).

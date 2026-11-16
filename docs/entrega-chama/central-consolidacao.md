@@ -44,3 +44,9 @@ Resultados da etapa atual ficam em `docs/evidence/chama-central-consolidation/`.
 Publicada e verificada em https://chama-portfolio.vercel.app/, fonte `a150b3702d0d8cae07c6013b06257c53ef575997`. A abertura, os quatro grupos com submenus completos, as sete sínteses e os redirects estão no destino permanente. Tipos, lint, build, fronteiras, navegação, acessibilidade e regressão do backlog/motion passaram nos recortes registrados. Apps e kit foram preservados byte a byte. [Publicação e evidências](../evidence/chama-central-consolidation/README.md).
 
 A etapa factual final permanece pendente até a conclusão dos ajustes dos apps; a matriz acima é o ponto de retomada. A próxima atualização deve partir da revisão publicada, preservando esta estrutura e as frentes posteriormente integradas.
+
+### Acabamento visual e navegação
+
+Pedido seguinte: retrato sem recorte, cinza do Admin, padrões e landing mais visíveis, ícones e movimento de navegação, novos cards com as mesmas ilustrações. Implementação isolada em `feat/chama-central-polish`. Referências, comentários originais, hashes e validação ficam em [acabamento da Central](../evidence/chama-central-polish/README.md); preferência restrita ao projeto, sem publicação no corpus global.
+
+Durante a tarefa, fichas técnicas e finalização do Admin chegaram ao domínio permanente. A base foi reconciliada com `99e865a` e o snapshot documental do Admin antes de publicar. Os binários de todos os apps e do kit vêm do artefato público mais recente e são comparados byte a byte. Nenhuma alteração local da árvore compartilhada foi editada. A revisão final de fatos continua pendente conforme a matriz acima.

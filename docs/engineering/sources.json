@@ -32,11 +32,12 @@
     },
     {
       "id": "admin",
-      "label": "Admin",
+      "label": "Admin no inventário, antes do fechamento",
       "url": "https://chama-admin.vercel.app",
       "revision": "e5253f4a03e3f24ff29e7a5cb66a3681918c9d8f",
       "builtAt": "2026-11-16T20:27:24.757462+00:00",
-      "sourceDirty": false
+      "sourceDirty": false,
+      "binding": "Dependências examinadas nesta revisão histórica. O frontend atual do Admin foi fechado depois, com árvore local revisada e alterações não commitadas; a versão e as evidências atuais estão em /engineering/admin e no release.json do Admin. Não equiparar esta revisão do inventário ao bundle atual."
     },
     {
       "id": "api",

@@ -4,6 +4,14 @@ Referência histórica da publicação inicial. A leitura técnica atual está e
 
 A Central e os três apps são um build estático Vite na Vercel. `/api/*` é encaminhado por HTTPS ao processo em memória na VPS existente. O contrato das operações continua em [shared-service.md](shared-service.md); esta publicação muda o isolamento e o acesso.
 
+## Estado vigente em 16/11/2026
+
+A publicação evoluiu para frentes próprias: [Loja](https://chama-loja.vercel.app), [Entregador](https://chama-entregador.vercel.app), [Admin](https://chama-admin.vercel.app) e [Central](https://chama-portfolio.vercel.app). As rotas antigas continuam disponíveis. A API pública atual é uma operação fictícia compartilhada entre navegadores e dispositivos: limpar/restaurar afeta todas as pessoas conectadas. Não há isolamento por cookie de visitante nessa operação. Público e privado continuam em processos separados, em 4331 e 4330.
+
+A unit pública foi conferida com WorkingDirectory em `/root/workspaces/chama-courier-push`. O checkout principal preserva código anterior de salas por visitante; ele não deve substituir a API ativa ao publicar estes frontends. O fechamento do Admin não instala backend nem reinicia a unit. O contrato e a proveniência da API vigente estão em [public-demo.md](public-demo.md) e em [sources.json](../engineering/sources.json), que vinculam a revisão `e4ca3f2ab480bebb2d2620d554fd0b3d2ec350b2` ao processo instalado; a seção 16 das regras registra a operação compartilhada. Não presumir que HEAD local representa o backend instalado.
+
+**Histórico abaixo:** as descrições de salas, cookies, expiração por visitante e comandos da publicação inicial são preservadas para rastreabilidade. Elas não descrevem o isolamento atual. Para executar a versão anterior localmente, use seu código correspondente; isso não configura uma migração autorizada do serviço público.
+
 ## Rotas e fronteira da demonstração
 
 - Central em `/`, apresentação em `/apresentacao`.

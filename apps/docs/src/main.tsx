@@ -35,6 +35,10 @@ const TechnicalPage = lazyRouteComponent(
 	() => import("./TechnicalPage"),
 	"TechnicalPage",
 );
+const AdminEngineeringPage = lazyRouteComponent(
+	() => import("./AdminEngineeringPage"),
+	"AdminEngineeringPage",
+);
 const CourierEngineeringPage = lazyRouteComponent(
 	() => import("./CourierEngineeringPage"),
 	"CourierEngineeringPage",
@@ -104,13 +108,7 @@ const IsolatedDashboard = lazyRouteComponent(
 );
 function DocsRoot() {
 	const path = useLocation({ select: (location) => location.pathname });
-	return path.startsWith("/examples/") ||
-		path === "/apresentacao" ||
-		path.startsWith("/apresentacao/") ? (
-		<Outlet />
-	) : (
-		<Shell />
-	);
+	return path.startsWith("/examples/") ? <Outlet /> : <Shell />;
 }
 const rootRoute = createRootRoute({
 	component: DocsRoot,
@@ -147,6 +145,7 @@ const Pages = [
 	{ path: "/engineering/architecture", component: TechnicalPage },
 	{ path: "/engineering/technologies", component: TechnicalPage },
 	{ path: "/engineering/entregador", component: CourierEngineeringPage },
+	{ path: "/engineering/admin", component: AdminEngineeringPage },
 	{ path: "/design/evolution/entregador", component: CourierEvolutionPage },
 	...[
 		"/brand/identidade",

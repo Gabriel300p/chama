@@ -6,6 +6,8 @@ Base: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_M
 
 Classificações: **obrigatório** vem do briefing; **dependente de decisão** exige resolver a pendência indicada antes de fechar o resultado. Para registrar execução, incluir data, resultado, evidência e eventual pendência.
 
+**Fechamento atual do Admin (16/11/2026):** [avaliação e cobertura CA01–CA11](../architecture/admin-finalizacao.md), [evidências desta revisão](../evidence/admin-finalization/README.md). Publicação na Vercel não comprova submissão ao Classroom, que está fora deste fechamento.
+
 ## 1. Cenários funcionais
 
 ### CA01 — Separação dos perfis
@@ -147,4 +149,4 @@ Configurações (RF08/CA09), estado vazio (P03/CA10), documentação e apresenta
 5. Confirmar atendimento pelo fluxo decidido; retornar ao Admin e demonstrar a atualização e os filtros.
 6. Demonstrar uma configuração e seu efeito, conforme L02.
 7. Abrir `regras.md`, explicar as decisões P01–P04 e as questões que levaria para alinhamento com produto.
-8. Deixar a pessoa avaliadora interagir e criar outra solicitação. Não afirmar envio externo, persistência ou recursos que não tenham sido implementados.
+8. Reservar até 15 minutos para a pessoa avaliadora interagir e criar outra solicitação. Não afirmar envio externo, persistência ou recursos que não tenham sido implementados.
