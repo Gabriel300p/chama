@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-11-16T04:44:52.080Z",
+  "origins": {
+    "loja": "http://localhost:4530",
+    "entregador": "http://localhost:4531",
+    "admin": "http://localhost:4532"
+  },
+  "results": [
+    {
+      "name": "Sessão única; reinício com confirmação",
+      "passed": true
+    },
+    {
+      "name": "Criar, receber e confirmar: esquina",
+      "passed": true,
+      "createMs": 453,
+      "confirmMs": 428
+    },
+    {
+      "name": "Criar, receber e confirmar: central",
+      "passed": true,
+      "createMs": 734,
+      "confirmMs": 398
+    },
+    {
+      "name": "Métricas do admin refletem as duas conversas",
+      "passed": true
+    },
+    {
+      "name": "Perda de confirmação e reenvio não duplicam o registro",
+      "passed": true
+    },
+    {
+      "name": "Desconexão preserva dados e rascunho; reconexão recupera mudanças",
+      "passed": true
+    },
+    {
+      "name": "Reinício propaga, preserva rascunho e cenários locais ficam isolados",
+      "passed": true
+    },
+    {
+      "name": "Previews, navegação e evidências finais",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "insecure": []
+}
