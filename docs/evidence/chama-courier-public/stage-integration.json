@@ -1,0 +1,81 @@
+{
+  "observedAt": "2026-11-16T14:11:37.636Z",
+  "origin": "https://chama-portfolio-j52athdpw-gabriel300ps-projects.vercel.app",
+  "urls": {
+    "loja": "https://chama-loja-6cv9th2p4-gabriel300ps-projects.vercel.app/",
+    "entregador": "https://chama-entregador-kqk2mnb6r-gabriel300ps-projects.vercel.app/",
+    "admin": "https://chama-admin-e1w83i0rp-gabriel300ps-projects.vercel.app/"
+  },
+  "build": {
+    "revision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T14:05:49.132Z",
+    "app": "loja"
+  },
+  "results": [
+    {
+      "name": "Três navegadores independentes usam a mesma operação",
+      "passed": true
+    },
+    {
+      "name": "Manifesto, ícones e instruções de instalação do PWA",
+      "passed": true,
+      "manifest": {
+        "id": "./",
+        "name": "Chama · Entregador",
+        "short_name": "Entregador",
+        "description": "Receba solicitações de retorno e confirme a conversa com a loja. Demonstração online compartilhada.",
+        "lang": "pt-BR",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#101112",
+        "theme_color": "#101112",
+        "prefer_related_applications": false,
+        "icons": [
+          {
+            "src": "icons/chama-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "icons/chama-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          }
+        ]
+      },
+      "installationEvents": "Simulated; not evidence of installation on a physical Android or iPhone"
+    },
+    {
+      "name": "Loja cria, celular recebe e confirmação atualiza o Admin",
+      "passed": true,
+      "createMs": 1312,
+      "confirmMs": 2359
+    },
+    {
+      "name": "Pausa e retomada no Admin afetam a Loja em outro navegador",
+      "passed": true
+    },
+    {
+      "name": "Reenvio após perder resposta não duplica um pedido",
+      "passed": true
+    },
+    {
+      "name": "Desconexão e retorno ao primeiro plano recuperam o estado",
+      "passed": true
+    },
+    {
+      "name": "Reinício manual é global e preserva rascunho",
+      "passed": true
+    },
+    {
+      "name": "SSE funciona por três minutos no endereço publicado",
+      "skipped": "Enable CHAMA_SSE_SOAK=true for the deployed check"
+    }
+  ],
+  "errors": [],
+  "insecure": []
+}

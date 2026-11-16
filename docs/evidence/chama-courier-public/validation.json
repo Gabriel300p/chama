@@ -9,5 +9,10 @@
     "Use latest courier interface from private 15443",
     "Separate Vercel addresses",
     "Use Gabriel and the three restaurant brands in all apps"
-  ]
+  ],
+  "observedAt": "2026-11-16T14:25:14.263157+00:00",
+  "publicIntegration": "8 groups passed without credentials across the three public Vercel origins, including 3-minute SSE soak",
+  "publicCourier": "3 review groups passed with no browser errors and no Axe violations; reference and final public screenshot visually inspected",
+  "publicCentral": "11 audits passed after incorporating current Central motion/Tailwind changes",
+  "publicPwa": "Persistent Chrome profile: no manifest/installability errors; zero service workers. Physical Android/iPhone installation not performed."
 }

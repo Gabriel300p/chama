@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-11-16T14:20:40.113Z",
+  "url": "https://chama-entregador.vercel.app/",
+  "profile": "Fresh persistent Chromium; no login or bypass",
+  "manifestErrors": [],
+  "installability": {
+    "installabilityErrors": []
+  },
+  "serviceWorkerRegistrations": 0,
+  "physicalDeviceInstallation": false
+}

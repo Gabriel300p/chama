@@ -1,0 +1,32 @@
+[
+  {
+    "project": "chama-loja",
+    "temporaryValidationKeysRevoked": 1,
+    "remainingBypassCount": 0,
+    "ssoProtectionUnchanged": true
+  },
+  {
+    "project": "chama-entregador",
+    "temporaryValidationKeysRevoked": 1,
+    "remainingBypassCount": 0,
+    "ssoProtectionUnchanged": true
+  },
+  {
+    "project": "chama-admin",
+    "temporaryValidationKeysRevoked": 1,
+    "remainingBypassCount": 0,
+    "ssoProtectionUnchanged": true
+  },
+  {
+    "project": "chama-marca",
+    "temporaryValidationKeysRevoked": 1,
+    "remainingBypassCount": 0,
+    "ssoProtectionUnchanged": true
+  },
+  {
+    "project": "chama-portfolio",
+    "temporaryValidationKeysRevoked": 1,
+    "remainingBypassCount": 0,
+    "ssoProtectionUnchanged": true
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "observedAt": "2026-11-16T14:19:21.896041+00:00",
+  "authentication": null,
+  "fronts": [
+    {
+      "app": "loja",
+      "origin": "https://chama-loja.vercel.app",
+      "release": {
+        "revision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:05:49.132Z",
+        "app": "loja"
+      },
+      "files": [
+        {
+          "path": "release.json",
+          "contentType": "application/json; charset=utf-8",
+          "sha256": "805917a662f61759e8dfb3a07e57369aa67e40c299f16b19f409bb1419db755b",
+          "matchesBuild": true
+        },
+        {
+          "path": "index.html",
+          "contentType": "text/html; charset=utf-8",
+          "sha256": "38d7bbf727fcb5d597c47c8871d0ac312e7b98a80c776f3c200b1404cc8629e4",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-BnksYwhs.js",
+          "contentType": "application/javascript; charset=utf-8",
+          "sha256": "140ae1fa174c24e90bb1589a16ec07fdad93d013124303adb65434976084a142",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-BnFsWR4E.css",
+          "contentType": "text/css; charset=utf-8",
+          "sha256": "c3eefdbd2413559698b09f6c3afd0a743691a3a0f291d405e890f0a14adc65de",
+          "matchesBuild": true
+        }
+      ]
+    },
+    {
+      "app": "entregador",
+      "origin": "https://chama-entregador.vercel.app",
+      "release": {
+        "revision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:06:11.848Z",
+        "app": "entregador"
+      },
+      "files": [
+        {
+          "path": "release.json",
+          "contentType": "application/json; charset=utf-8",
+          "sha256": "f7e318ec91c3604cd6c4a4b3d78fda8ee0608112f0eaba4e5e42f96e066e4c8b",
+          "matchesBuild": true
+        },
+        {
+          "path": "index.html",
+          "contentType": "text/html; charset=utf-8",
+          "sha256": "4f248e15c9777c3ff6aa07018110fa28b0af3de175bde980e2e5ae6ccebf0945",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-B9d8J5Z-.js",
+          "contentType": "application/javascript; charset=utf-8",
+          "sha256": "c389a954fc9273ac1538757872c7359338246452ad1ea4fb413377b30ba7750d",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-BT-v59lx.css",
+          "contentType": "text/css; charset=utf-8",
+          "sha256": "000849c1e5788528cc5a3aab7ae1fd61ff35d7ec9d7e96122b3a2369462ac9c4",
+          "matchesBuild": true
+        },
+        {
+          "path": "manifest.webmanifest",
+          "contentType": "application/manifest+json; charset=utf-8",
+          "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0",
+          "matchesBuild": true
+        },
+        {
+          "path": "icons/chama-180.png",
+          "contentType": "image/png",
+          "sha256": "8a4da012a57d5a3df7393c662391d98fa191128d5dee7e97680e8d6c4c967078",
+          "matchesBuild": true
+        },
+        {
+          "path": "icons/chama-192.png",
+          "contentType": "image/png",
+          "sha256": "612e92c81f83267c0e7baac01eecd524f8c27e3a554cda91fbb4097e9b8d5248",
+          "matchesBuild": true
+        },
+        {
+          "path": "icons/chama-512.png",
+          "contentType": "image/png",
+          "sha256": "a961ce5cfd4502528b7c53d4a62bab7033a403017f05869961f2c506bd7450fd",
+          "matchesBuild": true
+        }
+      ]
+    },
+    {
+      "app": "admin",
+      "origin": "https://chama-admin.vercel.app",
+      "release": {
+        "revision": "bbdcf1fb572abf19842771981f300477261d787d",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:09:21.488Z",
+        "app": "admin"
+      },
+      "files": [
+        {
+          "path": "release.json",
+          "contentType": "application/json; charset=utf-8",
+          "sha256": "f7d5ad5aa65cb313a14b9b5574314ab65bd3d42931514674479844f7ef2b0027",
+          "matchesBuild": true
+        },
+        {
+          "path": "index.html",
+          "contentType": "text/html; charset=utf-8",
+          "sha256": "aa938aa0edc502dfd6ed8e6b627c1867e02755afcc8325c5e5e378062d5fc2d1",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-CFBn2ojs.js",
+          "contentType": "application/javascript; charset=utf-8",
+          "sha256": "12a3a6b6d26af6f328a64e44d58ae5dd3ec58dec07ac030ff493a3076a25f554",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-BIk7S6MP.css",
+          "contentType": "text/css; charset=utf-8",
+          "sha256": "1232e41b5a952101ddb839c3b42f623d3a3b48a0c2aca0942e3f8775b7d5c46a",
+          "matchesBuild": true
+        }
+      ]
+    },
+    {
+      "app": "marca",
+      "origin": "https://chama-marca-jade.vercel.app",
+      "release": {
+        "revision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:06:56.686Z",
+        "app": "marca"
+      },
+      "files": [
+        {
+          "path": "release.json",
+          "contentType": "application/json; charset=utf-8",
+          "sha256": "232c0d70c4603b5978aaabfe2cc13961a9a67015fe3a1e47b057a98ad7ce3489",
+          "matchesBuild": true
+        },
+        {
+          "path": "index.html",
+          "contentType": "text/html; charset=utf-8",
+          "sha256": "ce838f9b5dfa3bba85f5ba0e93907554b43b06d98d9395812de2f728a8407767",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-BtJczlYo.js",
+          "contentType": "application/javascript; charset=utf-8",
+          "sha256": "abd3244827bd78354830f5d6523defa844ec7f80560658ad458935fb1c6a236b",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-BCQ3Mang.css",
+          "contentType": "text/css; charset=utf-8",
+          "sha256": "e8de1776f4b908434847ee3c5b13ebb8bd7e050516c18395994fc096364e537b",
+          "matchesBuild": true
+        }
+      ]
+    },
+    {
+      "app": "docs",
+      "origin": "https://chama-portfolio.vercel.app",
+      "release": {
+        "revision": "5744ceb661b44e042576061d0158d171c3ee9cfa",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:17:39.369Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ]
+      },
+      "files": [
+        {
+          "path": "release.json",
+          "contentType": "application/json; charset=utf-8",
+          "sha256": "baf551a4edd02351d0c073c17f752f4aa635dbb161b42f3ce0f2e61857cc7969",
+          "matchesBuild": true
+        },
+        {
+          "path": "index.html",
+          "contentType": "text/html; charset=utf-8",
+          "sha256": "c1bb435589b4f0214bcc0bbc13c5d0daf5f30e127b821a4f02077f63702322a9",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-DEB982ld.js",
+          "contentType": "application/javascript; charset=utf-8",
+          "sha256": "dc21007ee4f523fe863bbdad8aba2a0eaae5897c6557d4e0cc7c26e17e9c66d2",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/react-dom-NcVFnNBJ.js",
+          "contentType": "application/javascript; charset=utf-8",
+          "sha256": "8d1c5c4b3f310b065d90df13406df9d73e6bcc71eaf2951997e78b1e71b8f800",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/link-CedI6wE0.js",
+          "contentType": "application/javascript; charset=utf-8",
+          "sha256": "390c1711ee893c71f5c45b9391dd0ea80a8de13e50a0d31cadb9cb0887b54ad3",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-BIGdvtJV.css",
+          "contentType": "text/css; charset=utf-8",
+          "sha256": "4621cc26551772c08cdbf70e429b79b47962c863cb52aac2a03d741e77386e69",
+          "matchesBuild": true
+        }
+      ]
+    }
+  ]
+}

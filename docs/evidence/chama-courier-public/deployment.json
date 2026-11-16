@@ -1,0 +1,329 @@
+{
+  "observedAt": "2026-11-16T14:22:31.449960+00:00",
+  "stages": [
+    {
+      "app": "loja",
+      "project": "chama-loja",
+      "projectId": "prj_BEuXZ151PK2GV90IB8tKoK6CeXo9",
+      "deployment": {
+        "id": "dpl_FUMvLKd8iSyRunagCqXA9GednQGe",
+        "url": "https://chama-loja-6cv9th2p4-gabriel300ps-projects.vercel.app",
+        "productionUrl": null,
+        "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-loja/FUMvLKd8iSyRunagCqXA9GednQGe",
+        "readyState": "READY",
+        "target": "production",
+        "environment": "production",
+        "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_FUMvLKd8iSyRunagCqXA9GednQGe",
+        "buildMachine": {
+          "cores": 2,
+          "memory": 8192,
+          "machine": "basic",
+          "selectionType": "fixed",
+          "selectionSource": "plan-default"
+        },
+        "deploymentProtection": [
+          "vercel_authentication"
+        ]
+      },
+      "release": {
+        "revision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:05:49.132Z",
+        "app": "loja"
+      }
+    },
+    {
+      "app": "entregador",
+      "project": "chama-entregador",
+      "projectId": "prj_IbheTh8CPOkwWJVK2dAAyFF7A0KB",
+      "deployment": {
+        "id": "dpl_FvnXthW3MMRct7StE1RLSE6Htuo1",
+        "url": "https://chama-entregador-kqk2mnb6r-gabriel300ps-projects.vercel.app",
+        "productionUrl": null,
+        "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-entregador/FvnXthW3MMRct7StE1RLSE6Htuo1",
+        "readyState": "READY",
+        "target": "production",
+        "environment": "production",
+        "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_FvnXthW3MMRct7StE1RLSE6Htuo1",
+        "buildMachine": {
+          "cores": 2,
+          "memory": 8192,
+          "machine": "basic",
+          "selectionType": "fixed",
+          "selectionSource": "plan-default"
+        },
+        "deploymentProtection": [
+          "vercel_authentication"
+        ]
+      },
+      "release": {
+        "revision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:06:11.848Z",
+        "app": "entregador"
+      }
+    },
+    {
+      "app": "marca",
+      "project": "chama-marca",
+      "projectId": "prj_gjzPa5JhVl45HNOTXGDvtPMBnfMB",
+      "deployment": {
+        "id": "dpl_8HY3dU65DSxiLQnEzpsjBbFtywbh",
+        "url": "https://chama-marca-2u8t8f17b-gabriel300ps-projects.vercel.app",
+        "productionUrl": null,
+        "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-marca/8HY3dU65DSxiLQnEzpsjBbFtywbh",
+        "readyState": "READY",
+        "target": "production",
+        "environment": "production",
+        "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_8HY3dU65DSxiLQnEzpsjBbFtywbh",
+        "buildMachine": {
+          "cores": 2,
+          "memory": 8192,
+          "machine": "basic",
+          "selectionType": "fixed",
+          "selectionSource": "plan-default"
+        },
+        "deploymentProtection": [
+          "vercel_authentication"
+        ]
+      },
+      "release": {
+        "revision": "d9621cf74808748320e79ff273e3a4be85916d4a",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:06:56.686Z",
+        "app": "marca"
+      }
+    },
+    {
+      "app": "admin",
+      "project": "chama-admin",
+      "projectId": "prj_5UlphMB9rPEwiVYzk8qYNbEkwgCH",
+      "deployment": {
+        "id": "dpl_HSNTzLFHdivtUu2VvZBUfcdxutrm",
+        "url": "https://chama-admin-e1w83i0rp-gabriel300ps-projects.vercel.app",
+        "productionUrl": null,
+        "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-admin/HSNTzLFHdivtUu2VvZBUfcdxutrm",
+        "readyState": "READY",
+        "target": "production",
+        "environment": "production",
+        "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_HSNTzLFHdivtUu2VvZBUfcdxutrm",
+        "buildMachine": {
+          "cores": 2,
+          "memory": 8192,
+          "machine": "basic",
+          "selectionType": "fixed",
+          "selectionSource": "plan-default"
+        },
+        "deploymentProtection": [
+          "vercel_authentication"
+        ]
+      },
+      "release": {
+        "revision": "bbdcf1fb572abf19842771981f300477261d787d",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:09:21.488Z",
+        "app": "admin"
+      }
+    },
+    {
+      "app": "docs",
+      "project": "chama-portfolio",
+      "projectId": "prj_3Ob2wv5JYNuFhdEm5Jhh0Q51xioz",
+      "deployment": {
+        "id": "dpl_5ugN9k4ZUxt7yfjup3F7nrTP6pCw",
+        "url": "https://chama-portfolio-dqdve2uln-gabriel300ps-projects.vercel.app",
+        "productionUrl": null,
+        "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/5ugN9k4ZUxt7yfjup3F7nrTP6pCw",
+        "readyState": "READY",
+        "target": "production",
+        "environment": "production",
+        "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_5ugN9k4ZUxt7yfjup3F7nrTP6pCw",
+        "buildMachine": {
+          "cores": 2,
+          "memory": 8192,
+          "machine": "basic",
+          "selectionType": "fixed",
+          "selectionSource": "plan-default"
+        },
+        "deploymentProtection": [
+          "vercel_authentication"
+        ]
+      },
+      "release": {
+        "revision": "5744ceb661b44e042576061d0158d171c3ee9cfa",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T14:17:39.369Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ]
+      }
+    }
+  ],
+  "promotions": [
+    {
+      "app": "marca",
+      "result": {
+        "deployment": {
+          "id": "dpl_8HY3dU65DSxiLQnEzpsjBbFtywbh",
+          "url": "chama-marca-2u8t8f17b-gabriel300ps-projects.vercel.app",
+          "name": "chama-marca",
+          "projectId": "prj_gjzPa5JhVl45HNOTXGDvtPMBnfMB",
+          "target": "production",
+          "readyState": "READY",
+          "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-marca/8HY3dU65DSxiLQnEzpsjBbFtywbh"
+        },
+        "outcome": "promoted",
+        "next": [
+          {
+            "command": "vercel inspect dpl_8HY3dU65DSxiLQnEzpsjBbFtywbh --scope gabriel300ps-projects --non-interactive",
+            "argv": [
+              "vercel",
+              "inspect",
+              "dpl_8HY3dU65DSxiLQnEzpsjBbFtywbh",
+              "--scope",
+              "gabriel300ps-projects",
+              "--non-interactive"
+            ],
+            "when": "Inspect the deployment"
+          }
+        ]
+      }
+    },
+    {
+      "app": "loja",
+      "result": {
+        "deployment": {
+          "id": "dpl_FUMvLKd8iSyRunagCqXA9GednQGe",
+          "url": "chama-loja-6cv9th2p4-gabriel300ps-projects.vercel.app",
+          "name": "chama-loja",
+          "projectId": "prj_BEuXZ151PK2GV90IB8tKoK6CeXo9",
+          "target": "production",
+          "readyState": "READY",
+          "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-loja/FUMvLKd8iSyRunagCqXA9GednQGe"
+        },
+        "outcome": "promoted",
+        "next": [
+          {
+            "command": "vercel inspect dpl_FUMvLKd8iSyRunagCqXA9GednQGe --scope gabriel300ps-projects --non-interactive",
+            "argv": [
+              "vercel",
+              "inspect",
+              "dpl_FUMvLKd8iSyRunagCqXA9GednQGe",
+              "--scope",
+              "gabriel300ps-projects",
+              "--non-interactive"
+            ],
+            "when": "Inspect the deployment"
+          }
+        ]
+      }
+    },
+    {
+      "app": "entregador",
+      "result": {
+        "deployment": {
+          "id": "dpl_FvnXthW3MMRct7StE1RLSE6Htuo1",
+          "url": "chama-entregador-kqk2mnb6r-gabriel300ps-projects.vercel.app",
+          "name": "chama-entregador",
+          "projectId": "prj_IbheTh8CPOkwWJVK2dAAyFF7A0KB",
+          "target": "production",
+          "readyState": "READY",
+          "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-entregador/FvnXthW3MMRct7StE1RLSE6Htuo1"
+        },
+        "outcome": "promoted",
+        "next": [
+          {
+            "command": "vercel inspect dpl_FvnXthW3MMRct7StE1RLSE6Htuo1 --scope gabriel300ps-projects --non-interactive",
+            "argv": [
+              "vercel",
+              "inspect",
+              "dpl_FvnXthW3MMRct7StE1RLSE6Htuo1",
+              "--scope",
+              "gabriel300ps-projects",
+              "--non-interactive"
+            ],
+            "when": "Inspect the deployment"
+          }
+        ]
+      }
+    },
+    {
+      "app": "admin",
+      "result": {
+        "deployment": {
+          "id": "dpl_HSNTzLFHdivtUu2VvZBUfcdxutrm",
+          "url": "chama-admin-e1w83i0rp-gabriel300ps-projects.vercel.app",
+          "name": "chama-admin",
+          "projectId": "prj_5UlphMB9rPEwiVYzk8qYNbEkwgCH",
+          "target": "production",
+          "readyState": "READY",
+          "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-admin/HSNTzLFHdivtUu2VvZBUfcdxutrm"
+        },
+        "outcome": "promoted",
+        "next": [
+          {
+            "command": "vercel inspect dpl_HSNTzLFHdivtUu2VvZBUfcdxutrm --scope gabriel300ps-projects --non-interactive",
+            "argv": [
+              "vercel",
+              "inspect",
+              "dpl_HSNTzLFHdivtUu2VvZBUfcdxutrm",
+              "--scope",
+              "gabriel300ps-projects",
+              "--non-interactive"
+            ],
+            "when": "Inspect the deployment"
+          }
+        ]
+      }
+    },
+    {
+      "app": "docs",
+      "result": {
+        "deployment": {
+          "id": "dpl_5ugN9k4ZUxt7yfjup3F7nrTP6pCw",
+          "url": "chama-portfolio-dqdve2uln-gabriel300ps-projects.vercel.app",
+          "name": "chama-portfolio",
+          "projectId": "prj_3Ob2wv5JYNuFhdEm5Jhh0Q51xioz",
+          "target": "production",
+          "readyState": "READY",
+          "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/5ugN9k4ZUxt7yfjup3F7nrTP6pCw"
+        },
+        "outcome": "promoted",
+        "next": [
+          {
+            "command": "vercel inspect dpl_5ugN9k4ZUxt7yfjup3F7nrTP6pCw --scope gabriel300ps-projects --non-interactive",
+            "argv": [
+              "vercel",
+              "inspect",
+              "dpl_5ugN9k4ZUxt7yfjup3F7nrTP6pCw",
+              "--scope",
+              "gabriel300ps-projects",
+              "--non-interactive"
+            ],
+            "when": "Inspect the deployment"
+          }
+        ]
+      }
+    }
+  ],
+  "api": {
+    "unit": "chama-portfolio-api.service",
+    "port": 4331,
+    "workingDirectory": "/root/workspaces/chama-courier-public",
+    "installedUnitMatchesSource": true,
+    "unitSha256": "ec2b266dffcace7adbbdc6516aa7ad5cadb1384193152403f5e02d95902e7db1",
+    "processSourceRevisionAtRestart": "bbdcf1fb572abf19842771981f300477261d787d"
+  },
+  "coordination": {
+    "preservedCentralCommit": "0e197457b499ab6eb419f174ab322510ef1d4c67",
+    "supersededPublicCentralRevision": "4e89ae399ede797f9f353f057588c9762558c14d",
+    "concurrentAdminAndPushCheckouts": "Preserved; no edits, stashes, resets or restarts of private previews. Push work in a separate branch is not part of this release.",
+    "agentMessage": "Coordination message could not be delivered because the other task has an active writer; no interruption attempted."
+  },
+  "costs": "Four additional static Vercel projects on the existing Hobby account. No paid upgrade, domain purchase, database or new backend. Existing VPS/Funnel and hosting quotas apply.",
+  "dependencyInstall": "A clean npm ci was used in the isolated checkout, followed by the imported Lucide dependency; prebuilt validation reused these lockfile-matched dependencies. Versioned configs retain npm ci."
+}

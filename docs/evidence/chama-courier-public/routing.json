@@ -1,0 +1,12 @@
+{
+  "publicFunnelUnchanged": true,
+  "publicHandler": {
+    "Handlers": {
+      "/": {
+        "Proxy": "http://127.0.0.1:4331"
+      }
+    }
+  },
+  "allowFunnelUnchanged": true,
+  "fullConfigurationUnchanged": true
+}
