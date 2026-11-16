@@ -20,13 +20,23 @@ class LocalContactService implements ContactService {
 	private reads = 0;
 	constructor(readonly scenario: DemoScenario = "normal") {
 		const contacts = scenario === "empty" ? [] : seedContacts();
-		if (scenario === "long" && contacts[0]) {
-			contacts[0].message =
-				"O cliente pediu para receber pela entrada lateral, ao lado da portaria. Precisamos combinar o acesso antes da chegada. "
-					.repeat(5)
-					.slice(0, 500);
-		}
 		this.store = new ContactStore(contacts);
+		if (scenario === "long") {
+			const pair = Participants[0];
+			this.store.create(
+				pair.id,
+				{
+					reference: "LONGO",
+					contactName: "Marina",
+					phone: pair.phone,
+					message:
+						"O cliente pediu para receber pela entrada lateral, ao lado da portaria. Precisamos combinar o acesso antes da chegada. "
+							.repeat(5)
+							.slice(0, 500),
+				},
+				"review-long",
+			);
+		}
 	}
 	private async wait() {
 		await new Promise((resolve) =>
