@@ -247,6 +247,11 @@ try {
 					exact: true,
 				})
 				.click();
+			await chooseFilter(admin, "Entregador", "Gabriel");
+			await expect(row).toBeVisible();
+			await admin
+				.getByRole("button", { name: "Remover filtro: Gabriel", exact: true })
+				.click();
 			assert.deepEqual(await snapshot(store), await snapshot(admin));
 			return { createMs, confirmMs: Date.now() - confirmed };
 		},

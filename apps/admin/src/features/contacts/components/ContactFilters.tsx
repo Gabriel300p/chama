@@ -87,7 +87,9 @@ function ContactFilters({
 			key: "courier",
 			title: "Entregador",
 			icon: UserIcon,
-			options: Participants.map((p) => ({
+			options: [
+				...new Map(Participants.map((p) => [p.courierId, p])).values(),
+			].map((p) => ({
 				value: p.courierId,
 				label: p.courier,
 			})),
