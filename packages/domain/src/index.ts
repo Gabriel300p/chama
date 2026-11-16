@@ -61,7 +61,7 @@ const Participants: Participant[] = [
 		courier: "Gabriel",
 		courierId: "rafael",
 		phone: "11900000002",
-		internalPhone: "11900000012",
+		internalPhone: "11900000011",
 		initials: "HB",
 	},
 	{
@@ -70,7 +70,7 @@ const Participants: Participant[] = [
 		courier: "Gabriel",
 		courierId: "rafael",
 		phone: "11900000003",
-		internalPhone: "11900000013",
+		internalPhone: "11900000011",
 		initials: "OH",
 	},
 ];
