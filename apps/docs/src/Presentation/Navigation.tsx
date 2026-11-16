@@ -8,6 +8,7 @@ function PresentationNavigation({ position }: { position: number }) {
 				{PresentationSteps.map((step, index) => (
 					<li key={step.slug}>
 						<Link
+							className="transition-colors duration-160 ease-action motion-reduce:transition-none"
 							to={`/apresentacao/${step.slug}`}
 							aria-current={index === position ? "page" : undefined}
 						>

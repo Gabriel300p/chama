@@ -18,7 +18,7 @@ import { Overview } from "./Overview";
 import { ProductPage } from "./ProductPage";
 import { RulesPage } from "./RulesPage";
 import { Shell } from "./Shell";
-import "@chama/ui/styles.css";
+import "./theme.css";
 import "@chama/ui/brand-theme.css";
 import "./styles.css";
 import "./editorial.css";

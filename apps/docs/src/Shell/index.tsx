@@ -3,10 +3,13 @@ import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { NavGroup } from "../NavGroup";
 import { Groups, Navigation, ReadingOrder } from "../navigation";
+import { PageTransition } from "../PageTransition";
 import { ThemeSwitch } from "../ThemeSwitch";
 
 function Shell() {
-	const path = useRouterState({ select: (state) => state.location.pathname });
+	const path = useRouterState({
+		select: (state) => (state.resolvedLocation ?? state.location).pathname,
+	});
 	const [expanded, setExpanded] = useState(false);
 	const main = useRef<HTMLElement>(null);
 	const menu = useRef<HTMLButtonElement>(null);
@@ -59,7 +62,7 @@ function Shell() {
 					}}
 				>
 					<Link
-						className="docs-nav-home"
+						className="docs-nav-home transition-colors duration-160 ease-action motion-reduce:transition-none"
 						to="/"
 						aria-current={path === "/" ? "page" : undefined}
 						onClick={() => setExpanded(false)}
@@ -67,7 +70,7 @@ function Shell() {
 						Visão geral do Chama
 					</Link>
 					<Link
-						className="docs-nav-present"
+						className="docs-nav-present transition-colors duration-160 ease-action motion-reduce:transition-none"
 						to="/apresentacao"
 						onClick={() => setExpanded(false)}
 					>
@@ -84,13 +87,6 @@ function Shell() {
 							onNavigate={() => setExpanded(false)}
 						/>
 					))}
-					<p className="docs-nav-note">
-						Produto explicado.
-						<br />
-						Decisões rastreáveis.
-						<br />
-						Componentes reais.
-					</p>
 				</nav>
 				<main id="content" tabIndex={-1} ref={main}>
 					{current && path !== "/" && (
@@ -102,11 +98,16 @@ function Shell() {
 							<span aria-current="page">{current.label}</span>
 						</nav>
 					)}
-					<Outlet />
+					<PageTransition routeKey={path}>
+						<Outlet />
+					</PageTransition>
 					{current && (
 						<nav className="docs-pagination" aria-label="Continuar leitura">
 							{before ? (
-								<Link to={before.path}>
+								<Link
+									className="transition-colors duration-160 ease-action motion-reduce:transition-none"
+									to={before.path}
+								>
 									<span>← Anterior</span>
 									<strong>{before.label}</strong>
 								</Link>
@@ -114,7 +115,10 @@ function Shell() {
 								<span />
 							)}
 							{after && (
-								<Link to={after.path}>
+								<Link
+									className="transition-colors duration-160 ease-action motion-reduce:transition-none"
+									to={after.path}
+								>
 									<span>Próximo →</span>
 									<strong>{after.label}</strong>
 								</Link>

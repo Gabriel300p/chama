@@ -135,6 +135,18 @@ try {
 				),
 				true,
 			);
+			const typography = await page.locator(".case-hero h1").evaluate((el) => {
+				const style = getComputedStyle(el);
+				return {
+					weight: style.fontWeight,
+					lineRatio: parseFloat(style.lineHeight) / parseFloat(style.fontSize),
+				};
+			});
+			assert.equal(typography.weight, "500");
+			assert.ok(
+				Math.abs(typography.lineRatio - 0.99) < 0.001,
+				JSON.stringify(typography),
+			);
 			await expect(page.locator(".app-card h2")).toHaveText([
 				"Loja",
 				"Entregador",
@@ -143,26 +155,44 @@ try {
 			await expect(
 				page.locator(".app-card-action > span:first-child"),
 			).toHaveText([
-				"Abrir app da loja",
+				"Abrir painel da loja",
 				"Abrir app do entregador",
 				"Abrir painel de operação",
 			]);
-			await expect(page.locator(".app-card-platform")).toHaveText([
-				"App para celular",
-				"App para celular",
-				"Painel de gestão",
+			await expect(page.locator(".app-card-platform")).toHaveCount(0);
+			await expect(page.locator(".docs-nav-note")).toHaveCount(0);
+			await expect(page.locator(".app-card-copy p")).toHaveText([
+				"Do balcão à rua, peça um retorno e acompanhe a conversa.",
+				"A loja chamou. Veja o contexto e faça a conversa acontecer.",
+				"Acompanhe cada chamado, do primeiro contato à conversa confirmada.",
 			]);
-			if (width >= 390) {
-				const positions = await page
-					.locator(".case-hero-actions > a")
-					.evaluateAll((links) =>
-						links.map((link) => link.getBoundingClientRect().y),
-					);
-				assert.equal(positions.length, 2);
-				assert.ok(
-					Math.abs(positions[0] - positions[1]) < 4,
-					"Brand and documentation actions share a row",
-				);
+			const heroActions = await page
+				.locator(".case-hero-actions")
+				.evaluate((actions) => {
+					const style = getComputedStyle(actions);
+					const intro = actions.parentElement;
+					return {
+						insideIntro: intro.classList.contains("case-hero-intro"),
+						paragraphGap:
+							actions.getBoundingClientRect().top -
+							intro.querySelector("p").getBoundingClientRect().bottom,
+						columnGap: style.columnGap,
+						rowGap: style.rowGap,
+						align: style.justifyContent,
+					};
+				});
+			assert.equal(heroActions.insideIntro, true);
+			assert.ok(Math.abs(heroActions.paragraphGap - 24) < 1);
+			assert.equal(heroActions.columnGap, "28px");
+			assert.equal(heroActions.rowGap, "16px");
+			assert.equal(heroActions.align, width < 900 ? "flex-start" : "flex-end");
+			for (const action of await page.locator(".app-card-action").all()) {
+				const appearance = await action.evaluate((element) => {
+					const style = getComputedStyle(element);
+					return { border: style.borderWidth, shadow: style.boxShadow };
+				});
+				assert.equal(appearance.border, "0px");
+				assert.ok(!appearance.shadow.includes("inset"));
 			}
 			assert.equal(
 				await page.locator("main .demo-links").count(),
@@ -242,7 +272,7 @@ try {
 				path: `${output}/${theme}-${width}.png`,
 				fullPage: true,
 			});
-			report.checks.push({ theme, width, cards });
+			report.checks.push({ theme, width, cards, heroActions });
 			console.log(`PASS ${theme} ${width}`);
 		}
 	}

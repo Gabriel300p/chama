@@ -43,7 +43,10 @@ function Solution() {
 					demonstração explícitos são isolados.
 				</p>
 			</details>
-			<Link className="editorial-text-link" to="/product/journey">
+			<Link
+				className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+				to="/product/journey"
+			>
 				Aprofundar na jornada e nos estados →
 			</Link>
 		</>

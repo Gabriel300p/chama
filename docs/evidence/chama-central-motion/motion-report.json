@@ -1,0 +1,384 @@
+{
+  "origin": "http://127.0.0.1:4698",
+  "observedAt": "2026-11-16T14:07:46.242Z",
+  "scenarios": [
+    {
+      "reducedMotion": "no-preference",
+      "hover": {
+        "y": -2,
+        "scale": 1
+      },
+      "pressScale": 0.99,
+      "frames": [
+        {
+          "ms": 0.09999990463256836,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 9.099999904632568,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 47.59999990463257,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 121.79999995231628,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 149.70000004768372,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 177,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 279.89999985694885,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 321.09999990463257,
+          "route": "/product/overview",
+          "opacity": 0,
+          "y": 6,
+          "headings": 1
+        },
+        {
+          "ms": 356.2000000476837,
+          "route": "/product/overview",
+          "opacity": 0.756931,
+          "y": 2.60361,
+          "headings": 1
+        },
+        {
+          "ms": 397.59999990463257,
+          "route": "/product/overview",
+          "opacity": 0.951914,
+          "y": 0.915817,
+          "headings": 1
+        },
+        {
+          "ms": 430.89999985694885,
+          "route": "/product/overview",
+          "opacity": 0.986962,
+          "y": 0.223037,
+          "headings": 1
+        },
+        {
+          "ms": 497.39999985694885,
+          "route": "/product/overview",
+          "opacity": 0.999938,
+          "y": 0.0572968,
+          "headings": 1
+        },
+        {
+          "ms": 538.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 8.47e-05,
+          "headings": 1
+        },
+        {
+          "ms": 578.3999998569489,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 589.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 621.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 637.5999999046326,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 647.3999998569489,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 658.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 675.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 691.7999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 708.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        }
+      ],
+      "historyAndFocus": true,
+      "presentationSteps": 6,
+      "video": "motion-normal.webm"
+    },
+    {
+      "reducedMotion": "reduce",
+      "hover": {
+        "y": 0,
+        "scale": 1
+      },
+      "pressScale": 1,
+      "frames": [
+        {
+          "ms": 0.09999990463256836,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 36.700000047683716,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 43.5,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 60.799999952316284,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 209.79999995231628,
+          "route": "/",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 294.59999990463257,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 334.90000009536743,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 365.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 379.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 398.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 410.40000009536743,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 427.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 443.59999990463257,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 460.2999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 478.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 500.59999990463257,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 512.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 527,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 546.2000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 562.0999999046326,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 581.2000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 594.2000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 613.7999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 627.7999999523163,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 644.2000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 660.4000000953674,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 678.7000000476837,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        },
+        {
+          "ms": 693.5999999046326,
+          "route": "/product/overview",
+          "opacity": 1,
+          "y": 0,
+          "headings": 1
+        }
+      ],
+      "historyAndFocus": true,
+      "presentationSteps": 6,
+      "video": "motion-reduced.webm"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

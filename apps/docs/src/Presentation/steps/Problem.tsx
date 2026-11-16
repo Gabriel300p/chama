@@ -29,7 +29,10 @@ function Problem() {
 						</span>
 					</li>
 				</ul>
-				<Link className="editorial-text-link" to="/product/overview">
+				<Link
+					className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+					to="/product/overview"
+				>
 					Explorar problema e escopo →
 				</Link>
 			</div>

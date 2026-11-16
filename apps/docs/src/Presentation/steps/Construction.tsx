@@ -33,7 +33,10 @@ function Construction() {
 				responsabilidades próprias. A IA participa da execução; aprovação e
 				evidência continuam necessárias.
 			</p>
-			<Link className="editorial-text-link" to="/engineering/process">
+			<Link
+				className="inline-block py-3 text-sm leading-relaxed text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
+				to="/engineering/process"
+			>
 				Ver registros do processo e fontes →
 			</Link>
 		</>

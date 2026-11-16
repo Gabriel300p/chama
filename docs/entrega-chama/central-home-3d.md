@@ -49,3 +49,11 @@ Gabriel pediu a landing como última opção da seção Marca, sem borda ou fund
 Os cards identificam Loja/Entregador como apps para celular e Operação como painel de gestão. As ações são “Abrir app da loja”, “Abrir app do entregador” e “Abrir painel de operação”, com superfície sutil, borda translúcida, halo laranja discreto e reforço no hover/foco. São links para os destinos existentes no navegador; não indicam instalação nativa. Cada card mantém uma parada de teclado, foco visível e preferência de movimento reduzido.
 
 A hero mantém os pesos/eixo óptico já conferidos com a landing. Introdução e marcadores ficam secundários; títulos dos apps passam a 500 e títulos das seções usam escala menor com eixo óptico fixo. A numeração decorativa dos cards dá lugar à identificação do tipo de experiência. Referência visual reinspecionada: captura anterior da home em `docs/evidence/chama-home-brand-links/typography/dark-1440.png`, para preservar as ilustrações, a paleta e a identidade editorial. Evidências desta rodada em `docs/evidence/chama-home-navigation`. A decisão desta home fica neste registro enquanto o arquivo geral de direção visual recebe alterações de outra frente.
+
+### Tailwind no JSX e movimento suave
+
+Gabriel definiu o padrão para o monorepo: classes no JSX, `cn` para condições, CVA apenas para variantes reais, tokens/escala primeiro e CSS somente para necessidades específicas. A orientação anterior de receitas em `styles.ts` foi substituída no `AGENTS.md`. A migração imediata cobre esta entrega; outras frentes não foram reescritas.
+
+A home agora usa Tailwind nos elementos, sem os objetos `styles` da tentativa anterior. Tema/tipografia/glow ficam em tokens próprios da Central; os dois stylesheets locais de layout foram removidos. Os pedidos de conteúdo e ações foram preservados: “Abrir painel da loja”, sem rótulos de plataforma nem borda nos acessos; introdução com marca/documentação abaixo à direita e espaçamento maior; nota do sidebar removida. Motion sutil usa Framer Motion, pathname resolvido e preferência de movimento reduzido, preservando foco/histórico e o shell.
+
+[Evidências e exceções legadas pontuais](../evidence/chama-central-motion/README.md), com cinco larguras, dois temas, comparação tipográfica com a landing, auditorias e gravações de movimento normal/reduzido. Não houve nova aprovação estética após o render.
