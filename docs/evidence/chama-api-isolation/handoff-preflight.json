@@ -1,0 +1,14 @@
+{
+  "sourceRevision": "811b35b425fb16e1fd35b48234d80199ecb2817f",
+  "exactPublicSnapshotRestored": true,
+  "contacts": 10,
+  "settingsStoreIds": [
+    "esquina",
+    "central",
+    "jardim",
+    "buzina",
+    "patties"
+  ],
+  "identityAndRevisionEqual": true,
+  "configurationEqual": true
+}

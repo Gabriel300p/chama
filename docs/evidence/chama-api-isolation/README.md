@@ -39,3 +39,21 @@ estado público, além da sondagem sintética e do teste do limite de conexões.
 Chaves, inscrições, tokens e snapshots brutos permanecem fora do Git.
 Aceite de provedor, permissão e recebimento físico são evidências diferentes;
 não houve demonstração de recebimento em aparelho físico nesta tarefa.
+
+## Resultado publicado
+
+Release de execução: `811b35b425fb16e1fd35b48234d80199ecb2817f`. A manutenção
+final durou 2,02 segundos. O serviço público ficou ativo como `chama-api`, com
+as restrições e limites esperados, preservando a operação e os dez contatos.
+Os handlers do Tailscale e os PIDs dos previews privados foram preservados.
+
+O navegador percorreu o formulário atual da Loja, incluindo revisão antes do
+envio, criação real pelo domínio publicado, SSE no Entregador/Admin e confirmação
+explícita retornando às duas frentes. Foi criado um único contato `QA-ISOLATION-`,
+confirmado ao final; os dez anteriores permaneceram. A primeira tentativa do
+roteiro usou o rótulo anterior do botão, não criou registro e foi ajustada ao fluxo
+publicado. Não houve erros JavaScript no roteiro concluído.
+
+Também foi exercitada a recuperação automática de um vínculo expirado: navegador
+com PushManager substituído para a sondagem e API isolada real, passando por
+convite, resgate e inscrição. Isso não comprova entrega nativa/física.
