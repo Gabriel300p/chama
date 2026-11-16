@@ -56,7 +56,8 @@ describe("API compartilhada e contrato HTTP", () => {
 		expect(new Set(contacts.map((c) => c.store))).toEqual(
 			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
 		);
-		expect(contacts).toHaveLength(6);
+		expect(contacts).toHaveLength(3);
+		expect(contacts.every((contact) => contact.status === "attended")).toBe(true);
 		expect(contacts.every((contact) => contact.courierId === "rafael")).toBe(
 			true,
 		);
@@ -66,12 +67,17 @@ describe("API compartilhada e contrato HTTP", () => {
 			);
 		}
 		const created = await client.create("jardim", data, "third-store");
+		expect(created.status).toBe("pending");
 		expect(created).toMatchObject({
 			store: "Osnir Hamburger",
 			courier: "Gabriel",
 		});
 		expect((await client.confirm(created.id, created.courierId)).status).toBe(
 			"attended",
+		);
+		await client.reset("examples");
+		expect((await client.list()).map((contact) => contact.id)).toEqual(
+			contacts.map((contact) => contact.id),
 		);
 	});
 	it("compartilha registros entre clientes, valida vínculo e confirma uma única vez", async () => {
@@ -155,7 +161,7 @@ describe("API compartilhada e contrato HTTP", () => {
 		expect(await late.json()).toMatchObject({ code: "session_changed" });
 		expect(await client.list()).toEqual([]);
 		await client.reset("examples");
-		expect(await client.list()).toHaveLength(6);
+		expect(await client.list()).toHaveLength(3);
 	});
 	it("emite eventos somente após alterações e entrega o estado atual ao reconectar", async () => {
 		const { base, client } = await setup();
