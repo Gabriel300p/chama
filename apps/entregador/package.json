@@ -12,6 +12,7 @@
     "@chama/ui": "*",
     "@phosphor-icons/react": "2.1.10",
     "@tanstack/react-router": "latest",
+    "@tanstack/react-virtual": "^3.14.26",
     "framer-motion": "^12.43.0",
     "qrcode.react": "^4.2.0",
     "radix-ui": "^1.4.3",

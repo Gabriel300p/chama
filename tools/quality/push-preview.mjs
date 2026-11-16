@@ -9,7 +9,9 @@ import { expect } from "playwright/test";
 const origin = "https://pure-pandora.tail323ebb.ts.net:24443";
 const hostAddress = process.env.CHAMA_TAILNET_IP ?? "100.64.50.73";
 const root = "output/push-preview/current";
-const output = "docs/evidence/courier-push/minimal-drawers/live";
+const output =
+	process.env.CHAMA_PUSH_LIVE_OUTPUT ??
+	"docs/evidence/courier-push/history-motion/live";
 await mkdir(output, { recursive: true });
 const checks = [];
 const request = (path) =>
@@ -91,6 +93,9 @@ const errors = [];
 const layouts = [];
 let worker;
 let previousDeckVerified = false;
+let drawerOverflow;
+let mountedHistoryRows;
+let historyDismissed = false;
 try {
 	const context = await browser.newContext({
 		viewport: { width: 1440, height: 1000 },
@@ -148,6 +153,15 @@ try {
 	await page.getByRole("button", { name: "QR Code", exact: true }).click();
 	const drawer = page.getByRole("dialog", { name: "No seu celular" });
 	await expect(drawer).toBeVisible();
+	drawerOverflow = await drawer.evaluate((el) => {
+		el.scrollTop = 100;
+		const body = el.querySelector(".qr-drawer-body");
+		return {
+			outer: el.scrollTop,
+			inner: body.scrollHeight - body.clientHeight,
+		};
+	});
+	assert.deepEqual(drawerOverflow, { outer: 0, inner: 0 });
 	const input = drawer.getByRole("textbox", { name: "Link do Entregador" });
 	const link = await input.inputValue();
 	assert.ok(link.startsWith(`${origin}/entregador/`));
@@ -195,6 +209,41 @@ try {
 			String(total).padStart(2, "0"),
 		);
 		await page.screenshot({ path: `${output}/history-focus-390.png` });
+		if (total > 1) {
+			const active = page.locator(
+				'.history-section .conversation-item[aria-current="true"]',
+			);
+			const before = await active.innerText();
+			await page
+				.getByRole("button", { name: "Próximo contato", exact: true })
+				.click();
+			await expect.poll(() => active.innerText()).not.toBe(before);
+			await expect(active.getByText("Em foco", { exact: true })).toBeVisible();
+			mountedHistoryRows = await history.count();
+			assert.ok(mountedHistoryRows <= 32);
+			await active.click();
+			await expect(page.locator(".cd-root")).toHaveCount(0);
+			await expect(page.locator(".empty-card")).toHaveAttribute(
+				"aria-busy",
+				"false",
+			);
+			await expect
+				.poll(() =>
+					page
+						.locator("#empty-heading")
+						.evaluate((el) => getComputedStyle(el.parentElement).opacity),
+				)
+				.toBe("1");
+			await expect(active).toHaveCount(0);
+			if (
+				await page
+					.locator('.courier-workspace[data-has-pending="false"]')
+					.count()
+			)
+				await expect(page.locator(".pending-section")).toHaveCount(0);
+			await page.screenshot({ path: `${output}/empty-390.png` });
+			historyDismissed = true;
+		}
 		previousDeckVerified = true;
 	}
 	const phoneContext = await browser.newContext({
@@ -242,7 +291,7 @@ try {
 	assert.deepEqual(errors, []);
 	await writeFile(
 		`${output}/readback.json`,
-		`${JSON.stringify({ origin, release, checkedAt: new Date().toISOString(), checks, layouts, worker, previousDeckVerified, inlineCopyVerified: true, invitationScrubbed: true, settingsUnchanged: true, apiProcessPreserved: true, otherServeHandlersPreserved: true, physicalDeviceDeliveryVerified: false, errors }, null, 2)}\n`,
+		`${JSON.stringify({ origin, release, checkedAt: new Date().toISOString(), checks, layouts, worker, previousDeckVerified, drawerOverflow, mountedHistoryRows, historyDismissed, inlineCopyVerified: true, invitationScrubbed: true, settingsUnchanged: true, apiProcessPreserved: true, otherServeHandlersPreserved: true, physicalDeviceDeliveryVerified: false, errors }, null, 2)}\n`,
 	);
 } finally {
 	await browser.close();

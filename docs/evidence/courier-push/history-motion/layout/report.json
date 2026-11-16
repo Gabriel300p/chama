@@ -1,0 +1,44 @@
+{
+  "checks": [
+    "empty waits for the image, enters as one composition and omits the pending section",
+    "drawer fits content without phantom scroll and still scrolls on short screens"
+  ],
+  "axe": [
+    {
+      "label": "empty with large history",
+      "violations": []
+    },
+    {
+      "label": "notifications drawer",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "metrics": {
+    "empty": {
+      "paddingTop": 59.08,
+      "paddingBottom": 67.52,
+      "imageReady": true
+    },
+    "drawers": [
+      {
+        "width": 390,
+        "height": 844,
+        "drawerScroll": 0,
+        "bodyOverflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 1000,
+        "drawerScroll": 0,
+        "bodyOverflow": 0
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "drawerScroll": 0,
+        "bodyOverflow": 80
+      }
+    ]
+  }
+}

@@ -1,11 +1,19 @@
 import { useContactRuntime } from "@chama/data";
 import { type Contact, minutesWaiting, type Participant } from "@chama/domain";
 import { CardDeckCarousel } from "@chama/ui";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import emptyArt from "../assets/empty-3d.png";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+	useSyncExternalStore,
+} from "react";
 import { ContactFocus } from "../ContactFocus";
+import { ConversationHistory } from "../ConversationHistory";
 import { ConversationItem } from "../ConversationItem";
 import { ConversationSection } from "../ConversationSection";
+import { EmptyState } from "../EmptyState";
 import { NotificationCenter } from "../Notifications/NotificationCenter";
 import { useCourierNotifications } from "../Notifications/useCourierNotifications";
 import { PushNotifications } from "../PushNotifications";
@@ -37,9 +45,11 @@ function Workspace({
 	threshold: number;
 	initialContactId?: string;
 }) {
-	const [selectedId, setSelectedId] = useState<string | null>(
-		initialContactId ?? null,
+	const [selectedId, setSelectedId] = useState<string | null | undefined>(
+		initialContactId,
 	);
+	const selection = useRef(selectedId);
+	selection.current = selectedId;
 	const { service } = useContactRuntime();
 	const shared = !!service.subscribe;
 
@@ -48,7 +58,6 @@ function Workspace({
 	const [open, setOpen] = useState(false);
 	const [pendingOpen, setPendingOpen] = useState(true);
 	const [historyOpen, setHistoryOpen] = useState(true);
-	const [historyLimit, setHistoryLimit] = useState(3);
 	const [lastConfirmedId, setLastConfirmedId] = useState<string | null>(null);
 	const [tick, setTick] = useState(0);
 	const successTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -61,15 +70,28 @@ function Workspace({
 		motionOnServer,
 	);
 	const { returnToContact, cancelReturn } = useContactReturn(Boolean(reduced));
-	const pending = contacts
-		.filter((c) => c.status === "pending")
-		.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-	const history = contacts
-		.filter((c) => c.status === "attended")
-		.sort((a, b) =>
-			(b.attendedAt ?? b.createdAt).localeCompare(a.attendedAt ?? a.createdAt),
-		);
-	const selected = contacts.find((c) => c.id === selectedId) ?? pending[0];
+	const pending = useMemo(
+		() =>
+			contacts
+				.filter((c) => c.status === "pending")
+				.sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+		[contacts],
+	);
+	const history = useMemo(
+		() =>
+			contacts
+				.filter((c) => c.status === "attended")
+				.sort((a, b) =>
+					(b.attendedAt ?? b.createdAt).localeCompare(
+						a.attendedAt ?? a.createdAt,
+					),
+				),
+		[contacts],
+	);
+	const selected =
+		selectedId === null
+			? undefined
+			: (contacts.find((c) => c.id === selectedId) ?? pending[0]);
 	const attention = pending.some((c) => minutesWaiting(c) >= threshold);
 	const notifications = useCourierNotifications(contacts, threshold, tick);
 	const hour = Number(formatBrasiliaTime(new Date().toISOString()).slice(0, 2));
@@ -88,7 +110,13 @@ function Workspace({
 			const queue = document.querySelector<HTMLElement>(".queue-section");
 			const hero = document.querySelector<HTMLElement>(".hero-stage");
 			const main = document.getElementById("content");
-			if (!queue || !hero || !main) return;
+			if (!main) return;
+			if (!queue || !hero) {
+				main.style.setProperty("--recede", "0");
+				const back = document.getElementById("back-contact");
+				if (back) back.hidden = true;
+				return;
+			}
 			const distance = Math.max(
 				1,
 				queue.getBoundingClientRect().top + window.scrollY - 24,
@@ -103,9 +131,13 @@ function Workspace({
 			if (!frame) frame = requestAnimationFrame(update);
 		}
 		window.addEventListener("scroll", onScroll, { passive: true });
+		const observer = new ResizeObserver(onScroll);
+		const main = document.getElementById("content");
+		if (main) observer.observe(main);
 		update();
 		return () => {
 			window.removeEventListener("scroll", onScroll);
+			observer.disconnect();
 			cancelAnimationFrame(frame);
 		};
 	}, [reduced]);
@@ -128,6 +160,19 @@ function Workspace({
 		returnToContact({ delay, focus });
 	}
 
+	function chooseHistory(id: string, keyboard: boolean) {
+		if (busy || completedId) return;
+		if (selected?.id !== id) {
+			choose(id, keyboard, keyboard ? 0 : 160);
+			return;
+		}
+		cancelReturn();
+		if (focusTimer.current) clearTimeout(focusTimer.current);
+		selection.current = null;
+		setSelectedId(null);
+		returnToContact({ focus: keyboard, headingId: "empty-heading" });
+	}
+
 	function complete(id: string) {
 		cancelReturn();
 		setLastConfirmedId(id);
@@ -138,14 +183,14 @@ function Workspace({
 				const next = latest.current
 					.filter((c) => c.status === "pending" && c.id !== id)
 					.sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
-				setSelectedId(next?.id ?? null);
+				setSelectedId(next?.id);
 				setCompletedId(null);
 				focusTimer.current = setTimeout(
 					() =>
 						document
 							.getElementById(next ? "contact-heading" : "empty-heading")
 							?.focus({ preventScroll: true }),
-					60,
+					reduced ? 60 : 240,
 				);
 			},
 			reduced ? 80 : 900,
@@ -169,6 +214,7 @@ function Workspace({
 			className="courier-workspace"
 			data-attention={attention}
 			data-success={!!completedId}
+			data-has-pending={pending.length > 0}
 		>
 			<header className="app-header">
 				<div className="user-menu">
@@ -195,82 +241,91 @@ function Workspace({
 			{shared && <PushNotifications pair={pair} />}
 			<main id="content">
 				<div id="contact-start" />
-				{selected ? (
-					<div className="hero-stage">
-						<CardDeckCarousel
-							className="courier-contact-deck"
-							slides={deckContacts.map((contact) => ({
-								id: contact.id,
-								title: `${contact.store} · Pedido ${contact.reference}`,
-							}))}
-							activeIndex={selectedIndex}
-							onChange={(index) => {
-								if (!busy && !completedId && deckContacts[index]) {
-									cancelReturn();
-									setSelectedId(deckContacts[index].id);
-								}
-							}}
-							disabled={open || busy || !!completedId}
-							height="auto"
-							cardWidth="100%"
-							autoHeight
-							scatter={6}
-							autoplay={0}
-							showCaption={false}
-							background="transparent"
-							ink="#f2f1ef"
-							ariaLabel={
-								selected?.status === "attended" && !busy && !completedId
-									? "Carrossel de conversas anteriores"
-									: "Contatos pendentes"
-							}
-							renderSlide={(_slide, index, active) => (
-								<ContactFocus
-									contact={deckContacts[index]}
-									threshold={threshold}
-									completed={completedId === deckContacts[index].id}
-									confirming={busy && active}
-									disabled={!active || open || busy || !!completedId}
-									active={active}
-									onBusy={(value) => {
-										if (value) {
+				<AnimatePresence mode="wait" initial={false}>
+					{selected ? (
+						<motion.div
+							key="deck"
+							className="workspace-deck-stage"
+							initial={{ opacity: 0, y: reduced ? 0 : 8 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: reduced ? 0 : -6 }}
+							transition={{ duration: reduced ? 0 : 0.18 }}
+						>
+							<div className="hero-stage">
+								<CardDeckCarousel
+									className="courier-contact-deck"
+									slides={deckContacts.map((contact) => ({
+										id: contact.id,
+										title: `${contact.store} · Pedido ${contact.reference}`,
+									}))}
+									activeIndex={selectedIndex}
+									onChange={(index) => {
+										if (
+											selection.current !== null &&
+											!busy &&
+											!completedId &&
+											deckContacts[index]
+										) {
 											cancelReturn();
 											setSelectedId(deckContacts[index].id);
 										}
-										setBusy(value);
 									}}
-									onComplete={() => complete(deckContacts[index].id)}
+									disabled={open || busy || !!completedId}
+									height="auto"
+									cardWidth="100%"
+									autoHeight
+									scatter={6}
+									autoplay={0}
+									showCaption={false}
+									background="transparent"
+									ink="#f2f1ef"
+									ariaLabel={
+										selected?.status === "attended" && !busy && !completedId
+											? "Carrossel de conversas anteriores"
+											: "Contatos pendentes"
+									}
+									renderSlide={(_slide, index, active) => (
+										<ContactFocus
+											contact={deckContacts[index]}
+											threshold={threshold}
+											completed={completedId === deckContacts[index].id}
+											confirming={busy && active}
+											disabled={!active || open || busy || !!completedId}
+											active={active}
+											onBusy={(value) => {
+												if (value) {
+													cancelReturn();
+													setSelectedId(deckContacts[index].id);
+												}
+												setBusy(value);
+											}}
+											onComplete={() => complete(deckContacts[index].id)}
+										/>
+									)}
 								/>
-							)}
+							</div>
+						</motion.div>
+					) : (
+						<EmptyState
+							key="empty"
+							reduced={reduced}
+							hasPending={pending.length > 0}
 						/>
-					</div>
-				) : (
-					<section className="empty-card">
-						<img src={emptyArt} alt="" width={240} height={240} />
-
-						<h1 id="empty-heading" tabIndex={-1}>
-							Por aqui, tudo em dia.
-						</h1>
-						<p>
-							Nenhum contato pendente.
-							<br />
-							Se uma loja chamar, você vê por aqui.
-						</p>
-					</section>
-				)}
+					)}
+				</AnimatePresence>
 				<section className="queue-section" aria-label="Conversas">
-					<ConversationSection
-						kind="pending"
-						title="Conversas pendentes"
-						caption="Aguardando retorno · Mais antigos primeiro"
-						count={pending.length}
-						open={pendingOpen}
-						onToggle={() => {
-							cancelReturn();
-							setPendingOpen((value) => !value);
-						}}
-					>
-						{pending.length ? (
+					{pending.length > 0 && (
+						<ConversationSection
+							kind="pending"
+							title="Conversas pendentes"
+							caption="Aguardando retorno · Mais antigos primeiro"
+							count={pending.length}
+							open={pendingOpen}
+							onToggle={() => {
+								cancelReturn();
+								setPendingOpen((value) => !value);
+							}}
+						>
 							<ul className="contact-list pending-contact-list">
 								{pending.map((contact) => (
 									<ConversationItem
@@ -286,10 +341,8 @@ function Workspace({
 									/>
 								))}
 							</ul>
-						) : (
-							<p className="queue-empty">Nenhum retorno pendente.</p>
-						)}
-					</ConversationSection>
+						</ConversationSection>
+					)}
 					<ConversationSection
 						kind="history"
 						title="Conversas anteriores"
@@ -302,33 +355,16 @@ function Workspace({
 						}}
 					>
 						{history.length ? (
-							<>
-								<ul className="contact-list">
-									{history.slice(0, historyLimit).map((contact) => (
-										<ConversationItem
-											key={contact.id}
-											contact={contact}
-											active={selected?.id === contact.id}
-											disabled={busy || !!completedId}
-											threshold={threshold}
-											reduced={Boolean(reduced)}
-											fresh={lastConfirmedId === contact.id}
-											onChoose={(id, keyboard) =>
-												choose(id, keyboard, keyboard ? 0 : 160)
-											}
-										/>
-									))}
-								</ul>
-								{historyLimit < history.length && (
-									<button
-										type="button"
-										className="history-more"
-										onClick={() => setHistoryLimit((limit) => limit + 10)}
-									>
-										Ver mais conversas
-									</button>
-								)}
-							</>
+							<ConversationHistory
+								contacts={history}
+								selectedId={selected?.id}
+								disabled={busy || !!completedId}
+								threshold={threshold}
+								reduced={reduced}
+								freshId={lastConfirmedId}
+								open={historyOpen}
+								onChoose={chooseHistory}
+							/>
 						) : (
 							<p className="queue-empty">
 								Suas conversas confirmadas aparecerão aqui.

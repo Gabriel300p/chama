@@ -1,6 +1,7 @@
 import { type Contact, minutesWaiting } from "@chama/domain";
 import { CheckIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
+import type { CSSProperties, Ref } from "react";
 import { StoreMark } from "../StoreMark";
 import { formatBrasiliaTime } from "../time";
 
@@ -11,6 +12,10 @@ export function ConversationItem({
 	threshold,
 	reduced,
 	fresh = false,
+	rowRef,
+	style,
+	index,
+	total,
 	onChoose,
 }: {
 	contact: Contact;
@@ -19,13 +24,22 @@ export function ConversationItem({
 	threshold: number;
 	reduced: boolean;
 	fresh?: boolean;
+	rowRef?: Ref<HTMLLIElement>;
+	style?: CSSProperties;
+	index?: number;
+	total?: number;
 	onChoose: (id: string, keyboard: boolean) => void;
 }) {
 	const minutes = minutesWaiting(contact);
 	const attended = contact.status === "attended";
 	return (
 		<motion.li
-			layout={reduced ? false : "position"}
+			ref={rowRef}
+			style={style}
+			data-index={index}
+			aria-posinset={index === undefined ? undefined : index + 1}
+			aria-setsize={total}
+			layout={reduced || index !== undefined ? false : "position"}
 			initial={false}
 			transition={{ type: "spring", duration: 0.28, bounce: 0 }}
 		>

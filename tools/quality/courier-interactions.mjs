@@ -359,9 +359,9 @@ try {
 			await deck.focus();
 			await phone.keyboard.press("ArrowRight");
 			await expect(deck.locator(".cd-card[data-top='1']")).toContainText("H4");
-			await phone
-				.getByRole("button", { name: "Ver mais conversas", exact: true })
-				.click();
+			await expect(
+				phone.getByRole("button", { name: "Ver mais conversas", exact: true }),
+			).toHaveCount(0);
 			await expect(history.filter({ hasText: "Pedido H4" })).toHaveAttribute(
 				"aria-current",
 				"true",

@@ -1,0 +1,16 @@
+{
+  "sizes": [
+    {
+      "path": "apps/entregador/src/assets/empty-3d.png",
+      "bytes": 1154837
+    },
+    {
+      "path": "apps/entregador/src/assets/empty-3d.webp",
+      "bytes": 670730
+    }
+  ],
+  "alphaDifferences": 0,
+  "visibleDifferences": 0,
+  "hiddenDifferences": 1867,
+  "savedPercent": 41.91994194851741
+}

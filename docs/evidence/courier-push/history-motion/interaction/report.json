@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "carousel and list keep one focused row beyond a page; second click dismisses to empty"
+  ],
+  "axe": [],
+  "errors": [],
+  "metrics": {}
+}

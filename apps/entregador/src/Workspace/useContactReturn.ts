@@ -4,7 +4,10 @@ import { useCallback, useEffect, useRef } from "react";
 export function useContactReturn(reduced: boolean) {
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const frame = useRef<number | null>(null);
-	const request = useRef<{ focus: boolean } | null>(null);
+	const request = useRef<{
+		focus: boolean;
+		headingId: "contact-heading" | "empty-heading";
+	} | null>(null);
 	const cancelReturn = useCallback(() => {
 		if (timer.current !== null) clearTimeout(timer.current);
 		if (frame.current !== null) cancelAnimationFrame(frame.current);
@@ -35,21 +38,21 @@ export function useContactReturn(reduced: boolean) {
 		({
 			delay = 0,
 			focus = false,
+			headingId = "contact-heading",
 		}: {
 			delay?: number;
 			focus?: boolean;
+			headingId?: "contact-heading" | "empty-heading";
 		} = {}) => {
 			cancelReturn();
-			request.current = { focus };
+			request.current = { focus, headingId };
 			const finish = () => {
 				frame.current = null;
 				request.current = null;
 				const hero = document.querySelector<HTMLElement>(".hero-stage");
 				if (hero) hero.inert = false;
 				if (focus)
-					document
-						.getElementById("contact-heading")
-						?.focus({ preventScroll: true });
+					document.getElementById(headingId)?.focus({ preventScroll: true });
 			};
 			const start = () => {
 				timer.current = null;
@@ -77,8 +80,7 @@ export function useContactReturn(reduced: boolean) {
 	);
 
 	useEffect(() => {
-		if (reduced && request.current)
-			returnToContact({ focus: request.current.focus });
+		if (reduced && request.current) returnToContact(request.current);
 	}, [reduced, returnToContact]);
 	return { returnToContact, cancelReturn };
 }

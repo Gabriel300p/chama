@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "gesture with normal motion preserves focus and dismisses smoothly"
+  ],
+  "axe": [],
+  "errors": [],
+  "metrics": {}
+}

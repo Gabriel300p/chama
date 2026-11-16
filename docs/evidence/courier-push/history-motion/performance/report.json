@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "infinite history advances automatically while the DOM stays bounded for 1000 conversations"
+  ],
+  "axe": [],
+  "errors": [],
+  "metrics": {
+    "history": {
+      "total": 1000,
+      "batches": [
+        20,
+        60,
+        100,
+        140,
+        180,
+        220,
+        260
+      ],
+      "maxMountedRows": 23
+    }
+  }
+}

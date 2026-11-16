@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "new pending contact enters and last confirmation returns to the spaced empty state"
+  ],
+  "axe": [],
+  "errors": [],
+  "metrics": {}
+}

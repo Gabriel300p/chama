@@ -84,3 +84,8 @@ permissão aparece na entrada, independente do QR, com pedido nativo no toque.
 “Conversas anteriores” compartilha foco/movimento com as pendências e disponibiliza
 todo o histórico no carrossel. Os relatórios e as capturas atuais estão nessa
 pasta; os anteriores permanecem como evidência histórica.
+
+A [revisão de foco, scroll e empty state](history-motion/README.md) corrige o
+scroll extra dos drawers, introduz histórico virtualizado e desmarcação da
+conversa em foco, e coordena a entrada da ilustração e texto sem seção de
+pendências vazia. Os relatórios anteriores ficam preservados como histórico.

@@ -1,6 +1,5 @@
 .permission-drawer {
 	--foreground: #f2f1ef;
-	overflow-y: auto;
 }
 .permission-drawer .drawer-heading {
 	align-items: flex-start;
@@ -12,6 +11,9 @@
 	line-height: 1.6;
 }
 .permission-content {
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
 	display: grid;
 	gap: 18px;
 	color: #b8c0bb;

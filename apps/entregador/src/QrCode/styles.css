@@ -1,7 +1,6 @@
 .qr-drawer {
 	--foreground: #f2f1ef;
 	--muted-foreground: #aab2ad;
-	overflow-y: auto;
 }
 .qr-drawer .drawer-heading {
 	align-items: flex-start;
@@ -15,6 +14,9 @@
 	line-height: 1.65;
 }
 .qr-drawer-body {
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
 	padding-bottom: 4px;
 }
 .qr-image {

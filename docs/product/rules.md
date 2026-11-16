@@ -257,3 +257,11 @@ reconecta o vínculo da operação; no iPhone, orientar abrir pela tela inicial.
 confirmada usa o mesmo destaque “Em foco” e movimento da lista de pendências;
 o carrossel contém todo o histórico, mesmo quando a lista exibe apenas a primeira
 página. Abrir ou navegar no histórico não altera a confirmação.
+
+Revisão de foco e estado vazio: navegar no carrossel conserva uma linha “Em foco”,
+mesmo além do bloco já exibido. Tocar novamente nessa linha desmarca a conversa e
+volta ao estado sem seleção. A lista de conversas anteriores tem scroll infinito
+virtualizado; selecionar pelo carrossel não depende da paginação visual. Sem
+pendências, a seção correspondente é omitida. O empty state ganha respiro e só
+anima texto e ilustração juntos, com tratamento de imagem pronta/falha e movimento
+reduzido. [Recorte e verificação](../evidence/courier-push/history-motion/README.md).

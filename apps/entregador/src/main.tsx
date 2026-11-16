@@ -7,14 +7,17 @@ import {
 	RouterProvider,
 } from "@tanstack/react-router";
 import { StrictMode } from "react";
+import { preload } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { ContactRuntimeProvider } from "./app/providers/ContactRuntimeProvider";
+import emptyArt from "./assets/empty-3d.webp";
 import "@chama/ui/styles.css";
 import "./courier.css";
 import "./PushNotifications/styles.css";
 import "./QrCode/styles.css";
 const rootRoute = createRootRoute({ component: Outlet });
+preload(emptyArt, { as: "image", fetchPriority: "high" });
 const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/",

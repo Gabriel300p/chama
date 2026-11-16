@@ -221,6 +221,11 @@ button:active {
 #notice-count[hidden] {
 	display: none;
 }
+.workspace-deck-stage {
+	position: sticky;
+	top: calc(16px + env(safe-area-inset-top));
+	z-index: 1;
+}
 .hero-stage {
 	position: sticky;
 	top: calc(16px + env(safe-area-inset-top));
@@ -230,6 +235,10 @@ button:active {
 		scale(calc(1 - var(--recede, 0) * 0.055));
 	transform-origin: 50% 0;
 	opacity: calc(1 - var(--recede, 0) * 0.66);
+}
+.workspace-deck-stage > :where(.hero-stage) {
+	position: relative;
+	top: auto;
 }
 .hero-stage::before {
 	content: "";
@@ -1080,6 +1089,7 @@ body[data-framed="true"] .app-header {
 }
 .drawer-heading {
 	display: flex;
+	flex-shrink: 0;
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: 24px;
@@ -1095,6 +1105,7 @@ body[data-framed="true"] .app-header {
 	margin-top: 5px;
 }
 .notice-scroll {
+	min-height: 0;
 	overflow: auto;
 	overscroll-behavior: contain;
 }
