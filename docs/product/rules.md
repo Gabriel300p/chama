@@ -222,3 +222,21 @@ Gabriel confirmou o preview de 15443 como interface correta: superfícies cinza 
 Escolha explícita: adotar Gabriel, Z Deli, Holy Burger e Osnir Hamburger nos três apps. Dados e telefones continuam fictícios, sem integração com essas empresas. Os identificadores de loja existentes são preservados, com jardim acrescentado; o identificador técnico anterior do entregador é mantido para compatibilidade. Os três restaurantes estão vinculados ao mesmo entregador.
 
 As frentes usam endereços separados da Vercel, sem compra de domínio. Loja, Entregador e Admin mantêm /api na própria origem, encaminhando para a mesma operação pública em memória. A Central mantém o endereço existente e passa a apontar para as frentes; as rotas anteriores continuam acessíveis. Manifesto do Entregador usa a raiz do seu endereço. PWA continua online, sem push, service worker ou fila automática.
+
+## 18. Prova de conceito de Web Push — 16/11/2026
+
+Gabriel aprovou implementar a possibilidade estudada de Web Push, com pedidos
+fictícios e adesão explícita do aparelho. Este recorte substitui a ausência de
+push/service worker das seções 16–17 somente no preview da prova de conceito.
+Preserva a operação compartilhada; QR code/link temporário vincula o recebimento
+ao entregador, sem introduzir login ou salas isoladas.
+
+O convite é de uso único e vale dez minutos; o vínculo dura duas horas e termina
+em reset/reinício. Avisar na nova solicitação e uma vez ao atingir o limite atual
+do Admin, mesmo após visualizar, enquanto a conversa continuar pendente. Loja e
+pedido aparecem no push; os demais detalhes ficam no app. Abrir seleciona o card
+sem confirmar conversa. Falha no push não descarta a solicitação ou provoca novo
+registro. Exemplos iniciais não são reenviados. O preview não é evidência de
+funcionamento físico em Android/iPhone ou de entrega garantida.
+
+[Contrato, configuração e validação](../architecture/courier-push.md).

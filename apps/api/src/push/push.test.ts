@@ -41,6 +41,23 @@ function setup() {
 	};
 }
 describe("push delivery lifecycle", () => {
+	it("keeps the store in the deep link and retries a newer device after another link expires", async () => {
+		const { hub, store, send, link, advance } = setup();
+		link();
+		advance(2 * 60 * 60000 - 1000);
+		link("central", "newer");
+		store.settings.setAttentionMinutes(10000);
+		send
+			.mockRejectedValueOnce({ statusCode: 503 })
+			.mockRejectedValueOnce({ statusCode: 503 });
+		hub.created(store.create("central", request, "multiple-device-expiry"));
+		await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(2));
+		advance(6000);
+		await hub.sweep();
+		expect(send).toHaveBeenCalledTimes(3);
+		expect(send.mock.calls[2][0].endpoint).toContain("newer");
+		expect(send.mock.calls[2][1].participant).toBe("central");
+	});
 	it("sends only to the linked courier, without private details, and deduplicates creation", async () => {
 		const { hub, store, send, link } = setup();
 		link();

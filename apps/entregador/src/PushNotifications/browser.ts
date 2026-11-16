@@ -21,21 +21,28 @@ export function saveDevice(device: PushDevice | null) {
 	}
 }
 export function initialInvitation() {
+	const token = new URLSearchParams(location.hash.slice(1)).get("convite");
+	if (token && /^[a-f0-9]{48}$/.test(token)) return token;
 	try {
-		const token = new URLSearchParams(location.hash.slice(1)).get("convite");
-		if (token && /^[a-f0-9]{48}$/.test(token)) {
-			sessionStorage.setItem(INVITE_KEY, token);
-			history.replaceState(
-				history.state,
-				"",
-				location.pathname + location.search,
-			);
-			return token;
-		}
 		return sessionStorage.getItem(INVITE_KEY) || "";
 	} catch {
 		return "";
 	}
+}
+export function retainInvitation(value: string) {
+	const token = invitationToken(value);
+	if (!/^[a-f0-9]{48}$/.test(token)) return;
+	try {
+		sessionStorage.setItem(INVITE_KEY, token);
+	} catch {
+		/* Current-tab state retains the invitation. */
+	}
+	if (new URLSearchParams(location.hash.slice(1)).has("convite"))
+		history.replaceState(
+			history.state,
+			"",
+			location.pathname + location.search,
+		);
 }
 export function clearInvitation() {
 	try {

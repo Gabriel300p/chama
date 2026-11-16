@@ -16,6 +16,11 @@ export function PushNotifications({
 	return (
 		<Modal
 			className="push-modal"
+			restoreFocus={() =>
+				document
+					.querySelector<HTMLButtonElement>(".notification-trigger")
+					?.focus()
+			}
 			open={open}
 			onOpenChange={onOpenChange}
 			title="O Chama vai com você"

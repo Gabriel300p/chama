@@ -1,0 +1,17 @@
+[Unit]
+Description=Chama courier Web Push proof of concept web preview
+After=network.target chama-push-api-preview.service
+
+[Service]
+Type=exec
+WorkingDirectory=/root/workspaces/chama-courier-push
+Environment=CHAMA_PORTFOLIO_API_PORT=4334
+Environment=CHAMA_PORTFOLIO_PREVIEW_PORT=51936
+Environment=CHAMA_PORTFOLIO_ROOT=/root/workspaces/chama-courier-push/output/push-preview/current
+ExecStart=/usr/bin/node tools/portfolio/preview.mjs
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

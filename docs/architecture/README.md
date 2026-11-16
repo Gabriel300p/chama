@@ -1,5 +1,7 @@
 # Arquitetura do Chama
 
+[Web Push do Entregador: prova de conceito, operação e limites de validação](courier-push.md).
+
 [Entrega e evidências da reconstrução do solicitante em 16/11/2026](refactor-20261116.md).
 
 [Fechamento do solicitante: tabela, filtros, CSV, toasts e evidências](../entrega-chama/solicitante-demonstracao.md).

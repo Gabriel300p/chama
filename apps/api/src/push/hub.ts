@@ -159,7 +159,8 @@ export class PushHub {
 	}
 	private enqueue(contact: Contact, kind: "arrival" | "overdue") {
 		const pair = Participants.find(
-			(item) => item.courierId === contact.courierId,
+			(item) =>
+				item.id === contact.storeId && item.courierId === contact.courierId,
 		);
 		if (!pair) return;
 		const attempts = [...this.devices.values()]
@@ -183,10 +184,7 @@ export class PushHub {
 				participant: pair.id,
 				sessionId: this.store.sessionId,
 				tag: `chama-${this.store.sessionId}-${contact.id}`,
-				expiresAt: Math.min(
-					this.now() + 120000,
-					...attempts.map((item) => item.device.expiresAt),
-				),
+				expiresAt: this.now() + 120000,
 			},
 		});
 	}
@@ -247,7 +245,10 @@ export class PushHub {
 					device.sentAt.push(this.now());
 					attempt.count += 1;
 					try {
-						await this.delivery.send(device.subscription, job.payload);
+						await this.delivery.send(device.subscription, {
+							...job.payload,
+							expiresAt: Math.min(job.payload.expiresAt, device.expiresAt),
+						});
 						job.attempts = job.attempts.filter((item) => item !== attempt);
 					} catch (error) {
 						const status =

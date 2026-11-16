@@ -19,6 +19,7 @@ import {
 	pushSupported,
 	readDevice,
 	registration,
+	retainInvitation,
 	saveDevice,
 } from "./browser";
 
@@ -36,6 +37,9 @@ export function usePushActivation() {
 	const binding = usePushSubscription(service);
 	const needsInstall = browserNeedsInstallation();
 	const supported = pushSupported();
+	useEffect(() => {
+		retainInvitation(invite);
+	}, [invite]);
 	useEffect(() => {
 		const refresh = () => {
 			setDevice((previous) => readDevice() ?? previous);

@@ -1,0 +1,35 @@
+{
+  "scope": "Browser → API → in-memory delivery adapter; real Service Worker. Push subscription and provider delivery are controlled, not a physical-device test.",
+  "checks": [
+    "PC creates one-use invitation and renders QR + copyable link",
+    "separate phone context opens invitation; activation is explicit and service worker scoped",
+    "Loja form → shared API → toast, inbox and one push without personal data",
+    "push URL selects the card without confirmation; server schedules one reminder",
+    "confirmed and expired push links show current state and do not auto-confirm",
+    "permission refusal preserves the invitation and leaves the app usable",
+    "iPhone browser explains installation before requesting permission"
+  ],
+  "axe": [
+    {
+      "label": "invitation desktop",
+      "violations": []
+    },
+    {
+      "label": "activation mobile",
+      "violations": []
+    },
+    {
+      "label": "activated mobile",
+      "violations": []
+    },
+    {
+      "label": "inbox mobile",
+      "violations": []
+    },
+    {
+      "label": "iPhone installation instructions",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

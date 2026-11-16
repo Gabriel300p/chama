@@ -32,6 +32,15 @@ export function InviteCourier({ pair }: { pair: Participant }) {
 		setCopy("");
 		invitation.mutate(pair.id);
 	}
+	async function copyLink() {
+		try {
+			if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+			await navigator.clipboard.writeText(url.href);
+			setCopy("Link copiado.");
+		} catch {
+			setCopy("Selecione e copie o link acima.");
+		}
+	}
 	return (
 		<>
 			<Button
@@ -88,12 +97,7 @@ export function InviteCourier({ pair }: { pair: Participant }) {
 							<Button
 								variant="secondary"
 								className="min-h-12 w-full"
-								onClick={() =>
-									void navigator.clipboard.writeText(url.href).then(
-										() => setCopy("Link copiado."),
-										() => setCopy("Selecione e copie o link acima."),
-									)
-								}
+								onClick={() => void copyLink()}
 							>
 								<CopyIcon aria-hidden="true" /> Copiar link
 							</Button>
@@ -103,8 +107,12 @@ export function InviteCourier({ pair }: { pair: Participant }) {
 					{expired && (
 						<output>Este convite expirou. Gere outro para continuar.</output>
 					)}
-					{(expired || invitation.isError) && (
-						<Button className="min-h-12 w-full" onClick={generate}>
+					{(data || invitation.isError) && !invitation.isPending && (
+						<Button
+							variant="secondary"
+							className="min-h-12 w-full"
+							onClick={generate}
+						>
 							Gerar novo convite
 						</Button>
 					)}

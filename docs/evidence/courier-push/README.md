@@ -1,0 +1,57 @@
+# Prova de conceito de Web Push — 16/11/2026
+
+Implementação isolada em `/root/workspaces/chama-courier-push`, incorporando a
+integração visual `bbdcf1fb572abf19842771981f300477261d787d` sem alterar os checkouts
+em uso pelo Admin, Central ou publicação pública.
+
+Referência visual inspecionada: `courier-sp-refinement/screen-390.png` do preview
+15443, registrada na direção do projeto. Contribuição: superfícies cinzas escuras,
+Manrope/Bricolage, acentos teal no sino e confirmação, agrupamento por espaço e
+hierarquia curta. O corpus local de referências foi consultado, sem resultado
+específico adicional. A captura não demonstra movimento. Os diálogos de convite
+e ativação foram conferidos em pixels após corrigir contraste herdado do diálogo
+claro. Não há aprovação visual nova ou pesquisa com usuários.
+
+## Verificado
+
+- API: 21 testes, incluindo integração HTTP, destinatário, idempotência, expiração,
+  reuso, reset durante envio, retentativas, alteração do limite e interrupção após
+  confirmação. O sender instalado foi carregado e gerou uma requisição VAPID
+  criptografada com chaves efêmeras de teste.
+- Entregador: 14 testes, incluindo o modelo/gaveta existente e três cenários do
+  Service Worker (aviso visível, link seguro, janela aberta/fechada).
+- Suítes de regressão executadas: Domain 9, Mock 7, Data 4, Transport 6, Loja 8,
+  UI 22. As verificações nativas de tipos, lint e fronteiras foram executadas para
+  os módulos afetados. Verificar os registros finais de qualidade/publicação
+  junto deste arquivo para a revisão efetivamente servida.
+- Navegador: sete cenários e cinco análises Axe sem violações nos estados
+  registrados em [browser/report.json](browser/report.json). Navegadores separados
+  para Loja e Entregador, Chrome com sandbox sob usuário sem privilégios.
+
+O teste do navegador usa inscrição e adaptador de entrega controlados; o Service
+Worker e a aplicação são reais. O Chrome automatizado recusou a inscrição nativa
+com “Registration failed - permission denied”. Não há evidência de instalação,
+entrega externa, tela bloqueada ou toque no aviso em Android/iPhone físico.
+Esse limite é preservado no relatório e no contrato de arquitetura.
+
+## Operação e teste físico
+
+O preview HTTPS privado usa a porta 24443: Loja em `/loja/`, Entregador em
+`/entregador/`, Admin em `/admin/`. Exige o acesso à tailnet já usado nos previews.
+A configuração VAPID foi gerada fora do Git, em arquivo 0600, para esse processo.
+Não foi contratado serviço pago; os dois serviços consomem recursos da VPS.
+A publicação pública das frentes existentes foi preservada.
+
+1. Abra a Loja no computador e escolha “Conectar entregador”.
+2. Leia o QR com o celular, instale quando necessário e ative as notificações.
+3. Bloqueie a tela, crie uma solicitação e confira conteúdo e abertura do card.
+4. Para o lembrete, ajuste o limite no Admin deste preview; visualizar não confirma.
+5. Confirme explicitamente no Entregador e confira que não surgem novos lembretes.
+6. Confira recusa, desativação, reativação por novo convite e vínculo expirado.
+
+O artefato é preparado por `node tools/portfolio/build-push-preview.mjs`; a troca
+do link `output/push-preview/current` ocorre só após os três builds. Os units em
+`ops/push` são os consumidores deste checkout. Reiniciar a API descarta os vínculos
+em memória. Não remover o checkout, chave ou artefato ativo enquanto usados.
+
+[Contrato e limites](../../architecture/courier-push.md).
