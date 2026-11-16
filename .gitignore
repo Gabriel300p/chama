@@ -47,3 +47,8 @@ test-results/
 /docs/brand/final/source/
 /docs/brand/final/logos/svg/
 /docs/brand/final/icones/
+
+# Local Vercel project context and build output
+.vercel/
+.vercel
+.env*

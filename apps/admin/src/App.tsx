@@ -1,3 +1,4 @@
+import { appPathname } from "@chama/config/navigation";
 import { useContactRuntime, useContacts } from "@chama/data";
 import { Participants } from "@chama/domain";
 import { Button, ContactDetail, DashboardShell, Feedback } from "@chama/ui";
@@ -31,7 +32,9 @@ function App() {
 	const [collapsed, setCollapsed] = useState(false);
 	const [detail, setDetail] = useState<string | null>(null);
 	const selected = contacts.find((c) => c.id === detail);
-	const path = useRouterState({ select: (s) => s.location.pathname });
+	const path = useRouterState({
+		select: (s) => appPathname(s.location.pathname),
+	});
 	if (path === "/__demo") return <DemoPage />;
 	return (
 		<>
@@ -55,7 +58,11 @@ function App() {
 				}
 			>
 				<div id="admin-content">
-					<ServiceNotice status={connection} isolated={!service.subscribe} />
+					<ServiceNotice
+						status={connection}
+						isolated={!service.subscribe}
+						onRestart={() => void service.renewSession?.().catch(() => {})}
+					/>
 					<div className="admin-page-heading">
 						<div>
 							<h1>{Titles[filter.view]}</h1>

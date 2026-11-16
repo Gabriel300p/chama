@@ -34,7 +34,7 @@ function Sidebar({
 	return (
 		<aside className="admin-sidebar" data-collapsed={collapsed}>
 			<div className="sidebar-brand">
-				<Brand compact={collapsed} />
+				<Brand compact={collapsed} href={import.meta.env.BASE_URL} />
 				<Button
 					variant="ghost"
 					size="icon"
@@ -71,7 +71,7 @@ function Sidebar({
 				<span className="workspace-avatar">OP</span>
 				<div>
 					<strong>Operação Chama</strong>
-					<a href="/__demo">Demonstração</a>
+					<a href={`${import.meta.env.BASE_URL}__demo`}>Demonstração</a>
 				</div>
 			</div>
 		</aside>

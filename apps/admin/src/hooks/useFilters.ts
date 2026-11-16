@@ -1,3 +1,4 @@
+import { appPathname } from "@chama/config/navigation";
 import { type Contact, contactsInPeriod } from "@chama/domain";
 import { useNavigate, useRouterState, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
@@ -19,7 +20,9 @@ function useFilters(contacts: Contact[]) {
 	const raw = useSearch({ strict: false });
 	const filters = FilterSchema.parse(raw);
 	const navigate = useNavigate();
-	const path = useRouterState({ select: (s) => s.location.pathname });
+	const path = useRouterState({
+		select: (s) => appPathname(s.location.pathname),
+	});
 	const view: "overview" | "contacts" | "activity" =
 		path === "/contatos"
 			? "contacts"

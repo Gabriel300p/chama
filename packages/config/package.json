@@ -1,1 +1,9 @@
-{"name": "@chama/config", "version": "0.0.0", "private": true, "type": "module"}
+{
+  "name": "@chama/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./navigation": "./src/navigation.ts"
+  }
+}

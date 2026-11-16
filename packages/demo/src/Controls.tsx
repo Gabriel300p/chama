@@ -14,6 +14,17 @@ function DemoControls({ children }: { children?: ReactNode }) {
 	].includes(runtimeScenario ?? "");
 	const appUrl = (devPort: number, httpsPort: number) => {
 		const url = new URL(location.origin);
+		if (import.meta.env.VITE_PUBLIC_DEMO === "true") {
+			url.pathname =
+				devPort === 4320
+					? "/loja/"
+					: devPort === 4321
+						? "/entregador/"
+						: "/admin/";
+			url.searchParams.set("participant", participant);
+			if (runtimeScenario) url.searchParams.set("scenario", runtimeScenario);
+			return url.toString();
+		}
 		url.port =
 			location.protocol === "https:"
 				? String(httpsPort)
@@ -30,7 +41,13 @@ function DemoControls({ children }: { children?: ReactNode }) {
 	const [participant, setParticipant] = useState("esquina");
 	return (
 		<main className="demo-page">
-			<a href={runtimeScenario ? `/?scenario=${runtimeScenario}` : "/"}>
+			<a
+				href={
+					runtimeScenario
+						? `${import.meta.env.BASE_URL}?scenario=${runtimeScenario}`
+						: import.meta.env.BASE_URL
+				}
+			>
 				← Voltar ao aplicativo
 			</a>
 			<p className="kicker">Ambiente de revisão</p>
@@ -70,7 +87,7 @@ function DemoControls({ children }: { children?: ReactNode }) {
 				].map(([value, label]) => (
 					<a
 						key={value}
-						href={`/?scenario=${value}&participant=${participant}`}
+						href={`${import.meta.env.BASE_URL}?scenario=${value}&participant=${participant}`}
 					>
 						{label}
 					</a>

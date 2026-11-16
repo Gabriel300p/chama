@@ -72,6 +72,7 @@ export const ProductApps = [
 
 /** Product demos are private. Resolve local development without leaking a VPS-only origin. */
 export function demoOrigin(app: (typeof ProductApps)[number]) {
+	if (import.meta.env.VITE_PUBLIC_DEMO === "true") return `/${app.key}/`;
 	return typeof window !== "undefined" &&
 		["localhost", "127.0.0.1"].includes(window.location.hostname)
 		? `http://${window.location.hostname}:${app.localPort}`

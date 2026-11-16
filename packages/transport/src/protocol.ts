@@ -52,6 +52,8 @@ const errorSchema = z.object({
 		"not_found",
 		"session_changed",
 		"unavailable",
+		"capacity",
+		"session_expired",
 	]),
 });
 export {

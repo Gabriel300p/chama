@@ -28,7 +28,9 @@
     "dev:api": "nx run api:dev",
     "test:integration:e2e": "node tools/quality/integration-browser.mjs",
     "test:docs:brand": "node tools/quality/docs-brand.mjs",
-    "test:docs:presentation": "node tools/quality/docs-presentation.mjs"
+    "test:docs:presentation": "node tools/quality/docs-presentation.mjs",
+    "build:portfolio": "node tools/portfolio/build.mjs",
+    "test:portfolio:e2e": "node tools/quality/portfolio-browser.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

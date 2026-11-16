@@ -13,6 +13,11 @@ import {
 
 class HttpContactService implements ContactService {
 	private sessionId: string | undefined;
+	private visitorReady: Promise<void> | undefined;
+	private expired = false;
+	private retryTimer: ReturnType<typeof setTimeout> | undefined;
+	private retryDelay = 1000;
+	private channel: BroadcastChannel | undefined;
 	private epoch = 0;
 	private stream: EventSource | undefined;
 	private streamConnected = false;
@@ -20,13 +25,65 @@ class HttpContactService implements ContactService {
 	private offline = () =>
 		this.emit({ type: "connection", status: "reconnecting" });
 	private listeners = new Set<(event: ContactServiceEvent) => void>();
-	constructor(private readonly baseUrl = "/api") {}
+	constructor(
+		private readonly baseUrl = "/api",
+		private readonly visitorSession = false,
+	) {}
 	private emit(event: ContactServiceEvent) {
 		for (const listener of this.listeners) listener(event);
 	}
 	private observe(sessionId: string) {
 		if (this.sessionId && this.sessionId !== sessionId) this.epoch += 1;
 		this.sessionId = sessionId;
+	}
+	private markExpired() {
+		this.expired = true;
+		this.stream?.close();
+		this.stream = undefined;
+		this.emit({ type: "connection", status: "expired" });
+	}
+	private async ensureVisitor() {
+		if (!this.visitorSession) return;
+		if (this.expired)
+			throw new ContactServiceError(
+				"Sua demonstração expirou. Inicie uma nova para continuar.",
+				undefined,
+				"session_expired",
+			);
+		if (!this.visitorReady) {
+			const initialize = async () => {
+				const info = sessionSchema.parse(
+					await this.request("/demo/session", {}),
+				);
+				this.observe(info.sessionId);
+			};
+			this.visitorReady = (
+				typeof navigator !== "undefined" && navigator.locks
+					? navigator.locks.request("chama-demo-session", initialize)
+					: initialize()
+			).catch((error) => {
+				this.visitorReady = undefined;
+				throw error;
+			});
+		}
+		await this.visitorReady;
+		if (this.listeners.size && !this.stream) this.openStream();
+	}
+	async renewSession(broadcast = true) {
+		this.stream?.close();
+		this.stream = undefined;
+		this.streamConnected = false;
+		this.expired = false;
+		this.visitorReady = undefined;
+		this.emit({ type: "connection", status: "connecting" });
+		try {
+			await this.ensureVisitor();
+			this.emit({ type: "changed" });
+			if (broadcast) this.channel?.postMessage({ type: "renewed" });
+		} catch (error) {
+			this.markExpired();
+			throw error;
+		}
 	}
 	private async request(path: string, input?: unknown): Promise<unknown> {
 		let response: Response;
@@ -65,6 +122,7 @@ class HttpContactService implements ContactService {
 				this.emit({ type: "connection", status: "reconnecting" });
 			const error = errorSchema.safeParse(payload);
 			if (error.success) {
+				if (error.data.code === "session_expired") this.markExpired();
 				if (error.data.code === "session_changed")
 					this.emit({ type: "changed" });
 				throw new ContactServiceError(
@@ -82,6 +140,7 @@ class HttpContactService implements ContactService {
 		return payload;
 	}
 	async list() {
+		if (this.visitorSession) await this.ensureVisitor();
 		const epoch = this.epoch;
 		const snapshot = snapshotSchema.parse(await this.request("/contacts"));
 		if (epoch !== this.epoch && snapshot.sessionId !== this.sessionId)
@@ -145,38 +204,72 @@ class HttpContactService implements ContactService {
 		this.observe(snapshot.sessionId);
 		this.emit({ type: "changed" });
 	}
+	private openStream() {
+		if (this.stream || !this.listeners.size || this.expired) return;
+		const stream = new EventSource(`${this.baseUrl}/events`);
+		this.stream = stream;
+		stream.addEventListener("expired", () => this.markExpired());
+		stream.addEventListener("changed", (event: MessageEvent<string>) => {
+			let payload: unknown;
+			try {
+				payload = JSON.parse(event.data);
+			} catch {
+				this.emit({ type: "connection", status: "reconnecting" });
+				return;
+			}
+			const parsed = sessionSchema.safeParse(payload);
+			if (!parsed.success) {
+				this.emit({ type: "connection", status: "reconnecting" });
+				return;
+			}
+			this.observe(parsed.data.sessionId);
+			this.streamConnected = true;
+			this.retryDelay = 1000;
+			this.emit({ type: "changed" });
+			this.emit({ type: "connection", status: "connected" });
+		});
+		stream.onerror = () => {
+			if (!this.expired) {
+				this.streamConnected = false;
+				this.emit({ type: "connection", status: "reconnecting" });
+			}
+		};
+	}
+	private startStream() {
+		if (!this.visitorSession) {
+			this.openStream();
+			return;
+		}
+		void this.ensureVisitor().catch(() => {
+			if (this.listeners.size && !this.expired && !this.retryTimer) {
+				this.retryTimer = setTimeout(() => {
+					this.retryTimer = undefined;
+					this.startStream();
+				}, this.retryDelay);
+				this.retryDelay = Math.min(this.retryDelay * 2, 15000);
+			}
+		});
+	}
 	subscribe(listener: (event: ContactServiceEvent) => void) {
+		const first = !this.listeners.size;
 		this.listeners.add(listener);
-		if (!this.stream) {
-			this.emit({ type: "connection", status: "connecting" });
+		if (first) {
+			this.emit({
+				type: "connection",
+				status: this.expired ? "expired" : "connecting",
+			});
 			if (typeof window !== "undefined") {
 				window.addEventListener("online", this.online);
 				window.addEventListener("offline", this.offline);
 			}
-			const stream = new EventSource(`${this.baseUrl}/events`);
-			this.stream = stream;
-			stream.addEventListener("changed", (event: MessageEvent<string>) => {
-				let payload: unknown;
-				try {
-					payload = JSON.parse(event.data);
-				} catch {
-					this.emit({ type: "connection", status: "reconnecting" });
-					return;
-				}
-				const parsed = sessionSchema.safeParse(payload);
-				if (!parsed.success) {
-					this.emit({ type: "connection", status: "reconnecting" });
-					return;
-				}
-				this.observe(parsed.data.sessionId);
-				this.streamConnected = true;
-				this.emit({ type: "changed" });
-				this.emit({ type: "connection", status: "connected" });
-			});
-			stream.onerror = () => {
-				this.streamConnected = false;
-				this.emit({ type: "connection", status: "reconnecting" });
-			};
+			if (this.visitorSession && typeof BroadcastChannel !== "undefined") {
+				this.channel = new BroadcastChannel("chama-demo-session");
+				this.channel.onmessage = (event) => {
+					if (event.data?.type === "renewed")
+						void this.renewSession(false).catch(() => {});
+				};
+			}
+			this.startStream();
 		}
 		return () => {
 			this.listeners.delete(listener);
@@ -188,6 +281,12 @@ class HttpContactService implements ContactService {
 				this.stream?.close();
 				this.stream = undefined;
 				this.streamConnected = false;
+				if (this.retryTimer) {
+					clearTimeout(this.retryTimer);
+					this.retryTimer = undefined;
+				}
+				this.channel?.close();
+				this.channel = undefined;
 			}
 		};
 	}

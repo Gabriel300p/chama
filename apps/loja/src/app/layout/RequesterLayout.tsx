@@ -1,3 +1,4 @@
+import { appPathname } from "@chama/config/navigation";
 import { useContactRuntime } from "@chama/data";
 import { ServiceNotice } from "@chama/ui/composites";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
@@ -13,7 +14,7 @@ function RequesterLayout() {
 	const workspace = useRequesterController();
 	const { connection, service } = useContactRuntime();
 	const history = useRouterState({
-		select: (state) => state.location.pathname === "/contatos",
+		select: (state) => appPathname(state.location.pathname) === "/contatos",
 	});
 	return (
 		<WorkspaceContext.Provider value={workspace}>
@@ -32,7 +33,11 @@ function RequesterLayout() {
 							: "Conte o que precisa e peça um retorno ao entregador."}
 					</p>
 				</div>
-				<ServiceNotice status={connection} isolated={!service.subscribe} />
+				<ServiceNotice
+					status={connection}
+					isolated={!service.subscribe}
+					onRestart={() => void service.renewSession?.().catch(() => {})}
+				/>
 				<Outlet />
 				<footer className={LayoutStyles.footer}>
 					<span>Chama · {workspace.pair.store}</span>

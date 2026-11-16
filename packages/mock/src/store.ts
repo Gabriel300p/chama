@@ -15,7 +15,10 @@ class ContactStore {
 	>();
 	sessionId = crypto.randomUUID();
 	revision = 0;
-	constructor(contacts: Contact[] = seedContacts()) {
+	constructor(
+		contacts: Contact[] = seedContacts(),
+		private readonly maxContacts = Number.POSITIVE_INFINITY,
+	) {
 		this.contacts = structuredClone(contacts);
 	}
 	info() {
@@ -77,6 +80,12 @@ class ContactStore {
 				"Esta referência já está aguardando retorno.",
 				duplicate.id,
 				"duplicate",
+			);
+		if (this.contacts.length >= this.maxContacts)
+			throw new DemoError(
+				"Esta demonstração atingiu o limite de contatos. Limpe ou restaure os exemplos para continuar.",
+				undefined,
+				"capacity",
 			);
 		const now = new Date().toISOString();
 		const contact: Contact = {

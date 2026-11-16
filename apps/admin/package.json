@@ -16,7 +16,8 @@
     "zod": "^4.4.3",
     "@chama/transport": "*",
     "@chama/data": "*",
-    "@tanstack/react-query": "^5.100.9"
+    "@tanstack/react-query": "^5.100.9",
+    "@chama/config": "*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",

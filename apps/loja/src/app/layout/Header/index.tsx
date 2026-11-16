@@ -1,4 +1,5 @@
 import { logo } from "@chama/assets";
+import { appPathname } from "@chama/config/navigation";
 import {
 	ClockCounterClockwiseIcon,
 	PaperPlaneTiltIcon,
@@ -9,7 +10,9 @@ import { RequesterSearchSchema } from "../../../features/requests";
 import { LayoutStyles } from "../styles";
 
 function Header({ store }: { store: string }) {
-	const path = useRouterState({ select: (state) => state.location.pathname });
+	const path = useRouterState({
+		select: (state) => appPathname(state.location.pathname),
+	});
 	return (
 		<header className={LayoutStyles.header}>
 			<div className={LayoutStyles.inner}>
