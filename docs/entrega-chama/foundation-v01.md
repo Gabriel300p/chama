@@ -91,3 +91,8 @@ Verificação no Tailscale: `tools/quality/docs-theme.mjs` passou com 20 auditor
 ## Evolução — central de produto
 
 A migração do essencial do Notion, definida com Gabriel, está em [Central de produto](portal-notion.md). Reúne case, capítulos, quatro diagramas exploráveis, fontes e downloads no app docs. O registro distingue o escopo desta evolução das evidências históricas da Foundation original.
+
+
+## Evolução — F01 completo
+
+A reconstrução das três vistas do draw.io para leitura web, com navegação entre subprocessos, está em [F01 completo](f01-completo.md). Este recorte antecipa a estrutura de documentação enquanto os apps evoluem; não expande os outros fluxos nem declara funcionalidades do produto concluídas.

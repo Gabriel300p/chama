@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "part": "f01",
+  "theme": "dark",
+  "checkedAt": "2026-11-16T00:58:23.161Z",
+  "checks": [
+    "28 nodes/27 edges, 3 complete sheets, parity, zoom/pan, continuities, keyboard, modal/focus, text alternative, PDF/ZIP hashes: /patterns/contact-request"
+  ],
+  "audits": [
+    {
+      "name": "F01.1-complete",
+      "violations": []
+    },
+    {
+      "name": "F01.2-complete",
+      "violations": []
+    },
+    {
+      "name": "F01.3-complete",
+      "violations": []
+    },
+    {
+      "name": "F01.2-expanded",
+      "violations": []
+    },
+    {
+      "name": "F01-full-text",
+      "violations": []
+    },
+    {
+      "name": "F01-final-layout-1440",
+      "violations": []
+    },
+    {
+      "name": "F01-final-layout-390",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
