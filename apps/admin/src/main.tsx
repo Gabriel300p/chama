@@ -52,7 +52,7 @@ const demoRoute = createRoute({
 	component: DemoPage,
 });
 const router = createRouter({
- basepath: import.meta.env.BASE_URL,
+	basepath: import.meta.env.BASE_URL,
 	routeTree: rootRoute.addChildren([
 		indexRoute,
 		contactsRoute,

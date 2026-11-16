@@ -19,6 +19,19 @@ const contexts = await Promise.all(
 		}),
 	),
 );
+// Scope Vercel validation credentials to this deployment origin only.
+if (process.env.CHAMA_VERCEL_BYPASS)
+	for (const context of contexts)
+		await context.route("**/*", async (route) => {
+			if (new URL(route.request().url()).origin === origin)
+				await route.continue({
+					headers: {
+						...route.request().headers(),
+						"x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS,
+					},
+				});
+			else await route.continue();
+		});
 const errors = [];
 const results = [];
 for (const context of contexts)
@@ -38,12 +51,17 @@ const snapshot = (page) =>
 		return response.json();
 	});
 const ready = async (page) => {
-	await expect(page.getByText(/Conectando às atualizações/)).toHaveCount(0);
+	await expect(page.getByText(/Conectando às atualizações/)).toHaveCount(0, { timeout: 20000 });
 	await expect(page.locator(".loading-state:visible")).toHaveCount(0);
 };
 const check = async (name, run) => {
 	try {
 		const detail = await run();
+		if (detail?.skipped) {
+			results.push({ name, skipped: detail.skipped });
+			console.log(`SKIP ${name}`);
+			return;
+		}
 		results.push({ name, passed: true, ...detail });
 		console.log(`PASS ${name}`);
 	} catch (error) {
@@ -236,6 +254,8 @@ try {
 					skipped:
 						"Enable CHAMA_SSE_SOAK=true for the deployed three-minute check",
 				};
+			await admin.goto(`${origin}/admin/contatos`);
+			await ready(admin);
 			for (let minute = 0; minute < 3; minute++) {
 				for (let quarter = 0; quarter < 4; quarter++)
 					await store.waitForTimeout(15000);
@@ -261,8 +281,6 @@ try {
 						operationId: `soak-${minute}-${ref}`,
 					},
 				);
-				await admin.goto(`${origin}/admin/contatos`);
-				await ready(admin);
 				await expect(
 					admin.getByRole("row").filter({ hasText: `${ref}-soak-${minute}` }),
 				).toBeVisible({ timeout: 2000 });

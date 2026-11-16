@@ -33,8 +33,10 @@ const server = createServer(async (req, res) => {
 			},
 		);
 		proxy.on("error", () => {
-			res.writeHead(502);
-			res.end("API indisponível");
+			if (!res.headersSent && !res.destroyed) {
+				res.writeHead(502);
+				res.end("API indisponível");
+			} else res.destroy();
 		});
 		req.pipe(proxy);
 		res.on("close", () => proxy.destroy());

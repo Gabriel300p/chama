@@ -1,0 +1,18 @@
+[Unit]
+Description=Chama public portfolio API with isolated in-memory visitor sessions
+After=network.target
+
+[Service]
+Type=exec
+WorkingDirectory=/root/workspaces/chama-portfolio
+Environment=NODE_ENV=production
+Environment=CHAMA_PUBLIC_DEMO=true
+Environment=CHAMA_API_PORT=4331
+EnvironmentFile=/etc/chama-portfolio-api.env
+ExecStart=/usr/bin/node --import tsx apps/api/src/main.ts
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
