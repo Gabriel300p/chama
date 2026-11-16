@@ -12,6 +12,7 @@ import { useCourierNotifications } from "../Notifications/useCourierNotification
 import { PendingContactItem } from "../PendingContactItem";
 import { PushNotifications } from "../PushNotifications";
 import { initialInvitation } from "../PushNotifications/browser";
+import { QrCode } from "../QrCode";
 import { StoreMark } from "../StoreMark";
 import { formatBrasiliaTime } from "../time";
 import { useContactReturn } from "./useContactReturn";
@@ -233,7 +234,7 @@ function Workspace({
 					</span>
 				</div>
 				<div className="courier-header-actions">
-					<InstallApp />
+					{shared ? <QrCode key={pair.id} pair={pair} /> : <InstallApp />}
 					<NotificationCenter
 						onConfigure={shared ? () => setPushOpen(true) : undefined}
 						contacts={contacts}

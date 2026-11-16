@@ -42,7 +42,7 @@ A configuração VAPID foi gerada fora do Git, em arquivo 0600, para esse proces
 Não foi contratado serviço pago; os dois serviços consomem recursos da VPS.
 A publicação pública das frentes existentes foi preservada.
 
-1. Abra a Loja no computador e escolha “Conectar entregador”.
+1. Abra o Entregador no computador e escolha “QR Code”, ao lado das notificações.
 2. Leia o QR com o celular, instale quando necessário e ative as notificações.
 3. Bloqueie a tela, crie uma solicitação e confira conteúdo e abertura do card.
 4. Para o lembrete, ajuste o limite no Admin deste preview; visualizar não confirma.
@@ -63,3 +63,7 @@ em memória. Não remover o checkout, chave ou artefato ativo enquanto usados.
 - [Conferência HTTPS privada](private-readback.json): HTMLs e worker comparados por SHA-256 com o artefato ativo, API com push configurado, convite entre contextos, worker no escopo correto e limite salvo/restaurado pelo Admin. Os handlers existentes do Tailscale foram preservados.
 
 A captura privada oculta o campo do convite. A revisão final de React preserva hooks incondicionais, efeitos para integração externa, permissão no gesto, credencial no cliente com prazo e consultas no Data. Receber ou ler continua distinto de confirmar. O Admin explica que o limite também pode disparar o lembrete em aparelhos ativados.
+
+## Mudança de localização do QR Code
+
+Pedido de Gabriel: remover o botão/modal de conexão da Loja e colocá-lo no PWA do Entregador, junto ao sino. O cabeçalho oferece QR Code com ícone no celular e rótulo em telas maiores; instalação fica no modal. O link usa origem/basepath do PWA. A biblioteca de QR foi movida para as dependências do Entregador; os contratos da API permanecem iguais.

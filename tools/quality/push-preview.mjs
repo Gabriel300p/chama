@@ -101,7 +101,11 @@ try {
 	const pc = await pcContext.newPage();
 	const phone = await phoneContext.newPage();
 	await pc.goto(`${origin}/loja/`);
-	await pc.getByRole("button", { name: "Conectar entregador" }).click();
+	await expect(
+		pc.getByRole("button", { name: "Conectar entregador" }),
+	).toHaveCount(0);
+	await pc.goto(`${origin}/entregador/`);
+	await pc.getByRole("button", { name: "QR Code", exact: true }).click();
 	const invitationUrl = await pc
 		.getByRole("textbox", { name: "Link do convite" })
 		.inputValue();

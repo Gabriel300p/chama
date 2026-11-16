@@ -135,10 +135,14 @@ try {
 	const phone = await phoneContext.newPage();
 	let link;
 	await check(
-		"PC creates one-use invitation and renders QR + copyable link",
+		"PC courier creates one-use invitation and renders QR + copyable link",
 		async () => {
 			await pc.goto(`${origin}/loja/`);
-			await pc.getByRole("button", { name: "Conectar entregador" }).click();
+			await expect(
+				pc.getByRole("button", { name: "Conectar entregador" }),
+			).toHaveCount(0);
+			await pc.goto(`${origin}/entregador/`);
+			await pc.getByRole("button", { name: "QR Code", exact: true }).click();
 			const input = pc.getByRole("textbox", { name: "Link do convite" });
 			await input.waitFor();
 			link = await input.inputValue();
@@ -152,6 +156,7 @@ try {
 			await axe(pc, "invitation desktop");
 			await pc.screenshot({ path: `${output}/invite-1440.png` });
 			await pc.getByRole("button", { name: "Fechar", exact: true }).click();
+			await pc.goto(`${origin}/loja/`);
 		},
 	);
 	await check(

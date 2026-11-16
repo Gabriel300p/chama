@@ -2,12 +2,15 @@ import { usePushInvitation } from "@chama/data";
 import type { Participant } from "@chama/domain";
 import { HttpPushService } from "@chama/transport";
 import { Button, Modal } from "@chama/ui";
-import { CopyIcon, DeviceMobileIcon } from "@phosphor-icons/react";
+import { CopyIcon, QrCodeIcon } from "@phosphor-icons/react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 
+import { InstallApp } from "../InstallApp";
+import { Styles } from "./styles";
+
 const service = new HttpPushService();
-export function InviteCourier({ pair }: { pair: Participant }) {
+export function QrCode({ pair }: { pair: Participant }) {
 	const [open, setOpen] = useState(false);
 	const [now, setNow] = useState(Date.now);
 	const [copy, setCopy] = useState("");
@@ -19,10 +22,7 @@ export function InviteCourier({ pair }: { pair: Participant }) {
 	}, [open]);
 	const data = invitation.data;
 	const expired = !!data && now >= data.expiresAt;
-	const url = new URL(
-		import.meta.env.VITE_COURIER_URL || "/entregador/",
-		location.origin,
-	);
+	const url = new URL(import.meta.env.BASE_URL, location.origin);
 	if (data) {
 		url.searchParams.set("participant", data.participant);
 		url.hash = `convite=${data.token}`;
@@ -44,22 +44,30 @@ export function InviteCourier({ pair }: { pair: Participant }) {
 	return (
 		<>
 			<Button
-				variant="secondary"
-				className="min-h-12"
+				variant="ghost"
+				className={Styles.trigger}
+				aria-label="QR Code"
+				title="QR Code"
 				onClick={() => {
 					setOpen(true);
 					if (!data || expired) generate();
 				}}
 			>
-				<DeviceMobileIcon aria-hidden="true" /> Conectar entregador
+				<QrCodeIcon weight="bold" aria-hidden="true" />
+				<span className={Styles.label}>QR Code</span>
 			</Button>
 			<Modal
 				open={open}
 				onOpenChange={setOpen}
-				title="Conecte o celular do entregador"
-				description={`Receba os avisos de ${pair.store} no celular de ${pair.courier.split(" ")[0]}. Os pedidos desta demonstração são fictícios.`}
+				className="push-modal"
+				title="QR Code do Entregador"
+				description={`Leia com outro celular ou compartilhe o link para ativar os avisos de ${pair.courier.split(" ")[0]}. Demonstração com pedidos fictícios.`}
 			>
 				<div className="space-y-5">
+					<div className="hidden items-center justify-between gap-4 text-sm text-muted-foreground has-[button]:flex">
+						<span>Instalar neste aparelho</span>
+						<InstallApp />
+					</div>
 					{invitation.isPending && <output>Preparando um convite…</output>}
 					{invitation.isError && <p role="alert">{invitation.error.message}</p>}
 					{data && !expired && !invitation.isPending && (
@@ -70,11 +78,15 @@ export function InviteCourier({ pair }: { pair: Participant }) {
 									size={224}
 									marginSize={2}
 									title="Convite para conectar o celular do entregador"
-									style={{ width: "min(224px, 100%)", height: "auto" }}
+									style={{
+										width: "min(224px, 100%)",
+										height: "auto",
+										stroke: "none",
+									}}
 								/>
 							</div>
 							<ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed">
-								<li>Leia o QR code com a câmera do celular.</li>
+								<li>Leia o QR code com a câmera de outro celular.</li>
 								<li>
 									No iPhone, adicione o Entregador à tela inicial e abra por lá.
 								</li>

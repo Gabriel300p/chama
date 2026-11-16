@@ -2152,6 +2152,17 @@ html[data-chama-surface="courier"] {
 	height: 20px;
 	stroke: none;
 }
+.courier-qr-trigger {
+	flex-shrink: 0;
+}
+@media (min-width: 600px) {
+	.courier-qr-trigger.notification-trigger {
+		display: flex;
+		gap: 8px;
+		width: auto;
+		padding: 0 14px;
+	}
+}
 @media (max-width: 359px) {
 	.app-header {
 		padding-left: 16px;

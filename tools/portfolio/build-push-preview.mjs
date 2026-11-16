@@ -26,7 +26,6 @@ for (const app of apps) {
 			stdio: "inherit",
 			env: {
 				...process.env,
-				VITE_COURIER_URL: "/entregador/",
 				CHAMA_BUILD_BASE: `/${app}/`,
 				CHAMA_OUTPUT_DIR: resolve(destination, app),
 			},

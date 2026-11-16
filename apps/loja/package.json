@@ -16,7 +16,6 @@
     "@tanstack/react-router": "latest",
     "class-variance-authority": "^0.7.1",
     "framer-motion": "^12.38.0",
-    "qrcode.react": "^4.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.75.0"

@@ -8,7 +8,7 @@ sem criar salas ou restringir os contatos públicos.
 
 ## Fluxo
 
-Na Loja, “Conectar entregador” cria QR code/link de uso único, válido por dez
+No PWA do Entregador, “QR Code”, ao lado das notificações, cria um link de uso único, válido por dez
 minutos. Gerar outro substitui o convite anterior ainda não utilizado. No celular,
 o entregador instala quando necessário e toca em “Ativar notificações”. A permissão
 é solicitada diretamente nesse gesto; nenhuma permissão é pedida ao abrir a página.
@@ -82,9 +82,7 @@ serve é um consumidor vivo e deve ser preservado. O artefato ativo é o destino
 do link `output/push-preview/current`; novos builds devem ser preparados em outro
 diretório e publicados por troca desse link, preservando assets necessários.
 
-Na distribuição conjunta, o convite aponta para `/entregador/` da mesma origem.
-No build independente da Loja, `build:front` injeta o endereço canônico de
-`packages/config/public-fronts.json`. `VITE_COURIER_URL` permite um destino de teste.
+O convite usa a origem e o basepath do próprio PWA: `/entregador/` no preview conjunto e `/` na frente independente. O fluxo de geração saiu da Loja.
 O Service Worker e o manifesto usam o basepath efetivo, inclusive a raiz do app
 independente. Não há cache offline ou fila de mutações.
 
