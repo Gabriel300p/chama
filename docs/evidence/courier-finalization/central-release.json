@@ -1,0 +1,29 @@
+{
+  "app": "docs",
+  "revision": "7dab67a40c325a259359cb204a5eccf963f0b8fb",
+  "sourceDirty": true,
+  "relevantPendingFiles": [
+    "docs/architecture/README.md",
+    "packages/ui/README.md",
+    "packages/ui/REUSE.md",
+    "packages/ui/bboss-port.json",
+    "packages/ui/src/composites/ContactDetail/index.tsx",
+    "packages/ui/src/composites/Crud/crud-mobile-list.tsx",
+    "packages/ui/src/composites/Crud/funnel-filter.tsx",
+    "packages/ui/src/composites/Crud/table-sort.tsx",
+    "packages/ui/src/composites/Crud/text-filter.tsx",
+    "packages/ui/src/composites/ExportCsv/index.tsx",
+    "packages/ui/src/composites/Toast/ToastItem.tsx",
+    "packages/ui/src/composites/Toast/ToastViewport.tsx",
+    "packages/ui/src/composites/Toast/types.ts",
+    "packages/ui/src/composites/index.ts",
+    "packages/ui/src/primitives/Input/index.tsx",
+    "packages/ui/src/primitives/Input/styles.ts",
+    "packages/ui/src/primitives/Textarea.tsx",
+    "packages/ui/src/styles.css"
+  ],
+  "sourceFingerprint": "a6563e2a018f4e88f72700f84fb1c7ce3a068b3bed3c31ad1a061d8b8cfc46b2",
+  "builtAt": "2026-11-16T20:52:33.291Z",
+  "courierRevision": "1abc97b65331254f499d09e668d5184d2a826d52",
+  "note": "Built from integrated main documentation and its existing shared-library/Admin-documentation WIP, preserved without committing those unrelated changes."
+}

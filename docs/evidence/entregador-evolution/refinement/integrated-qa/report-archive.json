@@ -1,0 +1,18 @@
+{
+  "origin": "http://127.0.0.1:47631",
+  "checks": [
+    "keyboard archive, 26 original image hashes, historical links and enlargement"
+  ],
+  "audits": [
+    {
+      "name": "archive-dark-mobile",
+      "violations": []
+    },
+    {
+      "name": "archive-light-mobile",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

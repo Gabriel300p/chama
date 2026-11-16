@@ -1,0 +1,32 @@
+{
+  "origin": "https://chama-entregador.vercel.app",
+  "checks": [
+    "initial failures use the illustration and retry; image failure never hides explanation or action",
+    "a transient retry succeeds without replacing loaded contacts or flashing an error view",
+    "a sustained interruption replaces the empty illustration, preserves history and recovers automatically",
+    "selected contacts keep focus through interruption, with one sober notice after the grace period"
+  ],
+  "axe": [
+    {
+      "label": "initial recovery",
+      "violations": []
+    },
+    {
+      "label": "cached empty recovery",
+      "violations": []
+    },
+    {
+      "label": "selected contact recovery",
+      "violations": []
+    }
+  ],
+  "metrics": {
+    "focusCycles": {
+      "cycles": 20,
+      "domBefore": 349,
+      "domAfter": 349
+    }
+  },
+  "errors": [],
+  "scope": "Controlled read failures in the browser; no mutation of the public operation. Physical installation and delivery are separate."
+}

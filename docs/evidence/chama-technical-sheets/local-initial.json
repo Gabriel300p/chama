@@ -1,0 +1,46 @@
+{
+  "origin": "http://127.0.0.1:4678",
+  "checkedAt": "2026-11-16T21:31:22.291Z",
+  "checks": [
+    "/engineering/architecture: source/template/provenance downloads match; both themes at 320/390/1440px; Axe",
+    "/engineering/technologies: source/template/provenance downloads match; both themes at 320/390/1440px; Axe",
+    "/engineering/process: source/template/provenance downloads match; both themes at 320/390/1440px; Axe",
+    "historical diagrams are explicit, loaded on request; existing A02 hash selects the historical sheet",
+    "23 versioned technology rows; navigation between sheets, focus and distinction of planned AI",
+    "published Central structure, courier chapters and legacy presentation redirect preserved"
+  ],
+  "audits": [
+    {
+      "path": "/engineering/architecture",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "path": "/engineering/architecture",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "path": "/engineering/technologies",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "path": "/engineering/technologies",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "path": "/engineering/process",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "path": "/engineering/process",
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

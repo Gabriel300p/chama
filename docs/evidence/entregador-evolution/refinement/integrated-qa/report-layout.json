@@ -1,0 +1,27 @@
+{
+  "origin": "http://127.0.0.1:47631",
+  "checks": [
+    "documentary integrity and lazy entry from the existing Central",
+    "editorial layout and accessibility in both themes and three widths"
+  ],
+  "audits": [
+    {
+      "name": "light-1440",
+      "violations": []
+    },
+    {
+      "name": "light-390",
+      "violations": []
+    },
+    {
+      "name": "dark-1440",
+      "violations": []
+    },
+    {
+      "name": "dark-390",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

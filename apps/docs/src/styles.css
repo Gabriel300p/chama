@@ -1425,3 +1425,27 @@ tr[id^="E"] {
 .docs-token-table code {
 	white-space: nowrap;
 }
+
+.document-code {
+	max-width: 100%;
+	overflow-x: auto;
+	border-radius: 12px;
+	background: var(--muted);
+	border: 1px solid var(--border);
+	margin-block: 20px;
+}
+.document-code pre {
+	margin: 0;
+	padding: 18px;
+	width: max-content;
+	min-width: 100%;
+	font:
+		13px / 1.7 ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		monospace;
+	color: var(--foreground);
+}
+.document-code code {
+	font: inherit;
+}

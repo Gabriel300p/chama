@@ -33,7 +33,9 @@
     "build:portfolio": "node tools/portfolio/build.mjs",
     "test:portfolio:e2e": "node tools/quality/portfolio-browser.mjs",
     "test:docs:home": "node --import tsx tools/quality/docs-home-apps.mjs",
-    "test:docs:brand-final": "node tools/quality/docs-brand-final.mjs"
+    "test:docs:brand-final": "node tools/quality/docs-brand-final.mjs",
+    "test:docs:technical": "node tools/quality/technical-sheets-browser.mjs",
+    "check:docs:technical": "nx run docs:technical-inventory"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

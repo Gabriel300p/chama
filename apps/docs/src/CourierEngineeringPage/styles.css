@@ -1,0 +1,27 @@
+.courier-audit-figures {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+	margin-block: 24px;
+}
+.courier-audit-figures figure {
+	margin: 0;
+	min-width: 0;
+}
+.courier-audit-figures img {
+	display: block;
+	width: min(100%, 320px);
+	height: auto;
+	border-radius: 18px;
+}
+.courier-audit-figures figcaption {
+	margin-top: 12px;
+	color: var(--muted-foreground);
+	font-size: 13px;
+	line-height: 1.6;
+}
+@media (max-width: 640px) {
+	.courier-audit-figures {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

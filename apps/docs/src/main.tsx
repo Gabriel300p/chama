@@ -31,9 +31,17 @@ import "./theme.css";
 import "@chama/ui/brand-theme.css";
 import "./styles.css";
 import "./editorial.css";
-const ProcessPage = lazyRouteComponent(
-	() => import("./ProcessPage"),
-	"ProcessPage",
+const TechnicalPage = lazyRouteComponent(
+	() => import("./TechnicalPage"),
+	"TechnicalPage",
+);
+const CourierEngineeringPage = lazyRouteComponent(
+	() => import("./CourierEngineeringPage"),
+	"CourierEngineeringPage",
+);
+const CourierEvolutionPage = lazyRouteComponent(
+	() => import("./CourierEvolutionPage"),
+	"CourierEvolutionPage",
 );
 const JourneyPage = lazyRouteComponent(
 	() => import("./JourneyPage"),
@@ -96,7 +104,13 @@ const IsolatedDashboard = lazyRouteComponent(
 );
 function DocsRoot() {
 	const path = useLocation({ select: (location) => location.pathname });
-	return path.startsWith("/examples/") ? <Outlet /> : <Shell />;
+	return path.startsWith("/examples/") ||
+		path === "/apresentacao" ||
+		path.startsWith("/apresentacao/") ? (
+		<Outlet />
+	) : (
+		<Shell />
+	);
 }
 const rootRoute = createRootRoute({
 	component: DocsRoot,
@@ -129,7 +143,11 @@ const LegacyBrandRoutes = [
 ];
 const Pages = [
 	{ path: "/brand/movimento", component: BrandMotion },
-	{ path: "/engineering/process", component: ProcessPage },
+	{ path: "/engineering/process", component: TechnicalPage },
+	{ path: "/engineering/architecture", component: TechnicalPage },
+	{ path: "/engineering/technologies", component: TechnicalPage },
+	{ path: "/engineering/entregador", component: CourierEngineeringPage },
+	{ path: "/design/evolution/entregador", component: CourierEvolutionPage },
 	...[
 		"/brand/identidade",
 		"/brand/expressao",
@@ -176,7 +194,6 @@ const Pages = [
 		"/patterns/operational-support",
 		"/patterns/store-availability",
 		"/patterns/states",
-		"/engineering/architecture",
 	].map((path) => ({ path, component: ExpandedPage })),
 	{ path: "/product/overview", component: ProductPage },
 	{ path: "/product/journey", component: JourneyPage },
@@ -240,6 +257,17 @@ const router = createRouter({
 		...Pages.map((page) =>
 			createRoute({ getParentRoute: () => rootRoute, ...page }),
 		),
+		createRoute({
+			getParentRoute: () => rootRoute,
+			path: "/product/evolution/entregador",
+			beforeLoad: ({ location }) => {
+				throw redirect({
+					to: "/design/evolution/entregador",
+					hash: location.hash,
+					replace: true,
+				});
+			},
+		}),
 	]),
 });
 const container = document.getElementById("root");

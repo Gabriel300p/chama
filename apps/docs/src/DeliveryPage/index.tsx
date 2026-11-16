@@ -54,14 +54,36 @@ function DeliveryPage() {
 									<h3>Marca e documentação</h3>
 									<p>
 										Landing React, identidade aprovada, temas claro e escuro,
-										diagramas e 24 componentes e composições documentados. A
-										Loja, Admin e Entregador têm interfaces escuras; a
-										alternância claro/escuro na Central não significa que os
-										três apps já ofereçam essa escolha.
+										diagramas e 24 componentes e composições documentados. No
+										portfólio público, Loja, Admin e Entregador têm interfaces
+										escuras; a alternância claro/escuro na Central não significa
+										que os três apps já ofereçam essa escolha. A evolução visual
+										do Entregador está documentada separadamente.
 									</p>
 								</div>
 							</div>
 							<DemoLinks />
+						</>
+					),
+				},
+				{
+					id: "entregador-qualidade",
+					title: "Entregador: fechamento técnico",
+					content: (
+						<>
+							<p>
+								O app preserva conversas durante oscilações, distingue dados
+								desatualizados de uma fila vazia e usa uma ilustração própria na
+								recuperação. Instalação, push, carrossel e histórico têm
+								automação; a validação física em Android e iPhone permanece
+								obrigatória e pendente.
+							</p>
+							<p>
+								<Link to="/engineering/entregador">
+									Código antes/depois, performance, estados e critérios de
+									encerramento →
+								</Link>
+							</p>
 						</>
 					),
 				},

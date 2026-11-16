@@ -1,3 +1,11 @@
+# Arquitetura do Chama — índice e histórico
+
+A referência atual da demonstração pública é [Arquitetura da API e dos apps](public-demo.md), conferida em 16/11/2026. Ela distingue os releases de cada frontend, o processo público e os cenários locais.
+
+As seções abaixo preservam o registro da integração e do preview privado. Descrições anteriores de configurações locais, salas por visitante ou ausência de push não devem ser usadas para caracterizar o público atual. O código compartilhado e os ambientes podem estar em revisões diferentes.
+
+[Avaliação e finalização do Entregador](entregador-finalizacao.md): exemplos antes/depois, estados, performance e validação.
+
 # Arquitetura do Chama
 
 [Entrega e evidências da reconstrução do solicitante em 16/11/2026](refactor-20261116.md).
@@ -45,7 +53,7 @@ Foram adaptados os padrões de composição; não foram copiados singleton de Qu
 
 ## Operação e limites
 
-[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação, banco ou notificações externas. [Serviço compartilhado e HTTPS](shared-service.md).
+[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação ou banco durável. Web Push opt-in está publicado no Entregador; instalação e permissão no Android foram relatadas por Gabriel, com o ciclo físico de push e iPhone ainda em validação. [Serviço compartilhado e HTTPS](shared-service.md).
 
 ## Admin consolidado
 
@@ -56,4 +64,4 @@ A consulta consome os componentes portados da B-Boss em `@chama/ui/composites`: 
 Disponibilidade e tempo visual de atenção são contratos próprios do domínio, com provider/hooks aditivos em data e serviço isolado no mock, reexportado por demo. São temporários e não bloqueiam envios da loja. Os contatos continuam pertencendo à API compartilhada. Preferências visuais usam `chama.admin.table-preferences.v1`; URL válida prevalece sobre o tamanho salvo. Rascunhos e Salvar/Descartar permanecem sob responsabilidade do Admin. Confirmações de sucesso usam o provider compartilhado de toasts; erros permanecem no formulário.
 
 
-[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e salas por visitante.
+[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e uma operação fictícia compartilhada entre dispositivos.

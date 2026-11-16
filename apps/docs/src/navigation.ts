@@ -15,13 +15,29 @@ const ExistingPages = [
 	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
 	{
 		group: "Engenharia",
-		label: "Construção com IA",
+		label: "Ficha de inteligência artificial",
 		path: "/engineering/process",
 	},
 	{
 		group: "Engenharia",
 		label: "Arquitetura e responsabilidades",
 		path: "/engineering/architecture",
+	},
+	{
+		group: "Engenharia",
+		label: "Ficha de tecnologias",
+		path: "/engineering/technologies",
+	},
+	{
+		group: "Engenharia",
+		label: "Entregador: código e qualidade",
+		path: "/engineering/entregador",
+	},
+	{
+		group: "Design",
+		section: "Processo de design",
+		label: "Evolução do Entregador",
+		path: "/design/evolution/entregador",
 	},
 	{ group: "Marca", label: "Visão geral", path: "/brand" },
 	...[

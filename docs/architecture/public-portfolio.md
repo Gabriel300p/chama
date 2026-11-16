@@ -1,5 +1,7 @@
 # Portfólio público do Chama
 
+Referência histórica da publicação inicial. A leitura técnica atual está em [Arquitetura da API e dos apps](public-demo.md), com revisões por componente. Na operação pública examinada em 16/11/2026, visitantes/dispositivos compartilham os dados e o Entregador dispõe de Web Push opt-in; descrições abaixo de salas por visitante pertencem à etapa anterior.
+
 A Central e os três apps são um build estático Vite na Vercel. `/api/*` é encaminhado por HTTPS ao processo em memória na VPS existente. O contrato das operações continua em [shared-service.md](shared-service.md); esta publicação muda o isolamento e o acesso.
 
 ## Rotas e fronteira da demonstração

@@ -15,3 +15,5 @@ Ajuste posterior: o marco “04 / A mesma marca, em movimento.” foi retirado d
 ## Enquadramento · kit 2.1.3
 
 A margem esquerda do horizontal era 82,8 unidades, contra 28,0 à direita. O enquadramento agora reserva 55,4 de cada lado. Vertical e símbolo também foram centralizados. Os atributos dos paths permaneceram idênticos em 34 arquivos vetoriais; foram alinhadas 18 assinaturas incorporadas em aplicações e modelos. Os recortes das animações acompanham o novo enquadramento. Os 15 SVGs e 30 PNGs têm margens equilibradas; os derivados PDF preservam o alinhamento. [Comparação visual e verificação](../evidence/chama-brand-final/logo-alignment.json).
+
+Kit 2.1.3 publicado na Central e na landing; Loja e Admin independentes reconstruídos a partir das respectivas revisões publicadas, alterando apenas os vetores de marca. Verificados 16 cenários públicos/privados, seis downloads atuais/compatíveis e a regressão de movimento no domínio final. Checks HTTP e `/api/health` passaram; os quatro deployments não tiveram registros de erro no intervalo consultado. Trabalho pendente de outras frentes preservado.

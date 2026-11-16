@@ -51,7 +51,13 @@
         "{workspaceRoot}/docs/definicao-chama/09-ia-diario.md",
         "{workspaceRoot}/docs/evidence/chama-shared-service/**/*",
         "{workspaceRoot}/docs/brand/releases/**/*",
-        "{workspaceRoot}/tools/brand/stage.py"
+        "{workspaceRoot}/tools/brand/stage.py",
+        "{workspaceRoot}/docs/evidence/entregador-evolution/**/*",
+        "{workspaceRoot}/docs/architecture/entregador-finalizacao.md",
+        "{workspaceRoot}/docs/evidence/courier-finalization/**/*",
+        "{workspaceRoot}/docs/architecture/public-demo.md",
+        "{workspaceRoot}/docs/engineering/**/*",
+        "{workspaceRoot}/docs/templates/*.md"
       ]
     },
     "typecheck": {
@@ -65,6 +71,16 @@
       "options": {
         "command": "biome check apps/docs/src"
       }
+    },
+    "technical-inventory": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/quality/technical-inventory.mjs --check"
+      },
+      "inputs": [
+        "{workspaceRoot}/docs/engineering/**/*",
+        "{workspaceRoot}/tools/quality/technical-inventory.mjs"
+      ]
     }
   },
   "namedInputs": {
