@@ -14,6 +14,18 @@ function DocPage({
 					<p className="docs-eyebrow">{category}</p>
 					<h1>{title}</h1>
 					<p className="docs-lead">{description}</p>
+					<details className="docs-mobile-toc">
+						<summary>
+							Neste capítulo <span>{sections.length} seções</span>
+						</summary>
+						<nav aria-label="Índice do capítulo">
+							{sections.map((section) => (
+								<a key={section.id} href={`#${section.id}`}>
+									{section.title}
+								</a>
+							))}
+						</nav>
+					</details>
 				</header>
 				{sections.map((section) => (
 					<section className="docs-section" id={section.id} key={section.id}>

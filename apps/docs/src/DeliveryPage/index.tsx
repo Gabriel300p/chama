@@ -1,80 +1,61 @@
 import { Link } from "@tanstack/react-router";
-import migrationNote from "../../../../docs/entrega-chama/portal-notion.md?url";
-import themeReport from "../../../../docs/evidence/chama-docs-animated-theme/report.json?url";
-import productSmoke from "../../../../docs/evidence/chama-foundation-v01/product-smoke.json?url";
+import oldSmoke from "../../../../docs/evidence/chama-foundation-v01/product-smoke.json?url&no-inline";
+import checks from "../../../../docs/evidence/chama-shared-service/checks.json?url&no-inline";
+import readback from "../../../../docs/evidence/chama-shared-service/https-readback.json?url&no-inline";
+import report from "../../../../docs/evidence/chama-shared-service/https-report.json?url&no-inline";
+import restart from "../../../../docs/evidence/chama-shared-service/process-restart.json?url&no-inline";
+import { DemoLinks } from "../DemoLinks";
 import { DocPage } from "../DocPage";
-import { SOURCE } from "../navigation";
 
 function DeliveryPage() {
 	return (
 		<DocPage
 			category="Produto / Entrega"
 			title="O que está construído hoje"
-			description="A implementação atual, suas evidências e o que ainda precisa acontecer para demonstrar o serviço completo."
+			description="Três apps conectados a um serviço em memória, uma identidade aprovada e uma Central com componentes reais. O recorte é demonstrativo, com limites explícitos."
 			sections={[
 				{
 					id: "atual",
-					title: "Três experiências Nx",
+					title: "O que você pode explorar",
 					content: (
-						<section
-							className="docs-table"
-							aria-label="Implementação observada e limites"
-							// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
-							tabIndex={0}
-						>
-							<table>
-								<thead>
-									<tr>
-										<th>Experiência</th>
-										<th>Implementação observada</th>
-										<th>Limite</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<th>Loja</th>
-										<td>
-											Formulário, validação, duplicidade, envio ao mock
-											compartilhado e acompanhamento.
-										</td>
-										<td>Pausa e contato habitual persistido ainda ausentes.</td>
-									</tr>
-									<tr>
-										<th>Entregador</th>
-										<td>
-											Destaque, lista inferior, discador e confirmação
-											explícita.
-										</td>
-										<td>
-											Dados compartilhados em memória; sem apoio integrado ou
-											instalação PWA.
-										</td>
-									</tr>
-									<tr>
-										<th>Admin</th>
-										<td>
-											Indicadores derivados, filtros combinados, detalhe e
-											atividade.
-										</td>
-										<td>
-											Fixtures locais; ciência, pausa e configurações
-											operacionais ainda pendentes.
-										</td>
-									</tr>
-									<tr>
-										<th>Documentação</th>
-										<td>
-											Case, diagramas exploráveis, catálogo real e claro/escuro
-											com preferência.
-										</td>
-										<td>
-											Conteúdo de produto preserva as revisões das fontes; não
-											conclui o MVP.
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</section>
+						<>
+							<div className="case-scope">
+								<div>
+									<h3>Loja</h3>
+									<p>
+										Referência e mensagem, edição do contato na sessão,
+										validação, confirmação de duplicidade, envio e
+										acompanhamento. Pausa operacional e persistência além da
+										sessão continuam fora desta revisão.
+									</p>
+								</div>
+								<div>
+									<h3>Entregador</h3>
+									<p>
+										Contexto do pedido, lista inferior, abertura do discador e
+										confirmação explícita. Apoio integrado e instalação como PWA
+										ainda estão pendentes.
+									</p>
+								</div>
+								<div>
+									<h3>Admin</h3>
+									<p>
+										Indicadores, filtros, detalhe e atividade sobre os mesmos
+										registros. Ciência de apoio, pausa e configurações
+										operacionais ainda precisam de implementação.
+									</p>
+								</div>
+								<div>
+									<h3>Marca e documentação</h3>
+									<p>
+										Landing React, identidade aprovada, temas claro e escuro,
+										diagramas e 15 componentes documentados. A Loja tem revisão
+										escura; Entregador e Admin mantêm a identidade anterior.
+									</p>
+								</div>
+							</div>
+							<DemoLinks />
+						</>
 					),
 				},
 				{
@@ -83,25 +64,22 @@ function DeliveryPage() {
 					content: (
 						<>
 							<div className="docs-callout">
-								<strong>RN03 · serviço compartilhado por HTTP e SSE</strong>
+								<strong>Uma sessão demonstrativa compartilhada</strong>
 								<p>
-									A loja cria o registro no servidor em memória. O entregador e
-									o admin recebem o aviso por SSE e consultam os mesmos dados.
-									Confirmar a conversa atualiza histórico e métricas nos três
-									apps.
+									A Loja registra o pedido na API em memória. Os outros apps
+									recebem avisos de mudança por SSE e consultam o mesmo estado.
+									A confirmação da conversa atualiza registros e indicadores.
 								</p>
 							</div>
 							<p>
-								O piloto em <code>src</code> mantém um serviço em memória
-								compartilhado entre rotas na mesma aba. Esse funcionamento é
-								histórico e não comprova a integração das três aplicações
-								atuais.
+								Recarregar o navegador preserva os registros no servidor.
+								Reiniciar o serviço restaura os exemplos. Cenários explícitos de
+								demonstração continuam locais e isolados.
 							</p>
 							<p>
-								Recarregar preserva os registros da sessão compartilhada;
-								reiniciar o serviço restaura exemplos. Não há backend
-								operacional, autenticação de produção, notificações externas,
-								mapas ou rastreamento.
+								O fluxo foi verificado em três contextos independentes de
+								navegador, nos endereços HTTPS privados. A existência de código
+								compartilhado, sozinha, não seria evidência dessa integração.
 							</p>
 						</>
 					),
@@ -112,59 +90,80 @@ function DeliveryPage() {
 					content: (
 						<>
 							<p>
-								Os registros técnicos identificam revisão, comandos e cenário. A
-								Foundation v0.1 passou em typecheck, lint, build e testes
-								pertinentes. O smoke de produto foi concluído em execuções
-								segmentadas após interrupções do navegador, preservadas no
-								relatório.
+								Os registros de 16/11/2026 identificam revisão, ambiente e
+								cenários. Incluem criação e confirmação entre perfis,
+								recarregamento, reconexão, retry sem duplicação e reinício do
+								processo.
 							</p>
 							<ul>
 								<li>
-									<a href={productSmoke}>
-										Relatório do smoke de produto · Foundation v0.1
+									<a href={report}>
+										Fluxos no navegador por HTTPS · relatório JSON
 									</a>
 								</li>
 								<li>
-									<a href={themeReport}>
-										Relatório do tema e acessibilidade do portal
+									<a href={readback}>
+										Conferência dos arquivos publicados · JSON
 									</a>
 								</li>
 								<li>
-									<a href={migrationNote} download>
-										Validação desta migração e capturas
+									<a href={restart}>
+										Reinício do processo e restauração dos exemplos · JSON
 									</a>
 								</li>
 								<li>
-									<a href={`${SOURCE}docs/evidence/chama-ui-review/index.html`}>
-										Revisão visual anterior dos três apps
+									<a href={checks}>
+										Checks do código e limites registrados · JSON
 									</a>
 								</li>
 							</ul>
+							<details className="brand-history">
+								<summary>Consultar evidência de uma revisão anterior</summary>
+								<p>
+									A Foundation v0.1 corresponde a uma implementação anterior.
+									Seu relatório não substitui a evidência da integração atual.
+								</p>
+								<a href={oldSmoke}>Smoke histórico da Foundation v0.1 · JSON</a>
+							</details>
 							<p>
-								Teste automatizado, inspeção visual e apresentação humana são
-								evidências diferentes. Ainda não houve demonstração comprovada
-								ao avaliador ou estudo com usuários.
+								Teste automatizado e inspeção visual são evidências técnicas.
+								Não comprovam benefício operacional, pesquisa com usuários ou
+								apresentação realizada à banca.
 							</p>
 						</>
 					),
 				},
 				{
 					id: "proximo",
-					title: "Próximo resultado a demonstrar",
+					title: "O que falta aprender e construir",
 					content: (
 						<>
+							<ul>
+								<li>
+									Avaliar a compreensão do fluxo com pessoas dos três públicos.
+								</li>
+								<li>
+									Revisar uso móvel em contexto, especialmente leitura e
+									confirmação.
+								</li>
+								<li>
+									Concluir a adoção da marca nas interfaces que ainda usam a
+									identidade anterior.
+								</li>
+								<li>
+									Definir persistência, acesso e operação antes de uma
+									implantação real.
+								</li>
+							</ul>
 							<p>
-								Concluir e verificar o mesmo contato atravessando os três
-								públicos: criação na Loja, contexto no Entregador, conversa
-								confirmada e acompanhamento no Admin. Revisar os comportamentos
-								propostos antes de ampliar o MVP.
+								Não há autenticação de produção, banco operacional, notificações
+								externas, mapas ou rastreamento. Os dados e participantes são
+								fictícios.
 							</p>
 							<p>
-								A biblioteca e a documentação evoluem com os componentes
-								utilizados. A central permanece no repositório; o Notion
-								preserva a origem e o histórico desta etapa.
+								<Link to="/apresentacao">Percorrer a apresentação do case</Link>{" "}
+								· <Link to="/product/traceability">Consultar critérios</Link>
 							</p>
-							<Link to="/product/journey">Voltar à jornada do serviço →</Link>
 						</>
 					),
 				},

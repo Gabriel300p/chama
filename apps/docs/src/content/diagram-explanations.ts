@@ -67,7 +67,7 @@ const ExpandedExplanations: Record<string, DiagramExplanation> = {
 	},
 	"A02/mock": {
 		detail:
-			"O workspace atual compartilha contratos e implementação do serviço, mas cada app ainda instancia dados em memória. O registro comum entre apps continua sendo o alvo de integração.",
+			"No acesso normal, os apps consultam a mesma API demonstrativa por HTTP e recebem mudanças por SSE. A memória pertence ao servidor; apenas cenários explícitos de demonstração permanecem locais por app. O desenho preserva as responsabilidades da proposta original.",
 		rules: ["RN03", "RN04", "RN09"],
 	},
 	"S01/attended": {
