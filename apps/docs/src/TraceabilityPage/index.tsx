@@ -119,7 +119,7 @@ function TraceabilityPage() {
 					content: (
 						<>
 							<p>
-								A <Link to="/product/delivery">entrega atual</Link> reúne as
+								A <Link to="/product/delivery">versão atual</Link> reúne as
 								verificações existentes e seus limites. Testes do mock local ou
 								da documentação, isoladamente, não demonstram o mesmo registro
 								atravessando os três apps.

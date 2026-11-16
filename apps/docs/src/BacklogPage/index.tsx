@@ -103,7 +103,7 @@ function BacklogPage() {
 						className="text-brand-link underline underline-offset-4"
 						to="/product/delivery"
 					>
-						Consultar entrega atual
+						Consultar versão atual
 					</Link>
 					<Link
 						className="text-brand-link underline underline-offset-4"
