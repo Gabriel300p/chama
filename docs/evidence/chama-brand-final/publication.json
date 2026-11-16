@@ -58,5 +58,58 @@
   "drains": "Existing configuration preserved; not audited.",
   "monitoring": "Point-in-time browser, byte readback and runtime error checks; no new monitoring service.",
   "remainingWork": [],
-  "newServices": []
+  "newServices": [],
+  "followUps": [
+    {
+      "date": "2026-11-16T19:53:15.960250+00:00",
+      "change": "Retirado o marco 04 de movimento da evolução; índice e textos de contagem ajustados para três marcos. Galeria preservada em Expressão.",
+      "sourceRevision": "2f5c11229efcbc54ec8bc89424fe9bd7f6464ea8",
+      "integratedRevision": "551d43a",
+      "deploymentId": "dpl_37TRqQWAtGBnRuksQALQ4f9HVMmu",
+      "deploymentUrl": "https://chama-portfolio-rmni1jh6o-gabriel300ps-projects.vercel.app",
+      "checks": {
+        "passed": true,
+        "checks": [
+          {
+            "origin": "https://chama-portfolio.vercel.app",
+            "width": 1440,
+            "headings": [
+              "01 / Uma assinatura própria.",
+              "02 / Mais leveza. Mais abertura.",
+              "03 / Uma identidade no bairro."
+            ]
+          },
+          {
+            "origin": "https://chama-portfolio.vercel.app",
+            "width": 390,
+            "headings": [
+              "01 / Uma assinatura própria.",
+              "02 / Mais leveza. Mais abertura.",
+              "03 / Uma identidade no bairro."
+            ]
+          },
+          {
+            "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+            "width": 1440,
+            "headings": [
+              "01 / Uma assinatura própria.",
+              "02 / Mais leveza. Mais abertura.",
+              "03 / Uma identidade no bairro."
+            ]
+          },
+          {
+            "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+            "width": 390,
+            "headings": [
+              "01 / Uma assinatura própria.",
+              "02 / Mais leveza. Mais abertura.",
+              "03 / Uma identidade no bairro."
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "baselineFilesVerifiedIdentical": 173
+    }
+  ]
 }
