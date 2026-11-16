@@ -1,7 +1,6 @@
 import { Brand, Button } from "@chama/ui";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { brandLandingUrl } from "../content/presentation";
 import { NavGroup } from "../NavGroup";
 import { Groups, Navigation, ReadingOrder } from "../navigation";
 import { ThemeSwitch } from "../ThemeSwitch";
@@ -75,17 +74,6 @@ function Shell() {
 						<span>Apresentar o case</span>
 						<span aria-hidden="true">↗</span>
 					</Link>
-					<a
-						className="docs-nav-brand"
-						href={brandLandingUrl()}
-						target="_blank"
-						rel="noreferrer"
-						aria-label="Landing da marca (abre em nova aba)"
-						onClick={() => setExpanded(false)}
-					>
-						<span>Landing da marca</span>
-						<span aria-hidden="true">↗</span>
-					</a>
 					<p className="docs-nav-caption">Explorar documentação</p>
 					{Groups.map((group) => (
 						<NavGroup

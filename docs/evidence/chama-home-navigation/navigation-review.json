@@ -1,0 +1,7 @@
+{
+  "origin": "https://chama-portfolio.vercel.app",
+  "passed": true,
+  "desktopAndMobile": true,
+  "brandLinkOpensLanding": true,
+  "mobileMenuCloses": true
+}

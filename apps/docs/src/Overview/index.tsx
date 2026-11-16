@@ -20,23 +20,20 @@ function Overview() {
 							Da ocorrência na loja ao retorno do entregador: três experiências
 							conectadas para solicitar, responder e acompanhar.
 						</p>
-						<div className="editorial-actions">
-							<Link className="editorial-button" to="/apresentacao">
-								Apresentar o case <span aria-hidden="true">↗</span>
-							</Link>
-							<a
-								className="editorial-button editorial-brand-button"
-								href={brandLandingUrl()}
-								target="_blank"
-								rel="noreferrer"
-								aria-label="Ver landing da marca (abre em nova aba)"
-							>
-								Ver landing da marca <span aria-hidden="true">↗</span>
-							</a>
-							<Link className="editorial-text-link" to="/product/overview">
-								Explorar documentação →
-							</Link>
-						</div>
+					</div>
+					<div className="editorial-actions case-hero-actions">
+						<a
+							className="editorial-button editorial-brand-button"
+							href={brandLandingUrl()}
+							target="_blank"
+							rel="noreferrer"
+							aria-label="Ver landing da marca (abre em nova aba)"
+						>
+							Ver landing da marca <span aria-hidden="true">↗</span>
+						</a>
+						<Link className="editorial-text-link" to="/product/overview">
+							Explorar documentação →
+						</Link>
 					</div>
 				</div>
 				<AppCards />

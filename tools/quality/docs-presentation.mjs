@@ -136,7 +136,7 @@ try {
 		await page.setViewportSize({ width: 1440, height: 1000 });
 		await visit("/");
 		await page
-			.getByRole("main")
+			.getByRole("navigation", { name: "Documentação", exact: true })
 			.getByRole("link", { name: "Apresentar o case" })
 			.click();
 		await expect(page).toHaveURL(`${origin}/apresentacao`);

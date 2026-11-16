@@ -9,23 +9,29 @@ const Illustrations = {
 		image: store,
 		title: "Loja",
 		description: "Peça um retorno. Acompanhe a conversa.",
+		platform: "App para celular",
+		action: "Abrir app da loja",
 	},
 	entregador: {
 		image: courier,
 		title: "Entregador",
 		description: "Receba o contexto. Retorne com clareza.",
+		platform: "App para celular",
+		action: "Abrir app do entregador",
 	},
 	admin: {
 		image: operation,
 		title: "Operação",
 		description: "Veja os contatos. Acompanhe cada etapa.",
+		platform: "Painel de gestão",
+		action: "Abrir painel de operação",
 	},
 };
 
 function AppCards() {
 	return (
 		<section className="app-cards" aria-label="Explore os três apps do Chama">
-			{ProductApps.map((app, index) => {
+			{ProductApps.map((app) => {
 				const item = Illustrations[app.key];
 				return (
 					<a
@@ -35,7 +41,7 @@ function AppCards() {
 						href={demoOrigin(app)}
 						target="_blank"
 						rel="noreferrer"
-						aria-label={`Abrir ${item.title}${app.key === "admin" ? " (Admin)" : ""} em nova aba`}
+						aria-label={`${item.action} (abre em nova aba)`}
 					>
 						<div className="app-card-art" aria-hidden="true">
 							<img
@@ -47,14 +53,15 @@ function AppCards() {
 							/>
 						</div>
 						<div className="app-card-copy">
-							<span className="app-card-number" aria-hidden="true">
-								0{index + 1}
-							</span>
+							<span className="app-card-platform">{item.platform}</span>
 							<h2>{item.title}</h2>
 							<p>{item.description}</p>
 						</div>
 						<span className="app-card-action">
-							Abrir app <span aria-hidden="true">↗</span>
+							<span>{item.action}</span>
+							<span className="app-card-action-arrow" aria-hidden="true">
+								↗
+							</span>
 						</span>
 					</a>
 				);

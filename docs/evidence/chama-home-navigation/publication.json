@@ -1,0 +1,54 @@
+{
+  "observedAt": "2026-11-16T13:28:05.532551+00:00",
+  "build": {
+    "revision": "f4810a0f6994172557dbc335918357bf061ece52",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T13:19:30.069Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ]
+  },
+  "deployment": {
+    "id": "dpl_E6ev9jAShEvfFM5UVaiHwdsYaMDd",
+    "url": "https://chama-portfolio-89dmpt6xz-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/E6ev9jAShEvfFM5UVaiHwdsYaMDd",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_E6ev9jAShEvfFM5UVaiHwdsYaMDd",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "promoted": true,
+  "publicUrl": "https://chama-portfolio.vercel.app/",
+  "privateUrl": "https://pure-pandora.tail323ebb.ts.net:14443/",
+  "checks": {
+    "docsTypesAndLint": "passed",
+    "homePerDestination": "10 viewport/theme combinations; 11 Axe audits; passed",
+    "presentation": "3 interaction groups and 3 Axe audits; passed",
+    "brandNavigation": "last in Marca; no background/border; desktop/mobile screenshots and mobile link click passed",
+    "hero": "brand/documentation share a row from 390px; presentation remains in navigation",
+    "appActions": "specific labels; visible glow strengthened by keyboard focus; reduced motion preserved",
+    "typography": "headline and supporting phrase continue matching actual landing computed styles",
+    "publicReadbackFiles": 31,
+    "privateReadbackFiles": 12,
+    "otherPublishedAppEntries": "unchanged"
+  },
+  "protectionSettingsChanged": false,
+  "automationBypassCreated": false,
+  "newPaidPlanOrServer": false,
+  "sourceIntegration": "Parallel pending Admin and courier documentation changes are preserved separately from this revision."
+}

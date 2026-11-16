@@ -16,7 +16,7 @@
 	margin-bottom: 8px;
 }
 .docs-nav .docs-nav-present {
-	margin-bottom: 4px;
+	margin-bottom: 28px;
 	display: flex;
 	justify-content: space-between;
 	color: var(--docs-link);
@@ -25,12 +25,16 @@
 .docs-nav .docs-nav-brand {
 	display: flex;
 	justify-content: space-between;
-	margin-bottom: 28px;
+	color: var(--muted-foreground);
+	background: none;
+	border: 0;
+	border-radius: 0;
+	font-weight: 400;
+}
+.docs-nav .docs-nav-brand:hover {
+	background: none;
 	color: var(--docs-link);
-	background: var(--card);
-	border: 1px solid var(--border);
-	border-radius: 8px;
-	font-weight: 650;
+	text-decoration: underline;
 }
 .docs-nav .docs-nav-caption {
 	font-size: 10px;

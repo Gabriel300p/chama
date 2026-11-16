@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { brandLandingUrl } from "../content/presentation";
 import { Navigation } from "../navigation";
 
 function NavGroup({
@@ -39,6 +40,19 @@ function NavGroup({
 						{item.label}
 					</Link>
 				))}
+				{group === "Marca" && (
+					<a
+						className="docs-nav-brand"
+						href={brandLandingUrl()}
+						target="_blank"
+						rel="noreferrer"
+						aria-label="Landing da marca (abre em nova aba)"
+						onClick={onNavigate}
+					>
+						<span>Landing da marca</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+				)}
 			</div>
 		</div>
 	);
