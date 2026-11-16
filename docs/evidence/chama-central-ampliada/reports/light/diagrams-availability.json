@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "theme": "light",
+  "part": "diagrams",
+  "offset": 0,
+  "collection": "availability",
+  "checkedAt": "2026-11-16T01:43:47.120Z",
+  "checks": [
+    "F05: source cell/connector/label/style parity; all interactive nodes; keyboard zoom/fit; original download hash",
+    "Expansion/Escape/focus restore; full text with source notes and structural alternatives"
+  ],
+  "audits": [
+    {
+      "name": "F05",
+      "violations": []
+    },
+    {
+      "name": "availability-expanded",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

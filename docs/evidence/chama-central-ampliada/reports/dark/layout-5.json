@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "theme": "dark",
+  "part": "layout",
+  "offset": 5,
+  "collection": "journey",
+  "checkedAt": "2026-11-16T01:46:54.681Z",
+  "checks": [
+    "/rules: direct load, layout, Axe 1440",
+    "/brand: direct load, layout, Axe 1440",
+    "/foundations: direct load, layout, Axe 1440",
+    "/components/button: direct load, layout, Axe 1440",
+    "/patterns/contact-request: direct load, layout, Axe 1440",
+    "/rules: direct load, layout, Axe 390",
+    "/brand: direct load, layout, Axe 390",
+    "/foundations: direct load, layout, Axe 390",
+    "/components/button: direct load, layout, Axe 390",
+    "/patterns/contact-request: direct load, layout, Axe 390"
+  ],
+  "audits": [
+    {
+      "name": "/rules-1440",
+      "violations": []
+    },
+    {
+      "name": "/brand-1440",
+      "violations": []
+    },
+    {
+      "name": "/foundations-1440",
+      "violations": []
+    },
+    {
+      "name": "/components/button-1440",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-1440",
+      "violations": []
+    },
+    {
+      "name": "/rules-390",
+      "violations": []
+    },
+    {
+      "name": "/brand-390",
+      "violations": []
+    },
+    {
+      "name": "/foundations-390",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-390",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

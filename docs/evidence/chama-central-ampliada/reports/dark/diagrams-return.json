@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "theme": "dark",
+  "part": "diagrams",
+  "offset": 0,
+  "collection": "return",
+  "checkedAt": "2026-11-16T01:45:35.048Z",
+  "checks": [
+    "F02.1: source cell/connector/label/style parity; all interactive nodes; keyboard zoom/fit; original download hash",
+    "F02.2: source cell/connector/label/style parity; all interactive nodes; keyboard zoom/fit; original download hash",
+    "Expansion/Escape/focus restore; full text with source notes and structural alternatives"
+  ],
+  "audits": [
+    {
+      "name": "F02.1",
+      "violations": []
+    },
+    {
+      "name": "F02.2",
+      "violations": []
+    },
+    {
+      "name": "return-expanded",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

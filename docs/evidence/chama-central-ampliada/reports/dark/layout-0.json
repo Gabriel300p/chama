@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "theme": "dark",
+  "part": "layout",
+  "offset": 0,
+  "collection": "journey",
+  "checkedAt": "2026-11-16T01:46:56.966Z",
+  "checks": [
+    "/: direct load, layout, Axe 1440",
+    "/product/overview: direct load, layout, Axe 1440",
+    "/product/journey: direct load, layout, Axe 1440",
+    "/product/decisions: direct load, layout, Axe 1440",
+    "/product/delivery: direct load, layout, Axe 1440",
+    "/: direct load, layout, Axe 390",
+    "/product/overview: direct load, layout, Axe 390",
+    "/product/journey: direct load, layout, Axe 390",
+    "/product/decisions: direct load, layout, Axe 390",
+    "/product/delivery: direct load, layout, Axe 390"
+  ],
+  "audits": [
+    {
+      "name": "/-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-1440",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-1440",
+      "violations": []
+    },
+    {
+      "name": "/-390",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-390",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-390",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-390",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-390",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
