@@ -14,25 +14,23 @@
 }
 .case-hero h1 {
 	font:
-		550 clamp(40px, 4.8vw, 70px) / 1.04 "Chama Display",
+		500 clamp(40px, 4.8vw, 70px) / 0.99 "Chama Display",
 		sans-serif;
-	letter-spacing: -0.045em;
-	max-width: 15ch;
-	text-wrap: balance;
+	font-variation-settings: "opsz" 24;
+	font-optical-sizing: none;
+	letter-spacing: -0.06em;
+	white-space: nowrap;
 }
 .case-hero .docs-eyebrow {
 	color: var(--docs-link);
 	margin-bottom: 20px;
 }
-.case-hero h1 > span {
-	display: block;
-}
 .case-hero-tagline {
 	margin-top: 20px;
 	font:
-		550 clamp(24px, 2.4vw, 32px) / 1.2 "Chama Display",
+		450 clamp(24px, 2.4vw, 32px) / 1.25 "Chama Display",
 		sans-serif;
-	letter-spacing: -0.025em;
+	letter-spacing: -0.035em;
 }
 .case-hero-intro > p {
 	font-size: 17px;
@@ -168,9 +166,6 @@
 		grid-template-columns: 1fr;
 		gap: 24px;
 	}
-	.case-hero h1 {
-		max-width: 19ch;
-	}
 	.case-explore {
 		gap: 20px;
 	}
@@ -184,7 +179,7 @@
 		margin-bottom: 28px;
 	}
 	.case-hero h1 {
-		font-size: 44px;
+		font-size: clamp(30px, 11vw, 44px);
 	}
 	.case-explore,
 	.case-scope {

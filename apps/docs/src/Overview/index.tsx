@@ -12,9 +12,7 @@ function Overview() {
 						<p className="docs-eyebrow">
 							Chama / Engenharia de Produto / Case WeFit
 						</p>
-						<h1>
-							O bairro <span>chama.</span>
-						</h1>
+						<h1>O bairro chama.</h1>
 						<p className="case-hero-tagline">A conversa começa.</p>
 					</div>
 					<div className="case-hero-intro">

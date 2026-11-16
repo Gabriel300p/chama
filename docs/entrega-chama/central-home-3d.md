@@ -37,3 +37,7 @@ Validação e publicação desta revisão: [registro específico](../evidence/ch
 ### Correção da chamada e destaque da landing
 
 Gabriel especificou a composição completa: “O bairro” / “chama.” / “A conversa começa.”. A visão geral agora preserva as duas linhas do h1 e a frase de apoio abaixo, conforme a hero da landing novamente inspecionada. O acesso à marca ganha botão contornado na própria abertura, visível também com o menu móvel fechado, e destaque de superfície/borda no menu. Destinos e abertura em nova aba permanecem os mesmos. Evidências desta correção ficam em `docs/evidence/chama-home-brand-links/hero-emphasis`.
+
+### Título em uma linha e fidelidade tipográfica
+
+Gabriel pediu depois “O bairro chama.” em uma linha e os pesos da landing. O h1 usa peso 500, eixo óptico fixo em 24, entreletras −0,06em e entrelinha 0,99; a frase de apoio usa 450, −0,035em e 1,25. A fonte WOFF2 é a mesma nos dois apps (SHA-256 `045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb`), apesar dos aliases CSS diferentes. O tamanho se adapta para manter a linha inteira no celular. O destaque do link continua. O navegador compara os valores computados com a landing e verifica ausência de quebra e overflow até 320px. Evidências: `docs/evidence/chama-home-brand-links/typography`.

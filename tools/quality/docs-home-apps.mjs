@@ -89,7 +89,7 @@ try {
 			(value) => localStorage.setItem("chama-docs-theme", value),
 			theme,
 		);
-		for (const width of [1440, 1024, 768, 390]) {
+		for (const width of [1440, 1024, 768, 390, 320]) {
 			await page.setViewportSize({ width, height: 1000 });
 			await page.goto(origin);
 			await expect(page.locator("main h1")).toHaveCount(1);
@@ -101,6 +101,15 @@ try {
 				await document.fonts.ready;
 				await Promise.all([...document.images].map((image) => image.decode()));
 			});
+			assert.equal(
+				await page.locator("main h1").evaluate((heading) => {
+					const range = document.createRange();
+					range.selectNodeContents(heading);
+					return range.getClientRects().length;
+				}),
+				1,
+				"The complete headline stays on one line",
+			);
 			assert.equal(
 				await page.evaluate(
 					() => document.documentElement.scrollWidth <= innerWidth,
@@ -237,6 +246,38 @@ try {
 				await expect(landing.locator("h1")).toHaveText("O bairro chama.", {
 					useInnerText: true,
 				});
+				const fontDetails = (element) => {
+					const style = getComputedStyle(element);
+					return {
+						weight: style.fontWeight,
+						variation: style.fontVariationSettings,
+						opticalSizing: style.fontOpticalSizing,
+						tracking: Number(
+							(
+								parseFloat(style.letterSpacing) / parseFloat(style.fontSize)
+							).toFixed(3),
+						),
+						lineHeight: Number(
+							(
+								parseFloat(style.lineHeight) / parseFloat(style.fontSize)
+							).toFixed(3),
+						),
+					};
+				};
+				await landing.evaluate(() => document.fonts.ready);
+				const typography = {
+					heading: await page.locator(".case-hero h1").evaluate(fontDetails),
+					lead: await page.locator(".case-hero-tagline").evaluate(fontDetails),
+				};
+				assert.deepEqual(
+					typography.heading,
+					await landing.locator(".hero h1").evaluate(fontDetails),
+				);
+				assert.deepEqual(
+					typography.lead,
+					await landing.locator(".hero-lead").evaluate(fontDetails),
+				);
+				report.checks.push({ typographyMatchesLanding: width, ...typography });
 				const images = [];
 				for (const image of await landing.locator("img").all()) {
 					if (!(await image.isVisible())) continue;
