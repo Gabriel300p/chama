@@ -1,6 +1,6 @@
 {
-  "observedAt": "2026-11-16T05:58:53.348943+00:00",
-  "sourceRevision": "1369a1419c0639a433b82b06b318a6e176fd5c4e",
+  "observedAt": "2026-11-16T06:23:06.245184+00:00",
+  "sourceRevision": "09426acc1345348635eafcdfd16a4314740307c2",
   "nativeChecks": {
     "projects": 13,
     "targets": [
@@ -9,18 +9,18 @@
       "test"
     ],
     "passed": true,
-    "testsAtFullRun": 83,
+    "testsAtFullRun": 90,
     "testGroupCounts": [
       9,
-      1,
-      19,
+      7,
+      22,
       4,
-      3,
-      12,
+      4,
+      6,
+      8,
       11,
       2,
-      14,
-      8
+      17
     ]
   },
   "followup": {
@@ -41,12 +41,12 @@
   },
   "boundaries": {
     "passed": true,
-    "files": 330
+    "files": 355
   },
   "build": {
-    "revision": "1369a1419c0639a433b82b06b318a6e176fd5c4e",
+    "revision": "09426acc1345348635eafcdfd16a4314740307c2",
     "sourceDirty": false,
-    "builtAt": "2026-11-16T05:51:54.037Z",
+    "builtAt": "2026-11-16T06:17:42.360Z",
     "apps": [
       "docs",
       "loja",

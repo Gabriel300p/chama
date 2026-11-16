@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
+import { chooseFilter } from "./admin-controls.mjs";
 
 const origin = process.env.CHAMA_PORTFOLIO_ORIGIN ?? "http://localhost:51925";
 // Public HTTPS includes two network trips (SSE notice, then fresh snapshot); record observed latency without imposing a local-only SLA.
@@ -59,10 +60,15 @@ const snapshot = (page) =>
 		return response.json();
 	});
 const ready = async (page) => {
+	await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible({
+		timeout: 20000,
+	});
 	await expect(page.getByText(/Conectando às atualizações/)).toHaveCount(0, {
 		timeout: 20000,
 	});
-	await expect(page.locator(".loading-state:visible")).toHaveCount(0);
+	await expect(page.locator(".loading-state:visible")).toHaveCount(0, {
+		timeout: 20000,
+	});
 };
 const check = async (name, run) => {
 	try {
@@ -192,17 +198,20 @@ try {
 				dialog.getByText("Aviso interno simulado", { exact: true }).first(),
 			).toBeVisible();
 			await dialog.getByRole("button", { name: "Fechar", exact: true }).click();
-			await admin.getByLabel("Status", { exact: true }).selectOption("pending");
+			await chooseFilter(admin, "Status", "Aguardando retorno");
 			await expect(admin.getByRole("row").filter({ hasText: ref })).toHaveCount(
 				0,
 			);
-			await admin
-				.getByLabel("Status", { exact: true })
-				.selectOption("attended");
+			await chooseFilter(admin, "Status", "Conversa confirmada");
 			await expect(
 				admin.getByRole("row").filter({ hasText: ref }),
 			).toBeVisible();
-			await admin.getByLabel("Status", { exact: true }).selectOption("all");
+			await admin
+				.getByRole("button", {
+					name: "Remover filtro: Conversa confirmada",
+					exact: true,
+				})
+				.click();
 			assert.equal((await snapshot(admin)).contacts.length, 1);
 			const cache = await admin.evaluate(async () =>
 				(await fetch("/api/contacts")).headers.get("cache-control"),
