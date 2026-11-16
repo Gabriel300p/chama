@@ -1,0 +1,197 @@
+import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
+import AxeBuilder from "@axe-core/playwright";
+import { chromium } from "playwright";
+import { expect } from "playwright/test";
+
+const origin = process.env.CHAMA_DOCS_ORIGIN ?? "http://127.0.0.1:4423";
+const output =
+	process.env.CHAMA_HOME_OUTPUT ?? "output/playwright/chama-home-3d";
+const report = {
+	origin,
+	observedAt: new Date().toISOString(),
+	checks: [],
+	audits: [],
+	errors: [],
+	passed: false,
+};
+await mkdir(output, { recursive: true });
+const browser = await chromium.launch({
+	executablePath: process.env.CHAMA_CHROME ?? "/usr/bin/google-chrome",
+	chromiumSandbox: true,
+	args: process.env.CHAMA_DOCS_RESOLVE
+		? [
+				`--host-resolver-rules=MAP ${new URL(origin).hostname} ${process.env.CHAMA_DOCS_RESOLVE}`,
+			]
+		: [],
+});
+const context = await browser.newContext({
+	locale: "pt-BR",
+	reducedMotion: "reduce",
+});
+const page = await context.newPage();
+page.on("pageerror", (error) => report.errors.push(error.message));
+page.on("console", (message) => {
+	if (message.type() === "error") report.errors.push(message.text());
+});
+page.on("response", (response) => {
+	if (response.status() >= 400)
+		report.errors.push(`${response.status()} ${response.url()}`);
+});
+async function audit(name) {
+	const result = await new AxeBuilder({ page })
+		.withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+		.analyze();
+	const violations = result.violations.map((violation) => ({
+		id: violation.id,
+		nodes: violation.nodes.map((node) => ({
+			target: node.target,
+			summary: node.failureSummary,
+		})),
+	}));
+	report.audits.push({ name, violations });
+	assert.deepEqual(violations, [], name);
+}
+try {
+	for (const theme of ["light", "dark"]) {
+		await page.goto(origin);
+		await page.evaluate(
+			(value) => localStorage.setItem("chama-docs-theme", value),
+			theme,
+		);
+		for (const width of [1440, 1024, 768, 390]) {
+			await page.setViewportSize({ width, height: 1000 });
+			await page.goto(origin);
+			await expect(page.locator("main h1")).toHaveCount(1);
+			await expect(page.locator("html")).toHaveAttribute(
+				"data-chama-theme",
+				theme,
+			);
+			await page.evaluate(async () => {
+				await document.fonts.ready;
+				await Promise.all([...document.images].map((image) => image.decode()));
+			});
+			assert.equal(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth <= innerWidth,
+				),
+				true,
+			);
+			await expect(page.locator(".app-card h2")).toHaveText([
+				"Loja",
+				"Entregador",
+				"Operação",
+			]);
+			assert.equal(
+				await page.locator("main .demo-links").count(),
+				0,
+				"App links are consolidated in the cards",
+			);
+			assert.equal(
+				await page.locator("main .product-shots").count(),
+				0,
+				"Home contains illustrations instead of screenshots",
+			);
+			const cards = await page.locator(".app-card").evaluateAll((elements) =>
+				elements.map((element) => {
+					const rect = element.getBoundingClientRect();
+					const image = element.querySelector("img");
+					const frame = element
+						.querySelector(".app-card-art")
+						.getBoundingClientRect();
+					const imageRect = image.getBoundingClientRect();
+					return {
+						x: rect.x,
+						y: rect.y,
+						width: rect.width,
+						height: rect.height,
+						href: element.href,
+						target: element.target,
+						rel: element.rel,
+						fit: getComputedStyle(image).objectFit,
+						naturalWidth: image.naturalWidth,
+						inside:
+							imageRect.top >= frame.top - 1 &&
+							imageRect.bottom <= frame.bottom + 1,
+					};
+				}),
+			);
+			assert.equal(cards.length, 3);
+			assert.ok(
+				cards.every(
+					(card) =>
+						card.target === "_blank" &&
+						card.rel.includes("noreferrer") &&
+						card.fit === "contain" &&
+						card.naturalWidth === 1254 &&
+						card.inside,
+				),
+				JSON.stringify(cards),
+			);
+			assert.ok(
+				Math.max(...cards.map((card) => card.width)) -
+					Math.min(...cards.map((card) => card.width)) <
+					2,
+			);
+			if (width >= 1024)
+				assert.ok(
+					cards.every((card) => Math.abs(card.y - cards[0].y) < 1),
+					"Three equal cards in one row",
+				);
+			else
+				assert.ok(
+					cards[0].y < cards[1].y && cards[1].y < cards[2].y,
+					"All cards remain visible in a vertical sequence",
+				);
+			const local = /^(localhost|127\.0\.0\.1)$/.test(new URL(origin).hostname);
+			assert.deepEqual(
+				cards.map((card) => new URL(card.href).port),
+				local ? ["4320", "4321", "4322"] : ["17443", "21443", "20443"],
+			);
+			await audit(`${theme}-${width}-home`);
+			await page.screenshot({
+				path: `${output}/${theme}-${width}.png`,
+				fullPage: true,
+			});
+			report.checks.push({ theme, width, cards });
+			console.log(`PASS ${theme} ${width}`);
+		}
+	}
+	await page.locator(".app-card").first().focus();
+	await page.keyboard.press("Tab");
+	await expect(page.locator(".app-card").nth(1)).toBeFocused();
+	assert.ok(
+		await page
+			.locator(".app-card")
+			.nth(1)
+			.evaluate(
+				(element) => parseFloat(getComputedStyle(element).outlineWidth) >= 2,
+			),
+	);
+	await page.keyboard.press("Tab");
+	await expect(page.locator(".app-card").nth(2)).toBeFocused();
+	await page.getByRole("link", { name: "Ver roteiro de demonstração" }).click();
+	await expect(page).toHaveURL(`${origin}/apresentacao/solucao`);
+	await expect(page.locator(".product-shots img")).toHaveCount(3);
+	assert.equal(
+		await page.locator(".app-cards").count(),
+		0,
+		"Presentation retains its real screenshots",
+	);
+	await audit("presentation-keeps-real-screenshots");
+	report.checks.push(
+		"Card keyboard order and visible focus; single demo entry; presentation retains its three screenshots",
+	);
+	assert.deepEqual(report.errors, []);
+	report.passed = true;
+} finally {
+	await writeFile(`${output}/report.json`, JSON.stringify(report, null, 2));
+	await browser.close();
+}
+console.log(
+	JSON.stringify({
+		passed: report.passed,
+		audits: report.audits.length,
+		errors: report.errors,
+	}),
+);
