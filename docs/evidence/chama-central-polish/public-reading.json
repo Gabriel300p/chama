@@ -1,0 +1,18 @@
+{
+  "origin": "https://chama-portfolio.vercel.app",
+  "at": "2026-11-16T22:13:37.210Z",
+  "checks": [
+    "nested menus by keyboard; mobile Menu/Escape/focus; history/forward/reload",
+    "seven legacy presentation URLs redirect to the corresponding Central chapters",
+    "decisions precede conventions; PWA statement corrected; walkthrough absorbed; unknown URL handled"
+  ],
+  "audits": [
+    {
+      "name": "journey/walkthrough-expanded",
+      "violations": []
+    }
+  ],
+  "geometry": [],
+  "errors": [],
+  "passed": true
+}

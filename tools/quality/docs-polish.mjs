@@ -166,6 +166,11 @@ try {
 			await visit("/product/overview");
 			const photo = page.locator("[data-problem-layout] img");
 			await photo.scrollIntoViewIfNeeded();
+			await expect
+				.poll(() =>
+					photo.evaluate((img) => img.complete && img.naturalWidth > 0),
+				)
+				.toBe(true);
 			const geometry = await photo.evaluate((img) => {
 				const rect = img.getBoundingClientRect();
 				const text = img
@@ -185,7 +190,7 @@ try {
 			assert.ok(geometry.h > geometry.w, "portrait");
 			assert.ok(
 				Math.abs(geometry.ratio - geometry.natural) < 0.005,
-				"no cropping",
+				`no cropping: ${JSON.stringify(geometry)}`,
 			);
 			if (width >= 1024)
 				assert.ok(

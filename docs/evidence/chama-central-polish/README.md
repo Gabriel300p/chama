@@ -26,4 +26,14 @@ O build parte do artefato público `e9a39f6b02da11dccbebab4a44fc0864a92e5732`, f
 - [Motion](motion.json): hover, pressão, rotas, foco, histórico e exemplos isolados; [backlog](backlog.json): 15 fichas, retorno e estado preservados. Estes dois recortes precedem a reconciliação documental; os recortes de leitura finais cobrem a navegação integrada.
 - A revisão visual inspecionou desktop e celular nos dois temas. O aviso existente de chunk acima de 500kB continua; não se afirma redução do pacote.
 
-Publicação e leitura no domínio permanente serão registradas nesta pasta após a promoção. A conferência factual final dos apps permanece na [continuidade da entrega](../../entrega-chama/central-consolidacao.md).
+## Publicação conferida
+
+Disponível em https://chama-portfolio.vercel.app/, fonte `59197259e0d9df7a09f285a03a064637e290bf7e`, implantação `dpl_4tNeXf1B63kcrAqU93g9nV66h5zc`, READY. O artefato de produção passou pela [leitura local](artifact-reading.json) e pelos hashes de todos os [915 arquivos enviados](candidate-readback.json), antes de promover a mesma implantação. A proteção Vercel foi preservada, sem criar bypass.
+
+[Preservação](retained-apps.json): Loja 12 arquivos, Entregador 21, Admin 22, Marca 180 e kit 151 arquivos, idênticos à base mais recente. [Leitura anônima por HTTPS](public-readback.json): 43 arquivos conferidos, incluindo mudanças de Docs, entradas dos quatro apps e metadados do kit 2.1.3. [Dados da publicação](publication.json).
+
+[Acabamento público](public-polish.json): dois temas, seis larguras, 13 verificações, nove auditorias Axe, sem erros; [leitura pública](public-reading.json): três verificações e uma auditoria, incluindo teclado, celular, histórico e redirects. A primeira execução do teste de retrato comparava as dimensões naturais antes de aguardar a imagem externa. O runner foi corrigido para exigir carga completa e dimensão natural positiva; a reexecução confirmou a proporção original em todas as larguras. O [relatório inicial incompleto](public-first-photo-load.json) foi mantido; não foi necessário alterar ou reconstruir o produto.
+
+Inspeção visual do destino: [home escura](public-home-dark-1440.png), [home clara](public-home-light-1440.png), [menu no celular](public-home-menu-light-390.png), [retrato desktop](public-portrait-dark-1440.png) e [retrato celular](public-portrait-light-390.png). Os pixels confirmam o rosto inteiro, composição lateral no desktop, ação integrada dos cards e destaque dos acessos. Os testes de movimento exercitam transições; imagens estáticas não demonstram sua fluidez.
+
+A conferência factual final dos apps permanece na [continuidade da entrega](../../entrega-chama/central-consolidacao.md).
