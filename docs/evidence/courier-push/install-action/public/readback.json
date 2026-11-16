@@ -1,0 +1,58 @@
+{
+  "verifiedAt": "2026-11-16T19:24:43.064Z",
+  "origin": "https://chama-entregador.vercel.app",
+  "release": {
+    "revision": "eb75c56749e7192095b3e74ac7ffa0857739bd68",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T19:22:07.203Z",
+    "app": "entregador"
+  },
+  "deploymentId": "dpl_EA3eCbUAMQh8AW2Hdph2ufyk7Jga",
+  "previousDeploymentId": "dpl_GYZgQqGRvoKh8kKixdSn2TijSKpM",
+  "files": [
+    {
+      "path": "/index.html",
+      "sha256": "7e4404c5bb66374a4d938923e58ba3de3ec47f0d849090c2c512cd3721ae4b7a"
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    },
+    {
+      "path": "/icons/chama-192.png",
+      "sha256": "612e92c81f83267c0e7baac01eecd524f8c27e3a554cda91fbb4097e9b8d5248"
+    },
+    {
+      "path": "/icons/chama-512.png",
+      "sha256": "a961ce5cfd4502528b7c53d4a62bab7033a403017f05869961f2c506bd7450fd"
+    },
+    {
+      "path": "/assets/index-B8VVjXgS.js",
+      "sha256": "db834b053ec547a2a185e2f9ec742890506aec6015a79b27ce31e00820d6a019"
+    },
+    {
+      "path": "/assets/index-C3_2pJt5.css",
+      "sha256": "364701a199e3f49a66d5bfc7a6f36793475f50186c76e0406a755f0fb4f5ab93"
+    }
+  ],
+  "installability": {
+    "installabilityErrors": []
+  },
+  "manifest": {
+    "display": "standalone",
+    "scope": "./",
+    "name": "Chama · Entregador"
+  },
+  "worker": {
+    "scope": "https://chama-entregador.vercel.app/",
+    "script": "https://chama-entregador.vercel.app/sw.js"
+  },
+  "pushEnabled": true,
+  "services": "MainPID=874175\nId=chama-portfolio-api.service\nActiveEnterTimestamp=Mon 2026-11-16 18:29:50 UTC\n\nMainPID=818324\nId=chama-push-api-preview.service\nActiveEnterTimestamp=Mon 2026-11-16 14:30:24 UTC\n",
+  "errors": [],
+  "physicalDeviceInstallationVerified": false
+}

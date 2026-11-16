@@ -41,6 +41,15 @@ e conexão em PWA com permissão existente. [Destino publicado](public/report.js
 os estados e a ação conferidos na Vercel. Tokens/QR de teste foram ocultados nas
 capturas. Não houve reset dos contatos, reinício da API ou novo serviço pago.
 
+Publicado em `https://chama-entregador.vercel.app/`, com fonte limpa
+`eb75c56749e7192095b3e74ac7ffa0857739bd68` e deployment
+`dpl_EA3eCbUAMQh8AW2Hdph2ufyk7Jga`. O [readback público](public/readback.json)
+comparou os sete arquivos de entrada/PWA por SHA-256, confirmou o worker na raiz,
+push habilitado e nenhum erro de instalabilidade informado pelo Chrome. As
+capturas públicas também foram inspecionadas. O primeiro diagnóstico aguardou
+`networkidle` e expirou por tráfego contínuo da aplicação; a conferência foi
+repetida aguardando os estados relevantes da interface e do worker, com sucesso.
+
 O JS cresceu aproximadamente 4,6 kB (1,2 kB gzip), incluindo o controle e o ícone.
 As APIs nativas continuam dependentes do navegador; o botão usa o caminho do menu
 quando não há prompt disponível. A entrega de push no aparelho continua sendo
