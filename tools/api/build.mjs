@@ -18,6 +18,19 @@ const result = await build({
 	platform: "node",
 	target: "node22",
 	format: "cjs",
+	// Workspace imports must come from this revision, even with shared tooling deps.
+	alias: {
+		"@chama/domain": resolve(root, "packages/domain/src/index.ts"),
+		"@chama/mock": resolve(root, "packages/mock/src/index.ts"),
+		"@chama/transport/protocol": resolve(
+			root,
+			"packages/transport/src/protocol.ts",
+		),
+		"@chama/transport/push-protocol": resolve(
+			root,
+			"packages/transport/src/push-protocol.ts",
+		),
+	},
 	metafile: true,
 	logLevel: "warning",
 });

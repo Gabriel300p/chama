@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-16T22:32:58.710Z",
+  "packagedRuntime": true,
+  "publicSseLimit": 200,
+  "excessStatus": 503,
+  "retryAfterSeconds": 5,
+  "healthUnderSseCapacity": true,
+  "sseReconnect": true,
+  "createAndIdempotency": true,
+  "confirm": true,
+  "pushEnabled": true,
+  "pushPublicKeySha256": "ad93a71fee805653798f8f787b35134072c52b586070b400aa15a901c3cef706",
+  "invitationRedeemBearer": true,
+  "lostDeviceStatus": 410,
+  "physicalPushDeliveryVerified": false
+}

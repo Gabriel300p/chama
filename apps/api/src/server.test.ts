@@ -48,15 +48,30 @@ describe("API compartilhada e contrato HTTP", () => {
 			expect(retry.status).toBe(200);
 		});
 	});
-	it("compartilha Gabriel e os três restaurantes com criação e confirmação coerentes", async () => {
+	it("preserva as cinco lojas e os vínculos de entregador da base pública", async () => {
 		const { client } = await setup();
 		await client.list();
 		await client.reset("examples");
 		const contacts = await client.list();
 		expect(new Set(contacts.map((c) => c.store))).toEqual(
-			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
+			new Set([
+				"Z Deli",
+				"Holy Burger",
+				"Osnir Hamburger",
+				"Buzina Burgers",
+				"Patties",
+			]),
 		);
-		expect(contacts.every((c) => c.courier === "Gabriel")).toBe(true);
+		expect(
+			contacts
+				.filter((c) => ["buzina", "patties"].includes(c.storeId))
+				.every((c) => c.courierId === "lucas"),
+		).toBe(true);
+		expect(
+			contacts
+				.filter((c) => !["buzina", "patties"].includes(c.storeId))
+				.every((c) => c.courierId === "rafael"),
+		).toBe(true);
 		const created = await client.create("jardim", data, "third-store");
 		expect(created).toMatchObject({
 			store: "Osnir Hamburger",
