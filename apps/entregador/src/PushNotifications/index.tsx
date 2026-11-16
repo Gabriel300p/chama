@@ -2,6 +2,7 @@ import type { Participant } from "@chama/domain";
 import { BellRingingIcon, XIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { Drawer } from "vaul";
+import { InstallApp } from "../InstallApp";
 import { usePushActivation } from "./usePushActivation";
 
 export function PushNotifications({ pair }: { pair: Participant }) {
@@ -71,10 +72,13 @@ export function PushNotifications({ pair }: { pair: Participant }) {
 					</div>
 					<div className="permission-content">
 						{push.needsInstall ? (
-							<p>
-								Para receber no iPhone, use Compartilhar → Adicionar à Tela de
-								Início e abra o Chama pelo ícone do app.
-							</p>
+							<>
+								<p>
+									Para receber no iPhone, instale o Chama na tela de início e
+									abra pelo ícone do app.
+								</p>
+								<InstallApp />
+							</>
 						) : blocked ? (
 							<p>
 								As notificações estão bloqueadas. Você pode permitir os avisos

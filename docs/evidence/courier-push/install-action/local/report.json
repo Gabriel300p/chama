@@ -1,0 +1,22 @@
+{
+  "origin": "http://127.0.0.1:51939",
+  "scope": "Browser install events and standalone mode are controlled; no physical OS installation assertion.",
+  "checks": [
+    "captures installation before drawer opens, prompts from the click and waits for actual appinstalled",
+    "dismissal consumes the prompt; manual help stays inline and a fresh event can be used",
+    "gray install action fits the drawer across widths without phantom scroll",
+    "iPhone installation uses inline home-screen steps in both entry and QR drawers",
+    "install action is absent in the standalone PWA"
+  ],
+  "axe": [
+    {
+      "label": "QR with install action",
+      "violations": []
+    },
+    {
+      "label": "iPhone installation steps",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

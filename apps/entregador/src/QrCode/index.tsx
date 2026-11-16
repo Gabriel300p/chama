@@ -6,6 +6,7 @@ import { CheckIcon, CopyIcon, QrCodeIcon, XIcon } from "@phosphor-icons/react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 import { Drawer } from "vaul";
+import { InstallApp } from "../InstallApp";
 import { Styles } from "./styles";
 
 const service = new HttpPushService();
@@ -73,8 +74,8 @@ export function QrCode({ pair }: { pair: Participant }) {
 						<div>
 							<Drawer.Title>No seu celular</Drawer.Title>
 							<Drawer.Description id="qr-description">
-								Leia o QR Code ou copie o link para abrir o Entregador em outro
-								aparelho.
+								Instale o Entregador neste aparelho ou use o QR Code para abrir
+								em outro.
 							</Drawer.Description>
 						</div>
 						<Drawer.Close className="icon-button" aria-label="Fechar QR Code">
@@ -132,6 +133,7 @@ export function QrCode({ pair }: { pair: Participant }) {
 								</output>
 							</>
 						) : null}
+						<InstallApp />
 					</div>
 				</Drawer.Content>
 			</Drawer.Portal>

@@ -271,3 +271,10 @@ fluxo completo como PWA. Web Push passa a estar habilitado também na operação
 pública demonstrativa, com adesão explícita do aparelho, sem transformar o
 protótipo em operação de produção. Contatos e configurações existentes foram
 preservados na migração. [Verificação pública e roteiro físico](../evidence/courier-push/public-pwa/README.md).
+
+Ação de instalação: após pedido de Gabriel para seguir a B-Boss, o drawer do QR
+passa a oferecer “Instalar app”. Chrome/Edge elegíveis usam o evento nativo
+capturado desde a entrada; iPhone mostra passos no mesmo drawer, também na
+orientação inicial. A ação some em standalone ou após `appinstalled`. Não abre
+outro modal da aplicação nem repete um evento de instalação já consumido.
+[Reuso e verificação](../evidence/courier-push/install-action/README.md).

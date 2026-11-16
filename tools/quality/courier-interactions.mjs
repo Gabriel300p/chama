@@ -249,7 +249,7 @@ try {
 			assert.equal(
 				await pc
 					.getByRole("button", {
-						name: /Gerar novo|Instalar app|Avisos no celular/,
+						name: /Gerar novo|Avisos no celular/,
 					})
 					.count(),
 				0,
@@ -506,7 +506,7 @@ try {
 			await expect(page.getByText(/Para receber no iPhone/)).toBeVisible();
 			assert.equal(
 				await page
-					.getByRole("button", { name: /Instalar app|Permitir notificações/ })
+					.getByRole("button", { name: /Permitir notificações/ })
 					.count(),
 				0,
 			);

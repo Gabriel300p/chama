@@ -1,0 +1,15 @@
+{
+  "scope": "Controlled subscription and provider; real UI/API/Service Worker. No physical-device delivery assertion.",
+  "checks": [
+    "denied permission is requested once and never creates a device credential",
+    "iPhone browser explains installation without download dialogs or a premature permission call",
+    "installed PWA with permission already granted connects quietly without another prompt"
+  ],
+  "axe": [
+    {
+      "label": "iPhone entry instructions",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

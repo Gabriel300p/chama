@@ -176,7 +176,7 @@ try {
 	assert.equal(
 		await page
 			.getByRole("button", {
-				name: /Gerar novo|Instalar app|Avisos no celular/,
+				name: /Gerar novo|Avisos no celular/,
 			})
 			.count(),
 		0,
