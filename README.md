@@ -63,7 +63,7 @@ npm run preview:marca   # http://localhost:4424
 npm run test:marca:e2e
 ```
 
-[Arquitetura, execução e validação](apps/marca/README.md). A adaptação de marca, design system e style guide na Central do Produto está registrada como próxima etapa, **ainda a alinhar com Gabriel**. O conteúdo da Central não foi alterado nesta migração.
+[Arquitetura, execução e validação](apps/marca/README.md). A Central do Produto agora reúne a marca aprovada, fundamentos, style guide claro/escuro e os 12 componentes da biblioteca. [Contrato e validação](docs/entrega-chama/central-marca.md). Os apps de produto preservam suas revisões atuais.
 
 ## Verificar e revisar
 

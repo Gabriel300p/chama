@@ -46,7 +46,10 @@
         "{workspaceRoot}/docs/entrega-chama/marco-02/matrizes.md",
         "{workspaceRoot}/docs/entrega-chama/central-ampliada/*.md",
         "{workspaceRoot}/docs/entrega-chama/marco-02/originais/*.drawio",
-        "{workspaceRoot}/docs/entrega-chama/diagramas-v04/originais/*.drawio"
+        "{workspaceRoot}/docs/entrega-chama/diagramas-v04/originais/*.drawio",
+        "{workspaceRoot}/brand/final/**/*",
+        "{workspaceRoot}/brand/case/assets/graphics/*.svg",
+        "{workspaceRoot}/brand/case/assets/photos/*.webp"
       ]
     },
     "typecheck": {
@@ -61,5 +64,12 @@
         "command": "biome check apps/docs/src"
       }
     }
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/dist/**/*",
+      "!{projectRoot}/.brand-assets/**/*"
+    ]
   }
 }

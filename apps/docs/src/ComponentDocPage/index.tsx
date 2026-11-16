@@ -92,8 +92,9 @@ function ComponentDocPage({
 							<p>
 								As demonstrações importam o componente de <code>@chama/ui</code>
 								. Superfícies, texto, bordas e foco usam os{" "}
-								<Link to="/foundations">tokens do produto</Link>; ajustes de
-								tema dos exemplos pertencem ao portal.
+								<Link to="/foundations">tokens do tema opcional</Link>. A
+								Central ativa a nova base; os apps preservam suas revisões
+								atuais.
 							</p>
 						</>
 					),

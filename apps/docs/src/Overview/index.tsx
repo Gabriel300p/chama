@@ -175,7 +175,8 @@ function Overview() {
 								A página de <Link to="/components/button">Button</Link>{" "}
 								demonstra a implementação usada pelos apps;{" "}
 								<Link to="/foundations">Fundamentos</Link> mostra valores
-								computados do tema ativo.
+								computados do tema ativo. A marca aprovada e os temas
+								reutilizáveis estão organizados em capítulos de consulta.
 							</p>
 							<div className="docs-callout">
 								<strong>Entrega atual, com limites explícitos</strong>

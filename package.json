@@ -38,7 +38,8 @@
     "dev:marca": "nx run marca:dev",
     "build:marca": "nx run marca:build",
     "preview:marca": "nx run marca:preview",
-    "test:marca:e2e": "nx run marca:e2e"
+    "test:marca:e2e": "nx run marca:e2e",
+    "test:docs:brand": "node tools/quality/docs-brand.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

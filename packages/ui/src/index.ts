@@ -1,4 +1,5 @@
 export { AppHomeHeader } from "./AppHomeHeader";
+export type { BrandProps } from "./Brand";
 export { Brand } from "./Brand";
 export { Button } from "./Button";
 export { ContactDetail } from "./ContactDetail";

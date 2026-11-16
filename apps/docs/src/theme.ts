@@ -21,6 +21,7 @@ function applyTheme(theme: Theme) {
 		);
 	}
 	document.documentElement.dataset.docsTheme = theme;
+	document.documentElement.dataset.chamaTheme = theme;
 	window.dispatchEvent(new Event(THEME_EVENT));
 }
 function setTheme(theme: Theme) {

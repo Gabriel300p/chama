@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "origin": "http://localhost:4623",
+  "theme": "dark",
+  "part": "diagrams",
+  "offset": 0,
+  "collection": "states",
+  "checkedAt": "2026-11-16T04:04:23.349Z",
+  "checks": [
+    "S01: source cell/connector/label/style parity; all interactive nodes; keyboard zoom/fit; original download hash",
+    "S02: source cell/connector/label/style parity; all interactive nodes; keyboard zoom/fit; original download hash",
+    "S03: source cell/connector/label/style parity; all interactive nodes; keyboard zoom/fit; original download hash",
+    "Expansion/Escape/focus restore; full text with source notes and structural alternatives"
+  ],
+  "audits": [
+    {
+      "name": "S01",
+      "violations": []
+    },
+    {
+      "name": "S02",
+      "violations": []
+    },
+    {
+      "name": "S03",
+      "violations": []
+    },
+    {
+      "name": "states-expanded",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

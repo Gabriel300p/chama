@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "app": "loja",
+      "baseline": "http://localhost:5840",
+      "candidate": "http://localhost:5720",
+      "matchedStyles": 4,
+      "theme": null,
+      "screenshotBytesEqual": true,
+      "baselineScreenshotSha256": "276d93501a4fb86a65fdd1dd76bf8e9ccb412fe219c9c30e7670edf7495319ad",
+      "candidateScreenshotSha256": "276d93501a4fb86a65fdd1dd76bf8e9ccb412fe219c9c30e7670edf7495319ad"
+    },
+    {
+      "app": "entregador",
+      "baseline": "http://localhost:5841",
+      "candidate": "http://localhost:5721",
+      "matchedStyles": 5,
+      "theme": null,
+      "screenshotBytesEqual": true,
+      "baselineScreenshotSha256": "e081303a070c8f95a2fddc116f787183ae22114116c83f00e4caa6bce54d38c0",
+      "candidateScreenshotSha256": "e081303a070c8f95a2fddc116f787183ae22114116c83f00e4caa6bce54d38c0"
+    },
+    {
+      "app": "admin",
+      "baseline": "http://localhost:5842",
+      "candidate": "http://localhost:5722",
+      "matchedStyles": 4,
+      "theme": null,
+      "adminDefaultRows": 5,
+      "screenshotBytesEqual": true,
+      "baselineScreenshotSha256": "41e3319d5af0f708071a7a644ba065baef50445b2921c9022ce5b69d03b28b32",
+      "candidateScreenshotSha256": "41e3319d5af0f708071a7a644ba065baef50445b2921c9022ce5b69d03b28b32"
+    }
+  ],
+  "passed": true
+}

@@ -74,7 +74,10 @@ function InputPlayground() {
 					aria-describedby={`${id}-help`}
 					placeholder="Ex.: 001"
 				/>
-				<p id={`${id}-help`}>
+				<p
+					id={`${id}-help`}
+					className={invalid ? "docs-demo-error" : undefined}
+				>
 					{invalid
 						? "Informe uma referência para este exemplo."
 						: "Exemplo de composição: o fluxo controla validação, rótulo e mensagem."}

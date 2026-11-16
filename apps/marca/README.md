@@ -41,8 +41,6 @@ Para comparar a composição com o case original, sirva `brand/` em outro endere
 
 O link existente da marca publica o build React deste app. Após validar e construir, `node apps/marca/tools/export-site.mjs CAMINHO_ABSOLUTO_DO_CHECKOUT_SITES` copia `dist/` ao Site selecionado, preservando estudos históricos e downloads versionados. O helper nativo de Sites sincroniza, empacota e publica esse estado. O exportador antigo de `brand/case` preserva o HTML de referência, mas não publica a implementação React.
 
-## Próxima etapa · Central do Produto
+## Central do Produto
 
-**Pendente de conversa e definição de escopo com Gabriel.** Depois desta migração, adaptar marca, design system, fundamentos, style guide e exemplos na Central do Produto (`apps/docs`). Reconciliar as páginas atuais, componentes compartilhados e tokens com a identidade aprovada e explicar os papéis das cores na interface. Definir nessa conversa o que é documentação, demonstração e aplicação efetiva aos apps.
-
-Essa adaptação não foi iniciada nesta entrega. `brand/final` continua sendo a fonte aprovada da marca e a Central mantém o conteúdo atual até o próximo alinhamento.
+A adaptação de marca, design system, fundamentos, style guide e catálogo foi concluída em `apps/docs`, com dois temas e ativação opcional da biblioteca. [Contrato, manutenção e evidências](../../docs/entrega-chama/central-marca.md). A migração visual dos apps de produto continua sendo uma etapa separada.

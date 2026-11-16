@@ -57,8 +57,8 @@ try {
 	await expect(toggle).toBeFocused();
 	await expect(page.locator("html")).toHaveAttribute("data-docs-theme", "dark");
 	await expect(
-		page.getByRole("row").filter({ hasText: "--background" }),
-	).toContainText("#14171c");
+		page.getByRole("row").filter({ hasText: "--chama-ui-background" }),
+	).toContainText("#121212");
 	await page.reload();
 	await expect(toggle).toHaveAttribute("aria-checked", "true");
 	const other = await context.newPage();
@@ -127,7 +127,7 @@ try {
 		.click();
 	await page
 		.getByRole("navigation", { name: "Documentação", exact: true })
-		.getByRole("link", { name: "Fundamentos em uso", exact: true })
+		.getByRole("link", { name: "Visão e tokens", exact: true })
 		.click();
 	await expect(toggle).toHaveAttribute("aria-checked", "false");
 

@@ -25,3 +25,7 @@ Os controles seguem a composição shadcn/Radix/Tailwind/CVA já presente na B-B
 - A lista do entregador é persistente, não modal. Vaul 1.1.2 não encaminha `modal` para seu Dialog interno; um contexto Radix não modal explícito mantém o conteúdo principal acessível. Gesto e expansão continuam sob o contexto do Vaul.
 - Os contatos são fixtures locais. Nenhuma notificação, ligação ou confirmação externa é executada pelos testes.
 - A auditoria automática de acessibilidade complementa a inspeção visual e de teclado; não substitui homologação com usuários.
+
+## Tema opcional da marca · 16/11/2026
+
+`@chama/ui/brand-theme.css` acrescenta claro/escuro sob `data-chama-theme`, com valores escuros conciliados com o kit Chama e fontes locais sob OFL. A Central é o primeiro consumidor; os apps mantêm os estilos existentes. Brand preserva o padrão e acrescenta `variant="approved"`, com os vetores canônicos. Button/MetricCard acrescentam apenas atributos de apresentação para as regras do tema. [Contrato e evidências](../../docs/entrega-chama/central-marca.md).

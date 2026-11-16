@@ -48,7 +48,7 @@ function ButtonPage() {
 									<tbody>
 										<tr>
 											<th>default</th>
-											<td>Ação coral, texto grafite.</td>
+											<td>Ação laranja, texto escuro.</td>
 										</tr>
 										<tr>
 											<th>destructive</th>
@@ -80,9 +80,10 @@ function ButtonPage() {
 							</div>
 							<p>
 								Tamanhos disponíveis: <code>default</code>, <code>sm</code>,{" "}
-								<code>md</code>, <code>lg</code> e <code>icon</code>. O CSS
-								compartilhado garante altura mínima de 44 px, inclusive em sm. O
-								tamanho icon usa 44 × 44 px.
+								<code>md</code>, <code>lg</code> e <code>icon</code>. O tema
+								opcional garante altura mínima de 48 px, inclusive em sm. O
+								tamanho icon usa 48 × 48 px; sem o novo tema, os usos anteriores
+								mantêm 44 px.
 							</p>
 							<p>
 								Disponibilidade na biblioteca não significa uso em todos os
@@ -173,9 +174,9 @@ function ButtonPage() {
 							</div>
 							<p>
 								Tokens relevantes: primary, foreground, secondary, destructive,
-								ring, border e accent. Radius efetivo: 10 px. Sempre explicite{" "}
-								<code>type="button"</code> em ações que não submetem um
-								formulário.
+								ring, border e accent. Raio no novo tema: 8 px; o tema anterior
+								mantém 10 px. Sempre explicite <code>type="button"</code> em
+								ações que não submetem um formulário.
 							</p>
 							<p>
 								<a href={`${SOURCE}packages/ui/src/Button/index.tsx`}>

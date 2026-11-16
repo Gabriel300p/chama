@@ -46,3 +46,9 @@ Proteção externa: ¼ da altura visível da chama. Mínimos de largura: símbol
 ## Landing da marca · React · 16/11/2026
 
 `apps/marca` porta o case aprovado, sem nova direção visual: hero escura com ciclista, lojista na seção seguinte, mockups anteriores restaurados, logo refinado e tipografia Bricolage/Manrope. Fontes de verdade em `brand/case` e `brand/final`. Referências com pixels inspecionados nesta migração: `brand/case/previews/opening.png` (composição aprovada, hierarquia e enquadramento da bike) e o quadro público de Tempo já selecionado no [registro do case](brand/case/README.md) (fotografia de ação enquadrada e respiro). O feedback é específico da landing Chama. A conferência de fidelidade compara o case e o app nas mesmas cinco larguras, além de capturas desktop/mobile. A adaptação da Central do Produto aguarda conversa de escopo.
+
+## Central do Produto · marca e temas · 16/11/2026
+
+Plano alinhado com Gabriel: atualizar a Central, manter claro e escuro, organizar a marca em capítulos, evoluir a estrutura existente e cobrir os 12 componentes atuais. O tema escuro segue o kit aprovado. O claro é neutro, com #F7F7F7/#FFFFFF/#EFEFEF, texto #171717/#525252, ação laranja #EA580C com rótulo escuro e teal de apoio. Bricolage Grotesque 550 nos títulos; Manrope na leitura. Links e cores semânticas têm papéis e contrastes próprios. Referências inspecionadas: composição documentada da Central e `brand/case/previews/dark-guide.png`. A preferência é específica desta Central.
+
+A implementação reutilizável fica em `@chama/ui/brand-theme.css`, ativada por `data-chama-theme`; Brand oferece a variante opcional `approved`. Os padrões anteriores continuam ativos nos apps até uma migração própria. A regra anterior de apenas tema escuro continua válida para a landing da marca. [Contrato, manutenção e validação da Central](docs/entrega-chama/central-marca.md).

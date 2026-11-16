@@ -1,177 +1,339 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { Button, Input, Status } from "@chama/ui";
+import { Link, useLocation } from "@tanstack/react-router";
 import { DocPage } from "../DocPage";
-import { SOURCE } from "../navigation";
-import { getTheme, subscribeTheme } from "../theme";
+import type { DocPageProps } from "../DocPage/types";
+import { ThemeTokens } from "../ThemeTokens";
 
-const Colors = [
-	["background", "Fundo"],
-	["card", "Superfície"],
-	["foreground", "Texto"],
-	["muted-foreground", "Texto secundário"],
-	["primary", "Ação"],
-	["secondary", "Superfície secundária"],
-	["border", "Borda"],
-];
-function FoundationPage() {
-	const theme = useSyncExternalStore(subscribeTheme, getTheme);
-	const [values, setValues] = useState<Record<string, string>>({});
-	useEffect(() => {
-		const root = document.querySelector(`:root[data-docs-theme="${theme}"]`);
-		if (!root) return;
-		const css = getComputedStyle(root);
-		setValues(
-			Object.fromEntries(
-				Colors.map(([token]) => [
-					token,
-					css.getPropertyValue(`--${token}`).trim(),
-				]),
-			),
-		);
-	}, [theme]);
-	return (
-		<DocPage
-			category="Foundations"
-			title="Fundamentos em uso"
-			description="A linguagem da interface atual, vinculada ao CSS compartilhado. Valores computados do tema ativo; o tema escuro é uma extensão local do portal."
-			sections={[
-				{
-					id: "cores",
-					title: "Cores",
-					content: (
-						<>
-							<div className="docs-table">
-								<table>
-									<thead>
-										<tr>
-											<th>Amostra</th>
-											<th>Uso</th>
-											<th>Token CSS</th>
-											<th>Valor atual</th>
-										</tr>
-									</thead>
-									<tbody>
-										{Colors.map(([token, label]) => (
-											<tr key={token}>
-												<td>
-													<span className="docs-swatch" data-token={token} />
-												</td>
-												<th>{label}</th>
-												<td>
-													<code>--{token}</code>
-												</td>
-												<td>
-													<code>{values[token] ?? "Lendo CSS…"}</code>
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
+const chapters: Record<string, DocPageProps> = {
+	"/foundations": {
+		category: "Fundamentos / Design system",
+		title: "A marca vira interface.",
+		description:
+			"Dois temas, os mesmos papéis. Uma base reutilizável já aplicada à Central e disponível para a adoção futura pelos apps.",
+		sections: [
+			{
+				id: "base",
+				title: "Uma linguagem para construir",
+				content: (
+					<>
+						<div className="brand-chapter-grid">
+							{[
+								[
+									"colors",
+									"Cores e temas",
+									"Papéis, valores computados e exportações.",
+								],
+								[
+									"typography",
+									"Tipografia",
+									"Hierarquia, tamanhos e legibilidade.",
+								],
+								[
+									"layout",
+									"Espaço e superfícies",
+									"Escala, controles e agrupamento.",
+								],
+								[
+									"interaction",
+									"Interação e acessibilidade",
+									"Foco, estados e movimento.",
+								],
+							].map(([path, title, text]) => (
+								<Link key={path} to={`/foundations/${path}`}>
+									<strong>{title}</strong>
+									<span>{text}</span>
+									<span aria-hidden="true">↗</span>
+								</Link>
+							))}
+						</div>
+						<p>
+							O escuro preserva os valores do guia aprovado. O claro é uma
+							extensão neutra: branco e cinzas, texto grafite, laranja na ação e
+							teal no apoio. A paleta do logo permanece a mesma.
+						</p>
+					</>
+				),
+			},
+			{
+				id: "adotar",
+				title: "Ativar quando fizer sentido",
+				content: (
+					<>
+						<pre>
+							<code>{`import "@chama/ui/styles.css";\nimport "@chama/ui/brand-theme.css";\n\n// No elemento que contém a interface:\n<html data-chama-theme="dark">\n  <Brand variant="approved" />\n</html>`}</code>
+						</pre>
+						<p>
+							O tema é opcional. Sem o import e o atributo de ativação, os apps
+							mantêm a apresentação atual. A ativação no documento também cobre
+							os diálogos renderizados em portal. Um tema aplicado só em um
+							contêiner não alcança portais fora dele.
+						</p>
+						<p>
+							A biblioteca mantém as propriedades e comportamentos existentes.
+							Novos atributos de apresentação permitem aplicar o tema sem
+							alterar as regras de negócio.
+						</p>
+					</>
+				),
+			},
+			{ id: "tokens", title: "Tokens em uso", content: <ThemeTokens /> },
+		],
+	},
+	"/foundations/colors": {
+		category: "Fundamentos / Cor",
+		title: "Cor acompanha função.",
+		description:
+			"O mesmo significado precisa continuar legível nos dois temas. A cor de marca não substitui automaticamente uma cor semântica.",
+		sections: [
+			{
+				id: "papeis",
+				title: "Escolher pelo papel",
+				content: (
+					<>
+						<p>
+							Fundo sustenta a página; superfície agrupa informação; elevação
+							diferencia uma camada. Laranja destaca a ação principal, com texto
+							escuro. Ações secundárias usam superfícies neutras.
+						</p>
+						<p>
+							Teal é apoio contextual, com texto claro. Sucesso, atenção, erro e
+							informação combinam cor, texto e ícone. Bordas de controle têm
+							mais contraste que divisórias decorativas.
+						</p>
+						<div className="docs-component-demo">
+							<Status status="pending" />
+							{" · "}
+							<Status status="attended" />
+						</div>
+					</>
+				),
+			},
+			{
+				id: "contraste",
+				title: "Contraste e leitura",
+				content: (
+					<>
+						<p>
+							Texto comum deve alcançar pelo menos 4,5:1. Limites e estados
+							visuais essenciais de controles precisam de 3:1. Links usam tons
+							próprios para cada fundo; o hexadecimal do logo não precisa ser a
+							cor do texto de um link.
+						</p>
+						<p>
+							Os tokens escuros mantêm a referência aprovada. A verificação de
+							contraste cobre os temas e os componentes renderizados, incluindo
+							hover, pressionado e foco.
+						</p>
+					</>
+				),
+			},
+			{
+				id: "valores",
+				title: "Valores e exportação",
+				content: <ThemeTokens />,
+			},
+		],
+	},
+	"/foundations/typography": {
+		category: "Fundamentos / Tipografia",
+		title: "Hierarquia que ajuda a ler.",
+		description:
+			"Bricolage Grotesque dá voz aos títulos. Manrope sustenta a informação, os rótulos e a leitura contínua.",
+		sections: [
+			{
+				id: "hierarquia",
+				title: "Escala de interface",
+				content: (
+					<>
+						<p className="brand-display-sample">Contexto para a conversa.</p>
+						<div className="docs-table">
+							<table>
+								<thead>
+									<tr>
+										<th>Uso</th>
+										<th>Família</th>
+										<th>Tamanho / entrelinha</th>
+										<th>Peso</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<th>Título de página</th>
+										<td>Bricolage Grotesque</td>
+										<td>28–42 px / 1,2</td>
+										<td>550</td>
+									</tr>
+									<tr>
+										<th>Seção</th>
+										<td>Bricolage Grotesque</td>
+										<td>22 px / 1,35</td>
+										<td>550</td>
+									</tr>
+									<tr>
+										<th>Corpo</th>
+										<td>Manrope</td>
+										<td>16 px / 24 px</td>
+										<td>400</td>
+									</tr>
+									<tr>
+										<th>Rótulo e ação</th>
+										<td>Manrope</td>
+										<td>14 px / 20 px</td>
+										<td>600–650</td>
+									</tr>
+									<tr>
+										<th>Detalhe</th>
+										<td>Manrope</td>
+										<td>12–14 px / 1,5</td>
+										<td>400–600</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</>
+				),
+			},
+			{
+				id: "cuidados",
+				title: "Conteúdo antes de decoração",
+				content: (
+					<>
+						<p>
+							Use títulos curtos, rótulos persistentes e instruções próximas do
+							campo. Preserve acentos, legibilidade em tamanhos menores e espaço
+							para mensagens longas. Código e valores técnicos usam uma família
+							monoespaçada.
+						</p>
+						<p>
+							<Link to="/brand/tipografia">
+								Consultar famílias, arquivos e licenças →
+							</Link>
+						</p>
+					</>
+				),
+			},
+		],
+	},
+	"/foundations/layout": {
+		category: "Fundamentos / Composição",
+		title: "Espaço para entender.",
+		description:
+			"Agrupar por proximidade e alinhamento, com superfícies neutras e bordas na medida necessária.",
+		sections: [
+			{
+				id: "escala",
+				title: "Escala de espaço",
+				content: (
+					<>
+						<div className="docs-space-scale">
+							{[4, 8, 12, 16, 24, 32, 48].map((value) => (
+								<div key={value}>
+									<span style={{ width: value }} />
+									<code>{value} px</code>
+								</div>
+							))}
+						</div>
+						<p>
+							A escala orienta distâncias e alinhamento; não impõe a mesma
+							densidade a uma tabela, um formulário e uma peça de marca.
+						</p>
+					</>
+				),
+			},
+			{
+				id: "controles",
+				title: "Superfícies e controles",
+				content: (
+					<>
+						<p>
+							Controles têm altura mínima de 48 px, raio de 8 px e rótulos de 14
+							px. Campos usam texto de 16 px. O foco tem contorno de 2 px e
+							afastamento de 3 px.
+						</p>
+						<div className="docs-component-demo">
+							<label htmlFor="layout-input">Referência do pedido</label>
+							<Input id="layout-input" placeholder="Ex.: Pedido 042" />
+							<div className="docs-export-row">
+								<Button type="button">Ação principal</Button>
+								<Button variant="outline" type="button">
+									Ação secundária
+								</Button>
 							</div>
-							<p>
-								Os valores acima são lidos das propriedades computadas do tema.
-								No tema escuro, superfícies e texto recebem valores próprios do
-								portal. Ação coral usa texto grafite. Verde identifica
-								confirmação; vermelho, erro. As cores do estudo de marca não
-								substituem estes valores.
-							</p>
-						</>
-					),
-				},
-				{
-					id: "tipografia",
-					title: "Tipografia",
-					content: (
-						<>
-							<p className="docs-type-sample">Contexto para quem entrega.</p>
-							<p>
-								Manrope Variable, carregada localmente por{" "}
-								<code>@chama/ui/styles.css</code>, com fallback Manrope,
-								system-ui e sans-serif.
-							</p>
-							<div className="docs-table">
-								<table>
-									<thead>
-										<tr>
-											<th>Estilo base</th>
-											<th>Tamanho</th>
-											<th>Observação</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<th>Corpo</th>
-											<td>16 px</td>
-											<td>Entrelinha 1,5</td>
-										</tr>
-										<tr>
-											<th>h1</th>
-											<td>28 px / 24 px no mobile</td>
-											<td>Peso 700; entrelinha 1,3</td>
-										</tr>
-										<tr>
-											<th>h2 / h3</th>
-											<td>18 px / 16 px</td>
-											<td>Regras globais; composições podem sobrescrever</td>
-										</tr>
-									</tbody>
-								</table>
-							</div>
-						</>
-					),
-				},
-				{
-					id: "espaco",
-					title: "Espaçamento",
-					content: (
-						<>
-							<p>
-								O DESIGN.md registra a escala 4 / 8 / 12 / 16 / 24 / 32 / 48 px.
-								Ela orienta composição; não existe uma família de variáveis CSS
-								próprias de espaçamento com esses nomes.
-							</p>
-							<div className="docs-space-scale">
-								{[4, 8, 12, 16, 24, 32, 48].map((value) => (
-									<div key={value}>
-										<span data-space={value} />
-										<code>{value} px</code>
-									</div>
-								))}
-							</div>
-							<p>
-								O tema declara <code>--radius: 0.75rem</code>, mas o Button tem
-								regra efetiva de 10 px e altura mínima de 44 px. Documentar o
-								resultado renderizado evita confundir token com aplicação.
-							</p>
-						</>
-					),
-				},
-				{
-					id: "interacao",
-					title: "Foco e movimento",
-					content: (
-						<>
-							<p>
-								O foco global usa contorno de 2 px em #9b402f com afastamento de
-								4 px. Button também possui ring de foco e escala 0,98 ao
-								pressionar. A transição do botão é de 120 ms.
-							</p>
-							<p>
-								O CSS compartilhado reduz animações e transições quando{" "}
-								<code>prefers-reduced-motion: reduce</code> está ativo. O portal
-								oferece claro e escuro pelo switch do cabeçalho e salva a
-								preferência neste navegador. Os três apps de produto continuam
-								com a implementação de tema documentada em sua revisão. O foco
-								usa coral claro no tema escuro.
-							</p>
-							<a href={`${SOURCE}packages/ui/src/styles.css`}>
-								Consultar estilos compartilhados ↗
-							</a>{" "}
-							· <a href={`${SOURCE}DESIGN.md`}>Consultar direção visual ↗</a>
-						</>
-					),
-				},
-			]}
-		/>
-	);
+						</div>
+						<p>
+							O tema altera apresentação, não validação nem regras do
+							formulário. Campos de demonstração não enviam dados.
+						</p>
+					</>
+				),
+			},
+		],
+	},
+	"/foundations/interaction": {
+		category: "Fundamentos / Interação",
+		title: "Estados visíveis. Ações claras.",
+		description:
+			"Teclado, foco e significado fazem parte do desenho, nos temas claro e escuro.",
+		sections: [
+			{
+				id: "estados",
+				title: "Estados de controle",
+				content: (
+					<>
+						<p>
+							Padrão, hover, pressionado, foco e desabilitado têm tratamentos
+							próprios. Uma ação indisponível mantém seu rótulo e usa a
+							semântica nativa de disabled.
+						</p>
+						<div className="docs-component-demo docs-export-row">
+							<Button type="button">Experimente o foco</Button>
+							<Button type="button" disabled>
+								Indisponível
+							</Button>
+						</div>
+						<p>
+							Use Tab para percorrer controles e Enter ou Espaço para acionar
+							botões. Os diálogos mantêm o foco dentro da camada e devolvem ao
+							acionador ao fechar.
+						</p>
+					</>
+				),
+			},
+			{
+				id: "semantica",
+				title: "Significado além da cor",
+				content: (
+					<p>
+						Erros têm mensagem vinculada ao campo; feedback informa o que
+						aconteceu e como seguir. A situação do contato é comunicada por
+						texto e ícone. Uma cor nova não cria um novo estado de negócio.
+					</p>
+				),
+			},
+			{
+				id: "movimento",
+				title: "Movimento com propósito",
+				content: (
+					<>
+						<p>
+							Resposta de botão em 120 ms; substituição de conteúdo em 180 ms. A
+							alternância de tema mantém a transição existente. A preferência de
+							movimento reduzido elimina deslocamentos e animações dispensáveis.
+						</p>
+						<p>
+							<Link to="/components/state-transition">
+								Experimentar StateTransition →
+							</Link>
+							{" · "}
+							<Link to="/components/modal">Consultar Modal →</Link>
+						</p>
+					</>
+				),
+			},
+		],
+	},
+};
+export function FoundationPage() {
+	const path = useLocation({ select: (location) => location.pathname });
+	return <DocPage {...(chapters[path] ?? chapters["/foundations"])} />;
 }
-export { FoundationPage };
