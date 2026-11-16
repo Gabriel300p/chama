@@ -49,5 +49,8 @@ export default defineConfig({
 		strictPort: true,
 		allowedHosts: ["pure-pandora.tail323ebb.ts.net"],
 	},
-	build: { outDir: process.env.CHAMA_OUTPUT_DIR ?? "dist", emptyOutDir: !process.env.CHAMA_OUTPUT_DIR },
+	build: {
+		outDir: process.env.CHAMA_OUTPUT_DIR ?? "dist",
+		emptyOutDir: !process.env.CHAMA_OUTPUT_DIR,
+	},
 });
