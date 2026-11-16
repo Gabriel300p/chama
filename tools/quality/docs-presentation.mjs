@@ -306,11 +306,12 @@ try {
 				.getByRole("button", { name: "Próxima página", exact: true })
 				.click();
 			await expect(page.locator(".docs-component-demo")).toContainText(
-				"11–20 de 32",
+				"2 de 4",
 			);
-			await page.getByLabel("Exemplos por página").selectOption("25");
+			await page.getByRole("combobox", { name: "Exemplos por página" }).click();
+			await page.getByRole("option", { name: "25", exact: true }).click();
 			await expect(page.locator(".docs-component-demo")).toContainText(
-				"1–25 de 32",
+				"1 de 2",
 			);
 			await page.getByLabel("Sem registros na paginação").check();
 			await expect(
@@ -325,15 +326,25 @@ try {
 			await expect(search).toBeFocused();
 			await expect(search).toHaveValue("");
 			await visit("/components/select-filter");
-			await page.getByLabel("Situação dos exemplos").selectOption("attended");
+			await page
+				.getByRole("button", { name: /^Situação dos exemplos/ })
+				.click();
+			await page
+				.getByRole("option", { name: "Conversa confirmada", exact: true })
+				.click();
+			await page.keyboard.press("Escape");
 			await expect(page.locator(".docs-component-demo output")).toHaveText(
 				"Conversa confirmada.",
 			);
 			await visit("/components/filter-toolbar");
 			await page.getByLabel("Buscar na barra de exemplo").fill("ABC");
 			await page
-				.getByLabel("Filtrar situação na barra")
-				.selectOption("pending");
+				.getByRole("button", { name: /^Filtrar situação na barra/ })
+				.click();
+			await page
+				.getByRole("option", { name: "Aguardando retorno", exact: true })
+				.click();
+			await page.keyboard.press("Escape");
 			await expect(page.locator(".docs-component-demo output")).toHaveText(
 				"2 filtros ativos.",
 			);

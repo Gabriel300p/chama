@@ -1,0 +1,204 @@
+{
+  "sourceRevision": "7f4512c8c72d1759d394d7f270a6e1e4314052f0",
+  "integrationBase": "4c66cf4",
+  "chapterRoutes": 52,
+  "presentationEntries": 7,
+  "catalogueEntries": 24,
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "widths": [
+    1440,
+    390
+  ],
+  "audits": 403,
+  "reports": [
+    {
+      "file": "chapters-0.json",
+      "phase": "chapter-matrix",
+      "checks": 36,
+      "audits": 36,
+      "passed": true
+    },
+    {
+      "file": "chapters-9.json",
+      "phase": "chapter-matrix",
+      "checks": 36,
+      "audits": 36,
+      "passed": true
+    },
+    {
+      "file": "chapters-18.json",
+      "phase": "chapter-matrix",
+      "checks": 36,
+      "audits": 36,
+      "passed": true
+    },
+    {
+      "file": "chapters-27.json",
+      "phase": "chapter-matrix",
+      "checks": 36,
+      "audits": 36,
+      "passed": true
+    },
+    {
+      "file": "chapters-36.json",
+      "phase": "chapter-matrix",
+      "checks": 36,
+      "audits": 36,
+      "passed": true
+    },
+    {
+      "file": "chapters-45.json",
+      "phase": "chapter-matrix",
+      "checks": 28,
+      "audits": 28,
+      "passed": true
+    },
+    {
+      "file": "integrated-components-22.json",
+      "phase": "integrated-ui-matrix",
+      "checks": 32,
+      "audits": 32,
+      "passed": true
+    },
+    {
+      "file": "integrated-components-30.json",
+      "phase": "integrated-ui-matrix",
+      "checks": 32,
+      "audits": 32,
+      "passed": true
+    },
+    {
+      "file": "integrated-components-38.json",
+      "phase": "integrated-ui-matrix",
+      "checks": 32,
+      "audits": 32,
+      "passed": true
+    },
+    {
+      "file": "presentation-layout.json",
+      "phase": "presentation-layout",
+      "checks": 36,
+      "audits": 36,
+      "passed": true
+    },
+    {
+      "file": "component-interactions.json",
+      "phase": "component-interactions",
+      "checks": 2,
+      "audits": 16,
+      "passed": true
+    },
+    {
+      "file": "current-library.json",
+      "phase": "current-library",
+      "checks": 2,
+      "audits": 14,
+      "passed": true
+    },
+    {
+      "file": "presentation-interactions.json",
+      "phase": "presentation-interactions",
+      "checks": 3,
+      "audits": 3,
+      "passed": true
+    },
+    {
+      "file": "diagrams-journey.json",
+      "phase": "source-diagrams",
+      "checks": 3,
+      "audits": 3,
+      "passed": true
+    },
+    {
+      "file": "diagrams-return.json",
+      "phase": "source-diagrams",
+      "checks": 3,
+      "audits": 3,
+      "passed": true
+    },
+    {
+      "file": "diagrams-support.json",
+      "phase": "source-diagrams",
+      "checks": 2,
+      "audits": 2,
+      "passed": true
+    },
+    {
+      "file": "diagrams-admin.json",
+      "phase": "source-diagrams",
+      "checks": 3,
+      "audits": 3,
+      "passed": true
+    },
+    {
+      "file": "diagrams-availability.json",
+      "phase": "source-diagrams",
+      "checks": 2,
+      "audits": 2,
+      "passed": true
+    },
+    {
+      "file": "diagrams-architecture.json",
+      "phase": "source-diagrams",
+      "checks": 4,
+      "audits": 4,
+      "passed": true
+    },
+    {
+      "file": "diagrams-states.json",
+      "phase": "source-diagrams",
+      "checks": 4,
+      "audits": 4,
+      "passed": true
+    },
+    {
+      "file": "portal-f01.json",
+      "phase": "source-regression",
+      "checks": 1,
+      "audits": 7,
+      "passed": true
+    },
+    {
+      "file": "portal-navigation.json",
+      "phase": "source-regression",
+      "checks": 1,
+      "audits": 2,
+      "passed": true
+    },
+    {
+      "file": "portal-downloads.json",
+      "phase": "source-regression",
+      "checks": 8,
+      "audits": 0,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "codeChecks": {
+    "docsTypecheck": "passed",
+    "docsLint": "passed",
+    "uiTypecheck": "passed",
+    "uiLint": "passed",
+    "uiTests": 19,
+    "boundarySourceFiles": 277,
+    "build": "passed; existing Vite chunk warning"
+  },
+  "limits": [
+    "12-minute script is suggested, not a timed rehearsal with Gabriel",
+    "No user research or measured business impact",
+    "Access remains private through Tailscale"
+  ],
+  "matrixRevisionNote": "Full chapter and presentation matrix on 45dc4f5; all 24 UI entries rechecked after integrating the semantic-color bridge from 4c66cf4. Diagram models, downloads and presentation content unchanged by that bridge.",
+  "publication": {
+    "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+    "tlsVerified": true,
+    "readback": "live-readback.json",
+    "browser": "live-browser.json",
+    "interactionAudits": 3,
+    "libraryAudits": 14,
+    "passed": true
+  }
+}

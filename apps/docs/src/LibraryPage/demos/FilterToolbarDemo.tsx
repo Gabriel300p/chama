@@ -34,6 +34,7 @@ function FilterToolbarDemo() {
 				}}
 			>
 				<TextFilter
+					clearLabel="Limpar busca"
 					aria-label="Buscar na barra de exemplo"
 					value={search}
 					onChange={setSearch}

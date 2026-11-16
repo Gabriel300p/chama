@@ -120,7 +120,7 @@
       "origin": "packages/ui/src/composites/toast/toast-item.tsx",
       "target": "packages/ui/src/composites/Toast/ToastItem.tsx",
       "originSha256": "e8705cdf53e1573965d7a9990b89ee3575c9da88c3e93bb07a57a8c253f2d803",
-      "targetSha256": "e1803c7304d0096c0bd46a2bb40672e39da8110776cafa10799e587970820f65"
+      "targetSha256": "cf42e13d30e4b3f8bf75a25242211205d0e03337b77aef2f43fb5557abed67c5"
     },
     {
       "origin": "packages/ui/src/composites/toast/toast-viewport.tsx",
@@ -132,7 +132,7 @@
       "origin": "packages/ui/src/composites/toast/toast.types.ts",
       "target": "packages/ui/src/composites/Toast/types.ts",
       "originSha256": "2cc870c8840d8cb935dfe18883399098de6d88d6b70825f0c05c069a8debb403",
-      "targetSha256": "f4ef45f51f3edec3ffbf7d169786925236a907108401bdbe64ef9b8d8ef300fd"
+      "targetSha256": "a604f4586fc5d7c707c0839f3c632a4113c6c850f483552c6d4c3c4abbd312c5"
     },
     {
       "origin": "packages/contexts/src/toast-provider.tsx",

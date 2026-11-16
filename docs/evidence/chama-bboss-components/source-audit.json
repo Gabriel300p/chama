@@ -138,8 +138,8 @@
     {
       "target": "packages/ui/src/composites/Toast/ToastItem.tsx",
       "originLines": 206,
-      "targetLines": 237,
-      "addedLines": 223,
+      "targetLines": 240,
+      "addedLines": 226,
       "removedLines": 192
     },
     {
@@ -152,8 +152,8 @@
     {
       "target": "packages/ui/src/composites/Toast/types.ts",
       "originLines": 108,
-      "targetLines": 108,
-      "addedLines": 74,
+      "targetLines": 110,
+      "addedLines": 76,
       "removedLines": 74
     },
     {

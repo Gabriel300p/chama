@@ -1,0 +1,69 @@
+{
+  "origin": "http://127.0.0.1:4628",
+  "part": "extended",
+  "observedAt": "2026-11-16T05:28:36.133Z",
+  "checks": [
+    "light: table sort/mobile renderer, pagination, filters/chips/reset, column portal, CSV bytes/disabled, service notice and four toast types/action/focus",
+    "dark: table sort/mobile renderer, pagination, filters/chips/reset, column portal, CSV bytes/disabled, service notice and four toast types/action/focus"
+  ],
+  "audits": [
+    {
+      "name": "light-controlled-table-sorted",
+      "violations": []
+    },
+    {
+      "name": "light-column-menu-open",
+      "violations": []
+    },
+    {
+      "name": "light-service-notice-isolated",
+      "violations": []
+    },
+    {
+      "name": "light-toast-success-portal",
+      "violations": []
+    },
+    {
+      "name": "light-toast-error-portal",
+      "violations": []
+    },
+    {
+      "name": "light-toast-warning-portal",
+      "violations": []
+    },
+    {
+      "name": "light-toast-info-portal",
+      "violations": []
+    },
+    {
+      "name": "dark-controlled-table-sorted",
+      "violations": []
+    },
+    {
+      "name": "dark-column-menu-open",
+      "violations": []
+    },
+    {
+      "name": "dark-service-notice-isolated",
+      "violations": []
+    },
+    {
+      "name": "dark-toast-success-portal",
+      "violations": []
+    },
+    {
+      "name": "dark-toast-error-portal",
+      "violations": []
+    },
+    {
+      "name": "dark-toast-warning-portal",
+      "violations": []
+    },
+    {
+      "name": "dark-toast-info-portal",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

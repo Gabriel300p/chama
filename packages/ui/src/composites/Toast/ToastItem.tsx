@@ -174,7 +174,10 @@ export function ToastItem({
 											height: isMessageExpanded ? "auto" : 0,
 											opacity: isMessageExpanded ? 1 : 0,
 										}}
-										transition={{ duration: 0.3, ease: "easeInOut" }}
+										transition={{
+											duration: reducedMotion ? 0 : 0.3,
+											ease: "easeInOut",
+										}}
 										className="overflow-hidden"
 									>
 										{isMessageExpanded ? (

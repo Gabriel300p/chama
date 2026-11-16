@@ -18,7 +18,10 @@ function FilterToolbar({
 }) {
 	return (
 		<CrudTableFilters
-			chips={chips}
+			chips={chips.map((chip) => ({
+				...chip,
+				removeLabel: `Remover filtro: ${chip.label}`,
+			}))}
 			hasActiveFilters={chips.length > 0}
 			onReset={onReset}
 			resetLabel="Limpar filtros"

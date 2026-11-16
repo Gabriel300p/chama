@@ -1,0 +1,190 @@
+{
+  "origin": "http://127.0.0.1:4628",
+  "part": "layout",
+  "checks": [
+    "light 1440 /foundations/typography",
+    "light 1440 /foundations/layout",
+    "light 1440 /foundations/interaction",
+    "light 1440 /components",
+    "light 1440 /components/button",
+    "light 1440 /components/input",
+    "light 1440 /components/status",
+    "light 1440 /components/feedback",
+    "light 1440 /components/brand",
+    "light 390 /foundations/typography",
+    "light 390 /foundations/layout",
+    "light 390 /foundations/interaction",
+    "light 390 /components",
+    "light 390 /components/button",
+    "light 390 /components/input",
+    "light 390 /components/status",
+    "light 390 /components/feedback",
+    "light 390 /components/brand",
+    "dark 1440 /foundations/typography",
+    "dark 1440 /foundations/layout",
+    "dark 1440 /foundations/interaction",
+    "dark 1440 /components",
+    "dark 1440 /components/button",
+    "dark 1440 /components/input",
+    "dark 1440 /components/status",
+    "dark 1440 /components/feedback",
+    "dark 1440 /components/brand",
+    "dark 390 /foundations/typography",
+    "dark 390 /foundations/layout",
+    "dark 390 /foundations/interaction",
+    "dark 390 /components",
+    "dark 390 /components/button",
+    "dark 390 /components/input",
+    "dark 390 /components/status",
+    "dark 390 /components/feedback",
+    "dark 390 /components/brand"
+  ],
+  "audits": [
+    {
+      "name": "/foundations/typography-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/layout-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/interaction-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/button-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/input-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/status-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/typography-390-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/layout-390-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/interaction-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/input-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/status-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-390-light",
+      "violations": []
+    },
+    {
+      "name": "/foundations/typography-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations/layout-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations/interaction-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/button-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/input-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/status-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations/typography-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations/layout-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/foundations/interaction-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/input-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/status-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-390-dark",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

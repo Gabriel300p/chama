@@ -1,0 +1,44 @@
+{
+  "liveCsv": {
+    "bytes": 9712,
+    "sha256": "9d4c6772beeab3bf7a39e8a73efa99fd090ad2d5ea518d3f53a6ca2f8aa841b0"
+  },
+  "originalComponentsObserved": [
+    "ResponsiveCrudDataTable",
+    "OptimizedTable",
+    "CrudMobileList",
+    "Funnel"
+  ],
+  "at": "2026-11-16T05:55:28.618Z",
+  "origin": "https://pure-pandora.tail323ebb.ts.net:17443",
+  "sourceRevision": "d64cb102d1e72e765aab18918da2d02f0578aac8",
+  "tlsVerified": true,
+  "indexSha256": "0761573080ab77f6d852e44b59dd4e4810e84785db44dbabf19a64fc54af9df0",
+  "assets": [
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/assets/index-vzGXysIz.js",
+      "sha256": "9239f0c7fa3655f64fae770badbe3d40e51c51d114560d7f2314baeb15993abf"
+    },
+    {
+      "path": "/assets/index-2M16VdSr.css",
+      "sha256": "8ee92c2db7e058e1e1d32a73be0379c9b8531200ef588326bfa188f76119f81e"
+    }
+  ],
+  "routes": [
+    "/",
+    "/contatos"
+  ],
+  "normalRuntime": "shared API",
+  "apiStatus": 200,
+  "storeContacts": 93,
+  "sessionSameAsBefore": true,
+  "apiSameProcess": true,
+  "apiMainPid": "586309",
+  "rulesDownloadMatchesSource": true,
+  "errors": [],
+  "insecureRequests": []
+}

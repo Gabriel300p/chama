@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:4628",
+  "theme": "dark",
+  "part": "diagrams",
+  "offset": 0,
+  "collection": "support",
+  "checkedAt": "2026-11-16T05:21:40.758Z",
+  "checks": [
+    "F03: source cell/connector/label/style parity; all interactive nodes; keyboard zoom/fit; original download hash",
+    "Expansion/Escape/focus restore; full text with source notes and structural alternatives"
+  ],
+  "audits": [
+    {
+      "name": "F03",
+      "violations": []
+    },
+    {
+      "name": "support-expanded",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
