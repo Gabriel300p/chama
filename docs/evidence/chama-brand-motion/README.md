@@ -1,0 +1,22 @@
+# Chama · movimento da marca e ilustrações
+
+Entrega solicitada por Gabriel: galeria na própria Central, junto ao kit; quatro usos do logo; direção sutil e acolhedora; versões web; intro não bloqueante no primeiro acesso; peças das ilustrações acompanhando a rolagem e revertendo ao subir. O plano foi aprovado antes da implementação.
+
+## Implementação
+
+`/brand/movimento` é carregada sob demanda, com intro (3s), loading (1,6s em loop), encerramento (2s) e social (3s, quadrada/vertical). Controles independentes de reproduzir, pausar e reiniciar. Fora da tela ou com documento oculto, o relógio pausa. A assinatura usa diretamente os SVGs aprovados, com recortes independentes de símbolo e letreiro; a variante social vertical usa o SVG vertical canônico. A intro do cabeçalho registra a execução na sessão da aba, com recuperação em memória se o armazenamento estiver indisponível.
+
+A home mantém cards, conteúdo e links. Cada cena usa duas camadas transparentes com deslocamento e rotação diferentes, vinculadas à posição do próprio elemento. O centro recompõe a cena. Framer Motion já estava instalado; nenhuma biblioteca ou serviço foi adicionado. Como o hook instalado de movimento reduzido captura somente o valor inicial, uma assinatura `matchMedia` própria atualiza a preferência também com a página montada. Redução de movimento ou falha de camada renderiza o PNG original; a reprodução manual da galeria permanece disponível.
+
+Camadas produzidas pelo `image_gen` integrado, após inspeção dos três originais. Pedidos individuais, origem e hashes em `packages/assets/src/illustrations/apps/motion/`. Foram reconstruídas pequenas áreas antes encobertas; não são modelos 3D e não são cópias pixel a pixel dos originais. Os seis WebPs somam 150.010 bytes. Logo, kit e PNGs originais preservados. Não houve assinatura de serviço ou uso de API paga adicional; geração integrada e infraestrutura existente continuam sujeitas às suas cotas.
+
+## Referências e verificação
+
+Referências visuais inspecionadas: home escura da entrega `chama-central-motion` para composição; `brand/case/previews/brand.png` para assinatura, cores e proteção; sacola/terminal v2, capacete/café v1 e prancheta/cartão v2 para material, luz e registro das camadas. As imagens estáticas orientam a composição; o movimento foi conferido em execução e por capturas de fases, sem atribuir timing às referências estáticas.
+
+- `motion-report.json`: controles, duração/loop, pausa fora da tela, intro por sessão, rolagem e reversão, amplitudes independentes, celular, preferência alterada em execução, reprodução manual com redução, armazenamento indisponível e recuperação de falha de assets. Sem erros de execução nos cenários.
+- `light-report.json` e `dark-report.json`: home e galeria em 320/390/768/1024/1440px, sem overflow horizontal, imagens quebradas ou violações Axe WCAG A/AA nos 20 cenários.
+- Capturas `motion-*`: início, meio e repouso; capturas `light-*`/`dark-*`: composições desktop e celular. Inspeção visual concluída; não equivale a pesquisa de usabilidade nem a nova aprovação estética.
+- Lint, typecheck, build da Central e fronteiras passaram. O aviso de bundle principal acima de 500 KB já existia e permanece.
+
+A integração e a verificação dos destinos são registradas em `publication.json` ao concluir a publicação. Somente a Central é atualizada; os artefatos publicados dos demais apps e a configuração de API permanecem preservados.

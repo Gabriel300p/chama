@@ -1,25 +1,20 @@
-import courier from "@chama/assets/illustrations/apps/entregador-v1.png";
-import store from "@chama/assets/illustrations/apps/loja-v2.png";
-import operation from "@chama/assets/illustrations/apps/operacao-v2.png";
 import { motion, useReducedMotion } from "framer-motion";
 import { demoOrigin, ProductApps } from "../content/presentation";
 import { actionTransition } from "../motion";
+import { AppIllustration } from "./illustrations/AppIllustration";
 
 const Illustrations = {
 	loja: {
-		image: store,
 		title: "Loja",
 		description: "Do balcão à rua, peça um retorno e acompanhe a conversa.",
 		action: "Abrir painel da loja",
 	},
 	entregador: {
-		image: courier,
 		title: "Entregador",
 		description: "A loja chamou. Veja o contexto e faça a conversa acontecer.",
 		action: "Abrir app do entregador",
 	},
 	admin: {
-		image: operation,
 		title: "Operação",
 		description:
 			"Acompanhe cada chamado, do primeiro contato à conversa confirmada.",
@@ -53,14 +48,7 @@ function AppCards() {
 							className="app-card-art mb-6 grid aspect-square max-h-62.5 place-items-center max-lg:mx-auto max-lg:w-full max-lg:max-w-67.5"
 							aria-hidden="true"
 						>
-							<img
-								className="h-full min-h-0 w-full object-contain"
-								src={item.image}
-								width="1254"
-								height="1254"
-								alt=""
-								decoding="async"
-							/>
+							<AppIllustration app={app.key} />
 						</div>
 						<div className="app-card-copy mb-7">
 							{/* Local override for the existing unlayered brand heading weight. */}

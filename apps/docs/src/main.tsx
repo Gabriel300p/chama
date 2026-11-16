@@ -64,6 +64,10 @@ const FeedbackPage = lazyRouteComponent(
 	() => import("./FeedbackPage"),
 	"FeedbackPage",
 );
+const BrandMotion = lazyRouteComponent(
+	() => import("./BrandMotion"),
+	"BrandMotion",
+);
 const BrandPage = lazyRouteComponent(() => import("./BrandPage"), "BrandPage");
 const LibraryPage = lazyRouteComponent(
 	() => import("./LibraryPage"),
@@ -92,6 +96,7 @@ const rootRoute = createRootRoute({
 	notFoundComponent: NotFound,
 });
 const Pages = [
+	{ path: "/brand/movimento", component: BrandMotion },
 	{ path: "/apresentacao", component: Presentation },
 	...PresentationSteps.map(({ slug }) => ({
 		path: `/apresentacao/${slug}`,

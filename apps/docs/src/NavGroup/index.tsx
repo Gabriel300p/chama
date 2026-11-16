@@ -35,6 +35,7 @@ function NavGroup({
 						className="transition-colors duration-160 ease-action motion-reduce:transition-none"
 						key={item.path}
 						to={item.path}
+						activeOptions={{ exact: true }}
 						aria-current={path === item.path ? "page" : undefined}
 						onClick={onNavigate}
 					>

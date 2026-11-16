@@ -1,0 +1,85 @@
+{
+  "origin": "http://127.0.0.1:4798",
+  "mode": "dark",
+  "observedAt": "2026-11-16T18:21:26.014Z",
+  "checks": [
+    {
+      "name": "320/",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320/brand/movimento",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390/",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390/brand/movimento",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "768/",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "768/brand/movimento",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "1024/",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "1024/brand/movimento",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "1440/",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "1440/brand/movimento",
+      "evidence": {
+        "axeViolations": 0,
+        "theme": "dark"
+      }
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "/tmp/chama-brand-motion-evidence/dark-390-home.png",
+    "/tmp/chama-brand-motion-evidence/dark-390-gallery.png",
+    "/tmp/chama-brand-motion-evidence/dark-1440-home.png",
+    "/tmp/chama-brand-motion-evidence/dark-1440-gallery.png"
+  ],
+  "passed": true
+}

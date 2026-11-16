@@ -23,6 +23,7 @@ const Navigation = [
 	{ group: "Marca", label: "Visão da identidade", path: "/brand" },
 	...[
 		["logotipo", "Logo e proteção"],
+		["movimento", "Movimento da marca"],
 		["cores", "Paleta da marca"],
 		["tipografia", "Tipografia da marca"],
 		["grafismos", "Grafismos"],

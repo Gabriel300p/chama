@@ -1,6 +1,7 @@
-import { Brand, Button } from "@chama/ui";
+import { Button } from "@chama/ui";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { OpeningBrand } from "../BrandMotion/OpeningBrand";
 import { NavGroup } from "../NavGroup";
 import { Groups, Navigation, ReadingOrder } from "../navigation";
 import { PageTransition } from "../PageTransition";
@@ -32,7 +33,7 @@ function Shell() {
 				Pular para conteúdo
 			</a>
 			<header className="docs-topbar">
-				<Brand variant="approved" />
+				<OpeningBrand />
 				<span>Produto, design e engenharia</span>
 				<span className="docs-version">Central do produto</span>
 				<ThemeSwitch />

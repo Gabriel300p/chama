@@ -1,0 +1,36 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "jobs": [
+    {
+      "key": "loja-base",
+      "src": "loja-v2.png",
+      "edit": "Remove ONLY the payment terminal and its shadow from the lower right. Keep ONLY the complete shopping bag, in EXACT original position, scale, angle, canvas margins. Reconstruct the bag's small bottom-right portion previously hidden behind the terminal. Preserve every other visible bag pixel as closely as possible."
+    },
+    {
+      "key": "loja-detail",
+      "src": "loja-v2.png",
+      "edit": "Isolate ONLY the payment terminal from the lower right with its soft contact shadow. Remove the entire shopping bag and its shadow. The terminal must remain in EXACT original lower-right position and original scale within the SAME full square canvas; do NOT center or enlarge it."
+    },
+    {
+      "key": "entregador-base",
+      "src": "entregador-v1.png",
+      "edit": "Remove ONLY the coffee cup and its contact shadow from the lower right. Keep ONLY the complete helmet, in EXACT original position, scale, angle, canvas margins. Reconstruct the helmet's small right-bottom portion previously hidden behind the cup. Preserve every other visible helmet pixel as closely as possible."
+    },
+    {
+      "key": "entregador-detail",
+      "src": "entregador-v1.png",
+      "edit": "Isolate ONLY the complete takeaway coffee cup and lid in the lower right with its soft contact shadow. Remove the entire helmet and its shadow. The cup must remain in EXACT original lower-right position and original scale within the SAME full square canvas; do NOT center or enlarge it."
+    },
+    {
+      "key": "operacao-base",
+      "src": "operacao-v2.png",
+      "edit": "Remove ONLY the detached small sage status card in front of the clipboard at the lower right, including its shadow. Keep the full clipboard including the three attached status rows and bar chart, in EXACT original position, scale, angle. Reconstruct the tiny clipboard bottom-right area hidden by the removed detached card. Preserve other visible clipboard pixels as closely as possible."
+    },
+    {
+      "key": "operacao-detail",
+      "src": "operacao-v2.png",
+      "edit": "Isolate ONLY the detached small sage status card lying at the lower right with its contact shadow. Remove the entire clipboard and everything attached to it. The detached card must remain in EXACT original lower-right position and original scale within the SAME full square canvas; do NOT center or enlarge it."
+    }
+  ]
+}
