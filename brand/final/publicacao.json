@@ -1,8 +1,8 @@
 {
-  "id": "appgdep_6afa5a3040a88191bb32d1d2657ea5d0",
+  "id": "appgdep_6afa65fef6348191b9f9c236533e68c3",
   "project_id": "appgprj_6afa2c862d708191973bc567ae978594",
   "title": "Chama — identidade e kit da marca",
-  "version_id": "appgprj_6afa2c862d708191973bc567ae978594~appgver_b2780e068d588191a5008906213e02e8",
+  "version_id": "appgprj_6afa2c862d708191973bc567ae978594~appgver_c7f5fc9cc20081918bbcda523b115228",
   "type": "publish",
   "status": "succeeded",
   "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
@@ -11,8 +11,11 @@
   "provider_deployment_id": "release---6afa2ce321c88191a1f901aeb41098b7",
   "failure_message": null,
   "env_set_revision": 0,
-  "updated_at": "2026-11-16T01:20:12.049384+00:00",
-  "source_commit": "30b53d3d9e593e5dd2047225b605cabeb7e8b941",
-  "kit_sha256": "d75f98ed5c3fe89d1238c12829e45ec3ad7cbb2e033921e400e5aab1ff31b87b",
+  "updated_at": "2026-11-16T02:10:32.947011+00:00",
+  "release": "2.1.0",
+  "source_commit": "4f2da1976b1dba1e46b45bb493e2615ceefc67b9",
+  "kit_sha256": "ed0089ced23c15022a632e8f4d0a5246aedbb5d4535d2d34761e1e4161ae55f5",
+  "mode": "dark",
+  "photography": "9 new AI-generated images",
   "audience": "existing owner-private policy preserved"
 }

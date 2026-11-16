@@ -30,6 +30,16 @@
   "sceneCount": 8,
   "placeholderCount": 2,
   "screenReplacement": "passed for phone and tablet; originals restored",
+  "mode": {
+    "scheme": "dark",
+    "background": "rgb(18, 18, 18)"
+  },
+  "uiGuide": {
+    "primaryAction": "passed",
+    "contextDisclosure": "passed",
+    "keyboardFocus": "2px",
+    "disabledState": "passed"
+  },
   "links": [
     {
       "path": "/final/icones/favicon.svg",
@@ -48,19 +58,31 @@
       "status": 200
     },
     {
+      "path": "/final/tokens/ui-dark.css",
+      "status": 200
+    },
+    {
+      "path": "/case/components/guide.css",
+      "status": 200
+    },
+    {
       "path": "/case/components/device-mockup.js",
       "status": 200
     },
     {
-      "path": "/final/logos/svg/chama-horizontal-preto.svg",
+      "path": "/case/components/guide.js",
       "status": 200
     },
     {
-      "path": "/case/assets/photos/encontro-bairro.webp",
+      "path": "/final/logos/svg/chama-horizontal-branco.svg",
       "status": 200
     },
     {
-      "path": "/case/assets/photos/bairro-hugo-cornuel.webp",
+      "path": "/case/assets/photos/hero-bairro-v21.webp",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/photos/loja-editorial-v21.webp",
       "status": 200
     },
     {
@@ -76,11 +98,11 @@
       "status": 200
     },
     {
-      "path": "/final/logos/svg/chama-horizontal-colorido.svg",
+      "path": "/final/logos/svg/chama-horizontal-reverso.svg",
       "status": 200
     },
     {
-      "path": "/final/logos/svg/chama-horizontal-branco.svg",
+      "path": "/final/logos/svg/chama-horizontal-preto.svg",
       "status": 200
     },
     {
@@ -92,19 +114,11 @@
       "status": 200
     },
     {
-      "path": "/case/assets/photos/celular-base.webp",
+      "path": "/case/assets/photos/celular-v21.webp",
       "status": 200
     },
     {
-      "path": "/final/logos/svg/chama-horizontal-reverso.svg",
-      "status": 200
-    },
-    {
-      "path": "/case/assets/photos/tablet-base.webp",
-      "status": 200
-    },
-    {
-      "path": "/final/logos/svg/chama-simbolo-teal.svg",
+      "path": "/case/assets/photos/tablet-v21.webp",
       "status": 200
     },
     {
@@ -113,10 +127,6 @@
     },
     {
       "path": "/case/assets/graphics/vitrine.svg",
-      "status": 200
-    },
-    {
-      "path": "/final/logos/svg/chama-simbolo-preto.svg",
       "status": 200
     },
     {
@@ -136,7 +146,19 @@
       "status": 200
     },
     {
+      "path": "/final/tokens/ui-dark.json",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-horizontal-colorido.svg",
+      "status": 200
+    },
+    {
       "path": "/final/tokens/tokens.json",
+      "status": 200
+    },
+    {
+      "path": "/final/style-guide.html",
       "status": 200
     },
     {

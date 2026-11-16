@@ -1,6 +1,7 @@
 {
-  "exportedSiteLinks": 29,
-  "zipSha256": "d75f98ed5c3fe89d1238c12829e45ec3ad7cbb2e033921e400e5aab1ff31b87b",
+  "exportedSiteLinks": 32,
+  "zipSha256": "ed0089ced23c15022a632e8f4d0a5246aedbb5d4535d2d34761e1e4161ae55f5",
   "historicalRoutes": "passed",
-  "downloadedDeviceComponent": "passed"
+  "downloadedDeviceComponent": "passed",
+  "standaloneGuide": "passed"
 }

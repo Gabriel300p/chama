@@ -1,4 +1,4 @@
-"""Verify the approved geometry and current exports, then package kit 2.0."""
+"""Verify the approved geometry and current exports, then package kit 2.1."""
 import hashlib
 import json
 import xml.etree.ElementTree as ET
@@ -12,7 +12,7 @@ from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parents[1]
 CASE=ROOT.parent/'case'
 NS='{http://www.w3.org/2000/svg}'
-ZIP_NAME='chama-brand-kit-v2.zip'
+ZIP_NAME='chama-brand-kit-v2-1.zip'
 
 def open_to_edge(alpha,point):
     w,h=alpha.size;q=deque([point]);seen=set()
@@ -30,6 +30,9 @@ def main():
     assert all(browser['fonts'].values()) and not browser['errors'] and not exports['errors']
     assert not browser['accessibility']['violations']
     assert browser['sceneCount']==8 and browser['placeholderCount']==2
+    assert browser['mode']['scheme']=='dark' and browser['uiGuide']['disabledState']=='passed'
+    assert len(list((CASE/'assets/photos').glob('*.png')))==9
+    assert not list((CASE/'assets/photos').glob('*.jpg'))
     assert not (ROOT/'guia-marca.pdf').exists()
     for name in ['logo','simbolo']:
         assert (ROOT/'source'/f'{name}-c.svg').read_bytes()==(ROOT.parent/'refino-c/assets'/f'variacao-{name}-colorido.svg').read_bytes()
@@ -65,15 +68,15 @@ def main():
     assert not (ROOT/'aplicacoes/simbolo-anterior.svg').exists()
     for name in ['CREDITOS.md','aplicacoes/mockups-digitais.html','aplicacoes/components/device-mockup.js','aplicacoes/components/devices.css']:
         assert (ROOT/name).is_file()
-    report={'status':'passed','version':'2.0.0','counts':counts,'approved_sources_identical':True,'wordmark_geometry_unchanged':True,'transparent_opening_connected_to_edge':True,'case_scene_count':8,'device_placeholders':2,'new_guide_pdf_created':False,'apps_modified':False,'print_proof_performed':False}
+    report={'status':'passed','version':'2.1.0','counts':counts,'approved_sources_identical':True,'wordmark_geometry_unchanged':True,'transparent_opening_connected_to_edge':True,'case_scene_count':8,'device_placeholders':2,'new_guide_pdf_created':False,'apps_modified':False,'print_proof_performed':False,'mode':'dark','photography':'AI only','ui_guide_verified':True}
     (ROOT/'verification-assets.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     folders=['logos','icones','fonts','tokens','modelos','source','aplicacoes']
     files=sorted(p for name in folders for p in (ROOT/name).rglob('*') if p.is_file())
-    files += [ROOT/name for name in ['README.md','CREDITOS.md','manifest.json','verification-assets.json']]
+    files += [ROOT/name for name in ['README.md','CREDITOS.md','manifest.json','verification-assets.json','style-guide.html','style-guide.css']]
     checksums=''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}\n' for p in files)
     (ROOT/'SHA256SUMS.txt').write_text(checksums);files.append(ROOT/'SHA256SUMS.txt')
     with ZipFile(ROOT/ZIP_NAME,'w',ZIP_DEFLATED) as archive:
-        for p in files:archive.write(p,arcname='chama-brand-kit-v2/'+p.relative_to(ROOT).as_posix())
+        for p in files:archive.write(p,arcname='chama-brand-kit-v2-1/'+p.relative_to(ROOT).as_posix())
     with ZipFile(ROOT/ZIP_NAME) as archive:assert archive.testzip() is None
     digest=hashlib.sha256((ROOT/ZIP_NAME).read_bytes()).hexdigest()
     (ROOT/(ZIP_NAME+'.sha256')).write_text(f'{digest}  {ZIP_NAME}\n')

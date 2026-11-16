@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "counts": {
     "svg": 15,
     "png": 30,
@@ -13,5 +13,8 @@
   "device_placeholders": 2,
   "new_guide_pdf_created": false,
   "apps_modified": false,
-  "print_proof_performed": false
+  "print_proof_performed": false,
+  "mode": "dark",
+  "photography": "AI only",
+  "ui_guide_verified": true
 }

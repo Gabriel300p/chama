@@ -29,7 +29,7 @@ try{
  }
  await page.setViewportSize({width:1440,height:1050});
  await page.screenshot({path:path.join(root,'previews/desktop.png'),fullPage:true});
- for(const [name,selector] of [['opening','.hero'],['brand','#marca'],['applications','.device-pair'],['merch','.application-pair:nth-of-type(4)']]){
+ for(const [name,selector] of [['opening','.hero'],['brand','#marca'],['applications','.device-pair'],['merch','.application-pair'],['dark-guide','#guia-escuro']]){
   const element=page.locator(selector);if(await element.count())await element.first().screenshot({path:path.join(root,`previews/${name}.png`)});
  }
  for(const variant of ['phone','tablet']){
@@ -42,6 +42,17 @@ try{
   assert.equal(await node.locator('[data-app-screen]').count(),0);
  }
  report.screenReplacement='passed for phone and tablet; originals restored';
+ report.mode=await page.evaluate(()=>({scheme:getComputedStyle(document.documentElement).colorScheme,background:getComputedStyle(document.body).backgroundColor}));
+ assert.equal(report.mode.scheme,'dark');assert.equal(report.mode.background,'rgb(18, 18, 18)');
+ const primary=page.locator('[data-demo-primary]');await primary.click();
+ assert.match(await page.locator('[data-demo-feedback]').textContent(),/Exemplo acionado/);
+ const secondary=page.locator('[data-demo-secondary]');await secondary.click();
+ assert.equal(await secondary.getAttribute('aria-expanded'),'true');assert.ok(await page.locator('[data-demo-details]').isVisible());
+ await secondary.click();assert.equal(await secondary.getAttribute('aria-expanded'),'false');
+ await page.keyboard.press('Tab');await primary.focus();assert.equal(await primary.evaluate(el=>getComputedStyle(el).outlineWidth),'2px');
+ assert.ok(await page.locator('.ui-state-strip button:disabled').isDisabled());
+ assert.equal(await page.locator('img[src*="assets/photos/"]').count(),4);
+ report.uiGuide={primaryAction:'passed',contextDisclosure:'passed',keyboardFocus:'2px',disabledState:'passed'};
  const targets=await page.locator('a[href],img[src],link[href],script[src]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.href||n.src).filter(u=>u&&u.startsWith(location.origin)&&!u.includes('#')&&!u.endsWith('.zip'))) ]);
  report.links=[];
  for(const url of targets){const response=await page.request.get(url);assert.equal(response.ok(),true,`${response.status()} ${url}`);report.links.push({path:new URL(url).pathname,status:response.status()});}

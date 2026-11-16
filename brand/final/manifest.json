@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "selected_direction": "C — Assinatura",
   "selection_evidence": "Gabriel aprovou o refinamento C revisão 02: Beleza está bom.",
   "palette": {
@@ -195,5 +195,8 @@
     "intent": "Perceptual (0)",
     "black_monochrome": "0/0/0/100 K",
     "note": "Conversões de referência. A gráfica deve usar seu perfil de saída para produção; os PDFs não são certificados PDF/X."
-  }
+  },
+  "interface_mode": "dark-reference",
+  "photography": "AI only; nine new photographs",
+  "apps_modified": false
 }
