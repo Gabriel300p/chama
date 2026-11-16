@@ -19,7 +19,7 @@ import {
 	backlogRoute,
 	isBacklogPath,
 } from "./content/backlog-routes";
-import { PresentationSteps } from "./content/presentation";
+import { LegacyPresentationRoutes } from "./content/legacy-presentation";
 import { DecisionsPage } from "./DecisionsPage";
 import { FoundationPage } from "./FoundationPage";
 import { NotFound } from "./NotFound";
@@ -31,10 +31,6 @@ import "./theme.css";
 import "@chama/ui/brand-theme.css";
 import "./styles.css";
 import "./editorial.css";
-const Presentation = lazyRouteComponent(
-	() => import("./Presentation"),
-	"Presentation",
-);
 const ProcessPage = lazyRouteComponent(
 	() => import("./ProcessPage"),
 	"ProcessPage",
@@ -100,13 +96,7 @@ const IsolatedDashboard = lazyRouteComponent(
 );
 function DocsRoot() {
 	const path = useLocation({ select: (location) => location.pathname });
-	return path.startsWith("/examples/") ||
-		path === "/apresentacao" ||
-		path.startsWith("/apresentacao/") ? (
-		<Outlet />
-	) : (
-		<Shell />
-	);
+	return path.startsWith("/examples/") ? <Outlet /> : <Shell />;
 }
 const rootRoute = createRootRoute({
 	component: DocsRoot,
@@ -139,11 +129,6 @@ const LegacyBrandRoutes = [
 ];
 const Pages = [
 	{ path: "/brand/movimento", component: BrandMotion },
-	{ path: "/apresentacao", component: Presentation },
-	...PresentationSteps.map(({ slug }) => ({
-		path: `/apresentacao/${slug}`,
-		component: Presentation,
-	})),
 	{ path: "/engineering/process", component: ProcessPage },
 	...[
 		"/brand/identidade",
@@ -210,6 +195,16 @@ const router = createRouter({
 	scrollRestoration: ({ location }) => isBacklogPath(location.pathname),
 	scrollRestorationBehavior: "instant",
 	routeTree: rootRoute.addChildren([
+		...LegacyPresentationRoutes.map(({ path, to }) =>
+			createRoute({
+				getParentRoute: () => rootRoute,
+				path,
+				beforeLoad: ({ location }) => {
+					if (location.pathname !== path) throw notFound();
+					throw redirect({ to, replace: true });
+				},
+			}),
+		),
 		createRoute({
 			getParentRoute: () => rootRoute,
 			path: BACKLOG_PATH,

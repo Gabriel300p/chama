@@ -28,10 +28,11 @@
     "dev:api": "nx run api:dev",
     "test:integration:e2e": "node tools/quality/integration-browser.mjs",
     "test:docs:brand": "node tools/quality/docs-brand.mjs",
-    "test:docs:presentation": "node tools/quality/docs-presentation.mjs",
+    "test:docs:presentation": "node --import tsx tools/quality/docs-presentation.mjs",
+    "test:docs:central": "node --import tsx tools/quality/docs-reading.mjs",
     "build:portfolio": "node tools/portfolio/build.mjs",
     "test:portfolio:e2e": "node tools/quality/portfolio-browser.mjs",
-    "test:docs:home": "node tools/quality/docs-home-apps.mjs",
+    "test:docs:home": "node --import tsx tools/quality/docs-home-apps.mjs",
     "test:docs:brand-final": "node tools/quality/docs-brand-final.mjs"
   },
   "devDependencies": {

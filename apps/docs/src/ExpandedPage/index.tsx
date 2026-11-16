@@ -1,9 +1,12 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArtifactLinks } from "../ArtifactLinks";
+import { ContactJourney } from "../ContactJourney";
 import { ChapterSummaries } from "../content/chapter-summaries";
 import { ExpandedExplanations } from "../content/diagram-explanations";
 import { sheetsFor } from "../content/diagrams";
 import { ExpandedDocuments } from "../content/expanded-documents";
+import { ReadingSummaries } from "../content/reading-summaries";
+import { DemoWalkthrough } from "../DemoWalkthrough";
 import { DiagramExplorer } from "../DiagramExplorer";
 import { DocPage } from "../DocPage";
 import { DocumentContent } from "../DocumentContent";
@@ -22,7 +25,7 @@ function ExpandedPage() {
 			title={document.title}
 			description={document.description}
 			sections={[
-				...(summary
+				...(summary && !ReadingSummaries[path]
 					? [
 							{
 								id: "essencial",
@@ -36,6 +39,20 @@ function ExpandedPage() {
 											))}
 										</ul>
 									</div>
+								),
+							},
+						]
+					: []),
+				...(path === "/product/journey"
+					? [
+							{
+								id: "experimentar",
+								title: "Da Loja ao retorno confirmado",
+								content: (
+									<>
+										<ContactJourney />
+										<DemoWalkthrough />
+									</>
 								),
 							},
 						]

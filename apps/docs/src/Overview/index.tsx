@@ -1,240 +1,251 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
 import { AppCards } from "../AppCards";
-import { brandLandingUrl } from "../content/presentation";
-import { actionTransition } from "../motion";
+import { ContactJourney } from "../ContactJourney";
+import { brandLandingUrl } from "../content/product-apps";
+import { ProductChoices } from "../ProductChoices";
 
 function Overview() {
-	const reduced = useReducedMotion();
 	return (
-		<div className="case-home mx-auto max-w-280">
-			<header className="case-hero pt-4 pb-14 max-compact:pt-2 max-compact:pb-9">
-				<div className="case-hero-top mb-10 grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] items-center gap-x-12 gap-y-7 max-reading:grid-cols-1 max-reading:gap-6 max-compact:mb-7">
+		<div
+			data-central-home
+			className="mx-auto w-full max-w-[1100px] text-foreground"
+		>
+			<header className="pb-10 pt-4 sm:pb-14">
+				<div className="mb-9 grid items-center gap-7 xl:grid-cols-2 xl:gap-12">
 					<div>
-						<p className="mb-5 text-[11px] leading-[1.7] font-semibold text-brand-link">
-							Chama / Engenharia de Produto / Case WeFit
+						<p className="text-xs font-semibold text-brand-link">
+							Chama / Central do Produto
 						</p>
-						{/* Legacy brand heading rules are unlayered; keep typography overrides local until their migration. */}
-						<h1 className="font-display text-case-title! font-medium! whitespace-nowrap [font-optical-sizing:none] [font-variation-settings:'opsz'_24] max-compact:text-case-title-mobile!">
-							O bairro chama.
+						<h1 className="mt-5 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
+							Precisou? Chama.
 						</h1>
-						<p className="case-hero-tagline mt-5 font-display text-case-tagline font-brand-lead">
-							A conversa começa.
+						<p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+							Um pedido de retorno conecta a Loja, o Entregador e quem acompanha
+							a operação.
 						</p>
 					</div>
-					<div className="case-hero-intro min-w-0">
-						<p className="max-w-[44ch] text-[15px] leading-[1.7] text-muted-foreground">
-							Da ocorrência na loja ao retorno do entregador: três experiências
-							conectadas para solicitar, responder e acompanhar.
+					<div>
+						<p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+							Entenda o problema, conheça as escolhas e explore os três apps.
+							Para ir além, cada assunto reúne seus fluxos, decisões e
+							evidências.
 						</p>
-						<div className="case-hero-actions mt-6 flex flex-wrap items-center justify-end gap-x-7 gap-y-4 max-reading:justify-start">
-							<motion.a
-								className="case-hero-brand-link group/action inline-flex min-h-12 items-center justify-between gap-5 rounded-lg border border-current bg-transparent px-5 py-3.5 text-sm leading-snug font-semibold text-brand-link transition-colors duration-160 ease-action hover:bg-muted motion-reduce:transition-none max-compact:gap-3 max-compact:px-3 max-compact:text-xs"
+						<div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+							<Link
+								to="/product/overview"
+								className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-link underline underline-offset-4"
+							>
+								Entender o produto →
+							</Link>
+							<a
+								aria-label="Ver landing da marca (abre em nova aba)"
 								href={brandLandingUrl()}
 								target="_blank"
 								rel="noreferrer"
-								aria-label="Ver landing da marca (abre em nova aba)"
-								whileHover={reduced ? undefined : { y: -1 }}
-								whileTap={reduced ? undefined : { scale: 0.99 }}
-								transition={actionTransition}
+								className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-brand-link transition-colors hover:bg-secondary motion-reduce:transition-none"
 							>
-								Ver landing da marca{" "}
-								<span
-									className="inline-block transition-transform duration-160 ease-action motion-safe:group-hover/action:translate-x-0.5 motion-safe:group-focus-visible/action:translate-x-0.5 motion-reduce:transition-none motion-safe:group-hover/action:-translate-y-0.5 motion-safe:group-focus-visible/action:-translate-y-0.5"
-									aria-hidden="true"
-								>
-									↗
-								</span>
-							</motion.a>
-							<Link
-								className="group/action inline-block py-3 text-sm leading-[1.7] text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none max-compact:text-xs"
-								to="/product/overview"
-							>
-								Explorar documentação{" "}
-								<span
-									className="inline-block transition-transform duration-160 ease-action motion-safe:group-hover/action:translate-x-0.5 motion-safe:group-focus-visible/action:translate-x-0.5 motion-reduce:transition-none"
-									aria-hidden="true"
-								>
-									→
-								</span>
-							</Link>
+								Ver landing da marca ↗
+								<span className="sr-only"> (nova aba)</span>
+							</a>
 						</div>
 					</div>
 				</div>
 				<AppCards />
-				<div className="case-meta mt-6 flex flex-wrap justify-between gap-3 text-xs leading-[1.7] text-muted-foreground">
-					<span>Produto fictício para o desafio da WeFit · Gabriel</span>
-					<span>Ilustrações 3D · Loja, Entregador e Operação</span>
-				</div>
+				<p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+					Produto fictício para o desafio da WeFit · Gabriel · Ilustrações de
+					Loja, Entregador e Operação.
+				</p>
 			</header>
 			<section
-				className="case-home-section border-t border-border py-12 max-compact:py-8"
-				aria-labelledby="case-cycle-title"
+				aria-labelledby="problema-title"
+				className="border-t border-border py-10 sm:py-12"
 			>
-				<p className="mb-4 max-w-[68ch] text-[10px] leading-[1.7] font-semibold tracking-wider text-muted-foreground uppercase">
-					01 / O serviço
+				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+					01 / O problema
 				</p>
-				<h2
-					className="mb-5 max-w-[25ch] font-display text-case-section font-brand-heading [font-optical-sizing:none] [font-variation-settings:'opsz'_24]"
-					id="case-cycle-title"
-				>
-					Quem precisa de retorno encontra um caminho.
-				</h2>
-				<p className="mb-6 max-w-[68ch] leading-[1.8] text-muted-foreground">
-					A loja reúne referência, mensagem e telefone. O entregador recebe o
-					contexto e confirma quando a conversa acontece. A operação acompanha o
-					mesmo registro, desde o início.
-				</p>
-				<div className="case-cycle">
-					<span>
-						<b>01</b> Loja solicita
-					</span>
-					<span>
-						<b>02</b> Entregador retorna
-					</span>
-					<span>
-						<b>03</b> Confirma conversa
-					</span>
-					<span>
-						<b>04</b> Operação acompanha
-					</span>
-				</div>
-				<Link
-					className="inline-block py-3 text-sm leading-[1.7] text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
-					to="/product/journey"
-				>
-					Percorrer a jornada e as responsabilidades →
-				</Link>
-			</section>
-			<section
-				className="case-home-section border-t border-border py-12 max-compact:py-8"
-				aria-labelledby="case-explore-title"
-			>
-				<p className="mb-4 max-w-[68ch] text-[10px] leading-[1.7] font-semibold tracking-wider text-muted-foreground uppercase">
-					02 / Os caminhos de leitura
-				</p>
-				<h2
-					className="mb-5 max-w-[25ch] font-display text-case-section font-brand-heading [font-optical-sizing:none] [font-variation-settings:'opsz'_24]"
-					id="case-explore-title"
-				>
-					A visão geral primeiro. O detalhe, quando precisar.
-				</h2>
-				<div className="case-explore mt-8 grid grid-cols-3 gap-7 max-reading:gap-5 max-compact:grid-cols-1 max-compact:gap-6">
-					<Link
-						className="flex min-h-50 flex-col items-start border-t-2 border-border py-6 transition-colors duration-160 ease-action hover:border-brand-link motion-reduce:transition-none max-compact:min-h-0"
-						to="/product/decisions"
+				<div className="mt-5 grid gap-6 md:grid-cols-2">
+					<h2
+						id="problema-title"
+						className="max-w-lg font-display text-3xl font-medium leading-tight tracking-tight"
 					>
-						<small className="mb-5 text-xs text-brand-link">Produto</small>
-						<strong className="mb-3 font-display text-[23px] leading-tight font-brand-heading">
-							Escolhas com consequência
-						</strong>
-						<p className="text-sm leading-[1.7] text-muted-foreground">
-							Problema, escopo, decisões e os estados do contato.
-						</p>
-						<span className="mt-6 text-sm text-brand-link">
-							Entender o raciocínio →
-						</span>
-					</Link>
-					<Link
-						className="flex min-h-50 flex-col items-start border-t-2 border-border py-6 transition-colors duration-160 ease-action hover:border-brand-link motion-reduce:transition-none max-compact:min-h-0"
-						to="/brand"
-					>
-						<small className="mb-5 text-xs text-brand-link">Design</small>
-						<strong className="mb-3 font-display text-[23px] leading-tight font-brand-heading">
-							Identidade que vira sistema
-						</strong>
-						<p className="text-sm leading-[1.7] text-muted-foreground">
-							Marca aprovada, fundamentos e 24 componentes e composições reais.
-						</p>
-						<span className="mt-6 text-sm text-brand-link">
-							Explorar marca e interface →
-						</span>
-					</Link>
-					<Link
-						className="flex min-h-50 flex-col items-start border-t-2 border-border py-6 transition-colors duration-160 ease-action hover:border-brand-link motion-reduce:transition-none max-compact:min-h-0"
-						to="/engineering/process"
-					>
-						<small className="mb-5 text-xs text-brand-link">
-							Engenharia e IA
-						</small>
-						<strong className="mb-3 font-display text-[23px] leading-tight font-brand-heading">
-							Da exploração à evidência
-						</strong>
-						<p className="text-sm leading-[1.7] text-muted-foreground">
-							Colaboração, arquitetura e verificações da implementação.
-						</p>
-						<span className="mt-6 text-sm text-brand-link">
-							Conhecer a construção →
-						</span>
-					</Link>
-				</div>
-			</section>
-			<section
-				className="case-home-section border-t border-border py-12 max-compact:py-8"
-				aria-labelledby="case-demo-title"
-			>
-				<p className="mb-4 max-w-[68ch] text-[10px] leading-[1.7] font-semibold tracking-wider text-muted-foreground uppercase">
-					03 / A demonstração
-				</p>
-				<h2
-					className="mb-5 max-w-[25ch] font-display text-case-section font-brand-heading [font-optical-sizing:none] [font-variation-settings:'opsz'_24]"
-					id="case-demo-title"
-				>
-					Veja o fluxo acontecer.
-				</h2>
-				<p className="mb-6 max-w-[68ch] leading-[1.8] text-muted-foreground">
-					Da solicitação ao retorno confirmado, percorra o mesmo contato nas
-					três experiências. Os apps usam dados fictícios compartilhados em
-					memória e exigem acesso ao Tailscale.
-				</p>
-				<Link
-					className="inline-block py-3 text-sm leading-[1.7] text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
-					to="/apresentacao/solucao"
-				>
-					Ver roteiro de demonstração →
-				</Link>
-			</section>
-			<section
-				className="case-home-section border-t border-border py-12 max-compact:py-8"
-				aria-labelledby="case-evidence-title"
-			>
-				<p className="mb-4 max-w-[68ch] text-[10px] leading-[1.7] font-semibold tracking-wider text-muted-foreground uppercase">
-					04 / A entrega
-				</p>
-				<h2
-					className="mb-5 max-w-[25ch] font-display text-case-section font-brand-heading [font-optical-sizing:none] [font-variation-settings:'opsz'_24]"
-					id="case-evidence-title"
-				>
-					O que sabemos. O que falta aprender.
-				</h2>
-				<div className="case-scope grid grid-cols-2 gap-10 max-compact:grid-cols-1 max-compact:gap-6">
+						Quem precisa conversar não deveria perder o contexto.
+					</h2>
 					<div>
-						<h3 className="mb-4 text-[15px]">Implementação verificada</h3>
-						<p className="text-[15px] leading-[1.8] text-muted-foreground">
-							Criação, confirmação e acompanhamento foram verificados entre os
-							três apps por HTTPS. A Central reúne fluxos, regras, componentes e
-							evidências versionadas.
+						<p className="text-base leading-relaxed text-muted-foreground">
+							No cenário do desafio, a Loja procura o telefone pessoal do
+							Entregador para tratar uma ocorrência. O assunto fica disperso, e
+							a Operação perde uma visão comum de quem espera retorno.
+						</p>
+						<p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+							O Chama reúne o pedido em um registro: quem chamou, sobre o que
+							precisa conversar e por qual número pode receber o retorno.
 						</p>
 						<Link
-							className="mt-3 inline-block py-3 text-sm leading-[1.7] text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
-							to="/product/delivery"
+							to="/product/overview"
+							hash="problema"
+							className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-brand-link underline underline-offset-4"
 						>
-							Conferir entrega e limites →
+							Explorar contexto, públicos e proposta →
+						</Link>
+					</div>
+				</div>
+			</section>
+			<section
+				aria-labelledby="funcionamento-title"
+				className="border-t border-border py-10 sm:py-12"
+			>
+				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+					02 / O funcionamento
+				</p>
+				<h2
+					id="funcionamento-title"
+					className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+				>
+					Um contato. Três perspectivas.
+				</h2>
+				<p className="mb-7 mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+					A Loja solicita, o Entregador retorna e a Operação acompanha desde a
+					criação. Confirmar a conversa é diferente de resolver a entrega.
+				</p>
+				<ContactJourney />
+				<Link
+					to="/product/journey"
+					className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-brand-link underline underline-offset-4"
+				>
+					Ver a jornada e como experimentar →
+				</Link>
+			</section>
+			<section
+				aria-labelledby="decisoes-title"
+				className="border-t border-border py-10 sm:py-12"
+			>
+				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+					03 / As escolhas
+				</p>
+				<h2
+					id="decisoes-title"
+					className="mb-7 mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+				>
+					Menos procura. Mais contexto.
+				</h2>
+				<ProductChoices />
+				<Link
+					to="/product/decisions"
+					className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-brand-link underline underline-offset-4"
+				>
+					Conhecer os motivos e as consequências →
+				</Link>
+			</section>
+			<section
+				aria-labelledby="construcao-title"
+				className="border-t border-border py-10 sm:py-12"
+			>
+				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+					04 / A construção
+				</p>
+				<h2
+					id="construcao-title"
+					className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+				>
+					Da intenção à experiência.
+				</h2>
+				<div className="mt-7 grid gap-7 md:grid-cols-2">
+					<div>
+						<h3 className="font-display text-xl font-medium">
+							Uma identidade que vira sistema.
+						</h3>
+						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+							Marca, fundamentos e componentes conectam a expressão do Chama às
+							tarefas de cada interface.
+						</p>
+						<p className="mt-3 flex flex-wrap gap-x-5">
+							<Link
+								to="/brand"
+								className="inline-flex min-h-11 items-center text-sm text-brand-link underline underline-offset-4"
+							>
+								Guia da marca →
+							</Link>
+							<Link
+								to="/components"
+								className="inline-flex min-h-11 items-center text-sm text-brand-link underline underline-offset-4"
+							>
+								Componentes →
+							</Link>
+						</p>
+					</div>
+					<div>
+						<h3 className="font-display text-xl font-medium">
+							IA na execução. Critério nas escolhas.
+						</h3>
+						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+							Alternativas, revisão humana e verificações aparecem nos exemplos
+							do processo. A arquitetura explica como as três experiências se
+							conectam.
+						</p>
+						<p className="mt-3 flex flex-wrap gap-x-5">
+							<Link
+								to="/engineering/process"
+								className="inline-flex min-h-11 items-center text-sm text-brand-link underline underline-offset-4"
+							>
+								Construção com IA →
+							</Link>
+							<Link
+								to="/engineering/architecture"
+								className="inline-flex min-h-11 items-center text-sm text-brand-link underline underline-offset-4"
+							>
+								Arquitetura →
+							</Link>
+						</p>
+					</div>
+				</div>
+			</section>
+			<section
+				aria-labelledby="entrega-title"
+				className="border-t border-border py-10 sm:py-12"
+			>
+				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+					05 / A entrega
+				</p>
+				<h2
+					id="entrega-title"
+					className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+				>
+					Explore o que existe. Entenda o que vem depois.
+				</h2>
+				<div className="mt-6 grid gap-7 md:grid-cols-2">
+					<div>
+						<p className="text-base leading-relaxed text-muted-foreground">
+							Os apps permitem percorrer o pedido de retorno entre as três
+							experiências. A página de entrega reúne o funcionamento disponível
+							e as evidências técnicas.
+						</p>
+						<Link
+							to="/product/delivery"
+							className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-brand-link underline underline-offset-4"
+						>
+							Conferir entrega e evidências →
 						</Link>
 					</div>
 					<div>
-						<h3 className="mb-4 text-[15px]">Avaliação ainda necessária</h3>
-						<p className="text-[15px] leading-[1.8] text-muted-foreground">
-							O cenário e os dados são fictícios. Não há pesquisa com usuários
-							ou impacto medido. Compreensão, uso em contexto e evolução
-							operacional são próximos passos.
+						<p className="text-sm leading-relaxed text-muted-foreground">
+							O cenário é fictício. Compreensão em uso real e impacto
+							operacional ainda precisam ser avaliados. As possibilidades de
+							evolução têm contexto e páginas próprias no backlog.
 						</p>
-						<Link
-							className="mt-3 inline-block py-3 text-sm leading-[1.7] text-brand-link underline underline-offset-4 transition-colors duration-160 ease-action hover:text-foreground motion-reduce:transition-none"
-							to="/product/traceability"
-						>
-							Consultar critérios de avaliação →
-						</Link>
+						<p className="mt-3 flex flex-wrap gap-x-5">
+							<Link
+								to="/product/traceability"
+								className="inline-flex min-h-11 items-center text-sm text-brand-link underline underline-offset-4"
+							>
+								Critérios de avaliação →
+							</Link>
+							<Link
+								to="/product/backlog"
+								className="inline-flex min-h-11 items-center text-sm text-brand-link underline underline-offset-4"
+							>
+								Explorar evoluções →
+							</Link>
+						</p>
 					</div>
 				</div>
 			</section>

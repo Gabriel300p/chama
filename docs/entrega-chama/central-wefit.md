@@ -40,3 +40,8 @@ Os runners do projeto mantêm `chromiumSandbox: true`. Nesta máquina, o launche
 Resultados, capturas e comprovação do destino: [evidências desta revisão](../evidence/chama-central-wefit/README.md).
 
 A checagem de animação do F01 passou a coletar frames dentro do navegador com requestAnimationFrame. A inspeção confirmou a transição nos dois sentidos; uma medição isolada após 150 ms podia observar o estado final por latência da automação. A correção muda a medição, preservando a animação e os diagramas.
+
+
+## Direção posterior: Central como experiência única
+
+A escolha de uma apresentação separada foi substituída por Gabriel em 16/11/2026. A Central passa a oferecer síntese e aprofundamento nas próprias páginas; os endereços `/apresentacao` redirecionam aos capítulos correspondentes. Este documento preserva o contexto histórico. A decisão vigente e a revisão final pendente estão em [Consolidação da Central](central-consolidacao.md).

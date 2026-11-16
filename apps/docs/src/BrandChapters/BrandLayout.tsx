@@ -15,7 +15,7 @@ export function BrandLayout({
 	children: ReactNode;
 }) {
 	return (
-		<article className="mx-auto max-w-280 pb-10">
+		<article className="mx-auto w-full max-w-[1100px] pb-10">
 			<header className="pt-4 pb-10 sm:pb-12">
 				<div className="flex flex-wrap items-center justify-between gap-4 text-xs">
 					<span className="font-semibold text-brand-link">

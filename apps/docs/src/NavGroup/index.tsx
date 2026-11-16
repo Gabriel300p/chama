@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { brandLandingUrl } from "../content/presentation";
+import { brandLandingUrl } from "../content/product-apps";
 import { Navigation } from "../navigation";
+import { NavSection } from "./NavSection";
 
 function NavGroup({
 	group,
@@ -30,19 +31,38 @@ function NavGroup({
 				<span aria-hidden="true">{open ? "−" : "+"}</span>
 			</button>
 			<div id={`nav-${group}`} hidden={!open}>
-				{Navigation.filter((item) => item.group === group).map((item) => (
-					<Link
-						className="transition-colors duration-160 ease-action motion-reduce:transition-none"
-						key={item.path}
-						to={item.path}
-						activeOptions={{ exact: true }}
-						aria-current={path === item.path ? "page" : undefined}
-						onClick={onNavigate}
-					>
-						{item.label}
-					</Link>
+				{Navigation.filter((item) => item.group === group && !item.section).map(
+					(item) => (
+						<Link
+							className="transition-colors duration-160 ease-action motion-reduce:transition-none"
+							key={item.path}
+							to={item.path}
+							activeOptions={{ exact: true }}
+							aria-current={path === item.path ? "page" : undefined}
+							onClick={onNavigate}
+						>
+							{item.label}
+						</Link>
+					),
+				)}
+				{[
+					...new Set(
+						Navigation.filter((item) => item.group === group).flatMap((item) =>
+							item.section ? [item.section] : [],
+						),
+					),
+				].map((section) => (
+					<NavSection
+						key={`${section}-${path}`}
+						label={section}
+						items={Navigation.filter(
+							(item) => item.group === group && item.section === section,
+						)}
+						path={path}
+						onNavigate={onNavigate}
+					/>
 				))}
-				{group === "Marca" && (
+				{group === "Design" && (
 					<a
 						className="docs-nav-brand transition-colors duration-160 ease-action motion-reduce:transition-none"
 						href={brandLandingUrl()}

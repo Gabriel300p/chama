@@ -11,7 +11,7 @@ import { DocPage } from "../DocPage";
 function DeliveryPage() {
 	return (
 		<DocPage
-			category="Produto / Entrega"
+			category="Entrega"
 			title="O que está construído hoje"
 			description="Três apps conectados a um serviço em memória, uma identidade aprovada e uma Central com componentes reais. O recorte é demonstrativo, com limites explícitos."
 			sections={[
@@ -180,8 +180,7 @@ function DeliveryPage() {
 							<p>
 								<Link to="/product/backlog">Consultar backlog e evoluções</Link>
 								{" · "}
-								<Link to="/apresentacao">Percorrer a apresentação do case</Link>{" "}
-								· <Link to="/product/traceability">Consultar critérios</Link>
+								<Link to="/product/traceability">Consultar critérios</Link>
 							</p>
 						</>
 					),
