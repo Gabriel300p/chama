@@ -1,5 +1,6 @@
 import logo from "@chama/assets/logos/chama-horizontal-reverso.svg";
 import symbol from "@chama/assets/logos/chama-simbolo-colorido.svg";
+import { appPathname } from "@chama/config/navigation";
 import { useContactRuntime } from "@chama/data";
 import { ServiceNotice } from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
@@ -13,7 +14,9 @@ import { sidebar } from "./styles";
 function AdminLayout() {
 	const { service, connection } = useContactRuntime();
 	const [collapsed, setCollapsed] = useState(false);
-	const path = useRouterState({ select: (state) => state.location.pathname });
+	const path = useRouterState({
+		select: (state) => appPathname(state.location.pathname),
+	});
 	if (path === "/__demo") return <Outlet />;
 	return (
 		<>
@@ -103,6 +106,7 @@ function AdminLayout() {
 							<ServiceNotice
 								status={connection}
 								isolated={!service.subscribe}
+								onRestart={() => void service.renewSession?.().catch(() => {})}
 							/>
 							<Outlet />
 							<footer className="mt-8 flex flex-wrap justify-between gap-3 py-4 text-xs text-muted-foreground">

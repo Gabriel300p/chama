@@ -94,3 +94,7 @@ A validação desta consolidação, revisão publicada, readback da PR/previews 
 [Evidências e checks](../evidence/admin-consolidation/verification.json), [consulta na sessão compartilhada](../evidence/admin-consolidation/contacts-desktop.png), [filtro pesquisável](../evidence/admin-consolidation/filter-popover.png), [cards no celular](../evidence/admin-consolidation/contacts-mobile.png) e [preferências](../evidence/admin-consolidation/table-preferences.png).
 
 A publicação desta consolidação tem como destino `feat/chama-v1` e a [PR #1 em rascunho](https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/pull/1); `main` permanece para revisão. Contatos continuam em memória da API; pausas/atenção são locais ao Admin e preferências visuais ficam no navegador. O aviso de chunk inicial acima de 500 kB permanece. Não há serviço pago novo, autenticação, envio externo ou persistência operacional durável.
+
+## Integração posterior no portfólio público — 16/11/2026
+
+O relato acima preserva o recorte e o preview da frente do Admin. Na integração posterior, o acesso normal passou ao HttpContactService compartilhado. Disponibilidade e tempo de atenção ficam na sala em memória do visitante, persistem ao recarregar e atualizam por SSE. Pausa é revalidada na criação de contatos da Loja; retomada permite usar o rascunho preservado. Cenários explícitos continuam locais e isolados. A interface foi importada por cópia somente leitura, sem alterar o checkout de origem. [Entrega integrada, critérios e evidências](portfolio-publico.md).

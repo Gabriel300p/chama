@@ -9,5 +9,5 @@ export default defineConfig(({ command, isPreview }) => ({
  publicDir: command === 'serve' && isPreview ? false : prepareBrandAssets(),
  server: { host: '0.0.0.0', port: Ports.docs, strictPort: true },
  preview: { host: '0.0.0.0', port: Ports.docs+100, strictPort: true },
- build: { outDir: 'dist' }
+ build: { outDir: process.env.CHAMA_OUTPUT_DIR ?? 'dist', emptyOutDir: !process.env.CHAMA_OUTPUT_DIR }
 }));

@@ -1,9 +1,10 @@
-import { useAdminOperationSettings } from "@chama/data";
+import { useAdminOperationSettings, useContactRuntime } from "@chama/data";
 import { Button } from "@chama/ui/primitives";
 import { InfoIcon } from "@phosphor-icons/react";
 import { SettingsWorkspace } from "./SettingsWorkspace";
 
 function SettingsPage() {
+	const { service } = useContactRuntime();
 	const query = useAdminOperationSettings();
 	return (
 		<>
@@ -18,9 +19,9 @@ function SettingsPage() {
 			<div className="mb-7 flex items-start gap-3 rounded-xl bg-[var(--chama-ui-support-background)]/25 p-4 text-sm">
 				<InfoIcon className="mt-0.5 size-5 shrink-0 text-[var(--chama-ui-info)]" />
 				<p className="text-muted-foreground">
-					A disponibilidade é simulada neste Admin e ainda não altera o app da
-					loja. Pausas e tempo de atenção reiniciam ao recarregar; preferências
-					da tabela ficam salvas neste navegador.
+					{service.subscribe
+						? "A pausa bloqueia novos envios da loja na sua demonstração. Disponibilidade e tempo de atenção permanecem enquanto a sessão estiver ativa; preferências da tabela ficam salvas neste navegador."
+						: "A disponibilidade é simulada neste Admin e ainda não altera o app da loja. Pausas e tempo de atenção reiniciam ao recarregar; preferências da tabela ficam salvas neste navegador."}
 				</p>
 			</div>
 			{query.isPending && (

@@ -1,0 +1,62 @@
+{
+  "observedAt": "2026-11-16T06:05:46.463Z",
+  "origin": "https://chama-portfolio-rqeukf3ee-gabriel300ps-projects.vercel.app",
+  "build": {
+    "revision": "1369a1419c0639a433b82b06b318a6e176fd5c4e",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T05:51:54.037Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin"
+    ]
+  },
+  "results": [
+    {
+      "name": "Duas pessoas, seis abas e sessões independentes",
+      "passed": true
+    },
+    {
+      "name": "Criar e confirmar reflete nos três apps sem afetar outro visitante",
+      "passed": true,
+      "createMs": 2899,
+      "confirmMs": 3644
+    },
+    {
+      "name": "Perfis, telefones distintos, registro completo e filtro por status (CA01–CA08)",
+      "passed": true
+    },
+    {
+      "name": "Configurações compartilhadas: pausa, motivo, retomada, atenção e isolamento (CA09)",
+      "passed": true
+    },
+    {
+      "name": "Perda de resposta permite retry sem duplicar",
+      "passed": true
+    },
+    {
+      "name": "Desconexão preserva formulário e recupera o estado sem enviar automaticamente",
+      "passed": true
+    },
+    {
+      "name": "Rotas profundas, links e rascunho preservado",
+      "passed": true
+    },
+    {
+      "name": "Expiração preserva formulário e permite retomar sem envio automático",
+      "passed": true
+    },
+    {
+      "name": "Central e apresentação independem da sessão e abrem os apps públicos",
+      "passed": true
+    },
+    {
+      "name": "SSE público permanece funcional durante três minutos",
+      "passed": true,
+      "durationMinutes": 3
+    }
+  ],
+  "errors": [],
+  "insecure": []
+}

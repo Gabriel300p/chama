@@ -25,6 +25,7 @@ const demoRoute = createRoute({
 	component: DemoControls,
 });
 const router = createRouter({
+	basepath: import.meta.env.BASE_URL,
 	routeTree: rootRoute.addChildren([indexRoute, demoRoute]),
 });
 const container = document.getElementById("root");

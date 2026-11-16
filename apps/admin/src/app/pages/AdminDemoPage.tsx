@@ -18,7 +18,7 @@ function AdminDemoPage() {
 	return (
 		<main className="mx-auto max-w-3xl space-y-7 px-5 py-10">
 			<a
-				href="/"
+				href={import.meta.env.BASE_URL}
 				className="inline-flex min-h-12 items-center text-sm underline underline-offset-4"
 			>
 				← Voltar ao Admin
@@ -40,7 +40,7 @@ function AdminDemoPage() {
 						<li key={value}>
 							<a
 								className="inline-flex min-h-12 items-center text-sm underline underline-offset-4"
-								href={`/?scenario=${value}`}
+								href={`${import.meta.env.BASE_URL}?scenario=${value}`}
 							>
 								{label}
 							</a>
@@ -51,15 +51,15 @@ function AdminDemoPage() {
 			<section className="rounded-2xl bg-card p-6">
 				<h2 className="font-display text-lg font-[550]">Operação</h2>
 				<p className="mt-2 text-sm text-muted-foreground">
-					Pausas e tempo de atenção funcionam no Admin. Esta demonstração ainda
-					não altera o app da loja.
+					Os cenários abaixo são locais e isolados. O acesso normal usa as
+					configurações compartilhadas pela API.
 				</p>
 				<ul className="mt-4 space-y-2">
 					{settingsScenarios.map(([value, label]) => (
 						<li key={value}>
 							<a
 								className="inline-flex min-h-12 items-center text-sm underline underline-offset-4"
-								href={`/configuracoes?settingsScenario=${value}`}
+								href={`${import.meta.env.BASE_URL}configuracoes?settingsScenario=${value}`}
 							>
 								{label}
 							</a>

@@ -2,7 +2,7 @@
 
 Base: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), [requisitos](requisitos.md), [fluxos](fluxos.md) e [regras.md](./rules.md).
 
-**Execução da primeira versão:** cenários CA01–CA11 verificados em 12/11/2026, conforme [relatório de validação](../validacao-v1.md). Os itens abaixo preservam a especificação dos cenários; decisões concretas estão na seção 5 de regras.md.
+**Histórico:** a execução de 12/11/2026 em [validacao-v1.md](../validacao-v1.md) corresponde ao primeiro protótipo e não comprova as revisões posteriores. A publicação atual tem sua própria [auditoria do portfólio](../entrega-chama/portfolio-publico.md). As decisões mais recentes de regras.md prevalecem sobre escolhas históricas.
 
 Classificações: **obrigatório** vem do briefing; **dependente de decisão** exige resolver a pendência indicada antes de fechar o resultado. Para registrar execução, incluir data, resultado, evidência e eventual pendência.
 
@@ -79,7 +79,7 @@ Classificações: **obrigatório** vem do briefing; **dependente de decisão** e
 **Obrigatório quanto à existência — RF08. Dependente de L02 quanto ao comportamento concreto.**
 
 - Dadas as configurações documentadas em L02, quando o Admin altera um parâmetro permitido, então recebe feedback e observa o efeito especificado durante a sessão.
-- Para encerrar esse cenário, registrar os campos escolhidos e acrescentar ao critério um exemplo concreto de alteração e efeito. A área não pode ser aceita apenas por existir visualmente. Na v1, alterar loja/entregador afeta o próximo contato sem reescrever o anterior; pausar impede envio e retomar o permite (L02).
+- Para encerrar esse cenário, registrar os campos escolhidos e acrescentar ao critério um exemplo concreto de alteração e efeito. A área não pode ser aceita apenas por existir visualmente. No portfólio, pausar uma loja com motivo impede novos envios; retomar os permite, sem apagar contatos nem rascunhos. O tempo de atenção muda o destaque de pendências no Admin, sem confirmar atendimento. Essas escolhas substituem os campos da primeira v1 conforme a revisão mais recente de L02.
 
 ### CA10 — Ausência de solicitações no Entregador
 

@@ -1,3 +1,4 @@
+import { appPathname } from "@chama/config/navigation";
 import type { AdminOperationSettings } from "@chama/domain";
 import { useBlocker, useNavigate, useSearch } from "@tanstack/react-router";
 import { Tabs } from "radix-ui";
@@ -14,7 +15,7 @@ function SettingsWorkspace({ settings }: { settings: AdminOperationSettings }) {
 	const section = search.section === "table" ? "table" : "operation";
 	const blocker = useBlocker({
 		shouldBlockFn: ({ next }) =>
-			next.pathname !== "/configuracoes" && forms.dirty,
+			appPathname(next.pathname) !== "/configuracoes" && forms.dirty,
 		enableBeforeUnload: () => forms.dirty,
 		withResolver: true,
 	});

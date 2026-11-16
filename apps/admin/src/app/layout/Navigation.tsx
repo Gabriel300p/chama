@@ -1,3 +1,4 @@
+import { appPathname } from "@chama/config/navigation";
 import {
 	ChatsCircleIcon,
 	ClockCounterClockwiseIcon,
@@ -20,7 +21,9 @@ function Navigation({
 	collapsed?: boolean;
 	close?: () => void;
 }) {
-	const path = useRouterState({ select: (state) => state.location.pathname });
+	const path = useRouterState({
+		select: (state) => appPathname(state.location.pathname),
+	});
 	const search = useSearch({ strict: false });
 	return (
 		<nav aria-label="Navegação da operação" className="space-y-2">

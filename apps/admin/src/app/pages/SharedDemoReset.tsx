@@ -25,8 +25,10 @@ function SharedDemoReset() {
 				Reiniciar demonstração
 			</h2>
 			<p className="mt-2 text-sm text-muted-foreground">
-				Afeta os três apps e todas as pessoas conectadas. Os registros atuais
-				serão substituídos.
+				{import.meta.env.VITE_PUBLIC_DEMO === "true"
+					? "Afeta somente as abas da sua demonstração."
+					: "Afeta os três apps conectados ao preview privado."}{" "}
+				Os registros atuais serão substituídos.
 			</p>
 			<div className="mt-4 flex flex-wrap gap-3">
 				{(["empty", "examples"] as const).map((value) => (

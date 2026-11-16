@@ -3,13 +3,17 @@ import { createContactServer } from "./server";
 const port = Number(process.env.CHAMA_API_PORT ?? 4330);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
 	throw new Error("CHAMA_API_PORT inválida");
-const app = createContactServer(
-	process.env.CHAMA_ALLOWED_ORIGINS
+const publicMode = process.env.CHAMA_PUBLIC_DEMO === "true";
+const app = createContactServer({
+	publicMode,
+	...(process.env.CHAMA_ALLOWED_ORIGINS
 		? { allowedOrigins: process.env.CHAMA_ALLOWED_ORIGINS.split(",") }
-		: {},
-);
+		: {}),
+});
 app.server.listen(port, "127.0.0.1", () =>
-	console.log(`Chama API: http://127.0.0.1:${port} (uma sessão em memória)`),
+	console.log(
+		`Chama API: http://127.0.0.1:${port} (${publicMode ? "sessões isoladas" : "uma sessão"} em memória)`,
+	),
 );
 for (const signal of ["SIGINT", "SIGTERM"] as const)
 	process.once(signal, () => {

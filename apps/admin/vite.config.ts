@@ -32,6 +32,7 @@ const legacyAdminRedirect: Plugin = {
 	},
 };
 export default defineConfig({
+	base: process.env.CHAMA_BUILD_BASE ?? "/",
 	root: fileURLToPath(new URL(".", import.meta.url)),
 	plugins: [legacyAdminRedirect, react(), tailwind()],
 	server: {
@@ -48,5 +49,8 @@ export default defineConfig({
 		strictPort: true,
 		allowedHosts: ["pure-pandora.tail323ebb.ts.net"],
 	},
-	build: { outDir: "dist" },
+	build: {
+		outDir: process.env.CHAMA_OUTPUT_DIR ?? "dist",
+		emptyOutDir: !process.env.CHAMA_OUTPUT_DIR,
+	},
 });

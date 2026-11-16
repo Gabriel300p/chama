@@ -37,6 +37,7 @@ const demoRoute = createRoute({
 	component: DemoControls,
 });
 const router = createRouter({
+	basepath: import.meta.env.BASE_URL,
 	routeTree: rootRoute.addChildren([
 		layoutRoute.addChildren([indexRoute, historyRoute]),
 		demoRoute,

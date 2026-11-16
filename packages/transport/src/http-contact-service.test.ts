@@ -96,3 +96,42 @@ describe("Assinatura e falhas do transporte", () => {
 		stop();
 	});
 });
+
+it("detecta expiração por HTTP após perder o evento SSE e aguarda retomada explícita", async () => {
+	vi.stubGlobal("EventSource", FakeSource);
+	let expired = false;
+	let starts = 0;
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(async (url: string) => {
+			if (url.endsWith("/demo/session")) {
+				starts += 1;
+				return Response.json({ sessionId, revision: 0 });
+			}
+			return expired
+				? Response.json(
+						{ code: "session_expired", message: "Demonstração expirada" },
+						{ status: 410 },
+					)
+				: Response.json({ sessionId, revision: 0, contacts: [] });
+		}),
+	);
+	const service = new HttpContactService("/api", true);
+	const events: unknown[] = [];
+	const stop = service.subscribe((event) => {
+		events.push(event);
+		if (event.type === "changed") void service.list().catch(() => {});
+	});
+	await service.list();
+	expired = true;
+	FakeSource.latest.onerror?.();
+	await vi.waitFor(() =>
+		expect(events).toContainEqual({ type: "connection", status: "expired" }),
+	);
+	expect(FakeSource.latest.closed).toBe(true);
+	await expect(service.list()).rejects.toMatchObject({
+		code: "session_expired",
+	});
+	expect(starts).toBe(1);
+	stop();
+});

@@ -14,7 +14,8 @@
     "radix-ui": "^1.4.3",
     "vaul": "^1.1.2",
     "@chama/transport": "*",
-    "@chama/data": "*"
+    "@chama/data": "*",
+    "@chama/config": "*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",

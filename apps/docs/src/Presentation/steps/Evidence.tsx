@@ -51,6 +51,28 @@ function Evidence() {
 				notificações externas ou autenticação de produção. O serviço em memória
 				é uma demonstração.
 			</p>
+			<h2>Agora, experimente por até 15 minutos.</h2>
+			<ol>
+				<li>
+					Crie um pedido com referência livre na Loja e confira o mesmo registro
+					no Entregador e no Admin.
+				</li>
+				<li>
+					Confirme a conversa pelo Entregador e use o filtro de status no Admin.
+				</li>
+				<li>
+					Pause a loja nas Configurações, tente enviar e retome para usar o
+					rascunho preservado.
+				</li>
+				<li>
+					Abra as decisões e registre o que precisaria alinhar com produto:
+					destinatários, canal real e acesso.
+				</li>
+			</ol>
+			<p>
+				As abas deste navegador compartilham a demonstração. Uma janela anônima
+				permite explorar outra sessão. Os registros são fictícios.
+			</p>
 			<DemoLinks />
 			<Link className="editorial-text-link" to="/product/delivery">
 				Explorar entrega, evidências e limites →

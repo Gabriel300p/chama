@@ -6,10 +6,13 @@ import {
 } from "@tanstack/react-table";
 import { Button } from "../../primitives/Button";
 import { OptimizedTable } from "../Crud/optimized-table";
+import { tableContainer } from "./styles";
 import type { DataTableProps } from "./types";
 
 /** Compatibility adapter. New screens use the ported ResponsiveCrudDataTable directly. */
 function DataTable<T>({
+	density = "comfortable",
+	visibility,
 	columns,
 	data,
 	sorting,
@@ -52,13 +55,13 @@ function DataTable<T>({
 		manualPagination: true,
 		enableSortingRemoval: false,
 		enableMultiSort: false,
-		state: { sorting, columnVisibility },
+		state: { sorting, columnVisibility: columnVisibility ?? visibility },
 		onSortingChange,
 		onColumnVisibilityChange,
 	});
 	return (
 		<>
-			<div className="hidden md:block">
+			<div className={tableContainer({ density })}>
 				<OptimizedTable
 					table={table}
 					caption={caption}

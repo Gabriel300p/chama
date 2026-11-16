@@ -5,7 +5,8 @@ const AdminSearchSchema = ContactRouteSearchSchema.extend({
 	section: z.enum(["operation", "table"]).optional().catch(undefined),
 	settingsScenario: z
 		.enum(["normal", "read-error", "save-error", "slow"])
-		.catch("normal"),
+		.optional()
+		.catch(undefined),
 	scenario: z
 		.enum(["normal", "empty", "loading", "error", "incoming", "long"])
 		.optional()

@@ -6,8 +6,10 @@ import {
 	requestSchema,
 } from "@chama/domain";
 import { seedContacts } from "./fixtures";
+import { OperationStore } from "./operation-store";
 
 class ContactStore {
+	readonly settings = new OperationStore();
 	private contacts: Contact[];
 	private operations = new Map<
 		string,
@@ -15,7 +17,10 @@ class ContactStore {
 	>();
 	sessionId = crypto.randomUUID();
 	revision = 0;
-	constructor(contacts: Contact[] = seedContacts()) {
+	constructor(
+		contacts: Contact[] = seedContacts(),
+		private readonly maxContacts = Number.POSITIVE_INFINITY,
+	) {
 		this.contacts = structuredClone(contacts);
 	}
 	info() {
@@ -38,6 +43,7 @@ class ContactStore {
 	reset(mode: "examples" | "empty") {
 		this.contacts = mode === "examples" ? seedContacts() : [];
 		this.operations.clear();
+		this.settings.reset();
 		this.sessionId = crypto.randomUUID();
 		this.revision = 0;
 		return this.snapshot();
@@ -66,6 +72,7 @@ class ContactStore {
 					previous.contact,
 			);
 		}
+		this.settings.assertAvailable(storeId);
 		const duplicate = this.contacts.find(
 			(c) =>
 				c.storeId === storeId &&
@@ -77,6 +84,12 @@ class ContactStore {
 				"Esta referência já está aguardando retorno.",
 				duplicate.id,
 				"duplicate",
+			);
+		if (this.contacts.length >= this.maxContacts)
+			throw new DemoError(
+				"Esta demonstração atingiu o limite de contatos. Limpe ou restaure os exemplos para continuar.",
+				undefined,
+				"capacity",
 			);
 		const now = new Date().toISOString();
 		const contact: Contact = {

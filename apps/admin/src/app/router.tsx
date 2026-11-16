@@ -60,6 +60,7 @@ const demoRoute = createRoute({
 	component: AdminDemoPage,
 });
 const router = createRouter({
+	basepath: import.meta.env.BASE_URL,
 	routeTree: rootRoute.addChildren([
 		indexRoute,
 		contactsRoute,
@@ -72,7 +73,10 @@ const router = createRouter({
 	defaultNotFoundComponent: () => (
 		<div className="rounded-2xl bg-card p-8">
 			<h1 className="font-display">Página não encontrada</h1>
-			<a className="mt-4 inline-flex min-h-12 items-center underline" href="/">
+			<a
+				className="mt-4 inline-flex min-h-12 items-center underline"
+				href={import.meta.env.BASE_URL}
+			>
 				Voltar à visão geral
 			</a>
 		</div>

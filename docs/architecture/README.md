@@ -54,3 +54,6 @@ O Admin organiza rotas/providers/layout em `app`, consulta e dashboard em `featu
 A consulta consome os componentes portados da B-Boss em `@chama/ui/composites`: tabela responsiva, cards, filtros pesquisáveis, busca, chips e paginação. O app controla filtros/ordenação/URL e fornece o conjunto já paginado. CSV usa o conjunto filtrado e ordenado inteiro, com os dados das colunas visíveis; não exporta a ação de detalhes ou dados ocultos. A UI não conhece contatos, serviços ou fixtures.
 
 Disponibilidade e tempo visual de atenção são contratos próprios do domínio, com provider/hooks aditivos em data e serviço isolado no mock, reexportado por demo. São temporários e não bloqueiam envios da loja. Os contatos continuam pertencendo à API compartilhada. Preferências visuais usam `chama.admin.table-preferences.v1`; URL válida prevalece sobre o tamanho salvo. Rascunhos e Salvar/Descartar permanecem sob responsabilidade do Admin. Confirmações de sucesso usam o provider compartilhado de toasts; erros permanecem no formulário.
+
+
+[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e salas por visitante.

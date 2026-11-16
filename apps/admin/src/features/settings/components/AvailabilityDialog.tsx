@@ -1,4 +1,4 @@
-import { useSetAvailability } from "@chama/data";
+import { useContactRuntime, useSetAvailability } from "@chama/data";
 import type { Participant, StoreAvailability } from "@chama/domain";
 import { Field } from "@chama/ui/forms";
 import { Button, Textarea } from "@chama/ui/primitives";
@@ -18,6 +18,7 @@ function AvailabilityDialog({
 	close: () => void;
 	saved: () => void;
 }) {
+	const { service } = useContactRuntime();
 	const mutation = useSetAvailability();
 	const form = useForm<PauseForm>({
 		resolver: zodResolver(pauseFormSchema),
@@ -48,10 +49,15 @@ function AvailabilityDialog({
 			description={`${pair.store} · ${pair.courier}`}
 		>
 			<p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-				{resume
-					? "A loja volta a aparecer como disponível neste Admin. O motivo da pausa atual será removido."
-					: "A loja aparece como pausada neste Admin. Os contatos anteriores continuam disponíveis."}{" "}
-				Esta demonstração ainda não altera o app da loja.
+				{service.subscribe
+					? resume
+						? "A loja volta a receber novas solicitações. O motivo da pausa atual será removido."
+						: "Novas solicitações desta loja serão bloqueadas. Contatos anteriores e outras lojas permanecem disponíveis."
+					: resume
+						? "A loja volta a aparecer como disponível neste Admin. O motivo da pausa atual será removido."
+						: "A loja aparece como pausada neste Admin. Os contatos anteriores continuam disponíveis."}{" "}
+				{!service.subscribe &&
+					"Esta demonstração ainda não altera o app da loja."}
 			</p>
 			<form
 				noValidate

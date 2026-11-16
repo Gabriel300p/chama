@@ -25,11 +25,16 @@ interface Contact extends RequestData {
 	attendedAt: string | null;
 	events: ContactEvent[];
 }
-type ContactConnectionStatus = "connecting" | "connected" | "reconnecting";
+type ContactConnectionStatus =
+	| "connecting"
+	| "connected"
+	| "reconnecting"
+	| "expired";
 type ContactServiceEvent =
 	| { type: "changed" }
 	| { type: "connection"; status: ContactConnectionStatus };
 interface ContactService {
+	renewSession?(): Promise<void>;
 	subscribe?(listener: (event: ContactServiceEvent) => void): () => void;
 	list(): Promise<Contact[]>;
 	create(

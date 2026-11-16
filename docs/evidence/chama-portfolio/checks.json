@@ -1,0 +1,63 @@
+{
+  "observedAt": "2026-11-16T05:58:53.348943+00:00",
+  "sourceRevision": "1369a1419c0639a433b82b06b318a6e176fd5c4e",
+  "nativeChecks": {
+    "projects": 13,
+    "targets": [
+      "typecheck",
+      "lint",
+      "test"
+    ],
+    "passed": true,
+    "testsAtFullRun": 83,
+    "testGroupCounts": [
+      9,
+      1,
+      19,
+      4,
+      3,
+      12,
+      11,
+      2,
+      14,
+      8
+    ]
+  },
+  "followup": {
+    "targets": [
+      "chama-transport:test",
+      "chama-transport:typecheck",
+      "chama-transport:lint",
+      "admin:typecheck",
+      "admin:lint",
+      "docs:typecheck",
+      "docs:lint",
+      "chama-ui:typecheck",
+      "chama-ui:lint",
+      "chama-ui:test"
+    ],
+    "passed": true,
+    "reason": "SSE loss before expiry and presentation copy follow-up"
+  },
+  "boundaries": {
+    "passed": true,
+    "files": 330
+  },
+  "build": {
+    "revision": "1369a1419c0639a433b82b06b318a6e176fd5c4e",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T05:51:54.037Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin"
+    ]
+  },
+  "warnings": [
+    "Vite reports a chunk over 500 kB in the Admin; dashboard/settings are split into separate chunks."
+  ],
+  "limits": [
+    "Browser tests and axe checks are technical evidence, not user research or certification."
+  ]
+}

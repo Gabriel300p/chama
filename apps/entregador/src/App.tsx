@@ -17,10 +17,14 @@ function App() {
 				Pular para conteúdo
 			</a>
 			<header className="courier-header">
-				<Brand />
+				<Brand href={import.meta.env.BASE_URL} />
 				<span>{pair.courier.split(" ")[0]}</span>
 			</header>
-			<ServiceNotice status={connection} isolated={!service.subscribe} />
+			<ServiceNotice
+				status={connection}
+				isolated={!service.subscribe}
+				onRestart={() => void service.renewSession?.().catch(() => {})}
+			/>
 			{query.data ? (
 				<Workspace
 					pair={pair}
@@ -37,7 +41,10 @@ function App() {
 				</main>
 			)}
 			<footer className="courier-review-footer">
-				<a className="courier-review-link" href="/__demo">
+				<a
+					className="courier-review-link"
+					href={`${import.meta.env.BASE_URL}__demo`}
+				>
 					Demonstração
 				</a>
 			</footer>

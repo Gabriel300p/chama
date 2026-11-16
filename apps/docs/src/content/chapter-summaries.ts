@@ -40,7 +40,7 @@ export const ChapterSummaries: Record<
 		points: [
 			"Pausa e retomada exigem decisão explícita na especificação.",
 			"Contatos e histórico não são apagados pela pausa.",
-			"A configuração operacional da pausa segue fora da implementação atual.",
+			"No acesso normal, a API revalida a pausa antes de aceitar um novo contato.",
 		],
 	},
 	"/patterns/states": {

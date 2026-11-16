@@ -5,7 +5,10 @@ type ContactErrorCode =
 	| "operation_conflict"
 	| "not_found"
 	| "session_changed"
-	| "unavailable";
+	| "unavailable"
+	| "capacity"
+	| "session_expired"
+	| "paused";
 class ContactServiceError extends Error {
 	constructor(
 		message: string,
