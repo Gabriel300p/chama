@@ -4,7 +4,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect } from "playwright/test";
 
 async function verifyRequesterPolish({ page: parentPage, origin, output }) {
-	const page = await parentPage.context().newPage();
+	const browser = parentPage.context().browser();
+	assert(browser, "A suíte requer um browser com contextos isolados");
+	// Playwright's clock belongs to BrowserContext, even when accessed through page.clock.
+	const context = await browser.newContext({
+		locale: "pt-BR",
+		reducedMotion: "reduce",
+	});
+	const page = await context.newPage();
 	const results = [];
 	const errors = [];
 	page.on("pageerror", (error) => errors.push(error.message));
@@ -390,7 +397,7 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 				2,
 			),
 		);
-		await page.close();
+		await context.close();
 	}
 	return results;
 }
