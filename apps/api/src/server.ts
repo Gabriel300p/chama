@@ -6,6 +6,8 @@ import {
 import { ContactServiceError } from "@chama/domain";
 import { ContactStore } from "@chama/mock";
 import {
+	attentionSchema,
+	availabilitySchema,
 	confirmSchema,
 	createSchema,
 	resetSchema,
@@ -127,6 +129,38 @@ function createContactServer({
 			const contactStore = room.store;
 			const streams = room.streams;
 			cookie(res, room);
+
+			if (req.method === "GET" && url.pathname === "/api/settings") {
+				json(res, 200, {
+					...contactStore.info(),
+					settings: contactStore.settings.read(),
+				});
+				return;
+			}
+			if (req.method === "POST" && url.pathname.startsWith("/api/settings/")) {
+				if (url.pathname === "/api/settings/availability") {
+					const input = availabilitySchema.parse(await body(req));
+					contactStore.assertSession(input.sessionId);
+					contactStore.settings.setAvailability(input);
+				} else if (url.pathname === "/api/settings/attention") {
+					const input = attentionSchema.parse(await body(req));
+					contactStore.assertSession(input.sessionId);
+					contactStore.settings.setAttentionMinutes(input.minutes);
+				} else {
+					json(res, 404, {
+						message: "Operação não encontrada.",
+						code: "not_found",
+					});
+					return;
+				}
+				contactStore.revision += 1;
+				json(res, 200, {
+					...contactStore.info(),
+					settings: contactStore.settings.read(),
+				});
+				publish(room);
+				return;
+			}
 			if (req.method === "GET" && url.pathname === "/api/contacts") {
 				json(res, 200, contactStore.snapshot());
 				return;

@@ -84,4 +84,8 @@ A landing de marca permanece em [apps/marca](apps/marca/README.md), com sua comp
 A Central reúne a identidade aprovada, fundamentos, style guide claro/escuro e os 24 componentes e composições da biblioteca, com tema opcional pronto para adoção futura. [Contrato e validação](docs/entrega-chama/central-wefit.md). Os apps de produto preservam suas revisões atuais.
 
 
-A Central também oferece uma [trilha de apresentação para a WeFit](https://pure-pandora.tail323ebb.ts.net:14443/apresentacao), com seis etapas, telas reais e aprofundamento no processo com IA. [Recorte e validação](docs/entrega-chama/central-wefit.md). O endereço exige Tailscale; publicação externa permanece para outra etapa.
+A Central também oferece uma [trilha de apresentação para a WeFit](https://pure-pandora.tail323ebb.ts.net:14443/apresentacao), com seis etapas, telas reais e aprofundamento no processo com IA. [Recorte e validação](docs/entrega-chama/central-wefit.md). A publicação pública usa o build de portfólio descrito em [public-portfolio.md](docs/architecture/public-portfolio.md).
+
+## Portfólio público
+
+Central e apresentação em `https://chama-portfolio.vercel.app`, com os apps em `/loja/`, `/entregador/` e `/admin/`. Cada visitante tem sua própria demonstração; as abas desse visitante compartilham os registros. A API continua em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites](docs/architecture/public-portfolio.md).

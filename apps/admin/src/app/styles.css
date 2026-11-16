@@ -1,0 +1,33 @@
+@import "@chama/assets/tokens.css";
+.chama-admin {
+	color-scheme: dark;
+	--background: var(--chama-ui-background);
+	--foreground: var(--chama-ui-text-primary);
+	--card: var(--chama-ui-surface);
+	--field: var(--chama-ui-surface-raised);
+	--primary: var(--chama-ui-action-background);
+	--primary-foreground: var(--chama-ui-action-text);
+	--primary-hover: var(--chama-ui-action-hover);
+	--primary-pressed: var(--chama-ui-action-pressed);
+	--secondary: var(--chama-ui-surface-raised);
+	--muted-foreground: var(--chama-ui-text-secondary);
+	--border: var(--chama-ui-border-subtle);
+	--focus: var(--chama-ui-focus);
+	--destructive: var(--chama-ui-error);
+	--status-pending: var(--chama-ui-warning);
+	--status-attended: var(--chama-ui-success);
+}
+body {
+	min-width: 320px;
+}
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
+}
+::selection {
+	background: var(--chama-ui-support-background);
+	color: var(--foreground);
+}
+* {
+	scrollbar-color: var(--border) transparent;
+}

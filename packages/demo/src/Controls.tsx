@@ -95,8 +95,9 @@ function DemoControls({ children }: { children?: ReactNode }) {
 			</nav>
 			<p>
 				Apenas os cenários acima são locais. O acesso normal usa o serviço
-				compartilhado. A identidade visual pertence ao Chama. Apoio, pausa,
-				configurações operacionais ficam para as próximas etapas.
+				compartilhado. A identidade visual pertence ao Chama. As configurações
+				operacionais do Admin usam a mesma sessão. Apoio integrado continua fora
+				desta versão.
 			</p>
 		</main>
 	);

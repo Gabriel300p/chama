@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-16T04:54:41.085Z",
+  "origin": "https://pure-pandora.tail323ebb.ts.net:19443",
+  "results": [
+    {
+      "name": "Operação: motivo obrigatório, pausa, cancelamento, retomada e isolamento",
+      "passed": true
+    },
+    {
+      "name": "Atenção: validação, rascunhos, descarte e efeito sem mudar atendimento",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

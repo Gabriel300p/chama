@@ -99,3 +99,5 @@ export { requestSchema } from "./schema";
 export { ContactServiceError } from "./service-error";
 
 export type { ContactConnectionStatus, ContactServiceEvent };
+
+export * from "./admin-settings";

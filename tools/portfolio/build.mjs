@@ -33,6 +33,9 @@ await writeFile(
 		revision: execFileSync("git", ["rev-parse", "HEAD"], {
 			encoding: "utf8",
 		}).trim(),
+		sourceDirty: !!execFileSync("git", ["status", "--porcelain"], {
+			encoding: "utf8",
+		}).trim(),
 		builtAt: new Date().toISOString(),
 		apps: ["docs", "loja", "entregador", "admin"],
 	}),

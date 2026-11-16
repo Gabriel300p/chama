@@ -8,11 +8,13 @@ import {
 	getCoreRowModel,
 	useReactTable,
 } from "@tanstack/react-table";
-import { Styles } from "./styles";
+import { Styles, tableCell } from "./styles";
 import type { DataTableProps } from "./types";
 
 /** Controlled B-Boss table composition; consumers own filtering and pagination. */
 function DataTable<T>({
+	density = "comfortable",
+	visibility,
 	columns,
 	data,
 	sorting,
@@ -32,7 +34,7 @@ function DataTable<T>({
 		manualPagination: true,
 		enableSortingRemoval: false,
 		enableMultiSort: false,
-		state: { sorting, columnVisibility },
+		state: { sorting, columnVisibility: columnVisibility ?? visibility },
 		onSortingChange,
 		onColumnVisibilityChange,
 	});
@@ -93,7 +95,7 @@ function DataTable<T>({
 						{table.getRowModel().rows.map((row) => (
 							<tr key={row.id} className={Styles.row}>
 								{row.getVisibleCells().map((cell) => (
-									<td key={cell.id} className={Styles.cell}>
+									<td key={cell.id} className={tableCell({ density })}>
 										{flexRender(cell.column.columnDef.cell, cell.getContext())}
 									</td>
 								))}

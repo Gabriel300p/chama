@@ -1,4 +1,6 @@
 import {
+	type AdminOperationService,
+	type AvailabilityChange,
 	type ContactService,
 	ContactServiceError,
 	type ContactServiceEvent,
@@ -8,10 +10,11 @@ import {
 	errorSchema,
 	resultSchema,
 	sessionSchema,
+	settingsResultSchema,
 	snapshotSchema,
 } from "./protocol";
 
-class HttpContactService implements ContactService {
+class HttpContactService implements ContactService, AdminOperationService {
 	private sessionId: string | undefined;
 	private visitorReady: Promise<void> | undefined;
 	private expired = false;
@@ -139,6 +142,50 @@ class HttpContactService implements ContactService {
 		}
 		return payload;
 	}
+	async read() {
+		if (this.visitorSession) await this.ensureVisitor();
+		const epoch = this.epoch;
+		const result = settingsResultSchema.parse(await this.request("/settings"));
+		if (epoch !== this.epoch && result.sessionId !== this.sessionId)
+			throw new ContactServiceError(
+				"A demonstração mudou. Atualize as configurações.",
+				undefined,
+				"session_changed",
+			);
+		this.observe(result.sessionId);
+		return result.settings;
+	}
+	private async changeSettings(path: string, input: object) {
+		const sessionId = await this.session();
+		const result = settingsResultSchema.parse(
+			await this.request(path, { ...input, sessionId }),
+		);
+		if (result.sessionId !== this.sessionId)
+			throw new ContactServiceError(
+				"A demonstração mudou. Confira os dados antes de tentar novamente.",
+				undefined,
+				"session_changed",
+			);
+		this.emit({ type: "changed" });
+		return result.settings;
+	}
+	async setAvailability(input: AvailabilityChange) {
+		const settings = await this.changeSettings("/settings/availability", input);
+		const store = settings.stores.find(
+			(item) => item.storeId === input.storeId,
+		);
+		if (!store)
+			throw new ContactServiceError(
+				"Loja não encontrada.",
+				undefined,
+				"not_found",
+			);
+		return store;
+	}
+	async setAttentionMinutes(minutes: number) {
+		return (await this.changeSettings("/settings/attention", { minutes }))
+			.attentionMinutes;
+	}
 	async list() {
 		if (this.visitorSession) await this.ensureVisitor();
 		const epoch = this.epoch;
@@ -232,6 +279,8 @@ class HttpContactService implements ContactService {
 			if (!this.expired) {
 				this.streamConnected = false;
 				this.emit({ type: "connection", status: "reconnecting" });
+				// HTTP distinguishes an expired session if SSE was interrupted before its expiry event.
+				this.emit({ type: "changed" });
 			}
 		};
 	}

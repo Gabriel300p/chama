@@ -33,11 +33,17 @@ if (process.env.CHAMA_VERCEL_BYPASS)
 			else await route.continue();
 		});
 const errors = [];
+const insecure = [];
 const results = [];
+let build;
 for (const context of contexts)
-	context.on("page", (page) =>
-		page.on("pageerror", (error) => errors.push(error.message)),
-	);
+	context.on("page", (page) => {
+		page.on("pageerror", (error) => errors.push(error.message));
+		if (origin.startsWith("https:"))
+			page.on("request", (request) => {
+				if (request.url().startsWith("http:")) insecure.push(request.url());
+			});
+	});
 const pages = await Promise.all(
 	contexts.map((context) =>
 		Promise.all([0, 1, 2].map(() => context.newPage())),
@@ -51,7 +57,9 @@ const snapshot = (page) =>
 		return response.json();
 	});
 const ready = async (page) => {
-	await expect(page.getByText(/Conectando às atualizações/)).toHaveCount(0, { timeout: 20000 });
+	await expect(page.getByText(/Conectando às atualizações/)).toHaveCount(0, {
+		timeout: 20000,
+	});
 	await expect(page.locator(".loading-state:visible")).toHaveCount(0);
 };
 const check = async (name, run) => {
@@ -100,6 +108,9 @@ try {
 			);
 			await Promise.all(visitor.map(ready));
 		}
+		build = await store.evaluate(
+			async () => await (await fetch("/release.json")).json(),
+		);
 		const snapshots = await Promise.all(pages.flat().map(snapshot));
 		assert(
 			snapshots
@@ -121,6 +132,9 @@ try {
 		async () => {
 			const other = await snapshot(pages[1][0]);
 			await reset("empty");
+			await expect(
+				courier.getByText("Nenhum retorno pendente", { exact: true }),
+			).toBeVisible();
 			await admin.goto(`${origin}/admin/contatos`);
 			await ready(admin);
 			await store.getByLabel("Referência do pedido").fill(ref);
@@ -148,6 +162,259 @@ try {
 			await expect(row).toContainText("Conversa confirmada", { timeout: 2000 });
 			assert.deepEqual(await snapshot(pages[1][0]), other);
 			return { createMs, confirmMs: Date.now() - confirm };
+		},
+	);
+	await check(
+		"Perfis, telefones distintos, registro completo e filtro por status (CA01–CA08)",
+		async () => {
+			await expect(
+				store.getByText("Telefone interno do entregador", { exact: true }),
+			).toHaveCount(0);
+			await expect(
+				courier.getByText("(11) 90000-0001", { exact: true }),
+			).toBeVisible();
+			await admin
+				.getByRole("button", { name: `Ver pedido ${ref}`, exact: true })
+				.first()
+				.click();
+			const dialog = admin.getByRole("dialog");
+			await expect(
+				dialog.getByText("(11) 90000-0001", { exact: true }),
+			).toBeVisible();
+			await expect(
+				dialog.getByText("(11) 90000-0011", { exact: true }),
+			).toBeVisible();
+			await expect(
+				dialog.getByText("Aviso interno simulado", { exact: true }).first(),
+			).toBeVisible();
+			await dialog.getByRole("button", { name: "Fechar", exact: true }).click();
+			await admin.getByLabel("Status", { exact: true }).selectOption("pending");
+			await expect(admin.getByRole("row").filter({ hasText: ref })).toHaveCount(
+				0,
+			);
+			await admin
+				.getByLabel("Status", { exact: true })
+				.selectOption("attended");
+			await expect(
+				admin.getByRole("row").filter({ hasText: ref }),
+			).toBeVisible();
+			await admin.getByLabel("Status", { exact: true }).selectOption("all");
+			assert.equal((await snapshot(admin)).contacts.length, 1);
+			const cache = await admin.evaluate(async () =>
+				(await fetch("/api/contacts")).headers.get("cache-control"),
+			);
+			assert(cache.includes("no-store"));
+		},
+	);
+	await check(
+		"Configurações compartilhadas: pausa, motivo, retomada, atenção e isolamento (CA09)",
+		async () => {
+			const before = await snapshot(admin);
+			const reference = `${ref}-paused`;
+			await store.getByLabel("Referência do pedido").fill(reference);
+			await store
+				.getByLabel("O que precisa combinar?")
+				.fill("Preservar o formulário enquanto a loja estiver pausada.");
+			await admin.goto(`${origin}/admin/configuracoes`);
+			await admin
+				.getByRole("button", { name: "Pausar Loja da Esquina", exact: true })
+				.click();
+			await admin
+				.getByLabel("Motivo da pausa")
+				.fill("Intervalo da demonstração");
+			await admin
+				.getByRole("button", { name: "Confirmar pausa", exact: true })
+				.click();
+			await expect(
+				admin.getByRole("button", {
+					name: "Retomar Loja da Esquina",
+					exact: true,
+				}),
+			).toBeVisible();
+			await admin.reload();
+			await expect(
+				admin.getByRole("button", {
+					name: "Retomar Loja da Esquina",
+					exact: true,
+				}),
+			).toBeVisible();
+			await store
+				.getByRole("button", { name: "Pedir retorno", exact: true })
+				.click();
+			await expect(store.getByRole("alert")).toContainText(
+				"Intervalo da demonstração",
+			);
+			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
+				reference,
+			);
+			assert.deepEqual((await snapshot(admin)).contacts, before.contacts);
+			const other = await pages[1][2].evaluate(
+				async () => (await (await fetch("/api/settings")).json()).settings,
+			);
+			assert(other.stores.every((item) => !item.paused));
+			const secondStore = await contexts[0].newPage();
+			await secondStore.goto(`${origin}/loja/?participant=central`);
+			await secondStore
+				.getByLabel("Referência do pedido")
+				.fill(`${ref}-other-store`);
+			await secondStore
+				.getByLabel("O que precisa combinar?")
+				.fill("Outra loja continua disponível.");
+			await secondStore
+				.getByRole("button", { name: "Pedir retorno", exact: true })
+				.click();
+			await expect(
+				secondStore.getByText(`Pedido ${ref}-other-store.`, { exact: true }),
+			).toBeVisible();
+			await secondStore.close();
+			await admin
+				.getByRole("button", { name: "Retomar Loja da Esquina", exact: true })
+				.click();
+			await admin
+				.getByRole("button", { name: "Confirmar retomada", exact: true })
+				.click();
+			await expect(
+				admin.getByRole("button", {
+					name: "Pausar Loja da Esquina",
+					exact: true,
+				}),
+			).toBeVisible();
+			await store
+				.getByRole("button", { name: "Pedir retorno", exact: true })
+				.click();
+			await expect(
+				store.getByText(`Pedido ${reference}.`, { exact: true }),
+			).toBeVisible();
+			await admin.getByLabel("Tempo de atenção, em minutos").fill("1");
+			await admin
+				.getByRole("tabpanel", { name: "Operação", exact: true })
+				.getByRole("button", { name: "Salvar alterações", exact: true })
+				.click();
+			await expect(
+				admin.getByText("Tempo de atenção atualizado.", { exact: true }),
+			).toBeVisible();
+			assert.equal(
+				(
+					await pages[0][1].evaluate(
+						async () => (await (await fetch("/api/settings")).json()).settings,
+					)
+				).attentionMinutes,
+				1,
+			);
+			await admin.clock.setFixedTime(new Date(Date.now() + 120000));
+			await admin.getByRole("link", { name: "Contatos", exact: true }).click();
+			await expect(
+				admin
+					.getByRole("row")
+					.filter({ hasText: reference })
+					.locator("[data-attention=true]"),
+			).toBeVisible();
+			await admin.clock.setFixedTime(new Date());
+		},
+	);
+	await check("Perda de resposta permite retry sem duplicar", async () => {
+		const reference = `${ref}-retry`;
+		await store.getByLabel("Referência do pedido").fill(reference);
+		await store
+			.getByLabel("O que precisa combinar?")
+			.fill("Confirmar uma única criação após resposta perdida.");
+		let lost = true;
+		const handler = async (route) => {
+			if (route.request().method() === "POST" && lost) {
+				lost = false;
+				const response = await route.fetch({
+					headers: {
+						...route.request().headers(),
+						...(process.env.CHAMA_VERCEL_BYPASS
+							? {
+									"x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS,
+								}
+							: {}),
+					},
+				});
+				assert.equal(response.status(), 201);
+				await route.abort("failed");
+			} else await route.fallback();
+		};
+		await store.route("**/api/contacts", handler);
+		await store
+			.getByRole("button", { name: "Pedir retorno", exact: true })
+			.click();
+		await expect(store.getByRole("alert")).toContainText(
+			"Sem confirmação do serviço",
+		);
+		await expect(store.getByLabel("Referência do pedido")).toHaveValue(
+			reference,
+		);
+		assert.equal(
+			(await snapshot(admin)).contacts.filter((c) => c.reference === reference)
+				.length,
+			1,
+		);
+		await store.unroute("**/api/contacts", handler);
+		await store
+			.getByRole("button", { name: "Pedir retorno", exact: true })
+			.click();
+		await expect(
+			store.getByText(`Pedido ${reference}.`, { exact: true }),
+		).toBeVisible();
+		assert.equal(
+			(await snapshot(admin)).contacts.filter((c) => c.reference === reference)
+				.length,
+			1,
+		);
+	});
+	await check(
+		"Desconexão preserva formulário e recupera o estado sem enviar automaticamente",
+		async () => {
+			const draft = `${ref}-offline`;
+			await store.getByLabel("Referência do pedido").fill(draft);
+			await store
+				.getByLabel("O que precisa combinar?")
+				.fill("Este rascunho não deve ser enviado ao reconectar.");
+			const current = await snapshot(admin);
+			await contexts[0].setOffline(true);
+			await store
+				.getByRole("button", { name: "Pedir retorno", exact: true })
+				.click();
+			await expect(store.getByRole("alert")).toContainText(
+				"Sem confirmação do serviço",
+			);
+			await expect(store.getByText(/Atualização interrompida/)).toBeVisible();
+			await expect(store.getByLabel("Referência do pedido")).toHaveValue(draft);
+			const missed = `${ref}-missed`;
+			const response = await contexts[0].request.post(
+				`${origin}/api/contacts`,
+				{
+					maxRedirects: 0,
+					headers: process.env.CHAMA_VERCEL_BYPASS
+						? { "x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS }
+						: {},
+					data: {
+						sessionId: current.sessionId,
+						storeId: "esquina",
+						operationId: missed,
+						data: {
+							reference: missed,
+							contactName: "QA",
+							phone: "11900000001",
+							message: "Mudança durante a desconexão.",
+						},
+					},
+				},
+			);
+			assert.equal(response.status(), 201);
+			await contexts[0].setOffline(false);
+			await expect(store.getByText(/Atualização interrompida/)).toHaveCount(0, {
+				timeout: 20000,
+			});
+			await expect(
+				store.getByRole("list", { name: "Solicitações pendentes" }),
+			).toContainText(missed, { timeout: 10000 });
+			await expect(store.getByLabel("Referência do pedido")).toHaveValue(draft);
+			const after = await snapshot(admin);
+			assert.equal(after.contacts.length, current.contacts.length + 1);
+			assert(!after.contacts.some((c) => c.reference === draft));
 		},
 	);
 	await check("Rotas profundas, links e rascunho preservado", async () => {
@@ -299,11 +566,18 @@ try {
 		});
 	}
 	assert.deepEqual(errors, []);
+	assert.deepEqual(insecure, []);
 } finally {
 	await writeFile(
 		`${output}/report.json`,
 		JSON.stringify(
-			{ observedAt: new Date().toISOString(), origin, results, errors },
+			{
+				observedAt: new Date().toISOString(),
+				origin,
+				results,
+				errors,
+				insecure,
+			},
 			null,
 			2,
 		),

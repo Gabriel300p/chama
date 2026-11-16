@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-11-16T05:34:47.519Z",
+  "origin": "https://chama-portfolio-ahlgxg7cv-gabriel300ps-projects.vercel.app",
+  "results": [
+    {
+      "name": "Duas pessoas, seis abas e sessões independentes",
+      "passed": true
+    },
+    {
+      "name": "Criar e confirmar reflete nos três apps sem afetar outro visitante",
+      "passed": true,
+      "createMs": 2845,
+      "confirmMs": 3506
+    },
+    {
+      "name": "Rotas profundas, links e rascunho preservado",
+      "passed": true
+    },
+    {
+      "name": "Expiração preserva formulário e permite retomar sem envio automático",
+      "passed": true
+    },
+    {
+      "name": "Central e apresentação independem da sessão e abrem os apps públicos",
+      "passed": true
+    },
+    {
+      "name": "SSE público permanece funcional durante três minutos",
+      "passed": true,
+      "durationMinutes": 3
+    }
+  ],
+  "errors": []
+}

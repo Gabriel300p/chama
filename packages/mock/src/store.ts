@@ -6,8 +6,10 @@ import {
 	requestSchema,
 } from "@chama/domain";
 import { seedContacts } from "./fixtures";
+import { OperationStore } from "./operation-store";
 
 class ContactStore {
+	readonly settings = new OperationStore();
 	private contacts: Contact[];
 	private operations = new Map<
 		string,
@@ -41,6 +43,7 @@ class ContactStore {
 	reset(mode: "examples" | "empty") {
 		this.contacts = mode === "examples" ? seedContacts() : [];
 		this.operations.clear();
+		this.settings.reset();
 		this.sessionId = crypto.randomUUID();
 		this.revision = 0;
 		return this.snapshot();
@@ -69,6 +72,7 @@ class ContactStore {
 					previous.contact,
 			);
 		}
+		this.settings.assertAvailable(storeId);
 		const duplicate = this.contacts.find(
 			(c) =>
 				c.storeId === storeId &&

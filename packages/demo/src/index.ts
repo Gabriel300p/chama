@@ -1,3 +1,5 @@
+export type { AdminSettingsScenario } from "./admin-operation-service";
+export { LocalAdminOperationService } from "./admin-operation-service";
 export { DemoControls } from "./Controls";
 export { useDemoService } from "./context";
 export {

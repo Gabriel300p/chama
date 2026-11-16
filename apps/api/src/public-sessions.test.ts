@@ -156,3 +156,143 @@ describe("Sessões públicas isoladas", () => {
 		controller.abort();
 	});
 });
+
+describe("Configurações operacionais por visitante", () => {
+	it("pausa novos envios só na loja e sala escolhidas; conserva confirmações e idempotência", async () => {
+		const { start, request } = await setup();
+		const a = await start();
+		const b = await start();
+		const input = {
+			sessionId: a.info.sessionId,
+			storeId: "esquina",
+			data,
+			operationId: "accepted",
+		};
+		const first = (await (
+			await request("/contacts", a.cookie, input)
+		).json()) as { contact: { id: string } };
+		const before = await (await request("/contacts", a.cookie)).json();
+		const pause = await request("/settings/availability", a.cookie, {
+			sessionId: a.info.sessionId,
+			storeId: "esquina",
+			paused: true,
+			reason: "Intervalo",
+		});
+		expect(pause.status).toBe(200);
+		const blocked = await request("/contacts", a.cookie, {
+			...input,
+			operationId: "blocked",
+			data: { ...data, reference: "BLOCKED" },
+		});
+		expect(blocked.status).toBe(400);
+		expect(await blocked.json()).toMatchObject({
+			code: "paused",
+			message: expect.stringContaining("Intervalo"),
+		});
+		const repeated = await request("/contacts", a.cookie, input);
+		expect(repeated.status).toBe(201);
+		expect(await repeated.json()).toMatchObject({
+			contact: { id: first.contact.id },
+		});
+		expect(
+			(await (await request("/contacts", a.cookie)).json()).contacts,
+		).toEqual(before.contacts);
+		expect(
+			(
+				await request("/contacts", b.cookie, {
+					...input,
+					sessionId: b.info.sessionId,
+				})
+			).status,
+		).toBe(201);
+		expect(
+			(
+				await request("/contacts", a.cookie, {
+					...input,
+					storeId: "central",
+					operationId: "other-store",
+				})
+			).status,
+		).toBe(201);
+		expect(
+			(
+				await request(`/contacts/${first.contact.id}/confirm`, a.cookie, {
+					sessionId: a.info.sessionId,
+					courierId: "rafael",
+				})
+			).status,
+		).toBe(200);
+		expect(
+			(await (await request("/settings", b.cookie)).json()).settings.stores[0]
+				.paused,
+		).toBe(false);
+		await request("/settings/availability", a.cookie, {
+			sessionId: a.info.sessionId,
+			storeId: "esquina",
+			paused: false,
+		});
+		expect(
+			(
+				await request("/contacts", a.cookie, {
+					...input,
+					operationId: "resumed",
+					data: { ...data, reference: "RESUMED" },
+				})
+			).status,
+		).toBe(201);
+	});
+	it("valida parâmetros, mantém configurações no reload e restaura apenas a sala reiniciada", async () => {
+		const { start, request } = await setup();
+		const a = await start();
+		const b = await start();
+		expect(
+			(
+				await request("/settings/availability", a.cookie, {
+					sessionId: a.info.sessionId,
+					storeId: "esquina",
+					paused: true,
+					reason: " ",
+				})
+			).status,
+		).toBe(400);
+		expect(
+			(
+				await request("/settings/attention", a.cookie, {
+					sessionId: a.info.sessionId,
+					minutes: 0,
+				})
+			).status,
+		).toBe(400);
+		await request("/settings/attention", a.cookie, {
+			sessionId: a.info.sessionId,
+			minutes: 1,
+		});
+		expect(
+			(await (await request("/settings", a.cookie)).json()).settings
+				.attentionMinutes,
+		).toBe(1);
+		expect(
+			(await (await request("/settings", b.cookie)).json()).settings
+				.attentionMinutes,
+		).toBe(15);
+		const reset = (await (
+			await request("/demo/reset", a.cookie, {
+				sessionId: a.info.sessionId,
+				mode: "empty",
+			})
+		).json()) as { sessionId: string };
+		expect(reset.sessionId).not.toBe(a.info.sessionId);
+		expect(
+			(await (await request("/settings", a.cookie)).json()).settings
+				.attentionMinutes,
+		).toBe(15);
+		expect(
+			(
+				await request("/settings/attention", a.cookie, {
+					sessionId: a.info.sessionId,
+					minutes: 99,
+				})
+			).status,
+		).toBe(409);
+	});
+});

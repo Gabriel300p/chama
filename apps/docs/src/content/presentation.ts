@@ -70,7 +70,7 @@ export const ProductApps = [
 	},
 ] as const;
 
-/** Product demos are private. Resolve local development without leaking a VPS-only origin. */
+/** Resolve the public portfolio and private previews without changing their build roots. */
 export function demoOrigin(app: (typeof ProductApps)[number]) {
 	if (import.meta.env.VITE_PUBLIC_DEMO === "true") return `/${app.key}/`;
 	return typeof window !== "undefined" &&

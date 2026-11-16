@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import oldSmoke from "../../../../docs/evidence/chama-foundation-v01/product-smoke.json?url&no-inline";
+import publicReport from "../../../../docs/evidence/chama-portfolio/first-https-report.json?url&no-inline";
 import checks from "../../../../docs/evidence/chama-shared-service/checks.json?url&no-inline";
 import readback from "../../../../docs/evidence/chama-shared-service/https-readback.json?url&no-inline";
 import report from "../../../../docs/evidence/chama-shared-service/https-report.json?url&no-inline";
@@ -25,8 +26,9 @@ function DeliveryPage() {
 									<p>
 										Referência e mensagem, edição do contato na sessão,
 										validação, confirmação de duplicidade, envio e
-										acompanhamento. Pausa operacional e persistência além da
-										sessão continuam fora desta revisão.
+										acompanhamento. A pausa configurada pelo Admin bloqueia
+										novos envios sem perder o rascunho; os dados continuam em
+										memória.
 									</p>
 								</div>
 								<div>
@@ -40,9 +42,10 @@ function DeliveryPage() {
 								<div>
 									<h3>Admin</h3>
 									<p>
-										Indicadores, filtros, detalhe e atividade sobre os mesmos
-										registros. Ciência de apoio, pausa e configurações
-										operacionais ainda precisam de implementação.
+										Indicadores, filtros, detalhe, atividade, preferências de
+										tabela e configurações operacionais. Pausa por loja e tempo
+										de atenção usam o mesmo serviço dos contatos. Apoio
+										integrado continua pendente.
 									</p>
 								</div>
 								<div>
@@ -50,7 +53,7 @@ function DeliveryPage() {
 									<p>
 										Landing React, identidade aprovada, temas claro e escuro,
 										diagramas e 24 componentes e composições documentados. A
-										Loja tem revisão escura; Entregador e Admin mantêm a
+										Loja e o Admin têm revisão escura; o Entregador mantém a
 										identidade anterior.
 									</p>
 								</div>
@@ -73,14 +76,17 @@ function DeliveryPage() {
 								</p>
 							</div>
 							<p>
-								Recarregar o navegador preserva os registros no servidor.
-								Reiniciar o serviço restaura os exemplos. Cenários explícitos de
-								demonstração continuam locais e isolados.
+								Recarregar o navegador preserva os registros no servidor. No
+								portfólio, cada visitante tem uma sala isolada, compartilhada
+								entre suas abas. Reiniciar o serviço encerra as salas e requer
+								retomada explícita. Cenários explícitos de demonstração
+								continuam locais e isolados.
 							</p>
 							<p>
-								O fluxo foi verificado em três contextos independentes de
-								navegador, nos endereços HTTPS privados. A existência de código
-								compartilhado, sozinha, não seria evidência dessa integração.
+								A integração tem evidência nos previews privados e no portfólio
+								por HTTPS, com dois visitantes e seis abas. A existência de
+								código compartilhado, sozinha, não seria evidência dessa
+								integração.
 							</p>
 						</>
 					),
@@ -97,6 +103,11 @@ function DeliveryPage() {
 								processo.
 							</p>
 							<ul>
+								<li>
+									<a href={publicReport}>
+										Primeira verificação HTTPS das sessões públicas · JSON
+									</a>
+								</li>
 								<li>
 									<a href={report}>
 										Fluxos no navegador por HTTPS · relatório JSON

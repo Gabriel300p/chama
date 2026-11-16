@@ -1,0 +1,59 @@
+import { type Contact, contactsInPeriod } from "@chama/domain";
+import type { ContactSearch } from "../schemas/search";
+
+const collator = new Intl.Collator("pt-BR", {
+	numeric: true,
+	sensitivity: "base",
+});
+function selectContacts(
+	contacts: Contact[],
+	filters: ContactSearch,
+	now = new Date(),
+) {
+	const periodContacts =
+		filters.period === "all"
+			? contacts
+			: contactsInPeriod(contacts, filters.period, now);
+	const reference = filters.search.trim().toLocaleLowerCase("pt-BR");
+	const filtered = periodContacts.filter(
+		(contact) =>
+			(filters.status === "all" || contact.status === filters.status) &&
+			(filters.store === "all" || contact.storeId === filters.store) &&
+			(filters.courier === "all" || contact.courierId === filters.courier) &&
+			contact.reference.toLocaleLowerCase("pt-BR").includes(reference),
+	);
+	const direction = filters.direction === "asc" ? 1 : -1;
+	const sorted = filtered.sort((a, b) => {
+		let comparison: number;
+		if (filters.sort === "waiting") {
+			const waiting = (contact: Contact) =>
+				contact.status === "pending"
+					? Math.max(0, now.getTime() - Date.parse(contact.createdAt))
+					: -1;
+			comparison = waiting(a) - waiting(b);
+		} else comparison = collator.compare(a[filters.sort], b[filters.sort]);
+		return comparison * direction || a.id.localeCompare(b.id);
+	});
+	const total = sorted.length;
+	const page = Math.min(
+		filters.page,
+		Math.max(1, Math.ceil(total / filters.pageSize)),
+	);
+	return {
+		filtered: sorted,
+		total,
+		page,
+		rows: sorted.slice((page - 1) * filters.pageSize, page * filters.pageSize),
+	};
+}
+function resetContactFilters(filters: ContactSearch): ContactSearch {
+	return {
+		...filters,
+		search: "",
+		status: "all",
+		store: "all",
+		courier: "all",
+		page: 1,
+	};
+}
+export { selectContacts, resetContactFilters };

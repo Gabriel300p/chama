@@ -7,6 +7,8 @@ import type {
 import type { ReactNode } from "react";
 
 interface DataTableProps<T> {
+	density?: "comfortable" | "compact";
+	visibility?: VisibilityState;
 	columns: ColumnDef<T>[];
 	data: T[];
 	sorting: SortingState;

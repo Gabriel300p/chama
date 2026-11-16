@@ -1,3 +1,5 @@
+import { cva } from "class-variance-authority";
+
 const Styles = {
 	desktop: "hidden overflow-x-auto md:block",
 	table: "w-full border-collapse",
@@ -10,3 +12,9 @@ const Styles = {
 	mobile: "divide-y divide-border/50 md:hidden",
 };
 export { Styles };
+
+const tableCell = cva("px-5 text-sm first:pl-6", {
+	variants: { density: { comfortable: "py-4", compact: "py-2" } },
+	defaultVariants: { density: "comfortable" },
+});
+export { tableCell };

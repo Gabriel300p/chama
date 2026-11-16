@@ -1,4 +1,8 @@
-import { requestSchema } from "@chama/domain";
+import {
+	attentionMinutesSchema,
+	availabilityChangeSchema,
+	requestSchema,
+} from "@chama/domain";
 import { z } from "zod";
 
 const sessionSchema = z.object({
@@ -54,6 +58,7 @@ const errorSchema = z.object({
 		"unavailable",
 		"capacity",
 		"session_expired",
+		"paused",
 	]),
 });
 export {
@@ -65,3 +70,23 @@ export {
 	resetSchema,
 	errorSchema,
 };
+
+const settingsSchema = z.object({
+	attentionMinutes: attentionMinutesSchema,
+	stores: z.array(
+		z.object({
+			storeId: z.string(),
+			paused: z.boolean(),
+			reason: z.string().nullable(),
+		}),
+	),
+});
+const settingsResultSchema = sessionSchema.extend({ settings: settingsSchema });
+const availabilitySchema = availabilityChangeSchema.and(
+	z.object({ sessionId: z.uuid() }),
+);
+const attentionSchema = z.object({
+	sessionId: z.uuid(),
+	minutes: attentionMinutesSchema,
+});
+export { settingsResultSchema, availabilitySchema, attentionSchema };

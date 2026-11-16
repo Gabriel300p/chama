@@ -186,3 +186,21 @@ CSV exporta todos os resultados filtrados, na ordenação atual e somente com as
 Sucesso do envio usa toast com identificação do pedido e ação “Ver solicitação”, mantendo o formulário pronto para novo pedido. Nome/telefone permanecem na sessão; referência/mensagem são limpas e as pendências atualizadas. Validação e falhas de envio continuam junto do formulário. Toasts não tomam foco ao aparecer, pausam por hover/foco e permitem fechamento; abrir/fechar o detalhe por essa ação mantém uma rota de foco utilizável.
 
 A API compartilhada integrada em paralelo foi preservada conforme a seção 12. Esta etapa não acrescenta serviço, autenticação, notificações externas ou ações de cancelar/editar/confirmar pelo solicitante. [Componentes e contratos](../../packages/ui/README.md).
+
+
+## 14. Portfólio público e isolamento por visitante — 16/11/2026
+
+A publicação autorizada usa Vercel Hobby para a Central, apresentação e três apps; a API permanece em memória na VPS existente, em processo separado do preview privado. O caminho `/api` mantém a mesma origem para os navegadores e encaminha o tráfego por HTTPS a uma porta dedicada de Tailscale Funnel. Isso substitui o adiamento de publicação pública descrito nas seções anteriores, preservando seus registros históricos.
+
+Cada visitante tem uma sala em memória compartilhada pelas suas abas, identificada por cookie HttpOnly/Secure. Outros navegadores recebem salas distintas. Limpar/restaurar afeta somente essa sala. Duas horas de inatividade expiram a demonstração; há limites de 100 salas e 500 contatos por sala. Expiração ou reinício não reenviam formulários automaticamente. A retomada é explícita e preserva o rascunho. Não há banco, login de produção ou notificação externa. [Contrato e operação públicos](../architecture/public-portfolio.md).
+
+A trilha de apresentação reserva 12 minutos para problema, escolhas, produto, linguagem, construção com IA e evidências. Depois, até 15 minutos de exploração pela pessoa avaliadora. Preparação e testes técnicos não equivalem a apresentação realizada ou pesquisa com usuários.
+
+
+## 15. Integração das configurações do Admin — 16/11/2026
+
+A interface da frente própria do Admin foi integrada a partir de cópia somente leitura do checkout revisado, preservando seu preview e trabalho local. O registro de origem está em [admin-import.json](../evidence/chama-portfolio/admin-import.json). O acesso normal usa a API; `scenario` e `settingsScenario` explícitos preservam os cenários locais isolados.
+
+Neste recorte, L02 passa a ser disponibilidade por loja com motivo obrigatório para pausa e um tempo de atenção inteiro positivo para a operação. Isso substitui os campos de nome/telefone configuráveis da primeira v1: participantes continuam fictícios e fixos. Pausar bloqueia novos registros no servidor; retomar permite enviar o formulário preservado. Outra loja continua disponível, contatos anteriores podem ser confirmados e retries de uma operação já aceita devolvem o mesmo registro mesmo durante a pausa. O tempo de atenção apenas destaca pendências; não é SLA nem confirmação automática.
+
+Configurações acompanham a sala do visitante e são atualizadas por SSE. Recarregar preserva os valores enquanto a sala existir; limpar/restaurar a demonstração os reinicia. Preferências de colunas/densidade/página pertencem ao navegador e não alteram dados operacionais. Sem apoio integrado ou edição/cancelamento de contatos pelo Admin.
