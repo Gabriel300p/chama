@@ -43,3 +43,7 @@ A página local está em `/case/`. `tools/export-site.py` copia o case para a ra
 ## Revisão 2.1.1 — seleção e posição das fotos
 
 Gabriel confirmou a lojista na hero e o ciclista na seção seguinte, recuperando os mockups anteriores e excluindo a cena de conversa no balcão. Foram restauradas as bases de camiseta, bolsa, placa, vitrine, celular e tablet da revisão 2.0. As telas dos dispositivos permanecem escuras e substituíveis. O guia, a paleta, o símbolo e a tipografia permanecem os da revisão 2.1. A hero usa o retrato com enquadramento próprio; a seção seguinte preserva a bicicleta inteira. Nenhuma imagem nova foi gerada. A revisão anterior está em `/historico/v2-1/`.
+
+## Retorno à hero original com o ciclista
+
+Gabriel pediu: “Volte para a versão inical, com o hero com o bike”. A hero e a seção editorial seguinte retomam a composição da revisão 2.1: ciclista na abertura e lojista na seção de personalidade. Os mockups recuperados e o guia escuro permanecem vigentes. A mudança de centralização foi substituída por esse retorno.

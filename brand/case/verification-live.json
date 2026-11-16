@@ -1,17 +1,17 @@
 {
   "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
-  "deployment_id": "appgdep_6afa6c82e0b88191a6a58a0fb91415c3",
+  "deployment_id": "appgdep_6afa7226ee848191990bd42146c5a3a5",
   "status": "passed",
   "routes": [
     {
       "path": "/",
       "status": 200,
-      "bytes": 21886
+      "bytes": 21885
     },
     {
       "path": "/styles.css",
       "status": 200,
-      "bytes": 19755
+      "bytes": 18815
     },
     {
       "path": "/components/device-mockup.js",
@@ -76,5 +76,6 @@
       "status": 307
     }
   ],
-  "zip_sha256": "384435b79bc3218e8ecb6d594bf0336ae16aadf9a0e999abcb3ab949d65364a8"
+  "zip_sha256": "384435b79bc3218e8ecb6d594bf0336ae16aadf9a0e999abcb3ab949d65364a8",
+  "css_sha256": "6c0fe4fa2c03105323a10f7302b328f9a2fe270a7cd3fa4bad9fa3e85218c71c"
 }

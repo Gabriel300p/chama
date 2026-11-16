@@ -66,8 +66,8 @@
       "prompts": "image-prompts-v20.json"
     }
   ],
-  "hero": "loja-editorial-v21",
-  "following_section": "hero-bairro-v21",
+  "hero": "hero-bairro-v21",
+  "following_section": "loja-editorial-v21",
   "counter_conversation_photo_restored": false,
   "stock_assets_in_current_delivery": false,
   "logo": "Exact approved vector paths applied separately"
