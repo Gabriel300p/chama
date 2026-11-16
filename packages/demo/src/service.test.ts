@@ -12,7 +12,7 @@ describe("Serviço local da revisão", () => {
 	it("começa com histórico atendido e reserva pendências para testes explícitos", async () => {
 		const normal = new LocalContactService();
 		const initial = await normal.list();
-		expect(initial).toHaveLength(3);
+		expect(initial).toHaveLength(60);
 		expect(initial.every((row) => row.status === "attended")).toBe(true);
 		const created = await normal.create("esquina", Data, "manual");
 		expect(created.status).toBe("pending");
