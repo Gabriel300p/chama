@@ -11,6 +11,7 @@ export type TextFilterSize = "sm" | "md" | "lg";
 export const DEFAULT_TEXT_FILTER_PLACEHOLDER = "Pesquisar...";
 
 export interface TextFilterProps {
+	id?: string;
 	value?: string;
 	onChange: (value: string) => void;
 	placeholder?: string;
@@ -36,6 +37,7 @@ const CLEAR_BUTTON_SIZES = {
 } as const;
 
 export function TextFilter({
+	id,
 	value = "",
 	onChange,
 	placeholder = DEFAULT_TEXT_FILTER_PLACEHOLDER,
@@ -56,6 +58,7 @@ export function TextFilter({
 	return (
 		<div className={cn("relative", className)}>
 			<Input
+				id={id}
 				ref={inputRef}
 				value={value}
 				onChange={(event) => onChange(event.target.value)}

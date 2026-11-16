@@ -2,23 +2,30 @@
 
 .chama-store {
 	color-scheme: dark;
-	--background: #121212;
-	--foreground: #f5f5f5;
-	--card: #1c1c1c;
-	--field: #292929;
+	--background: #101112;
+	--foreground: #f2f1ef;
+	--card: #17191b;
+	--field: #252729;
+	--store-shell: #141617;
+	--toast-brand-background: #0e2927;
+	--toast-brand-foreground: #fef3c7;
+	--toast-brand-muted: #c0d3cc;
+	--toast-brand-accent: #a7c4b5;
 	--primary: #ea580c;
 	--primary-foreground: #121212;
 	--primary-hover: #f07630;
 	--primary-pressed: #d9510b;
-	--secondary: #242424;
-	--muted-foreground: #b5b5b5;
-	--border: #3a3a3a;
+	--scene: #173b38;
+	--scene-foreground: #a7c4b5;
+	--secondary: #252729;
+	--muted-foreground: #aaa7a3;
+	--border: #ffffff1a;
 	--focus: #ea580c;
 	--destructive: #f09898;
 	--status-pending: #f3cc79;
 	--status-attended: #86d3a7;
 	--status-info: #93c5fd;
-	--input-autofill: #292929;
+	--input-autofill: var(--field);
 	--glow: 0 4px 24px -8px #ea580c66;
 }
 
@@ -31,5 +38,5 @@ body {
 }
 ::selection {
 	background: #134e4a;
-	color: #f5f5f5;
+	color: var(--foreground);
 }

@@ -1,0 +1,14 @@
+{
+  "app": "loja",
+  "publishedMetadata": {
+    "app": "loja",
+    "parentRevision": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+    "sourceDirty": true,
+    "sourceDigest": "7bc83d5d660953e9e63f159d46ea2f0211c8ba2a7342f25d0a032c7f8b5eb360",
+    "builtAt": "2026-11-16T22:39:50.723583+00:00",
+    "mockBase": "three-stores-gabriel-six-contacts"
+  },
+  "filesMatchedToPublishedManifest": 322,
+  "source": "Immutable published file manifest; bytes recovered from existing checkouts and their saved before snapshots.",
+  "unrelatedWorkingTreesModified": false
+}

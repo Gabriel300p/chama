@@ -20,4 +20,6 @@ export { Pagination } from "./Pagination";
 export { ServiceNotice } from "./ServiceNotice";
 export { StateTransition } from "./StateTransition";
 export { Status } from "./Status";
+export { TableQueryActions } from "./TableQueryActions";
+export { TableSortControls } from "./TableSortControls";
 export * from "./Toast";

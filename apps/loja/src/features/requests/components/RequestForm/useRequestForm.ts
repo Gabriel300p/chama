@@ -1,5 +1,6 @@
 import { useCreateContact } from "@chama/data";
 import {
+	type Contact,
 	ContactServiceError,
 	type Participant,
 	type RequestData,
@@ -8,14 +9,18 @@ import {
 } from "@chama/domain";
 import { useToast } from "@chama/ui/composites";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { draftAfterSend, initialDraft } from "../../model/session";
 import { useRequesterSession } from "../../model/session-context";
 
-function useRequestForm(pair: Participant, onExisting: (id: string) => void) {
+function useRequestForm(
+	pair: Participant,
+	onCreated: (contact: Contact) => void,
+	onSending: (sending: boolean) => void,
+) {
 	const session = useRequesterSession();
-	const { showToast, removeToast } = useToast();
+	const { showToast } = useToast();
 	const form = useForm<RequestInput, unknown, RequestData>({
 		resolver: zodResolver(requestSchema),
 		defaultValues: session.drafts[pair.id] ?? initialDraft(pair),
@@ -24,6 +29,9 @@ function useRequestForm(pair: Participant, onExisting: (id: string) => void) {
 	});
 	const mutation = useCreateContact();
 	const attempt = useRef({ signature: "", id: "" });
+	const inFlight = useRef(false);
+	const duplicateAllowed = useRef(false);
+	const [review, setReview] = useState<RequestData | null>(null);
 	const duplicateId =
 		mutation.error instanceof ContactServiceError
 			? mutation.error.existingId
@@ -31,42 +39,60 @@ function useRequestForm(pair: Participant, onExisting: (id: string) => void) {
 	const saveDraft = () => {
 		session.saveDraft(pair.id, form.getValues());
 	};
-	const send = (data: RequestData, allowDuplicate = false) => {
-		if (mutation.isPending) return;
+	const prepare = (data: RequestData) => {
+		duplicateAllowed.current = false;
+		mutation.reset();
+		saveDraft();
+		setReview(data);
+	};
+	const edit = () => {
+		mutation.reset();
+		setReview(null);
+	};
+	const send = async (allowDuplicate = duplicateAllowed.current) => {
+		if (!review || inFlight.current) return;
+		const data = review;
+		inFlight.current = true;
+		duplicateAllowed.current = allowDuplicate;
+		onSending(true);
 		const signature = JSON.stringify({ data, allowDuplicate });
 		if (signature !== attempt.current.signature)
 			attempt.current = { signature, id: crypto.randomUUID() };
-		mutation.mutate(
-			{
+		try {
+			const contact = await mutation.mutateAsync({
 				storeId: pair.id,
 				data,
 				operationId: attempt.current.id,
 				allowDuplicate,
-			},
-			{
-				onSuccess: (contact) => {
-					const next = draftAfterSend(data);
-					session.saveDraft(pair.id, next);
-					form.reset(next);
-					const toastId = showToast({
-						type: "success",
-						title: "Retorno solicitado",
-						message: `Pedido ${contact.reference}.`,
-						action: {
-							label: "Ver solicitação",
-							onClick: () => {
-								onExisting(contact.id);
-								removeToast(toastId);
-							},
-						},
-					});
-					attempt.current = { signature: "", id: "" };
-					// Wait for the submitted fieldset to become enabled in the committed render.
-					requestAnimationFrame(() => form.setFocus("reference"));
-				},
-			},
-		);
+			});
+			const next = draftAfterSend(data);
+			session.saveDraft(pair.id, next);
+			form.reset(next);
+			showToast({
+				type: "success",
+				variant: "brand",
+				title: "Chama enviado!",
+				message: `${contact.courier} recebeu o pedido ${contact.reference}. Agora é aguardar o retorno.`,
+			});
+			attempt.current = { signature: "", id: "" };
+			setReview(null);
+			onCreated(contact);
+		} catch {
+			// React Query retains the error for the review and duplicate states.
+		} finally {
+			inFlight.current = false;
+			onSending(false);
+		}
 	};
-	return { form, mutation, duplicateId, send, saveDraft };
+	return {
+		form,
+		mutation,
+		duplicateId,
+		send,
+		saveDraft,
+		review,
+		prepare,
+		edit,
+	};
 }
 export { useRequestForm };

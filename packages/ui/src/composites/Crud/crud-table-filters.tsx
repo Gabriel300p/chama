@@ -14,6 +14,7 @@ export interface CrudTableFilterChip {
 
 export interface CrudTableFiltersProps {
 	actions?: React.ReactNode;
+	inlineActions?: boolean;
 	children?: React.ReactNode;
 	chips?: CrudTableFilterChip[];
 	className?: string;
@@ -26,6 +27,7 @@ export interface CrudTableFiltersProps {
 
 export function CrudTableFilters({
 	actions,
+	inlineActions = false,
 	children,
 	chips = [],
 	className,
@@ -39,14 +41,24 @@ export function CrudTableFilters({
 
 	return (
 		<div className={cn("space-y-3", className)}>
-			<div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
-				{search ? <div className="min-w-0 md:w-auto">{search}</div> : null}
+			<div
+				className={cn(
+					"flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center",
+					inlineActions && "flex-row flex-wrap items-center",
+				)}
+			>
+				{search ? (
+					<div className={cn("min-w-0 md:w-auto", inlineActions && "w-full")}>
+						{search}
+					</div>
+				) : null}
 
 				{children ? (
 					<div
 						className={cn(
 							"-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0",
 							filtersClassName,
+							inlineActions && "contents",
 						)}
 					>
 						{children}
@@ -71,7 +83,12 @@ export function CrudTableFilters({
 					</div>
 				) : null}
 				{actions ? (
-					<div className="flex shrink-0 items-center gap-2 self-end md:ml-auto md:self-auto">
+					<div
+						className={cn(
+							"flex shrink-0 items-center gap-2 self-end md:ml-auto md:self-auto",
+							inlineActions && "self-auto",
+						)}
+					>
 						{actions}
 					</div>
 				) : null}

@@ -11,6 +11,7 @@ describe("mock de operação exclusivo do Admin", () => {
 			stores: [
 				{ storeId: "esquina", paused: false, reason: null },
 				{ storeId: "central", paused: false, reason: null },
+				{ storeId: "jardim", paused: false, reason: null },
 			],
 		});
 		await service.setAvailability({
@@ -21,6 +22,7 @@ describe("mock de operação exclusivo do Admin", () => {
 		expect((await service.read()).stores).toEqual([
 			{ storeId: "esquina", paused: true, reason: "Pausa da equipe" },
 			{ storeId: "central", paused: false, reason: null },
+			{ storeId: "jardim", paused: false, reason: null },
 		]);
 		expect(
 			await service.setAvailability({ storeId: "esquina", paused: false }),
@@ -71,6 +73,7 @@ describe("mock de operação exclusivo do Admin", () => {
 			stores: [
 				{ paused: true, reason: "A" },
 				{ paused: true, reason: "B" },
+				{ paused: false, reason: null },
 			],
 		});
 	});

@@ -32,11 +32,15 @@ export interface CrudMobileCardDetailItem {
 }
 
 export interface CrudMobileCardConfig {
+	className?: string;
+	appearance?: "default" | "soft";
+	subtitleClassName?: string;
 	actions?: React.ReactNode;
 	avatar?: React.ReactNode;
 	detailItems?: CrudMobileCardDetailItem[];
 	footer?: React.ReactNode;
 	preview?: React.ReactNode;
+	hidePreviewWhenExpanded?: boolean;
 	previewItem?: CrudMobileCardDetailItem;
 	subtitle?: React.ReactNode;
 	title: React.ReactNode;
@@ -58,7 +62,7 @@ function CrudMobileCardDetailRow({
 	item: CrudMobileCardDetailItem;
 	variant?: "preview" | "expanded";
 }) {
-	const isStacked = variant === "expanded" && item.layout === "stacked";
+	const isStacked = item.layout === "stacked";
 
 	return (
 		<div
@@ -70,7 +74,12 @@ function CrudMobileCardDetailRow({
 				item.className,
 			)}
 		>
-			<dt className="flex max-w-[8.5rem] min-w-0 items-start gap-2 font-medium text-muted-foreground">
+			<dt
+				className={cn(
+					"flex min-w-0 items-start gap-2 font-medium text-muted-foreground",
+					!isStacked && "max-w-[8.5rem]",
+				)}
+			>
 				{item.icon ? (
 					<span className="mt-0.5 shrink-0 text-muted-foreground">
 						{item.icon}
@@ -81,7 +90,8 @@ function CrudMobileCardDetailRow({
 			<dd
 				className={cn(
 					"min-w-0 font-medium break-words text-foreground",
-					isStacked ? "pl-6 text-left" : "text-right",
+					isStacked ? "text-left" : "text-right",
+					isStacked && item.icon && "pl-6",
 					variant === "preview" && "text-foreground",
 					item.valueClassName,
 				)}
@@ -111,12 +121,16 @@ function CrudMobileRecordCard({
 				}
 			: undefined);
 
+	const showPreview = Boolean(
+		previewItem && (!isExpanded || !card.hidePreviewWhenExpanded),
+	);
 	return (
 		<article
 			data-slot="crud-mobile-card"
 			className={cn(
 				"overflow-hidden rounded-md border border-border/60 bg-card/35 shadow-[0_1px_0_rgba(255,255,255,0.03),0_14px_28px_rgba(0,0,0,0.18)] transition-colors",
 				isSelected && "border-primary/65 shadow-primary/10 bg-card/55",
+				card.className,
 			)}
 		>
 			<div className="flex items-start gap-3 p-4">
@@ -127,7 +141,12 @@ function CrudMobileRecordCard({
 						{card.title}
 					</h3>
 					{card.subtitle ? (
-						<p className="mt-0.5 truncate text-sm leading-5 text-muted-foreground">
+						<p
+							className={cn(
+								"mt-0.5 truncate text-sm leading-5 text-muted-foreground",
+								card.subtitleClassName,
+							)}
+						>
 							{card.subtitle}
 						</p>
 					) : null}
@@ -166,8 +185,15 @@ function CrudMobileRecordCard({
 				</div>
 			</div>
 
-			{previewItem ? (
-				<div className="border-t border-dashed border-border/75 bg-card/25 px-4 py-3">
+			{showPreview && previewItem ? (
+				<div
+					className={cn(
+						"border-t border-border/75 px-4 py-3",
+						card.appearance === "soft"
+							? "bg-transparent"
+							: "border-dashed bg-card/25",
+					)}
+				>
 					<dl>
 						<CrudMobileCardDetailRow item={previewItem} variant="preview" />
 					</dl>
@@ -178,7 +204,7 @@ function CrudMobileRecordCard({
 				<div
 					className={cn(
 						"space-y-4 bg-card/15 px-4 pb-4",
-						previewItem
+						showPreview
 							? "pt-0"
 							: "border-t border-dashed border-border/75 pt-3.5",
 					)}

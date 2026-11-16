@@ -1,4 +1,4 @@
-import type { RequestData } from "@chama/domain";
+import type { Contact, RequestData } from "@chama/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContactRuntime } from "./context";
 import { contactKeys } from "./query-keys";
@@ -32,8 +32,20 @@ function useCreateContact() {
 				input.operationId,
 				input.allowDuplicate,
 			),
-		onSuccess: () =>
-			client.invalidateQueries({ queryKey: contactKeys.all(id) }),
+		onSuccess: (contact) => {
+			// Preserve the server's accepted receipt even if the refresh fails.
+			for (const key of [
+				contactKeys.list(id),
+				contactKeys.list(id, contact.storeId),
+			]) {
+				client.setQueryData<Contact[]>(key, (current) =>
+					current
+						? [contact, ...current.filter((row) => row.id !== contact.id)]
+						: undefined,
+				);
+			}
+			return client.invalidateQueries({ queryKey: contactKeys.all(id) });
+		},
 	});
 }
 function useConfirmContact() {

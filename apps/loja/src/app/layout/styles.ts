@@ -1,5 +1,4 @@
 const LayoutStyles = {
-	header: "bg-[#161616]",
 	inner:
 		"mx-auto flex max-w-[1264px] flex-wrap items-center gap-x-7 px-5 pt-3 min-[700px]:min-h-[76px] min-[700px]:flex-nowrap min-[700px]:px-8 min-[700px]:pt-0",
 	brand: "flex min-h-12 shrink-0 items-center",

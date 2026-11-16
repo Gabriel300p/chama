@@ -11,6 +11,7 @@ function historyMobileCard(
 ): CrudMobileCardConfig {
 	return {
 		title: `Pedido ${contact.reference}`,
+		hidePreviewWhenExpanded: true,
 		subtitle: hidden.includes("status") ? undefined : (
 			<Status status={contact.status} />
 		),
@@ -28,7 +29,7 @@ function historyMobileCard(
 				? [
 						{
 							id: "message",
-							label: "Mensagem completa",
+							label: "Mensagem",
 							layout: "stacked" as const,
 							value: contact.message,
 							valueClassName: "whitespace-pre-wrap break-words",

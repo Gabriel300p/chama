@@ -1,14 +1,14 @@
 import { appPathname } from "@chama/config/navigation";
 import { useContactRuntime } from "@chama/data";
 import { ServiceNotice } from "@chama/ui/composites";
-import { Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { Outlet, useRouterState } from "@tanstack/react-router";
 import {
 	RequestDetails,
 	useRequesterController,
 	WorkspaceContext,
 } from "../../features/requests";
 import { Header } from "./Header";
-import { LayoutStyles } from "./styles";
+import { PageEntrance } from "./PageEntrance";
 
 function RequesterLayout() {
 	const workspace = useRequesterController();
@@ -18,33 +18,41 @@ function RequesterLayout() {
 	});
 	return (
 		<WorkspaceContext.Provider value={workspace}>
-			<a className="skip-link" href="#content">
+			<a
+				className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-foreground focus:px-5 focus:py-3 focus:text-background"
+				href="#content"
+			>
 				Pular para conteúdo
 			</a>
 			<Header store={workspace.pair.store} />
-			<main id="content" tabIndex={-1} className={LayoutStyles.main}>
-				<div className={LayoutStyles.heading}>
-					<h1 className={LayoutStyles.title}>
-						{history ? "Meus contatos" : "Pedir retorno"}
+			<main
+				id="content"
+				tabIndex={-1}
+				className="mx-auto w-full max-w-[1264px] px-4 pb-6 pt-8 md:px-8 md:pt-10"
+			>
+				<div className="mb-7 space-y-2">
+					<h1 className="font-display text-4xl font-medium leading-tight tracking-tight">
+						{history
+							? "Meus contatos"
+							: workspace.selected
+								? "Seu chama, de perto."
+								: "Pedir retorno"}
 					</h1>
-					<p className={LayoutStyles.subtitle}>
+					<p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
 						{history
 							? "Acompanhe suas solicitações, do envio à conversa."
-							: "Conte o que precisa e peça um retorno ao entregador."}
+							: workspace.selected
+								? "Acompanhe o contato ou comece uma nova solicitação."
+								: "Conte o que precisa e peça um retorno ao entregador."}
 					</p>
 				</div>
 				<ServiceNotice
 					status={connection}
-					isolated={!service.subscribe}
 					onRestart={() => void service.renewSession?.().catch(() => {})}
 				/>
-				<Outlet />
-				<footer className={LayoutStyles.footer}>
-					<span>Chama · {workspace.pair.store}</span>
-					<Link to="/__demo" search={workspace.search}>
-						Dados de demonstração
-					</Link>
-				</footer>
+				<PageEntrance identity={history ? "history" : "request"}>
+					<Outlet />
+				</PageEntrance>
 			</main>
 			<RequestDetails
 				contact={workspace.query.data?.find(

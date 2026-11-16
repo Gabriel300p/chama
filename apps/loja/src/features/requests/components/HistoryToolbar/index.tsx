@@ -51,6 +51,7 @@ function HistoryToolbar({
 	return (
 		<section aria-label="Filtros do histórico">
 			<CrudTableFilters
+				inlineActions
 				actions={actions}
 				chips={chips}
 				hasActiveFilters={chips.length > 0}
@@ -69,7 +70,10 @@ function HistoryToolbar({
 			>
 				<Funnel
 					title="Situação"
-					icon={<CircleHalfIcon aria-hidden="true" />}
+					className="gap-1 px-2 text-xs has-[>svg]:px-2 sm:gap-2 sm:px-5 sm:text-sm sm:has-[>svg]:px-5"
+					icon={
+						<CircleHalfIcon className="hidden sm:block" aria-hidden="true" />
+					}
 					selectionMode="single"
 					placeholder="Buscar situação…"
 					emptyLabel="Nenhuma situação encontrada"
@@ -89,7 +93,10 @@ function HistoryToolbar({
 				/>
 				<Funnel
 					title="Período"
-					icon={<CalendarBlankIcon aria-hidden="true" />}
+					className="gap-1 px-2 text-xs has-[>svg]:px-2 sm:gap-2 sm:px-5 sm:text-sm sm:has-[>svg]:px-5"
+					icon={
+						<CalendarBlankIcon className="hidden sm:block" aria-hidden="true" />
+					}
 					selectionMode="single"
 					placeholder="Buscar período…"
 					emptyLabel="Nenhum período encontrado"
