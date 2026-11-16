@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-16T22:49:51.160643+00:00",
+  "checkedAt": "2026-11-16T22:52:10.760065+00:00",
   "owner": "Gabriel",
   "environment": "Demonstração pública",
   "repository": "https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto",
@@ -10,8 +10,8 @@
       "id": "central",
       "label": "Central antes desta revisão",
       "url": "https://chama-portfolio.vercel.app",
-      "revision": "eae22ba0a7c3c142599c8bc5f81341371d868a7d",
-      "builtAt": "2026-11-16T22:45:13.571Z",
+      "revision": "1191bc1a1e5770cdcaaf245f53843bddd79f9a94",
+      "builtAt": "2026-11-16T22:50:07.431Z",
       "sourceDirty": false
     },
     {
