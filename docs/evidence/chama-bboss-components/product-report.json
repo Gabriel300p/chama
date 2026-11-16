@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-16T05:57:39.172Z",
+  "results": [
+    {
+      "name": "Layouts responsivos e acessibilidade das três aplicações",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: fluxos da versão reconstruída",
+      "passed": true
+    },
+    {
+      "name": "Entregador: lista parcialmente visível, expansão e seleção",
+      "passed": true
+    },
+    {
+      "name": "Entregador: diálogo, cancelamento e confirmação explícita",
+      "passed": true
+    },
+    {
+      "name": "Entregador: gesto de arrastar e mensagem longa",
+      "passed": true
+    },
+    {
+      "name": "Admin: painel, períodos reais, paginação e métricas do conjunto completo",
+      "passed": true
+    },
+    {
+      "name": "Admin: filtros combinados, URL e detalhe de operação",
+      "passed": true
+    },
+    {
+      "name": "Estados vazios, opção de tentar novamente e dupla independente",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
