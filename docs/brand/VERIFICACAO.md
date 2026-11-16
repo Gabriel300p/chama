@@ -11,3 +11,7 @@ Capturas foram inspecionadas; os checks não equivalem a pesquisa de usabilidade
 A atualização concorrente do backlog `694ab57` foi incorporada. Fonte publicada `2d70e6a`, integrada em `c77e9b3`; metadados em [publication.json](../evidence/chama-brand-final/publication.json). O scan de runtime de 19:37 a 19:42 UTC retornou zero registros de erro em cada deployment; isso descreve apenas o intervalo consultado. Não foram adicionados serviços nem dependências de runtime. A recuperação dos materiais anteriores está documentada no [README](README.md).
 
 Ajuste posterior: o marco “04 / A mesma marca, em movimento.” foi retirado da evolução, com índice e textos ajustados para três marcos. Publicado e conferido em desktop/celular nos destinos público e privado; a galeria continua em Expressão. Fonte `2f5c112`, integração `551d43a`; detalhes no registro de publicação.
+
+## Enquadramento · kit 2.1.3
+
+A margem esquerda do horizontal era 82,8 unidades, contra 28,0 à direita. O enquadramento agora reserva 55,4 de cada lado. Vertical e símbolo também foram centralizados. Os atributos dos paths permaneceram idênticos em 34 arquivos vetoriais; foram alinhadas 18 assinaturas incorporadas em aplicações e modelos. Os recortes das animações acompanham o novo enquadramento. Os 15 SVGs e 30 PNGs têm margens equilibradas; os derivados PDF preservam o alinhamento. [Comparação visual e verificação](../evidence/chama-brand-final/logo-alignment.json).

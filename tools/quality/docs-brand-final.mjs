@@ -153,7 +153,7 @@ try {
 	);
 	report.checks.push("keyboard chapter index");
 	const expected = hash(
-		await readFile("docs/brand/releases/chama-brand-kit-v2-1-2.zip"),
+		await readFile("docs/brand/releases/chama-brand-kit-v2-1-3.zip"),
 	);
 	for (const route of routes.slice(0, -1)) {
 		await visit(route);

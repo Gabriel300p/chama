@@ -371,11 +371,11 @@ try {
 			await visit("/brand/arquivos");
 			const [kit] = await Promise.all([
 				page.waitForEvent("download"),
-				page.getByRole("link", { name: "Baixar brand kit 2.1.2" }).click(),
+				page.getByRole("link", { name: "Baixar brand kit 2.1.3" }).click(),
 			]);
 			assert.equal(
 				hash(await readFile(await kit.path())),
-				hash(await readFile("docs/brand/releases/chama-brand-kit-v2-1-2.zip")),
+				hash(await readFile("docs/brand/releases/chama-brand-kit-v2-1-3.zip")),
 			);
 			const links = await page
 				.locator("main a[download]")

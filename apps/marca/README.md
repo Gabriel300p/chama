@@ -1,6 +1,6 @@
 # Chama · landing page da marca
 
-App React 19 + TypeScript + Vite no workspace Nx. Porta de desenvolvimento 4324; preview 4424. Reproduz o case escuro aprovado, com ciclista na hero, lojista na seção seguinte, oito cenas e kit 2.1.2.
+App React 19 + TypeScript + Vite no workspace Nx. Porta de desenvolvimento 4324; preview 4424. Reproduz o case escuro aprovado, com ciclista na hero, lojista na seção seguinte, oito cenas e kit 2.1.3.
 
 ```sh
 # Na raiz, com Node 22.12+ e npm:

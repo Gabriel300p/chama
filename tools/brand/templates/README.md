@@ -1,6 +1,6 @@
-# Chama · kit 2.1.2
+# Chama · kit {{VERSION}}
 
-Identidade C — Assinatura. Esta revisão organiza os arquivos e atualiza a documentação; preserva o desenho aprovado, a paleta e as fontes.
+Identidade C — Assinatura. Esta revisão equilibra as margens internas dos arquivos e atualiza os derivados. O desenho, a distância entre chama e letreiro, a paleta e as fontes permanecem os aprovados.
 
 ## Escolher o arquivo
 
