@@ -1,12 +1,20 @@
-# Refinamento da C · uma variação para escolha
+# Refinamento da C · revisão 02 · contorno arredondado
 
-**Escopo:** comparar a C v1 com uma variação menor, mais fluida e com abertura na base. O kit v1 e os apps permanecem intactos. Esta rodada ainda não substitui a identidade distribuída.
+**Escopo atual:** comparar a C v1 com uma variação menor, com o contorno mais inteiro e arredondado da primeira C e abertura na base. O kit v1 e os apps permanecem intactos. Esta rodada ainda não substitui a identidade distribuída.
+
+## Feedback mais recente · 16/11/2026
+
+Gabriel: “Beleza, está melhor, mas tire esse movimento. Deixae ela completa e mais redondo igual a primeira, mas com a parte de baixo vazada igual você fez. Está ficando bom.”
+
+A revisão 02 recupera a ponta vertical, as curvas superiores e as laterais arredondadas da C original. A parte inferior continua aberta. A camada laranja-luz também retoma o desenho da C original, recortada pela nova silhueta para manter a transparência da base. O tamanho menor, o letreiro e a paleta permanecem os mesmos da revisão anterior.
+
+A ponta inclinada e o efeito de giro da revisão 01 foram substituídos por este direcionamento. A contribuição vigente da referência Hotjar limita-se ao respiro inferior. A revisão 01 e sua primeira publicação são recuperáveis pelo commit `08f31d1` e pelo histórico nativo do Site. As imagens desta pasta mostram a revisão atual.
 
 ## Feedback e direção confirmados
 
 Gabriel: “Ele está muito pesado e sólido, precisamos dar mais levesa. Principalmente quando está em negativo. Está muito grande. Ele está parecndo muito com uma coxinha kkkk Queria ver uma variação de como você pode melhorar.”
 
-O usuário preferiu uma silhueta preenchida mais fina, orientada por [Hotjar Flame](https://dribbble.com/shots/4596931-Hotjar-Flame), e confirmou **“Sim, contorno e respiro”** para a abertura na base. Mantêm-se letreiro e paleta da C. O plano aprovado pede uma variação, comparação acessível por link e escolha visual antes de atualizar o kit.
+Na revisão 01, o usuário preferiu uma silhueta preenchida mais fina, orientada por [Hotjar Flame](https://dribbble.com/shots/4596931-Hotjar-Flame), e confirmou **“Sim, contorno e respiro”** para a abertura na base. O feedback acima passa a prevalecer sobre a inclinação e o movimento. Mantêm-se letreiro e paleta da C. O plano aprovado pede uma variação, comparação acessível por link e escolha visual antes de atualizar o kit.
 
 ## Referências e construção
 

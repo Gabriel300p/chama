@@ -1,5 +1,8 @@
 {
   "status": "awaiting_visual_choice",
+  "revision": 2,
+  "direction": "Contorno da C v1 mais arredondado e vertical; abertura inferior preservada.",
+  "latest_feedback": "Beleza, está melhor, mas tire esse movimento. Deixae ela completa e mais redondo igual a primeira, mas com a parte de baixo vazada igual você fez. Está ficando bom.",
   "wordmark_unchanged": true,
   "palette_unchanged": true,
   "wordmark_visible_height": 141.73581,
@@ -10,16 +13,16 @@
   "gap_to_wordmark_height_ratio": 0.25,
   "transform": {
     "translate": [
-      50.52172601366726,
-      44.79930708601677
+      50.69352954004813,
+      52.56006911160489
     ],
-    "scale": 0.7285485704923581
+    "scale": 0.6691390304092902
   },
   "silhouette_bounds": [
-    53.0,
-    18.0,
-    200.4589921258215,
-    232.0
+    48.0,
+    8.0,
+    218.0,
+    241.0
   ],
   "baseline_asset_sha256": {
     "chama-horizontal-colorido.svg": "c0a0ada86cbab7c0cee7b2b971c5f98e9f7f6cd4993b474bc00c19cb218a5998",
@@ -33,10 +36,12 @@
     "observed_image_url": "https://cdn.dribbble.com/userupload/23005872/file/still-661ea8a9f6ae42d315c9c84b4f96aa77.gif?resize=400x0",
     "source_limit": "Image inspected from the Dribbble search result; the exact shot-media binding was not independently established.",
     "contributions": [
-      "ponta inclinada",
-      "curvas com movimento",
       "respiro aberto na base"
     ],
-    "feedback": "Sim, contorno e respiro"
+    "superseded_contributions": [
+      "ponta inclinada",
+      "curvas com movimento"
+    ],
+    "feedback": "A abertura permanece; o usuário pediu retirar o movimento e recuperar o contorno arredondado da primeira C."
   }
 }

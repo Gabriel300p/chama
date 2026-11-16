@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+import re
 import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -21,9 +22,9 @@ NAVY='#0F172A'
 CREAM='#FEF3C7'
 TEAL='#134E4A'
 
-# The bottom indentation is part of this single closed contour, not a painted hole.
-OUTER='M108 18 C146 27 176 58 190 92 C209 140 201 181 175 209 C164 220 151 228 137 232 C151 208 155 188 149 169 C145 156 139 147 130 140 C129 159 124 173 115 180 C105 187 95 187 87 180 C83 196 84 211 91 225 C67 216 53 194 53 168 C53 140 67 119 81 98 C100 70 119 48 108 18 Z'
-LAYER='M108 18 C119 48 100 70 81 98 C67 119 53 140 53 168 C53 194 67 216 91 225 C84 211 83 196 87 180 C97 187 109 183 116 169 C100 166 94 155 98 142 C104 120 128 108 130 87 C133 68 122 39 108 18 Z'
+# Upright outer curves of C v1, with a connected opening replacing the lower edge.
+OUTER='M133 8 C151 36 158 61 149 88 C146 98 141 107 136 115 C152 105 166 83 173 64 C198 94 218 128 218 164 C218 204 195 231 164 241 C174 219 177 196 171 177 C167 161 156 148 145 141 C145 159 139 176 128 184 C116 192 104 191 95 183 C90 204 92 225 99 239 C69 227 48 200 48 166 C48 130 66 103 88 75 C110 47 124 22 133 8 Z'
+LAYER=ET.parse(FINAL/'source/simbolo-c.svg').getroot()[1].attrib['d']
 
 
 def bounds(path):
@@ -75,15 +76,16 @@ def main():
         body=f'<g transform="translate({tx:.7f} {ty:.7f}) scale({factor:.7f})">{symbol(geometry_variant)}</g>'+ET.tostring(new_word,encoding='unicode')
         (ROOT/'assets'/f'variacao-logo-{variant}.svg').write_text(svg(body,width,256,f'Chama — variação C com base aberta — {variant}'))
         (ROOT/'assets'/f'variacao-simbolo-{variant}.svg').write_text(svg(symbol(geometry_variant),256,256,f'Chama — símbolo com base aberta — {variant}'))
-    metrics={'status':'awaiting_visual_choice','wordmark_unchanged':True,'palette_unchanged':True,'wordmark_visible_height':round(word_height,5),'old_symbol_visible_height':round(old_height,5),'new_symbol_visible_height':round(icon_height,5),'new_symbol_to_wordmark_height_ratio':1.1,'height_reduction_percent':round((1-icon_height/old_height)*100,2),'gap_to_wordmark_height_ratio':.25,'transform':{'translate':[tx,ty],'scale':factor},'silhouette_bounds':box,'baseline_asset_sha256':hashes,'reference':{'url':'https://dribbble.com/shots/4596931-Hotjar-Flame','observed_image_url':'https://cdn.dribbble.com/userupload/23005872/file/still-661ea8a9f6ae42d315c9c84b4f96aa77.gif?resize=400x0','source_limit':'Image inspected from the Dribbble search result; the exact shot-media binding was not independently established.','contributions':['ponta inclinada','curvas com movimento','respiro aberto na base'],'feedback':'Sim, contorno e respiro'}}
+    metrics={'status':'awaiting_visual_choice','revision':2,'direction':'Contorno da C v1 mais arredondado e vertical; abertura inferior preservada.','latest_feedback':'Beleza, está melhor, mas tire esse movimento. Deixae ela completa e mais redondo igual a primeira, mas com a parte de baixo vazada igual você fez. Está ficando bom.','wordmark_unchanged':True,'palette_unchanged':True,'wordmark_visible_height':round(word_height,5),'old_symbol_visible_height':round(old_height,5),'new_symbol_visible_height':round(icon_height,5),'new_symbol_to_wordmark_height_ratio':1.1,'height_reduction_percent':round((1-icon_height/old_height)*100,2),'gap_to_wordmark_height_ratio':.25,'transform':{'translate':[tx,ty],'scale':factor},'silhouette_bounds':box,'baseline_asset_sha256':hashes,'reference':{'url':'https://dribbble.com/shots/4596931-Hotjar-Flame','observed_image_url':'https://cdn.dribbble.com/userupload/23005872/file/still-661ea8a9f6ae42d315c9c84b4f96aa77.gif?resize=400x0','source_limit':'Image inspected from the Dribbble search result; the exact shot-media binding was not independently established.','contributions':['respiro aberto na base'],'superseded_contributions':['ponta inclinada','curvas com movimento'],'feedback':'A abertura permanece; o usuário pediu retirar o movimento e recuperar o contorno arredondado da primeira C.'}}
     (ROOT/'manifest.json').write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+'\n')
     html=(ROOT/'tools/template.html').read_text().replace('{{REDUCTION}}',str(round(metrics['height_reduction_percent'])))
     for bg,label,variant in [('creme','Colorida sobre creme','colorido'),('teal','Negativa sobre teal','branco'),('navy','Negativa sobre navy','branco')]:
-        cells=''.join(f'<figure class="logo-cell {bg}"><img src="assets/{kind}-logo-{variant}.svg" alt="{name}: {label}"><figcaption>{name}</figcaption></figure>' for kind,name in [('atual','C atual'),('variacao','Variação mais leve')])
+        cells=''.join(f'<figure class="logo-cell {bg}"><img src="assets/{kind}-logo-{variant}.svg" alt="{name}: {label}"><figcaption>{name}</figcaption></figure>' for kind,name in [('atual','C original'),('variacao','Variação arredondada')])
         html=html.replace('{{'+bg.upper()+'}}',cells)
     for kind,label in [('atual','C atual'),('variacao','Variação mais leve')]:
         sizes=''.join(f'<figure><img src="assets/{kind}-simbolo-{'teal' if size<32 else 'colorido'}.svg" width="{size}" height="{size}" alt="{label} com {size} pixels"><figcaption>{size} px</figcaption></figure>' for size in [16,24,32,48])
         html=html.replace('{{SIZES_'+kind.upper()+'}}',sizes)
+    html=re.sub(r'(assets/variacao-[^" ]+\.svg)(?=")',r'\1?rev=2',html)
     (ROOT/'index.html').write_text(html)
     print(json.dumps({k:metrics[k] for k in ['height_reduction_percent','wordmark_visible_height','old_symbol_visible_height','new_symbol_visible_height']}))
 
