@@ -1,0 +1,59 @@
+{
+  "observedAt": "2026-11-16T06:38:42.441905+00:00",
+  "publicUrl": "https://chama-portfolio.vercel.app",
+  "scope": "gabriel300ps-projects",
+  "project": "chama-portfolio",
+  "plan": "Hobby",
+  "newPaidPlanOrServer": false,
+  "deployment": {
+    "id": "dpl_3MBShk91jqr5NsTh7gSNANwNEyb9",
+    "url": "https://chama-portfolio-a88fhjcz7-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/3MBShk91jqr5NsTh7gSNANwNEyb9",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_3MBShk91jqr5NsTh7gSNANwNEyb9",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "build": {
+    "revision": "09426acc1345348635eafcdfd16a4314740307c2",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T06:17:42.360Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin"
+    ]
+  },
+  "promoted": true,
+  "unauthenticatedBrowserPassed": true,
+  "publicSseMinutes": 3,
+  "validationBypassRevoked": true,
+  "currentAppCodeMatchesPublishedRevision": true,
+  "apiService": {
+    "MainPID": "689243",
+    "NRestarts": "0",
+    "MemoryCurrent": "50671616",
+    "ActiveState": "active",
+    "UnitFileState": "enabled"
+  },
+  "apiUnitSha256": "f7ecfd1231d20d96b433ed2c7adf4b8dc427be610731edf4cd349f002a1e61be",
+  "dataLimits": {
+    "inMemoryOnly": true,
+    "idleHours": 2,
+    "rooms": 100,
+    "contactsPerRoom": 500
+  },
+  "costLimits": "Uses existing VPS/Tailscale resources and Hobby quotas; no new paid subscription. MemoryCurrent is a point-in-time cgroup measurement, not billing or a benchmark."
+}

@@ -72,3 +72,8 @@ Não guardar tokens no código. A validação de um deployment protegido usa a a
 Não foi contratado plano pago, banco ou novo servidor. Há uso adicional do Hobby e da VPS/Tailscale existentes, sujeito às respectivas cotas. Não há custo zero garantido nem SLA: a API depende dessa VPS, do processo em memória e do Funnel. A documentação estática pode continuar disponível se a API cair; os apps mostram falha de conexão e preservam dados locais.
 
 A evidência técnica comprova o comportamento nos cenários executados. Não comprova pesquisa com usuários, benefício operacional ou apresentação já realizada à WeFit.
+
+
+## Resultado publicado
+
+Domínio público conferido sem autenticação: https://chama-portfolio.vercel.app. [Evidência da publicação](../evidence/chama-portfolio/publication.json), [navegador](../evidence/chama-portfolio/public-browser-report.json) e [readback HTTP](../evidence/chama-portfolio/public-readback.json). A unit instalada coincide com a fonte versionada e permanece ativa/habilitada.

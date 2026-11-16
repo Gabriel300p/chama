@@ -1,0 +1,112 @@
+{
+  "observedAt": "2026-11-16T06:32:42.043143+00:00",
+  "origin": "https://chama-portfolio.vercel.app",
+  "access": "Unauthenticated urllib requests; no Vercel token or bypass header",
+  "release": {
+    "revision": "09426acc1345348635eafcdfd16a4314740307c2",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T06:17:42.360Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin"
+    ]
+  },
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "tlsVerified": true,
+      "matchesBuild": true,
+      "sha256": "ffb9044eba522e767a2f45a5ced5555e99a3774112d93b7cd1d43a46a64935ac",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "HIT"
+      }
+    },
+    {
+      "path": "/loja/",
+      "status": 200,
+      "tlsVerified": true,
+      "matchesBuild": true,
+      "sha256": "c4b8ee408df490318834f3cf4529661745d92af420de8222280a78bb00ec700d",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "HIT"
+      }
+    },
+    {
+      "path": "/loja/contatos",
+      "status": 200,
+      "tlsVerified": true,
+      "matchesBuild": true,
+      "sha256": "c4b8ee408df490318834f3cf4529661745d92af420de8222280a78bb00ec700d",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "HIT"
+      }
+    },
+    {
+      "path": "/entregador/",
+      "status": 200,
+      "tlsVerified": true,
+      "matchesBuild": true,
+      "sha256": "d8608a00d4248b7d44359b3fdb361c5c8f6226587da585b8cac2aed7ccec023a",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "HIT"
+      }
+    },
+    {
+      "path": "/admin/",
+      "status": 200,
+      "tlsVerified": true,
+      "matchesBuild": true,
+      "sha256": "f54977b624e5e178f74cf12c5c5286980139ef46b33eeed2b9678b93fb3d703b",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "HIT"
+      }
+    },
+    {
+      "path": "/admin/configuracoes",
+      "status": 200,
+      "tlsVerified": true,
+      "matchesBuild": true,
+      "sha256": "f54977b624e5e178f74cf12c5c5286980139ef46b33eeed2b9678b93fb3d703b",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "HIT"
+      }
+    },
+    {
+      "path": "/apresentacao/solucao",
+      "status": 200,
+      "tlsVerified": true,
+      "matchesBuild": true,
+      "sha256": "ffb9044eba522e767a2f45a5ced5555e99a3774112d93b7cd1d43a46a64935ac",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "HIT"
+      }
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "mode": "public"
+    },
+    "cacheControl": "no-store"
+  },
+  "validationBypassRevoked": true,
+  "deploymentProtectionUnchanged": true
+}

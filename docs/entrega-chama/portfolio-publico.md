@@ -20,7 +20,7 @@ Fonte consultada pelo conector Google Drive: [desafio-wefit_3.pdf](https://drive
 | CA10 | Sala vazia mostra “Nenhum retorno pendente”; novo envio substitui o vazio. | Reinício vazio seguido de criação no fluxo compartilhado. |
 | CA11 | Aviso interno simulado, sem provedor externo; estado somente em memória. | Eventos, testes de expiração/capacidade e operação da unit dedicada. |
 
-A validação local desta integração está em [local-report.json](../evidence/chama-portfolio/local-report.json). A [primeira verificação HTTPS](../evidence/chama-portfolio/first-https-report.json) incluiu três minutos de SSE e isolamento de visitantes, antes da integração final das configurações. A evidência final da publicação será registrada com seu endereço, revisão e horário; relatórios históricos não a substituem.
+A validação local desta integração está em [local-report.json](../evidence/chama-portfolio/local-report.json). A [primeira verificação HTTPS](../evidence/chama-portfolio/first-https-report.json) incluiu três minutos de SSE e isolamento de visitantes, antes da integração final das configurações. A [validação pública final](../evidence/chama-portfolio/public-browser-report.json) passou nos dez grupos, incluindo três minutos de SSE no domínio permanente, sem login ou bypass. A [conferência HTTP](../evidence/chama-portfolio/public-readback.json) compara sete rotas com o build. Revisão, implantação, unit e limites estão em [publication.json](../evidence/chama-portfolio/publication.json). Relatórios históricos não substituem essa execução.
 
 ## Construção e verificações
 
@@ -41,3 +41,12 @@ A IA foi usada para implementar serviço/cliente/interfaces/documentação e exe
 Uma nova demonstração começa com exemplos. Limpar/restaurar afeta apenas seu visitante; duas horas de inatividade ou reinício do processo exigem retomada. Dados operacionais não vão para banco ou localStorage. Preferências visuais da tabela ficam no navegador. Há até 100 salas e 500 contatos por sala.
 
 Não foi contratado plano pago ou novo servidor. Há consumo adicional de RAM/tráfego da VPS, Funnel e cotas Hobby. A disponibilidade da API depende desses componentes; não há SLA. Apoio integrado, autenticação de produção, persistência e notificações externas seguem fora desta entrega. Regras históricas foram preservadas com novas decisões anexadas; [regras.md](../../regras.md) oferece a entrada canônica pedida pelo briefing.
+
+
+## Publicação concluída
+
+Endereço público: https://chama-portfolio.vercel.app. Build da revisão `09426acc1345348635eafcdfd16a4314740307c2`, com árvore limpa no momento da geração; deployment `dpl_3MBShk91jqr5NsTh7gSNANwNEyb9` promovido sem reconstrução. A branch de entrega contém os acréscimos posteriores de documentação e evidência, preservando os mesmos arquivos de apps/pacotes/configuração publicados.
+
+A suite nativa final passou em typecheck/lint/test nos 13 projetos, com 90 testes, e as fronteiras passaram com 355 arquivos. Foram conciliados os componentes CRUD/toast, os cards 3D da Central e a conclusão do Admin com preferências/CSV. Os controles de demonstração e a integração HTTP/SSE foram preservados. O bypass temporário criado pela CLI para validar o deployment foi revogado; a proteção de deployments permaneceu inalterada. O acesso público foi demonstrado por navegador novo e requisições sem credenciais.
+
+A API pública permanece habilitada em sua unit dedicada. O preview estático local usado nos testes pode ser encerrado sem afetar o site ou o serviço público. A tentativa de avisar a outra frente pela ferramenta de conversas foi recusada por `already has an active writer`; seus commits foram conciliados pelo Git e seus consumidores ativos foram preservados.

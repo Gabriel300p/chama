@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-11-16T06:34:54.633321+00:00",
+  "publicFunnelOnlyDedicatedAPI": true,
+  "publicTarget": {
+    "Proxy": "http://127.0.0.1:4331"
+  },
+  "privateHandlerChangesSinceInitialSnapshot": [
+    {
+      "group": "Web",
+      "key": "pure-pandora.tail323ebb.ts.net:19443",
+      "before": {
+        "Handlers": {
+          "/": {
+            "Proxy": "http://127.0.0.1:4425"
+          }
+        }
+      },
+      "after": {
+        "Handlers": {
+          "/": {
+            "Proxy": "http://127.0.0.1:51922"
+          }
+        }
+      }
+    }
+  ],
+  "note": "Initial publication preserved all handlers. Concurrent Admin closeout may redirect its legacy private port; it was not restored or overridden by the portfolio task."
+}

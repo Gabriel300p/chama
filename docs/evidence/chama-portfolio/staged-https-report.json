@@ -1,0 +1,62 @@
+{
+  "observedAt": "2026-11-16T06:29:36.000Z",
+  "origin": "https://chama-portfolio-a88fhjcz7-gabriel300ps-projects.vercel.app",
+  "build": {
+    "revision": "09426acc1345348635eafcdfd16a4314740307c2",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T06:17:42.360Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin"
+    ]
+  },
+  "results": [
+    {
+      "name": "Duas pessoas, seis abas e sess\u00f5es independentes",
+      "passed": true
+    },
+    {
+      "name": "Criar e confirmar reflete nos tr\u00eas apps sem afetar outro visitante",
+      "passed": true,
+      "createMs": 2856,
+      "confirmMs": 3619
+    },
+    {
+      "name": "Perfis, telefones distintos, registro completo e filtro por status (CA01\u2013CA08)",
+      "passed": true
+    },
+    {
+      "name": "Configura\u00e7\u00f5es compartilhadas: pausa, motivo, retomada, aten\u00e7\u00e3o e isolamento (CA09)",
+      "passed": true
+    },
+    {
+      "name": "Perda de resposta permite retry sem duplicar",
+      "passed": true
+    },
+    {
+      "name": "Desconex\u00e3o preserva formul\u00e1rio e recupera o estado sem enviar automaticamente",
+      "passed": true
+    },
+    {
+      "name": "Rotas profundas, links e rascunho preservado",
+      "passed": true
+    },
+    {
+      "name": "Expira\u00e7\u00e3o preserva formul\u00e1rio e permite retomar sem envio autom\u00e1tico",
+      "passed": true
+    },
+    {
+      "name": "Central e apresenta\u00e7\u00e3o independem da sess\u00e3o e abrem os apps p\u00fablicos",
+      "passed": true
+    },
+    {
+      "name": "SSE p\u00fablico permanece funcional durante tr\u00eas minutos",
+      "passed": true,
+      "durationMinutes": 3
+    }
+  ],
+  "errors": [],
+  "insecure": []
+}
