@@ -181,10 +181,10 @@ function Overview() {
 							<div className="docs-callout">
 								<strong>Entrega atual, com limites explícitos</strong>
 								<p>
-									Os três apps Nx possuem dados locais independentes. A
-									sincronização do mock entre perfis segue pendente. Diagramas
-									descrevem a proposta; sua publicação não conclui a integração
-									do produto.
+									Os três apps Nx usam uma API compartilhada em memória e SSE
+									para atualização automática. Cenários explícitos continuam
+									locais e isolados. Sem banco, autenticação de produção ou
+									notificações externas.
 								</p>
 							</div>
 							<p>

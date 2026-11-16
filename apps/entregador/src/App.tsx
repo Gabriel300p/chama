@@ -10,7 +10,7 @@ function App() {
 			(p) => p.id === new URLSearchParams(location.search).get("participant"),
 		) ?? Participants[0];
 	const query = useContacts();
-	const { connection } = useContactRuntime();
+	const { connection, service } = useContactRuntime();
 	return (
 		<div className="courier-app">
 			<a className="skip-link" href="#content">
@@ -20,7 +20,7 @@ function App() {
 				<Brand />
 				<span>{pair.courier.split(" ")[0]}</span>
 			</header>
-			<ServiceNotice status={connection} />
+			<ServiceNotice status={connection} isolated={!service.subscribe} />
 			{query.data ? (
 				<Workspace
 					pair={pair}
@@ -38,7 +38,7 @@ function App() {
 			)}
 			<footer className="courier-review-footer">
 				<a className="courier-review-link" href="/__demo">
-					Demonstração local
+					Demonstração
 				</a>
 			</footer>
 		</div>

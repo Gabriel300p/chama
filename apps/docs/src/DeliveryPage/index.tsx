@@ -34,13 +34,10 @@ function DeliveryPage() {
 									<tr>
 										<th>Loja</th>
 										<td>
-											Formulário, validação, duplicidade, envio ao mock local e
-											acompanhamento.
+											Formulário, validação, duplicidade, envio ao mock
+											compartilhado e acompanhamento.
 										</td>
-										<td>
-											Envio não chega aos outros apps. Pausa e contato habitual
-											persistido ainda ausentes.
-										</td>
+										<td>Pausa e contato habitual persistido ainda ausentes.</td>
 									</tr>
 									<tr>
 										<th>Entregador</th>
@@ -49,8 +46,8 @@ function DeliveryPage() {
 											explícita.
 										</td>
 										<td>
-											Fixtures independentes; sem apoio integrado ou instalação
-											PWA.
+											Dados compartilhados em memória; sem apoio integrado ou
+											instalação PWA.
 										</td>
 									</tr>
 									<tr>
@@ -82,15 +79,16 @@ function DeliveryPage() {
 				},
 				{
 					id: "integracao",
-					title: "O mesmo registro ainda precisa atravessar os apps",
+					title: "O mesmo registro atravessa os três apps",
 					content: (
 						<>
 							<div className="docs-callout">
-								<strong>RN03 · requisito ainda pendente nos apps Nx</strong>
+								<strong>RN03 · serviço compartilhado por HTTP e SSE</strong>
 								<p>
-									UI, contratos e implementação do serviço são compartilhados,
-									mas cada app instancia seus dados em memória. Não existe
-									sincronização entre Loja, Entregador e Admin nesta revisão.
+									A loja cria o registro no servidor em memória. O entregador e
+									o admin recebem o aviso por SSE e consultam os mesmos dados.
+									Confirmar a conversa atualiza histórico e métricas nos três
+									apps.
 								</p>
 							</div>
 							<p>
@@ -100,7 +98,8 @@ function DeliveryPage() {
 								atuais.
 							</p>
 							<p>
-								Recarregar restaura o cenário fictício. Não há backend
+								Recarregar preserva os registros da sessão compartilhada;
+								reiniciar o serviço restaura exemplos. Não há backend
 								operacional, autenticação de produção, notificações externas,
 								mapas ou rastreamento.
 							</p>

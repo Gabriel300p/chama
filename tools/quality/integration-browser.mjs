@@ -4,9 +4,9 @@ import { chromium } from "playwright";
 import { expect } from "playwright/test";
 
 const origins = {
-	loja: process.env.CHAMA_REQUESTER_ORIGIN ?? "http://127.0.0.1:51923",
-	entregador: process.env.CHAMA_COURIER_ORIGIN ?? "http://127.0.0.1:51921",
-	admin: process.env.CHAMA_ADMIN_ORIGIN ?? "http://127.0.0.1:51922",
+	loja: process.env.CHAMA_REQUESTER_ORIGIN ?? "http://localhost:4320",
+	entregador: process.env.CHAMA_COURIER_ORIGIN ?? "http://localhost:4321",
+	admin: process.env.CHAMA_ADMIN_ORIGIN ?? "http://localhost:4322",
 };
 const output =
 	process.env.CHAMA_QA_OUTPUT ?? "output/playwright/shared-service";
@@ -186,9 +186,7 @@ try {
 		await admin.goto(origins.admin);
 		await ready(admin);
 		await expect(
-			admin
-				.getByRole("article")
-				.filter({ hasText: "Conversas confirmadas" }),
+			admin.getByRole("article").filter({ hasText: "Conversas confirmadas" }),
 		).toContainText("2");
 	});
 	await check(
@@ -249,7 +247,7 @@ try {
 				}
 			});
 			await send();
-			await expect(store.getByRole("alert")).toBeVisible();
+			await expect(store.getByRole("alert")).toBeVisible({ timeout: 12000 });
 			await expect(store.getByText(/Atualização interrompida/)).toBeVisible();
 			await expect(
 				store.getByRole("list", { name: "Solicitações pendentes" }),

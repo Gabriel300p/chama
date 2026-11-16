@@ -10,7 +10,10 @@
 | UI | Primitivas, forms e composições de apresentação | Assets e config; nenhum serviço |
 | Data | Consultas/mutações sobre ContactService | Domain |
 | Domain | Contratos, schemas e cálculos | Nenhum runtime React |
-| Demo | Implementação em memória e cenários | Domain; adaptador React usa data |
+| Mock | Regras e fixtures em memória | Domain |
+| Demo | Cenários locais e controles de revisão | Domain, mock e data |
+| Transport | Cliente HTTP/SSE e protocolo | Domain |
+| API | Sessão única e endpoints HTTP/SSE | Domain, mock e protocolo de transport |
 | Assets | Vetores, fontes e tokens aprovados | Nenhum runtime |
 | Config | TypeScript, Biome e portas | Nenhum runtime |
 
@@ -20,7 +23,7 @@
 
 `apps/loja/src/app` contém router, layout e providers. `features/requests` contém páginas, componentes, schemas, hooks e modelos puros. O módulo expõe sua API em `index.ts`; o app não precisa conhecer seus arquivos internos. Componentes não fazem transporte e os hooks de dados não importam fixtures.
 
-Cada app cria seu próprio serviço e QueryClient. Consultas incluem runtime e loja; uma mutação invalida o runtime pertinente. O serviço implementa `ContactService`; trocar o transporte não exige substituir controles ou formular regras dentro da UI. Os exports existentes de `@chama/demo` e `@chama/ui` continuam disponíveis para entregador/admin.
+Cada app cria seu próprio serviço e QueryClient. Consultas incluem runtime e loja; uma mutação invalida o runtime pertinente. No modo compartilhado, cada runtime assina o mesmo serviço por SSE e invalida suas consultas ao receber uma mudança. O serviço implementa `ContactService`; trocar o transporte não exige substituir controles ou formular regras dentro da UI. Os exports existentes de `@chama/demo` e `@chama/ui` continuam disponíveis para entregador/admin.
 
 Rascunhos e contato editado vivem no provider da sessão, separados por loja. Navegar entre formulário e histórico não perde os dados; recarregar os remove. O envio mantém o contato, limpa referência/mensagem e mostra todas as pendências recentes primeiro. Duplicidade continua exigindo confirmação explícita e o serviço reconhece repetições da mesma operação.
 
@@ -38,4 +41,4 @@ Foram adaptados os padrões de composição; não foram copiados singleton de Qu
 
 ## Operação e limites
 
-[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O mock continua local por aplicação, sem autenticação ou sincronização entre perfis.
+[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação, banco ou notificações externas. [Serviço compartilhado e HTTPS](shared-service.md).

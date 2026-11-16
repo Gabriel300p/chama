@@ -17,6 +17,8 @@ class HttpContactService implements ContactService {
 	private stream: EventSource | undefined;
 	private streamConnected = false;
 	private online = () => this.emit({ type: "changed" });
+	private offline = () =>
+		this.emit({ type: "connection", status: "reconnecting" });
 	private listeners = new Set<(event: ContactServiceEvent) => void>();
 	constructor(private readonly baseUrl = "/api") {}
 	private emit(event: ContactServiceEvent) {
@@ -147,8 +149,10 @@ class HttpContactService implements ContactService {
 		this.listeners.add(listener);
 		if (!this.stream) {
 			this.emit({ type: "connection", status: "connecting" });
-			if (typeof window !== "undefined")
+			if (typeof window !== "undefined") {
 				window.addEventListener("online", this.online);
+				window.addEventListener("offline", this.offline);
+			}
 			const stream = new EventSource(`${this.baseUrl}/events`);
 			this.stream = stream;
 			stream.addEventListener("changed", (event: MessageEvent<string>) => {
@@ -177,8 +181,10 @@ class HttpContactService implements ContactService {
 		return () => {
 			this.listeners.delete(listener);
 			if (!this.listeners.size) {
-				if (typeof window !== "undefined")
+				if (typeof window !== "undefined") {
 					window.removeEventListener("online", this.online);
+					window.removeEventListener("offline", this.offline);
+				}
 				this.stream?.close();
 				this.stream = undefined;
 				this.streamConnected = false;

@@ -106,8 +106,9 @@ function DecisionsPage() {
 						<>
 							<p>
 								Prazo e dinâmica da avaliação dependem de alinhamento com o
-								recrutador (L07). A integração do mock, instalação PWA e revisão
-								humana dos novos fluxos continuam separadas da documentação.
+								recrutador (L07). A instalação PWA e a revisão humana dos novos
+								fluxos continuam pendentes. O mock compartilhado integra os três
+								apps por HTTP e SSE.
 							</p>
 							<p>
 								Espera de 15 minutos não é SLA validado. Jornadas não são

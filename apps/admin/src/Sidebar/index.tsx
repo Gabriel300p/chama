@@ -71,7 +71,7 @@ function Sidebar({
 				<span className="workspace-avatar">OP</span>
 				<div>
 					<strong>Operação Chama</strong>
-					<a href="/__demo">Demonstração local</a>
+					<a href="/__demo">Demonstração</a>
 				</div>
 			</div>
 		</aside>

@@ -10,7 +10,7 @@ import { LayoutStyles } from "./styles";
 
 function RequesterLayout() {
 	const workspace = useRequesterController();
-	const { connection } = useContactRuntime();
+	const { connection, service } = useContactRuntime();
 	const history = useRouterState({
 		select: (state) => state.location.pathname === "/contatos",
 	});
@@ -31,7 +31,7 @@ function RequesterLayout() {
 							: "Conte o que precisa e peça um retorno ao entregador."}
 					</p>
 				</div>
-				<ServiceNotice status={connection} />
+				<ServiceNotice status={connection} isolated={!service.subscribe} />
 				<Outlet />
 				<footer className={LayoutStyles.footer}>
 					<span>Chama · {workspace.pair.store}</span>

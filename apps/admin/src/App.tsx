@@ -25,7 +25,7 @@ const Descriptions = {
 };
 function App() {
 	const query = useContacts();
-	const { connection } = useContactRuntime();
+	const { connection, service } = useContactRuntime();
 	const contacts = query.data ?? [];
 	const filter = useFilters(contacts);
 	const [collapsed, setCollapsed] = useState(false);
@@ -55,7 +55,7 @@ function App() {
 				}
 			>
 				<div id="admin-content">
-					<ServiceNotice status={connection} />
+					<ServiceNotice status={connection} isolated={!service.subscribe} />
 					<div className="admin-page-heading">
 						<div>
 							<h1>{Titles[filter.view]}</h1>

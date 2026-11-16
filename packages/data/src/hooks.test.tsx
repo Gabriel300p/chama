@@ -4,6 +4,7 @@ import type {
 	ContactServiceEvent,
 	RequestData,
 } from "@chama/domain";
+import { onlineManager } from "@tanstack/react-query";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -143,4 +144,38 @@ it("atualiza uma consulta iniciada antes do aviso e remove a assinatura ao sair"
 	expect(hook.result.current.data?.[0].reference).toBe("live");
 	hook.unmount();
 	expect(stopped).toBe(true);
+});
+
+it("não enfileira envio offline para executar quando a rede voltar", async () => {
+	const service = new TestService([]);
+	let calls = 0;
+	service.create = async () => {
+		calls += 1;
+		throw new Error("Sem conexão");
+	};
+	const hook = renderHook(() => useCreateContact(), {
+		wrapper: wrapper(service),
+	});
+	onlineManager.setOnline(false);
+	try {
+		await act(async () => {
+			await expect(
+				hook.result.current.mutateAsync({
+					storeId: "esquina",
+					data: {
+						reference: "1",
+						contactName: "Ana",
+						phone: "11900000001",
+						message: "Combinar acesso",
+					},
+					operationId: "offline",
+				}),
+			).rejects.toThrow("Sem conexão");
+		});
+		expect(calls).toBe(1);
+		expect(hook.result.current.isPaused).toBe(false);
+	} finally {
+		onlineManager.setOnline(true);
+	}
+	expect(calls).toBe(1);
 });
