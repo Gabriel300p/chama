@@ -26,22 +26,6 @@ const Examples = [
 		7,
 		"Tenho o número do apartamento. Pode retornar para a loja?",
 	],
-	[
-		"buzina",
-		"4052",
-		"4050",
-		"Carla",
-		12,
-		"A recepção mudou. Pode me ligar antes de chegar?",
-	],
-	[
-		"patties",
-		"5093",
-		"5090",
-		"Diego",
-		3,
-		"O cliente alterou o ponto de encontro. Pode me ligar?",
-	],
 ] as const;
 
 function seedContacts(): Contact[] {
