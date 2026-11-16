@@ -1,6 +1,6 @@
 # Chama
 
-Interface para a loja pedir retorno ao entregador e para a operação acompanhar a conversa. A versão atual usa três aplicações independentes em Nx, com componentes reaproveitados da B-Boss e uma direção visual clara em Manrope, grafite e coral.
+Interface para a loja pedir retorno ao entregador e para a operação acompanhar a conversa. A versão atual usa três aplicações independentes em Nx, com componentes reaproveitados da B-Boss. A loja usa o brand kit 2.1 em tema escuro, Bricolage/Manrope, laranja e teal; entregador e admin mantêm a direção clara anterior.
 
 Este repositório registra uma etapa de trabalho, não a submissão final do desafio. O piloto anterior permite percorrer o mesmo contato nos três perfis; a evolução Nx ainda precisa integrar os dados entre seus aplicativos.
 
@@ -23,13 +23,13 @@ Para o preview: `npm run build` e `npm run preview`. Os comandos são orquestrad
 
 ## Experimentar
 
-- **Loja:** em `/`, preencha referência e mensagem. Confira o telefone resumido e use “Alterar” se necessário. “Meus contatos” abre `/contatos`, com busca, situação e paginação. Voltar ao formulário preserva o rascunho durante a navegação na mesma aba.
+- **Loja:** em `/`, preencha referência e mensagem. Confira o telefone resumido e use “Alterar” se necessário. À direita ficam até três pendências; sem pendências, aparece o passo a passo do contato. “Meus contatos” abre `/contatos`, com busca, situação e paginação. Voltar ao formulário preserva o rascunho durante a navegação na mesma aba.
 - **Entregador:** leia o contato em destaque. A lista inferior permanece parcialmente visível e abre por gesto ou botão. “Ligar para a loja” abre o discador; somente a confirmação explícita muda o estado da conversa.
 - **Admin:** `/` apresenta indicadores, volume, distribuição por loja, pendências e atividade. `/contatos` tem filtros e indicadores próprios; `/atividade` consulta os eventos. Hoje/7/30 dias usam o fuso de São Paulo. “Hoje” começa à meia-noite local. A média usa apenas contatos confirmados com horário registrado.
 
 `/__demo` contém controles de demonstração. Cenários reproduzíveis: `?scenario=empty`, `loading`, `error`, `incoming`, `long`; a segunda dupla usa `?participant=central`. As fixtures cobrem trinta dias. Em `incoming`, chega um contato simulado sem interromper a seleção atual.
 
-**Limite desta entrega:** os dados são locais, independentes por aplicação e reiniciados ao recarregar. Não há backend, autenticação, envio de notificações, sincronização entre perfis, instalação PWA ou deploy. Os números do painel são calculados sobre exemplos, não dados de operação real. Marca definitiva, apoio do admin e pausa da loja continuam fora desta revisão.
+**Limite desta entrega:** os dados são locais, independentes por aplicação e reiniciados ao recarregar. Não há backend, autenticação, envio de notificações, sincronização entre perfis, instalação PWA ou deploy. Os números do painel são calculados sobre exemplos, não dados de operação real. A marca definitiva foi aplicada à loja; apoio do admin e pausa da loja continuam fora desta revisão.
 
 ## Design System & Product Case — Foundation v0.1
 

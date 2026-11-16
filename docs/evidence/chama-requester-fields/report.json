@@ -1,0 +1,47 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:17443",
+  "states": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "borders": [
+        "0px",
+        "0px"
+      ],
+      "panelBackground": "rgb(28, 28, 28)",
+      "violations": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "borders": [
+        "0px",
+        "0px"
+      ],
+      "panelBackground": "rgb(28, 28, 28)",
+      "violations": []
+    },
+    {
+      "name": "empty",
+      "width": 1440,
+      "borders": [
+        "0px",
+        "0px"
+      ],
+      "panelBackground": "rgb(28, 28, 28)",
+      "violations": []
+    },
+    {
+      "name": "history",
+      "width": 1440,
+      "borders": [
+        "0px",
+        "0px"
+      ],
+      "panelBackground": "rgb(28, 28, 28)",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "interaction": "Return contact editing, visible focus and first request passed"
+}

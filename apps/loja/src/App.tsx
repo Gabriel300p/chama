@@ -26,6 +26,7 @@ function App() {
 			<Header store={pair.store} />
 			<main id="content" className="store-main">
 				<div className="page-heading">
+					<p className="store-eyebrow">ÁREA DO SOLICITANTE</p>
 					<h1>{history ? "Meus contatos" : "Pedir retorno"}</h1>
 					<p>
 						{history

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
+import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
-import AxeBuilder from "@axe-core/playwright";
 
 const OUTPUT = "output/playwright/chama-ui-review/after";
 const PORT_OFFSET = Number(process.env.CHAMA_QA_PORT_OFFSET ?? 0);
@@ -109,6 +109,60 @@ try {
 					console.log(`AUDIT ${app} ${width}`);
 				}
 			}
+		},
+	);
+	await check(
+		"Loja: passo a passo vazio dá lugar ao primeiro pedido de retorno",
+		async () => {
+			for (const width of [1440, 390]) {
+				await page.setViewportSize({ width, height: 1000 });
+				await visit("loja", "?scenario=empty");
+				await expect(page.locator(".journey-steps > li")).toHaveCount(3);
+				await expect(
+					page.getByText("Você chama", { exact: true }),
+				).toBeVisible();
+				await expect(page.locator(".recent-list")).toHaveCount(0);
+				await page.evaluate(() => document.fonts.ready);
+				assert(
+					await page
+						.locator(".store-brand img")
+						.evaluate((img) => img.naturalWidth > 0),
+				);
+				assert(
+					await page.evaluate(() =>
+						document.fonts.check('550 24px "Chama Display"'),
+					),
+				);
+				assert(
+					await page.evaluate(
+						() => document.documentElement.scrollWidth <= innerWidth,
+					),
+				);
+				await audit(`loja-vazio-${width}`);
+				await page.screenshot({
+					path: `${OUTPUT}/loja-vazio-${width}.png`,
+					fullPage: true,
+				});
+			}
+			await page.getByLabel("Referência do pedido").fill("PRIMEIRO");
+			await page
+				.getByLabel("O que precisa combinar?")
+				.fill("Combinar o acesso pela portaria.");
+			await page
+				.getByRole("button", { name: "Pedir retorno", exact: true })
+				.click();
+			await expect(
+				page.getByText("Pronto! Retorno solicitado para PRIMEIRO."),
+			).toBeVisible();
+			await expect(page.locator(".journey-card")).toHaveCount(0);
+			await expect(page.locator(".recent-list > li")).toHaveCount(1);
+			await page.locator(".recent-list button").click();
+			await expect(
+				page.getByRole("dialog", { name: "Pedido PRIMEIRO", exact: true }),
+			).toBeVisible();
+			await audit("loja-primeiro-dialogo-mobile");
+			await page.keyboard.press("Escape");
+			await expect(page.locator(".recent-list button")).toBeFocused();
 		},
 	);
 	await check(
@@ -224,6 +278,47 @@ try {
 			await expect(
 				page.getByText("Pronto! Retorno solicitado para 1042."),
 			).toBeVisible();
+		},
+	);
+	await check(
+		"Loja: carregamento, mensagem longa e falha preservam o contexto",
+		async () => {
+			await page.setViewportSize({ width: 390, height: 844 });
+			await page.goto(`${Origins.loja}/?scenario=loading`);
+			await expect(page.getByText("Carregando contatos…")).toBeVisible();
+			await expect(page.locator(".journey-card")).toHaveCount(0);
+			await expect(page.locator(".recent-list > li")).toHaveCount(2);
+			await visit("loja", "?scenario=long");
+			await page.locator(".recent-list button").first().click();
+			await expect(page.locator(".detail-message")).toHaveText(
+				/Precisamos combinar o acesso/,
+			);
+			assert.equal(
+				(await page.locator(".detail-message").textContent()).length,
+				500,
+			);
+			await audit("loja-mensagem-longa-mobile");
+			assert(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth <= innerWidth,
+				),
+			);
+			await visit("loja", "?scenario=error");
+			await page.getByLabel("Referência do pedido").fill("MANTER");
+			await page
+				.getByLabel("O que precisa combinar?")
+				.fill("Não perder o contexto desta tentativa.");
+			await page
+				.getByRole("button", { name: "Pedir retorno", exact: true })
+				.click();
+			await expect(page.locator(".error-banner")).toBeVisible();
+			await expect(page.getByLabel("Referência do pedido")).toHaveValue(
+				"MANTER",
+			);
+			await expect(page.getByLabel("O que precisa combinar?")).toHaveValue(
+				"Não perder o contexto desta tentativa.",
+			);
+			await audit("loja-falha-envio-mobile");
 		},
 	);
 	await check(

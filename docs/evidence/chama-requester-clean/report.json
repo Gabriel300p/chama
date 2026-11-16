@@ -1,0 +1,47 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:17443",
+  "states": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "overflow": false,
+      "panelBorder": "0px",
+      "inputBorder": "1px",
+      "violations": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "overflow": false,
+      "panelBorder": "0px",
+      "inputBorder": "1px",
+      "violations": []
+    },
+    {
+      "name": "empty-desktop",
+      "width": 1440,
+      "overflow": false,
+      "panelBorder": "0px",
+      "inputBorder": "1px",
+      "violations": []
+    },
+    {
+      "name": "empty-mobile",
+      "width": 390,
+      "overflow": false,
+      "panelBorder": "0px",
+      "inputBorder": "1px",
+      "violations": []
+    },
+    {
+      "name": "history",
+      "width": 1440,
+      "overflow": false,
+      "panelBorder": "0px",
+      "inputBorder": "1px",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "interaction": "Dialog, keyboard focus and first request passed"
+}

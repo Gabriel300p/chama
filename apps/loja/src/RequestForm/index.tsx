@@ -15,7 +15,7 @@ function RequestForm({
 }) {
 	const { form, mutation, success, duplicate, send } = useRequestForm(pair);
 	return (
-		<section className="request-panel">
+		<section className="request-panel" aria-label="Pedir retorno">
 			{success && (
 				<div className="success-banner" aria-live="polite">
 					<CheckCircleIcon size={22} />

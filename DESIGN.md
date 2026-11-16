@@ -1,6 +1,22 @@
 # Chama · direção aprovada para a revisão
 
-Substitui a direção do piloto e a primeira composição escura Nx. Plano aprovado pelo usuário: interface clara, acolhedora, Manrope, texto grafite, ação coral; voz descontraída e movimento fluido.
+## Solicitante · revisão escura de 16/11/2026
+
+Direção solicitada por Gabriel e plano aprovado para atualizar o app atual da loja: top bar, formulário maior à esquerda, solicitações à direita e passo a passo da primeira versão quando não houver pendências. Interface sóbria, com cuidado de composição inspirado na Apple, laranja predominante, teal de apoio e glow localizado. Esta revisão substitui a direção clara somente em `apps/loja`; entregador e admin preservam a direção anterior descrita abaixo.
+
+- Fonte de identidade: [brand kit 2.1](brand/final/README.md), [tokens escuros](brand/final/tokens/ui-dark.json) e SVG horizontal reverso refinado. Logo em contornos, nunca redigitado.
+- Referências com pixels inspecionados: [guia escuro](brand/case/previews/dark-guide.png) para hierarquia, contraste e superfícies; [refinamento C](brand/refino-c/previews/desktop.png) para chama arredondada e abertura transparente; captura anterior da loja em `output/playwright/chama-ui-review/after/loja-1440.png` para distribuição funcional. Fontes locais observadas na base `a9bcfc2972389503f8b89ca2ac0489c63e38e812`; aprovação da nova direção vem desta conversa.
+- Fundo #121212; superfícies #1C1C1C/#242424; texto #F5F5F5/#B5B5B5; ação #EA580C com texto #121212. Teal #134E4A no apoio; cores semânticas do kit preservadas. Bricolage Grotesque 550 nos títulos, Manrope na leitura.
+- Top bar de 76px no desktop, conteúdo útil de até 1200px, colunas 60/40 com intervalo de 32px. Abaixo de 900px, formulário seguido pelo acompanhamento; abaixo de 600px, navegação em segunda linha.
+- Glow laranja discreto na ação principal e foco de campos; halo teal apenas na ilustração vazia. Sem pulsação contínua ou animações de entrada em cascata. Preferência de movimento reduzido preservada.
+- Até três pendências, das mais antigas para as mais recentes. Com zero pendências, explicação “Você chama / O entregador recebe / A conversa se resolve”, inclusive se houver conversas anteriores no histórico. Primeiro envio substitui a explicação pela lista.
+- Tema importado apenas pela entrada da loja e aplicado no documento para cobrir os portais de diálogo. Nenhum contrato de API, modelo de dados ou tema compartilhado foi alterado. Controles com mínimo de 48px, limites funcionais e foco visível.
+- Refinamento solicitado em 16/11: “Tire esse tanto de borda. Deixe mais clean”. Escopo: área do solicitante do Chama. Removidos contornos dos painéis, divisórias da lista e do resumo de contato, molduras dos ícones e bordas decorativas de histórico/diálogos. Formulário em superfície sem sombra, acompanhamento aberto sobre o fundo; agrupamento por espaço. Bordas funcionais de campos e ações secundárias, foco e indicação da navegação ativa preservados.
+- Ajuste posterior do solicitante: removidos o título “Um novo chama”, o subtítulo e o ícone de abertura do formulário. “Aguardando retorno” volta a ter superfície #1C1C1C sem contorno. Inputs, textarea e select usam preenchimento #292929 sem bordas em repouso; foco por outline e erro por mensagem/realce de estado. Esta revisão substitui a decisão anterior de manter bordas nos campos.
+
+## Direção anterior · entregador e admin
+
+Substituiu a direção do piloto e a primeira composição escura Nx. Plano anterior aprovado pelo usuário: interface clara, acolhedora, Manrope, texto grafite, ação coral; voz descontraída e movimento fluido.
 
 ## Tokens
 Fundo #F7F8FA; superfície #FFFFFF; texto #20252B; secundário #596273; ação #F16B50 com texto #20252B; borda #E4E7EC; verde reservado à confirmação e vermelho a erros. Corpo 16px, secundário 14px, títulos 22–28px. Manrope local. Escala de espaço 4/8/12/16/24/32/48. Contenção por alinhamento e espaço, evitando caixas aninhadas.

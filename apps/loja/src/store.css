@@ -1,0 +1,634 @@
+@import "../../../brand/final/tokens/ui-dark.css";
+
+@font-face {
+	font-family: "Chama Display";
+	src: url("../../../brand/final/fonts/bricolage.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+}
+
+/* App-owned theme: the document scope also covers Radix portals. */
+.chama-store {
+	--background: var(--chama-ui-background);
+	--foreground: var(--chama-ui-text-primary);
+	--card: var(--chama-ui-surface);
+	--primary: var(--chama-ui-action-background);
+	--secondary: var(--chama-ui-surface-raised);
+	--muted-foreground: var(--chama-ui-text-secondary);
+	--border: var(--chama-ui-border-subtle);
+	--shadow-panel: 0 16px 48px -24px #0008;
+	--store-glow: 0 4px 24px -8px #ea580c66;
+	--store-link: #f59460;
+	--store-display: "Chama Display", "Manrope Variable", sans-serif;
+	color-scheme: dark;
+}
+
+.chama-store body {
+	min-width: 320px;
+	background-image: radial-gradient(
+		ellipse at 16% 10%,
+		#ea580c05,
+		transparent 50%
+	);
+}
+
+.chama-store #root {
+	min-height: 100dvh;
+}
+
+.chama-store :is(h1, h2, h3) {
+	font-family: var(--store-display);
+	font-weight: 550;
+	font-optical-sizing: auto;
+}
+
+.chama-store :focus-visible {
+	outline: 2px solid var(--chama-ui-focus);
+	outline-offset: 3px;
+}
+
+.chama-store :is(input, textarea) {
+	caret-color: var(--chama-ui-focus);
+}
+
+.chama-store ::selection {
+	background: #134e4a;
+	color: var(--foreground);
+}
+
+.chama-store * {
+	scrollbar-color: #666 transparent;
+}
+
+.chama-store .skip-link {
+	background: var(--card);
+}
+
+.chama-store .demo-apps a {
+	background: var(--card);
+}
+
+.chama-store .store-header {
+	background: #161616ed;
+	backdrop-filter: blur(16px);
+	border-bottom: 0;
+}
+
+.chama-store .store-header-inner {
+	max-width: 1264px;
+	min-height: 76px;
+	gap: 64px;
+}
+
+.chama-store .store-brand {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	flex-shrink: 0;
+}
+
+.chama-store .store-brand img {
+	display: block;
+	width: 144px;
+	height: auto;
+}
+
+.chama-store .store-header nav {
+	gap: 32px;
+}
+
+.chama-store .store-header nav a {
+	gap: 9px;
+	min-height: 48px;
+	position: relative;
+}
+
+.chama-store .store-header nav a[aria-current="page"] {
+	border-color: var(--primary);
+}
+
+.chama-store .store-header nav a[aria-current="page"] svg {
+	color: var(--store-link);
+}
+
+.chama-store .store-header nav a:hover {
+	color: var(--foreground);
+}
+
+.chama-store .store-account {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.chama-store .store-avatar {
+	width: 40px;
+	height: 40px;
+	display: grid;
+	place-items: center;
+	border-radius: 12px;
+	background: #173b38;
+	color: #a7c4b5;
+}
+
+.chama-store .store-account > div > span {
+	display: block;
+	font-size: 11px;
+}
+
+.chama-store .store-account strong {
+	display: block;
+	color: var(--foreground);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.chama-store .store-main {
+	max-width: 1264px;
+	padding-top: 44px;
+}
+
+.chama-store .page-heading {
+	margin-bottom: 32px;
+}
+
+.chama-store .page-heading h1 {
+	font-size: 40px;
+	letter-spacing: -0.045em;
+	line-height: 1.2;
+}
+
+.chama-store .store-eyebrow {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	line-height: 1.6;
+	color: var(--muted-foreground);
+}
+
+.chama-store .page-heading .store-eyebrow {
+	margin: 0 0 12px;
+}
+
+.chama-store .page-heading > p:last-child {
+	font-size: 15px;
+}
+
+.chama-store .store-columns {
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 32px;
+}
+
+.chama-store .request-panel {
+	background: var(--card);
+	border: 0;
+	border-radius: 20px;
+	padding: 30px;
+	box-shadow: none;
+}
+
+.chama-store .form-field label {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.chama-store :is(.ui-input, textarea, select) {
+	background: #292929;
+	color: var(--foreground);
+	border: 0;
+	border-radius: 10px;
+	min-height: 48px;
+	transition:
+		background-color 150ms,
+		box-shadow 150ms;
+}
+
+.chama-store textarea {
+	min-height: 132px;
+}
+
+.chama-store :is(.ui-input, textarea):focus {
+	outline: 2px solid var(--chama-ui-focus);
+	outline-offset: 3px;
+	box-shadow: 0 0 18px -6px #ea580c55;
+}
+
+.chama-store :is(.ui-input, textarea)[aria-invalid="true"] {
+	box-shadow: inset 0 0 0 1px var(--chama-ui-error);
+}
+
+.chama-store .ui-input:-webkit-autofill {
+	-webkit-text-fill-color: var(--foreground);
+	box-shadow: 0 0 0 100px #292929 inset;
+}
+
+.chama-store [data-slot="button"] {
+	min-height: 48px;
+}
+
+.chama-store [data-slot="button"]:focus-visible {
+	outline: 2px solid var(--chama-ui-focus);
+	outline-offset: 3px;
+}
+
+.chama-store [data-slot="button"].bg-primary {
+	background: var(--primary);
+	color: var(--chama-ui-action-text);
+	box-shadow: var(--store-glow);
+	font-weight: 700;
+}
+
+.chama-store [data-slot="button"].bg-primary:hover:not(:disabled) {
+	background: var(--chama-ui-action-hover);
+	box-shadow: 0 4px 28px -6px #ea580c77;
+}
+
+.chama-store [data-slot="button"].bg-primary:active:not(:disabled) {
+	background: var(--chama-ui-action-pressed);
+}
+
+.chama-store [data-slot="button"]:not(.bg-primary) {
+	background: transparent;
+	color: var(--foreground);
+}
+
+.chama-store [data-slot="button"]:not(.bg-primary):hover:not(:disabled) {
+	background: var(--secondary);
+}
+
+.chama-store [data-slot="button"].border {
+	border-color: var(--chama-ui-border-control);
+}
+
+.chama-store [data-slot="button"]:disabled {
+	background: var(--chama-ui-disabled-background);
+	color: var(--chama-ui-disabled-text);
+	box-shadow: none;
+	opacity: 1;
+}
+
+.chama-store .return-details {
+	padding-block: 16px;
+	border: 0;
+}
+
+.chama-store .return-summary button {
+	color: var(--store-link);
+}
+
+.chama-store .return-summary strong {
+	font-variant-numeric: tabular-nums;
+}
+
+.chama-store .form-actions > button {
+	min-height: 52px;
+	font-size: 15px;
+}
+
+.chama-store .recent-panel {
+	padding: 26px 24px 20px;
+	border: 0;
+	border-radius: 20px;
+	background: var(--card);
+}
+
+.chama-store .recent-heading {
+	margin: 9px 0 22px;
+	justify-content: space-between;
+}
+
+.chama-store .recent-heading h2 {
+	font-size: 23px;
+	letter-spacing: -0.035em;
+}
+
+.chama-store .count-pill {
+	background: var(--secondary);
+	color: var(--muted-foreground);
+	border-radius: 8px;
+	min-width: 28px;
+	font-variant-numeric: tabular-nums;
+}
+
+.chama-store .recent-list > li {
+	border: 0;
+}
+
+.chama-store .recent-list > li + li {
+	margin-top: 8px;
+}
+
+.chama-store .recent-list button {
+	padding: 22px 12px;
+	border-radius: 10px;
+}
+
+.chama-store .recent-list button:hover {
+	background: var(--secondary);
+}
+
+.chama-store .recent-top strong {
+	font-weight: 600;
+}
+
+.chama-store .recent-list p {
+	margin-top: 10px;
+	line-height: 1.65;
+}
+
+.chama-store .recent-bottom {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 11px;
+	margin-top: 18px;
+}
+
+.chama-store .recent-bottom > span:first-child {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--chama-ui-warning);
+}
+
+.chama-store .text-link {
+	color: var(--store-link);
+	min-height: 48px;
+}
+
+.chama-store .recent-all {
+	display: flex;
+	justify-content: space-between;
+	font-size: 13px;
+	margin-top: 12px;
+}
+
+.chama-store .tracking-note {
+	font-size: 12px;
+	line-height: 1.7;
+	color: var(--muted-foreground);
+	padding-top: 16px;
+	margin-top: 4px;
+}
+
+.chama-store .journey-visual {
+	position: relative;
+	width: 180px;
+	height: 112px;
+	margin: 0 auto 20px;
+	background: radial-gradient(ellipse, #134e4a6b, transparent 70%);
+}
+
+.chama-store .journey-orbit {
+	position: absolute;
+	inset: 4px 32px;
+	border: 1px solid #35524b;
+	border-radius: 50%;
+	transform: rotate(-25deg);
+}
+
+.chama-store :is(.journey-parcel, .journey-message, .journey-check) {
+	position: absolute;
+	display: grid;
+	place-items: center;
+}
+
+.chama-store .journey-parcel {
+	width: 68px;
+	height: 68px;
+	left: 40px;
+	top: 20px;
+	background: #1c3430;
+	color: #a7c4b5;
+	border-radius: 20px;
+	transform: rotate(-8deg);
+	box-shadow: 0 8px 28px #0004;
+}
+
+.chama-store .journey-message {
+	width: 49px;
+	height: 49px;
+	left: 99px;
+	top: 8px;
+	background: #31251e;
+	border-radius: 16px;
+	color: var(--store-link);
+	transform: rotate(8deg);
+}
+
+.chama-store .journey-check {
+	width: 26px;
+	height: 26px;
+	left: 110px;
+	top: 72px;
+	border-radius: 50%;
+	background: #193e30;
+	color: var(--chama-ui-success);
+}
+
+.chama-store .journey-card h3 {
+	font-size: 25px;
+	line-height: 1.2;
+	max-width: 17ch;
+	letter-spacing: -0.035em;
+}
+
+.chama-store .journey-intro {
+	color: var(--muted-foreground);
+	font-size: 13px;
+	line-height: 1.7;
+	margin-top: 10px;
+	max-width: 36ch;
+}
+
+.chama-store .journey-steps {
+	margin-top: 24px;
+	display: grid;
+	gap: 20px;
+}
+
+.chama-store .journey-steps li {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.chama-store .journey-step-icon {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	flex-shrink: 0;
+	border-radius: 10px;
+	background: #1b2b26;
+	color: #a7c4b5;
+}
+
+.chama-store .journey-steps strong {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.chama-store .journey-steps p {
+	font-size: 12px;
+	color: var(--muted-foreground);
+	margin-top: 3px;
+	line-height: 1.6;
+}
+
+.chama-store .journey-footer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 11px;
+	color: #a7c4b5;
+	margin-top: 26px;
+	padding-top: 18px;
+}
+
+.chama-store .history-panel {
+	background: var(--card);
+	border: 0;
+	border-radius: 20px;
+	box-shadow: none;
+}
+
+.chama-store .history-list li {
+	border: 0;
+}
+
+.chama-store .history-list button:hover {
+	background: var(--secondary);
+}
+
+.chama-store .status {
+	color: var(--chama-ui-warning);
+}
+
+.chama-store .status[data-attended="true"] {
+	color: var(--chama-ui-success);
+}
+
+.chama-store .modal-overlay {
+	background: #0009;
+	backdrop-filter: blur(8px);
+}
+
+.chama-store .modal-content {
+	background: var(--card);
+	border: 0;
+	box-shadow: 0 24px 80px -24px #000c;
+	border-radius: 20px;
+}
+
+.chama-store .detail-data {
+	border: 0;
+}
+
+.chama-store :is(.timeline-icon, .feedback > svg) {
+	color: var(--muted-foreground);
+}
+
+.chama-store .success-banner {
+	background: #193328;
+	color: var(--chama-ui-success);
+}
+
+.chama-store .field-error {
+	color: var(--chama-ui-error);
+}
+
+.chama-store .error-banner {
+	background: #3b2222;
+	color: var(--chama-ui-error);
+}
+
+.chama-store .loading-state {
+	border: 0;
+	border-radius: 20px;
+	background: var(--card);
+}
+
+.chama-store .skeleton {
+	background: #333;
+}
+
+.chama-store .review-footer {
+	padding-block: 24px;
+}
+
+@media (max-width: 1100px) {
+	.chama-store .store-header-inner {
+		gap: 32px;
+	}
+	.chama-store .store-columns {
+		gap: 24px;
+	}
+
+	.chama-store :is(.request-panel, .recent-panel) {
+		padding: 24px;
+	}
+}
+
+@media (max-width: 899px) {
+	.chama-store .store-columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.chama-store .store-account > div {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.chama-store .store-header-inner {
+		padding: 12px 20px 0;
+		gap: 8px 20px;
+	}
+
+	.chama-store .store-header nav {
+		order: 3;
+		width: 100%;
+		min-height: 52px;
+		gap: 28px;
+	}
+
+	.chama-store .store-header nav a {
+		font-size: 13px;
+	}
+
+	.chama-store .store-brand img {
+		width: 132px;
+	}
+
+	.chama-store .store-main {
+		padding: 28px 16px 0;
+	}
+
+	.chama-store .page-heading h1 {
+		font-size: 34px;
+	}
+
+	.chama-store .page-heading {
+		margin-bottom: 24px;
+	}
+
+	.chama-store :is(.request-panel, .recent-panel) {
+		padding: 22px 20px;
+		border-radius: 16px;
+	}
+
+	.chama-store .recent-list button {
+		padding-inline: 4px;
+	}
+
+	.chama-store .review-footer {
+		font-size: 11px;
+	}
+
+	.chama-store .timeline li {
+		flex-wrap: wrap;
+	}
+}

@@ -13,7 +13,7 @@ Nx, npm workspaces, React, TanStack Router/Query, shadcn/Radix; arquitetura e co
 Loja com formulário curto, resumo editável de telefone/nome, só pendências na entrada e histórico separado. Entregador com contato destacado e painel inferior sempre parcialmente visível; gesto e botão; cenário prioritário de 1–3 pendências. Admin com dashboard completo e página de listagem com métricas próprias; períodos Hoje/7/30 dias.
 
 ## Direção aprovada
-“Clara e acolhedora”: Manrope, grafite e coral. Voz mais descontraída; movimento fluido e perceptível. UI provisória própria, separada dos estudos de marca. Implementação autorizada pelo usuário após perguntas e plano aprovado.
+Solicitante (16/11/2026): app atual da loja com top bar, tema escuro, brand kit 2.1, laranja predominante, teal de apoio e glow localizado. Formulário maior à esquerda; até três pendências à direita; com zero pendências, passo a passo recuperado da primeira versão. Histórico e interações existentes preservados. Entregador e admin mantêm a direção clara anterior em Manrope, grafite e coral. Implementação autorizada pelo usuário após plano aprovado.
 
 ## Limites e evidência
-Fixtures locais por app; sem backend compartilhado, autenticação ou notificações reais. Nenhum teste com usuários reais foi realizado. Sem suporte do admin, pausa da loja, deploy ou marca final neste recorte.
+Fixtures locais por app; sem backend compartilhado, autenticação ou notificações reais. Nenhum teste com usuários reais foi realizado. Sem suporte do admin, pausa da loja ou deploy neste recorte. Marca final aplicada somente à loja.

@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-16T02:33:56.409Z",
+  "results": [
+    {
+      "name": "Layouts responsivos e acessibilidade das três aplicações",
+      "passed": true
+    },
+    {
+      "name": "Loja: passo a passo vazio dá lugar ao primeiro pedido de retorno",
+      "passed": true
+    },
+    {
+      "name": "Loja: validação, referência zero, envio e contexto do contato",
+      "passed": true
+    },
+    {
+      "name": "Loja: histórico separado preserva rascunho e pagina contatos",
+      "passed": true
+    },
+    {
+      "name": "Loja: duplicidade mantém rascunho e permite reenvio consciente",
+      "passed": true
+    },
+    {
+      "name": "Loja: carregamento, mensagem longa e falha preservam o contexto",
+      "passed": true
+    },
+    {
+      "name": "Entregador: lista parcialmente visível, expansão e seleção",
+      "passed": false,
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText('Chegou mais um contato. Veja na lista abaixo.')\nExpected: visible\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 20000ms\n  - waiting for getByText('Chegou mais um contato. Veja na lista abaixo.')\n"
+    }
+  ],
+  "errors": []
+}
