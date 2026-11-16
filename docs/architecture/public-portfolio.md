@@ -6,6 +6,7 @@ A Central e os três apps são um build estático Vite na Vercel. `/api/*` é en
 
 - Central em `/`, apresentação em `/apresentacao`.
 - Loja em `/loja/`, Entregador em `/entregador/`, Admin em `/admin/`.
+- Landing da marca em `/marca/`, acessível pelo menu e pelo capítulo de marca da Central; a documentação continua em `/brand`.
 - A API pública ocupa somente `127.0.0.1:4331`, publicada pelo Tailscale Funnel em `https://pure-pandora.tail323ebb.ts.net:10000`. O processo privado em `4330` e os handlers HTTPS privados permanecem independentes.
 - O projeto Vercel é `chama-portfolio`, no escopo `gabriel300ps-projects`, plano Hobby. Domínio atribuído pela plataforma: `https://chama-portfolio.vercel.app`.
 

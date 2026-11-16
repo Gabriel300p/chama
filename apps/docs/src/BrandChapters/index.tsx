@@ -3,6 +3,7 @@ import curves from "../../../../docs/brand/case/assets/graphics/grafismo-encontr
 import pattern from "../../../../docs/brand/case/assets/graphics/padrao-chama.svg";
 import hero from "../../../../docs/brand/case/assets/photos/hero-bairro-v21.webp";
 import shop from "../../../../docs/brand/case/assets/photos/loja-editorial-v21.webp";
+import { brandLandingUrl } from "../content/presentation";
 import { DocPage } from "../DocPage";
 import type { DocPageProps } from "../DocPage/types";
 import { kit } from "./assets";
@@ -31,6 +32,12 @@ const chapters: Record<string, DocPageProps> = {
 				content: (
 					<>
 						<LogoPanel />
+						<p>
+							<a href={brandLandingUrl()} target="_blank" rel="noreferrer">
+								Ver a landing da marca <span aria-hidden="true">↗</span>
+								<span className="sr-only"> (abre em nova aba)</span>
+							</a>
+						</p>
 						<p>
 							A chama dá forma ao nome e ao calor do encontro. O contorno
 							vertical e arredondado mantém uma abertura transparente na base. O

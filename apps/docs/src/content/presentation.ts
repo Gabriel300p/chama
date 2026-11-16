@@ -78,3 +78,12 @@ export function demoOrigin(app: (typeof ProductApps)[number]) {
 		? `http://${window.location.hostname}:${app.localPort}`
 		: `https://pure-pandora.tail323ebb.ts.net:${app.port}`;
 }
+
+/** The brand landing has its own app and remains separate from the brand guide. */
+export function brandLandingUrl() {
+	if (import.meta.env.VITE_PUBLIC_DEMO === "true") return "/marca/";
+	return typeof window !== "undefined" &&
+		["localhost", "127.0.0.1"].includes(window.location.hostname)
+		? `http://${window.location.hostname}:4324`
+		: "https://pure-pandora.tail323ebb.ts.net:18443/";
+}

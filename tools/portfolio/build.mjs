@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 const destination = resolve("output/portfolio");
 await rm(destination, { recursive: true, force: true });
 await mkdir(destination, { recursive: true });
-for (const app of ["docs", "loja", "entregador", "admin"]) {
+const apps = ["docs", "loja", "entregador", "admin", "marca"];
+for (const app of apps) {
 	const base = app === "docs" ? "/" : `/${app}/`;
 	execFileSync(
 		process.execPath,
@@ -37,7 +38,7 @@ await writeFile(
 			encoding: "utf8",
 		}).trim(),
 		builtAt: new Date().toISOString(),
-		apps: ["docs", "loja", "entregador", "admin"],
+		apps,
 	}),
 );
 console.log(`Public output: ${destination}`);

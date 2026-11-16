@@ -23,3 +23,13 @@ Os três arquivos são PNGs RGBA de 1254 × 1254, somando aproximadamente 4 MB. 
 Tipos e lint do projeto docs, build e limites de dependências. O roteiro `npm run test:docs:home` confere 1440, 1024, 768 e 390px nos dois temas: cards equivalentes, sequência móvel, imagens completas, links preservados, foco, ausência de overflow e acessibilidade. Também verifica o acesso ao roteiro e os três prints na apresentação. A regressão de interação da apresentação preserva suas etapas, histórico, tema e navegação móvel.
 
 Destino: a [home privada existente](https://pure-pandora.tail323ebb.ts.net:14443/). [Evidências](../evidence/chama-home-3d/README.md).
+
+## Revisão — sacola, prancheta e acesso à marca
+
+Gabriel confirmou “Sim, usar sacola e prancheta”: Loja passa a usar sacola e terminal de balcão; Operação usa prancheta, cartões de status e pequeno gráfico. Mantêm-se o capacete com café, os cards equivalentes e a referência visual inspecionada. Os PNGs v2 são transparentes, de 1254 × 1254, gerados com a ferramenta integrada; v1 permanece como histórico. Prompts e hashes acompanham os arquivos em `packages/assets/src/illustrations/apps`.
+
+O título da visão geral passa a ser “O bairro chama.”, o mesmo h1 da hero da landing. A Central ganha acesso “Landing da marca” no menu, também presente no capítulo de identidade, com abertura identificada em nova aba. O helper de destinos diferencia desenvolvimento local, Tailscale e o portfólio público.
+
+A landing React existente é incluída no build público sob `/marca/`, com suas fotografias, vetores, fontes e downloads resolvidos pelo prefixo. O capítulo `/brand` continua sendo o guia da Central. O preview da landing em 18443 preserva o endereço e conteúdo aprovados.
+
+Validação e publicação desta revisão: [registro específico](../evidence/chama-home-brand-links/README.md).

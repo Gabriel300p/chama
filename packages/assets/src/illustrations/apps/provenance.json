@@ -34,6 +34,30 @@
       "sha256": "09ad1d9de0c6b616240a0756a86b00ca2c485922268469f1808b1d825e44d4f7",
       "origin": "built-in image generation, using the helmet rendering as the style reference",
       "transparent": true
+    },
+    {
+      "file": "loja-v2.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 1140002,
+      "sha256": "d9f7d7a9fcafc0a37e4894666695dd997afb0a3765cfc70ad62059d0c382ed27",
+      "origin": "built-in image generation, using entregador-v1.png as style reference",
+      "transparent": true,
+      "decision": "Gabriel confirmed bag and terminal for Loja; clipboard, status cards and chart for Operação. Replaces v1 in the home only."
+    },
+    {
+      "file": "operacao-v2.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 1165248,
+      "sha256": "6e2edc0168c32ab70720056426cd2fe84c029288757b57ca713ddc9ab463e91d",
+      "origin": "built-in image generation, using entregador-v1.png as style reference",
+      "transparent": true,
+      "decision": "Gabriel confirmed bag and terminal for Loja; clipboard, status cards and chart for Operação. Replaces v1 in the home only."
     }
   ]
 }

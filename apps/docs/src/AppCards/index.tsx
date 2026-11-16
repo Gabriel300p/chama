@@ -1,6 +1,6 @@
 import courier from "@chama/assets/illustrations/apps/entregador-v1.png";
-import store from "@chama/assets/illustrations/apps/loja-v1.png";
-import operation from "@chama/assets/illustrations/apps/operacao-v1.png";
+import store from "@chama/assets/illustrations/apps/loja-v2.png";
+import operation from "@chama/assets/illustrations/apps/operacao-v2.png";
 import { demoOrigin, ProductApps } from "../content/presentation";
 import "./styles.css";
 

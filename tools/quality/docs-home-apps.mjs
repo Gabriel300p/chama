@@ -55,6 +55,19 @@ async function audit(name) {
 try {
 	for (const theme of ["light", "dark"]) {
 		await page.goto(origin);
+		await expect(page.locator("main h1")).toHaveText("O bairro chama.");
+		const brandLink = page.getByRole("link", {
+			name: "Landing da marca (abre em nova aba)",
+		});
+		await expect(brandLink).toHaveAttribute("target", "_blank");
+		await expect(brandLink).toHaveAttribute("rel", "noreferrer");
+		const expectedBrand =
+			process.env.CHAMA_PUBLIC_DEMO === "true"
+				? "/marca/"
+				: /^(localhost|127\.0\.0\.1)$/.test(new URL(origin).hostname)
+					? `http://${new URL(origin).hostname}:4324`
+					: "https://pure-pandora.tail323ebb.ts.net:18443/";
+		await expect(brandLink).toHaveAttribute("href", expectedBrand);
 		await page.evaluate(
 			(value) => localStorage.setItem("chama-docs-theme", value),
 			theme,

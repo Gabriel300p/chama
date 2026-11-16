@@ -16,11 +16,17 @@
 	margin-bottom: 8px;
 }
 .docs-nav .docs-nav-present {
-	margin-bottom: 28px;
+	margin-bottom: 4px;
 	display: flex;
 	justify-content: space-between;
 	color: var(--docs-link);
 	font-weight: 650;
+}
+.docs-nav .docs-nav-brand {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 28px;
+	color: var(--docs-link);
 }
 .docs-nav .docs-nav-caption {
 	font-size: 10px;

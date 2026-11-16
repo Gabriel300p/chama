@@ -22,7 +22,11 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/((?!api/|loja/|entregador/|admin/).*)",
+      "source": "/marca/:path*",
+      "destination": "/marca/index.html"
+    },
+    {
+      "source": "/((?!api/|loja/|entregador/|admin/|marca/).*)",
       "destination": "/index.html"
     }
   ],
