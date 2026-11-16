@@ -106,9 +106,12 @@ const send = async () => {
 		.click();
 };
 const snapshot = async () => {
-	const response = await admin.request.get(`${origins.admin}/api/contacts`);
-	assert.equal(response.status(), 200);
-	return response.json();
+	const result = await admin.evaluate(async () => {
+		const response = await fetch("/api/contacts");
+		return { status: response.status, payload: await response.json() };
+	});
+	assert.equal(result.status, 200);
+	return result.payload;
 };
 const prefix = `QA-${Date.now().toString(36)}`;
 try {
