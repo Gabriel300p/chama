@@ -1,0 +1,64 @@
+{
+  "app": "Loja",
+  "source": {
+    "parentRevision": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+    "sourceDirty": true,
+    "sourceDigest": "b5d8355933a6d9e45d24b3ea8412599ea6002fffb826941522dd4948e6e01a38",
+    "builtAt": "2026-11-16T21:56:36.615Z",
+    "app": "loja"
+  },
+  "baseline": {
+    "parentRevision": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+    "note": "Snapshot of current integrated Loja/packages plus this review; concurrent work preserved. Source fingerprint identifies the frozen build."
+  },
+  "deployment": {
+    "id": "dpl_3mVvP1hZ8PdQ1DsEZA5BvFgy4Xfa",
+    "url": "chama-loja-p92nnkv31-gabriel300ps-projects.vercel.app",
+    "name": "chama-loja",
+    "projectId": "prj_BEuXZ151PK2GV90IB8tKoK6CeXo9",
+    "target": "production",
+    "readyState": "READY",
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-loja/3mVvP1hZ8PdQ1DsEZA5BvFgy4Xfa"
+  },
+  "outcome": "promoted",
+  "origin": "https://chama-loja.vercel.app",
+  "unitTests": 51,
+  "frozenBrowserScenarios": 20,
+  "isolatedApiScenarios": 4,
+  "frozenAxeAudits": 29,
+  "publicBrowserScenarios": 5,
+  "publicAxeAudits": 5,
+  "publicApiReadAndSse": true,
+  "publicContactsWritten": 0,
+  "manualAudioScreenReaderTest": false,
+  "newDependencies": 0,
+  "newServices": 0,
+  "errorScan": {
+    "vercel-errors": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T21:41:18.373Z",
+        "end": "2026-11-16T22:11:18.373Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    },
+    "vercel-5xx": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T21:41:20.000Z",
+        "end": "2026-11-16T22:11:20.000Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    }
+  }
+}

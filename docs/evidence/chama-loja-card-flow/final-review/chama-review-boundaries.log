@@ -1,0 +1,14 @@
+
+> chama@0.1.0 check:boundaries
+> nx run quality:boundaries
+
+
+> nx run quality:boundaries
+
+> node tools/quality/boundaries.mjs
+
+PASS: 429 source files; no cross-app, source-checkout, UI/data or domain/runtime imports.
+
+
+
+ NX   Successfully ran target boundaries for project quality
