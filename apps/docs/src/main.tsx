@@ -39,6 +39,10 @@ const AdminEngineeringPage = lazyRouteComponent(
 	() => import("./AdminEngineeringPage"),
 	"AdminEngineeringPage",
 );
+const LojaEngineeringPage = lazyRouteComponent(
+	() => import("./LojaEngineeringPage"),
+	"LojaEngineeringPage",
+);
 const CourierEngineeringPage = lazyRouteComponent(
 	() => import("./CourierEngineeringPage"),
 	"CourierEngineeringPage",
@@ -146,6 +150,7 @@ const Pages = [
 	{ path: "/engineering/technologies", component: TechnicalPage },
 	{ path: "/engineering/entregador", component: CourierEngineeringPage },
 	{ path: "/engineering/admin", component: AdminEngineeringPage },
+	{ path: "/engineering/loja", component: LojaEngineeringPage },
 	{ path: "/design/evolution/entregador", component: CourierEvolutionPage },
 	...[
 		"/brand/identidade",

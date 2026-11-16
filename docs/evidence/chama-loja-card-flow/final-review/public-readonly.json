@@ -1,0 +1,36 @@
+{
+  "origin": "https://chama-loja.vercel.app",
+  "freshBrowserContext": true,
+  "authenticated": false,
+  "passed": true,
+  "responses": [
+    {
+      "path": "/api/demo/session",
+      "status": 200,
+      "sse": false
+    },
+    {
+      "path": "/api/contacts",
+      "status": 200,
+      "sse": false
+    },
+    {
+      "path": "/api/events",
+      "status": 200,
+      "sse": true
+    },
+    {
+      "path": "/api/contacts",
+      "status": 200,
+      "sse": false
+    }
+  ],
+  "posts": [
+    "/api/demo/session"
+  ],
+  "health": {
+    "status": "ok",
+    "mode": "public"
+  },
+  "errors": []
+}

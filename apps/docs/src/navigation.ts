@@ -30,6 +30,11 @@ const ExistingPages = [
 	},
 	{
 		group: "Engenharia",
+		label: "Loja: código e qualidade",
+		path: "/engineering/loja",
+	},
+	{
+		group: "Engenharia",
 		label: "Entregador: código e qualidade",
 		path: "/engineering/entregador",
 	},

@@ -1,0 +1,13 @@
+# Loja na Central do Produto · 16/11/2026
+
+Pedido: “Faça uma tela de demostração do trabalho feito na Loja. Parecido com oq fizemos em Entregador e Admin dentro do Central do Produto”. Escopo: Chama / Loja na Central.
+
+Implementação em `/engineering/loja`, com entrada em Engenharia e link em Versão atual. Capturas reais, roteiro de uso, relatório canônico da revisão, exemplos antes/depois, SOLID, arquitetura, riscos, performance e quatro downloads. A rota usa carregamento sob demanda; as imagens têm dimensões, texto alternativo e abertura ampliada. O capítulo reaproveita DocPage e DocumentContent, sem importar o app Loja.
+
+Referências com pixels inspecionados: [Entregador](reference-entregador.png) e [Admin](reference-admin.png). O primeiro orienta capítulos, índice e ligação com o app; o segundo orienta apresentação da avaliação e evidências. [Fontes e hashes](references.json). A direção visual é a Central existente. Não há nova pesquisa de estilo ou preferência global inferida. As capturas da Loja usam cenários controlados e o toast foi reaproveitado da revisão anterior, sem criar contatos na operação pública.
+
+A base canônica estava atrás da organização mais recente da Central. O trabalho foi integrado em checkout próprio sobre `f1cf3245da308719fc0cd6e1c034b8ce624c8161`, preservando Produto, Experiência de uso, Processos e demais capítulos atualizados. Os relatórios da Loja foram recuperados do fechamento desta mesma conversa, identificados por manifesto na própria revisão.
+
+Validação local: typecheck e lint da Central, fronteiras arquiteturais (433 arquivos), nove verificações de navegador e seis auditorias Axe (claro/escuro, 320/390/1440px), sem erros de página ou recursos HTTP. [Relatório](local.json). Verificações: recarga de rota, título, nove blocos de código, índice, quatro downloads idênticos à fonte, carregamento de imagens, overflow, menu por teclado e capítulos de Admin/Entregador. Inspeção visual adicional pelo navegador gerenciado confirmou hierarquia, legibilidade e alinhamento em desktop e celular. A primeira versão do runner esperava oito blocos, mas a fonte tem nove; corrigida a expectativa. A leitura de downloads exigiu resolver as URLs relativas contra a origem; corrigido o runner. O produto não precisou de mudança por esses dois erros do teste.
+
+Publicação e readback público serão registrados em `publication.json` e `public.json`. A atualização preserva byte a byte os apps e o kit da publicação anterior. Não há nova dependência, plano ou serviço permanente; usa as cotas existentes de build, Vercel e VPS. Testes técnicos não comprovam benefício com pessoas.
