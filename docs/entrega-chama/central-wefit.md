@@ -4,7 +4,7 @@
 
 Gabriel escolheu refinar toda a Central e criar uma trilha para apresentar e compartilhar o case. O roteiro equilibra produto, processo com IA e demonstração em 10–15 minutos. A direção é editorial, derivada da marca aprovada, nos temas claro e escuro. A validação fica no Tailscale; acesso externo à banca permanece para outra etapa.
 
-A base inspecionada foi `7e81dd2`, que já inclui o serviço compartilhado e suas evidências HTTPS. O trabalho foi isolado em `feat/chama-central-wefit`. Apps, API, contratos de domínio, componentes compartilhados, assets canônicos e ZIP da marca não são alterados por esta revisão.
+A base inspecionada foi `7e81dd2`, que já inclui o serviço compartilhado e suas evidências HTTPS. O trabalho foi isolado em `feat/chama-central-wefit`. A atualização paralela `7285564` foi incorporada, preservando a evolução da Loja e ampliando o catálogo para 24 entradas. Apps, API, contratos de domínio, assets canônicos e ZIP da marca não são alterados por esta revisão. ColumnVisibility recebe apenas a opção `modal?: boolean`, padrão true; a Central usa false para consulta não modal, mantendo o comportamento dos consumidores existentes.
 
 ## Experiência entregue
 
@@ -14,7 +14,7 @@ A base inspecionada foi `7e81dd2`, que já inclui o serviço compartilhado e sua
 - Capturas ampliáveis em nova aba, links para apps e roteiro de demonstração recolhível. Não há iframe dos apps ou mudança no estado operacional para preparar a apresentação.
 - `/engineering/process` documenta três exemplos de colaboração e revisão, com arquivos históricos identificados por período. Os registros disponíveis não constituem uma transcrição completa dos prompts.
 - Layout comum revisado em todos os capítulos, com títulos, leitura, tabelas, demonstrações e imagens. Índice após a abertura em telas menores e páginas largas, recolhível e acessível por teclado.
-- Catálogo dos 15 componentes organizado por tarefa. Diagramas recebem entradas resumidas; geometrias, nós, conexões e originais são preservados. Arquitetura consulta a documentação atual em vez de apresentar o mock independente anterior como estado vigente.
+- Catálogo dos 24 componentes e composições organizado por tarefa. Diagramas recebem entradas resumidas; geometrias, nós, conexões e originais são preservados. Arquitetura consulta a documentação atual em vez de apresentar o mock independente anterior como estado vigente.
 - Entrega atual reúne relatórios da integração por HTTPS e distingue implementação, verificações técnicas e avaliação futura com usuários.
 
 ## Referências e contribuição observada
@@ -25,7 +25,7 @@ O feedback explícito desta rodada foi “1 e 2. Pensando na apresentação da W
 
 ## Interfaces e operação
 
-As URLs anteriores continuam válidas. As novas rotas são somente da Central; não há alteração de API pública dos pacotes. Tema, chave de preferência e downloads canônicos são preservados. Relatórios pequenos usam arquivos emitidos pelo build, evitando navegação bloqueada para URLs `data:`.
+As URLs anteriores continuam válidas. As novas rotas são somente da Central; a única adição de API pública é `ColumnVisibility.modal?: boolean`, com padrão preservado. Tema, chave de preferência e downloads canônicos são preservados. Relatórios pequenos usam arquivos emitidos pelo build, evitando navegação bloqueada para URLs `data:`.
 
 Os links privados de demonstração usam Loja `17443`, Entregador `21443` e Admin `20443`, conferidos no readback da integração. No desenvolvimento local, resolvem localhost nas portas 4320, 4321 e 4322. O acesso externo continua exigindo Tailscale.
 

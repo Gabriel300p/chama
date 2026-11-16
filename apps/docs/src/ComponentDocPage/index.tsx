@@ -22,13 +22,21 @@ function ComponentDocPage({
 	properties: [string, string, string][];
 	related: ReactNode;
 }) {
-	const implementation = ["Input", "Button", "Modal"].includes(name)
-		? `primitives/${name}/index.tsx`
-		: ["Select", "Textarea"].includes(name)
-			? `primitives/${name}.tsx`
-			: name === "Field"
-				? "forms/Field.tsx"
-				: `composites/${name}/index.tsx`;
+	const extraSources: Record<string, string> = {
+		Toast: "composites/Toast/index.ts",
+		TextFilter: "composites/Filters/TextFilter.tsx",
+		SelectFilter: "composites/Filters/SelectFilter.tsx",
+		FilterToolbar: "composites/Filters/FilterToolbar.tsx",
+	};
+	const implementation =
+		extraSources[name] ??
+		(["Input", "Button", "Modal"].includes(name)
+			? `primitives/${name}/index.tsx`
+			: ["Select", "Textarea"].includes(name)
+				? `primitives/${name}.tsx`
+				: name === "Field"
+					? "forms/Field.tsx"
+					: `composites/${name}/index.tsx`);
 	return (
 		<DocPage
 			category="Componentes / @chama/ui"

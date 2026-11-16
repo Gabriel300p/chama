@@ -49,8 +49,9 @@ function DeliveryPage() {
 									<h3>Marca e documentação</h3>
 									<p>
 										Landing React, identidade aprovada, temas claro e escuro,
-										diagramas e 15 componentes documentados. A Loja tem revisão
-										escura; Entregador e Admin mantêm a identidade anterior.
+										diagramas e 24 componentes e composições documentados. A
+										Loja tem revisão escura; Entregador e Admin mantêm a
+										identidade anterior.
 									</p>
 								</div>
 							</div>

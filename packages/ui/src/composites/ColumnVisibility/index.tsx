@@ -13,13 +13,15 @@ function ColumnVisibility({
 	columns,
 	onChange,
 	onReset,
+	modal = true,
 }: {
 	columns: VisibleColumn[];
 	onChange: (id: string, visible: boolean) => void;
 	onReset: () => void;
+	modal?: boolean;
 }) {
 	return (
-		<DropdownMenu.Root>
+		<DropdownMenu.Root modal={modal}>
 			<DropdownMenu.Trigger asChild>
 				<Button type="button" variant="secondary" className="min-h-12">
 					<ColumnsIcon aria-hidden="true" />
