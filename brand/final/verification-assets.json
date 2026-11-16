@@ -1,34 +1,17 @@
 {
   "status": "passed",
-  "selected_direction": "C",
-  "svg_logo_count": 15,
-  "vector_logo_pdf_count": 30,
-  "transparent_logo_png_count": 30,
-  "ico_sizes": [
-    16,
-    32,
-    48
-  ],
-  "templates": {
-    "post": {
-      "mean_channel_difference_0_255": 0.2252,
-      "dimensions": [
-        1080,
-        1350
-      ]
-    },
-    "slide": {
-      "mean_channel_difference_0_255": 0.3032,
-      "dimensions": [
-        1920,
-        1080
-      ]
-    }
+  "version": "2.0.0",
+  "counts": {
+    "svg": 15,
+    "png": 30,
+    "pdf": 30
   },
-  "guide_pages": 8,
-  "download_targets_checked": 36,
-  "source_hashes_verified": true,
-  "portuguese_glyphs_verified": true,
-  "print_proof_performed": false,
-  "apps_modified": false
+  "approved_sources_identical": true,
+  "wordmark_geometry_unchanged": true,
+  "transparent_opening_connected_to_edge": true,
+  "case_scene_count": 8,
+  "device_placeholders": 2,
+  "new_guide_pdf_created": false,
+  "apps_modified": false,
+  "print_proof_performed": false
 }

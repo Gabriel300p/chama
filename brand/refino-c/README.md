@@ -1,6 +1,6 @@
-# Refinamento da C · revisão 02 · contorno arredondado
+# Refinamento C revisão 02 — aprovado
 
-**Escopo atual:** comparar a C v1 com uma variação menor, com o contorno mais inteiro e arredondado da primeira C e abertura na base. O kit v1 e os apps permanecem intactos. Esta rodada ainda não substitui a identidade distribuída.
+Gabriel confirmou: “Beleza está bom.” Esta revisão foi adotada no [kit 2.0](../final/README.md) e no [case](../case/README.md). A comparação abaixo permanece como histórico. Os originais anteriores estão em `../historico/c-v1/`.
 
 ## Feedback mais recente · 16/11/2026
 
@@ -40,9 +40,7 @@ As telas desktop e mobile, a assinatura colorida e a comparação negativa foram
 
 ## Continuidade
 
-A próxima decisão é escolher entre manter a C v1 ou adotar/refinar esta variação. Só após essa escolha serão atualizados todos os arquivos e regras do kit. Não há escolha automática nem instalação da marca nos apps.
-
-Feedback restrito ao símbolo do projeto Chama. O registro canônico de Pandora não foi atualizado nesta rodada; eventual captura deve reutilizar este feedback e a referência pelo fluxo existente, sem inferir uma preferência global.
+A escolha foi concluída. O kit 2.0 usa esta revisão, sem alterar o letreiro ou a paleta. O estudo preserva as duas versões para documentar o processo.
 
 ## Reprodução
 

@@ -1,4 +1,4 @@
-"""Build Chama v1 from the exact C artwork selected by Gabriel."""
+"""Build Chama v2 from the exact C artwork selected by Gabriel."""
 
 import base64
 import copy
@@ -99,7 +99,7 @@ def pdf_export(source, destination, print_reference=False):
     drawing = svg2rlg(str(source))
     if print_reference:
         convert_drawing(drawing)
-    renderPDF.drawToFile(drawing, str(destination), title=f'Chama v1 — {source.stem}', author='Chama')
+    renderPDF.drawToFile(drawing, str(destination), title=f'Chama v2 — {source.stem}', author='Chama')
 
 
 def make_logos():
@@ -202,7 +202,7 @@ def make_tokens():
     for fg,bg in [('navy','laranja'),('navy','creme'),('teal','creme'),('slate','creme'),('teal','salvia')]:
         low,high=sorted([relative_luminance(COLORS[fg]),relative_luminance(COLORS[bg])])
         contrasts.append({'foreground':fg,'background':bg,'ratio':round((high+.05)/(low+.05),2),'normal_text_AA':True})
-    tokens={'version':'1.0.0','colors':COLORS,'typography':{'display':{'family':'Bricolage Grotesque','weight':680,'optical_size':24},'body':{'family':'Manrope','weight':400,'size_px':16,'line_height':1.5},'logo':'Arte vetorial própria; os dois a não pertencem à fonte distribuída.'},'minimum_sizes':{'symbol_monochrome_px':16,'symbol_color_px':32,'horizontal_px':120,'vertical_px':100,'symbol_monochrome_mm':4,'symbol_color_mm':8,'horizontal_mm':30,'vertical_mm':25},'clearspace':'1/4 da altura visível da chama, em todos os lados.'}
+    tokens={'version':'2.0.0','colors':COLORS,'typography':{'display':{'family':'Bricolage Grotesque','weight':680,'optical_size':24},'body':{'family':'Manrope','weight':400,'size_px':16,'line_height':1.5},'logo':'Arte vetorial própria; os dois a não pertencem à fonte distribuída.'},'minimum_sizes':{'symbol_monochrome_px':16,'symbol_color_px':32,'horizontal_px':120,'vertical_px':100,'symbol_monochrome_mm':4,'symbol_color_mm':8,'horizontal_mm':30,'vertical_mm':25},'clearspace':'1/4 da altura visível da chama, em todos os lados.'}
     (ROOT/'tokens/cores.json').write_text(json.dumps(palette,ensure_ascii=False,indent=2)+'\n')
     (ROOT/'tokens/tokens.json').write_text(json.dumps(tokens,ensure_ascii=False,indent=2)+'\n')
     css=':root {\n'+''.join(f'  --chama-brand-{key}: {value};\n' for key,value in COLORS.items())+'  --chama-font-display: "Bricolage Grotesque", sans-serif;\n  --chama-font-body: "Manrope", sans-serif;\n}\n'
@@ -213,16 +213,6 @@ def make_tokens():
     return palette,contrasts,profile
 
 
-def make_guide(palette,contrasts,profile):
-    swatches=''.join(f'<div class="swatch" style="background:{p["hex"]};color:{COLORS["creme"] if p["id"] in ["teal","slate","navy"] else COLORS["navy"]}"><strong>{p["name"]}</strong><code>{p["hex"]}</code><span>{p["role"]}</span></div>' for p in palette)
-    color_rows=''.join(f'<tr><th>{p["name"]}</th><td>{p["hex"]}</td><td>{" / ".join(map(str,p["rgb"]))}</td><td>{" / ".join(map(str,p["cmyk_reference"]))}</td></tr>' for p in palette)
-    contrast_rows=''.join(f'<tr><td>{LABELS[p["foreground"]]} / {LABELS[p["background"]]}</td><td>{p["ratio"]:.2f}:1</td><td>AA · texto normal</td></tr>' for p in contrasts)
-    template=(ROOT/'tools/guide-template.html').read_text()
-    for key,value in {'SWATCHES':swatches,'COLOR_ROWS':color_rows,'CONTRAST_ROWS':contrast_rows,'PROFILE':html.escape(profile['name'])}.items():
-        template=template.replace('{{'+key+'}}',value)
-    (ROOT/'index.html').write_text(template)
-
-
 def main():
     for folder in ['logos/svg','logos/pdf','logos/impressao-cmyk','logos/png','icones','modelos','tokens','previews']:
         (ROOT/folder).mkdir(parents=True,exist_ok=True)
@@ -230,10 +220,10 @@ def main():
         font=TTFont(ROOT/'fonts'/file);font.flavor='woff2';font.save(ROOT/'fonts'/f'{family}.woff2')
     make_logos(); print('15 SVG logos and 30 vector PDFs generated.',flush=True)
     make_templates(); print('Editable templates and outlined companions generated.',flush=True)
-    palette,contrasts,profile=make_tokens();make_guide(palette,contrasts,profile)
-    manifest={'version':'1.0.0','selected_direction':'C — Assinatura','selection_evidence':'Gabriel: Gostei da C.','palette':COLORS,'logo_font':{'base':'Bricolage Grotesque','weight':680,'opsz':24,'custom_glyphs':'dois a de um andar, somente no letreiro vetorial'},'assets':ASSETS,'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'source').glob('*.svg')},'print_profile':profile}
+    palette,contrasts,profile=make_tokens()
+    manifest={'version':'2.0.0','selected_direction':'C — Assinatura','selection_evidence':'Gabriel aprovou o refinamento C revisão 02: Beleza está bom.','palette':COLORS,'logo_font':{'base':'Bricolage Grotesque','weight':680,'opsz':24,'custom_glyphs':'dois a de um andar, somente no letreiro vetorial'},'assets':ASSETS,'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'source').glob('*.svg')},'print_profile':profile}
     (ROOT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    print('Guide source, palette, contrast report and tokens generated.',flush=True)
+    print('Palette, contrast report and tokens generated.',flush=True)
 
 
 if __name__=='__main__':

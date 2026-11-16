@@ -1,65 +1,46 @@
-# Chama · brand kit v1.0 · direção C
+# Chama · brand kit 2.0
 
-Identidade produzida a partir da proposta **C — Assinatura**, escolhida por Gabriel com “Gostei da C.” nesta conversa. A chama, o letreiro em caixa baixa, os dois “a” personalizados e as cores chapadas preservam o conjunto apresentado. O tom laranja-luz da camada interna integra o conjunto selecionado.
+Identidade C com o refinamento aprovado por Gabriel: símbolo vertical e arredondado, menor na assinatura e com abertura transparente na base. Letreiro e paleta preservados.
 
-**[Ver e baixar o kit no navegador](https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site)** · [Guia em PDF](guia-marca.pdf) · [Kit completo em ZIP](chama-brand-kit-v1.zip)
+[Ver o case e baixar o kit](https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site)
 
-## Arquivos
+## Conteúdo
 
-| Pasta / arquivo | Conteúdo e uso |
-| --- | --- |
-| `logos/svg/` | 15 vetores: horizontal, vertical e símbolo; colorido, reverso, preto, branco e teal. Contornos, sem dependência de fonte. |
-| `logos/pdf/` | As mesmas 15 versões em PDF vetorial RGB, para digital e escala livre. |
-| `logos/impressao-cmyk/` | 15 PDFs vetoriais com conversão CMYK de referência, com perfil identificado em `tokens/impressao.json`. Preto monocromático usa somente K. |
-| `logos/png/` | 30 PNGs com transparência: horizontal 800/1600 px; vertical 420/840 px; símbolo 256/512 px. O nome informa a largura; a altura preserva a proporção. |
-| `icones/` | Favicon SVG, ICO com 16/32/48 px, PNGs por tamanho, símbolo micro, avatares SVG/PNG 512 px e ícone PNG 180 px para dispositivos. |
-| `modelos/` | Post 1080 × 1350 e slide 1920 × 1080. SVGs editáveis e em contornos, PNGs e PDFs RGB/CMYK de referência. |
-| `fonts/` | Bricolage Grotesque e Manrope variáveis em TTF e WOFF2, acompanhadas das licenças OFL. |
-| `tokens/` | Cores HEX/RGB/CMYK de referência, tokens JSON/CSS, contrastes e perfil de impressão. Não foram aplicados aos apps. |
-| `guia-marca.pdf` / `index.html` | Regras de uso, paleta, tipografia, proteção, mínimos, fundos, aplicações e downloads. |
-| `source/` | Cópia dos vetores C selecionados, antes do fechamento. Mantida para rastrear a origem. |
-| `manifest.json` | Versão, evidência da escolha, fontes do logo, lista de ativos e hashes dos originais. |
-| `verification-browser.json`, `verification-assets.json`, `SHA256SUMS.txt` | Evidências técnicas e integridade dos arquivos distribuídos. |
+- `logos/svg`: 15 versões em contornos — horizontal, vertical e símbolo; colorida, reversa, branca, preta e teal.
+- `logos/png`: 30 imagens com fundo transparente em duas resoluções por versão.
+- `logos/pdf`: 15 PDFs vetoriais RGB. `logos/impressao-cmyk`: 15 conversões vetoriais de referência.
+- `icones`: favicon SVG/ICO, ícones PNG e avatares.
+- `fonts`: Bricolage Grotesque e Manrope, em TTF/WOFF2, com licenças OFL.
+- `tokens`: paleta, contraste, cores CSS/JSON e identificação do perfil CMYK.
+- `modelos`: modelos anteriores de post e slide atualizados com o símbolo aprovado. Não são uma apresentação do case.
+- `aplicacoes`: grafismos, camiseta, bolsa, vitrine, placa, cartazes e posts em SVG editável. Os fundos fotográficos e as fontes estão incorporados. Os textos permanecem editáveis; o logo permanece em contornos.
+- `aplicacoes/mockups-digitais.html`: celular e tablet com arte da marca e áreas de tela preparadas. Os componentes e as bases fotográficas acompanham o arquivo.
+- `CREDITOS.md`: origem, licença e limites dos materiais.
 
-## Uso do logo
+## Uso
 
-O arquivo principal é `logos/svg/chama-horizontal-colorido.svg`. Use o reverso em fundos teal e navy. Em fundo laranja, use preto. Branco é uma versão de uma cor para fundo escuro; por isso pode parecer vazio quando aberto sobre branco.
+A assinatura principal é `logos/svg/chama-horizontal-colorido.svg`. Sobre teal/navy, use o reverso ou branco; sobre laranja, use preto. Não redigite o letreiro: os dois “a” são desenhos próprios. Preserve a proporção e o recorte transparente da chama.
 
-Não redigite o logo. Os dois “a” são formas vetoriais desenhadas para o letreiro; eles não modificam a fonte Bricolage distribuída. Mantenha proporções, cores e espaçamento. Não acrescente sombra, degradê, contorno ou um furo em forma de gota.
+Proteção mínima: ¼ da altura visível do símbolo, além dos limites da assinatura. Mínimos: horizontal 120 px, vertical 100 px, símbolo monocromático 16 px e colorido 32 px. Use navy no texto sobre laranja; branco sobre laranja não tem contraste suficiente para texto pequeno.
 
-Área de proteção: pelo menos ¼ da altura visível da chama, adicional aos limites do arquivo. Mínimos nominais de largura: símbolo uma cor 16 px / 4 mm; símbolo colorido 32 px / 8 mm; horizontal 120 px / 30 mm; vertical 100 px / 25 mm. O favicon usa silhueta de uma cor para manter leitura pequena.
+Paleta: laranja `#EA580C`, teal `#134E4A`, creme `#FEF3C7`, sálvia `#A7C4B5`, navy `#0F172A`, slate `#334155`. O laranja-luz `#F5A261` pertence à camada do símbolo. Bricolage para títulos, Manrope para leitura.
 
-## Cor e tipografia
+## Inserir telas dos apps depois
 
-Laranja `#EA580C`; teal `#134E4A`; sálvia `#A7C4B5`; creme `#FEF3C7`; slate `#334155`; navy `#0F172A`. Laranja-luz `#F5A261` é reservado à camada da chama.
+Sirva a pasta por HTTP para carregar os módulos JavaScript. Em `mockups-digitais.html`, adicione ao componente:
 
-Use Bricolage Grotesque para títulos e destaques, e Manrope para corpo, rótulos e números. Os modelos editáveis têm fontes incorporadas para visualização no navegador; instale os TTFs para editar em ferramentas vetoriais. Use as versões em contornos ou PDFs para preservar a aparência sem fontes instaladas.
-
-Os textos dos modelos editáveis e em contornos usam o mesmo desenho da família tipográfica e não os “a” personalizados do logo. As duas famílias têm licença OFL incluída; não foi contratada fonte comercial.
-
-## Impressão
-
-Os SVGs e PDFs RGB preservam as cores sRGB originais. Os PDFs CMYK são conversões de referência pelo perfil local **Artifex CMYK SWOP**, intenção perceptual, com identificação e SHA-256 do perfil em `tokens/impressao.json`. O perfil não é redistribuído. Esses arquivos não são certificados PDF/X nem constituem uma prova de cor; a gráfica deve definir seu perfil de saída e condições de produção.
-
-O preto monocromático é 0/0/0/100 K. As versões coloridas usam a conversão do perfil, inclusive navy e teal. Post e slide são composições digitais sem sangria; os vetores podem ser adaptados à medida e sangria do material impresso.
-
-## Validação e limite da entrega
-
-O kit é verificado quanto a vetores, PDFs, formatos e dimensões raster, transparência, fontes, links de download, cores e contraste. O guia é inspecionado em desktop, celular e PDF; os símbolos são vistos em 16/24/32/48 px e as assinaturas nos tamanhos mínimos documentados. Os relatórios registram os resultados efetivamente observados.
-
-Resultado observado: 15 SVGs, 30 PDFs de logo vetoriais e 30 PNGs transparentes; ICO com três tamanhos; modelos editáveis e em contornos com renderizações equivalentes. Guia com oito páginas, fontes e imagens carregadas, sem erros de navegador, sem transbordamento entre 320 e 1440 px e sem violações na checagem automática WCAG A/AA. As aplicações, a escala real, as versões do logo e páginas do PDF foram efetivamente abertas para inspeção visual. Essa checagem não equivale a um teste de uso com pessoas.
-
-Esta entrega conclui a identidade e o kit. A marca não foi instalada nos apps, no protótipo ou nos documentos antigos de produto. Não houve teste com usuários ou prova física de impressão. A hospedagem reutiliza o Site privado da comparação, com o mesmo acesso proprietário; as três propostas permanecem no histórico `/estudos/`.
-
-## Reprodução
-
-Na raiz do repositório, com Node/Playwright já instalados:
-
-```sh
-brand/.work/revisao-06/.venv/bin/python -m pip install -r brand/final/tools/requirements.txt
-brand/.work/revisao-06/.venv/bin/python brand/final/tools/build.py
-node brand/final/tools/render.mjs
-brand/.work/revisao-06/.venv/bin/python brand/final/tools/package.py
+```html
+<device-mockup data-device="phone" screen-src="tela-entregador.png" screen-alt="Pedidos de contato do entregador">
+  <!-- Manter a base fotográfica e o conteúdo interno já fornecidos. -->
+</device-mockup>
 ```
 
-O gerador usa os originais selecionados em `source/` e as fontes incluídas. A conversão CMYK requer o perfil identificado acima no caminho de instalação registrado no código. O empacotador valida os resultados e cria o ZIP e a lista de hashes. As ferramentas e dependências são locais à produção do kit; não acrescentam dependências aos apps.
+O arquivo já contém os componentes completos; altere somente os atributos. Use uma imagem de tela inteira com a proporção da área reservada (celular aproximadamente 402 × 900; tablet 864 × 540). `screen-src` substitui a arte dentro do recorte sem mudar moldura, mãos ou cenário. A imagem usa `object-fit: cover`; ajuste a exportação à proporção para evitar cortes. Remover o atributo restaura a arte da marca. Nenhuma alteração foi aplicada aos apps.
+
+## Impressão e imagens
+
+Os PDFs CMYK usam Artifex CMYK SWOP, intenção perceptual; preto monocromático usa somente K. São referências, sem certificação PDF/X ou prova física. A gráfica deve definir perfil de saída, tamanho e sangria. Os mockups são imagens conceituais, não arquivos técnicos para fabricar camisetas, bolsas ou adesivos.
+
+A apresentação é uma página longa. Não foi criada uma apresentação ou um novo guia em PDF. O guia antigo permanece no histórico do projeto e não acompanha este kit.
+
+As cenas de objetos/dispositivos foram geradas com IA; o logo foi aplicado separadamente a partir dos vetores aprovados. A identidade não implica vínculo com pessoas ou estabelecimentos reais. Veja os créditos antes de redistribuir materiais externos.

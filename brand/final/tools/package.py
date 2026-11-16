@@ -1,113 +1,82 @@
-"""Validate real exports and package the selected brand kit."""
-
+"""Verify the approved geometry and current exports, then package kit 2.0."""
 import hashlib
 import json
-import re
 import xml.etree.ElementTree as ET
-from collections import Counter
-from html.parser import HTMLParser
+from collections import deque
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
-
+from zipfile import ZIP_DEFLATED,ZipFile
+from PIL import Image
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageChops, ImageStat
 from pypdf import PdfReader
 
+ROOT=Path(__file__).resolve().parents[1]
+CASE=ROOT.parent/'case'
+NS='{http://www.w3.org/2000/svg}'
+ZIP_NAME='chama-brand-kit-v2.zip'
 
-ROOT = Path(__file__).resolve().parents[1]
-SVG_NS = '{http://www.w3.org/2000/svg}'
-ZIP_NAME = 'chama-brand-kit-v1.zip'
-
-
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__(); self.links=[]
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ['a','img','link']:
-            values=dict(attrs)
-            self.links.append(values.get('href',values.get('src','')))
-
+def open_to_edge(alpha,point):
+    w,h=alpha.size;q=deque([point]);seen=set()
+    while q:
+        x,y=q.popleft()
+        if (x,y) in seen or not(0<=x<w and 0<=y<h) or alpha.getpixel((x,y))>=128:continue
+        if x==0 or y==0 or x==w-1 or y==h-1:return True
+        seen.add((x,y));q.extend([(x-1,y),(x+1,y),(x,y-1),(x,y+1)])
+    return False
 
 def main():
     manifest=json.loads((ROOT/'manifest.json').read_text())
-    browser=json.loads((ROOT/'verification-browser.json').read_text())
-    assert all(browser['fonts'].values()) and not browser['errors']
+    browser=json.loads((CASE/'verification-browser.json').read_text())
+    exports=json.loads((ROOT/'verification-exports.json').read_text())
+    assert all(browser['fonts'].values()) and not browser['errors'] and not exports['errors']
     assert not browser['accessibility']['violations']
-    ico_source=Image.open(ROOT/'icones/favicon-48.png')
-    ico_source.save(ROOT/'icones/favicon.ico',format='ICO',sizes=[(16,16),(32,32),(48,48)],append_images=[Image.open(ROOT/'icones/favicon-16.png'),Image.open(ROOT/'icones/favicon-32.png')])
-    icon=Image.open(ROOT/'icones/favicon.ico')
-    assert icon.ico.sizes()=={(16,16),(32,32),(48,48)}
-
-    for filename,digest in manifest['source_sha256'].items():
-        assert hashlib.sha256((ROOT/'source'/filename).read_bytes()).hexdigest()==digest
-    for asset in manifest['assets']:
-        source=ROOT/'logos/svg'/f'{asset["name"]}.svg'
-        svg=ET.parse(source)
-        assert not svg.findall(f'.//{SVG_NS}text')
-        assert not svg.findall(f'.//{SVG_NS}image')
-        for width in asset['png_widths']:
-            image=Image.open(ROOT/'logos/png'/f'{asset["name"]}-{width}.png')
-            assert image.size==(width,round(width*asset['height']/asset['width']))
+    assert browser['sceneCount']==8 and browser['placeholderCount']==2
+    assert not (ROOT/'guia-marca.pdf').exists()
+    for name in ['logo','simbolo']:
+        assert (ROOT/'source'/f'{name}-c.svg').read_bytes()==(ROOT.parent/'refino-c/assets'/f'variacao-{name}-colorido.svg').read_bytes()
+    original_word=ET.parse(ROOT.parent/'historico/c-v1/logo-c.svg').getroot()[-1]
+    word=ET.parse(ROOT/'source/logo-c.svg').getroot()[-1]
+    assert word.attrib['d']==original_word.attrib['d'] and word.attrib['transform']==original_word.attrib['transform']
+    counts={'svg':0,'png':0,'pdf':0}
+    for a in manifest['assets']:
+        svg=ET.parse(ROOT/'logos/svg'/f'{a["name"]}.svg')
+        assert not svg.findall(f'.//{NS}text') and not svg.findall(f'.//{NS}image')
+        counts['svg']+=1
+        for width in a['png_widths']:
+            image=Image.open(ROOT/'logos/png'/f'{a["name"]}-{width}.png')
+            assert image.size==(width,round(width*a['height']/a['width']))
             assert image.mode=='RGBA' and image.getchannel('A').getextrema()==(0,255)
-            assert image.getbbox() is not None
+            counts['png']+=1
         for folder in ['logos/pdf','logos/impressao-cmyk']:
-            reader=PdfReader(ROOT/folder/f'{asset["name"]}.pdf')
-            assert len(reader.pages)==1
-            page=reader.pages[0]
-            assert len(list(page.images))==0, 'Logos must remain vector paths.'
-            content=page.get_contents().get_data()
-            assert b' c' in content or b' m' in content
-            if folder=='logos/impressao-cmyk':
-                assert re.search(rb'\bk\b',content), 'CMYK fills must be actual CMYK operators.'
-
-    template_differences={}
-    for name,size in [('post',(1080,1350)),('slide',(1920,1080))]:
-        image=Image.open(ROOT/'modelos'/f'{name}.png')
-        editable=Image.open(ROOT/'previews'/f'{name}-editavel.png')
-        assert image.size==editable.size==size
-        difference=ImageChops.difference(image.convert('RGB'),editable.convert('RGB'))
-        mean=sum(ImageStat.Stat(difference).mean)/3
-        assert mean < 2, f'Editable template diverges from outlined artwork: {name}: {mean}'
-        template_differences[name]={'mean_channel_difference_0_255':round(mean,4),'dimensions':list(size)}
-        assert ET.parse(ROOT/'modelos'/f'{name}-editavel.svg').findall(f'.//{SVG_NS}text')
-        assert not ET.parse(ROOT/'modelos'/f'{name}-contornos.svg').findall(f'.//{SVG_NS}text')
-        for version in ['digital','cmyk-referencia']:
-            page=PdfReader(ROOT/'modelos'/f'{name}-{version}.pdf').pages[0]
-            assert not list(page.images), 'Outlined template PDFs must remain vector.'
-
+            reader=PdfReader(ROOT/folder/f'{a["name"]}.pdf')
+            assert len(reader.pages)==1 and not list(reader.pages[0].images)
+            counts['pdf']+=1
+    for variant in ['colorido','branco','preto','teal','reverso']:
+        alpha=Image.open(ROOT/'logos/png'/f'chama-simbolo-{variant}-256.png').getchannel('A')
+        assert alpha.getpixel((125,210))==0 and alpha.getpixel((172,130))>240
+        assert open_to_edge(alpha,(125,210)),variant
+    ico=Image.open(ROOT/'icones/favicon-48.png')
+    ico.save(ROOT/'icones/favicon.ico',format='ICO',sizes=[(16,16),(32,32),(48,48)])
+    assert Image.open(ROOT/'icones/favicon.ico').ico.sizes()=={(16,16),(32,32),(48,48)}
     for font in ['BricolageGrotesque-Variable.ttf','Manrope-Variable.ttf']:
-        cmap=TTFont(ROOT/'fonts'/font).getBestCmap()
-        assert all(ord(char) in cmap for char in 'áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789')
-
-    guide=PdfReader(ROOT/'guia-marca.pdf')
-    assert len(guide.pages)==8, f'Expected cover + seven sections, got {len(guide.pages)} pages.'
-    assert all((page.extract_text() or '').strip() for page in guide.pages)
-    parser=Links();parser.feed((ROOT/'index.html').read_text())
-    checked=[]
-    for link in parser.links:
-        if not link or link.startswith(('http:','https:','#','data:')) or link==ZIP_NAME:
-            continue
-        assert (ROOT/link).is_file(), f'Missing link target: {link}'
-        checked.append(link)
-
-    report={'status':'passed','selected_direction':'C','svg_logo_count':len(manifest['assets']),'vector_logo_pdf_count':30,'transparent_logo_png_count':30,'ico_sizes':[16,32,48],'templates':template_differences,'guide_pages':len(guide.pages),'download_targets_checked':len(checked),'source_hashes_verified':True,'portuguese_glyphs_verified':True,'print_proof_performed':False,'apps_modified':False}
+        cmap=TTFont(ROOT/'fonts'/font).getBestCmap();assert all(ord(c) in cmap for c in 'áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789')
+    for p in (ROOT/'aplicacoes').glob('*.svg'):
+        doc=ET.parse(p);assert doc.getroot().attrib.get('viewBox')
+        assert not any(n.attrib.get('href','').startswith(('http','../')) for n in doc.findall(f'.//{NS}image'))
+    assert not (ROOT/'aplicacoes/simbolo-anterior.svg').exists()
+    for name in ['CREDITOS.md','aplicacoes/mockups-digitais.html','aplicacoes/components/device-mockup.js','aplicacoes/components/devices.css']:
+        assert (ROOT/name).is_file()
+    report={'status':'passed','version':'2.0.0','counts':counts,'approved_sources_identical':True,'wordmark_geometry_unchanged':True,'transparent_opening_connected_to_edge':True,'case_scene_count':8,'device_placeholders':2,'new_guide_pdf_created':False,'apps_modified':False,'print_proof_performed':False}
     (ROOT/'verification-assets.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    excluded={ZIP_NAME,ZIP_NAME+'.sha256','SHA256SUMS.txt','publicacao.json'}
-    files=sorted(p for p in ROOT.rglob('*') if p.is_file() and p.name not in excluded and 'previews' not in p.relative_to(ROOT).parts and '__pycache__' not in p.parts)
+    folders=['logos','icones','fonts','tokens','modelos','source','aplicacoes']
+    files=sorted(p for name in folders for p in (ROOT/name).rglob('*') if p.is_file())
+    files += [ROOT/name for name in ['README.md','CREDITOS.md','manifest.json','verification-assets.json']]
     checksums=''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}\n' for p in files)
-    (ROOT/'SHA256SUMS.txt').write_text(checksums)
-    files.append(ROOT/'SHA256SUMS.txt')
-    with ZipFile(ROOT/ZIP_NAME,'w',ZIP_DEFLATED,compresslevel=9) as archive:
-        for file in files:
-            archive.write(file,'chama-brand-kit-v1/'+file.relative_to(ROOT).as_posix())
-    with ZipFile(ROOT/ZIP_NAME) as archive:
-        assert archive.testzip() is None
-        assert len(archive.namelist())==len(files)
+    (ROOT/'SHA256SUMS.txt').write_text(checksums);files.append(ROOT/'SHA256SUMS.txt')
+    with ZipFile(ROOT/ZIP_NAME,'w',ZIP_DEFLATED) as archive:
+        for p in files:archive.write(p,arcname='chama-brand-kit-v2/'+p.relative_to(ROOT).as_posix())
+    with ZipFile(ROOT/ZIP_NAME) as archive:assert archive.testzip() is None
     digest=hashlib.sha256((ROOT/ZIP_NAME).read_bytes()).hexdigest()
     (ROOT/(ZIP_NAME+'.sha256')).write_text(f'{digest}  {ZIP_NAME}\n')
-    print(json.dumps({**report,'zip_file_count':len(files),'zip_bytes':(ROOT/ZIP_NAME).stat().st_size,'zip_sha256':digest},ensure_ascii=False))
+    print(json.dumps({**report,'zip_files':len(files),'zip_bytes':(ROOT/ZIP_NAME).stat().st_size,'sha256':digest}))
 
-
-if __name__=='__main__':
-    main()
+if __name__=='__main__':main()

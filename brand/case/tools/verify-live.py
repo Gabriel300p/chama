@@ -1,0 +1,29 @@
+"""Verify a private deployment; access token stays only in hidden stdin/memory."""
+import hashlib
+import json
+import sys
+import termios
+import urllib.request
+from pathlib import Path
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):return None
+
+attrs=termios.tcgetattr(sys.stdin)
+hidden=attrs.copy();hidden[3]&=~termios.ECHO;termios.tcsetattr(sys.stdin,termios.TCSANOW,hidden)
+print('Ready for verification JSON on stdin (input is hidden).',flush=True)
+try:data=json.loads(sys.stdin.readline())
+finally:termios.tcsetattr(sys.stdin,termios.TCSANOW,attrs)
+token=data['token'];token=token if token.startswith('Bearer ') else 'Bearer '+token
+opener=urllib.request.build_opener(NoRedirect())
+results=[]
+for route in ['', 'styles.css','components/device-mockup.js','assets/photos/encontro-bairro.webp','assets/graphics/camiseta.svg','kit/chama-brand-kit-v2.zip','estudos/','refino-c/','historico/v1/']:
+    request=urllib.request.Request(data['url'].rstrip('/')+'/'+route,headers={'OAI-Sites-Authorization':token})
+    with opener.open(request,timeout=60) as response:
+        body=response.read();assert response.status==200
+        if route=='':assert b'kit/chama-brand-kit-v2.zip' in body and b'device-mockup' in body
+        if route.endswith('.zip'):assert hashlib.sha256(body).hexdigest()==data['zip_sha256']
+        results.append({'path':'/'+route,'status':response.status,'bytes':len(body)})
+report={'url':data['url'],'deployment_id':data['deployment_id'],'status':'passed','routes':results,'zip_sha256':data['zip_sha256']}
+(Path(__file__).resolve().parents[1]/'verification-live.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report),flush=True)

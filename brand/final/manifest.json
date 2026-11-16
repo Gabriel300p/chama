@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "selected_direction": "C — Assinatura",
-  "selection_evidence": "Gabriel: Gostei da C.",
+  "selection_evidence": "Gabriel aprovou o refinamento C revisão 02: Beleza está bom.",
   "palette": {
     "laranja": "#EA580C",
     "teal": "#134E4A",
@@ -185,8 +185,8 @@
     }
   ],
   "source_sha256": {
-    "logo-c.svg": "c7d8691254bfc4ccb264df35d30acee9b2853f815db615f032f12e2076d4c532",
-    "simbolo-c.svg": "2ef91fda3072f74117b53411589c9afcb9ecd15f0cd4e457bc185a0392d07eea"
+    "logo-c.svg": "195b2c521f175a5b29644552e9fe6c61d8201539fe77d2b04cd59eccb7c8012c",
+    "simbolo-c.svg": "2c28ae0aa8c65bd7a9ca448135f9a02a65455099f9cc3fe3bc95486a7771f192"
   },
   "print_profile": {
     "name": "Artifex CMYK SWOP Profile",

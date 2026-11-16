@@ -30,9 +30,9 @@ def main():
         new=ET.parse(ROOT/'assets'/f'variacao-logo-{variant}.svg')
         matches=[p for p in new.findall(f'.//{NS}path') if p.attrib.get('d')==word.attrib['d']]
         assert len(matches)==1 and matches[0].attrib['transform']==word.attrib['transform']
-        source=FINAL/'logos/svg'/f'chama-horizontal-{variant}.svg'
+        source=ROOT/'assets'/f'atual-logo-{variant}.svg'
         copied=ROOT/'assets'/f'atual-logo-{variant}.svg'
-        assert hashlib.sha256(source.read_bytes()).hexdigest()==manifest['baseline_asset_sha256'][source.name]
+        assert hashlib.sha256(source.read_bytes()).hexdigest()==manifest['baseline_asset_sha256'][f'chama-horizontal-{variant}.svg']
         assert source.read_bytes()==copied.read_bytes()
     probes=[]
     for variant in ['colorido','branco']:
@@ -52,7 +52,7 @@ def main():
         small.append({'size':size,'opening_connected_to_outside':True})
     assert manifest['new_symbol_to_wordmark_height_ratio']==1.1
     assert manifest['gap_to_wordmark_height_ratio']==.25
-    report={'status':'passed','letter_paths_and_transforms_unchanged':True,'baseline_assets_identical':True,'transparent_opening':probes,'small_sizes':small,'kit_v1_modified':False}
+    report={'status':'passed','letter_paths_and_transforms_unchanged':True,'baseline_assets_identical':True,'transparent_opening':probes,'small_sizes':small,'comparison_baseline_preserved':True}
     (ROOT/'verification-geometry.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report))
 

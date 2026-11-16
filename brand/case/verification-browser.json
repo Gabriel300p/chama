@@ -1,0 +1,150 @@
+{
+  "url": "http://127.0.0.1:8768/case/",
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "fonts": {
+    "bricolage": true,
+    "manrope": true
+  },
+  "sceneCount": 8,
+  "placeholderCount": 2,
+  "screenReplacement": "passed for phone and tablet; originals restored",
+  "links": [
+    {
+      "path": "/final/icones/favicon.svg",
+      "status": 200
+    },
+    {
+      "path": "/final/fonts/bricolage.woff2",
+      "status": 200
+    },
+    {
+      "path": "/case/styles.css",
+      "status": 200
+    },
+    {
+      "path": "/case/components/devices.css",
+      "status": 200
+    },
+    {
+      "path": "/case/components/device-mockup.js",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-horizontal-preto.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/photos/encontro-bairro.webp",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/photos/bairro-hugo-cornuel.webp",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-simbolo-branco.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/simbolo-anterior.svg",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-simbolo-colorido.svg",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-horizontal-colorido.svg",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-horizontal-branco.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/grafismo-encontro.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/padrao-chama.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/photos/celular-base.webp",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-horizontal-reverso.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/photos/tablet-base.webp",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-simbolo-teal.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/balcao.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/vitrine.svg",
+      "status": 200
+    },
+    {
+      "path": "/final/logos/svg/chama-simbolo-preto.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/camiseta.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/bolsa.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/cartazes.svg",
+      "status": 200
+    },
+    {
+      "path": "/case/assets/graphics/posts.svg",
+      "status": 200
+    },
+    {
+      "path": "/final/tokens/tokens.json",
+      "status": 200
+    },
+    {
+      "path": "/final/README.md",
+      "status": 200
+    }
+  ],
+  "accessibility": {
+    "violations": []
+  }
+}

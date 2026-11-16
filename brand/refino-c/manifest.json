@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_visual_choice",
+  "status": "approved",
   "revision": 2,
   "direction": "Contorno da C v1 mais arredondado e vertical; abertura inferior preservada.",
   "latest_feedback": "Beleza, está melhor, mas tire esse movimento. Deixae ela completa e mais redondo igual a primeira, mas com a parte de baixo vazada igual você fez. Está ficando bom.",
@@ -43,5 +43,6 @@
       "curvas com movimento"
     ],
     "feedback": "A abertura permanece; o usuário pediu retirar o movimento e recuperar o contorno arredondado da primeira C."
-  }
+  },
+  "approval_evidence": "Gabriel: Beleza está bom."
 }
