@@ -1,6 +1,6 @@
 import { Brand } from "@chama/ui";
-import signature from "../../../../brand/ritmo-de-bairro/assets/lockup-b-organic-lower-ink.svg";
-import board from "../../../../brand/ritmo-de-bairro/previews/round-03-board-b.png";
+import signature from "../../../../docs/brand/ritmo-de-bairro/assets/lockup-b-organic-lower-ink.svg";
+import board from "../../../../docs/brand/ritmo-de-bairro/previews/round-03-board-b.png";
 import { DocPage } from "../DocPage";
 import { SOURCE } from "../navigation";
 
@@ -24,7 +24,7 @@ function BrandPage() {
 								Manrope e direção clara com ação coral. Esta é a identidade
 								provisória da interface.
 							</p>
-							<a href={`${SOURCE}packages/ui/src/Brand/index.tsx`}>
+							<a href={`${SOURCE}packages/ui/src/composites/Brand/index.tsx`}>
 								Ver implementação de Brand ↗
 							</a>
 						</>
@@ -58,7 +58,7 @@ function BrandPage() {
 									provisório.
 								</figcaption>
 							</figure>
-							<a href={`${SOURCE}brand/ritmo-de-bairro/README.md`}>
+							<a href={`${SOURCE}docs/brand/ritmo-de-bairro/README.md`}>
 								Consultar assets, licença da fonte e histórico ↗
 							</a>
 						</>
@@ -79,7 +79,7 @@ function BrandPage() {
 								migração editorial não altera os vetores, as cores ou a
 								aprovação da marca.
 							</p>
-							<a href={`${SOURCE}brand/final/README.md`}>
+							<a href={`${SOURCE}docs/brand/final/README.md`}>
 								Consultar o kit final, guia e aplicações ↗
 							</a>
 						</>

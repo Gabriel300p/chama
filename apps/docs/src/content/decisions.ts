@@ -1,4 +1,4 @@
-import rules from "../../../../regras.md?raw";
+import rules from "../../../../docs/product/rules.md?raw";
 
 const DecisionIds = [
 	"P01",

@@ -1,0 +1,305 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+	/* Courier: the conversation leads, the sheet remains within reach. */
+	.courier-app {
+		max-width: 480px;
+		margin: 0 auto;
+		min-height: 100dvh;
+		background: #fff;
+	}
+	.courier-header {
+		height: 76px;
+		padding: 0 24px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.courier-header > span {
+		font-size: 14px;
+		color: var(--muted-foreground);
+	}
+	.courier-main {
+		padding: 20px 24px 248px;
+	}
+	.focus-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		font-size: 14px;
+		color: var(--muted-foreground);
+	}
+	.wait-time {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		white-space: nowrap;
+		font-size: 13px;
+	}
+	.focus-card h1 {
+		font-size: 28px;
+		margin: 16px 0 20px;
+		letter-spacing: -0.03em;
+	}
+	.focus-message {
+		font-size: 18px;
+		line-height: 1.65;
+		white-space: pre-wrap;
+		max-width: 65ch;
+	}
+	.caller-line {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		margin-top: 24px;
+		font-size: 14px;
+		color: var(--muted-foreground);
+	}
+	.caller-line strong {
+		font-weight: 600;
+		color: var(--foreground);
+	}
+	.caller-line > span:last-child {
+		font-variant-numeric: tabular-nums;
+	}
+	.courier-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 24px;
+	}
+	.courier-actions [data-slot="button"] {
+		min-height: 50px;
+		font-size: 16px;
+		padding: 12px;
+	}
+	.confirm-trigger {
+		border: 0;
+		background: transparent;
+		color: var(--muted-foreground);
+	}
+	.confirm-trigger:hover {
+		background: #f3f5f7;
+		color: var(--foreground);
+	}
+	.confirmation-result {
+		display: flex;
+		gap: 12px;
+		background: #edf8f2;
+		color: #20593d;
+		padding: 20px;
+		border-radius: 12px;
+		margin-top: 24px;
+	}
+	.confirmation-result p {
+		font-size: 14px;
+		margin-top: 4px;
+	}
+	.confirmation-result > svg {
+		flex-shrink: 0;
+	}
+	.incoming-note {
+		font-size: 14px;
+		background: #fdeae5;
+		padding: 12px 16px;
+		border-radius: 8px;
+		margin-bottom: 20px;
+		color: #7b392a;
+	}
+	.next-contact {
+		width: 100%;
+		margin-top: 12px;
+	}
+	.courier-empty {
+		padding-top: 24px;
+	}
+	.courier-review-footer {
+		position: relative;
+		display: block;
+		text-align: center;
+		margin-top: -238px;
+		padding: 8px 0 220px;
+	}
+	.courier-review-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 12px;
+		color: var(--muted-foreground);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.contact-sheet {
+		--sheet-duration: 320ms;
+		/* biome-ignore lint/complexity/noImportantStyles: Vaul writes an inline transition; override duration only, preserving drag transition:none. */
+		transition-duration: var(--sheet-duration) !important;
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		margin-inline: auto;
+		width: min(100%, 480px);
+		height: 100dvh;
+		background: #f7f8fa;
+		z-index: 30;
+		border-radius: 24px 24px 0 0;
+		box-shadow: var(--shadow-sheet);
+		display: flex;
+		flex-direction: column;
+		outline: none;
+		isolation: isolate;
+		padding-bottom: env(safe-area-inset-bottom, 0px);
+	}
+	.contact-sheet[data-expanded="true"] {
+		/* The 92% snap translates a full-height sheet by 8dvh. Keep its scroll end in the viewport. */
+		padding-bottom: calc(8dvh + env(safe-area-inset-bottom, 0px) + 16px);
+	}
+	.contact-sheet::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		border: 1px solid #e4e7ec;
+		pointer-events: none;
+	}
+	.sheet-handle {
+		margin: 12px auto 4px;
+		width: 36px;
+		height: 4px;
+		background: #bcc3cd;
+		border-radius: 99px;
+		flex-shrink: 0;
+	}
+	.sheet-heading {
+		padding: 8px 24px 4px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-shrink: 0;
+	}
+	.sheet-heading h2 {
+		font-size: 18px;
+	}
+	.sheet-heading button {
+		color: var(--muted-foreground);
+	}
+	.sheet-tabs {
+		display: flex;
+		gap: 24px;
+		padding: 0 24px;
+		flex-shrink: 0;
+	}
+	.sheet-tabs button {
+		min-height: 44px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--muted-foreground);
+		border-bottom: 2px solid transparent;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.sheet-tabs button[aria-pressed="true"] {
+		color: var(--foreground);
+		border-bottom-color: #b84e38;
+	}
+	.sheet-tabs span {
+		font-size: 12px;
+		background: #e6eaf0;
+		padding: 0 5px;
+		border-radius: 4px;
+		line-height: 20px;
+	}
+	.sheet-scroll {
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 8px 12px 24px;
+		scroll-padding-block: 12px;
+	}
+	.sheet-row {
+		width: 100%;
+		min-height: 62px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 16px 12px;
+		border-radius: 10px;
+		text-align: left;
+		transition: background-color 150ms;
+	}
+	.sheet-row:hover {
+		background: #edf0f4;
+	}
+	.sheet-row[aria-current="true"] {
+		background: #fceae5;
+	}
+	.sheet-row-copy {
+		min-width: 0;
+	}
+	.sheet-row-copy strong {
+		font-size: 15px;
+		font-weight: 600;
+	}
+	.sheet-row-tail {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-size: 13px;
+		color: var(--muted-foreground);
+		flex-shrink: 0;
+	}
+	.sheet-scroll > .feedback {
+		padding-top: 24px;
+	}
+}
+
+@media (max-height: 790px) {
+	.courier-header {
+		height: 60px;
+	}
+	.courier-main {
+		padding-top: 12px;
+	}
+	.focus-card h1 {
+		font-size: 26px;
+		margin: 12px 0 16px;
+	}
+	.focus-message {
+		font-size: 16px;
+		line-height: 1.6;
+	}
+	.caller-line {
+		margin-top: 16px;
+		gap: 3px;
+	}
+	.courier-actions {
+		margin-top: 16px;
+		gap: 6px;
+	}
+	.courier-actions [data-slot="button"] {
+		min-height: 46px;
+		padding-block: 10px;
+	}
+}
+@media (max-width: 380px) {
+	.courier-header {
+		padding-inline: 20px;
+	}
+	.courier-main {
+		padding-inline: 20px;
+	}
+	.focus-top {
+		font-size: 13px;
+	}
+	.wait-time {
+		font-size: 12px;
+	}
+	.sheet-heading,
+	.sheet-tabs {
+		padding-inline: 20px;
+	}
+}

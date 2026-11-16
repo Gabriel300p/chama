@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
+import { verifyRequester } from "./requester-browser.mjs";
 
 const OUTPUT = "output/playwright/chama-ui-review/after";
 const PORT_OFFSET = Number(process.env.CHAMA_QA_PORT_OFFSET ?? 0);
@@ -42,6 +43,7 @@ async function check(name, run) {
 	}
 }
 async function visit(app, query = "") {
+	await page.bringToFront();
 	await page.goto(Origins[app] + "/" + query);
 	await page.locator(".loading-state").waitFor({ state: "detached" });
 	await page.waitForTimeout(650);
@@ -111,215 +113,12 @@ try {
 			}
 		},
 	);
-	await check(
-		"Loja: passo a passo vazio dá lugar ao primeiro pedido de retorno",
-		async () => {
-			for (const width of [1440, 390]) {
-				await page.setViewportSize({ width, height: 1000 });
-				await visit("loja", "?scenario=empty");
-				await expect(page.locator(".journey-steps > li")).toHaveCount(3);
-				await expect(
-					page.getByText("Você chama", { exact: true }),
-				).toBeVisible();
-				await expect(page.locator(".recent-list")).toHaveCount(0);
-				await page.evaluate(() => document.fonts.ready);
-				assert(
-					await page
-						.locator(".store-brand img")
-						.evaluate((img) => img.naturalWidth > 0),
-				);
-				assert(
-					await page.evaluate(() =>
-						document.fonts.check('550 24px "Chama Display"'),
-					),
-				);
-				assert(
-					await page.evaluate(
-						() => document.documentElement.scrollWidth <= innerWidth,
-					),
-				);
-				await audit(`loja-vazio-${width}`);
-				await page.screenshot({
-					path: `${OUTPUT}/loja-vazio-${width}.png`,
-					fullPage: true,
-				});
-			}
-			await page.getByLabel("Referência do pedido").fill("PRIMEIRO");
-			await page
-				.getByLabel("O que precisa combinar?")
-				.fill("Combinar o acesso pela portaria.");
-			await page
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
-			await expect(
-				page.getByText("Pronto! Retorno solicitado para PRIMEIRO."),
-			).toBeVisible();
-			await expect(page.locator(".journey-card")).toHaveCount(0);
-			await expect(page.locator(".recent-list > li")).toHaveCount(1);
-			await page.locator(".recent-list button").click();
-			await expect(
-				page.getByRole("dialog", { name: "Pedido PRIMEIRO", exact: true }),
-			).toBeVisible();
-			await audit("loja-primeiro-dialogo-mobile");
-			await page.keyboard.press("Escape");
-			await expect(page.locator(".recent-list button")).toBeFocused();
-		},
-	);
-	await check(
-		"Loja: validação, referência zero, envio e contexto do contato",
-		async () => {
-			await page.setViewportSize({ width: 1440, height: 1000 });
-			await visit("loja");
-			await page
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
-			await expect(page.getByLabel("Referência do pedido")).toBeFocused();
-			await page.getByLabel("Referência do pedido").fill("0");
-			await page
-				.getByLabel("O que precisa combinar?")
-				.fill("Combinar a entrada lateral com a portaria.");
-			await page.getByRole("button", { name: "Alterar", exact: true }).click();
-			await page.getByLabel("Seu nome (opcional)").fill("Marina");
-			await page.getByLabel("Telefone com DDD").fill("1");
-			await page.getByRole("button", { name: "Concluir edição" }).click();
-			await expect(page.getByLabel("Telefone com DDD")).toBeFocused();
-			await page.getByLabel("Telefone com DDD").fill("11900000001");
-			await page.getByRole("button", { name: "Concluir edição" }).click();
-			await expect(page.getByLabel("Telefone com DDD")).toHaveCount(0);
-			await page
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
-			await expect(
-				page.getByText("Pronto! Retorno solicitado para 0."),
-			).toBeVisible();
-			await expect(page.getByLabel("Referência do pedido")).toHaveValue("");
-			await page
-				.locator(".recent-list button")
-				.filter({ hasText: "Pedido 0" })
-				.click();
-			await expect(
-				page.getByRole("dialog", { name: "Pedido 0", exact: true }),
-			).toBeVisible();
-			await expect(
-				page.getByText("Telefone interno do entregador"),
-			).toHaveCount(0);
-			await audit("loja-detalhe");
-			await page.getByRole("button", { name: "Fechar", exact: true }).click();
-			await expect(
-				page.locator(".recent-list button").filter({ hasText: "Pedido 0" }),
-			).toBeFocused();
-		},
-	);
-	await check(
-		"Loja: histórico separado preserva rascunho e pagina contatos",
-		async () => {
-			await page.getByLabel("Referência do pedido").fill("RASCUNHO");
-			await page
-				.getByLabel("O que precisa combinar?")
-				.fill("Manter esta mensagem ao consultar o histórico.");
-			await page
-				.getByRole("link", { name: "Meus contatos", exact: true })
-				.click();
-			await expect(page.locator(".history-list > li")).toHaveCount(10);
-			await audit("loja-historico");
-			await page.screenshot({
-				path: `${OUTPUT}/loja-historico.png`,
-				fullPage: true,
-			});
-			await page.getByRole("button", { name: "Próxima página" }).click();
-			await expect(page).toHaveURL(/page=2/);
-			await page
-				.getByRole("combobox", { name: "Situação" })
-				.selectOption("pending");
-			await expect(page.locator(".history-list > li")).toHaveCount(3);
-			await page
-				.getByRole("link", { name: "Pedir retorno", exact: true })
-				.click();
-			await expect(page.getByLabel("Referência do pedido")).toHaveValue(
-				"RASCUNHO",
-			);
-			await expect(page.getByLabel("O que precisa combinar?")).toHaveValue(
-				"Manter esta mensagem ao consultar o histórico.",
-			);
-			await expect(page.locator(".recent-list > li")).toHaveCount(3);
-		},
-	);
-	await check(
-		"Loja: duplicidade mantém rascunho e permite reenvio consciente",
-		async () => {
-			await page.getByLabel("Referência do pedido").fill("1042");
-			await page
-				.getByLabel("O que precisa combinar?")
-				.fill("Contexto adicional para o mesmo pedido.");
-			await page
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
-			await expect(
-				page.getByRole("dialog", {
-					name: "Já existe uma solicitação pendente",
-				}),
-			).toBeVisible();
-			await page
-				.getByRole("button", { name: "Consultar contato", exact: true })
-				.click();
-			await expect(
-				page.getByRole("dialog", { name: "Pedido 1042", exact: true }),
-			).toBeVisible();
-			await page.getByRole("button", { name: "Fechar", exact: true }).click();
-			await expect(page.getByLabel("O que precisa combinar?")).toHaveValue(
-				"Contexto adicional para o mesmo pedido.",
-			);
-			await page
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
-			await page
-				.getByRole("button", { name: "Enviar novamente", exact: true })
-				.click();
-			await expect(
-				page.getByText("Pronto! Retorno solicitado para 1042."),
-			).toBeVisible();
-		},
-	);
-	await check(
-		"Loja: carregamento, mensagem longa e falha preservam o contexto",
-		async () => {
-			await page.setViewportSize({ width: 390, height: 844 });
-			await page.goto(`${Origins.loja}/?scenario=loading`);
-			await expect(page.getByText("Carregando contatos…")).toBeVisible();
-			await expect(page.locator(".journey-card")).toHaveCount(0);
-			await expect(page.locator(".recent-list > li")).toHaveCount(2);
-			await visit("loja", "?scenario=long");
-			await page.locator(".recent-list button").first().click();
-			await expect(page.locator(".detail-message")).toHaveText(
-				/Precisamos combinar o acesso/,
-			);
-			assert.equal(
-				(await page.locator(".detail-message").textContent()).length,
-				500,
-			);
-			await audit("loja-mensagem-longa-mobile");
-			assert(
-				await page.evaluate(
-					() => document.documentElement.scrollWidth <= innerWidth,
-				),
-			);
-			await visit("loja", "?scenario=error");
-			await page.getByLabel("Referência do pedido").fill("MANTER");
-			await page
-				.getByLabel("O que precisa combinar?")
-				.fill("Não perder o contexto desta tentativa.");
-			await page
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
-			await expect(page.locator(".error-banner")).toBeVisible();
-			await expect(page.getByLabel("Referência do pedido")).toHaveValue(
-				"MANTER",
-			);
-			await expect(page.getByLabel("O que precisa combinar?")).toHaveValue(
-				"Não perder o contexto desta tentativa.",
-			);
-			await audit("loja-falha-envio-mobile");
-		},
+	await check("Solicitante: fluxos da versão reconstruída", () =>
+		verifyRequester({
+			page,
+			origin: Origins.loja,
+			output: `${OUTPUT}/requester`,
+		}),
 	);
 	await check(
 		"Entregador: lista parcialmente visível, expansão e seleção",
@@ -491,8 +290,8 @@ try {
 		"Admin: filtros combinados, URL e detalhe de operação",
 		async () => {
 			await page.setViewportSize({ width: 1440, height: 1000 });
-			await visit("admin", "contatos");
-			await expect(page.locator("tbody tr")).toHaveCount(6);
+			await visit("admin", "contatos?period=30d");
+			await expect(page.locator("tbody tr")).toHaveCount(10);
 			await page
 				.getByRole("combobox", { name: "Status", exact: true })
 				.selectOption("pending");
@@ -529,7 +328,7 @@ try {
 				page.getByText("Nenhum contato corresponde aos filtros"),
 			).toBeVisible();
 			await page.getByRole("button", { name: "Limpar", exact: true }).click();
-			await expect(page.locator("tbody tr")).toHaveCount(6);
+			await expect(page.locator("tbody tr")).toHaveCount(10);
 			await page.getByRole("button", { name: "Recolher navegação" }).click();
 			await page.getByRole("link", { name: "Atividade", exact: true }).click();
 			await expect(page.locator(".activity-panel")).toBeVisible();

@@ -1,3 +1,4 @@
+import "./styles.css";
 import { Participants } from "@chama/domain";
 import { useState } from "react";
 
@@ -48,9 +49,9 @@ function DemoControls() {
 				))}
 			</nav>
 			<p>
-				Recarregar restaura os dados. A identidade visual é a base provisória
-				B-Boss. Apoio, pausa, preferências e configurações operacionais ficam
-				para as próximas etapas.
+				Recarregar restaura os dados. A identidade visual pertence ao Chama.
+				Apoio, pausa, preferências e configurações operacionais ficam para as
+				próximas etapas.
 			</p>
 		</main>
 	);

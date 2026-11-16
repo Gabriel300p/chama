@@ -85,3 +85,5 @@ export {
 } from "./analytics";
 export type { RequestData, RequestInput } from "./schema";
 export { requestSchema } from "./schema";
+
+export { ContactServiceError } from "./service-error";

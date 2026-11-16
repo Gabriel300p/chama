@@ -40,3 +40,10 @@ brand/.work/
 /brand/identity-v1/
 /brand/identity-v2/
 /brand/identity-v3/
+
+# Generated brand-kit distribution; canonical runtime assets live in packages/assets.
+/docs/brand/final/fonts/
+/docs/brand/final/tokens/
+/docs/brand/final/source/
+/docs/brand/final/logos/svg/
+/docs/brand/final/icones/

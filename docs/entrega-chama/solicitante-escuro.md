@@ -6,7 +6,7 @@
 
 Top bar com assinatura vetorial refinada, formulário maior à esquerda e até três pendências à direita. O histórico e os diálogos acompanham o tema. Sem pendências, o painel recupera a explicação da primeira versão; o primeiro envio substitui essa explicação pela lista.
 
-Identidade, referências efetivamente inspecionadas, contribuição de cada imagem, cores, tipografia e limites estão em [DESIGN.md](../../DESIGN.md). O tema é importado apenas pela entrada da loja e usa uma classe no documento para alcançar os portais Radix. Entregador, admin, domínio e serviço de demonstração não foram alterados.
+Identidade, referências efetivamente inspecionadas, contribuição de cada imagem, cores, tipografia e limites estão em [DESIGN.md](../design/README.md). O tema é importado apenas pela entrada da loja e usa uma classe no documento para alcançar os portais Radix. Entregador, admin, domínio e serviço de demonstração não foram alterados.
 
 ## Evidências
 

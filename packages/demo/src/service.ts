@@ -1,6 +1,7 @@
 import {
 	type Contact,
 	type ContactService,
+	ContactServiceError as DemoError,
 	Participants,
 	type RequestData,
 	requestSchema,
@@ -14,14 +15,6 @@ type DemoScenario =
 	| "loading"
 	| "incoming"
 	| "long";
-class DemoError extends Error {
-	constructor(
-		message: string,
-		readonly existingId?: string,
-	) {
-		super(message);
-	}
-}
 class LocalContactService implements ContactService {
 	private contacts: Contact[];
 	private operations = new Map<

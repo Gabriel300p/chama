@@ -19,18 +19,7 @@
       "executor": "nx:run-commands",
       "cache": false,
       "options": {
-        "command": "biome check --write --config-path=packages/config apps/loja/src apps/entregador/src apps/admin/src packages/ui/src packages/domain/src packages/demo/src"
-      }
-    },
-    "legacy-check": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "commands": [
-          "npm run typecheck:legacy",
-          "npm run test:legacy"
-        ],
-        "parallel": false
+        "command": "biome check --write --config-path=packages/config apps/loja/src apps/entregador/src apps/admin/src packages/ui/src packages/domain/src packages/demo/src packages/data/src packages/assets/src/index.ts"
       }
     },
     "format-tools": {
@@ -45,6 +34,13 @@
       "cache": false,
       "options": {
         "command": "node tools/quality/record-review.mjs"
+      }
+    },
+    "requester-e2e": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node tools/quality/requester-browser.mjs"
       }
     }
   }

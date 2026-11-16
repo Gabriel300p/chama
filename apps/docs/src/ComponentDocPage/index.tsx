@@ -85,7 +85,9 @@ function ComponentDocPage({
 								</table>
 							</section>
 							<p>
-								<a href={`${SOURCE}packages/ui/src/${name}/index.tsx`}>
+								<a
+									href={`${SOURCE}packages/ui/src/${name === "Input" ? "primitives" : "composites"}/${name}/index.tsx`}
+								>
 									Consultar implementação real de {name} ↗
 								</a>
 							</p>

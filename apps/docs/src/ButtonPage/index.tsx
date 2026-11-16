@@ -178,11 +178,15 @@ function ButtonPage() {
 								formulário.
 							</p>
 							<p>
-								<a href={`${SOURCE}packages/ui/src/Button/index.tsx`}>
+								<a
+									href={`${SOURCE}packages/ui/src/primitives/Button/index.tsx`}
+								>
 									Implementação ↗
 								</a>{" "}
 								·{" "}
-								<a href={`${SOURCE}packages/ui/src/Button/styles.ts`}>
+								<a
+									href={`${SOURCE}packages/ui/src/primitives/Button/styles.ts`}
+								>
 									Variantes ↗
 								</a>{" "}
 								·{" "}

@@ -1,0 +1,34 @@
+@import "@chama/assets/tokens.css";
+
+.chama-store {
+	color-scheme: dark;
+	--background: #121212;
+	--foreground: #f5f5f5;
+	--card: #1c1c1c;
+	--field: #292929;
+	--primary: #ea580c;
+	--primary-foreground: #121212;
+	--primary-hover: #f07630;
+	--primary-pressed: #d9510b;
+	--secondary: #242424;
+	--muted-foreground: #b5b5b5;
+	--border: #3a3a3a;
+	--focus: #ea580c;
+	--destructive: #f09898;
+	--status-pending: #f3cc79;
+	--status-attended: #86d3a7;
+	--input-autofill: #292929;
+	--glow: 0 4px 24px -8px #ea580c66;
+}
+
+body {
+	min-width: 320px;
+}
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
+}
+::selection {
+	background: #134e4a;
+	color: #f5f5f5;
+}

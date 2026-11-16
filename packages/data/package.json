@@ -1,0 +1,14 @@
+{
+  "name": "@chama/data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chama/domain": "*",
+    "@tanstack/react-query": "^5.100.9",
+    "react": "^19.2.0"
+  }
+}

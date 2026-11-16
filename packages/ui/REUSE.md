@@ -1,19 +1,19 @@
 # Origem da base visual
 
-A base desta revisão é o B-Boss, com identidade provisória do Chama. Os arquivos foram incorporados ao workspace; nenhum aplicativo depende do checkout local da B-Boss para compilar ou executar.
+A base desta revisão é o B-Boss, com identidade própria do Chama. Os arquivos foram incorporados ao workspace; nenhum aplicativo depende do checkout local da B-Boss para compilar ou executar.
 
 Referência inspecionada: `bboss-monorepo`, commit `d208b409e2e729cee8ccb68b6e4c9d8c2bc9acd6`.
 
 | Origem na B-Boss | Destino | Reutilização e adaptações |
 | --- | --- | --- |
-| `packages/ui/src/primitives/button.tsx` e `button-variants.ts` | `src/Button/` | Implementação e variantes CVA incorporadas. Slot da instalação Radix existente; removidas dependências de vibração e animação nativa. |
-| `packages/ui/src/primitives/input.tsx` | `src/Input/` | API de variantes e composição com ícones preservadas; implementação simplificada para o tema claro, com estados de foco/erro e sem vibração. |
-| `packages/ui/src/composites/metric-card.tsx` | `src/MetricCard/` | Componente incorporado, com densidades e tons. Tipos e estilos separados. `MetricGrid` não incorporado. |
-| `packages/ui/src/composites/app-home-header.tsx` | `src/AppHomeHeader/` | Cabeçalho incorporado com nome, saudação e slot lateral. |
-| `packages/ui/src/composites/dashboard-shell.tsx` | `src/DashboardShell/` | Shell extraído para composição de sidebar, barra e conteúdo. Variável CSS de navegação renomeada para o Chama. |
+| `packages/ui/src/primitives/button.tsx` e `button-variants.ts` | `src/primitives/Button/` | Implementação e variantes CVA incorporadas. Slot da instalação Radix existente; removidas dependências de vibração e animação nativa. |
+| `packages/ui/src/primitives/input.tsx` | `src/primitives/Input/` | API de variantes e composição com ícones preservadas; implementação simplificada para o tema claro, com estados de foco/erro e sem vibração. |
+| `packages/ui/src/composites/metric-card.tsx` | `src/composites/MetricCard/` | Componente incorporado, com densidades e tons. Tipos e estilos separados. `MetricGrid` não incorporado. |
+| `packages/ui/src/composites/app-home-header.tsx` | `src/composites/AppHomeHeader/` | Cabeçalho incorporado com nome, saudação e slot lateral. |
+| `packages/ui/src/composites/dashboard-shell.tsx` | `src/composites/DashboardShell/` | Shell extraído para composição de sidebar, barra e conteúdo. Variável CSS de navegação renomeada para o Chama. |
 | `apps/barbershop/src/index.css` | `src/styles.css` | Estrutura semântica de tokens como referência. Paleta clara grafite/coral e Manrope próprias desta revisão; estilos das telas e responsividade próprios. |
 | Sidebar, cabeçalhos CRUD e tabela responsiva da B-Boss | `apps/admin/src/` | Referência de arquitetura e comportamento; implementação adaptada ao domínio de contatos. Não são cópias integrais desses componentes. |
-| `packages/ui/src/animations/motion.tsx` | `src/StateTransition/`, `apps/loja/src/ReturnDetails/` | Padrão de wrapper com Framer Motion e `useReducedMotion`; transições locais de 180ms. Não controla o transform do Vaul. |
+| `packages/ui/src/animations/motion.tsx` | `src/composites/StateTransition/`, `apps/loja/src/ReturnDetails/` | Padrão de wrapper com Framer Motion e `useReducedMotion`; transições locais de 180ms. Não controla o transform do Vaul. |
 | Estrutura de apps e pacotes do monorepo | `apps/`, `packages/`, `nx.json` | Apps separados, bibliotecas locais, grafo e tarefas por projeto. npm workspaces e executores Nx configurados para este repositório. |
 
 Os controles seguem a composição shadcn/Radix/Tailwind/CVA já presente na B-Boss. Não foi instalado um segundo tema shadcn concorrente. Marca, Status, Feedback, ContactDetail e as composições de produto são específicos desta entrega.
@@ -25,3 +25,7 @@ Os controles seguem a composição shadcn/Radix/Tailwind/CVA já presente na B-B
 - A lista do entregador é persistente, não modal. Vaul 1.1.2 não encaminha `modal` para seu Dialog interno; um contexto Radix não modal explícito mantém o conteúdo principal acessível. Gesto e expansão continuam sob o contexto do Vaul.
 - Os contatos são fixtures locais. Nenhuma notificação, ligação ou confirmação externa é executada pelos testes.
 - A auditoria automática de acessibilidade complementa a inspeção visual e de teclado; não substitui homologação com usuários.
+
+## Reconstrução do solicitante — 16/11/2026
+
+A referência arquitetural posterior foi o checkout local B-Boss em `c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6`. A [arquitetura atual](../../docs/architecture/README.md) distingue essa revisão do reuso original acima. UI agora expõe primitives/forms/composites, dados têm pacote próprio e os assets pertencem a `@chama/assets`. Não se copiaram políticas de cache/retry, providers globais ou regras do negócio doador. A loja usa a marca final escura; entregador/admin preservam sua apresentação anterior.

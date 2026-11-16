@@ -465,7 +465,7 @@ try {
 		await visit("/rules");
 		assert.equal(
 			await page.getByTestId("canonical-rules").textContent(),
-			await readFile("regras.md", "utf8"),
+			await readFile("docs/product/rules.md", "utf8"),
 		);
 		await page.setViewportSize({ width: 390, height: 844 });
 		await visit("/engineering/architecture#diagram-A03");

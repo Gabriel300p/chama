@@ -1,0 +1,45 @@
+# Chama · direção aprovada para a revisão
+
+## Solicitante · revisão escura de 16/11/2026
+
+Direção solicitada por Gabriel e plano aprovado para atualizar o app atual da loja: top bar, formulário maior à esquerda, solicitações à direita e passo a passo da primeira versão quando não houver pendências. Interface sóbria, com cuidado de composição inspirado na Apple, laranja predominante, teal de apoio e glow localizado. Esta revisão substitui a direção clara somente em `apps/loja`; entregador e admin preservam a direção anterior descrita abaixo.
+
+- Fonte de identidade: [brand kit 2.1](../brand/final/README.md), [tokens escuros](../../packages/assets/src/tokens/ui-dark.json) e SVG horizontal reverso refinado. Logo em contornos, nunca redigitado.
+- Referências com pixels inspecionados: [guia escuro](../brand/case/previews/dark-guide.png) para hierarquia, contraste e superfícies; [refinamento C](../brand/refino-c/previews/desktop.png) para chama arredondada e abertura transparente; [captura anterior da loja](../evidence/chama-requester-fields/desktop.png) para distribuição funcional. Fontes locais observadas na base `a9bcfc2972389503f8b89ca2ac0489c63e38e812`; aprovação da nova direção vem desta conversa.
+- Fundo #121212; superfícies #1C1C1C/#242424; texto #F5F5F5/#B5B5B5; ação #EA580C com texto #121212. Teal #134E4A no apoio; cores semânticas do kit preservadas. Bricolage Grotesque 550 nos títulos, Manrope na leitura.
+- Refatoração atual: top bar compacta, cabeçalho sem eyebrow redundante, formulário direto e lista com rolagem no desktop. Nome/telefone mantidos apenas na sessão e por loja; detalhe e duplicidade em diálogos.
+- Top bar de 76px no desktop, conteúdo útil de até 1200px, colunas 60/40 com intervalo de 32px. Abaixo de 900px, formulário seguido pelo acompanhamento; abaixo de 600px, navegação em segunda linha.
+- Glow laranja discreto na ação principal e foco de campos; halo teal apenas na ilustração vazia. Sem pulsação contínua ou animações de entrada em cascata. Preferência de movimento reduzido preservada.
+- Todas as pendências, das mais recentes para as mais antigas. Com zero pendências, explicação “Você chama / O entregador recebe / A conversa se resolve”, inclusive se houver conversas anteriores no histórico. Primeiro envio substitui a explicação pela lista.
+- Tema importado apenas pela entrada da loja e aplicado no documento para cobrir os portais de diálogo. Nenhum contrato de API, modelo de dados ou tema compartilhado foi alterado. Controles com mínimo de 48px, limites funcionais e foco visível.
+- Refinamento solicitado em 16/11: “Tire esse tanto de borda. Deixe mais clean”. Escopo: área do solicitante do Chama. Removidos contornos dos painéis, divisórias da lista e do resumo de contato, molduras dos ícones e bordas decorativas de histórico/diálogos. Formulário em superfície sem sombra, acompanhamento aberto sobre o fundo; agrupamento por espaço. Bordas funcionais de campos e ações secundárias, foco e indicação da navegação ativa preservados.
+- Ajuste posterior do solicitante: removidos o título “Um novo chama”, o subtítulo e o ícone de abertura do formulário. “Aguardando retorno” volta a ter superfície #1C1C1C sem contorno. Inputs, textarea e select usam preenchimento #292929 sem bordas em repouso; foco por outline e erro por mensagem/realce de estado. Esta revisão substitui a decisão anterior de manter bordas nos campos.
+
+## Direção anterior · entregador e admin
+
+Substituiu a direção do piloto e a primeira composição escura Nx. Plano anterior aprovado pelo usuário: interface clara, acolhedora, Manrope, texto grafite, ação coral; voz descontraída e movimento fluido.
+
+## Tokens
+Fundo #F7F8FA; superfície #FFFFFF; texto #20252B; secundário #596273; ação #F16B50 com texto #20252B; borda #E4E7EC; verde reservado à confirmação e vermelho a erros. Corpo 16px, secundário 14px, títulos 22–28px. Manrope local. Escala de espaço 4/8/12/16/24/32/48. Contenção por alinhamento e espaço, evitando caixas aninhadas.
+
+## Primeira tela por público
+Loja: cabeçalho com navegação simples, título Pedir retorno, formulário em superfície branca e lista secundária de até três pendências. Referência e mensagem visíveis; telefone resumido com Alterar.
+Entregador: nome e contexto curtos, referência e mensagem como leitura principal, ligar e confirmar. A assinatura de movimento é a lista inferior contínua que acompanha o gesto e permanece visível.
+Admin: navegação lateral clara, título/seleção de período, faixa de indicadores, gráfico de volume e distribuição por loja, atividade recente. Tabela em página própria.
+
+## Movimento
+Resposta de toque 120ms; mudanças de estado 180–220ms ease-out; painel Vaul 320ms com sua física, sem Framer Motion controlando o mesmo transform. Sem animações em cascata para toda página. Movimento reduzido remove deslocamentos.
+
+## Critérios
+Texto e placeholders ≥4.5:1; áreas de toque ≥44px; teclado e foco preservados; ações não cobertas pelo painel em 360×740 no cenário padrão. Mensagens longas continuam completas e roláveis.
+
+## Origem
+B-Boss: composição de componentes, shell, primitives e padrões de redução de movimento. Origens das skills em .agents/skills/sources.json. Os tokens e a tipografia acima descrevem a interface Nx atual, que mantém sua identidade provisória. A marca final escolhida é C — Assinatura, documentada em brand/final/README.md. Esta revisão entrega somente o kit; sua implementação nos apps será uma etapa separada.
+
+## Marca final · direção C
+
+Gabriel escolheu a proposta C da rodada 06 com “Gostei da C.”. A assinatura é “chama” em caixa baixa, com chama orgânica vertical e dois “a” desenhados para o letreiro. Usar os vetores de brand/final/logos/svg, sem reconstruir o logo digitando a fonte.
+
+Paleta: laranja #EA580C principal, teal #134E4A de apoio, sálvia #A7C4B5, creme #FEF3C7, slate #334155 e navy #0F172A. Laranja-luz #F5A261 somente na camada da chama. Cores chapadas, sem degradê. Para futura aplicação: Bricolage Grotesque 650–680 / opsz 24 nos títulos e Manrope nos textos de leitura; os “a” do logo não alteram a fonte distribuída.
+
+Proteção externa: ¼ da altura visível da chama. Mínimos de largura: símbolo uma cor 16 px, símbolo colorido 32 px, horizontal 120 px, vertical 100 px. Guia, versões, contraste, impressão e referências estão em brand/final. A escolha não determina migração automática dos apps nem substitui as cores semânticas de estados.

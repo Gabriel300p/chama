@@ -166,7 +166,10 @@ function FoundationPage() {
 							<a href={`${SOURCE}packages/ui/src/styles.css`}>
 								Consultar estilos compartilhados ↗
 							</a>{" "}
-							· <a href={`${SOURCE}DESIGN.md`}>Consultar direção visual ↗</a>
+							·{" "}
+							<a href={`${SOURCE}docs/design/README.md`}>
+								Consultar direção visual ↗
+							</a>
 						</>
 					),
 				},
