@@ -6,7 +6,7 @@ Conferência de 16/11/2026. Referência: demonstração pública. Revisões por 
 
 A implementação examinada é coerente com os comportamentos exercitados: criar um registro comum, refletir mudanças entre clientes, confirmar explicitamente a conversa, preservar contatos anteriores, revalidar pausa e recuperar a mesma tentativa de criação. Nos testes executados não apareceu defeito de backend que exigisse alteração nesta entrega. Isso não é uma declaração de ausência de erros.
 
-Foram encontradas e corrigidas divergências de documentação. Não foi necessário mudar o contrato HTTP, o store ou os processos ativos da demonstração para publicar estas fichas.
+Foram encontradas e corrigidas divergências de documentação. A primeira publicação das fichas não alterou o backend. A revisão posterior de isolamento adicionou limite de SSE e substituiu a execução como root por artefato com usuário exclusivo, sem mudar os contratos de criação e confirmação.
 
 ## Divergências tratadas
 
@@ -38,3 +38,11 @@ Na fonte das fichas passaram typecheck, lint, build e o check de fronteiras. O i
 ## Manutenção
 
 As fichas usam Markdown editorial e inventário derivado de fontes Git imutáveis. Use node tools/quality/technical-inventory.mjs para regenerar e --check para verificar sem escrever. Ao atualizar uma frente, confira o novo release e seu uso no código; altere a proveniência antes de regenerar. Templates em docs/templates orientam outros produtos sem transformar os limites específicos do Chama em regra universal.
+
+## Publicação de isolamento da API
+
+A release 811b35b integra a base de cinco lojas/dois entregadores já publicada por outra tarefa. A API agora usa esbuild na construção, Node 22 no runtime e restrições systemd. Foram conferidos os limites e a negação de leitura dos diretórios pessoais/segredos e de escrita no artefato/sistema. Os 25 testes da API passaram. A instância isolada restaurou uma cópia exata do estado público antes da troca; os dez contatos, operação/revisão, configurações e chave pública VAPID foram preservados.
+
+A primeira tentativa recusou um handoff com lojas recém-adicionadas e foi revertida preservando o estado; a versão final incorpora essa publicação concorrente. A demo continua pública e compartilhada, inclusive ajustes/reset. Origin não autentica usuários. O isolamento reduz privilégios do processo e contém recursos, sem criar autorização operacional ou garantia de disponibilidade.
+
+O enunciado pede notificações sempre simuladas. Manter push real é uma extensão deliberada autorizada pelo responsável, e não aderência literal a esse requisito. Recebimento físico permanece pendente; recuperação de vínculo e envio são verificações distintas.

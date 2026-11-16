@@ -8,7 +8,7 @@ Esta ficha descreve a demonstração pública examinada em 16/11/2026. Central, 
 
 ## Mapa da execução
 
-Os frontends são arquivos estáticos na Vercel. Cada origem encaminha /api por HTTPS ao processo Node.js da VPS, exposto pelo Tailscale Funnel. O processo público conserva um ContactStore e suas conexões SSE; não existe banco durável. A Central documenta a operação e não é um intermediário obrigatório das chamadas dos apps.
+Os frontends são arquivos estáticos na Vercel. Cada origem encaminha /api por HTTPS ao processo Node.js da VPS, exposto pelo Tailscale Funnel. O processo público conserva um ContactStore e suas conexões SSE; não existe banco durável. Ele executa um artefato JavaScript independente, com usuário exclusivo sem login e código somente para leitura. A Central documenta a operação e não é um intermediário obrigatório das chamadas dos apps.
 
 O acesso normal usa HTTP. Parâmetros de cenário explicitamente selecionados habilitam runtimes locais isolados para revisão. Uma falha de rede nunca troca silenciosamente a API por um mock local. O preview privado é outro processo e não deve ser confundido com a operação pública.
 
@@ -103,6 +103,8 @@ Mutações não têm fila offline ou repetição automática. Falhas preservam o
 
 ## Web Push e seus limites
 
+O [enunciado WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view) pede notificações sempre simuladas. Este portfólio mantém Web Push real como extensão deliberada, autorizada pelo responsável. Portanto, esse canal adicional diverge do recorte literal do desafio; não é requisito solicitado pela WeFit.
+
 O Entregador usa Service Worker e opt-in do navegador para avisos nativos. É um canal diferente do aviso interno e do SSE. A configuração VAPID privada fica no servidor; o contrato expõe somente a chave pública.
 
 | Operação | Contrato resumido |
@@ -128,6 +130,8 @@ Confirmar impede tentativas ainda não enviadas; mensagem já aceita pelo proved
 | Dois dispositivos no público | Compartilham contatos/configurações, sem cookie de isolamento por visitante. |
 | Recarregar frontend | Reconsulta a API. A memória do servidor permanece enquanto o processo viver; rascunho de interface não é persistência operacional. |
 | Capacidade | Até 500 contatos na operação pública, incluindo exemplos. Nova criação além do limite recebe 429. |
+| Atualizações simultâneas | Até 200 conexões SSE públicas. Excedentes recebem 503 com code unavailable e Retry-After de cinco segundos; desconectar libera a vaga. |
+| Contenção do processo | Usuário chama-api; memória de até 512 MiB, heap Node de 256 MiB, CPU equivalente a um núcleo, 64 tarefas e 4.096 arquivos abertos. São limites de contenção, sem promessa de capacidade/SLA. |
 | Reset | Afeta todas as pessoas/dispositivos da operação; remove contatos/vínculos de push, restaura configurações e troca sessionId. |
 | Reiniciar API | Pode perder registros/configurações e encerra vínculos de push. Sem handoff explícito, parte dos exemplos. |
 | Handoff de publicação | Snapshot validado pode restaurar contatos/configurações uma vez; não conserva inscrições de push nem oferece persistência contínua. |
@@ -136,13 +140,17 @@ Confirmar impede tentativas ainda não enviadas; mensagem já aceita pelo proved
 
 O acesso público compartilha dados entre visitantes e usa identidades fictícias. A checagem de Origin não impede, por si só, clientes externos que não sejam navegadores. Não há garantia de disponibilidade, autorização operacional ou escalabilidade de produção. Use somente dados de demonstração.
 
+O systemd bloqueia acesso a diretórios pessoais, escrita no sistema e elevação de privilégios; arquivos temporários são privados. A configuração privada fica fora do Git e é carregada antes da troca de usuário. A saída de rede necessária ao Web Push é mantida. A API escuta apenas no loopback; Vercel e Funnel conservam os mesmos endereços.
+
+A base pública atual contém cinco lojas e dois entregadores: Gabriel nas três lojas anteriores e Lucas em Buzina Burgers/Patties. Restaurar exemplos cria dez contatos, uma pendência e um atendimento por loja. Isso continua sendo identidade fictícia, sem login.
+
 ## Parecer técnico e fontes
 
 Os cenários examinados sustentam separação de camadas, registro comum entre clientes, confirmação explícita, recuperação idempotente e configurações compartilhadas. A avaliação usa as regras vigentes da demonstração; banco durável e login de produção não são requisitos desta entrega.
 
 Foram encontradas divergências documentais: proposta de app único junto da arquitetura atual; salas por visitante; ausência de push em trechos históricos; configurações descritas como locais apesar da API compartilhada. Esta leitura substitui essas descrições como referência principal. Os originais anteriores continuam identificados como históricos.
 
-Nesta revisão, 60 testes de Domain, Mock, Data, Transport, Demo e API passaram na fonte pública examinada, incluindo 24 testes da API. Tipos e lint dos seis módulos também passaram. O parecer detalhado e os checks acompanham as fichas. Checks aprovados não demonstram ausência de erros. Validação física de push e benefício operacional permanecem sem comprovação. As fontes de código são fixadas por revisão, com frontends e API identificados separadamente.
+Na revisão documental inicial, 60 testes de Domain, Mock, Data, Transport, Demo e API passaram na fonte pública examinada, incluindo 24 testes da API. Tipos e lint dos seis módulos também passaram. O parecer detalhado e os checks acompanham as fichas. Checks aprovados não demonstram ausência de erros. Validação física de push e benefício operacional permanecem sem comprovação. Na publicação de isolamento, os 25 testes da API passaram, incluindo contenção e recuperação de SSE; o pacote também restaurou uma cópia exata do estado público antes da troca. A manutenção final preservou os dez contatos, operação e ajustes. As fontes de código são fixadas por revisão, com frontends e API identificados separadamente. Publicações posteriores de frontend com fonte local são registradas como observações distintas do inventário examinado.
 
 ## Como manter esta ficha
 
