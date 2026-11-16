@@ -22,9 +22,9 @@
 	--color-border: var(--border);
 	--color-input: var(--border);
 	--color-ring: var(--focus, #9b402f);
-	--color-success: var(--status-attended, #166534);
-	--color-warning: var(--status-pending, #854d0e);
-	--color-info: var(--status-info, #1d4ed8);
+	--color-success: var(--status-attended, var(--chama-ui-success, #166534));
+	--color-warning: var(--status-pending, var(--chama-ui-warning, #854d0e));
+	--color-info: var(--status-info, var(--chama-ui-info, #1d4ed8));
 	--color-field: var(--field, var(--card));
 	--color-primary-hover: var(--primary-hover, var(--primary));
 	--color-primary-pressed: var(--primary-pressed, var(--primary));

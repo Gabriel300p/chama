@@ -34,5 +34,16 @@
       "sha256": "7cd3e21a50c506c7dbaba4e84ae31e9dbe107286c9f07f95d963f2b82e2cd245",
       "utf8Bom": true
     }
+  },
+  "additionalThemeVerification": {
+    "report": "theme-bridge-report.json",
+    "semanticColors": 3,
+    "themes": 2,
+    "stylesSha256": "eaa4dfce56e17a2ecd815533a8d35925732f3ca9dbe8abe887b9641634a888e3",
+    "targets": [
+      "lint",
+      "build"
+    ],
+    "projects": 13
   }
 }
