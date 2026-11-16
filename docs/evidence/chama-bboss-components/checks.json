@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-11-16T05:58:41.267125+00:00",
+  "codeRevision": "d64cb102d1e72e765aab18918da2d02f0578aac8",
+  "lintAndTypes": {
+    "projects": 13,
+    "passed": true,
+    "command": "npm exec nx -- run-many -t lint,typecheck --all --parallel=2"
+  },
+  "build": {
+    "projects": 6,
+    "passed": true,
+    "command": "npm exec nx -- run-many -t build --projects=api,loja,entregador,admin,docs,marca --parallel=2"
+  },
+  "unitTests": {
+    "tests": 57,
+    "files": 15,
+    "passed": true,
+    "uiTests": 22,
+    "uiFinalCommand": "npx vitest run --config packages/ui/vitest.config.ts --maxWorkers=1"
+  },
+  "boundaries": {
+    "files": 297,
+    "passed": true
+  },
+  "originalSource": {
+    "files": 24,
+    "originAndTargetHashesVerified": true
+  },
+  "browser": {
+    "requesterGroups": 14,
+    "productGroups": 8,
+    "integrationGroups": 8,
+    "docsGroups": 2,
+    "docsAudits": 14,
+    "passed": true
+  },
+  "destination": {
+    "readback": "tailscale/readback.json",
+    "tls": true,
+    "snapshotUnchanged": true,
+    "apiProcessUnchanged": true
+  },
+  "limits": [
+    "Auditorias automatizadas e inspeção visual não equivalem a homologação com usuários.",
+    "Builds ainda emitem aviso de chunks maiores que 500 kB; não foi feito trabalho de divisão de bundle nesta correção.",
+    "cmdk é a única dependência acrescentada; nenhum serviço ou custo contratado."
+  ]
+}
