@@ -111,7 +111,7 @@ function App() {
 					</main>
 				) : (
 					<>
-						<WorkspaceSkeleton />
+						<WorkspaceSkeleton shared={!!service.subscribe} />
 						{phase === "slow" && (
 							<output className="courier-loading-detail">
 								Está levando um pouco mais de tempo. Aguardando conexão para

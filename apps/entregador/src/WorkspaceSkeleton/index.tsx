@@ -1,15 +1,22 @@
+import { useInstallState } from "../InstallApp/useInstallState";
+import { HeaderActions } from "../shared/HeaderActions";
+import { useMobileDevice } from "../shared/useMobileDevice";
 import "./styles.css";
 
-export function WorkspaceSkeleton() {
+export function WorkspaceSkeleton({ shared = true }: { shared?: boolean }) {
+	const mobile = useMobileDevice();
+	const installation = useInstallState();
 	return (
 		<div className="courier-skeleton">
 			<output className="sr-only">Carregando suas conversas…</output>
 			<div className="app-header" aria-hidden="true">
-				<div className="skeleton-block skeleton-greeting" />
-				<div className="courier-header-actions">
+				<div className="skeleton-block skeleton-greeting h-6 min-[360px]:h-7" />
+				<HeaderActions>
+					{shared && !(mobile && installation.installed) && (
+						<div className="skeleton-block skeleton-circle" />
+					)}
 					<div className="skeleton-block skeleton-circle" />
-					<div className="skeleton-block skeleton-circle" />
-				</div>
+				</HeaderActions>
 			</div>
 			<main id="content" aria-label="Conversas" aria-busy="true">
 				<div className="skeleton-content" aria-hidden="true">

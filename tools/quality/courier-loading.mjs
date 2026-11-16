@@ -188,19 +188,22 @@ try {
 			const c = await context(),
 				p = await c.newPage();
 			await p.goto(origin + base, { waitUntil: "domcontentloaded" });
-			const trigger = p.getByRole("button", {
-				name: "Instalar app ou abrir QR Code",
-				exact: true,
-			});
-			await expect(trigger).toBeVisible();
+
 			for (const width of [320, 390, 768]) {
 				await p.setViewportSize({ width, height: 844 });
-				await expect(trigger.locator(".courier-download-icon"))[
-					width <= 640 ? "toBeVisible" : "toBeHidden"
-				]();
-				await expect(trigger.locator(".courier-qr-icon"))[
-					width <= 640 ? "toBeHidden" : "toBeVisible"
-				]();
+				const trigger = p
+					.locator(".app-header")
+					.getByRole("button", {
+						name:
+							width <= 640 ? "Instalar app" : "Instalar app ou abrir QR Code",
+						exact: true,
+					});
+				await expect(trigger).toBeVisible();
+				await expect(
+					trigger.locator(
+						width <= 640 ? ".courier-download-icon" : ".courier-qr-icon",
+					),
+				).toBeVisible();
 				const alignment = await p
 					.locator(".conversation-section")
 					.evaluateAll((sections) =>
@@ -229,7 +232,12 @@ try {
 					await p.evaluate(() => scrollTo(0, 0));
 				}
 			}
-			await trigger.click();
+			await p
+				.getByRole("button", {
+					name: "Instalar app ou abrir QR Code",
+					exact: true,
+				})
+				.click();
 			await expect(
 				p.getByRole("dialog", { name: "No seu celular" }),
 			).toBeVisible();

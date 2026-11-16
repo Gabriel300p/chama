@@ -22,7 +22,7 @@ function ContactRuntimeProvider({ children }: { children: ReactNode }) {
 	}));
 	if (runtime.scenario)
 		return (
-			<Suspense fallback={<WorkspaceSkeleton />}>
+			<Suspense fallback={<WorkspaceSkeleton shared={false} />}>
 				<ScenarioRuntime scenario={runtime.scenario}>
 					{children}
 				</ScenarioRuntime>

@@ -8,7 +8,6 @@
 }
 .courier-skeleton .skeleton-greeting {
 	width: min(48%, 210px);
-	height: 25px;
 }
 .courier-skeleton .skeleton-circle {
 	width: 48px;

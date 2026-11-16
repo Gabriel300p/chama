@@ -1,6 +1,7 @@
 import type { Participant } from "@chama/domain";
 import type { ReactNode } from "react";
 import { QrCode } from "../QrCode";
+import { HeaderActions } from "../shared/HeaderActions";
 import { formatBrasiliaTime } from "../time";
 export function CourierHeader({
 	pair,
@@ -22,8 +23,8 @@ export function CourierHeader({
 		greeting === "Bom dia" ? "🌅" : greeting === "Boa tarde" ? "☀️" : "🌙";
 	return (
 		<header className="app-header">
-			<div className="user-menu">
-				<span className="user-name block whitespace-nowrap font-(family-name:--font-display) text-lg font-semibold leading-snug tracking-tight text-(--text) min-[360px]:text-xl">
+			<div className="user-menu min-w-0 flex-1">
+				<span className="user-name block min-w-0 truncate font-(family-name:--font-display) text-lg font-semibold leading-snug tracking-tight text-(--text) min-[360px]:text-xl">
 					{greeting},{" "}
 					<strong className="font-bold">{pair.courier.split(" ")[0]}</strong>
 					<span
@@ -34,10 +35,10 @@ export function CourierHeader({
 					</span>
 				</span>
 			</div>
-			<div className="courier-header-actions flex shrink-0 items-center gap-3">
+			<HeaderActions>
 				{shared && <QrCode key={pair.id} pair={pair} />}
 				{children}
-			</div>
+			</HeaderActions>
 		</header>
 	);
 }

@@ -53,3 +53,12 @@ Saudação reduzida para 18 px em telas estreitas e 20 px nas demais. Ícones do
 
 
 Refino posterior ao primeiro deploy: contorno e linha superior decorativa removidos do card do carrossel. Os ícones do header continuam com 20 px; o pedido de aumentar os botões refere-se aos alvos de notificação e QR/download, agora com 48 px e mais espaço entre eles.
+
+
+## Correção do header e instalação móvel
+
+O skeleton havia mantido apenas a classe histórica do grupo de ações depois que seu layout migrou para utilitários no header real. HeaderActions agora é compartilhado entre os dois. O grupo fica na mesma posição durante a carga das fontes em telas estreitas; o skeleton respeita também a ausência da ação de instalar no PWA móvel já instalado e nos cenários locais sem QR.
+
+No celular, o botão de baixar chama diretamente o evento de instalação capturado pelo runtime, dentro do gesto do usuário. Não monta o drawer de QR nem solicita um convite. Se a instalação programática não estiver disponível, o header oferece orientação curta e dispensável para o menu do navegador ou, no Safari, Compartilhar → Adicionar à Tela de Início. A instalação só é tratada como concluída após appinstalled ou modo standalone. Desktop preserva o drawer com QR.
+
+A automação controlou beforeinstallprompt, appinstalled e standalone; verificou chamada dentro de userActivation, recusa, instruções de iPhone, ausência de pedidos de convite no móvel, QR no desktop, contraste e igualdade das posições dos botões entre skeleton e header carregado. Isso não equivale a instalar no sistema operacional de um aparelho físico.

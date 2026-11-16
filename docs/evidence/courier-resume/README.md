@@ -10,3 +10,10 @@ O primeiro deploy e seus seis casos públicos ficam preservados em public-v1. O 
 
 
 Publicação final verificada: [recibo](public-final/publication.json), [seis casos no destino público](public-final/report.json) e [hashes dos arquivos servidos](public-final/readback.json). Origem limpa 956c84f; implementação integrada na frente do Entregador em 9c5df32. A comparação confirmou os mesmos 26 arquivos de código alterados na frente consumidora, preservando sua base de demonstração pendente.
+
+
+## Header e instalação direta no celular
+
+Correção posterior ao feedback de Gabriel: header e skeleton usam o mesmo grupo de ações. Os botões coincidem em tamanho, espaçamento e posição em 320/390/768 px, inclusive quando o PWA já está instalado. O layout também mantém o grupo alinhado antes da fonte terminar de carregar.
+
+No celular, tocar no ícone chama a instalação nativa disponível, sem abrir o drawer ou pedir um convite. Recusa e indisponibilidade mantêm orientação curta no header; iPhone usa instruções de Tela de Início. O desktop preserva QR e instalação pelo drawer. [Cinco cenários de navegador](mobile-install/report.json), [tipos, lint e 31 testes](mobile-install/checks.log) e [fronteiras](mobile-install/boundaries.log). As chamadas de instalação são controladas em QA; instalação física é uma validação separada.

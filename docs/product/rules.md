@@ -290,3 +290,8 @@ Leitura lenta usa skeleton; com dados disponíveis, falhas curtas preservam a te
 Após feedback de Gabriel, o Entregador reconcilia contatos e configurações a cada retorno do segundo plano, com skeleton enquanto espera e sem um corte fixo por duração da inatividade. Preservar seleção e leitura dentro da mesma operação; recriar estados transitórios de gestos e drawers. Não recarregar a página inteira nem repetir confirmações. Links de push resolvidos são consumidos uma vez, evitando que avisos antigos reapareçam após reset ou retomada.
 
 Alertas de tempo voltam ao drawer, separados dos avisos de chegada e com leitura independente, sem duplicação por atualização. Ler continua diferente de confirmar uma conversa. [Comportamento e limites](../architecture/entregador-retomada.md).
+
+
+## Instalação móvel direta e skeleton do header
+
+Gabriel pediu corrigir o skeleton dos botões do header e acionar a instalação diretamente no dispositivo móvel, sem drawer intermediário. O QR permanece no desktop. Navegadores sem instalação programática recebem orientação no próprio header; no Safari, indicar Compartilhar e Adicionar à Tela de Início. Não afirmar instalação concluída antes do evento do navegador. A ação móvel já instalada é ocultada também no skeleton.

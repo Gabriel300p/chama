@@ -1,14 +1,15 @@
-import { DownloadSimpleIcon } from "@phosphor-icons/react";
-import { useId, useState, useSyncExternalStore } from "react";
+import { DownloadSimpleIcon, XIcon } from "@phosphor-icons/react";
+import { useId, useState } from "react";
 import { pwaInstaller } from "./installer";
+import { useInstallState } from "./useInstallState";
 import "./styles.css";
 
-export function InstallApp() {
-	const state = useSyncExternalStore(
-		pwaInstaller.subscribe,
-		pwaInstaller.getSnapshot,
-		pwaInstaller.getServerSnapshot,
-	);
+export function InstallApp({
+	variant = "button",
+}: {
+	variant?: "button" | "header";
+}) {
+	const state = useInstallState();
 	const [help, setHelp] = useState(false);
 	const [message, setMessage] = useState("");
 	const helpId = useId();
@@ -28,6 +29,47 @@ export function InstallApp() {
 		);
 	}
 	if (state.installed) return null;
+	if (variant === "header")
+		return (
+			<>
+				<button
+					type="button"
+					className="courier-install-trigger grid size-12 shrink-0 place-items-center rounded-full border-0 bg-(--surface-raised) p-0 text-[#bbc2be] hover:bg-(--surface-hover) hover:text-[#e4e8e5] disabled:opacity-60"
+					aria-label={state.busy ? "Abrindo instalação…" : "Instalar app"}
+					title="Instalar app"
+					aria-describedby={help || message ? helpId : undefined}
+					disabled={state.busy}
+					onClick={() => void install()}
+				>
+					<DownloadSimpleIcon
+						className="courier-download-icon size-5 stroke-none"
+						weight="bold"
+						aria-hidden="true"
+					/>
+				</button>
+				{(help || message) && (
+					<div className="absolute inset-x-4 top-full z-20 flex items-start gap-3 rounded-xl bg-(--surface-raised) p-4 text-sm leading-relaxed text-(--text) shadow-lg">
+						<output id={helpId} className="grow" aria-live="polite">
+							{message ||
+								(apple
+									? "No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início."
+									: "No menu do Chrome ou Edge, escolha Instalar app ou Adicionar à tela inicial.")}
+						</output>
+						<button
+							type="button"
+							className="grid size-11 shrink-0 place-items-center rounded-full"
+							aria-label="Fechar orientação de instalação"
+							onClick={() => {
+								setHelp(false);
+								setMessage("");
+							}}
+						>
+							<XIcon className="size-5 stroke-none" aria-hidden="true" />
+						</button>
+					</div>
+				)}
+			</>
+		);
 	return (
 		<div className="pwa-install" data-install-ready={state.canPrompt}>
 			<button

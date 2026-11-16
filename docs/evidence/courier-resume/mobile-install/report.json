@@ -1,0 +1,26 @@
+{
+  "origin": "http://127.0.0.1:51939",
+  "scope": "Browser install events and standalone mode are controlled; no physical OS installation assertion.",
+  "checks": [
+    "mobile header opens the native install prompt directly without QR or invitation requests",
+    "dismissal is not replayed; unavailable installation gives inline help and accepts a fresh event",
+    "iPhone header offers home-screen instructions without a QR drawer, including a wide mobile viewport",
+    "desktop retains the QR drawer and its install action",
+    "skeleton header matches the loaded button positions and the standalone action count"
+  ],
+  "axe": [
+    {
+      "label": "inline install guidance",
+      "violations": []
+    },
+    {
+      "label": "iPhone header install instructions",
+      "violations": []
+    },
+    {
+      "label": "desktop QR drawer",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
