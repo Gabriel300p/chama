@@ -1,0 +1,112 @@
+{
+  "photography": "AI only",
+  "images": [
+    {
+      "file": "photos/balcao-restaurado.png",
+      "sha256": "08fc8da5c4a34cb8aec47ea0b327510f1e2f2a3b87720df80f7b766587c5cbee",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "balcao",
+      "prompts": "image-prompts-v20.json",
+      "delivered": {
+        "file": "photos/balcao-restaurado.webp",
+        "sha256": "3cae5c175d6a5516a5b14d2cd31bf3b45316080f596cd72d24a4b1fbddaafddf"
+      }
+    },
+    {
+      "file": "photos/bolsa-restaurado.png",
+      "sha256": "af7ad46a7e28d5bbb8253f409e1ce729fdafdbca17f6b16349dc440712caf7c9",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "bolsa",
+      "prompts": "image-prompts-v20.json",
+      "delivered": {
+        "file": "photos/bolsa-restaurado.webp",
+        "sha256": "54d685a4d3ecd657db281110f00b92baf18f3e60763a4784cd68f3b3d2976aa5"
+      }
+    },
+    {
+      "file": "photos/camiseta-restaurado.png",
+      "sha256": "18b16793552def96080698bb59764bfc964f5d7be5ababf9452a500af905fc3b",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "camiseta",
+      "prompts": "image-prompts-v20.json",
+      "delivered": {
+        "file": "photos/camiseta-restaurado.webp",
+        "sha256": "64c616df7aa833a561d4a11dfefa0bcf5915cd0905a357b6b4ef561458ed1703"
+      }
+    },
+    {
+      "file": "photos/celular-restaurado.png",
+      "sha256": "ec225680c333ba2d3da3e661bf436bd81e1a77ef38802679d6dc780f71f9d12a",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "celular",
+      "prompts": "image-prompts-v20.json",
+      "delivered": {
+        "file": "photos/celular-restaurado.webp",
+        "sha256": "6a6c28a794e124144feb03821fb0b6d3aa57cf49b465ebd22331fc19abfb0326"
+      }
+    },
+    {
+      "file": "photos/hero-bairro-v21.png",
+      "sha256": "53b31ed080402c390d8f1dcfb576770f34bc03a6238c508c8ce576acecd89fc3",
+      "origin": "AI image retained from revision 2.1",
+      "prompt_key": "hero-bairro-v21",
+      "prompts": "image-prompts-v21.json",
+      "delivered": {
+        "file": "photos/hero-bairro-v21.webp",
+        "sha256": "a7d9d88dd43e14f3410b31a18d07388439f0edd3261012f10493a02f4eac1dfc"
+      }
+    },
+    {
+      "file": "photos/loja-editorial-v21.png",
+      "sha256": "5d48350be964ac519d68384929924e750b4fc90c9753254a94a0b7827da04ecb",
+      "origin": "AI image retained from revision 2.1",
+      "prompt_key": "loja-editorial-v21",
+      "prompts": "image-prompts-v21.json",
+      "delivered": {
+        "file": "photos/loja-editorial-v21.webp",
+        "sha256": "f46204425fe51b06fc3cd8b95123c2f25f9ee06b65d2caab2caa5cd8344861fa"
+      }
+    },
+    {
+      "file": "photos/parede-v21.png",
+      "sha256": "9307beb7b80a3076ee60a37c99048911d11eaa4e40d5209c5de280a6aa6563c4",
+      "origin": "AI image retained from revision 2.1",
+      "prompt_key": "parede-v21",
+      "prompts": "image-prompts-v21.json",
+      "delivered": {
+        "file": "photos/parede-v21.webp",
+        "sha256": "d762ce296b64c57385d1342dfbb7b0866ebf1f0907e0765b6eab607ec6e0f0ea"
+      }
+    },
+    {
+      "file": "photos/tablet-restaurado.png",
+      "sha256": "4adb56f41ac06d38966f87b23a0627bdcab7a6ec7432b75fafb32d836bcb1919",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "tablet",
+      "prompts": "image-prompts-v20.json",
+      "delivered": {
+        "file": "photos/tablet-restaurado.webp",
+        "sha256": "815a05afbfe64411c92f67c606288983ebbfb366650f23c6e3e2ebe8fe1358f9"
+      }
+    },
+    {
+      "file": "photos/vitrine-restaurado.png",
+      "sha256": "677793e9bb19d28929dd982c70d0e84aa299e5d08c65bc56cc3e94661ecd4ce4",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "vitrine",
+      "prompts": "image-prompts-v20.json",
+      "delivered": {
+        "file": "photos/vitrine-restaurado.webp",
+        "sha256": "242bf570d800be80abdb3857e6aadea761f60efe8686d622f9c84ebe58ec771d"
+      }
+    }
+  ],
+  "hero": "hero-bairro-v21",
+  "following_section": "loja-editorial-v21",
+  "counter_conversation_photo_restored": false,
+  "stock_assets_in_current_delivery": false,
+  "logo": "Exact approved vector paths applied separately",
+  "historicalSourceRevision": "2.1.1",
+  "revision": "2.1.2",
+  "historicalSourceRoot": "archive/chama-brand-before-final-cleanup-20261116:docs/brand/case/assets"
+}

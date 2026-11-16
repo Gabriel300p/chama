@@ -205,7 +205,7 @@ const chapters: Record<string, DocPageProps> = {
 							monoespaçada.
 						</p>
 						<p>
-							<Link to="/brand/tipografia">
+							<Link to="/brand/identidade" hash="tipografia">
 								Consultar famílias, arquivos e licenças →
 							</Link>
 						</p>

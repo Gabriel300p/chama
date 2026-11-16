@@ -1,5 +1,5 @@
+import photo from "@chama/assets/brand/photos/loja-editorial-v21.webp";
 import { Link } from "@tanstack/react-router";
-import photo from "../../../../../docs/brand/case/assets/photos/loja-editorial-v21.webp";
 
 function Problem() {
 	return (

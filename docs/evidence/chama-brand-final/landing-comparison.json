@@ -1,0 +1,56 @@
+{
+  "origin": "http://127.0.0.1:4809/",
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "referenceMaxDeltaPx": 0
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "referenceMaxDeltaPx": 0
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "referenceMaxDeltaPx": 0
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "referenceMaxDeltaPx": 0
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "referenceMaxDeltaPx": 0
+    }
+  ],
+  "errors": [],
+  "fonts": {
+    "bricolage": true,
+    "manrope": true,
+    "loaded": [
+      "Bricolage",
+      "Manrope"
+    ]
+  },
+  "zip": {
+    "bytes": 7146549,
+    "sha256": "7c109aea86e1d2fae0791ae052800fddea256758127f06950450d2012ad2dfb9"
+  },
+  "downloadLinks": 7,
+  "interactions": [
+    "primary action",
+    "context open/close",
+    "keyboard focus/activation",
+    "phone input",
+    "disabled action",
+    "anchor navigation",
+    "ZIP download",
+    "all local links",
+    "standalone kit guide"
+  ],
+  "passed": true
+}

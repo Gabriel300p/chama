@@ -41,13 +41,7 @@ test-results/
 /docs/brand/identity-v2/
 /docs/brand/identity-v3/
 
-# Generated brand-kit distribution; canonical runtime assets live in packages/assets.
-/docs/brand/final/fonts/
-/docs/brand/final/tokens/
-/docs/brand/final/source/
-/docs/brand/final/logos/svg/
-/docs/brand/final/icones/
-
+# Brand staging and exports are generated under /output or app-local .brand-assets.
 # Local Vercel project context and build output
 .vercel/
 .vercel

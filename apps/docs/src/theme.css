@@ -1,4 +1,5 @@
 @import "@chama/ui/styles.css";
+@import "@chama/assets/tokens/tokens.css";
 
 /* Central-only theme tokens: approved brand typography and app-action glow.
    Layout and component states use Tailwind utilities directly in JSX. */
@@ -33,4 +34,14 @@
 	--ease-action: cubic-bezier(0.22, 1, 0.36, 1);
 	--breakpoint-reading: 56.25rem;
 	--breakpoint-compact: 40.625rem;
+}
+
+/* Brand identity swatches reference the canonical palette, independently of UI roles. */
+@theme inline {
+	--color-identity-orange: var(--chama-brand-laranja);
+	--color-identity-teal: var(--chama-brand-teal);
+	--color-identity-sage: var(--chama-brand-salvia);
+	--color-identity-cream: var(--chama-brand-creme);
+	--color-identity-navy: var(--chama-brand-navy);
+	--color-identity-slate: var(--chama-brand-slate);
 }

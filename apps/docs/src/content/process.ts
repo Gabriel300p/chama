@@ -15,7 +15,7 @@ export const ProcessExamples = [
 			"Gabriel escolheu C e pediu menos peso, contorno arredondado e abertura na base.",
 		result:
 			"Vetores aprovados, kit distribuível e uma base visual documentada na Central.",
-		source: "Histórico da marca · kit 2.1.1",
+		source: "Histórico da marca · kit 2.1.2",
 	},
 	{
 		title: "Da interface ao fluxo compartilhado",

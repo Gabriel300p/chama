@@ -117,7 +117,10 @@ export async function checkBrandMotion(
 			);
 			await p.setViewportSize({ width: 1440, height: 900 });
 			await p.goto(`${origin}/brand`);
-			await p.locator('.brand-chapter-grid a[href="/brand/movimento"]').click();
+			await p.locator('main a[href="/brand/expressao"]').click();
+			await p
+				.getByRole("link", { name: "Abrir a galeria de movimento" })
+				.click();
 			await p.locator('[data-motion-preview="intro"]').waitFor();
 			assert(
 				(await p.locator("[data-motion-preview]").count()) === 4,

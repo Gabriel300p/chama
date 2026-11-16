@@ -1,3 +1,4 @@
+import previousSymbol from "@chama/assets/brand/evolution/02-antes-simbolo.svg";
 import { brandAsset } from "../assets";
 
 export function Brand() {
@@ -26,7 +27,7 @@ export function Brand() {
 			<div className="evolution">
 				<figure className="before">
 					<img
-						src={brandAsset("assets/graphics/simbolo-anterior.svg")}
+						src={previousSymbol}
 						width="180"
 						height="180"
 						loading="lazy"

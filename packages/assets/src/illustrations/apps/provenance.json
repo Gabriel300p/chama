@@ -3,17 +3,6 @@
   "referenceScope": "Ilustração do estado vazio do Entregador; aprovação explícita de Gabriel e reutilização escolhida nesta conversa.",
   "assets": [
     {
-      "file": "loja-v1.png",
-      "dimensions": [
-        1254,
-        1254
-      ],
-      "bytes": 1483951,
-      "sha256": "5f0a0e78b6159974473850cee7e137ee7e9bd174d8b7ce79b5c1f7a294ee8f9a",
-      "origin": "built-in image generation, using the helmet rendering as the style reference",
-      "transparent": true
-    },
-    {
       "file": "entregador-v1.png",
       "dimensions": [
         1254,
@@ -22,17 +11,6 @@
       "bytes": 1154837,
       "sha256": "25cd988fc8acc174ce25ab7d0cfb725c066fd3230cf5f7d3c4485f567af7d0c6",
       "origin": "existing approved illustration, copied without changes",
-      "transparent": true
-    },
-    {
-      "file": "operacao-v1.png",
-      "dimensions": [
-        1254,
-        1254
-      ],
-      "bytes": 1390674,
-      "sha256": "09ad1d9de0c6b616240a0756a86b00ca2c485922268469f1808b1d825e44d4f7",
-      "origin": "built-in image generation, using the helmet rendering as the style reference",
       "transparent": true
     },
     {
@@ -59,5 +37,6 @@
       "transparent": true,
       "decision": "Gabriel confirmed bag and terminal for Loja; clipboard, status cards and chart for Operação. Replaces v1 in the home only."
     }
-  ]
+  ],
+  "historical_sources": "archive/chama-brand-before-final-cleanup-20261116:packages/assets/src/illustrations/apps/"
 }

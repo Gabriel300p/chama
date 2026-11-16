@@ -31,11 +31,9 @@
         "default",
         "^default",
         "shared",
-        "{workspaceRoot}/docs/brand/case/assets/**/*",
-        "{workspaceRoot}/docs/brand/case/styles.css",
-        "{workspaceRoot}/docs/brand/case/components/guide.css",
-        "{workspaceRoot}/docs/brand/final/**/*",
-        "!{projectRoot}/.brand-assets/**/*"
+        "!{projectRoot}/.brand-assets/**/*",
+        "{workspaceRoot}/docs/brand/releases/**/*",
+        "{workspaceRoot}/tools/brand/stage.py"
       ]
     },
     "typecheck": {

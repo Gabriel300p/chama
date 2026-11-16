@@ -1,0 +1,72 @@
+{
+  "origin": "http://127.0.0.1:4644",
+  "observedAt": "2026-11-16T19:18:46.583Z",
+  "audits": [
+    {
+      "name": "light/1440/gallery",
+      "violations": []
+    },
+    {
+      "name": "light/1440/dialog",
+      "violations": []
+    },
+    {
+      "name": "light/1024/gallery",
+      "violations": []
+    },
+    {
+      "name": "light/768/gallery",
+      "violations": []
+    },
+    {
+      "name": "light/390/gallery",
+      "violations": []
+    },
+    {
+      "name": "light/390/dialog",
+      "violations": []
+    },
+    {
+      "name": "light/320/gallery",
+      "violations": []
+    },
+    {
+      "name": "light/320/dialog",
+      "violations": []
+    },
+    {
+      "name": "dark/1440/gallery",
+      "violations": []
+    },
+    {
+      "name": "dark/1440/dialog",
+      "violations": []
+    },
+    {
+      "name": "dark/1024/gallery",
+      "violations": []
+    },
+    {
+      "name": "dark/768/gallery",
+      "violations": []
+    },
+    {
+      "name": "dark/390/gallery",
+      "violations": []
+    },
+    {
+      "name": "dark/390/dialog",
+      "violations": []
+    },
+    {
+      "name": "dark/320/gallery",
+      "violations": []
+    },
+    {
+      "name": "dark/320/dialog",
+      "violations": []
+    }
+  ],
+  "layoutAuditsPassed": true,
+  "note": "These layout/contrast audits passed before a later scroll-restoration assertion failed; scroll behavior was corrected and verified separately."
+}

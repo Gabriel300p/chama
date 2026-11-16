@@ -22,7 +22,7 @@ Os três arquivos são PNGs RGBA de 1254 × 1254, somando aproximadamente 4 MB. 
 
 Tipos e lint do projeto docs, build e limites de dependências. O roteiro `npm run test:docs:home` confere 1440, 1024, 768 e 390px nos dois temas: cards equivalentes, sequência móvel, imagens completas, links preservados, foco, ausência de overflow e acessibilidade. Também verifica o acesso ao roteiro e os três prints na apresentação. A regressão de interação da apresentação preserva suas etapas, histórico, tema e navegação móvel.
 
-Destino: a [home privada existente](https://pure-pandora.tail323ebb.ts.net:14443/). [Evidências](../evidence/chama-home-3d/README.md).
+Destino: a [home privada existente](https://pure-pandora.tail323ebb.ts.net:14443/). [Evidências](../brand/README.md#histórico-preservado).
 
 ## Revisão — sacola, prancheta e acesso à marca
 
@@ -32,7 +32,7 @@ O título da visão geral passa a ser “O bairro chama.”, o mesmo h1 da hero 
 
 A landing React existente é incluída no build público sob `/marca/`, com suas fotografias, vetores, fontes e downloads resolvidos pelo prefixo. O capítulo `/brand` continua sendo o guia da Central. O preview da landing em 18443 preserva o endereço e conteúdo aprovados.
 
-Validação e publicação desta revisão: [registro específico](../evidence/chama-home-brand-links/README.md).
+Validação e publicação desta revisão: [registro específico](../brand/README.md#histórico-preservado).
 
 ### Correção da chamada e destaque da landing
 
@@ -56,6 +56,6 @@ Gabriel definiu o padrão para o monorepo: classes no JSX, `cn` para condições
 
 A home agora usa Tailwind nos elementos, sem os objetos `styles` da tentativa anterior. Tema/tipografia/glow ficam em tokens próprios da Central; os dois stylesheets locais de layout foram removidos. Os pedidos de conteúdo e ações foram preservados: “Abrir painel da loja”, sem rótulos de plataforma nem borda nos acessos; introdução com marca/documentação abaixo à direita e espaçamento maior; nota do sidebar removida. Motion sutil usa Framer Motion, pathname resolvido e preferência de movimento reduzido, preservando foco/histórico e o shell.
 
-[Evidências e exceções legadas pontuais](../evidence/chama-central-motion/README.md), com cinco larguras, dois temas, comparação tipográfica com a landing, auditorias e gravações de movimento normal/reduzido. Não houve nova aprovação estética após o render.
+[Evidências e exceções legadas pontuais](../brand/README.md#histórico-preservado), com cinco larguras, dois temas, comparação tipográfica com a landing, auditorias e gravações de movimento normal/reduzido. Não houve nova aprovação estética após o render.
 
 A revisão foi integrada ao checkout principal e publicada na [Central pública](https://chama-portfolio.vercel.app/) e no [Tailscale](https://pure-pandora.tail323ebb.ts.net:14443/). Os arquivos dos outros quatro apps, as rotas da API e a PWA foram preservados. Readbacks, testes nos dois destinos e gravações no endereço público estão no registro de evidência desta rodada.

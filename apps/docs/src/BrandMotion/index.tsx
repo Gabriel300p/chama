@@ -62,7 +62,8 @@ export function BrandMotion() {
 					</p>
 					<Link
 						className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-link underline underline-offset-4"
-						to="/brand/logotipo"
+						to="/brand/identidade"
+						hash="logotipo"
 					>
 						Consultar logo e proteção →
 					</Link>
