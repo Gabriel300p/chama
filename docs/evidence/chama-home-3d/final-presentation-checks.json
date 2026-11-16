@@ -1,0 +1,26 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "part": "interaction",
+  "observedAt": "2026-11-16T06:11:19.703Z",
+  "checks": [
+    "Home entry, keyboard progression, focus, browser history, deep reload and shared theme persistence",
+    "Four-step live-demo guide and three independent app destinations",
+    "Mobile index placement, keyboard disclosure/anchor, menu Escape/focus, 24-entry catalogue and actual evidence JSON"
+  ],
+  "audits": [
+    {
+      "name": "demo-guide-expanded",
+      "violations": []
+    },
+    {
+      "name": "mobile-toc-and-menu",
+      "violations": []
+    },
+    {
+      "name": "keyboard-readable-canonical-rules",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
