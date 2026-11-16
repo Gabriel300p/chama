@@ -32,3 +32,16 @@ Algumas tentativas preliminares foram interrompidas por encerramento de navegado
 [Referências e feedback](references.json) identificam arquivos, hashes e contribuições inspecionadas. Foram reutilizados a direção editorial da marca, capturas existentes da Central e telas reais dos apps; não houve nova geração de imagens ou serviço pago.
 
 Teste automatizado, inspeção visual e pesquisa com usuários são evidências distintas. Não se declara impacto operacional medido nem apresentação já realizada à WeFit. O acesso externo à banca continua para uma etapa posterior à revisão privada.
+
+
+## Destino publicado
+
+[Apresentação privada](https://pure-pandora.tail323ebb.ts.net:14443/apresentacao) · [Central completa](https://pure-pandora.tail323ebb.ts.net:14443/).
+
+[Readback HTTPS](live-readback.json): HTML, assets de entrada, chunks da apresentação/processo e fontes conferidos byte a byte com o build. As rotas profundas retornam a entrada correta, com TLS verificado. Os assets anteriores foram preservados e o index substituído por último; não houve mudança nas rotas do Tailscale nem reinício dos serviços de produto.
+
+[Inspeção no navegador publicado](live-browser.json): dez vistas com fontes carregadas, imagens decodificadas, uma região principal/título e sem overflow ou erros de página/HTTP. Capturas reais do destino: [abertura desktop](live-home-desktop.png), [abertura móvel](live-home-mobile.png), [problema](live-apresentacao-problema.png), [decisões](live-apresentacao-decisoes.png), [solução](live-apresentacao-solucao.png), [marca](live-apresentacao-marca.png), [construção](live-apresentacao-construcao.png), [evidências](live-apresentacao-evidencias.png), [fundamentos móvel](live-fundamentos-mobile.png) e [tabela móvel](live-tabela-mobile.png).
+
+[Interações no Tailscale](live-interactions.json): percurso completo da apresentação por teclado, reload/histórico, preferência de tema, índice móvel, regras roláveis, relatório técnico e acesso de leitura aos três apps. Nenhum envio, confirmação ou reinício operacional foi realizado para verificar os links.
+
+[Biblioteca no Tailscale](live-library.json): duas rodadas de interação e 14 auditorias de estados nos temas claro/escuro, incluindo o menu em portal, CSV e os quatro tipos de toast. Todas passaram. O acesso segue privado, sem serviços pagos novos.

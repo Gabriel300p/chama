@@ -191,5 +191,14 @@
     "No user research or measured business impact",
     "Access remains private through Tailscale"
   ],
-  "matrixRevisionNote": "Full chapter and presentation matrix on 45dc4f5; all 24 UI entries rechecked after integrating the semantic-color bridge from 4c66cf4. Diagram models, downloads and presentation content unchanged by that bridge."
+  "matrixRevisionNote": "Full chapter and presentation matrix on 45dc4f5; all 24 UI entries rechecked after integrating the semantic-color bridge from 4c66cf4. Diagram models, downloads and presentation content unchanged by that bridge.",
+  "publication": {
+    "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+    "tlsVerified": true,
+    "readback": "live-readback.json",
+    "browser": "live-browser.json",
+    "interactionAudits": 3,
+    "libraryAudits": 14,
+    "passed": true
+  }
 }
