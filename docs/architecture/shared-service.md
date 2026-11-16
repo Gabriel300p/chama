@@ -1,5 +1,7 @@
 # Serviço compartilhado do Chama
 
+Esta página preserva o contrato e o preview privado originais. Para a demonstração pública vigente, consulte [Arquitetura da API e dos apps](public-demo.md), com operação única entre dispositivos e Web Push opcional. Salas por visitante e ausência de push descritas em versões anteriores são registros históricos.
+
 > Publicação posterior: o portfólio usa salas isoladas por visitante e processo próprio. Veja [public-portfolio.md](public-portfolio.md); os detalhes abaixo preservam o contrato e o preview privado originais.
 
 ## Composição e ciclo de vida

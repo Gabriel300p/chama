@@ -3,7 +3,7 @@ import architectureDownload from "../../../../docs/architecture/public-demo.md?u
 import ai from "../../../../docs/engineering/ai.md?raw";
 import aiDownload from "../../../../docs/engineering/ai.md?url&no-inline";
 import technologies from "../../../../docs/engineering/technologies.md?raw";
-import technologiesDownload from "../../../../docs/engineering/technologies.md?url&no-inline";
+import technologiesDownload from "../../../../docs/engineering/technologies-complete.generated.md?url&no-inline";
 import aiTemplate from "../../../../docs/templates/ficha-ia.md?url&no-inline";
 import architectureTemplate from "../../../../docs/templates/ficha-tecnica.md?url&no-inline";
 import technologiesTemplate from "../../../../docs/templates/ficha-tecnologias.md?url&no-inline";

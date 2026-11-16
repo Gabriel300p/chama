@@ -142,7 +142,7 @@ Os cenários examinados sustentam separação de camadas, registro comum entre c
 
 Foram encontradas divergências documentais: proposta de app único junto da arquitetura atual; salas por visitante; ausência de push em trechos históricos; configurações descritas como locais apesar da API compartilhada. Esta leitura substitui essas descrições como referência principal. Os originais anteriores continuam identificados como históricos.
 
-O parecer detalhado e os checks acompanham as fichas. Checks aprovados não demonstram ausência de erros. Validação física de push e benefício operacional permanecem sem comprovação. As fontes de código são fixadas por revisão, com frontends e API identificados separadamente.
+Nesta revisão, 60 testes de Domain, Mock, Data, Transport, Demo e API passaram na fonte pública examinada, incluindo 24 testes da API. Tipos e lint dos seis módulos também passaram. O parecer detalhado e os checks acompanham as fichas. Checks aprovados não demonstram ausência de erros. Validação física de push e benefício operacional permanecem sem comprovação. As fontes de código são fixadas por revisão, com frontends e API identificados separadamente.
 
 ## Como manter esta ficha
 

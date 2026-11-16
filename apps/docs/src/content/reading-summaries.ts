@@ -18,7 +18,12 @@ export const ReadingSummaries: Record<string, readonly string[]> = {
 	"/engineering/process": [
 		"A IA participa da exploração, da implementação e das verificações.",
 		"Gabriel define a direção, revisa alternativas e decide o que permanece.",
-		"Os exemplos conectam proposta, critério e resultado observável no projeto.",
+		"O produto atual usa regras programadas; chat com IA continua em exploração no backlog.",
+	],
+	"/engineering/technologies": [
+		"23 tecnologias têm função e uso identificados no código examinado.",
+		"Versões declaradas e resolvidas são vinculadas ao manifesto e lockfile de cada fonte.",
+		"Infraestrutura e APIs do navegador têm registro próprio, com seus limites operacionais.",
 	],
 	"/engineering/architecture": [
 		"Cada app cuida de uma experiência; UI e assets são reutilizados.",

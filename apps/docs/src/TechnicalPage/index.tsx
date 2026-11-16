@@ -1,5 +1,4 @@
 import { useLocation } from "@tanstack/react-router";
-import { lazy, Suspense, useState } from "react";
 import {
 	TechnicalDocuments,
 	technicalSections,
@@ -7,20 +6,15 @@ import {
 import { DocPage } from "../DocPage";
 import { DocumentContent } from "../DocumentContent";
 import { ArchitectureMap } from "./ArchitectureMap";
+import { TechnicalArchive } from "./TechnicalArchive";
 import { TechnicalContext } from "./TechnicalContext";
 import { TechnicalSources } from "./TechnicalSources";
 import { TechnologyInventory } from "./TechnologyInventory";
 
-const TechnicalHistory = lazy(() =>
-	import("./TechnicalHistory").then((module) => ({
-		default: module.TechnicalHistory,
-	})),
-);
-
 function TechnicalPage() {
 	const path = useLocation({ select: (location) => location.pathname });
 	const document = TechnicalDocuments[path];
-	const [historyOpen, setHistoryOpen] = useState(false);
+	const hash = useLocation({ select: (location) => location.hash });
 	if (!document) return null;
 	return (
 		<DocPage
@@ -57,24 +51,10 @@ function TechnicalPage() {
 								id: "diagramas",
 								title: "Arquivo histórico",
 								content: (
-									<details
-										onToggle={(event) =>
-											setHistoryOpen(event.currentTarget.open)
-										}
-									>
-										<summary className="cursor-pointer py-3">
-											Consultar os diagramas de origem A01–A03
-										</summary>
-										{historyOpen ? (
-											<Suspense
-												fallback={
-													<output>Carregando arquivo histórico…</output>
-												}
-											>
-												<TechnicalHistory />
-											</Suspense>
-										) : null}
-									</details>
+									<TechnicalArchive
+										key={hash}
+										initiallyOpen={/^diagram-A0[123]$/.test(hash)}
+									/>
 								),
 							},
 						]
@@ -86,8 +66,9 @@ function TechnicalPage() {
 						<>
 							<p>
 								As três fichas usam o mesmo padrão editorial: propósito, estado,
-								ambiente, revisão, explicação, evidências e limites. O Markdown
-								é a fonte versionada desta página.
+								ambiente, revisão, explicação, evidências e limites. O download
+								reúne o conteúdo editorial e, na ficha de tecnologias, o
+								inventário gerado a partir das fontes versionadas.
 							</p>
 							<ul>
 								<li>

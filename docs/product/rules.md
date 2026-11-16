@@ -239,3 +239,11 @@ As perguntas pertencem ao detalhamento futuro de cada item. A tarefa atual autor
 ## Recuperação do Entregador
 
 Leitura lenta usa skeleton; com dados disponíveis, falhas curtas preservam a tela. Após cinco segundos de interrupção, mostrar um único aviso neutro no contato selecionado ou a ilustração de reconexão na área vazia, sem afirmar “tudo em dia”. Leituras transitórias admitem duas tentativas adicionais (1 e 3 segundos), pausam sem rede e repetem a consulta a cada quinze segundos somente enquanto houver erro. Confirmação não tem fila ou retry automático; resposta incerta exige reconsulta. Mudança de operação descarta snapshots anteriores e revalida alvos de push. Sem dados, erro final tem explicação e tentativa manual; imagem nunca bloqueia texto/ação.
+
+## 19. Fichas técnicas e leitura pública vigente — 16/11/2026
+
+A conferência técnica usa a demonstração pública e suas revisões por componente, registradas em `docs/engineering/sources.json`. A Central apresenta [arquitetura atual](../architecture/public-demo.md), [tecnologias](../engineering/technologies.md) e [uso de IA](../engineering/ai.md), com templates reutilizáveis em `docs/templates`. Os registros anteriores permanecem históricos; esta seção não altera o comportamento da API.
+
+A operação pública é única entre visitantes e dispositivos, com contatos/configurações em memória. O Entregador dispõe de Service Worker e Web Push opt-in, publicados pela frente própria. Isso substitui a ausência de push descrita nas seções anteriores para o destino público atual. O vínculo temporário do aparelho controla avisos; não cria sala de dados nem autenticação da operação. O recebimento com tela bloqueada e o iPhone permanecem sem comprovação nos registros examinados; instalação e permissão no Android foram relatadas por Gabriel.
+
+O parecer trata a conformidade da demonstração atual, sem exigir banco ou login de produção. Revisão por IA, testes técnicos e inspeção visual não equivalem a pesquisa com usuários, ausência de erros ou benefício operacional medido.

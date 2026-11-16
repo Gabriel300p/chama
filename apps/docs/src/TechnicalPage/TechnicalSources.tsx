@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import aiSynthesis from "../../../../docs/definicao-chama/08-ia-sintese.md?url&no-inline";
 import aiDiary from "../../../../docs/definicao-chama/09-ia-diario.md?url&no-inline";
 import aiReview from "../../../../docs/definicao-chama/10-revisao-entrega.md?url&no-inline";
+import reviewDownload from "../../../../docs/engineering/review.md?url&no-inline";
 import Sources from "../../../../docs/engineering/sources.json";
 import sourceDownload from "../../../../docs/engineering/sources.json?url&no-inline";
 import { ProcessExamples } from "../content/process";
@@ -23,6 +24,11 @@ function TechnicalSources({
 	const api = Sources.sources.find((source) => source.id === "api");
 	return (
 		<div>
+			<p>
+				<a href={reviewDownload} download>
+					Baixar parecer técnico e verificações · Markdown
+				</a>
+			</p>
 			<p>
 				Observação registrada em{" "}
 				<time dateTime={Sources.checkedAt}>
@@ -72,6 +78,11 @@ function TechnicalSources({
 				fornece hash de código: o vínculo da API usa a unit ativa, a árvore de
 				fonte e os registros de publicação. Isso não transforma a resposta de
 				saúde em atestado de versão.
+			</p>
+			<p>
+				<a href="/release.json">
+					Consultar a identidade desta publicação · JSON
+				</a>
 			</p>
 			{kind === "architecture" && api ? (
 				<ul className="mt-5">

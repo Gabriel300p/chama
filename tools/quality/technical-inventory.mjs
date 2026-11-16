@@ -138,7 +138,7 @@ const definitions = [
 		"tsx",
 		"api",
 		"",
-		"ops/push/chama-public-push.conf",
+		"ops/portfolio/chama-portfolio-api.service",
 		"Execução do servidor TypeScript no Node.js.",
 		"O processo continua dependendo da VPS e da memória local.",
 	],
@@ -258,12 +258,36 @@ const result = {
 	checkedAt: sources.checkedAt,
 	technologies: inventory,
 };
+const markdownOutput = "docs/engineering/technologies-complete.generated.md";
+const groups = [...new Set(inventory.map((entry) => entry.group))];
+const tables = groups
+	.map((group) =>
+		[
+			`### ${group}`,
+			"",
+			"| Tecnologia e versão | Uso e limite | Fonte |",
+			"| --- | --- | --- |",
+			...inventory
+				.filter((entry) => entry.group === group)
+				.map(
+					(entry) =>
+						`| ${entry.name}; declarada ${entry.declared}; resolvida ${entry.resolved} | ${entry.role} ${entry.limitation} | [Uso](${sources.repository}/blob/${entry.revision}/${entry.usagePath}), [manifesto](${sources.repository}/blob/${entry.revision}/${entry.manifestPath}) e [lockfile](${sources.repository}/blob/${entry.revision}/package-lock.json) · ${entry.sourceId} ${entry.revision.slice(0, 7)} |`,
+				),
+		].join("\n"),
+	)
+	.join("\n\n");
+const completeMarkdown = readFileSync(
+	"docs/engineering/technologies.md",
+	"utf8",
+).replace("## Ambiente e publicação", `${tables}\n\n## Ambiente e publicação`);
 if (process.argv.includes("--check")) {
 	assert.deepEqual(JSON.parse(readFileSync(output, "utf8")), result);
+	assert.equal(readFileSync(markdownOutput, "utf8"), completeMarkdown);
 	console.log(
 		`PASS: ${inventory.length} technologies match manifests, lockfiles and source revisions.`,
 	);
 } else {
 	writeFileSync(output, `${JSON.stringify(result, null, 2)}\n`);
+	writeFileSync(markdownOutput, completeMarkdown);
 	console.log(`Wrote ${output}; ${inventory.length} technologies.`);
 }
