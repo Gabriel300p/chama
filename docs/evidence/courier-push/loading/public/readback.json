@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-11-16T19:33:42.934Z",
+  "origin": "https://chama-entregador.vercel.app",
+  "release": {
+    "revision": "b55ad69036d4e191020c9a05d253b3a4a4eb595b",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T19:32:19.931Z",
+    "app": "entregador"
+  },
+  "deploymentId": "dpl_8G3VeUBBvZsTypassZtv4cikcSUG",
+  "previousDeploymentId": "dpl_EA3eCbUAMQh8AW2Hdph2ufyk7Jga",
+  "files": [
+    {
+      "path": "/index.html",
+      "sha256": "da968cde77f51375d717dbbffffb5a70fe9441d18b79e88765c34f039ca48749"
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    },
+    {
+      "path": "/assets/index-24opRgE4.js",
+      "sha256": "8ceee5c7c8aada8e0204ca5d0bb1e3b82658fd1af3e6495d5b08a7e7660c2f8a"
+    },
+    {
+      "path": "/assets/index-CoBU3YFB.css",
+      "sha256": "108dcc0c389dda2294abf010fa567ae0cd1b76a061e0565408837560ae5e5609"
+    }
+  ],
+  "services": "MainPID=874175\nId=chama-portfolio-api.service\nActiveEnterTimestamp=Mon 2026-11-16 18:29:50 UTC\n\nMainPID=818324\nId=chama-push-api-preview.service\nActiveEnterTimestamp=Mon 2026-11-16 14:30:24 UTC\n",
+  "pushEnabled": true
+}

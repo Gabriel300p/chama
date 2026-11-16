@@ -31,3 +31,9 @@ A verificação compara a posição dos logos com a do título em 320/390/768 px
 
 Sem dependências novas, alteração de backend ou reinício da API. A validação de
 instalação física no aparelho continua separada dos eventos controlados.
+
+Publicado em `https://chama-entregador.vercel.app/`, fonte limpa
+`b55ad69036d4e191020c9a05d253b3a4a4eb595b`, deployment
+`dpl_8G3VeUBBvZsTypassZtv4cikcSUG`. O [readback](public/readback.json) confirmou
+os hashes da entrada, JS/CSS, manifest e worker, push habilitado e os mesmos
+processos das APIs, sem reinício.
