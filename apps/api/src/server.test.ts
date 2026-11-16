@@ -48,30 +48,23 @@ describe("API compartilhada e contrato HTTP", () => {
 			expect(retry.status).toBe(200);
 		});
 	});
-	it("preserva as cinco lojas e os vínculos de entregador da base pública", async () => {
+	it("preserva as três lojas originais e rejeita lojas retiradas", async () => {
 		const { client } = await setup();
 		await client.list();
 		await client.reset("examples");
 		const contacts = await client.list();
 		expect(new Set(contacts.map((c) => c.store))).toEqual(
-			new Set([
-				"Z Deli",
-				"Holy Burger",
-				"Osnir Hamburger",
-				"Buzina Burgers",
-				"Patties",
-			]),
+			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
 		);
-		expect(
-			contacts
-				.filter((c) => ["buzina", "patties"].includes(c.storeId))
-				.every((c) => c.courierId === "lucas"),
-		).toBe(true);
-		expect(
-			contacts
-				.filter((c) => !["buzina", "patties"].includes(c.storeId))
-				.every((c) => c.courierId === "rafael"),
-		).toBe(true);
+		expect(contacts).toHaveLength(6);
+		expect(contacts.every((contact) => contact.courierId === "rafael")).toBe(
+			true,
+		);
+		for (const storeId of ["buzina", "patties"]) {
+			await expect(client.create(storeId, data, storeId)).rejects.toMatchObject(
+				{ code: "not_found" },
+			);
+		}
 		const created = await client.create("jardim", data, "third-store");
 		expect(created).toMatchObject({
 			store: "Osnir Hamburger",
@@ -162,7 +155,7 @@ describe("API compartilhada e contrato HTTP", () => {
 		expect(await late.json()).toMatchObject({ code: "session_changed" });
 		expect(await client.list()).toEqual([]);
 		await client.reset("examples");
-		expect((await client.list()).length).toBeGreaterThan(6);
+		expect(await client.list()).toHaveLength(6);
 	});
 	it("emite eventos somente após alterações e entrega o estado atual ao reconectar", async () => {
 		const { base, client } = await setup();

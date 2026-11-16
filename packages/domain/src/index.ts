@@ -73,24 +73,6 @@ const Participants: Participant[] = [
 		internalPhone: "11900000011",
 		initials: "OH",
 	},
-	{
-		id: "buzina",
-		store: "Buzina Burgers",
-		courier: "Lucas",
-		courierId: "lucas",
-		phone: "11900000004",
-		internalPhone: "11900000012",
-		initials: "BB",
-	},
-	{
-		id: "patties",
-		store: "Patties",
-		courier: "Lucas",
-		courierId: "lucas",
-		phone: "11900000005",
-		internalPhone: "11900000012",
-		initials: "PT",
-	},
 ];
 function minutesWaiting(contact: Contact) {
 	return Math.max(
