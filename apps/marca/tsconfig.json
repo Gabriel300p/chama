@@ -1,0 +1,9 @@
+{
+  "extends": "../../packages/config/tsconfig.base.json",
+  "include": [
+    "src",
+    "vite.config.ts",
+    "tools/brand-assets.ts",
+    "vitest.config.ts"
+  ]
+}

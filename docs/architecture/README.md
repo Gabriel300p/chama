@@ -36,4 +36,4 @@ Foram adaptados os padrões de composição; não foram copiados singleton de Qu
 
 ## Operação e limites
 
-[Recuperação do legado](legacy-recovery.md). A frente de marca em outro worktree não é alterada por esta reorganização. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O mock continua local por aplicação, sem autenticação ou sincronização entre perfis.
+[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O mock continua local por aplicação, sem autenticação ou sincronização entre perfis.

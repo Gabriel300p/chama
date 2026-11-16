@@ -1,0 +1,51 @@
+{
+  "origin": "http://localhost:4425/marca/",
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "fonts": {
+    "bricolage": true,
+    "manrope": true,
+    "loaded": [
+      "Bricolage",
+      "Manrope"
+    ]
+  },
+  "zip": {
+    "bytes": 7028947,
+    "sha256": "384435b79bc3218e8ecb6d594bf0336ae16aadf9a0e999abcb3ab949d65364a8"
+  },
+  "downloadLinks": 7,
+  "interactions": [
+    "primary action",
+    "context open/close",
+    "keyboard focus/activation",
+    "phone input",
+    "disabled action",
+    "anchor navigation",
+    "ZIP download",
+    "all local links",
+    "standalone kit guide"
+  ],
+  "passed": true
+}

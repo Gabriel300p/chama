@@ -47,3 +47,7 @@ As tarefas anteriores permanecem com sufixo `:legacy`; o protótipo anterior man
 ## Próximo ponto de decisão
 
 Revisar estas três telas com o cliente antes de expandir funcionalidades. Backend compartilhado, autenticação, instalação PWA, deploy e consolidação final de apresentação vêm depois. Apoio do admin, pausa da loja e preferências permanecem fora deste recorte. Configurações operacionais dependem da confirmação do requisito final da WeFit.
+
+## Landing da marca
+
+`apps/marca` é o case da identidade em React, separado das aplicações de operação. `npm run dev:marca` inicia em http://localhost:4324; `npm run build:marca` gera o site estático e `npm run preview:marca` abre o resultado em http://localhost:4424. [Estrutura e próxima etapa na Central do Produto](marca/README.md).

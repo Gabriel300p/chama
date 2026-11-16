@@ -1,0 +1,74 @@
+{
+  "name": "marca",
+  "projectType": "application",
+  "sourceRoot": "apps/marca/src",
+  "tags": [
+    "type:app",
+    "scope:marca"
+  ],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite --config apps/marca/vite.config.ts"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite preview --config apps/marca/vite.config.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite build --config apps/marca/vite.config.ts"
+      },
+      "outputs": [
+        "{workspaceRoot}/apps/marca/dist"
+      ],
+      "inputs": [
+        "default",
+        "^default",
+        "shared",
+        "{workspaceRoot}/docs/brand/case/assets/**/*",
+        "{workspaceRoot}/docs/brand/case/styles.css",
+        "{workspaceRoot}/docs/brand/case/components/guide.css",
+        "{workspaceRoot}/docs/brand/final/**/*",
+        "!{projectRoot}/.brand-assets/**/*"
+      ]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/marca/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check apps/marca/src"
+      }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node apps/marca/tools/browser.mjs"
+      },
+      "cache": false
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config apps/marca/vitest.config.ts"
+      }
+    }
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/dist/**/*",
+      "!{projectRoot}/.brand-assets/**/*"
+    ]
+  }
+}

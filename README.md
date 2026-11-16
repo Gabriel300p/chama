@@ -1,6 +1,6 @@
 # Chama
 
-Solicitações de retorno entre lojas e entregadores. Monorepo Nx com quatro aplicações independentes, UI compartilhada e serviço demonstrativo em memória.
+Solicitações de retorno entre lojas e entregadores. Monorepo Nx com cinco aplicações independentes, UI compartilhada e serviço demonstrativo em memória.
 
 ## Começar
 
@@ -18,9 +18,10 @@ npm run dev:loja
 | Loja / solicitante | http://localhost:4320 | http://localhost:4420 |
 | Entregador | http://localhost:4321 | http://localhost:4421 |
 | Administração | http://localhost:4322 | http://localhost:4422 |
+| Marca / case | `npm run dev:marca` · http://localhost:4324 | `npm run preview:marca` · http://localhost:4424 |
 | Central de produto | `npm run dev:docs` · http://localhost:4323 | `npm run preview:docs` · http://localhost:4423 |
 
-`npm run build` gera os quatro apps. `npm run preview` abre os três apps de produto.
+`npm run build` gera os cinco apps. `npm run preview` abre os três apps de produto.
 
 ## Estrutura
 
@@ -66,3 +67,5 @@ Cenários de demonstração em `/__demo`: normal, vazio, carregamento, falha, ch
 - [Instruções de desenvolvimento](AGENTS.md)
 
 A B-Boss é referência de organização e composição, não dependência do build. Os estudos históricos não representam funcionalidades implementadas. Nenhum teste com usuários reais foi realizado.
+
+A landing de marca permanece em [apps/marca](apps/marca/README.md), com sua composição aprovada e publicação própria. A reorganização adapta os caminhos sem redesenhar esse app.
