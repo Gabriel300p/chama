@@ -1,10 +1,14 @@
 {
-  "observedAt": "2026-11-16T13:26:14.484Z",
+  "observedAt": "2026-11-16T13:39:24.233734+00:00",
   "checks": {
     "allProjects": "typecheck, lint and test: 13 projects, 36 tasks passed",
     "followup": "transport/admin/docs typecheck, lint and test passed after SSE retry changes",
     "boundaries": "357 source files passed",
-    "localBrowser": "7 groups passed; public 3-minute soak deferred to deployment"
+    "localBrowser": "7 groups passed; public 3-minute soak deferred to deployment",
+    "publicBrowser": "8 groups passed without login or Vercel bypass; 3 independent browser contexts; full create/confirm/pause/reset/retry/reconnect flow and 3-minute SSE soak",
+    "publicHome": "11 accessibility audits passed; light/dark, 320–1440px and app/brand navigation; no browser errors",
+    "publicReadback": "10 files byte-match the clean source build; public API healthy",
+    "pwa": "Chrome persistent profile reports no manifest or installability errors; no service workers registered. Physical Android/iPhone installation not performed."
   },
   "limitations": [
     "Installation events were simulated in Chromium. Physical Android/iPhone installation remains to be checked.",

@@ -1,0 +1,8 @@
+{
+  "temporaryValidationBypassRevoked": true,
+  "bypassCount": 0,
+  "ssoProtectionUnchanged": true,
+  "ssoProtection": {
+    "deploymentType": "all_except_custom_domains"
+  }
+}

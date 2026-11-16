@@ -1,0 +1,93 @@
+{
+  "observedAt": "2026-11-16T13:39:25.411696+00:00",
+  "origin": "https://chama-portfolio.vercel.app",
+  "authentication": null,
+  "files": [
+    {
+      "path": "release.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "sha256": "85a3415954ddb350ec34f698cff78ce5b9e6625d2630e6cd469a97f839fd710f",
+      "matchesBuild": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "0e2f187ed82cf9630c75524b437d7162757a8de137198062e7a11e1c80520328",
+      "matchesBuild": true
+    },
+    {
+      "path": "loja/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "cd63e7299a6bc14b261ccff919f7ef9fd7f9ce416f5548e66aebb58367855389",
+      "matchesBuild": true
+    },
+    {
+      "path": "entregador/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "9a234ad5841f4aa3dfabe783153b2f8bedef9714248ae715d37308c47f739127",
+      "matchesBuild": true
+    },
+    {
+      "path": "admin/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "2b8bb1b48ea91495198ffdc1ba9987da1dbee518d81e42c17fb59f2ce226cab0",
+      "matchesBuild": true
+    },
+    {
+      "path": "marca/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "f845611d22fa93f36190a6defa394a3f5c0a761e70d6f0960a9c21f998e0794f",
+      "matchesBuild": true
+    },
+    {
+      "path": "entregador/manifest.webmanifest",
+      "status": 200,
+      "contentType": "application/manifest+json; charset=utf-8",
+      "sha256": "3e4115b5be2e8e589c56a39b2041775f1b6e2b25c3c1f89db7903043baf4252f",
+      "matchesBuild": true
+    },
+    {
+      "path": "entregador/icons/chama-180.png",
+      "status": 200,
+      "contentType": "image/png",
+      "sha256": "8a4da012a57d5a3df7393c662391d98fa191128d5dee7e97680e8d6c4c967078",
+      "matchesBuild": true
+    },
+    {
+      "path": "entregador/icons/chama-192.png",
+      "status": 200,
+      "contentType": "image/png",
+      "sha256": "612e92c81f83267c0e7baac01eecd524f8c27e3a554cda91fbb4097e9b8d5248",
+      "matchesBuild": true
+    },
+    {
+      "path": "entregador/icons/chama-512.png",
+      "status": 200,
+      "contentType": "image/png",
+      "sha256": "a961ce5cfd4502528b7c53d4a62bab7033a403017f05869961f2c506bd7450fd",
+      "matchesBuild": true
+    }
+  ],
+  "apiHealth": {
+    "status": "ok",
+    "mode": "public"
+  },
+  "release": {
+    "revision": "3e4d5315cfc688a42622aa93741b00a3e961583c",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T13:33:20.768Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ]
+  }
+}

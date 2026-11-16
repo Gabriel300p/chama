@@ -1,0 +1,475 @@
+{
+  "origin": "https://chama-portfolio.vercel.app",
+  "observedAt": "2026-11-16T13:35:09.855Z",
+  "checks": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "cards": [
+        {
+          "x": 280,
+          "y": 420.609375,
+          "width": 356,
+          "height": 528.375,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 660,
+          "y": 420.609375,
+          "width": 356,
+          "height": 528.375,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 1040,
+          "y": 420.609375,
+          "width": 356,
+          "height": 528.375,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "cards": [
+        {
+          "x": 280,
+          "y": 391.5625,
+          "width": 222.65625,
+          "height": 458.453125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 518.65625,
+          "y": 391.5625,
+          "width": 222.671875,
+          "height": 458.453125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 757.328125,
+          "y": 391.5625,
+          "width": 222.671875,
+          "height": 458.453125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "cards": [
+        {
+          "x": 264,
+          "y": 478.28125,
+          "width": 476,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 264,
+          "y": 1023.0625,
+          "width": 476,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 264,
+          "y": 1567.84375,
+          "width": 476,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "cards": [
+        {
+          "x": 20,
+          "y": 447.5625,
+          "width": 350,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 992.34375,
+          "width": 350,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 1537.125,
+          "width": 350,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "cards": [
+        {
+          "x": 20,
+          "y": 580.625,
+          "width": 280,
+          "height": 506.78125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 1107.40625,
+          "width": 280,
+          "height": 506.78125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 1634.1875,
+          "width": 280,
+          "height": 506.78125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "cards": [
+        {
+          "x": 280,
+          "y": 420.609375,
+          "width": 356,
+          "height": 528.375,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 660,
+          "y": 420.609375,
+          "width": 356,
+          "height": 528.375,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 1040,
+          "y": 420.609375,
+          "width": 356,
+          "height": 528.375,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "cards": [
+        {
+          "x": 280,
+          "y": 391.5625,
+          "width": 222.65625,
+          "height": 458.453125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 518.65625,
+          "y": 391.5625,
+          "width": 222.671875,
+          "height": 458.453125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 757.328125,
+          "y": 391.5625,
+          "width": 222.671875,
+          "height": 458.453125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "cards": [
+        {
+          "x": 264,
+          "y": 478.28125,
+          "width": 476,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 264,
+          "y": 1023.0625,
+          "width": 476,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 264,
+          "y": 1567.84375,
+          "width": 476,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "cards": [
+        {
+          "x": 20,
+          "y": 447.5625,
+          "width": 350,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 992.34375,
+          "width": 350,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 1537.125,
+          "width": 350,
+          "height": 524.78125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "cards": [
+        {
+          "x": 20,
+          "y": 580.625,
+          "width": 280,
+          "height": 506.78125,
+          "href": "https://chama-portfolio.vercel.app/loja/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 1107.40625,
+          "width": 280,
+          "height": 506.78125,
+          "href": "https://chama-portfolio.vercel.app/entregador/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        },
+        {
+          "x": 20,
+          "y": 1634.1875,
+          "width": 280,
+          "height": 506.78125,
+          "href": "https://chama-portfolio.vercel.app/admin/",
+          "target": "_blank",
+          "rel": "noreferrer",
+          "fit": "contain",
+          "naturalWidth": 1254,
+          "inside": true
+        }
+      ]
+    },
+    "Card keyboard order and visible focus; single demo entry; presentation retains its three screenshots"
+  ],
+  "audits": [
+    {
+      "name": "light-1440-home",
+      "violations": []
+    },
+    {
+      "name": "light-1024-home",
+      "violations": []
+    },
+    {
+      "name": "light-768-home",
+      "violations": []
+    },
+    {
+      "name": "light-390-home",
+      "violations": []
+    },
+    {
+      "name": "light-320-home",
+      "violations": []
+    },
+    {
+      "name": "dark-1440-home",
+      "violations": []
+    },
+    {
+      "name": "dark-1024-home",
+      "violations": []
+    },
+    {
+      "name": "dark-768-home",
+      "violations": []
+    },
+    {
+      "name": "dark-390-home",
+      "violations": []
+    },
+    {
+      "name": "dark-320-home",
+      "violations": []
+    },
+    {
+      "name": "presentation-keeps-real-screenshots",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
