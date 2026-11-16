@@ -74,7 +74,7 @@ Teste do portal: `npm run test:docs:portal` delega ao novo roteiro. Para o host 
 
 O preview reutiliza `chama-docs-preview.service` e HTTPS 14443, sem novo serviço, framework, biblioteca, infraestrutura externa ou custo contratado. O serviço é transitório e não configura inicialização após reboot. Os launchers temporários de QA são removidos após a validação; saídas brutas ficam no diretório ignorado `output/playwright`.
 
-Apps, identidade visual e fontes históricas foram preservados. Sem push ou merge nesta rodada: a referência local de origin já apresentava um commit separado de marca, preservado para futura reconciliação; isso não é uma confirmação da atualidade do remoto.
+Esta missão preservou apps, trabalho de marca e fontes históricas. Não executou push ou merge. A divergência observada no início foi incorporada ao histórico por trabalho paralelo de marca (`d784335`, `8d24f23`, `036895f`), antes do commit da central. O inventário compara `ecb44d2` com seu pai direto para não atribuir mudanças concorrentes a esta entrega. A observação de refs locais não confirma a atualidade do remoto.
 
 Próximo marco: revisão humana da central ampliada, principalmente leitura do blueprint/sequência, relações entre critérios e artefatos e utilidade do catálogo. Refinar conteúdo e evidências junto com os apps. F00/F06/F07/F08, novos componentes, marca e apresentação final seguem em seus próprios recortes, sem expansão automática por esta entrega.
 
