@@ -1,0 +1,174 @@
+{
+  "revision": "c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6",
+  "verifiedOriginHashes": 24,
+  "files": [
+    {
+      "target": "packages/ui/src/composites/Crud/responsive-crud-data-table.tsx",
+      "originLines": 148,
+      "targetLines": 183,
+      "addedLines": 161,
+      "removedLines": 126
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/optimized-table.tsx",
+      "originLines": 71,
+      "targetLines": 114,
+      "addedLines": 102,
+      "removedLines": 59
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/animated-table-row.tsx",
+      "originLines": 24,
+      "targetLines": 28,
+      "addedLines": 21,
+      "removedLines": 17
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/crud-mobile-list.tsx",
+      "originLines": 347,
+      "targetLines": 379,
+      "addedLines": 348,
+      "removedLines": 316
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/crud-table-filters.tsx",
+      "originLines": 90,
+      "targetLines": 93,
+      "addedLines": 76,
+      "removedLines": 73
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/text-filter.tsx",
+      "originLines": 94,
+      "targetLines": 99,
+      "addedLines": 77,
+      "removedLines": 72
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/funnel-filter.tsx",
+      "originLines": 229,
+      "targetLines": 267,
+      "addedLines": 250,
+      "removedLines": 212
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/pagination.tsx",
+      "originLines": 214,
+      "targetLines": 225,
+      "addedLines": 211,
+      "removedLines": 200
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/table.tsx",
+      "originLines": 90,
+      "targetLines": 113,
+      "addedLines": 88,
+      "removedLines": 65
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/checkbox.tsx",
+      "originLines": 69,
+      "targetLines": 74,
+      "addedLines": 60,
+      "removedLines": 55
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/switch.tsx",
+      "originLines": 40,
+      "targetLines": 46,
+      "addedLines": 38,
+      "removedLines": 32
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/popover.tsx",
+      "originLines": 29,
+      "targetLines": 29,
+      "addedLines": 16,
+      "removedLines": 16
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/badge.tsx",
+      "originLines": 97,
+      "targetLines": 112,
+      "addedLines": 88,
+      "removedLines": 73
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/separator.tsx",
+      "originLines": 26,
+      "targetLines": 32,
+      "addedLines": 25,
+      "removedLines": 19
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/command.tsx",
+      "originLines": 143,
+      "targetLines": 159,
+      "addedLines": 103,
+      "removedLines": 87
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/select.tsx",
+      "originLines": 212,
+      "targetLines": 235,
+      "addedLines": 198,
+      "removedLines": 175
+    },
+    {
+      "target": "packages/ui/src/primitives/ported/dialog.tsx",
+      "originLines": 164,
+      "targetLines": 173,
+      "addedLines": 126,
+      "removedLines": 117
+    },
+    {
+      "target": "packages/ui/src/animations/motion.tsx",
+      "originLines": 70,
+      "targetLines": 79,
+      "addedLines": 56,
+      "removedLines": 47
+    },
+    {
+      "target": "packages/ui/src/animations/variants.ts",
+      "originLines": 36,
+      "targetLines": 36,
+      "addedLines": 19,
+      "removedLines": 19
+    },
+    {
+      "target": "packages/ui/src/composites/Toast/ToastItem.tsx",
+      "originLines": 206,
+      "targetLines": 240,
+      "addedLines": 226,
+      "removedLines": 192
+    },
+    {
+      "target": "packages/ui/src/composites/Toast/ToastViewport.tsx",
+      "originLines": 64,
+      "targetLines": 69,
+      "addedLines": 58,
+      "removedLines": 53
+    },
+    {
+      "target": "packages/ui/src/composites/Toast/types.ts",
+      "originLines": 108,
+      "targetLines": 110,
+      "addedLines": 76,
+      "removedLines": 74
+    },
+    {
+      "target": "packages/ui/src/composites/Toast/ToastProvider.tsx",
+      "originLines": 234,
+      "targetLines": 267,
+      "addedLines": 247,
+      "removedLines": 214
+    },
+    {
+      "target": "packages/ui/src/composites/Crud/table-sort.tsx",
+      "originLines": 139,
+      "targetLines": 146,
+      "addedLines": 110,
+      "removedLines": 103
+    }
+  ]
+}

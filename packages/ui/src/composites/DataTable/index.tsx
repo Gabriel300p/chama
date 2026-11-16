@@ -1,17 +1,15 @@
 import {
-	ArrowDownIcon,
-	ArrowsDownUpIcon,
-	ArrowUpIcon,
-} from "@phosphor-icons/react";
-import {
-	flexRender,
+	type ColumnDef,
 	getCoreRowModel,
+	type HeaderContext,
 	useReactTable,
 } from "@tanstack/react-table";
-import { Styles, tableCell } from "./styles";
+import { Button } from "../../primitives/Button";
+import { OptimizedTable } from "../Crud/optimized-table";
+import { tableContainer } from "./styles";
 import type { DataTableProps } from "./types";
 
-/** Controlled B-Boss table composition; consumers own filtering and pagination. */
+/** Compatibility adapter. New screens use the ported ResponsiveCrudDataTable directly. */
 function DataTable<T>({
 	density = "comfortable",
 	visibility,
@@ -25,9 +23,32 @@ function DataTable<T>({
 	columnVisibility,
 	onColumnVisibilityChange,
 }: DataTableProps<T>) {
+	const compatibleColumns: ColumnDef<T>[] = columns.map((definition) => {
+		const label = definition.header;
+		if (typeof label !== "string" || definition.enableSorting === false)
+			return definition;
+		return {
+			...definition,
+			id:
+				definition.id ??
+				("accessorKey" in definition ? String(definition.accessorKey) : label),
+			header: ({ column }: HeaderContext<T, unknown>) =>
+				column.getCanSort() ? (
+					<Button
+						type="button"
+						variant="ghost"
+						onClick={column.getToggleSortingHandler()}
+					>
+						{label}
+					</Button>
+				) : (
+					label
+				),
+		};
+	});
 	const table = useReactTable({
 		data,
-		columns,
+		columns: compatibleColumns,
 		getRowId,
 		getCoreRowModel: getCoreRowModel(),
 		manualSorting: true,
@@ -40,73 +61,16 @@ function DataTable<T>({
 	});
 	return (
 		<>
-			<div className={Styles.desktop}>
-				<table className={Styles.table}>
-					<caption className="sr-only">{caption}</caption>
-					<thead>
-						{table.getHeaderGroups().map((group) => (
-							<tr key={group.id}>
-								{group.headers.map((header) => {
-									const direction = header.column.getIsSorted();
-									const Icon =
-										direction === "asc"
-											? ArrowUpIcon
-											: direction === "desc"
-												? ArrowDownIcon
-												: ArrowsDownUpIcon;
-									return (
-										<th
-											key={header.id}
-											scope="col"
-											aria-sort={
-												direction === "asc"
-													? "ascending"
-													: direction === "desc"
-														? "descending"
-														: undefined
-											}
-											className={Styles.header}
-										>
-											{header.isPlaceholder ? null : header.column.getCanSort() ? (
-												<button
-													type="button"
-													className={Styles.sort}
-													onClick={header.column.getToggleSortingHandler()}
-												>
-													{flexRender(
-														header.column.columnDef.header,
-														header.getContext(),
-													)}
-													<Icon className={Styles.icon} aria-hidden="true" />
-												</button>
-											) : (
-												flexRender(
-													header.column.columnDef.header,
-													header.getContext(),
-												)
-											)}
-										</th>
-									);
-								})}
-							</tr>
-						))}
-					</thead>
-					<tbody>
-						{table.getRowModel().rows.map((row) => (
-							<tr key={row.id} className={Styles.row}>
-								{row.getVisibleCells().map((cell) => (
-									<td key={cell.id} className={tableCell({ density })}>
-										{flexRender(cell.column.columnDef.cell, cell.getContext())}
-									</td>
-								))}
-							</tr>
-						))}
-					</tbody>
-				</table>
+			<div className={tableContainer({ density })}>
+				<OptimizedTable
+					table={table}
+					caption={caption}
+					enableAnimations={false}
+				/>
 			</div>
-			<ul aria-label={caption} className={Styles.mobile}>
-				{data.map((item, index) => (
-					<li key={getRowId(item, index)}>{renderMobile(item)}</li>
+			<ul className="md:hidden" aria-label={caption}>
+				{data.map((row, index) => (
+					<li key={getRowId(row, index)}>{renderMobile(row)}</li>
 				))}
 			</ul>
 		</>

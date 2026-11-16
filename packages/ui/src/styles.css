@@ -1,7 +1,6 @@
 @import "@chama/assets/fonts.css";
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
-@import "./composites/Toast/progress.css";
 @source "./";
 @source "../../../apps/";
 @source "../../demo/src";

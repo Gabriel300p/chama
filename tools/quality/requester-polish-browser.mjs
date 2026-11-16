@@ -25,6 +25,19 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 		await page.goto(target.toString());
 		await expect(page.locator(".loading-state:visible")).toHaveCount(0);
 	};
+	const chooseFilter = async (title, option) => {
+		await page
+			.getByRole("region", { name: "Filtros do histórico" })
+			.getByRole("button", { name: new RegExp(`^${title}`) })
+			.click();
+		const popover = page.getByRole("dialog", { name: title, exact: true });
+		await popover.getByRole("option", { name: option, exact: true }).click();
+		await page.keyboard.press("Escape");
+	};
+	const pageSize = async (size) => {
+		await page.getByRole("combobox", { name: "Contatos por página" }).click();
+		await page.getByRole("option", { name: size, exact: true }).click();
+	};
 	const table = () =>
 		page.getByRole("table", { name: "Histórico de contatos" });
 	const rows = () => table().locator("tbody tr");
@@ -111,8 +124,8 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 					else
 						await expect(
 							page
-								.getByRole("list", { name: "Histórico de contatos" })
-								.getByRole("button"),
+								.getByRole("region", { name: "Contatos no histórico" })
+								.getByRole("button", { name: /^Ver pedido / }),
 						).toHaveCount(10);
 					assert(
 						await page.evaluate(
@@ -134,16 +147,87 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 			},
 		);
 		await run(
+			"B-Boss: filtros pesquisáveis, expansão móvel e páginas numeradas",
+			async () => {
+				await page.setViewportSize({ width: 1440, height: 1000 });
+				await visit();
+				await expect(
+					page.locator('[data-slot="responsive-crud-table"]'),
+				).toBeVisible();
+				await expect(
+					page.locator('[data-slot="optimized-table"]'),
+				).toBeVisible();
+				await page
+					.getByRole("region", { name: "Filtros do histórico" })
+					.getByRole("button", { name: /^Situação/ })
+					.click();
+				const popover = page.getByRole("dialog", {
+					name: "Situação",
+					exact: true,
+				});
+				await expect(
+					popover.getByRole("combobox", { name: "Buscar situação…" }),
+				).toBeFocused();
+				await shot("bboss-filter-open");
+				await audit("bboss-filter-open");
+				await popover.getByRole("combobox").fill("sem-opção");
+				await expect(
+					popover.getByText("Nenhuma situação encontrada"),
+				).toBeVisible();
+				await popover.getByRole("combobox").fill("");
+				await popover
+					.getByRole("option", { name: "Aguardando retorno", exact: true })
+					.click();
+				await expect(
+					popover.getByRole("option", { name: "Limpar situação", exact: true }),
+				).toBeVisible();
+				await popover
+					.getByRole("option", { name: "Limpar situação", exact: true })
+					.click();
+				await page.keyboard.press("Escape");
+				await page
+					.getByRole("button", { name: "Ir para página 2", exact: true })
+					.click();
+				await expect(page).toHaveURL(/page=2/);
+				await expect(
+					page.getByRole("button", { name: "Ir para página 2", exact: true }),
+				).toHaveAttribute("aria-current", "page");
+				await page.setViewportSize({ width: 390, height: 1000 });
+				const cards = page.getByRole("region", {
+					name: "Contatos no histórico",
+				});
+				await cards
+					.getByRole("button", { name: "Expandir detalhes", exact: true })
+					.first()
+					.click();
+				await expect(
+					cards.getByRole("button", { name: "Recolher detalhes", exact: true }),
+				).toHaveCount(1);
+				await cards
+					.getByRole("switch", { name: "Expandir todos", exact: true })
+					.click();
+				await expect(
+					cards.getByRole("button", { name: "Recolher detalhes", exact: true }),
+				).toHaveCount(10);
+				await shot("bboss-mobile-expanded");
+				await audit("bboss-mobile-expanded");
+				await cards
+					.getByRole("switch", { name: "Recolher todos", exact: true })
+					.click();
+				await expect(
+					cards.getByRole("button", { name: "Expandir detalhes", exact: true }),
+				).toHaveCount(10);
+			},
+		);
+		await run(
 			"Histórico: filtros combinados, indicadores e limpeza",
 			async () => {
 				await page.setViewportSize({ width: 1440, height: 1000 });
 				await visit();
 				const initialTotal = await total();
-				await page.getByLabel("Período", { exact: true }).selectOption("today");
+				await chooseFilter("Período", "Hoje");
 				await expect(rows()).toHaveCount(4);
-				await page
-					.getByLabel("Situação", { exact: true })
-					.selectOption("pending");
+				await chooseFilter("Situação", "Aguardando retorno");
 				await expect(rows()).toHaveCount(2);
 				await page.getByLabel("Buscar pedido ou mensagem").fill("APARTAMENTO");
 				await expect(rows()).toHaveCount(1);
@@ -160,7 +244,7 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 				).toBeFocused();
 				await page
 					.getByRole("button", {
-						name: "Remover filtro: Aguardando retorno",
+						name: "Remover filtro de situação",
 						exact: true,
 					})
 					.click();
@@ -182,7 +266,7 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 					table().getByRole("columnheader", { name: "Pedido", exact: true }),
 				).toHaveAttribute("aria-sort", "ascending");
 				await expect(rows().first()).toContainText("1038");
-				await page.getByLabel("Contatos por página").selectOption("25");
+				await pageSize("25");
 				await expect(rows()).toHaveCount(25);
 				await page
 					.getByRole("button", { name: "Próxima página", exact: true })
@@ -193,7 +277,7 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 				await page.goForward();
 				await expect(page).toHaveURL(/page=2/);
 				assert.equal(parameter("pageSize"), "25");
-				await page.getByLabel("Contatos por página").selectOption("50");
+				await pageSize("50");
 				await expect(rows()).toHaveCount(50);
 				assert.equal(parameter("page"), "1");
 			},
@@ -309,9 +393,9 @@ async function verifyRequesterPolish({ page: parentPage, origin, output }) {
 				await submit("TOAST-1");
 				const toast = page.locator('[data-slot="toast"]');
 				await expect(page.getByLabel("Referência do pedido")).toBeFocused();
+				await toast.hover();
 				await shot("toast-desktop");
 				await audit("toast");
-				await toast.hover();
 				await page.waitForTimeout(5500);
 				await expect(toast).toBeVisible();
 				await page.mouse.move(10, 900);

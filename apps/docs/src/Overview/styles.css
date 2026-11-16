@@ -145,21 +145,6 @@
 .case-scope .editorial-text-link {
 	margin-top: 12px;
 }
-.case-home .product-shots[data-layout="montage"] {
-	grid-template-columns: minmax(0, 1.25fr) minmax(110px, 0.4fr) minmax(0, 1fr);
-	max-width: 920px;
-	margin-inline: auto;
-}
-.case-home .product-shots[data-layout="montage"] .product-shot-admin {
-	grid-column: 3;
-	grid-row: 1;
-	width: 100%;
-	margin: 64px 0 0;
-}
-.case-home .product-shots[data-layout="montage"] .product-shot-courier {
-	grid-row: 1;
-	margin-top: 24px;
-}
 @media (max-width: 900px) {
 	.case-hero-top {
 		grid-template-columns: 1fr;
@@ -193,14 +178,5 @@
 	}
 	.case-home-section {
 		padding-block: 32px;
-	}
-	.case-home .product-shots[data-layout="montage"] {
-		grid-template-columns: minmax(0, 1fr) minmax(90px, 0.42fr);
-	}
-	.case-home .product-shots[data-layout="montage"] .product-shot-admin {
-		grid-column: 1;
-		grid-row: 2;
-		width: 100%;
-		margin: 0;
 	}
 }

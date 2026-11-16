@@ -1,39 +1,45 @@
 # UI compartilhada do Chama
 
-Primitivas, formulários e composições de apresentação. Não importa serviços, domínio ou fixtures. Usa tokens semânticos dos apps, com receitas junto dos componentes. Consulte a [origem e as adaptações da B-Boss](REUSE.md).
+Primitivas, formulários e composições de apresentação, sem serviços, domínio ou fixtures. Usa tokens semânticos dos apps. Consulte a [origem e as adaptações da B-Boss](REUSE.md) e o [manifesto dos arquivos portados](bboss-port.json).
 
-## Tabela e consulta
+## Tabela e filtros da B-Boss
 
-Exports em `@chama/ui/composites`:
+A loja importa diretamente os componentes originais portados em `@chama/ui/composites`:
 
-- `DataTable<T>`: colunas TanStack, dados já filtrados/paginados, IDs estáveis, ordenação controlada, caption e renderer móvel. `columnVisibility` e `onColumnVisibilityChange` são opcionais; consumidores anteriores continuam mostrando todas as colunas. Abaixo de 768 px usa o renderer móvel. Não faz transporte nem aplica filtros de negócio.
-- `DataPagination`: página, tamanho, total e callbacks; oferece 10/25/50 registros por página.
-- `TextFilter`, `SelectFilter` e `FilterToolbar`: controles preenchidos sem bordas em repouso; chips removíveis e limpeza. As opções, os valores e o estado da URL pertencem ao app.
-- `ColumnVisibility`: lista controlada de colunas, itens obrigatórios e restauração dos padrões. `modal` é opcional e mantém `true` como padrão; o catálogo da Central usa `false` para permitir consulta não modal sem ocultar o restante da documentação da árvore acessível.
-- `ExportCsv`: ação de exportação com callback e estado disabled. `serializeCsv<T>` recebe todos os registros a exportar e colunas `{ id, label, value }`; retorna CSV UTF-8 com BOM, ponto e vírgula, aspas escapadas e proteção contra fórmulas. `downloadCsv` inicia o download por uma ação do usuário. O app decide o conjunto filtrado e as colunas visíveis.
+- `ResponsiveCrudDataTable<T, V>` compõe `OptimizedTable`, `CrudMobileList` e `CrudPagination`. Recebe colunas TanStack, IDs estáveis, dados já consultados, renderer dos cartões, labels, seleção, ordenação e paginação controladas. `columnVisibility`, caption, tamanhos de página e emptyState foram acrescentados para o Chama.
+- `TableSort` mantém o ciclo de ordenação e os controles ASC/DESC da origem. `OptimizedTable` fornece caption e aria-sort. `CrudMobileList` mantém expansão individual/global e seleção opcional; a loja não habilita seleção em lote.
+- `CrudTableFilters` compõe busca, filtros, chips removíveis e limpeza. `TextFilter` oferece busca com limpeza e retorno do foco ao campo. `Funnel` mantém Popover, Command/cmdk, busca de opções, seleção simples/múltipla, contagens e limpeza da origem.
+- `ColumnVisibility` e `ExportCsv` são os controles próprios do Chama. `serializeCsv<T>` recebe todos os registros e colunas `{ id, label, value }`; retorna UTF-8 com BOM, ponto e vírgula, aspas escapadas e proteção contra fórmulas. `downloadCsv` inicia o download por ação do usuário.
 
-O histórico do solicitante demonstra a composição; não use dados de outro app nem importe sua funcionalidade para reaproveitar a UI. A API iniciada pela frente paralela do admin foi preservada; a adoção pelo admin é uma etapa separada.
+`ColumnVisibility.modal` mantém `true` como padrão; o catálogo da Central usa `false` para permitir consulta não modal sem ocultar o restante da documentação da árvore acessível.
 
-## Toasts
+Filtros de negócio, URL, conjuntos exportados e tradução pertencem ao app. O histórico demonstra os componentes. `DataTable`, `DataPagination`, `SelectFilter` e `FilterToolbar` permanecem como adaptadores de compatibilidade para outros consumidores, delegando à família original. Não são os componentes usados pelo solicitante. O admin mantém sua adoção independente.
 
-Envolva o app uma única vez em `ToastProvider` e use `useToast` em handlers de ações. O provider já monta o viewport em portal, compatível com o tema do documento.
+Os módulos portados mantêm seus arquivos e exports relacionados para permitir comparação direta com a origem. Essa organização preserva a unidade dos módulos Table/Command/Select da B-Boss; novas composições específicas seguem a organização nativa do Chama.
+
+## Toasts da B-Boss
+
+Envolva o app uma vez em `ToastProvider` e use `useToast` em handlers. O provider monta o viewport em portal com o tema do documento.
 
 ```tsx
-const { showToast } = useToast();
-showToast({
+const { showToast, removeToast } = useToast();
+const id = showToast({
   type: "success",
   title: "Retorno solicitado",
   message: "Pedido 1042.",
-  action: { label: "Ver solicitação", onClick: openRequest },
+  action: {
+    label: "Ver solicitação",
+    onClick: () => { openRequest(); removeToast(id); },
+  },
 });
 ```
 
-`success`, `error`, `warning` e `info` aceitam título e mensagem. `showToast` também aceita descrição, expansão, duração, persistência e ação opcional; retorna o ID. `removeToast(id)` e `clearToasts()` fazem fechamento explícito. A ação fecha o aviso.
+O provider, ToastViewport, ToastItem e tipos são portados da origem. Mantêm ícones por tipo, empilhamento, barra de progresso, expansão de descrição, pausa definitiva opcional e ação. `success`, `error`, `warning` e `info` aceitam título, mensagem, descrição, preview da descrição e expansão. `showToast` aceita duração/persistência e retorna o ID. A ação não fecha automaticamente; o consumidor decide, como no código original. `removeToast` e `clearToasts` fecham explicitamente.
 
-O padrão mantém cinco avisos, mais recentes no topo, por 5/7/6/5 segundos conforme o tipo. `maxToasts` e `defaultDuration` podem ser configurados no provider. Hover e foco pausam a contagem; a retomada preserva o tempo restante. Fechamento, descarte por limite e desmontagem cancelam o relógio próprio. O Radix fornece anúncio, navegação por F8, pausa por foco e comportamento de fechamento; seu relógio interno fica desativado para evitar dois timers.
+O padrão é cinco avisos por 5/7/6/5 segundos conforme o tipo. `maxToasts` e `defaultDuration` são configuráveis. Mouse e foco pausam o relógio; a retomada preserva o tempo restante. Remoção, descarte por limite e desmontagem cancelam timers. As correções de ciclo de vida, foco e movimento reduzido estão registradas no manifesto. Anúncio usa região live; não há navegação F8 nem provider Radix Toast nesta implementação.
 
-Os toasts não tomam foco ao aparecer. A ação de um toast pode abrir um modal; o app deve fornecer um destino de foco alternativo se o disparador deixar de existir. Validações e erros que exigem correção continuam próximos dos controles. A loja usa toast somente para sucesso do envio; o admin ainda não monta esse provider.
+O aviso não toma foco ao aparecer. O app deve fornecer um destino de foco ao fechar um modal aberto por um toast removido. Validação e falhas continuam junto do formulário. A loja usa toast somente para sucesso de envio.
 
 ## Verificar
 
-`npm exec nx -- run chama-ui:test` cobre compatibilidade da tabela, CSV, ações e ciclo de vida dos toasts. A suíte `npm run test:loja:e2e` exercita os componentes no produto, incluindo teclado, responsividade, URL e downloads. Execute o navegador com sandbox sob usuário sem privilégios; um launcher pode ser informado em `CHAMA_CHROME`. Com launcher de troca de usuário, informe em `CHAMA_DOWNLOADS_DIR` uma pasta de downloads gravável por esse usuário.
+`npm exec nx -- run chama-ui:test` cobre filtros, expansão móvel, compatibilidade da tabela, CSV e ciclo de vida dos toasts. `npm run test:loja:e2e` verifica uso real no produto, teclado, responsividade, URL e downloads. Use Chrome com sandbox sob usuário sem privilégios; `CHAMA_CHROME` informa o launcher e `CHAMA_DOWNLOADS_DIR` uma pasta gravável por esse usuário.

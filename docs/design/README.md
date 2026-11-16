@@ -60,6 +60,9 @@ Plano alinhado com Gabriel: atualizar a Central, manter claro e escuro, organiza
 
 A implementação reutilizável fica em `@chama/ui/brand-theme.css`, ativada por `data-chama-theme`; Brand oferece a variante opcional `approved`. Os padrões anteriores continuam ativos nos apps até uma migração própria. A regra anterior de apenas tema escuro continua válida para a landing da marca. [Contrato, manutenção e validação da Central](../entrega-chama/central-marca.md).
 
+## Solicitante · componentes originais B-Boss · 16/11/2026
+
+Correção aprovada: usar as implementações originais da família CRUD/filtros/toast, mantendo a direção escura Chama escolhida acima. O guia escuro já inspecionado contribui com superfícies, tipografia e contraste; a B-Boss em c88dee28 contribui com composição controlada, ordenação ASC/DESC, paginação numerada, filtros pesquisáveis com seleção e cartões expansíveis. Não estabelece uma nova direção de marca. O admin permanece fora da migração. [Origem e adaptações](../../packages/ui/REUSE.md).
 
 ## Central · apresentação WeFit · 16/11/2026
 
@@ -68,3 +71,12 @@ Gabriel escolheu revisar toda a Central com direção editorial da marca aprovad
 Referências reutilizadas e inspecionadas: guia escuro aprovado para papéis de cor e hierarquia; capturas da Central para navegação e leitura; capturas reais dos três apps em `docs/evidence/chama-shared-service` para a narrativa da implementação. Foto da lojista e mockup de celular vêm dos assets de IA já aprovados. Títulos expressivos, largura de leitura controlada, espaço e imagens substituem densidade na abertura; tabelas e diagramas continuam disponíveis no aprofundamento. Índice recolhível depois da abertura no celular. Laranja pontual, teal de apoio, Bricolage/Manrope e preferência de tema existentes preservados.
 
 Esta decisão vale para a Central do Chama. Não redesenha os apps, a landing ou o símbolo. Acesso externo à banca fica para etapa posterior à revisão pelo Tailscale. [Contrato da revisão](../entrega-chama/central-wefit.md).
+
+
+## Home da Central · cards 3D · 16/11/2026
+
+Gabriel pediu uma ilustração 3D por app na home, citando o estado vazio do Entregador: “tem um que eu gostei muito”. Escolheu reutilizar exatamente o capacete com café, seguir sua paleta, usar três cards equivalentes e representar Loja/Operação por fachada e monitor.
+
+A referência inspecionada foi `empty-3d.png` da frente paralela do Entregador: formas arredondadas, textura fosca, luz suave, teal/sálvia/creme/grafite e pequeno detalhe laranja. O capacete foi copiado sem alteração; as duas cenas novas foram geradas usando essa imagem como referência de materiais, luz e composição. Os PNGs transparentes são canônicos em `packages/assets/src/illustrations/apps`, com origem e hashes registrados. A geração implementa a direção escolhida; não equivale a aprovação das novas imagens por Gabriel.
+
+A home usa superfícies neutras, sem contornos decorativos, imagens completas em escala equivalente, texto HTML e acesso direto aos apps. Três colunas a partir de 1024px; abaixo, sequência vertical. O roteiro mantém as capturas reais do produto, e os acessos repetidos na home foram consolidados nos cards. A decisão vale para esta home; não redesenha os apps nem o brand kit. [Recorte e evidências](../entrega-chama/central-home-3d.md).
