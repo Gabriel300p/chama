@@ -3,22 +3,34 @@ import { describe, expect, it, vi } from "vitest";
 import { ContactStore } from "./store";
 
 describe("Sessão em memória", () => {
-	it("restaura três atendimentos concluídos sem pendências nas lojas originais", () => {
+	it("restaura histórico variado de sessenta atendimentos sem pendências", () => {
 		const store = new ContactStore([]);
 		store.reset("examples");
 		const contacts = store.list();
-		expect(contacts).toHaveLength(3);
-		expect(new Set(contacts.map((contact) => contact.id)).size).toBe(3);
-		expect(new Set(contacts.map((contact) => contact.reference)).size).toBe(3);
+		expect(contacts).toHaveLength(60);
+		expect(new Set(contacts.map((contact) => contact.id)).size).toBe(60);
+		expect(new Set(contacts.map((contact) => contact.reference)).size).toBe(60);
 		expect(new Set(contacts.map((contact) => contact.store))).toEqual(
 			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
 		);
+		expect(
+			new Set(
+				contacts.map(
+					(contact) =>
+						(Date.parse(contact.attendedAt ?? "") -
+							Date.parse(contact.createdAt)) /
+						60000,
+				),
+			).size,
+		).toBeGreaterThan(1);
+		expect(
+			Date.now() -
+				Math.min(...contacts.map((contact) => Date.parse(contact.createdAt))),
+		).toBeGreaterThan(13 * 86400000);
 		for (const pair of Participants) {
 			const rows = contacts.filter((contact) => contact.storeId === pair.id);
-			expect(rows).toHaveLength(1);
-			expect(rows.map((contact) => contact.status).sort()).toEqual([
-				"attended",
-			]);
+			expect(rows).toHaveLength(20);
+			expect(rows.every((contact) => contact.status === "attended")).toBe(true);
 			for (const contact of rows) {
 				expect(contact).toMatchObject({
 					courierId: pair.courierId,
@@ -45,7 +57,7 @@ describe("Sessão em memória", () => {
 		}
 		expect(
 			contacts.filter((contact) => contact.courierId === "rafael"),
-		).toHaveLength(3);
+		).toHaveLength(60);
 		expect(
 			contacts.filter((contact) => contact.courierId === "lucas"),
 		).toHaveLength(0);
@@ -75,7 +87,7 @@ describe("Sessão em memória", () => {
 			store.settings.setAttentionMinutes(30);
 			clock.mockReturnValue(Date.now() + 3600000);
 			store.reset("examples");
-			expect(store.list()).toHaveLength(3);
+			expect(store.list()).toHaveLength(60);
 			expect(
 				store.list().some((contact) => contact.reference === "TESTE"),
 			).toBe(false);

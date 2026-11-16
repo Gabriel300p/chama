@@ -13,7 +13,7 @@ const choices = [
 		value: "examples",
 		label: "Restaurar exemplos",
 		description:
-			"Repor três atendimentos concluídos, um por loja, sem pendências.",
+			"Repor 60 atendimentos concluídos dos últimos 14 dias, sem pendências.",
 	},
 ] as const;
 function ResetPlatformDialog({
