@@ -19,3 +19,12 @@ O capacete foi copiado sem edição, mantendo SHA-256 `25cd988fc8acc174ce25ab7d0
 Uma dependência adicionada pela frente paralela (`cmdk`) precisou de vínculo no ambiente isolado antes dos checks integrados. As tentativas anteriores a essa correção não são usadas como comprovação de aprovação. Não foi necessário alterar sua versão ou o lockfile dessa integração.
 
 Publicação no endereço privado existente da Central, com assets antigos preservados e substituição do index por último. A aparência e o funcionamento dos apps de negócio, a landing e o ZIP do brand kit ficam no recorte de suas próprias frentes.
+
+
+## Destino privado conferido
+
+[Home no Tailscale](https://pure-pandora.tail323ebb.ts.net:14443/). [Readback HTTPS](live-readback.json): entrada, scripts/estilos, três PNGs e fontes conferidos byte a byte com o build, mantendo a verificação TLS. O index foi substituído por último, e os assets antigos foram preservados para páginas já abertas.
+
+[Home publicada](live-checks.json): nove auditorias e oito combinações de tema/largura, sem erros de página ou HTTP. [Regressão da apresentação no destino](live-presentation-checks.json): três grupos e três auditorias, incluindo consulta de leitura aos três apps e preferência de tema. Não houve envio, confirmação ou reset de dados operacionais.
+
+Capturas reais: [desktop escuro](live-dark-1440.png) e [celular escuro](live-dark-390.png). A publicação permanece privada e exige Tailscale. A frente está integrada localmente em `feat/chama-v1`; não houve push remoto ou alteração das rotas do Tailscale.
