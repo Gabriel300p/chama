@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:4628",
+  "theme": "dark",
+  "part": "downloads",
+  "offset": 0,
+  "collection": "journey",
+  "checkedAt": "2026-11-16T05:29:45.098Z",
+  "checks": [
+    "/product/journey: PDF and ZIP match source SHA256",
+    "/patterns/contact-request: PDF and ZIP match source SHA256",
+    "/patterns/return-and-confirm: PDF and ZIP match source SHA256",
+    "/patterns/operational-support: PDF and ZIP match source SHA256",
+    "/patterns/admin-follow-up: PDF and ZIP match source SHA256",
+    "/patterns/store-availability: PDF and ZIP match source SHA256",
+    "/engineering/architecture: PDF and ZIP match source SHA256",
+    "/patterns/states: PDF and ZIP match source SHA256"
+  ],
+  "audits": [],
+  "errors": []
+}

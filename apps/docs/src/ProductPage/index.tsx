@@ -105,7 +105,7 @@ function ProductPage() {
 								<strong>Responsabilidades separadas</strong>
 								<p>
 									Três experiências próprias, com os mesmos significados e um
-									registro que deve ser compartilhado.
+									registro compartilhado pelo serviço demonstrativo.
 								</p>
 							</li>
 						</ol>
@@ -164,10 +164,10 @@ function ProductPage() {
 								</li>
 							</ul>
 							<p>
-								Essas perguntas orientam avaliação futura. Não houve
-								entrevistas, métricas de impacto ou validação externa
-								inventadas. Atenção após 15 minutos é hipótese de demonstração,
-								não SLA validado.
+								Essas perguntas orientam avaliação futura. Ainda não houve
+								entrevistas, medição de impacto ou avaliação com usuários reais.
+								Atenção após 15 minutos é hipótese de demonstração, não SLA
+								validado.
 							</p>
 							<SourceNote
 								id="419e735a39f681d1aa62c4aeb9bb32cb"

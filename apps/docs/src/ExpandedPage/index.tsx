@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArtifactLinks } from "../ArtifactLinks";
+import { ChapterSummaries } from "../content/chapter-summaries";
 import { ExpandedExplanations } from "../content/diagram-explanations";
 import { sheetsFor } from "../content/diagrams";
 import { ExpandedDocuments } from "../content/expanded-documents";
@@ -11,6 +12,7 @@ import { SourceNote } from "../SourceNote";
 function ExpandedPage() {
 	const path = useLocation({ select: (location) => location.pathname });
 	const document = ExpandedDocuments[path];
+	const summary = ChapterSummaries[path];
 	if (!document) return null;
 	return (
 		<DocPage
@@ -20,6 +22,24 @@ function ExpandedPage() {
 			title={document.title}
 			description={document.description}
 			sections={[
+				...(summary
+					? [
+							{
+								id: "essencial",
+								title: "O essencial",
+								content: (
+									<div className="chapter-summary">
+										<p>{summary.message}</p>
+										<ul>
+											{summary.points.map((point) => (
+												<li key={point}>{point}</li>
+											))}
+										</ul>
+									</div>
+								),
+							},
+						]
+					: []),
 				{
 					id: "diagramas",
 					title: "Diagramas completos",
@@ -36,7 +56,16 @@ function ExpandedPage() {
 				{
 					id: "comportamento",
 					title: "Contexto e orientações",
-					content: <DocumentContent markdown={document.body} />,
+					content: (
+						<>
+							<p className="docs-note">
+								{document.id === "Arquitetura"
+									? "Leitura da arquitetura atual. Os diagramas preservam a proposta de origem, identificada nas fontes."
+									: "Especificação de experiência dos marcos de produto. Consulte Entrega atual para distinguir o comportamento previsto do já implementado."}
+							</p>
+							<DocumentContent markdown={document.body} />
+						</>
+					),
 				},
 				{
 					id: "relacoes",

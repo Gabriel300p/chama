@@ -1,0 +1,190 @@
+{
+  "origin": "http://127.0.0.1:4628",
+  "part": "layout",
+  "checks": [
+    "light 1440 /",
+    "light 1440 /product/overview",
+    "light 1440 /product/journey",
+    "light 1440 /product/traceability",
+    "light 1440 /product/decisions",
+    "light 1440 /product/delivery",
+    "light 1440 /rules",
+    "light 1440 /engineering/process",
+    "light 1440 /engineering/architecture",
+    "light 390 /",
+    "light 390 /product/overview",
+    "light 390 /product/journey",
+    "light 390 /product/traceability",
+    "light 390 /product/decisions",
+    "light 390 /product/delivery",
+    "light 390 /rules",
+    "light 390 /engineering/process",
+    "light 390 /engineering/architecture",
+    "dark 1440 /",
+    "dark 1440 /product/overview",
+    "dark 1440 /product/journey",
+    "dark 1440 /product/traceability",
+    "dark 1440 /product/decisions",
+    "dark 1440 /product/delivery",
+    "dark 1440 /rules",
+    "dark 1440 /engineering/process",
+    "dark 1440 /engineering/architecture",
+    "dark 390 /",
+    "dark 390 /product/overview",
+    "dark 390 /product/journey",
+    "dark 390 /product/traceability",
+    "dark 390 /product/decisions",
+    "dark 390 /product/delivery",
+    "dark 390 /rules",
+    "dark 390 /engineering/process",
+    "dark 390 /engineering/architecture"
+  ],
+  "audits": [
+    {
+      "name": "/-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/product/traceability-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/rules-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/engineering/process-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/engineering/architecture-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/-390-light",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-390-light",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-390-light",
+      "violations": []
+    },
+    {
+      "name": "/product/traceability-390-light",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-390-light",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-390-light",
+      "violations": []
+    },
+    {
+      "name": "/rules-390-light",
+      "violations": []
+    },
+    {
+      "name": "/engineering/process-390-light",
+      "violations": []
+    },
+    {
+      "name": "/engineering/architecture-390-light",
+      "violations": []
+    },
+    {
+      "name": "/-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/traceability-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/rules-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/engineering/process-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/engineering/architecture-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/overview-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/journey-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/traceability-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/rules-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/engineering/process-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/engineering/architecture-390-dark",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

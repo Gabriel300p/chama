@@ -72,9 +72,10 @@ const chapters: Record<string, DocPageProps> = {
 							temas reutilizáveis.
 						</p>
 						<p>
-							A Central já adota essa base. Loja, Entregador e Admin preservam
-							suas revisões próprias; a adoção do tema nesses apps será uma
-							migração separada.
+							A Central usa os temas claro e escuro. A Loja já possui uma
+							revisão escura com a marca aprovada. Entregador e Admin ainda
+							mantêm a identidade anterior; sua atualização será uma etapa
+							própria.
 						</p>
 					</>
 				),
@@ -90,7 +91,7 @@ const chapters: Record<string, DocPageProps> = {
 							anteriores. A referência atual é o kit 2.1.1, com símbolo
 							refinado. Nenhum estudo anterior substitui a assinatura aprovada.
 						</p>
-						<a href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/tree/feat/chama-v1/brand/ritmo-de-bairro">
+						<a href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/tree/feat/chama-v1/docs/brand/ritmo-de-bairro">
 							Estudo B e arquivos de origem ↗
 						</a>
 					</details>

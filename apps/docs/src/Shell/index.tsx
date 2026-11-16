@@ -9,6 +9,7 @@ function Shell() {
 	const path = useRouterState({ select: (state) => state.location.pathname });
 	const [expanded, setExpanded] = useState(false);
 	const main = useRef<HTMLElement>(null);
+	const menu = useRef<HTMLButtonElement>(null);
 	const previous = useRef(path);
 	const current = Navigation.find((item) => item.path === path);
 	const position = ReadingOrder.findIndex((item) => item.path === path);
@@ -34,6 +35,7 @@ function Shell() {
 				<ThemeSwitch />
 				<Button
 					type="button"
+					ref={menu}
 					className="docs-menu"
 					variant="outline"
 					aria-expanded={expanded}
@@ -49,6 +51,12 @@ function Shell() {
 					className="docs-nav"
 					aria-label="Documentação"
 					data-open={expanded}
+					onKeyDown={(event) => {
+						if (event.key === "Escape" && expanded) {
+							setExpanded(false);
+							menu.current?.focus();
+						}
+					}}
 				>
 					<Link
 						className="docs-nav-home"
@@ -58,6 +66,15 @@ function Shell() {
 					>
 						Visão geral do Chama
 					</Link>
+					<Link
+						className="docs-nav-present"
+						to="/apresentacao"
+						onClick={() => setExpanded(false)}
+					>
+						<span>Apresentar o case</span>
+						<span aria-hidden="true">↗</span>
+					</Link>
+					<p className="docs-nav-caption">Explorar documentação</p>
 					{Groups.map((group) => (
 						<NavGroup
 							key={`${group}-${current?.group}`}

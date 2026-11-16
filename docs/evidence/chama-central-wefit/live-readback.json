@@ -1,0 +1,70 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "observedAt": "2026-11-16T05:31:12.126841+00:00",
+  "tlsVerification": true,
+  "resolverAddress": "100.64.50.73",
+  "sourceRevision": "149eb4dacf4c0bb963dd349c8d28e378cce8e7ad",
+  "oldHtmlSha256": "a89cad526fc2a8e6bab5ea416d29222b4837f135dd25a085a250449a257f153a",
+  "rollbackIndex": "/root/.cache/chama-central-wefit/index-before-20261116T053110Z.html",
+  "copiedFiles": 209,
+  "retainedOlderAssets": true,
+  "indexReplacedLast": true,
+  "files": [
+    {
+      "path": "/index.html",
+      "bytes": 969,
+      "sha256": "dbcc912454b02f04285ecf564cbc96293aa1e28a740e5898ff668278516e62c0",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "bytes": 1129,
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/index-BelpHXFo.js",
+      "bytes": 711359,
+      "sha256": "004ed4a5aa63b16e025c8a9a121fbe6ad045d34fd3dd867b05a9ed466af543dc",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/react-dom-NcVFnNBJ.js",
+      "bytes": 12201,
+      "sha256": "8d1c5c4b3f310b065d90df13406df9d73e6bcc71eaf2951997e78b1e71b8f800",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/index-CDGbowNf.css",
+      "bytes": 83620,
+      "sha256": "55b62e27f055e5569d19ff02c78d8bfdaa584a6f542a5a9f2df17cf01a57346b",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/Presentation-BidJL8WU.js",
+      "bytes": 11481,
+      "sha256": "e35ab01c1960d5266d1329438463e6557d763148457d3f06274d12f68f694aab",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/ProcessPage-CJ6PnORg.js",
+      "bytes": 3304,
+      "sha256": "001dc3399960a07ed83e9ca4a6baf0033dbe8df6cfab07e86c24049c46a3c9b0",
+      "matchesBuild": true
+    },
+    {
+      "path": "/kit/fonts/bricolage.woff2",
+      "bytes": 205156,
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb",
+      "matchesBuild": true
+    },
+    {
+      "path": "/kit/fonts/manrope.woff2",
+      "bytes": 53696,
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e",
+      "matchesBuild": true
+    }
+  ],
+  "deepRoutesMatchIndex": true,
+  "passed": true
+}

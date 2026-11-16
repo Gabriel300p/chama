@@ -10,6 +10,7 @@ import {
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ButtonPage } from "./ButtonPage";
+import { PresentationSteps } from "./content/presentation";
 import { DecisionsPage } from "./DecisionsPage";
 import { FoundationPage } from "./FoundationPage";
 import { NotFound } from "./NotFound";
@@ -20,6 +21,15 @@ import { Shell } from "./Shell";
 import "@chama/ui/styles.css";
 import "@chama/ui/brand-theme.css";
 import "./styles.css";
+import "./editorial.css";
+const Presentation = lazyRouteComponent(
+	() => import("./Presentation"),
+	"Presentation",
+);
+const ProcessPage = lazyRouteComponent(
+	() => import("./ProcessPage"),
+	"ProcessPage",
+);
 const JourneyPage = lazyRouteComponent(
 	() => import("./JourneyPage"),
 	"JourneyPage",
@@ -69,13 +79,25 @@ const IsolatedDashboard = lazyRouteComponent(
 );
 function DocsRoot() {
 	const path = useLocation({ select: (location) => location.pathname });
-	return path.startsWith("/examples/") ? <Outlet /> : <Shell />;
+	return path.startsWith("/examples/") ||
+		path === "/apresentacao" ||
+		path.startsWith("/apresentacao/") ? (
+		<Outlet />
+	) : (
+		<Shell />
+	);
 }
 const rootRoute = createRootRoute({
 	component: DocsRoot,
 	notFoundComponent: NotFound,
 });
 const Pages = [
+	{ path: "/apresentacao", component: Presentation },
+	...PresentationSteps.map(({ slug }) => ({
+		path: `/apresentacao/${slug}`,
+		component: Presentation,
+	})),
+	{ path: "/engineering/process", component: ProcessPage },
 	...[
 		"/brand/logotipo",
 		"/brand/cores",
@@ -103,6 +125,15 @@ const Pages = [
 		"/components/app-home-header",
 		"/components/dashboard-shell",
 		"/components/state-transition",
+		"/components/data-table",
+		"/components/data-pagination",
+		"/components/text-filter",
+		"/components/select-filter",
+		"/components/filter-toolbar",
+		"/components/column-visibility",
+		"/components/export-csv",
+		"/components/toast",
+		"/components/service-notice",
 	].map((path) => ({ path, component: LibraryPage })),
 	{ path: "/examples/app-home-header", component: IsolatedHeader },
 	{ path: "/examples/dashboard-shell", component: IsolatedDashboard },

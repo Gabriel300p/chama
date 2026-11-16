@@ -11,6 +11,8 @@ A loja importa diretamente os componentes originais portados em `@chama/ui/compo
 - `CrudTableFilters` compõe busca, filtros, chips removíveis e limpeza. `TextFilter` oferece busca com limpeza e retorno do foco ao campo. `Funnel` mantém Popover, Command/cmdk, busca de opções, seleção simples/múltipla, contagens e limpeza da origem.
 - `ColumnVisibility` e `ExportCsv` são os controles próprios do Chama. `serializeCsv<T>` recebe todos os registros e colunas `{ id, label, value }`; retorna UTF-8 com BOM, ponto e vírgula, aspas escapadas e proteção contra fórmulas. `downloadCsv` inicia o download por ação do usuário.
 
+`ColumnVisibility.modal` mantém `true` como padrão; o catálogo da Central usa `false` para permitir consulta não modal sem ocultar o restante da documentação da árvore acessível.
+
 Filtros de negócio, URL, conjuntos exportados e tradução pertencem ao app. O histórico demonstra os componentes. `DataTable`, `DataPagination`, `SelectFilter` e `FilterToolbar` permanecem como adaptadores de compatibilidade para outros consumidores, delegando à família original. Não são os componentes usados pelo solicitante. O admin mantém sua adoção independente.
 
 Os módulos portados mantêm seus arquivos e exports relacionados para permitir comparação direta com a origem. Essa organização preserva a unidade dos módulos Table/Command/Select da B-Boss; novas composições específicas seguem a organização nativa do Chama.
