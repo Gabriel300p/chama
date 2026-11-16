@@ -279,6 +279,18 @@ export async function checkBrandMotion(
 					await p.goto(`${origin}${route}`);
 					await p.locator("main h1").waitFor();
 					await p.evaluate(() => document.fonts.ready);
+					await p.waitForFunction(() =>
+						[...document.querySelectorAll("img")].every(
+							(image) => image.complete && image.naturalWidth > 0,
+						),
+					);
+					await p.evaluate(async () =>
+						Promise.all(
+							[...document.querySelectorAll("img")].map((image) =>
+								image.decode(),
+							),
+						),
+					);
 					await p.waitForTimeout(350);
 					assert(
 						await p.evaluate(

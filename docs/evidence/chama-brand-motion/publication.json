@@ -1,0 +1,44 @@
+{
+  "sourceRevision": "d9901258d54ac4efaf79283c16420dad87cac325",
+  "firstImplementationRevision": "5edfddc3e798d8185a4acf96ff92fcffc273364b",
+  "integratedRevision": "afd4f2e84017b8948bdf48ca40bb156868bc92a7",
+  "deploymentId": "dpl_12jTYRuJ9845zcCuy2eXoYWbtMt2",
+  "deploymentUrl": "https://chama-portfolio-o7imtowyq-gabriel300ps-projects.vercel.app",
+  "publicUrl": "https://chama-portfolio.vercel.app",
+  "galleryUrl": "https://chama-portfolio.vercel.app/brand/movimento",
+  "privateUrl": "https://pure-pandora.tail323ebb.ts.net:14443/brand/movimento",
+  "publicAnonymousReadbackFiles": 221,
+  "privateTLSReadbackFiles": 14,
+  "preservedPublishedAppFiles": 202,
+  "previousCentralRevision": "6463257b9321ba97bceaec4cde6dfd8ccb2d56ad",
+  "preservedAppsRevision": "5744ceb661b44e042576061d0158d171c3ee9cfa",
+  "localAxeAudits": 20,
+  "publicAxeAudits": 8,
+  "browserMotionReports": [
+    "public-motion-report.json",
+    "private-motion-report.json"
+  ],
+  "privateResolverAddress": "100.64.50.73",
+  "privateRollbackIndex": "/root/workspaces/welearn-chama/output/chama-brand-motion/rollback/index.html",
+  "retainedPreviousAssets": true,
+  "unrelatedPendingFilesVerifiedUnchanged": 84,
+  "concurrentUnrelatedChangesObserved": [
+    "apps/admin/src/features/dashboard/components/ActivityList.tsx",
+    "apps/admin/src/features/dashboard/pages/DashboardPage.tsx",
+    "apps/admin/src/shared/components/ActivityEventIcon.tsx",
+    "apps/admin/src/shared/components/EntityLink.tsx"
+  ],
+  "runtimeErrorLogScan": {
+    "recordsReturned": 0,
+    "start": "2026-11-16T18:09:04.885Z",
+    "end": "2026-11-16T18:39:04.885Z"
+  },
+  "newLibraries": [],
+  "newServices": [],
+  "remainingWork": [],
+  "limits": [
+    "Web-only output, without audio or video exports, as selected.",
+    "Raster layers use localized reconstruction; no real 3D models.",
+    "Validation does not establish new aesthetic approval or measured user benefit."
+  ]
+}

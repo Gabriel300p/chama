@@ -1,0 +1,252 @@
+{
+  "origin": "https://chama-portfolio.vercel.app",
+  "mode": "motion",
+  "observedAt": "2026-11-16T18:35:29.367Z",
+  "checks": [
+    {
+      "name": "playback, session, scroll, reduced motion",
+      "evidence": {
+        "before": [
+          {
+            "app": "loja",
+            "part": "base",
+            "x": 0,
+            "y": 0.354594,
+            "rotation": 0.04432429266804468
+          },
+          {
+            "app": "loja",
+            "part": "detail",
+            "x": -0.236396,
+            "y": 0.709189,
+            "rotation": -0.17729695367162523
+          },
+          {
+            "app": "entregador",
+            "part": "base",
+            "x": 0,
+            "y": 0.354594,
+            "rotation": -0.04432429266804468
+          },
+          {
+            "app": "entregador",
+            "part": "detail",
+            "x": 0.236396,
+            "y": 0.709189,
+            "rotation": 0.17729695367162523
+          },
+          {
+            "app": "admin",
+            "part": "base",
+            "x": 0,
+            "y": 0.354594,
+            "rotation": 0.04432429266804468
+          },
+          {
+            "app": "admin",
+            "part": "detail",
+            "x": -0.236396,
+            "y": 0.709189,
+            "rotation": -0.17729695367162523
+          }
+        ],
+        "down": [
+          {
+            "app": "loja",
+            "part": "base",
+            "x": 0,
+            "y": -3.96973,
+            "rotation": -0.49621654836021384
+          },
+          {
+            "app": "loja",
+            "part": "detail",
+            "x": 2.64649,
+            "y": -7.93946,
+            "rotation": 1.9848649748490734
+          },
+          {
+            "app": "entregador",
+            "part": "base",
+            "x": 0,
+            "y": -3.96973,
+            "rotation": 0.49621654836021384
+          },
+          {
+            "app": "entregador",
+            "part": "detail",
+            "x": -2.64649,
+            "y": -7.93946,
+            "rotation": -1.9848649748490734
+          },
+          {
+            "app": "admin",
+            "part": "base",
+            "x": 0,
+            "y": -3.96973,
+            "rotation": -0.49621654836021384
+          },
+          {
+            "app": "admin",
+            "part": "detail",
+            "x": 2.64649,
+            "y": -7.93946,
+            "rotation": 1.9848649748490734
+          }
+        ],
+        "back": [
+          {
+            "app": "loja",
+            "part": "base",
+            "x": 0,
+            "y": 0.354594,
+            "rotation": 0.04432429266804468
+          },
+          {
+            "app": "loja",
+            "part": "detail",
+            "x": -0.236396,
+            "y": 0.709189,
+            "rotation": -0.17729695367162523
+          },
+          {
+            "app": "entregador",
+            "part": "base",
+            "x": 0,
+            "y": 0.354594,
+            "rotation": -0.04432429266804468
+          },
+          {
+            "app": "entregador",
+            "part": "detail",
+            "x": 0.236396,
+            "y": 0.709189,
+            "rotation": 0.17729695367162523
+          },
+          {
+            "app": "admin",
+            "part": "base",
+            "x": 0,
+            "y": 0.354594,
+            "rotation": 0.04432429266804468
+          },
+          {
+            "app": "admin",
+            "part": "detail",
+            "x": -0.236396,
+            "y": 0.709189,
+            "rotation": -0.17729695367162523
+          }
+        ],
+        "mobileBefore": [
+          {
+            "app": "loja",
+            "part": "base",
+            "x": 0,
+            "y": 1.4034,
+            "rotation": 0.3508495489914719
+          },
+          {
+            "app": "loja",
+            "part": "detail",
+            "x": -0.935598,
+            "y": 2.80679,
+            "rotation": -0.701696039420304
+          },
+          {
+            "app": "entregador",
+            "part": "base",
+            "x": 0,
+            "y": 4,
+            "rotation": -0.9999993263990709
+          },
+          {
+            "app": "entregador",
+            "part": "detail",
+            "x": 2.66667,
+            "y": 8,
+            "rotation": 1.999999842926156
+          },
+          {
+            "app": "admin",
+            "part": "base",
+            "x": 0,
+            "y": 4,
+            "rotation": 0.9999993263990709
+          },
+          {
+            "app": "admin",
+            "part": "detail",
+            "x": -2.66667,
+            "y": 8,
+            "rotation": -1.999999842926156
+          }
+        ],
+        "mobileAfter": [
+          {
+            "app": "loja",
+            "part": "base",
+            "x": 0,
+            "y": -4,
+            "rotation": -0.9999993263990709
+          },
+          {
+            "app": "loja",
+            "part": "detail",
+            "x": 2.66667,
+            "y": -8,
+            "rotation": 1.999999842926156
+          },
+          {
+            "app": "entregador",
+            "part": "base",
+            "x": 0,
+            "y": 0.669536,
+            "rotation": -0.1673840836208619
+          },
+          {
+            "app": "entregador",
+            "part": "detail",
+            "x": 0.446357,
+            "y": 1.33907,
+            "rotation": 0.334767943258912
+          },
+          {
+            "app": "admin",
+            "part": "base",
+            "x": 0,
+            "y": 4,
+            "rotation": 0.9999993263990709
+          },
+          {
+            "app": "admin",
+            "part": "detail",
+            "x": -2.66667,
+            "y": 8,
+            "rotation": -1.999999842926156
+          }
+        ],
+        "manual": 0.1709
+      }
+    },
+    {
+      "name": "asset failure fallback",
+      "evidence": "three originals rendered"
+    },
+    {
+      "name": "storage denial",
+      "evidence": "Central renders"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "/tmp/chama-brand-motion-evidence/public/motion-home-scroll.png",
+    "/tmp/chama-brand-motion-evidence/public/motion-intro-start.png",
+    "/tmp/chama-brand-motion-evidence/public/motion-intro-middle.png",
+    "/tmp/chama-brand-motion-evidence/public/motion-intro-rest.png",
+    "/tmp/chama-brand-motion-evidence/public/motion-outro-middle.png",
+    "/tmp/chama-brand-motion-evidence/public/motion-outro-rest.png",
+    "/tmp/chama-brand-motion-evidence/public/motion-social-portrait.png"
+  ],
+  "passed": true
+}

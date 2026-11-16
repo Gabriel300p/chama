@@ -19,8 +19,18 @@ Referências visuais inspecionadas: home escura da entrega `chama-central-motion
 - Capturas `motion-*`: início, meio e repouso; capturas `light-*`/`dark-*`: composições desktop e celular. Inspeção visual concluída; não equivale a pesquisa de usabilidade nem a nova aprovação estética.
 - Lint, typecheck, build da Central e fronteiras passaram. O aviso de bundle principal acima de 500 KB já existia e permanece.
 
-A integração e a verificação dos destinos são registradas em `publication.json` ao concluir a publicação. Somente a Central é atualizada; os artefatos publicados dos demais apps e a configuração de API permanecem preservados.
+A integração e a verificação dos destinos estão registradas em [publication.json](publication.json). Somente a Central é atualizada; os artefatos publicados dos demais apps e a configuração de API permanecem preservados.
 
 ## Concorrência durante a publicação
 
 A Central recebeu o backlog de produto em `6463257` durante a preparação. A entrega incorporou esse capítulo e preservou os links públicos independentes e o contexto atual da demonstração, usando os objetos Git disponíveis. O pacote final parte do artefato dessa revisão e mantém os 202 arquivos dos outros apps idênticos. O primeiro candidato não foi promovido; foi substituído pelo pacote reconciliado. A leitura autenticada usa arquivo de saída do curl, pois a saída textual do CLI pode acrescentar uma quebra de linha aos bytes recebidos.
+
+## Publicado e verificado
+
+[Galeria pública](https://chama-portfolio.vercel.app/brand/movimento) e [home](https://chama-portfolio.vercel.app/). Produção `dpl_12jTYRuJ9845zcCuy2eXoYWbtMt2`, fonte `d990125`, integrada em `afd4f2e`. O candidato inicial não foi promovido. A versão final mantém o backlog publicado durante esta tarefa e os destinos independentes dos apps.
+
+`staged-readback.json`: 19 arquivos do candidato autenticado; `public-readback.json`: 221 arquivos idênticos ao artefato por HTTPS anônimo, incluindo os 202 arquivos retidos dos outros apps; `private-readback.json`: 14 arquivos, com TLS verificado e resolução para o IP Tailscale já usado pela entrega anterior. HTML privado foi substituído por último, com rollback do índice e retenção dos assets anteriores. Nenhum processo de API nem handler do Tailscale foi alterado.
+
+`public-motion-report.json` e `private-motion-report.json` repetem os testes de comportamento nos destinos finais. `public-visual-report.json` acrescenta oito auditorias desktop/celular nos dois temas, sem violações. Capturas publicadas estão em `public/`; capturas de fases privadas em `private/`. A primeira captura longa do celular antecipou a pintura de uma imagem fora da tela; a revisão aguardou a decodificação e conferiu o card de Operação em viewport antes de guardar a captura final. O roteiro de QA passou a aguardar a decodificação das imagens.
+
+Consulta dos logs de runtime do deployment entre 18:09 e 18:39 UTC retornou zero registros de erro; isso não é garantia sobre toda execução futura. Não houve contratação nem nova dependência: permanecem o uso das cotas de geração integradas e da infraestrutura existente. Nenhuma pesquisa de usabilidade ou benefício medido foi realizada.
