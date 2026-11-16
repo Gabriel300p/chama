@@ -12,6 +12,11 @@ const Navigation = [
 	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
 	{
 		group: "Engenharia",
+		label: "Construção com IA",
+		path: "/engineering/process",
+	},
+	{
+		group: "Engenharia",
 		label: "Arquitetura e responsabilidades",
 		path: "/engineering/architecture",
 	},

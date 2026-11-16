@@ -38,9 +38,16 @@ function RulesPage() {
 					id: "source",
 					title: "Documento integral",
 					content: (
-						<pre className="docs-rules" data-testid="canonical-rules">
-							{rules}
-						</pre>
+						<section
+							className="docs-rules-scroll"
+							aria-label="Regras canônicas completas"
+							// biome-ignore lint/a11y/noNoninteractiveTabindex: A scrollable source document needs keyboard access.
+							tabIndex={0}
+						>
+							<pre className="docs-rules" data-testid="canonical-rules">
+								{rules}
+							</pre>
+						</section>
 					),
 				},
 			]}

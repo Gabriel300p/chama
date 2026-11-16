@@ -82,3 +82,6 @@ A landing de marca permanece em [apps/marca](apps/marca/README.md), com sua comp
 ## Marca e design system na Central
 
 A Central reúne a identidade aprovada, fundamentos, style guide claro/escuro e os 15 componentes da biblioteca, com tema opcional pronto para adoção futura. [Contrato e validação](docs/entrega-chama/central-marca.md). Os apps de produto preservam suas revisões atuais.
+
+
+A Central também oferece uma [trilha de apresentação para a WeFit](https://pure-pandora.tail323ebb.ts.net:14443/apresentacao), com seis etapas, telas reais e aprofundamento no processo com IA. [Recorte e validação](docs/entrega-chama/central-wefit.md). O endereço exige Tailscale; publicação externa permanece para outra etapa.

@@ -55,3 +55,12 @@ Proteção externa: ¼ da altura visível da chama. Mínimos de largura: símbol
 Plano alinhado com Gabriel: atualizar a Central, manter claro e escuro, organizar a marca em capítulos, evoluir a estrutura existente e cobrir os 12 componentes atuais. O tema escuro segue o kit aprovado. O claro é neutro, com #F7F7F7/#FFFFFF/#EFEFEF, texto #171717/#525252, ação laranja #EA580C com rótulo escuro e teal de apoio. Bricolage Grotesque 550 nos títulos; Manrope na leitura. Links e cores semânticas têm papéis e contrastes próprios. Referências inspecionadas: composição documentada da Central e `docs/brand/case/previews/dark-guide.png`. A preferência é específica desta Central.
 
 A implementação reutilizável fica em `@chama/ui/brand-theme.css`, ativada por `data-chama-theme`; Brand oferece a variante opcional `approved`. Os padrões anteriores continuam ativos nos apps até uma migração própria. A regra anterior de apenas tema escuro continua válida para a landing da marca. [Contrato, manutenção e validação da Central](../entrega-chama/central-marca.md).
+
+
+## Central · apresentação WeFit · 16/11/2026
+
+Gabriel escolheu revisar toda a Central com direção editorial da marca aprovada, mantendo claro e escuro. Home apresenta interfaces reais; uma trilha própria organiza problema, decisões, solução, identidade, construção com IA e evidências. A duração de 12 minutos é sugestão dentro dos 10–15 minutos escolhidos. A consulta detalhada continua por capítulos e as URLs anteriores são preservadas.
+
+Referências reutilizadas e inspecionadas: guia escuro aprovado para papéis de cor e hierarquia; capturas da Central para navegação e leitura; capturas reais dos três apps em `docs/evidence/chama-shared-service` para a narrativa da implementação. Foto da lojista e mockup de celular vêm dos assets de IA já aprovados. Títulos expressivos, largura de leitura controlada, espaço e imagens substituem densidade na abertura; tabelas e diagramas continuam disponíveis no aprofundamento. Índice recolhível depois da abertura no celular. Laranja pontual, teal de apoio, Bricolage/Manrope e preferência de tema existentes preservados.
+
+Esta decisão vale para a Central do Chama. Não redesenha os apps, a landing ou o símbolo. Acesso externo à banca fica para etapa posterior à revisão pelo Tailscale. [Contrato da revisão](../entrega-chama/central-wefit.md).

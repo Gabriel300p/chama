@@ -1,0 +1,51 @@
+{
+  "baseRevision": "7e81dd2",
+  "scope": "Chama / Central / apresentação WeFit",
+  "references": [
+    {
+      "path": "docs/brand/case/previews/dark-guide.png",
+      "sha256": "c1c9aedc3781eebb5703284b2ac8ba41a94f0ab53a25e47bb9786ac256d51303",
+      "inspected": true,
+      "contribution": "Hierarquia, grafite, ação laranja e papéis da marca."
+    },
+    {
+      "path": "docs/evidence/chama-central-brand/live-marca-desktop.png",
+      "sha256": "2483dd17c2b234a48c8d95e4675e0acc93dbcf3fcafb77cf2d548258cf157e08",
+      "inspected": true,
+      "contribution": "Estrutura de consulta, navegação por capítulos e separação do aprofundamento."
+    },
+    {
+      "path": "docs/evidence/chama-shared-service/loja.png",
+      "sha256": "f3620f2dd009a8e066fb6d437853b07fe60a78b5d960b925779cfd753cf62aed",
+      "inspected": true,
+      "contribution": "Tela real da Loja, usada na abertura e no fluxo de demonstração."
+    },
+    {
+      "path": "docs/evidence/chama-shared-service/entregador.png",
+      "sha256": "16237ea808e800a3bbe136792f7cd6bc8f1d982b2e805ed4941f1eb744924826",
+      "inspected": true,
+      "contribution": "Leitura móvel e confirmação explícita na implementação atual."
+    },
+    {
+      "path": "docs/evidence/chama-shared-service/admin.png",
+      "sha256": "40e6db73be773e6e6a3bffc51b64a7460df95a90032cb1daa374037e8db4394c",
+      "inspected": true,
+      "contribution": "Acompanhamento e indicadores reais da demonstração."
+    }
+  ],
+  "feedback": {
+    "wording": "1 e 2. Pensando na apresentação da WeFit",
+    "scope": "Central do Chama; revisão e composição para apresentar e compartilhar o case",
+    "choices": [
+      "Trilha de apresentação",
+      "10 a 15 minutos",
+      "Equilíbrio de produto e uso de IA",
+      "Editorial da marca",
+      "Capturas e acesso aos apps",
+      "Validar no Tailscale",
+      "Toda a Central"
+    ]
+  },
+  "newExternalReferenceCapture": false,
+  "newPaidGeneration": false
+}

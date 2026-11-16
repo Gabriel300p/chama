@@ -1,204 +1,138 @@
 import { Link } from "@tanstack/react-router";
-import { DocPage } from "../DocPage";
+import { DemoLinks } from "../DemoLinks";
+import { ProductShots } from "../ProductShots";
+import "./styles.css";
 
 function Overview() {
 	return (
-		<DocPage
-			category="Chama / Product Case"
-			title="Um pedido de retorno. Contexto para a conversa."
-			description="Da ocorrência na loja à conversa com o entregador: um serviço para solicitar contato e acompanhar o atendimento."
-			sections={[
-				{
-					id: "contexto",
-					title: "Quando o contato fica disperso",
-					content: (
-						<>
-							<p>
-								No cenário do desafio, lojas parceiras da WeFind recorrem ao
-								telefone pessoal dos entregadores. A troca perde histórico
-								centralizado e expõe dados pessoais. Quem precisa retornar nem
-								sempre encontra o contexto reunido.
-							</p>
-							<p>
-								O Chama propõe uma solicitação com referência do pedido,
-								mensagem e telefone da loja. O Entregador encontra o contexto
-								para responder; a operação acompanha os registros e seus
-								estados.
-							</p>
-							<p className="docs-note">
-								Produto fictício para o teste de Engenheiro(a) de Produto da
-								WeFit — Digital Service Design. Decisões e jornadas são
-								hipóteses documentadas; não há resultado de pesquisa com
-								usuários ou impacto medido.
-							</p>
-						</>
-					),
-				},
-				{
-					id: "proposta",
-					title: "Um ciclo com responsabilidades claras",
-					content: (
-						<>
-							<section className="case-cycle" aria-label="Ciclo principal">
-								<span>
-									<b>01</b> Loja solicita
-								</span>
-								<span>
-									<b>02</b> Entregador retorna
-								</span>
-								<span>
-									<b>03</b> Confirma conversa
-								</span>
-								<span>
-									<b>04</b> Operação acompanha
-								</span>
-							</section>
-							<p>
-								O acompanhamento da operação começa com o registro e acontece em
-								paralelo. O Admin não confirma atendimento em nome do
-								Entregador.
-							</p>
-							<p>
-								<Link to="/product/journey">
-									Explorar a jornada e as responsabilidades →
-								</Link>
-							</p>
-						</>
-					),
-				},
-				{
-					id: "decisoes",
-					title: "O que torna a solução coerente",
-					content: (
-						<div className="case-decisions">
-							<div>
-								<h3>Referência livre</h3>
-								<p>
-									O código identifica o contexto. Não consultamos a existência
-									de um pedido externo.
-								</p>
-							</div>
-							<div>
-								<h3>Solicitação direta</h3>
-								<p>
-									O destino é predefinido; a loja não passa por uma lista de
-									entregadores.
-								</p>
-							</div>
-							<div>
-								<h3>Confirmação humana</h3>
-								<p>
-									Abrir o discador não significa atendimento. A conversa é
-									declarada pelo Entregador.
-								</p>
-							</div>
+		<div className="case-home">
+			<header className="case-hero">
+				<div className="case-hero-top">
+					<div>
+						<p className="docs-eyebrow">
+							Chama / Engenharia de Produto / Case WeFit
+						</p>
+						<h1>Um pedido de retorno. Uma conversa com contexto.</h1>
+					</div>
+					<div className="case-hero-intro">
+						<p>
+							Da ocorrência na loja ao retorno do entregador: três experiências
+							conectadas para solicitar, responder e acompanhar.
+						</p>
+						<div className="editorial-actions">
+							<Link className="editorial-button" to="/apresentacao">
+								Apresentar o case <span aria-hidden="true">↗</span>
+							</Link>
+							<Link className="editorial-text-link" to="/product/overview">
+								Explorar documentação →
+							</Link>
 						</div>
-					),
-				},
-				{
-					id: "percorrer",
-					title: "Conheça o raciocínio e explore a solução",
-					content: (
-						<ol className="docs-reading-path">
-							<li>
-								<span>01</span>
-								<div>
-									<Link to="/product/overview">
-										Entenda o problema e o escopo →
-									</Link>
-									<p>Públicos, tarefas e escolhas que orientam a proposta.</p>
-								</div>
-							</li>
-							<li>
-								<span>02</span>
-								<div>
-									<Link to="/product/journey">
-										Percorra a jornada do contato →
-									</Link>
-									<p>
-										Jornadas, blueprint e diagramas completos de fluxos, estados
-										e arquitetura.
-									</p>
-								</div>
-							</li>
-							<li>
-								<span>03</span>
-								<div>
-									<Link to="/patterns/contact-request">
-										Aprofunde nos padrões de interação →
-									</Link>
-									<p>
-										Do envio à confirmação, apoio, disponibilidade e consulta,
-										com decisões e retornos visíveis.
-									</p>
-								</div>
-							</li>
-							<li>
-								<span>04</span>
-								<div>
-									<Link to="/engineering/architecture">
-										Conecte experiência e engenharia →
-									</Link>
-									<p>Responsabilidades, estados e sequência da confirmação.</p>
-								</div>
-							</li>
-							<li>
-								<span>05</span>
-								<div>
-									<Link to="/product/traceability">
-										Confira critérios e relações →
-									</Link>
-									<p>
-										Regras, artefatos e verificações previstas para o produto.
-									</p>
-								</div>
-							</li>
-							<li>
-								<span>06</span>
-								<div>
-									<Link to="/product/delivery">
-										Veja o que está construído →
-									</Link>
-									<p>Evidências e limites da implementação atual.</p>
-								</div>
-							</li>
-						</ol>
-					),
-				},
-				{
-					id: "construcao",
-					title: "Da proposta ao código",
-					content: (
-						<>
-							<p>
-								Componentes reais e tokens compartilhados sustentam o catálogo.
-								A página de <Link to="/components/button">Button</Link>{" "}
-								demonstra a implementação usada pelos apps;{" "}
-								<Link to="/foundations">Fundamentos</Link> mostra valores
-								computados do tema ativo. A marca aprovada e os temas
-								reutilizáveis estão organizados em capítulos de consulta.
-							</p>
-							<div className="docs-callout">
-								<strong>Entrega atual, com limites explícitos</strong>
-								<p>
-									Os três apps Nx usam uma API compartilhada em memória e SSE
-									para atualização automática. Cenários explícitos continuam
-									locais e isolados. Sem banco, autenticação de produção ou
-									notificações externas.
-								</p>
-							</div>
-							<p>
-								O conteúdo do Notion foi adaptado para esta central, mantida com
-								o código. Fontes e revisões ficam junto de cada assunto.{" "}
-								<Link to="/product/decisions">Decisões</Link> e{" "}
-								<Link to="/rules">regras canônicas</Link> permitem consultar o
-								fundamento da solução.
-							</p>
-						</>
-					),
-				},
-			]}
-		/>
+					</div>
+				</div>
+				<ProductShots />
+				<div className="case-meta">
+					<span>Produto fictício para o desafio da WeFit · Gabriel</span>
+					<span>Capturas reais dos apps · revisão de 16/11/2026</span>
+				</div>
+			</header>
+			<section className="case-home-section" aria-labelledby="case-cycle-title">
+				<p className="docs-eyebrow">01 / O serviço</p>
+				<h2 id="case-cycle-title">
+					Quem precisa de retorno encontra um caminho.
+				</h2>
+				<p>
+					A loja reúne referência, mensagem e telefone. O entregador recebe o
+					contexto e confirma quando a conversa acontece. A operação acompanha o
+					mesmo registro, desde o início.
+				</p>
+				<div className="case-cycle">
+					<span>
+						<b>01</b> Loja solicita
+					</span>
+					<span>
+						<b>02</b> Entregador retorna
+					</span>
+					<span>
+						<b>03</b> Confirma conversa
+					</span>
+					<span>
+						<b>04</b> Operação acompanha
+					</span>
+				</div>
+				<Link className="editorial-text-link" to="/product/journey">
+					Percorrer a jornada e as responsabilidades →
+				</Link>
+			</section>
+			<section
+				className="case-home-section"
+				aria-labelledby="case-explore-title"
+			>
+				<p className="docs-eyebrow">02 / Os caminhos de leitura</p>
+				<h2 id="case-explore-title">
+					A visão geral primeiro. O detalhe, quando precisar.
+				</h2>
+				<div className="case-explore">
+					<Link to="/product/decisions">
+						<small>Produto</small>
+						<strong>Escolhas com consequência</strong>
+						<p>Problema, escopo, decisões e os estados do contato.</p>
+						<span>Entender o raciocínio →</span>
+					</Link>
+					<Link to="/brand">
+						<small>Design</small>
+						<strong>Identidade que vira sistema</strong>
+						<p>Marca aprovada, fundamentos e 15 componentes reais.</p>
+						<span>Explorar marca e interface →</span>
+					</Link>
+					<Link to="/engineering/process">
+						<small>Engenharia e IA</small>
+						<strong>Da exploração à evidência</strong>
+						<p>Colaboração, arquitetura e verificações da implementação.</p>
+						<span>Conhecer a construção →</span>
+					</Link>
+				</div>
+			</section>
+			<section className="case-home-section" aria-labelledby="case-demo-title">
+				<p className="docs-eyebrow">03 / A demonstração</p>
+				<h2 id="case-demo-title">Explore cada perspectiva.</h2>
+				<p>
+					Os três apps usam o mesmo serviço demonstrativo em memória. Os links
+					abrem em novas abas e exigem acesso ao Tailscale.
+				</p>
+				<DemoLinks />
+			</section>
+			<section
+				className="case-home-section"
+				aria-labelledby="case-evidence-title"
+			>
+				<p className="docs-eyebrow">04 / A entrega</p>
+				<h2 id="case-evidence-title">O que sabemos. O que falta aprender.</h2>
+				<div className="case-scope">
+					<div>
+						<h3>Implementação verificada</h3>
+						<p>
+							Criação, confirmação e acompanhamento foram verificados entre os
+							três apps por HTTPS. A Central reúne fluxos, regras, componentes e
+							evidências versionadas.
+						</p>
+						<Link className="editorial-text-link" to="/product/delivery">
+							Conferir entrega e limites →
+						</Link>
+					</div>
+					<div>
+						<h3>Avaliação ainda necessária</h3>
+						<p>
+							O cenário e os dados são fictícios. Não há pesquisa com usuários
+							ou impacto medido. Compreensão, uso em contexto e evolução
+							operacional são próximos passos.
+						</p>
+						<Link className="editorial-text-link" to="/product/traceability">
+							Consultar critérios de avaliação →
+						</Link>
+					</div>
+				</div>
+			</section>
+		</div>
 	);
 }
 export { Overview };
