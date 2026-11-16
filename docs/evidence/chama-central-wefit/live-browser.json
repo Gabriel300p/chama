@@ -1,0 +1,149 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "observedAt": "2026-11-16T05:31:25.676Z",
+  "tlsVerification": true,
+  "checks": [
+    {
+      "route": "/",
+      "title": "Um pedido de retorno. Uma conversa com contexto.",
+      "width": 1440,
+      "overflow": false,
+      "theme": "light",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "home-desktop.png"
+    },
+    {
+      "route": "/apresentacao/problema",
+      "title": "O bairro chama. Quem responde?",
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "apresentacao-problema.png"
+    },
+    {
+      "route": "/apresentacao/decisoes",
+      "title": "Menos procura. Mais contexto.",
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "apresentacao-decisoes.png"
+    },
+    {
+      "route": "/apresentacao/solucao",
+      "title": "Um contato. Três perspectivas.",
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "apresentacao-solucao.png"
+    },
+    {
+      "route": "/apresentacao/marca",
+      "title": "Uma identidade para aproximar.",
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "apresentacao-marca.png"
+    },
+    {
+      "route": "/apresentacao/construcao",
+      "title": "IA propõe. O critério decide.",
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "apresentacao-construcao.png"
+    },
+    {
+      "route": "/apresentacao/evidencias",
+      "title": "Demonstrar. Aprender. Evoluir.",
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "apresentacao-evidencias.png"
+    },
+    {
+      "route": "/",
+      "title": "Um pedido de retorno. Uma conversa com contexto.",
+      "width": 390,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "home-mobile.png"
+    },
+    {
+      "route": "/foundations",
+      "title": "A marca vira interface.",
+      "width": 390,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "fundamentos-mobile.png"
+    },
+    {
+      "route": "/components/data-table",
+      "title": "DataTable",
+      "width": 390,
+      "overflow": false,
+      "theme": "dark",
+      "fonts": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "screenshot": "tabela-mobile.png"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
