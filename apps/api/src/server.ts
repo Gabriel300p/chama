@@ -68,6 +68,7 @@ interface ServerOptions {
 	heartbeatMs?: number;
 	publicMode?: boolean;
 	maxContacts?: number;
+	maxStreams?: number;
 	push?: PushDelivery;
 	now?: () => number;
 	pushIntervalMs?: number;
@@ -78,6 +79,7 @@ function createContactServer({
 	heartbeatMs = 15000,
 	publicMode = false,
 	maxContacts = 500,
+	maxStreams = publicMode ? 200 : Number.POSITIVE_INFINITY,
 	push,
 	now = Date.now,
 	pushIntervalMs = 5000,
@@ -220,6 +222,15 @@ function createContactServer({
 				return;
 			}
 			if (req.method === "GET" && url.pathname === "/api/events") {
+				if (streams.size >= maxStreams) {
+					res.setHeader("Retry-After", "5");
+					json(res, 503, {
+						message:
+							"Limite de conexões atingido. Tente novamente em instantes.",
+						code: "unavailable",
+					});
+					return;
+				}
 				res.writeHead(200, {
 					"Content-Type": "text/event-stream",
 					"Cache-Control": "no-cache, no-transform",

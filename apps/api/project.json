@@ -38,7 +38,7 @@
     "build": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsc -p apps/api/tsconfig.json"
+        "command": "node tools/api/build.mjs"
       }
     }
   }
