@@ -34,5 +34,13 @@
   "pre_integration_axe_audits": 298,
   "compatibility": "Fresh builds of the current baseline and candidate: all 3 app opening screenshots byte-identical. Legacy/default, compact and unlinked Brand contracts covered by 3 tests.",
   "scope_note": "The concurrent architecture introduced Select, Textarea and Field; all 15 components are documented. Apps and canonical assets have no changes relative to the integrated baseline.",
-  "app_smoke_limit": "A broader app smoke encountered Admin expected 6 default rows but got 5. Fresh baseline and candidate both show 5; no app data or logic changed."
+  "app_smoke_limit": "A broader app smoke encountered Admin expected 6 default rows but got 5. Fresh baseline and candidate both show 5; no app data or logic changed.",
+  "publication": {
+    "url": "https://pure-pandora.tail323ebb.ts.net:14443/",
+    "tls_verified": true,
+    "live_browser": "live-browser.json",
+    "matching_build_files": "live-files.json",
+    "existing_service": "chama-docs-preview.service",
+    "previous_assets_preserved": true
+  }
 }
