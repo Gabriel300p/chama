@@ -20,3 +20,7 @@ A implementação foi conciliada com a reorganização do monorepo em `e27ca62`:
 `apps-smoke.json` registra o roteiro geral adicional. Layout e acessibilidade dos três apps, fluxos de Loja/Entregador e o painel do Admin passaram. Uma asserção de quantidade no Admin esperava seis linhas e encontrou cinco. O mesmo resultado de cinco linhas foi reproduzido na base anterior à mudança, como registra `compatibility.json`; não foi corrigida uma regra de dados ou um teste de operação fora deste escopo. Não se declara a suíte geral dos apps integralmente aprovada.
 
 As capturas de marca e fundamentos foram inspecionadas. Cenas e mockups usam os arquivos de IA já aprovados; não houve nova geração de imagens. O kit 2.1.1 e a landing foram preservados. Contrato e reprodução: [Central · marca e design system](../../entrega-chama/central-marca.md).
+
+## Destino publicado
+
+`live-browser.json` confirma a Central pelo endereço HTTPS Tailscale existente, com TLS validado: oito rotas, fontes reais, troca de tema e recarga, Modal/Escape/retorno de foco, Field/validação e rolagem por teclado da tabela de tokens no celular. `live-files.json` compara os bytes de oito arquivos publicados com o build validado, incluindo os entrypoints e o ZIP canônico. Os novos assets foram copiados antes de substituir o HTML de entrada; os assets anteriores foram preservados para sessões já abertas. O serviço e a configuração Tailscale existentes foram mantidos.
