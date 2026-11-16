@@ -1,0 +1,82 @@
+{
+  "observedAt": "2026-11-16T13:26:14.484Z",
+  "origin": "http://localhost:51926",
+  "build": {
+    "revision": "41c0abebcf055ff13529cc676571f5e78b0bdca4",
+    "sourceDirty": true,
+    "builtAt": "2026-11-16T13:25:50.105Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ]
+  },
+  "results": [
+    {
+      "name": "Três navegadores independentes usam a mesma operação",
+      "passed": true
+    },
+    {
+      "name": "Manifesto, ícones e instruções de instalação do PWA",
+      "passed": true,
+      "manifest": {
+        "id": "./",
+        "name": "Chama · Entregador",
+        "short_name": "Entregador",
+        "description": "Receba solicitações de retorno e confirme a conversa com a loja. Demonstração online compartilhada.",
+        "lang": "pt-BR",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#FFFFFF",
+        "theme_color": "#F7F8FA",
+        "prefer_related_applications": false,
+        "icons": [
+          {
+            "src": "icons/chama-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "icons/chama-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          }
+        ]
+      },
+      "installationEvents": "Simulated; not evidence of installation on a physical Android or iPhone"
+    },
+    {
+      "name": "Loja cria, celular recebe e confirmação atualiza o Admin",
+      "passed": true,
+      "createMs": 162,
+      "confirmMs": 686
+    },
+    {
+      "name": "Pausa e retomada no Admin afetam a Loja em outro navegador",
+      "passed": true
+    },
+    {
+      "name": "Reenvio após perder resposta não duplica um pedido",
+      "passed": true
+    },
+    {
+      "name": "Desconexão e retorno ao primeiro plano recuperam o estado",
+      "passed": true
+    },
+    {
+      "name": "Reinício manual é global e preserva rascunho",
+      "passed": true
+    },
+    {
+      "name": "SSE funciona por três minutos no endereço publicado",
+      "skipped": "Enable CHAMA_SSE_SOAK=true for the deployed check"
+    }
+  ],
+  "errors": [],
+  "insecure": []
+}

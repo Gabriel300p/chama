@@ -12,7 +12,7 @@ const app = createContactServer({
 });
 app.server.listen(port, "127.0.0.1", () =>
 	console.log(
-		`Chama API: http://127.0.0.1:${port} (${publicMode ? "sessões isoladas" : "uma sessão"} em memória)`,
+		`Chama API: http://127.0.0.1:${port} (${publicMode ? "demonstração pública compartilhada" : "preview privado compartilhado"} em memória)`,
 	),
 );
 for (const signal of ["SIGINT", "SIGTERM"] as const)

@@ -26,7 +26,7 @@ function SharedDemoReset() {
 			</h2>
 			<p className="mt-2 text-sm text-muted-foreground">
 				{import.meta.env.VITE_PUBLIC_DEMO === "true"
-					? "Afeta somente as abas da sua demonstração."
+					? "Afeta todas as pessoas e dispositivos desta demonstração pública."
 					: "Afeta os três apps conectados ao preview privado."}{" "}
 				Os registros atuais serão substituídos.
 			</p>
@@ -56,7 +56,7 @@ function SharedDemoReset() {
 				title={
 					mode === "empty" ? "Limpar demonstração?" : "Restaurar exemplos?"
 				}
-				description="Os registros atuais serão substituídos para todos os apps conectados. Esta ação não pode ser desfeita."
+				description="Os contatos e as configurações serão reiniciados para todas as pessoas e dispositivos conectados. Esta ação não pode ser desfeita."
 			>
 				{mutation.isError && (
 					<p role="alert" className="text-sm text-destructive">

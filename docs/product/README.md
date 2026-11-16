@@ -16,7 +16,7 @@ Loja com formulário curto, resumo editável de telefone/nome, só pendências n
 Solicitante (16/11/2026): app atual da loja com top bar, tema escuro, brand kit 2.1, laranja predominante, teal de apoio e glow localizado. Formulário maior à esquerda; todas as pendências à direita, recentes primeiro; com zero pendências, passo a passo recuperado da primeira versão. Histórico e interações existentes preservados. Entregador e admin mantêm a direção clara anterior em Manrope, grafite e coral. Implementação autorizada pelo usuário após plano aprovado.
 
 ## Limites e evidência
-Acesso normal integrado por HTTP/SSE em memória, com sessões por visitante no portfólio público. Configurações do Admin controlam pausa por loja e destaque por tempo de espera; cenários explícitos permanecem locais. Sem autenticação de produção, notificações externas ou pesquisa com usuários. Marca final aplicada à Loja e ao Admin; Entregador preserva a direção anterior. [Publicação e limites](../architecture/public-portfolio.md).
+Acesso normal integrado por HTTP/SSE em memória, com uma única operação fictícia entre navegadores e dispositivos no portfólio público. O Entregador oferece instalação como PWA online; reiniciar no Admin afeta todos. Configurações do Admin controlam pausa por loja e destaque por tempo de espera; cenários explícitos permanecem locais. Sem autenticação de produção, notificações externas ou pesquisa com usuários. Marca final aplicada à Loja e ao Admin; Entregador preserva a direção anterior. [Publicação e limites](../architecture/public-portfolio.md).
 
 ## Integração compartilhada — 16/11/2026
 

@@ -1,6 +1,6 @@
 # Portfólio público do Chama
 
-A Central e os três apps são um build estático Vite na Vercel. `/api/*` é encaminhado por HTTPS ao processo em memória na VPS existente. O contrato das operações continua em [shared-service.md](shared-service.md); esta publicação muda o isolamento e o acesso.
+A Central e os três apps são um build estático Vite na Vercel. `/api/*` é encaminhado por HTTPS ao processo em memória na VPS existente. O contrato das operações continua em [shared-service.md](shared-service.md); esta publicação compartilha a operação entre dispositivos.
 
 ## Rotas e fronteira da demonstração
 
@@ -10,21 +10,25 @@ A Central e os três apps são um build estático Vite na Vercel. `/api/*` é en
 - A API pública ocupa somente `127.0.0.1:4331`, publicada pelo Tailscale Funnel em `https://pure-pandora.tail323ebb.ts.net:10000`. O processo privado em `4330` e os handlers HTTPS privados permanecem independentes.
 - O projeto Vercel é `chama-portfolio`, no escopo `gabriel300ps-projects`, plano Hobby. Domínio atribuído pela plataforma: `https://chama-portfolio.vercel.app`.
 
-O modo público não pede login. Perfis são perspectivas da mesma demonstração, sem autorização operacional. Navegadores diferentes têm dados separados; três abas no mesmo navegador usam a mesma sessão. Uma janela anônima permite experimentar outro visitante.
+O modo público não pede login ou pareamento. Todas as pessoas e dispositivos usam uma única operação fictícia. Perfis são perspectivas da mesma demonstração, sem autorização operacional. Não usar dados reais. Cenários explicitamente selecionados continuam locais e isolados. A regra vigente é a seção 16 de [rules.md](../product/rules.md); registros de salas por visitante são históricos.
 
-## Sessões e atualizações
+## Estado e atualizações
 
-`POST /api/demo/session` inicializa ou recupera uma sala. O cookie `chama-demo` é `Secure`, `HttpOnly`, `SameSite=Lax`, com `Path=/api`. A inicialização entre abas é coordenada por Web Locks. O cookie nunca vai para localStorage ou para URLs.
+Um único ContactStore e conjunto de streams SSE pertencem ao processo público. Cookies antigos não particionam dados. `POST /api/demo/session` permanece compatível como bootstrap dos mesmos metadados, sem criar cookie. Criações, confirmações, configurações e reset notificam todos os dispositivos; cada app filtra seus participantes fictícios fixos.
 
-Cada sala tem seu próprio ContactStore, configurações operacionais e conjunto de streams SSE. Criações, confirmações e reinício só notificam essa sala. O cliente consulta o estado completo ao receber uma mudança e ao reconectar; não depende de replay de todos os eventos. Respostas de API usam `no-store`, e o rewrite da Vercel tem caching desabilitado.
+Os clientes consultam o estado completo ao receber mudanças, recuperar conexão ou voltar ao primeiro plano. SSE encerrado é reaberto com espera progressiva; uma conexão ainda em reconexão usa o comportamento nativo do EventSource. Respostas usam `no-store`, e o rewrite da Vercel tem caching desabilitado. Não há fila ou reenvio automático de mutações. Falhas preservam formulário e os últimos dados, com aviso.
 
-O servidor admite até 100 salas e 500 contatos por sala. Salas expiram após duas horas sem requisições; heartbeat SSE não prolonga esse prazo. Ao atingir capacidade, retorna 429 com mensagem explícita. Idempotência da mesma operação permanece válida mesmo no limite de contatos.
-
-Expiração retorna 410 e encerra o SSE com evento `expired`. A interface preserva o formulário e oferece “Iniciar nova demonstração”. Retomar é explícito, sincronizado com as outras abas, e não reenvia uma mutação antiga. Reiniciar o processo descarta as salas; os visitantes precisam iniciar outra demonstração. Não existe persistência após reinício.
+São permitidos 500 contatos na operação pública. Ao atingir o limite, uma nova operação recebe 429; retry da mesma operação aceita continua idempotente. Não há prazo de expiração por visitante. Limpar/restaurar é manual no Admin com confirmação explícita de que afeta todas as pessoas e dispositivos. O reset troca o identificador da operação e rejeita escritas antigas. Reiniciar o serviço também restaura exemplos. A memória não persiste após reinício.
 
 ## Configurações compartilhadas
 
-`GET /api/settings` lê disponibilidade e tempo de atenção. `POST /api/settings/availability` recebe `sessionId`, `storeId` e `paused`; pausar exige `reason` com 1–500 caracteres. `POST /api/settings/attention` recebe `sessionId` e `minutes` inteiro positivo. Escritas com revisão de sessão antiga são rejeitadas. Mudanças publicam SSE somente na sala do visitante. Pausa é revalidada ao criar no servidor, preservando a recuperação idempotente de uma operação já aceita. Limpar/restaurar também restaura essas configurações.
+`GET /api/settings` lê disponibilidade e tempo de atenção. `POST /api/settings/availability` recebe `sessionId`, `storeId` e `paused`; pausar exige `reason` com 1–500 caracteres. `POST /api/settings/attention` recebe `sessionId` e `minutes` inteiro positivo. Escritas com identificador antigo são rejeitadas. Pausa é revalidada ao criar no servidor; retry de operação já aceita continua válido durante a pausa. Outra loja permanece independente. Reset restaura contatos e configurações para todos.
+
+## Entregador instalável
+
+`/entregador/manifest.webmanifest` declara identidade, `start_url` e `scope` relativos ao caminho do app, display standalone e ícones PNG 192/512. O HTML fornece apple-touch-icon de 180. O botão “Instalar app” usa o prompt nativo quando disponível e oferece instruções de Android/Chrome e iPhone/Safari. Em modo instalado, o botão desaparece. A instalação depende do suporte e das regras do navegador.
+
+O app exige conexão e continua acessível pelo navegador. Não há service worker, cache offline ou push. Validar manifesto, ícones e interface em Chromium não comprova instalação física em Android ou iPhone.
 
 ## Construção e execução local
 
@@ -42,7 +46,7 @@ O build público gera `output/portfolio` e grava `release.json` com revisão Git
 
 ## Operação na VPS
 
-A unit versionada [chama-portfolio-api.service](../../ops/portfolio/chama-portfolio-api.service) mantém o processo público separado dos previews privados. O checkout `/root/workspaces/chama-portfolio` é um consumidor vivo dessa unit e deve ser preservado. `/etc/chama-portfolio-api.env` define `CHAMA_ALLOWED_ORIGINS` com a origem permanente e o endereço de validação efetivo; não usa wildcard. Alterar o arquivo exige reiniciar apenas essa unit.
+A unit versionada [chama-portfolio-api.service](../../ops/portfolio/chama-portfolio-api.service) mantém o processo público separado dos previews privados. O checkout `/root/workspaces/chama-shared-pwa` é um consumidor vivo dessa unit e deve ser preservado. `/etc/chama-portfolio-api.env` define `CHAMA_ALLOWED_ORIGINS` com a origem permanente e o endereço de validação efetivo; não usa wildcard. Alterar o arquivo exige reiniciar apenas essa unit.
 
 ```sh
 systemctl status chama-portfolio-api.service
@@ -75,6 +79,6 @@ Não foi contratado plano pago, banco ou novo servidor. Há uso adicional do Hob
 A evidência técnica comprova o comportamento nos cenários executados. Não comprova pesquisa com usuários, benefício operacional ou apresentação já realizada à WeFit.
 
 
-## Resultado publicado
+## Evidência histórica da publicação anterior
 
 Domínio público conferido sem autenticação: https://chama-portfolio.vercel.app. [Evidência da publicação](../evidence/chama-portfolio/publication.json), [navegador](../evidence/chama-portfolio/public-browser-report.json) e [readback HTTP](../evidence/chama-portfolio/public-readback.json). A unit instalada coincide com a fonte versionada e permanece ativa/habilitada.

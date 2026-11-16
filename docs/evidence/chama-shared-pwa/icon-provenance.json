@@ -1,0 +1,10 @@
+{
+  "source": "packages/assets/src/icons/apple-touch-icon.png",
+  "sourceSha256": "5a1d79a272e7be1048532bc51764ecb998fe224013181e1b9eb7429ad9db49cc",
+  "method": "Deterministic PNG resizing of the approved device icon; no redesign.",
+  "sizes": [
+    180,
+    192,
+    512
+  ]
+}

@@ -2,6 +2,7 @@ import { useContactRuntime, useContacts } from "@chama/data";
 import { Participants } from "@chama/domain";
 import { Brand, Feedback } from "@chama/ui";
 import { ServiceNotice } from "@chama/ui/composites";
+import { InstallApp } from "./InstallApp";
 import { Workspace } from "./Workspace";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
 			</a>
 			<header className="courier-header">
 				<Brand href={import.meta.env.BASE_URL} />
+				<InstallApp />
 				<span>{pair.courier.split(" ")[0]}</span>
 			</header>
 			<ServiceNotice

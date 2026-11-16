@@ -20,7 +20,7 @@ function SettingsPage() {
 				<InfoIcon className="mt-0.5 size-5 shrink-0 text-[var(--chama-ui-info)]" />
 				<p className="text-muted-foreground">
 					{service.subscribe
-						? "A pausa bloqueia novos envios da loja na sua demonstração. Disponibilidade e tempo de atenção permanecem enquanto a sessão estiver ativa; preferências da tabela ficam salvas neste navegador."
+						? "A pausa bloqueia novos envios da loja para todas as pessoas nesta demonstração. Disponibilidade e tempo de atenção permanecem até reiniciar a demonstração ou o serviço; preferências da tabela ficam salvas neste navegador."
 						: "A disponibilidade é simulada neste Admin e ainda não altera o app da loja. Pausas e tempo de atenção reiniciam ao recarregar; preferências da tabela ficam salvas neste navegador."}
 				</p>
 			</div>

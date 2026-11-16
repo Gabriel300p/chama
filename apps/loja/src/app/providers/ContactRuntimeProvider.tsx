@@ -16,10 +16,7 @@ function ContactRuntimeProvider({ children }: { children: ReactNode }) {
 		const selected = new URLSearchParams(location.search).get("scenario");
 		return {
 			scenario: scenarios.find((value) => value === selected),
-			service: new HttpContactService(
-				"/api",
-				import.meta.env.VITE_PUBLIC_DEMO === "true",
-			),
+			service: new HttpContactService("/api"),
 		};
 	});
 	return runtime.scenario ? (

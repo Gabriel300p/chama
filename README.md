@@ -88,4 +88,4 @@ A Central também oferece uma [trilha de apresentação para a WeFit](https://pu
 
 ## Portfólio público
 
-Central e apresentação em `https://chama-portfolio.vercel.app`, com os apps em `/loja/`, `/entregador/` e `/admin/`. Cada visitante tem sua própria demonstração; as abas desse visitante compartilham os registros. A API continua em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites](docs/architecture/public-portfolio.md).
+Central e apresentação em `https://chama-portfolio.vercel.app`, com os apps em `/loja/`, `/entregador/` e `/admin/`. Todas as pessoas e dispositivos compartilham uma única operação fictícia. O Entregador pode ser instalado como PWA no Android e no iPhone e precisa de conexão. Reiniciar pelo Admin afeta todos, com confirmação explícita. A API continua em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites](docs/architecture/public-portfolio.md).

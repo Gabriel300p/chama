@@ -204,3 +204,12 @@ A interface da frente própria do Admin foi integrada a partir de cópia somente
 Neste recorte, L02 passa a ser disponibilidade por loja com motivo obrigatório para pausa e um tempo de atenção inteiro positivo para a operação. Isso substitui os campos de nome/telefone configuráveis da primeira v1: participantes continuam fictícios e fixos. Pausar bloqueia novos registros no servidor; retomar permite enviar o formulário preservado. Outra loja continua disponível, contatos anteriores podem ser confirmados e retries de uma operação já aceita devolvem o mesmo registro mesmo durante a pausa. O tempo de atenção apenas destaca pendências; não é SLA nem confirmação automática.
 
 Configurações acompanham a sala do visitante e são atualizadas por SSE. Recarregar preserva os valores enquanto a sala existir; limpar/restaurar a demonstração os reinicia. Preferências de colunas/densidade/página pertencem ao navegador e não alteram dados operacionais. Sem apoio integrado ou edição/cancelamento de contatos pelo Admin.
+
+
+## 16. Operação pública única e Entregador instalável — 16/11/2026
+
+Escolha explícita de Gabriel: Loja e Admin no computador e Entregador no celular compartilham a mesma operação fictícia, sem login, código ou pareamento. Isso substitui o isolamento por visitante e a expiração após duas horas das seções 14–15. Todos os navegadores veem contatos e configurações comuns, respeitando os participantes fixos. O limite é de 500 contatos na operação pública; retry idempotente permanece válido no limite.
+
+Limpar ou restaurar é manual no Admin, com aviso e confirmação de que afeta todas as pessoas e dispositivos. Reiniciar o processo também restaura exemplos e configurações. A memória não persiste após reinício; não há banco ou serviço pago novo. O identificador da operação muda no reset e rejeita escritas antigas. `POST /api/demo/session` permanece compatível como leitura dos metadados comuns, sem cookie de isolamento.
+
+O Entregador é um PWA instalável no Android e iPhone, permanece acessível pelo navegador e exige conexão. Manifesto, ícones e instruções seguem a identidade existente. Sem service worker, cache offline, push ou fila de mutações. Ao voltar ao primeiro plano ou recuperar conexão, os apps consultam dados atuais e recuperam o SSE; reenvio após falha continua explícito. A publicação pública e os previews privados mantêm processos separados.

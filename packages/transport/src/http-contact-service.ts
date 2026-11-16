@@ -24,7 +24,20 @@ class HttpContactService implements ContactService, AdminOperationService {
 	private epoch = 0;
 	private stream: EventSource | undefined;
 	private streamConnected = false;
-	private online = () => this.emit({ type: "changed" });
+	private online = () => {
+		this.emit({ type: "changed" });
+		if (!this.expired && this.listeners.size) {
+			if (this.stream?.readyState === 2) {
+				this.stream.close();
+				this.stream = undefined;
+				this.streamConnected = false;
+			}
+			this.startStream();
+		}
+	};
+	private visible = () => {
+		if (document.visibilityState === "visible") this.online();
+	};
 	private offline = () =>
 		this.emit({ type: "connection", status: "reconnecting" });
 	private listeners = new Set<(event: ContactServiceEvent) => void>();
@@ -257,6 +270,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 		this.stream = stream;
 		stream.addEventListener("expired", () => this.markExpired());
 		stream.addEventListener("changed", (event: MessageEvent<string>) => {
+			if (this.stream !== stream) return;
 			let payload: unknown;
 			try {
 				payload = JSON.parse(event.data);
@@ -276,28 +290,34 @@ class HttpContactService implements ContactService, AdminOperationService {
 			this.emit({ type: "connection", status: "connected" });
 		});
 		stream.onerror = () => {
-			if (!this.expired) {
+			if (!this.expired && this.stream === stream) {
 				this.streamConnected = false;
 				this.emit({ type: "connection", status: "reconnecting" });
 				// HTTP distinguishes an expired session if SSE was interrupted before its expiry event.
 				this.emit({ type: "changed" });
+				if (stream.readyState === 2) {
+					stream.close();
+					this.stream = undefined;
+					this.retryStream();
+				}
 			}
 		};
+	}
+	private retryStream() {
+		if (this.listeners.size && !this.expired && !this.retryTimer) {
+			this.retryTimer = setTimeout(() => {
+				this.retryTimer = undefined;
+				this.startStream();
+			}, this.retryDelay);
+			this.retryDelay = Math.min(this.retryDelay * 2, 15000);
+		}
 	}
 	private startStream() {
 		if (!this.visitorSession) {
 			this.openStream();
 			return;
 		}
-		void this.ensureVisitor().catch(() => {
-			if (this.listeners.size && !this.expired && !this.retryTimer) {
-				this.retryTimer = setTimeout(() => {
-					this.retryTimer = undefined;
-					this.startStream();
-				}, this.retryDelay);
-				this.retryDelay = Math.min(this.retryDelay * 2, 15000);
-			}
-		});
+		void this.ensureVisitor().catch(() => this.retryStream());
 	}
 	subscribe(listener: (event: ContactServiceEvent) => void) {
 		const first = !this.listeners.size;
@@ -310,6 +330,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 			if (typeof window !== "undefined") {
 				window.addEventListener("online", this.online);
 				window.addEventListener("offline", this.offline);
+				document.addEventListener("visibilitychange", this.visible);
 			}
 			if (this.visitorSession && typeof BroadcastChannel !== "undefined") {
 				this.channel = new BroadcastChannel("chama-demo-session");
@@ -326,6 +347,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 				if (typeof window !== "undefined") {
 					window.removeEventListener("online", this.online);
 					window.removeEventListener("offline", this.offline);
+					document.removeEventListener("visibilitychange", this.visible);
 				}
 				this.stream?.close();
 				this.stream = undefined;

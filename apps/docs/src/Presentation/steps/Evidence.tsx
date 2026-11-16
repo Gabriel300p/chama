@@ -70,8 +70,9 @@ function Evidence() {
 				</li>
 			</ol>
 			<p>
-				As abas deste navegador compartilham a demonstração. Uma janela anônima
-				permite explorar outra sessão. Os registros são fictícios.
+				Loja e Admin no computador compartilham os contatos com o Entregador no
+				celular, que pode ser instalado e precisa de conexão. Todas as pessoas
+				veem a mesma demonstração. Os registros são fictícios.
 			</p>
 			<DemoLinks />
 			<Link className="editorial-text-link" to="/product/delivery">

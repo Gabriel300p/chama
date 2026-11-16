@@ -3,6 +3,8 @@ import { createServer, request } from "node:http";
 import { extname, resolve, sep } from "node:path";
 
 const root = resolve("output/portfolio");
+const apiPort = Number(process.env.CHAMA_PORTFOLIO_API_PORT ?? 4331);
+const previewPort = Number(process.env.CHAMA_PORTFOLIO_PREVIEW_PORT ?? 51925);
 const types = {
 	".html": "text/html; charset=utf-8",
 	".js": "text/javascript",
@@ -13,6 +15,7 @@ const types = {
 	".webp": "image/webp",
 	".woff2": "font/woff2",
 	".json": "application/json",
+	".webmanifest": "application/manifest+json",
 	".pdf": "application/pdf",
 	".zip": "application/zip",
 };
@@ -22,10 +25,10 @@ const server = createServer(async (req, res) => {
 		const proxy = request(
 			{
 				hostname: "127.0.0.1",
-				port: 4331,
+				port: apiPort,
 				path: req.url,
 				method: req.method,
-				headers: { ...req.headers, host: "127.0.0.1:4331" },
+				headers: { ...req.headers, host: `127.0.0.1:${apiPort}` },
 			},
 			(response) => {
 				res.writeHead(response.statusCode ?? 502, response.headers);
@@ -75,6 +78,6 @@ const server = createServer(async (req, res) => {
 		} else res.destroy();
 	}
 });
-server.listen(51925, "127.0.0.1", () =>
-	console.log("Portfolio preview: http://localhost:51925"),
+server.listen(previewPort, "127.0.0.1", () =>
+	console.log(`Portfolio preview: http://localhost:${previewPort}`),
 );

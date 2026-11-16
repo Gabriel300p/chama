@@ -77,16 +77,18 @@ function DeliveryPage() {
 							</div>
 							<p>
 								Recarregar o navegador preserva os registros no servidor. No
-								portfólio, cada visitante tem uma sala isolada, compartilhada
-								entre suas abas. Reiniciar o serviço encerra as salas e requer
-								retomada explícita. Cenários explícitos de demonstração
-								continuam locais e isolados.
+								portfólio, todas as pessoas e dispositivos compartilham a mesma
+								operação fictícia. O Entregador pode ser instalado no celular e
+								precisa de conexão. Reiniciar no Admin ou no serviço afeta
+								todos. Cenários explícitos de demonstração continuam locais e
+								isolados.
 							</p>
 							<p>
 								A integração tem evidência nos previews privados e no portfólio
-								por HTTPS, com dois visitantes e seis abas. A existência de
-								código compartilhado, sozinha, não seria evidência dessa
-								integração.
+								por HTTPS. Os registros anteriores com dois visitantes e seis
+								abas documentam a versão histórica com salas separadas. A
+								existência de código compartilhado, sozinha, não seria evidência
+								dessa integração.
 							</p>
 						</>
 					),

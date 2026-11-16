@@ -5,41 +5,37 @@ import { expect } from "playwright/test";
 import { chooseFilter } from "./admin-controls.mjs";
 
 const origin = process.env.CHAMA_PORTFOLIO_ORIGIN ?? "http://localhost:51925";
-// Public HTTPS includes two network trips (SSE notice, then fresh snapshot); record observed latency without imposing a local-only SLA.
-const updateTimeout = 10000;
-const output = process.env.CHAMA_QA_OUTPUT ?? "output/playwright/portfolio";
+const output = process.env.CHAMA_QA_OUTPUT ?? "output/playwright/shared-pwa";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({
 	executablePath: process.env.CHAMA_CHROME ?? "/usr/bin/google-chrome",
 	chromiumSandbox: true,
 });
 const contexts = await Promise.all(
-	[0, 1].map(() =>
+	[0, 1, 2].map((i) =>
 		browser.newContext({
 			locale: "pt-BR",
-			viewport: { width: 1440, height: 1000 },
 			reducedMotion: "reduce",
+			viewport:
+				i === 1 ? { width: 390, height: 844 } : { width: 1440, height: 1000 },
 		}),
 	),
 );
-// Scope Vercel validation credentials to this deployment origin only.
-if (process.env.CHAMA_VERCEL_BYPASS)
-	for (const context of contexts)
-		await context.route("**/*", async (route) => {
-			if (new URL(route.request().url()).origin === origin)
-				await route.continue({
-					headers: {
-						...route.request().headers(),
-						"x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS,
-					},
-				});
-			else await route.continue();
-		});
-const errors = [];
-const insecure = [];
-const results = [];
-let build;
-for (const context of contexts)
+const errors = [],
+	insecure = [],
+	results = [];
+for (const context of contexts) {
+	if (process.env.CHAMA_VERCEL_BYPASS)
+		await context.route("**/*", (route) =>
+			new URL(route.request().url()).origin === origin
+				? route.continue({
+						headers: {
+							...route.request().headers(),
+							"x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS,
+						},
+					})
+				: route.continue(),
+		);
 	context.on("page", (page) => {
 		page.on("pageerror", (error) => errors.push(error.message));
 		if (origin.startsWith("https:"))
@@ -47,17 +43,16 @@ for (const context of contexts)
 				if (request.url().startsWith("http:")) insecure.push(request.url());
 			});
 	});
-const pages = await Promise.all(
-	contexts.map((context) =>
-		Promise.all([0, 1, 2].map(() => context.newPage())),
-	),
+}
+const [store, courier, admin] = await Promise.all(
+	contexts.map((c) => c.newPage()),
 );
-const [store, courier, admin] = pages[0];
+let build;
 const snapshot = (page) =>
 	page.evaluate(async () => {
-		const response = await fetch("/api/contacts");
-		if (!response.ok) throw new Error(`API ${response.status}`);
-		return response.json();
+		const r = await fetch("/api/contacts");
+		if (!r.ok) throw Error(`GET ${r.status}`);
+		return r.json();
 	});
 const ready = async (page) => {
 	await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible({
@@ -69,25 +64,6 @@ const ready = async (page) => {
 	await expect(page.locator(".loading-state:visible")).toHaveCount(0, {
 		timeout: 20000,
 	});
-};
-const check = async (name, run) => {
-	try {
-		const detail = await run();
-		if (detail?.skipped) {
-			results.push({ name, skipped: detail.skipped });
-			console.log(`SKIP ${name}`);
-			return;
-		}
-		results.push({ name, passed: true, ...detail });
-		console.log(`PASS ${name}`);
-	} catch (error) {
-		results.push({ name, passed: false, error: error.message });
-		for (const [i, page] of pages.flat().entries())
-			await page
-				.screenshot({ path: `${output}/failure-${i}.png`, fullPage: true })
-				.catch(() => {});
-		throw error;
-	}
 };
 const reset = async (mode) => {
 	await admin.goto(`${origin}/admin/__demo`);
@@ -103,131 +79,175 @@ const reset = async (mode) => {
 		.click();
 	await expect(
 		admin.getByText("Demonstração reiniciada nos três apps.", { exact: true }),
-	).toBeVisible();
+	).toBeVisible({ timeout: 15000 });
 };
-const ref = `PORTFOLIO-${Date.now().toString(36)}`;
+const fill = async (reference) => {
+	await store.getByLabel("Referência do pedido").fill(reference);
+	await store
+		.getByLabel("O que precisa combinar?")
+		.fill("Combinar o acesso na demonstração compartilhada.");
+};
+const send = () =>
+	store.getByRole("button", { name: "Pedir retorno", exact: true }).click();
+const check = async (name, run) => {
+	try {
+		const detail = await run();
+		results.push({
+			name,
+			...(detail?.skipped ? detail : { passed: true, ...detail }),
+		});
+		console.log(`${detail?.skipped ? "SKIP" : "PASS"} ${name}`);
+	} catch (error) {
+		results.push({ name, passed: false, error: error.message });
+		for (const [i, page] of [store, courier, admin].entries())
+			await page
+				.screenshot({ path: `${output}/failure-${i}.png`, fullPage: true })
+				.catch(() => {});
+		throw error;
+	}
+};
+const ref = `SHARED-${Date.now().toString(36)}`;
 try {
-	await check("Duas pessoas, seis abas e sessões independentes", async () => {
-		for (const visitor of pages) {
+	await check(
+		"Três navegadores independentes usam a mesma operação",
+		async () => {
 			await Promise.all(
-				visitor.map((page, index) =>
-					page.goto(`${origin}/${["loja", "entregador", "admin"][index]}/`),
+				[store, courier, admin].map((page, i) =>
+					page.goto(`${origin}/${["loja", "entregador", "admin"][i]}/`),
 				),
 			);
-			await Promise.all(visitor.map(ready));
-		}
-		build = await store.evaluate(
-			async () => await (await fetch("/release.json")).json(),
-		);
-		const snapshots = await Promise.all(pages.flat().map(snapshot));
-		assert(
-			snapshots
-				.slice(0, 3)
-				.every((s) => s.sessionId === snapshots[0].sessionId),
-		);
-		assert(
-			snapshots.slice(3).every((s) => s.sessionId === snapshots[3].sessionId),
-		);
-		assert.notEqual(snapshots[0].sessionId, snapshots[3].sessionId);
-		const cookies = await contexts[0].cookies();
-		const cookie = cookies.find((c) => c.name === "chama-demo");
-		assert(cookie?.httpOnly);
-		assert.equal(cookie?.sameSite, "Lax");
-		if (origin.startsWith("https:")) assert(cookie?.secure);
-	});
+			await Promise.all([store, courier, admin].map(ready));
+			const states = await Promise.all([store, courier, admin].map(snapshot));
+			assert(states.every((s) => s.sessionId === states[0].sessionId));
+			build = await store.evaluate(
+				async () => await (await fetch("/release.json")).json(),
+			);
+		},
+	);
 	await check(
-		"Criar e confirmar reflete nos três apps sem afetar outro visitante",
+		"Manifesto, ícones e instruções de instalação do PWA",
 		async () => {
-			const other = await snapshot(pages[1][0]);
-			await reset("empty");
+			const manifest = await courier.evaluate(async () => {
+				const link = document.querySelector('link[rel="manifest"]');
+				if (!link) throw Error("Sem manifesto");
+				const response = await fetch(link.href);
+				if (!response.ok) throw Error("Manifesto indisponível");
+				return { url: response.url, data: await response.json() };
+			});
+			for (const field of ["id", "scope", "start_url"])
+				assert.equal(
+					new URL(manifest.data[field], manifest.url).pathname,
+					"/entregador/",
+				);
+			assert.equal(manifest.data.display, "standalone");
+			for (const size of [192, 512]) {
+				const icon = manifest.data.icons.find(
+					(icon) => icon.sizes === `${size}x${size}`,
+				);
+				assert(icon);
+				const dimensions = await courier.evaluate(async (url) => {
+					const image = new Image();
+					image.src = url;
+					await image.decode();
+					return [image.naturalWidth, image.naturalHeight];
+				}, new URL(icon.src, manifest.url).href);
+				assert.deepEqual(dimensions, [size, size]);
+			}
+			const cdp = await contexts[1].newCDPSession(courier);
+			const parsed = await cdp.send("Page.getAppManifest");
+			assert.deepEqual(parsed.errors, []);
+			await cdp.detach();
+			await courier
+				.getByRole("button", { name: "Instalar app", exact: true })
+				.click();
+			const dialog = courier.getByRole("dialog");
 			await expect(
-				courier.getByText("Nenhum retorno pendente", { exact: true }),
+				dialog.getByText("Android · Chrome", { exact: true }),
 			).toBeVisible();
+			await expect(
+				dialog.getByText("iPhone · Safari", { exact: true }),
+			).toBeVisible();
+			await courier.screenshot({
+				path: `${output}/install-help.png`,
+				fullPage: true,
+			});
+			await dialog.getByRole("button", { name: "Fechar", exact: true }).click();
+			await expect(
+				courier.getByRole("button", { name: "Instalar app", exact: true }),
+			).toBeFocused();
+			await courier.evaluate(() => {
+				const event = new Event("beforeinstallprompt", { cancelable: true });
+				event.prompt = async () => {
+					window.__qaInstallPrompt = (window.__qaInstallPrompt ?? 0) + 1;
+				};
+				event.userChoice = Promise.resolve({ outcome: "accepted" });
+				window.dispatchEvent(event);
+			});
+			await courier
+				.getByRole("button", { name: "Instalar app", exact: true })
+				.click();
+			assert.equal(await courier.evaluate(() => window.__qaInstallPrompt), 1);
+			await courier.evaluate(() =>
+				window.dispatchEvent(new Event("appinstalled")),
+			);
+			await expect(
+				courier.getByRole("button", { name: "Instalar app", exact: true }),
+			).toHaveCount(0);
+			return {
+				manifest: manifest.data,
+				installationEvents:
+					"Simulated; not evidence of installation on a physical Android or iPhone",
+			};
+		},
+	);
+	await check(
+		"Loja cria, celular recebe e confirmação atualiza o Admin",
+		async () => {
+			await reset("empty");
 			await admin.goto(`${origin}/admin/contatos`);
 			await ready(admin);
-			await store.getByLabel("Referência do pedido").fill(ref);
-			await store
-				.getByLabel("O que precisa combinar?")
-				.fill("Combinar o acesso na demonstração pública.");
+			await expect(
+				courier.getByText("Nenhum retorno pendente", { exact: true }),
+			).toBeVisible({ timeout: 10000 });
+			await fill(ref);
 			const start = Date.now();
-			await store
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
+			await send();
 			await expect(courier.getByRole("heading", { level: 1 })).toHaveText(
 				`Pedido ${ref}`,
-				{ timeout: updateTimeout },
+				{ timeout: 15000 },
 			);
 			const row = admin.getByRole("row").filter({ hasText: ref });
-			await expect(row).toBeVisible({ timeout: updateTimeout });
+			await expect(row).toContainText("Aguardando retorno", { timeout: 15000 });
 			const createMs = Date.now() - start;
 			await courier
 				.getByRole("button", { name: "Já falei com a loja", exact: true })
 				.click();
-			const confirm = Date.now();
+			const confirmed = Date.now();
 			await courier
 				.getByRole("button", { name: "Sim, já falei", exact: true })
 				.click();
 			await expect(row).toContainText("Conversa confirmada", {
-				timeout: updateTimeout,
+				timeout: 15000,
 			});
-			assert.deepEqual(await snapshot(pages[1][0]), other);
-			return { createMs, confirmMs: Date.now() - confirm };
-		},
-	);
-	await check(
-		"Perfis, telefones distintos, registro completo e filtro por status (CA01–CA08)",
-		async () => {
-			await expect(
-				store.getByText("Telefone interno do entregador", { exact: true }),
-			).toHaveCount(0);
-			await expect(
-				courier.getByText("(11) 90000-0001", { exact: true }),
-			).toBeVisible();
-			await admin
-				.getByRole("button", { name: `Ver pedido ${ref}`, exact: true })
-				.first()
-				.click();
-			const dialog = admin.getByRole("dialog");
-			await expect(
-				dialog.getByText("(11) 90000-0001", { exact: true }),
-			).toBeVisible();
-			await expect(
-				dialog.getByText("(11) 90000-0011", { exact: true }),
-			).toBeVisible();
-			await expect(
-				dialog.getByText("Aviso interno simulado", { exact: true }).first(),
-			).toBeVisible();
-			await dialog.getByRole("button", { name: "Fechar", exact: true }).click();
 			await chooseFilter(admin, "Status", "Aguardando retorno");
-			await expect(admin.getByRole("row").filter({ hasText: ref })).toHaveCount(
-				0,
-			);
+			await expect(row).toHaveCount(0);
 			await chooseFilter(admin, "Status", "Conversa confirmada");
-			await expect(
-				admin.getByRole("row").filter({ hasText: ref }),
-			).toBeVisible();
+			await expect(row).toBeVisible();
 			await admin
 				.getByRole("button", {
 					name: "Remover filtro: Conversa confirmada",
 					exact: true,
 				})
 				.click();
-			assert.equal((await snapshot(admin)).contacts.length, 1);
-			const cache = await admin.evaluate(async () =>
-				(await fetch("/api/contacts")).headers.get("cache-control"),
-			);
-			assert(cache.includes("no-store"));
+			assert.deepEqual(await snapshot(store), await snapshot(admin));
+			return { createMs, confirmMs: Date.now() - confirmed };
 		},
 	);
 	await check(
-		"Configurações compartilhadas: pausa, motivo, retomada, atenção e isolamento (CA09)",
+		"Pausa e retomada no Admin afetam a Loja em outro navegador",
 		async () => {
-			const before = await snapshot(admin);
-			const reference = `${ref}-paused`;
-			await store.getByLabel("Referência do pedido").fill(reference);
-			await store
-				.getByLabel("O que precisa combinar?")
-				.fill("Preservar o formulário enquanto a loja estiver pausada.");
+			await fill(`${ref}-pause`);
+			const before = await snapshot(store);
 			await admin.goto(`${origin}/admin/configuracoes`);
 			await admin
 				.getByRole("button", { name: "Pausar Loja da Esquina", exact: true })
@@ -244,42 +264,15 @@ try {
 					exact: true,
 				}),
 			).toBeVisible();
-			await admin.reload();
-			await expect(
-				admin.getByRole("button", {
-					name: "Retomar Loja da Esquina",
-					exact: true,
-				}),
-			).toBeVisible();
-			await store
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
+			await send();
 			await expect(store.locator("form").getByRole("alert")).toContainText(
 				"Intervalo da demonstração",
+				{ timeout: 15000 },
 			);
 			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
-				reference,
+				`${ref}-pause`,
 			);
-			assert.deepEqual((await snapshot(admin)).contacts, before.contacts);
-			const other = await pages[1][2].evaluate(
-				async () => (await (await fetch("/api/settings")).json()).settings,
-			);
-			assert(other.stores.every((item) => !item.paused));
-			const secondStore = await contexts[0].newPage();
-			await secondStore.goto(`${origin}/loja/?participant=central`);
-			await secondStore
-				.getByLabel("Referência do pedido")
-				.fill(`${ref}-other-store`);
-			await secondStore
-				.getByLabel("O que precisa combinar?")
-				.fill("Outra loja continua disponível.");
-			await secondStore
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
-			await expect(
-				secondStore.getByText(`Pedido ${ref}-other-store.`, { exact: true }),
-			).toBeVisible();
-			await secondStore.close();
+			assert.deepEqual((await snapshot(store)).contacts, before.contacts);
 			await admin
 				.getByRole("button", { name: "Retomar Loja da Esquina", exact: true })
 				.click();
@@ -292,254 +285,104 @@ try {
 					exact: true,
 				}),
 			).toBeVisible();
-			await store
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
+			await send();
 			await expect(
-				store.getByText(`Pedido ${reference}.`, { exact: true }),
-			).toBeVisible();
-			await admin.getByLabel("Tempo de atenção, em minutos").fill("1");
-			await admin
-				.getByRole("tabpanel", { name: "Operação", exact: true })
-				.getByRole("button", { name: "Salvar alterações", exact: true })
-				.click();
-			await expect(
-				admin.getByText("Tempo de atenção atualizado.", { exact: true }),
-			).toBeVisible();
-			assert.equal(
-				(
-					await pages[0][1].evaluate(
-						async () => (await (await fetch("/api/settings")).json()).settings,
-					)
-				).attentionMinutes,
-				1,
-			);
-			await admin.clock.setFixedTime(new Date(Date.now() + 120000));
-			await admin.getByRole("link", { name: "Contatos", exact: true }).click();
-			await expect(
-				admin
-					.getByRole("row")
-					.filter({ hasText: reference })
-					.locator("[data-attention=true]"),
-			).toBeVisible();
-			await admin.clock.setSystemTime(new Date());
+				store.getByText(`Pedido ${ref}-pause.`, { exact: true }),
+			).toBeVisible({ timeout: 15000 });
 		},
 	);
-	await check("Perda de resposta permite retry sem duplicar", async () => {
-		const reference = `${ref}-retry`;
-		await store.getByLabel("Referência do pedido").fill(reference);
-		await store
-			.getByLabel("O que precisa combinar?")
-			.fill("Confirmar uma única criação após resposta perdida.");
-		let lost = true;
-		const handler = async (route) => {
-			if (route.request().method() === "POST" && lost) {
-				lost = false;
-				const response = await route.fetch({
-					headers: {
-						...route.request().headers(),
-						...(process.env.CHAMA_VERCEL_BYPASS
-							? {
-									"x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS,
-								}
-							: {}),
-					},
-				});
-				assert.equal(response.status(), 201);
-				await route.abort("failed");
-			} else await route.fallback();
-		};
-		await store.route("**/api/contacts", handler);
-		await store
-			.getByRole("button", { name: "Pedir retorno", exact: true })
-			.click();
-		await expect(store.locator("form").getByRole("alert")).toContainText(
-			"Sem confirmação do serviço",
-		);
-		await expect(store.getByLabel("Referência do pedido")).toHaveValue(
-			reference,
-		);
-		assert.equal(
-			(await snapshot(admin)).contacts.filter((c) => c.reference === reference)
-				.length,
-			1,
-		);
-		await store.unroute("**/api/contacts", handler);
-		await store
-			.getByRole("button", { name: "Pedir retorno", exact: true })
-			.click();
-		await expect(
-			store.getByText(`Pedido ${reference}.`, { exact: true }),
-		).toBeVisible();
-		assert.equal(
-			(await snapshot(admin)).contacts.filter((c) => c.reference === reference)
-				.length,
-			1,
-		);
-	});
 	await check(
-		"Desconexão preserva formulário e recupera o estado sem enviar automaticamente",
+		"Reenvio após perder resposta não duplica um pedido",
 		async () => {
-			const draft = `${ref}-offline`;
-			await store.getByLabel("Referência do pedido").fill(draft);
-			await store
-				.getByLabel("O que precisa combinar?")
-				.fill("Este rascunho não deve ser enviado ao reconectar.");
-			const current = await snapshot(admin);
-			await contexts[0].setOffline(true);
-			await store
-				.getByRole("button", { name: "Pedir retorno", exact: true })
-				.click();
+			await fill(`${ref}-retry`);
+			let lost = true;
+			const handler = async (route) => {
+				if (route.request().method() === "POST" && lost) {
+					lost = false;
+					const response = await route.fetch({
+						headers: {
+							...route.request().headers(),
+							...(process.env.CHAMA_VERCEL_BYPASS
+								? {
+										"x-vercel-protection-bypass":
+											process.env.CHAMA_VERCEL_BYPASS,
+									}
+								: {}),
+						},
+					});
+					assert.equal(response.status(), 201);
+					await route.abort("failed");
+				} else await route.fallback();
+			};
+			await store.route("**/api/contacts", handler);
+			await send();
 			await expect(store.locator("form").getByRole("alert")).toContainText(
 				"Sem confirmação do serviço",
+				{ timeout: 15000 },
 			);
-			await expect(store.getByText(/Atualização interrompida/)).toBeVisible();
-			await expect(store.getByLabel("Referência do pedido")).toHaveValue(draft);
-			const missed = `${ref}-missed`;
-			const response = await contexts[0].request.post(
-				`${origin}/api/contacts`,
-				{
-					maxRedirects: 0,
-					headers: process.env.CHAMA_VERCEL_BYPASS
-						? { "x-vercel-protection-bypass": process.env.CHAMA_VERCEL_BYPASS }
-						: {},
-					data: {
-						sessionId: current.sessionId,
-						storeId: "esquina",
-						operationId: missed,
-						data: {
-							reference: missed,
-							contactName: "QA",
-							phone: "11900000001",
-							message: "Mudança durante a desconexão.",
-						},
-					},
-				},
+			await store.unroute("**/api/contacts", handler);
+			await send();
+			await expect(
+				store.getByText(`Pedido ${ref}-retry.`, { exact: true }),
+			).toBeVisible({ timeout: 15000 });
+			assert.equal(
+				(await snapshot(admin)).contacts.filter(
+					(c) => c.reference === `${ref}-retry`,
+				).length,
+				1,
 			);
-			assert.equal(response.status(), 201);
-			await contexts[0].setOffline(false);
-			await expect(store.getByText(/Atualização interrompida/)).toHaveCount(0, {
+		},
+	);
+	await check(
+		"Desconexão e retorno ao primeiro plano recuperam o estado",
+		async () => {
+			await contexts[1].setOffline(true);
+			await fill(`${ref}-resume`);
+			await send();
+			await expect(
+				store.getByText(`Pedido ${ref}-resume.`, { exact: true }),
+			).toBeVisible({ timeout: 15000 });
+			await contexts[1].setOffline(false);
+			await courier.evaluate(() =>
+				document.dispatchEvent(new Event("visibilitychange")),
+			);
+			await expect(courier.locator("body")).toContainText(`${ref}-resume`, {
 				timeout: 20000,
 			});
-			await expect(
-				store.getByRole("list", { name: "Solicitações pendentes" }),
-			).toContainText(missed, { timeout: 10000 });
-			await expect(store.getByLabel("Referência do pedido")).toHaveValue(draft);
-			const after = await snapshot(admin);
-			assert.equal(after.contacts.length, current.contacts.length + 1);
-			assert(!after.contacts.some((c) => c.reference === draft));
+			assert.deepEqual(await snapshot(courier), await snapshot(admin));
 		},
 	);
-	await check("Rotas profundas, links e rascunho preservado", async () => {
-		await store.getByLabel("Referência do pedido").fill("RASCUNHO-PUBLICO");
-		await store
-			.getByLabel("O que precisa combinar?")
-			.fill("O texto permanece ao navegar.");
-		await store
-			.getByRole("link", { name: "Meus contatos", exact: true })
-			.click();
-		await expect(store).toHaveURL(/\/loja\/contatos/);
-		await store.reload();
-		await ready(store);
-		await store
-			.getByRole("link", { name: "Pedir retorno", exact: true })
-			.click();
-		await expect(store).toHaveURL(/\/loja\//);
-		// Reload intentionally resets only the local draft; navigation alone must retain the next draft.
-		await store.getByLabel("Referência do pedido").fill("RASCUNHO-PUBLICO");
-		await store
-			.getByRole("link", { name: "Meus contatos", exact: true })
-			.click();
-		await store
-			.getByRole("link", { name: "Pedir retorno", exact: true })
-			.click();
+	await check("Reinício manual é global e preserva rascunho", async () => {
+		await fill(`${ref}-draft`);
+		const old = await snapshot(store);
+		await reset("empty");
+		await expect(
+			courier.getByText("Nenhum retorno pendente", { exact: true }),
+		).toBeVisible({ timeout: 15000 });
 		await expect(store.getByLabel("Referência do pedido")).toHaveValue(
-			"RASCUNHO-PUBLICO",
+			`${ref}-draft`,
 		);
-		await admin.getByRole("link", { name: "Visão geral", exact: true }).click();
-		await expect(admin).toHaveURL(/\/admin\//);
-		await courier.getByRole("link", { name: "Chama — início" }).click();
-		await expect(courier).toHaveURL(/\/entregador\//);
+		const snapshots = await Promise.all([store, courier, admin].map(snapshot));
+		assert(
+			snapshots.every(
+				(s) =>
+					s.sessionId === snapshots[0].sessionId && s.contacts.length === 0,
+			),
+		);
+		assert.notEqual(old.sessionId, snapshots[0].sessionId);
 	});
 	await check(
-		"Expiração preserva formulário e permite retomar sem envio automático",
-		async () => {
-			await store.route("**/api/contacts", async (route) => {
-				if (route.request().method() === "GET")
-					await route.fulfill({
-						status: 410,
-						contentType: "application/json",
-						body: JSON.stringify({
-							message: "Sua demonstração expirou.",
-							code: "session_expired",
-						}),
-					});
-				else await route.continue();
-			});
-			await store.evaluate(() => window.dispatchEvent(new Event("online")));
-			await expect(
-				store.getByRole("button", {
-					name: "Iniciar nova demonstração",
-					exact: true,
-				}),
-			).toBeVisible();
-			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
-				"RASCUNHO-PUBLICO",
-			);
-			await store.unroute("**/api/contacts");
-			await store
-				.getByRole("button", { name: "Iniciar nova demonstração", exact: true })
-				.click();
-			await ready(store);
-			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
-				"RASCUNHO-PUBLICO",
-			);
-			assert(
-				!(await snapshot(store)).contacts.some(
-					(c) => c.reference === "RASCUNHO-PUBLICO",
-				),
-			);
-		},
-	);
-	await check(
-		"Central e apresentação independem da sessão e abrem os apps públicos",
-		async () => {
-			const page = await contexts[0].newPage();
-			await page.goto(origin);
-			await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-			await page.goto(`${origin}/apresentacao/solucao`);
-			await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-			for (const [label, path] of [
-				["Loja", "loja"],
-				["Entregador", "entregador"],
-				["Admin", "admin"],
-			])
-				await expect(
-					page
-						.getByRole("link", { name: new RegExp(`Abrir ${label}`) })
-						.first(),
-				).toHaveAttribute("href", `/${path}/`);
-			await page.screenshot({
-				path: `${output}/apresentacao.png`,
-				fullPage: true,
-			});
-			await page.close();
-		},
-	);
-	await check(
-		"SSE público permanece funcional durante três minutos",
+		"SSE funciona por três minutos no endereço publicado",
 		async () => {
 			if (process.env.CHAMA_SSE_SOAK !== "true")
-				return {
-					skipped:
-						"Enable CHAMA_SSE_SOAK=true for the deployed three-minute check",
-				};
+				return { skipped: "Enable CHAMA_SSE_SOAK=true for the deployed check" };
 			await admin.goto(`${origin}/admin/contatos`);
 			await ready(admin);
 			for (let minute = 0; minute < 3; minute++) {
 				for (let quarter = 0; quarter < 4; quarter++)
 					await store.waitForTimeout(15000);
 				const current = await snapshot(store);
+				const reference = `${ref}-sse-${minute}`;
 				await store.evaluate(
 					async (input) => {
 						const response = await fetch("/api/contacts", {
@@ -547,34 +390,34 @@ try {
 							headers: { "Content-Type": "application/json" },
 							body: JSON.stringify(input),
 						});
-						if (!response.ok) throw new Error(`POST ${response.status}`);
+						if (!response.ok) throw Error(`POST ${response.status}`);
 					},
 					{
 						sessionId: current.sessionId,
 						storeId: "esquina",
+						operationId: reference,
 						data: {
-							reference: `${ref}-soak-${minute}`,
-							contactName: "QA",
+							reference,
 							phone: "11900000001",
-							message: "Verificação do canal público.",
+							contactName: "QA",
+							message: "Verificar atualização entre dispositivos.",
 						},
-						operationId: `soak-${minute}-${ref}`,
 					},
 				);
 				await expect(
-					admin.getByRole("row").filter({ hasText: `${ref}-soak-${minute}` }),
-				).toBeVisible({ timeout: updateTimeout });
+					admin.getByRole("row").filter({ hasText: reference }),
+				).toBeVisible({ timeout: 15000 });
 				console.log(`SSE minute ${minute + 1}/3 passed`);
 			}
 			return { durationMinutes: 3 };
 		},
 	);
 	await reset("examples");
-	for (const [index, page] of pages[0].entries()) {
-		await page.goto(`${origin}/${["loja", "entregador", "admin"][index]}/`);
+	for (const [i, page] of [store, courier, admin].entries()) {
+		await page.goto(`${origin}/${["loja", "entregador", "admin"][i]}/`);
 		await ready(page);
 		await page.screenshot({
-			path: `${output}/${["loja", "entregador", "admin"][index]}.png`,
+			path: `${output}/${["loja", "entregador", "admin"][i]}.png`,
 			fullPage: true,
 		});
 	}

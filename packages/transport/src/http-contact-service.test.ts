@@ -8,6 +8,7 @@ class FakeSource extends EventTarget {
 	static latest: FakeSource;
 	onerror: (() => void) | null = null;
 	closed = false;
+	readyState = 1;
 	constructor() {
 		super();
 		FakeSource.latest = this;
@@ -24,6 +25,31 @@ class FakeSource extends EventTarget {
 	}
 }
 afterEach(() => vi.unstubAllGlobals());
+it("reabre SSE encerrado com espera progressiva sem depender de evento online", () => {
+	vi.useFakeTimers();
+	vi.stubGlobal("EventSource", FakeSource);
+	const service = new HttpContactService();
+	const stop = service.subscribe(() => {});
+	try {
+		const old = FakeSource.latest;
+		old.readyState = 2;
+		old.onerror?.();
+		expect(old.closed).toBe(true);
+		vi.advanceTimersByTime(999);
+		expect(FakeSource.latest).toBe(old);
+		vi.advanceTimersByTime(1);
+		expect(FakeSource.latest).not.toBe(old);
+		const current = FakeSource.latest;
+		current.readyState = 2;
+		current.onerror?.();
+		stop();
+		vi.advanceTimersByTime(15000);
+		expect(FakeSource.latest).toBe(current);
+	} finally {
+		stop();
+		vi.useRealTimers();
+	}
+});
 describe("Assinatura e falhas do transporte", () => {
 	it("compartilha uma conexão, sinaliza perda e recupera; fecha ao sair", () => {
 		vi.stubGlobal("EventSource", FakeSource);
@@ -134,4 +160,29 @@ it("detecta expiração por HTTP após perder o evento SSE e aguarda retomada ex
 	});
 	expect(starts).toBe(1);
 	stop();
+});
+
+it("retoma conexão encerrada ao voltar ao primeiro plano e remove listeners ao sair", () => {
+	const win = new EventTarget();
+	const doc = Object.assign(new EventTarget(), { visibilityState: "visible" });
+	vi.stubGlobal("window", win);
+	vi.stubGlobal("document", doc);
+	vi.stubGlobal("EventSource", FakeSource);
+	const service = new HttpContactService();
+	const events: unknown[] = [];
+	const stop = service.subscribe((event) => events.push(event));
+	const old = FakeSource.latest;
+	old.readyState = 2;
+	doc.dispatchEvent(new Event("visibilitychange"));
+	expect(old.closed).toBe(true);
+	expect(FakeSource.latest).not.toBe(old);
+	expect(events).toContainEqual({ type: "changed" });
+	const connected = FakeSource.latest;
+	doc.dispatchEvent(new Event("visibilitychange"));
+	expect(FakeSource.latest).toBe(connected);
+	stop();
+	const count = events.length;
+	doc.dispatchEvent(new Event("visibilitychange"));
+	win.dispatchEvent(new Event("online"));
+	expect(events).toHaveLength(count);
 });

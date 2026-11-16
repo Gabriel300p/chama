@@ -15,10 +15,7 @@ function AppProviders({ children }: { children: ReactNode }) {
 			scenario,
 			isolated: !!(scenario || settingsScenario),
 			local: new LocalAdminOperationService(settingsScenario),
-			http: new HttpContactService(
-				"/api",
-				import.meta.env.VITE_PUBLIC_DEMO === "true",
-			),
+			http: new HttpContactService("/api"),
 		};
 	});
 	const content = (

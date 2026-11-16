@@ -1,0 +1,15 @@
+{
+  "retiredGeneratedOutput": "/root/workspaces/chama-portfolio/output",
+  "reason": "Previous portfolio build and local browser artifacts; static preview stopped; API loads apps/api source and dependencies. Versioned evidence remains in Git and deployments remain on Vercel.",
+  "previousRelease": {
+    "revision": "09426acc1345348635eafcdfd16a4314740307c2",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T06:17:42.360Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin"
+    ]
+  }
+}
