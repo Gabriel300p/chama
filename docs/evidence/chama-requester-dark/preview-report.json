@@ -1,0 +1,79 @@
+{
+  "origin": "http://localhost:4420",
+  "errors": [],
+  "states": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "title": "Chama · Loja",
+      "background": "rgb(18, 18, 18)",
+      "font": "\"Chama Display\", \"Manrope Variable\", sans-serif",
+      "fonts": [
+        "Manrope Variable",
+        "Chama Display"
+      ],
+      "logo": 856,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "empty-desktop",
+      "width": 1440,
+      "title": "Chama · Loja",
+      "background": "rgb(18, 18, 18)",
+      "font": "\"Chama Display\", \"Manrope Variable\", sans-serif",
+      "fonts": [
+        "Manrope Variable",
+        "Chama Display"
+      ],
+      "logo": 856,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "title": "Chama · Loja",
+      "background": "rgb(18, 18, 18)",
+      "font": "\"Chama Display\", \"Manrope Variable\", sans-serif",
+      "fonts": [
+        "Manrope Variable",
+        "Chama Display"
+      ],
+      "logo": 856,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "empty-mobile",
+      "width": 390,
+      "title": "Chama · Loja",
+      "background": "rgb(18, 18, 18)",
+      "font": "\"Chama Display\", \"Manrope Variable\", sans-serif",
+      "fonts": [
+        "Manrope Variable",
+        "Chama Display"
+      ],
+      "logo": 856,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "history",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "name": "dialog",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "name": "focus",
+      "outline": {
+        "color": "rgb(234, 88, 12)",
+        "width": "2px"
+      }
+    }
+  ]
+}
