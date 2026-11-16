@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "nx run-many -t dev --projects=loja,entregador,admin --parallel=3",
-    "build": "nx run-many -t build --projects=loja,entregador,admin,docs",
+    "build": "nx run-many -t build --projects=loja,entregador,admin,docs,marca",
     "preview": "nx run-many -t preview --projects=loja,entregador,admin --parallel=3",
     "test": "nx run-many -t test",
     "format": "biome format",
@@ -34,7 +34,11 @@
     "dev:docs": "nx run docs:dev",
     "preview:docs": "nx run docs:preview",
     "test:docs:e2e": "node tools/quality/docs-browser.mjs",
-    "test:docs:portal": "node tools/quality/docs-portal.mjs"
+    "test:docs:portal": "node tools/quality/docs-portal.mjs",
+    "dev:marca": "nx run marca:dev",
+    "build:marca": "nx run marca:build",
+    "preview:marca": "nx run marca:preview",
+    "test:marca:e2e": "nx run marca:e2e"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

@@ -1,8 +1,8 @@
 {
-  "id": "appgdep_6afa73c5484881918bf20f3295bc2112",
+  "id": "appgdep_6afa7753507c81919709ad70781cd8aa",
   "project_id": "appgprj_6afa2c862d708191973bc567ae978594",
   "title": "Chama — identidade e kit da marca",
-  "version_id": "appgprj_6afa2c862d708191973bc567ae978594~appgver_e464718947048191a30a3719f585b087",
+  "version_id": "appgprj_6afa2c862d708191973bc567ae978594~appgver_868c3e2857788191bed152d996c6fd0e",
   "type": "publish",
   "status": "succeeded",
   "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
@@ -11,13 +11,15 @@
   "provider_deployment_id": "release---6afa2ce321c88191a1f901aeb41098b7",
   "failure_message": null,
   "env_set_revision": 0,
-  "updated_at": "2026-11-16T03:09:07.646102+00:00",
+  "updated_at": "2026-11-16T03:24:20.223243+00:00",
+  "implementation": "React 19 + TypeScript + Vite / apps/marca",
+  "source_commit": "757a3a52706ad9e1fb2051cb5f564666c9cea334",
   "release": "2.1.1",
-  "source_commit": "35419d976ce235fce785c632f033379cc6f97153",
   "kit_sha256": "384435b79bc3218e8ecb6d594bf0336ae16aadf9a0e999abcb3ab949d65364a8",
   "mode": "dark",
-  "photography": "Six original AI mockups retained; cyclist hero and shopkeeper in next section; counter conversation excluded",
+  "photography": "Cyclist hero, shopkeeper in next section, six restored AI mockups",
   "audience": "existing owner-private policy preserved",
-  "hero_layout": "Original dark editorial hero from revision 2.1, cyclist first and shopkeeper in next section",
-  "css_sha256": "58bbc032c6befe1fd7e3062f121d105e1e12425b227e6b1b2e74183b7a61a7fe"
+  "css_sha256": "e8de1776f4b908434847ee3c5b13ebb8bd7e050516c18395994fc096364e537b",
+  "js_sha256": "70d08e5f6be1c2cf6cbd4d4a899ec731abd001191ed4e9ec1015af7827f3b975",
+  "verification": "docs/evidence/chama-marca-react"
 }

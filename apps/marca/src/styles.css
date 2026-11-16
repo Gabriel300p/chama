@@ -1,0 +1,9 @@
+@import "../../../brand/case/styles.css";
+@import "../../../brand/final/tokens/ui-dark.css";
+@import "../../../brand/case/components/guide.css";
+@import "./components/devices.css";
+
+/* Semantic output keeps the approved block layout of the live feedback. */
+.ui-feedback {
+	display: block;
+}

@@ -47,3 +47,9 @@ Gabriel confirmou a lojista na hero e o ciclista na seção seguinte, recuperand
 ## Retorno à hero original com o ciclista
 
 Gabriel pediu: “Volte para a versão inical, com o hero com o bike”. A hero e a seção editorial seguinte retomam a composição da revisão 2.1: ciclista na abertura e lojista na seção de personalidade. Os mockups recuperados e o guia escuro permanecem vigentes. A mudança de centralização foi substituída por esse retorno.
+
+## App React no monorepo · 16/11/2026
+
+A implementação atual do case está em React/TypeScript em [`apps/marca`](../../apps/marca/README.md), com seções nativas, demonstrações em estado React e `DeviceMockup` reutilizável. Preserva a hero com a bike e a lojista em seguida. Os estilos, tokens, fontes, fotografias e arquivos do kit continuam canônicos em `brand/`; o app os empacota no build, sem duplicação rastreada de imagens. A adaptação da marca e do design system na Central do Produto fica para uma conversa posterior; não faz parte desta migração.
+
+Para editar o conteúdo da landing publicada, use `apps/marca/src/`; este HTML estático permanece como referência de migração. A publicação atual usa `apps/marca/dist` e `apps/marca/tools/export-site.mjs`. Os geradores dos arquivos da marca continuam neste diretório e em `brand/final`; o kit e os estilos aprovados seguem compartilhados com o app.

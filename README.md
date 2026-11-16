@@ -52,6 +52,19 @@ Verificar a central: `npm run test:docs:portal`; repetir no escuro: `CHAMA_PORTA
 
 A documentação distingue a evolução Nx, ainda sem sincronização entre perfis, do piloto histórico integrado. [Entrega e evidências da Foundation](docs/entrega-chama/foundation-v01.md).
 
+## Landing page da marca
+
+A identidade aprovada tem app React próprio em `apps/marca`: hero com a bike, case escuro, oito aplicações, guia interativo e download do brand kit. Usa os arquivos canônicos de `brand/` e tem build independente.
+
+```sh
+npm run dev:marca       # http://localhost:4324
+npm run build:marca
+npm run preview:marca   # http://localhost:4424
+npm run test:marca:e2e
+```
+
+[Arquitetura, execução e validação](apps/marca/README.md). A adaptação de marca, design system e style guide na Central do Produto está registrada como próxima etapa, **ainda a alinhar com Gabriel**. O conteúdo da Central não foi alterado nesta migração.
+
 ## Verificar e revisar
 
 ```sh
