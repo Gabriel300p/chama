@@ -185,8 +185,9 @@ async function verifyAdminSettings({ page, origin, output }) {
 				await page.getByRole("button", { name: "Continuar editando" }).click();
 				await expect(input).toHaveValue("30");
 				await save("Operação").click();
+				await expect(save("Operação")).toBeDisabled();
 				await expect(
-					page.getByText("Tempo de atenção atualizado."),
+					page.getByText("Tempo de atenção atualizado.").last(),
 				).toBeVisible();
 				await page.getByRole("tab", { name: "Tabela", exact: true }).click();
 				await panel("Tabela")
@@ -207,8 +208,9 @@ async function verifyAdminSettings({ page, origin, output }) {
 					.click();
 				await input.fill("10");
 				await save("Operação").click();
+				await expect(save("Operação")).toBeDisabled();
 				await expect(
-					page.getByText("Tempo de atenção atualizado."),
+					page.getByText("Tempo de atenção atualizado.").last(),
 				).toBeVisible();
 				await page.getByRole("link", { name: "Contatos", exact: true }).click();
 				await expect(page.locator("[data-attention]:visible")).toHaveCount(3);
@@ -292,7 +294,7 @@ async function verifyAdminSettings({ page, origin, output }) {
 				await expect(rows()).toHaveCount(25);
 				await page.setViewportSize({ width: 390, height: 900 });
 				await visit("/contatos?period=all&status=pending");
-				const cards = page.getByRole("list", {
+				const cards = page.getByRole("region", {
 					name: "Solicitações de contato e situação do retorno",
 				});
 				await expect(
