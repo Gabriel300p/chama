@@ -1,0 +1,13 @@
+# Entregador e Admin · demonstração e leitura · 16/11/2026
+
+Pedido: “Perfeito, faça o mesmo padrão para o de entregador e admin”. Durante o trabalho, Gabriel acrescentou: “Só cuidado com os textos. Uma pessoa vai ler isso.” O exemplo rejeitado era a exposição de detalhes de publicação, cache e propostas de tipos dentro da apresentação da Loja. Escopo do feedback: os capítulos de engenharia de Chama; não constitui preferência global.
+
+As três páginas agora apresentam experiência, roteiro, melhorias de código, resultados e próximos passos. O texto editorial vive em apps/docs/src/content/engineering. Os relatórios completos de arquitetura permanecem íntegros e acessíveis por download. Identificadores de deployment, hashes e recibos saíram da leitura principal. Os exemplos curtos continuam próximos da explicação do problema que resolvem.
+
+Referência escolhida pelo usuário: Loja na Central, conforme capturas inspecionadas da entrega anterior em docs/evidence/chama-loja-central/public-dark-1440.png e public-light-390.png. Contribuição: sequência experiência/roteiro/análise, hierarquia, imagens ampliáveis, temas e navegação. A direção existente foi preservada. As capturas reais de Admin e Entregador foram feitas nos apps publicados; somente leitura e abertura de painéis. Não houve confirmação de conversa nem alteração de configuração para preparar imagens. [Hashes e fontes](captures.json). O QR temporário capturado para inspeção não foi incorporado à apresentação.
+
+O Admin apresenta visão geral, detalhe e configurações no celular. O Entregador apresenta conversa pendente e histórico confirmado, preservando o antes/depois da reconexão nas evidências. A composição das novas capturas e a extração de capítulos são compartilhadas, evitando repetir sua implementação entre páginas. Não há imports entre apps.
+
+Validação local: tipos, lint, build e fronteiras passaram. O navegador conferiu três páginas em claro/escuro e 320/390/1440px, com 18 auditorias Axe sem violações, imagens carregadas, menu por teclado, recarga de rota, índice e 11 downloads idênticos aos relatórios originais. [Relatório local](local.json). Inspeção visual gerenciada confirmou as capturas, a hierarquia e a adaptação móvel. As verificações são técnicas; resultados anteriores dos apps são apresentados como resultados das respectivas revisões.
+
+A publicação e as verificações públicas ficam nos recibos desta pasta. A atualização preserva os quatro apps e o kit da publicação anterior; não altera seus processos de dados. Não acrescenta dependências ou serviços permanentes e usa os recursos e cotas existentes.

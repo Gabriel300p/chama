@@ -1,34 +1,62 @@
-import body from "../../../../docs/architecture/admin-finalizacao.md?raw";
 import source from "../../../../docs/architecture/admin-finalizacao.md?url&no-inline";
 import verification from "../../../../docs/evidence/admin-finalization/verification.json?url&no-inline";
+import body from "../content/engineering/admin.md?raw";
 import { DocPage } from "../DocPage";
-import { DocumentContent } from "../DocumentContent";
+import { documentSections } from "../DocumentContent/sections";
+import { AdminShowcase } from "./AdminShowcase";
 
-const sections = body
-	.split(/^## /m)
-	.slice(1)
-	.map((part) => {
-		const newline = part.indexOf("\n");
-		const title = part.slice(0, newline);
-		return {
-			id: title
-				.normalize("NFD")
-				.replace(/[\u0300-\u036f]/g, "")
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, "-")
-				.replace(/-$/, ""),
-			title,
-			content: <DocumentContent markdown={part.slice(newline + 1)} />,
-		};
-	});
+const sections = documentSections(body);
 
 export function AdminEngineeringPage() {
 	return (
 		<DocPage
 			category="Engenharia / Admin"
 			title="Uma operação. Recortes confiáveis."
-			description="O que o Admin resolve, decisões arquiteturais, riscos e refatoração com exemplos antes/depois. Cobertura do teste prático e evidências do fechamento."
+			description="Como acompanhar os pedidos, encontrar pendências e consultar cada contato. Conheça a experiência e as mudanças que deixaram os dados e as configurações mais consistentes."
 			sections={[
+				{
+					id: "demonstracao",
+					title: "Conheça o Admin atual",
+					content: (
+						<>
+							<p>
+								<a
+									href="https://chama-admin.vercel.app/"
+									target="_blank"
+									rel="noreferrer"
+								>
+									Abrir o Admin publicado (nova aba) ↗
+								</a>
+							</p>
+							<AdminShowcase />
+						</>
+					),
+				},
+				{
+					id: "roteiro",
+					title: "Um roteiro para experimentar",
+					content: (
+						<ol>
+							<li>
+								Na Visão geral, escolha um período e compare os indicadores com
+								as pendências da faixa Agora.
+							</li>
+							<li>
+								Abra uma pendência e confira a mensagem, os participantes e o
+								histórico do contato.
+							</li>
+							<li>
+								Em Contatos, combine filtros, consulte um pedido e exporte o
+								resultado em CSV.
+							</li>
+							<li>
+								Percorra Lojas, Entregadores e Configurações para conhecer os
+								vínculos e os ajustes da operação. Salvar uma mudança afeta a
+								demonstração compartilhada.
+							</li>
+						</ol>
+					),
+				},
 				...sections,
 				{
 					id: "relatorios",
@@ -36,15 +64,21 @@ export function AdminEngineeringPage() {
 					content: (
 						<>
 							<p>
-								<a href={verification} download>
-									Baixar relatório de verificação do Admin
-								</a>
+								Para aprofundar: os testes da revisão e a avaliação completa,
+								com os exemplos de código.
 							</p>
-							<p>
-								<a href={source} download>
-									Baixar avaliação e exemplos antes/depois
-								</a>
-							</p>
+							<ul>
+								<li>
+									<a href={verification} download="admin-verificacoes.json">
+										Testes e cenários conferidos
+									</a>
+								</li>
+								<li>
+									<a href={source} download="admin-avaliacao.md">
+										Avaliação completa e código antes/depois
+									</a>
+								</li>
+							</ul>
 						</>
 					),
 				},

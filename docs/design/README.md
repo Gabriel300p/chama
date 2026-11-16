@@ -169,3 +169,7 @@ Nova revisão da organização: Gabriel pediu Processos em lugar de Processos de
 ## Loja · demonstração na Central · 16/11/2026
 
 O capítulo `/engineering/loja` segue a composição editorial existente de Entregador e Admin, cujas imagens foram inspecionadas: hierarquia e índice do Entregador; avaliação, código antes/depois e evidências do Admin. A abertura apresenta capturas reais do formulário, acompanhamento e confirmação, seguida do roteiro e da revisão técnica. Preservada a organização da Central em `f1cf324`. [Referências, escopo e verificação](../evidence/chama-loja-central/README.md). A solicitação é específica à Loja na Central; não estabelece preferência global.
+
+## Central · demonstração de Entregador e Admin · 16/11/2026
+
+Gabriel aprovou o padrão da Loja e pediu sua aplicação a Entregador e Admin. Acrescentou “Só cuidado com os textos. Uma pessoa vai ler isso”, rejeitando detalhes de auditoria na apresentação. Os três capítulos agora usam textos editoriais próprios, com problema, experiência, exemplos de código e resultados; os relatórios completos permanecem em downloads. Capturas reais, roteiro e hierarquia seguem a Loja inspecionada. A preferência é específica a estas páginas da Central. [Escopo, fontes e validação](../evidence/chama-engineering-showcases/README.md).

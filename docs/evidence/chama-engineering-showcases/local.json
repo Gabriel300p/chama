@@ -1,0 +1,139 @@
+{
+  "origin": "http://127.0.0.1:51954",
+  "checkedAt": "2026-11-16T22:50:42.402Z",
+  "checks": [
+    {
+      "app": "loja",
+      "downloads": 4,
+      "editorial": true,
+      "keyboard": true,
+      "reload": true
+    },
+    {
+      "app": "admin",
+      "downloads": 2,
+      "editorial": true,
+      "keyboard": true,
+      "reload": true
+    },
+    {
+      "app": "entregador",
+      "downloads": 5,
+      "editorial": true,
+      "keyboard": true,
+      "reload": true
+    }
+  ],
+  "audits": [
+    {
+      "app": "loja",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "theme": "light",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "theme": "dark",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "theme": "light",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "theme": "dark",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "theme": "light",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "theme": "dark",
+      "width": 320,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
