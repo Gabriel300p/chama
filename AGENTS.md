@@ -3,7 +3,7 @@
 ## Source and commands
 - Active applications live in `apps`; reusable code lives in `packages`.
 - Use npm and Nx. Run typecheck, lint, test, build and check:boundaries through the root scripts as appropriate.
-- Product rules: `docs/product/rules.md`. Visual direction: `docs/design/README.md`. Architecture: `docs/architecture/README.md`.
+- Product rules: `regras.md` at the repository root; superseded decisions: `docs/product/historico-decisoes.md`. Visual direction: `docs/design/README.md`. Architecture: `docs/architecture/README.md`.
 - Preserve pending work and active previews. Retired pilots are recoverable through `archive/chama-before-architecture-20261116`; do not recreate their scaffolding.
 
 ## Code ownership

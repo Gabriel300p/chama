@@ -1,18 +1,6 @@
-import rules from "../../../../docs/product/rules.md?raw";
+import rules from "../../../../regras.md?raw";
 
-const DecisionIds = [
-	"P01",
-	"P04",
-	"D04",
-	"D25",
-	"D26",
-	"D33",
-	"D34",
-	"D35",
-	"D36",
-	"D37",
-	"D38",
-];
+const DecisionIds = ["P01", "P02", "P03", "P04"];
 const rows = rules
 	.split("\n")
 	.filter((line) => line.startsWith("|"))

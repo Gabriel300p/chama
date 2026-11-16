@@ -1,4 +1,4 @@
-import rules from "../../../../docs/product/rules.md?raw";
+import rules from "../../../../regras.md?raw";
 import { DocPage } from "../DocPage";
 import { SOURCE } from "../navigation";
 
@@ -15,9 +15,14 @@ function RulesPage() {
 					content: (
 						<>
 							<p>
-								O documento mantém propostas iniciais, decisões adotadas e
-								revisões posteriores. Leia as seções de evolução antes de
-								interpretar uma decisão histórica como estado atual do código.
+								O documento reúne as regras e decisões vigentes da entrega,
+								incluindo os limites da demonstração e as diferenças entre a
+								execução local e a publicação. Propostas e escolhas substituídas
+								ficam no{" "}
+								<a href={`${SOURCE}docs/product/historico-decisoes.md`}>
+									histórico de decisões
+								</a>
+								.
 							</p>
 							<p>
 								<a
@@ -26,10 +31,7 @@ function RulesPage() {
 								>
 									Baixar regras.md
 								</a>{" "}
-								·{" "}
-								<a href={`${SOURCE}docs/product/rules.md`}>
-									Abrir no repositório ↗
-								</a>
+								· <a href={`${SOURCE}regras.md`}>Abrir no repositório ↗</a>
 							</p>
 						</>
 					),

@@ -1,0 +1,115 @@
+{
+  "checkedAt": "2026-11-16T22:55:45.222864+00:00",
+  "scope": "Documentação final validada em checkout isolado para envio ao GitHub, sem deploy ou alteração da API.",
+  "automatedChecks": {
+    "docsTypecheck": "passed",
+    "docsLint": "passed",
+    "docsBuild": "passed",
+    "buildNote": "Aviso de chunk maior que 500 kB; sem falha de build.",
+    "localLinksAndImages": 56
+  },
+  "centralBrowser": [
+    {
+      "route": "/rules",
+      "width": 1440,
+      "rulesAndDownload": true,
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "route": "/product/decisions",
+      "width": 1440,
+      "rulesAndDownload": false,
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "route": "/rules",
+      "width": 390,
+      "rulesAndDownload": true,
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "route": "/product/decisions",
+      "width": 390,
+      "rulesAndDownload": false,
+      "axeViolations": 0,
+      "overflow": false
+    }
+  ],
+  "readmeBrowser": [
+    {
+      "route": "README preview",
+      "width": 1440,
+      "colorScheme": "light",
+      "images": 4,
+      "overflow": false
+    },
+    {
+      "route": "README preview",
+      "width": 1440,
+      "colorScheme": "dark",
+      "images": 4,
+      "overflow": false
+    },
+    {
+      "route": "README preview",
+      "width": 390,
+      "colorScheme": "light",
+      "images": 4,
+      "overflow": false
+    },
+    {
+      "route": "README preview",
+      "width": 390,
+      "colorScheme": "dark",
+      "images": 4,
+      "overflow": false
+    }
+  ],
+  "readmeRendering": "Prévia local com CommonMark, tabelas e HTML; não é uma publicação nem renderização executada no GitHub.",
+  "visualInspection": [
+    "Três capturas públicas usadas no README",
+    "README: claro em 1440px e escuro em 390px",
+    "Decisões da Central em 390px"
+  ],
+  "historyOriginalSha256": "745850417f6c551da889712ea295e3d13b488fc2a049832e052fbceced88f02e",
+  "sourceSha256": {
+    "README.md": "7de8ccf5606e7afd798b0c3e1d2267efc860fdfb9c16aa26ab4308e1f16180c1",
+    "regras.md": "9bbcd6ba82b007416733ae986fad2c98327c3c1b5c1456d43a3e4de92d9263e4"
+  },
+  "pageErrors": [],
+  "baseRevision": "8892d7cf86155a241b04052fe2897fb870c937d2",
+  "targetBranch": "feat/chama-v1",
+  "publicDocumentationLinks": [
+    {
+      "url": "https://chama-marca-jade.vercel.app",
+      "status": 200
+    },
+    {
+      "url": "https://chama-portfolio.vercel.app/engineering/admin",
+      "status": 200
+    },
+    {
+      "url": "https://chama-portfolio.vercel.app/engineering/architecture",
+      "status": 200
+    },
+    {
+      "url": "https://chama-portfolio.vercel.app/engineering/entregador",
+      "status": 200
+    },
+    {
+      "url": "https://chama-portfolio.vercel.app/engineering/loja",
+      "status": 200
+    },
+    {
+      "url": "https://chama-portfolio.vercel.app/engineering/process",
+      "status": 200
+    },
+    {
+      "url": "https://chama-portfolio.vercel.app/product/backlog",
+      "status": 200
+    }
+  ]
+}

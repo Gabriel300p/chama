@@ -1,44 +1,95 @@
-# Chama
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="packages/assets/src/logos/chama-horizontal-reverso.svg">
+    <img src="packages/assets/src/logos/chama-horizontal-colorido.svg" alt="Chama" width="260">
+  </picture>
+</p>
 
-Solicitações de retorno entre lojas e entregadores. Monorepo Nx com cinco aplicações web independentes, UI compartilhada e uma API demonstrativa em memória.
+<h1 align="center">O pedido vira conversa.</h1>
 
-## Começar
+<p align="center">A loja pede retorno. O entregador recebe o contexto e confirma que conversou.<br>A operação acompanha tudo, sem expor o telefone pessoal do entregador à loja.</p>
 
-Node.js 22.12+ e npm:
+<p align="center">
+  <a href="https://chama-portfolio.vercel.app">Conhecer o projeto</a> ·
+  <a href="https://chama-loja.vercel.app">Abrir Loja</a> ·
+  <a href="https://chama-entregador.vercel.app">Abrir Entregador</a> ·
+  <a href="https://chama-admin.vercel.app">Abrir Admin</a>
+</p>
+
+Projeto desenvolvido para o desafio de Engenharia de Produto da **WeFit**. Três experiências conectadas por uma API em memória, com marca, componentes e documentação no mesmo monorepo.
+
+## Três visões do mesmo contato
+
+### Loja · pedir retorno
+
+Referência livre, mensagem e telefone de quem vai atender. A loja revisa o pedido, acompanha a pendência e consulta o histórico.
+
+![Loja em desktop: formulário de nova solicitação e contatos aguardando retorno.](docs/assets/readme/loja.png)
+
+### Entregador · conversar e confirmar
+
+O contato mostra a mensagem e o telefone de retorno. Depois de conversar, o entregador confirma o atendimento. Abrir o discador não confirma a conversa.
+
+<p align="center">
+  <img src="docs/assets/readme/entregador.png" alt="Entregador no celular: contato em destaque, ação de ligar, confirmação e fila de conversas pendentes." width="320">
+</p>
+
+### Admin · acompanhar a operação
+
+Dashboard, contatos com filtros, consultas de lojas e entregadores e configurações de pausa e tempo de atenção.
+
+![Admin em desktop: indicadores de solicitações, pendências e conversas confirmadas, com gráficos da operação.](docs/assets/readme/admin.png)
+
+Capturas das frentes públicas em 16/11/2026. Os registros e indicadores são exemplos, não resultados de uma operação real. [Origem das capturas](docs/assets/readme/README.md).
+
+## Experimente o fluxo
+
+1. Abra a **Loja** e, se já houver uma pendência selecionada, escolha **Nova solicitação**. Informe referência, mensagem e um telefone fictício com DDD; revise e envie.
+2. Abra o **Entregador**, localize a referência e confira os dados. Para demonstrar o encerramento, confirme a conversa pela ação explícita do app.
+3. Abra o **Admin**, encontre o mesmo contato e confira a mudança de status. Os três apps recebem atualizações pelo serviço compartilhado.
+
+A operação pública é comum a todas as pessoas e dispositivos. Use dados fictícios. Limpar ou restaurar exemplos no Admin afeta todos os participantes e exige confirmação.
+
+## Escolhas e limites
+
+- A referência identifica o assunto; não consulta uma base de pedidos. O entregador já está associado à loja.
+- **Atendido significa conversa confirmada pelo Entregador**, sem comprovar a solução ou conclusão da entrega.
+- O aviso interno é simulado. A versão pública também oferece **Web Push opcional**, sujeito a permissão e compatibilidade. Recebimento com tela bloqueada e validação no iPhone permanecem pendentes.
+- A API guarda dados em memória, sem banco e sem autenticação de produção. Recarregar a página reconsulta os registros; reiniciar o processo pode perdê-los. Não há fila de envios offline.
+- Foram feitas verificações técnicas. Não houve pesquisa com usuários nem medição de benefício operacional.
+
+As [regras vigentes](regras.md) explicam as decisões e distinguem a entrega do backlog.
+
+## Executar localmente
+
+Requisitos: **Node.js 22.12+** e **npm**.
 
 ```sh
 npm ci
 npm run dev
-# Só o solicitante (com `npm run dev:api` em outro terminal):
-npm run dev:loja
 ```
 
-| App | Desenvolvimento | Preview após build |
-| --- | --- | --- |
-| Loja / solicitante | http://localhost:4320 | http://localhost:4420 |
-| Entregador | http://localhost:4321 | http://localhost:4421 |
-| Administração | http://localhost:4322 | http://localhost:4422 |
-| Marca / case | `npm run dev:marca` · http://localhost:4324 | `npm run preview:marca` · http://localhost:4424 |
-| Central de produto | `npm run dev:docs` · http://localhost:4323 | `npm run preview:docs` · http://localhost:4423 |
+O comando inicia a API em `127.0.0.1:4330` e os três apps de produto. Cada app encaminha `/api` para esse processo.
 
-`npm run build` verifica a API e gera os cinco apps web. `npm run dev` e `npm run preview` iniciam a API em `127.0.0.1:4330` junto dos três apps de produto. Cada app encaminha `/api` para esse único processo.
+| Experiência | Endereço local |
+| --- | --- |
+| Loja | [localhost:4320](http://localhost:4320) |
+| Entregador | [localhost:4321](http://localhost:4321) |
+| Admin | [localhost:4322](http://localhost:4322) |
+| Central | [localhost:4323](http://localhost:4323) |
+| Marca | [localhost:4324](http://localhost:4324) |
 
-## Estrutura
+Para iniciar também a Central ou a Marca, execute `npm run dev:docs` ou `npm run dev:marca` em outro terminal.
 
-- `apps`: entradas, rotas, providers e funcionalidades de cada experiência.
-- `packages/ui`: primitivas, formulários e composições acessíveis.
-- `packages/data`: React Query sobre a interface de serviço do domínio.
-- `packages/domain`: contratos, validação e cálculos, sem React.
-- `packages/mock`: regras e fixtures do serviço em memória, sem React.
-- `packages/transport`: cliente HTTP/SSE e schemas do protocolo.
-- `packages/demo`: cenários locais isolados de revisão.
-- `apps/api`: sessão compartilhada, operações HTTP e avisos SSE.
-- `packages/assets`: fonte canônica dos vetores aprovados, fontes e tokens.
-- `packages/config`: configurações compartilhadas e portas.
-- `docs`: produto, arquitetura, direção visual, marca, entregas e evidências.
-- `tools`: verificações, conversores de documentação e geração das distribuições de marca.
+**Local e publicado têm revisões diferentes.** Este checkout ainda não inclui a integração Web Push. Os frontends e a API publicados têm revisões próprias. Executar os comandos acima não reproduz integralmente esses componentes publicados. As [fichas técnicas](https://chama-portfolio.vercel.app/engineering/architecture) e suas [fontes por componente](https://chama-portfolio.vercel.app/engineering/architecture) registram a revisão examinada; os `release.json` das frentes identificam os builds publicados, que podem ser posteriores.
 
-## Verificar
+`npm run build` verifica a API e gera os cinco apps web. `npm run preview` inicia a API e os três apps de produto nas portas 4420–4422; Central e Marca têm comandos próprios de preview. Cenários explícitos como `?scenario=empty` usam dados locais isolados de revisão. Falha de rede não troca a API por um mock local.
+
+### Organização e verificações
+
+**React · TypeScript · Nx · Vite · TanStack Router/Query · Tailwind · Radix**
+
+`apps` reúne as experiências e a API. `packages` separa UI, domínio, dados, transporte, mock, cenários, assets e configuração. A B-Boss serviu como referência de organização e composição. [Arquitetura](docs/architecture/README.md).
 
 ```sh
 npm run typecheck
@@ -46,49 +97,18 @@ npm run lint
 npm test
 npm run build
 npm run check:boundaries
-# Com os servidores de desenvolvimento ativos:
-npm run test:loja:e2e
-npm run test:e2e
-# Integração real entre os três apps (reinicia os dados fictícios):
-npm run test:integration:e2e
 ```
 
-Os testes de navegador usam Chrome com sandbox ativo. Execute-os sob usuário sem privilégios; `CHAMA_CHROME` aceita um launcher equivalente. `CHAMA_QA_PORT_OFFSET=100` usa previews. O teste do solicitante aceita `CHAMA_REQUESTER_ORIGIN` para verificar um endereço específico.
+Testes de navegador e integração exigem o ambiente indicado em [serviço compartilhado](docs/architecture/shared-service.md). Execute cenários que criam, confirmam ou reiniciam dados em uma API de teste isolada.
 
-## Experimentar
+## Para avaliar e aprofundar
 
-Na loja, preencha referência e mensagem, confira o contato e peça retorno. Nome e telefone editados são mantidos nesta sessão por loja; o envio limpa apenas o pedido. Todas as pendências aparecem com as recentes primeiro. O histórico preserva o rascunho ao navegar e oferece busca, filtro e paginação. Uma referência repetida exige confirmação antes de novo envio.
-
-O acesso normal usa a sessão compartilhada: criar na loja e confirmar no entregador atualiza os três apps por SSE. Recarregar preserva registros enquanto o processo estiver rodando; rascunhos e contato editado continuam locais à sessão da loja. `?participant=central` seleciona a segunda dupla fictícia. Não há banco, autenticação ou envio de notificações externas.
-
-No `/__demo` do admin, “Limpar demonstração” e “Restaurar exemplos” exigem confirmação e afetam todos os apps conectados. Reiniciar a API restaura os exemplos. URLs explícitas com `?scenario=normal|empty|loading|error|incoming|long` selecionam cenários locais isolados; não alteram o servidor e recarregar os restaura. Uma falha de conexão nunca aciona um mock local automaticamente.
-
-[Contrato, configuração e preview HTTPS privado](docs/architecture/shared-service.md).
-
-## Documentação
-
-- [Mapa da documentação](docs/README.md)
-- [Produto](docs/product/README.md) e [regras canônicas](docs/product/rules.md)
-- [Arquitetura e referência B-Boss](docs/architecture/README.md)
-- [Direção visual](docs/design/README.md)
-- [Marca e entregáveis](docs/brand/README.md)
-- [Recuperar versões anteriores](docs/architecture/legacy-recovery.md)
-- [Instruções de desenvolvimento](AGENTS.md)
-
-A B-Boss é referência de organização e composição, não dependência do build. Os estudos históricos não representam funcionalidades implementadas. Nenhum teste com usuários reais foi realizado.
-
-A landing de marca permanece em [apps/marca](apps/marca/README.md), com sua composição aprovada e publicação própria. A reorganização adapta os caminhos sem redesenhar esse app.
-
-## Marca e design system na Central
-
-A Central reúne a identidade aprovada, fundamentos, style guide claro/escuro e os 24 componentes e composições da biblioteca, com tema opcional pronto para adoção futura. [Contrato e validação](docs/entrega-chama/central-wefit.md). Os apps de produto preservam suas revisões atuais.
-
-
-A Central também oferece uma [trilha de apresentação para a WeFit](https://pure-pandora.tail323ebb.ts.net:14443/apresentacao), com seis etapas, telas reais e aprofundamento no processo com IA. [Recorte e validação](docs/entrega-chama/central-wefit.md). A publicação pública usa o build de portfólio descrito em [public-portfolio.md](docs/architecture/public-portfolio.md).
-
-## Portfólio público
-
-Central e apresentação em `https://chama-portfolio.vercel.app`, com os apps em `/loja/`, `/entregador/` e `/admin/`. Todas as pessoas e dispositivos compartilham uma única operação fictícia. O Entregador pode ser instalado como PWA no Android e no iPhone e precisa de conexão. Reiniciar pelo Admin afeta todos, com confirmação explícita. A API continua em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites](docs/architecture/public-portfolio.md).
-
-
-As frentes públicas também têm endereços próprios: [Loja](https://chama-loja.vercel.app), [Entregador](https://chama-entregador.vercel.app), [Admin](https://chama-admin.vercel.app) e [Marca](https://chama-marca-jade.vercel.app). Todos os apps usam a mesma operação fictícia em memória. O Entregador usa a interface escura com carrossel e notificações internas, agora integrada à API. `npm run build:front -- loja|entregador|admin|marca` gera um build com base na raiz; configs em `ops/fronts`.
+| Assunto | Onde consultar |
+| --- | --- |
+| Regras e decisões do produto | [regras.md](regras.md) |
+| Critérios do desafio | [Critérios de aceite](docs/product/criterios-aceite.md) |
+| Arquitetura e limites publicados | [API e apps](https://chama-portfolio.vercel.app/engineering/architecture) |
+| Código e qualidade | [Loja](https://chama-portfolio.vercel.app/engineering/loja) · [Entregador](https://chama-portfolio.vercel.app/engineering/entregador) · [Admin](https://chama-portfolio.vercel.app/engineering/admin) |
+| Uso de IA no projeto | [Ficha de IA](https://chama-portfolio.vercel.app/engineering/process) |
+| Marca | [Identidade e entregáveis](docs/brand/README.md) · [Landing](https://chama-marca-jade.vercel.app) |
+| Documentação e histórico | [Mapa da documentação](docs/README.md) · [Histórico de decisões](docs/product/historico-decisoes.md) |

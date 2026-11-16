@@ -47,8 +47,8 @@ function RequestPage() {
 								explicam os tokens e os papéis de cada elemento.
 							</p>
 							<p>
-								As regras RN01–RN04 e RN07, as decisões D05–D08 sobre repetição
-								e contato habitual e D29 sobre pausa continuam no{" "}
+								As regras RN01–RN04 e RN07 e o comportamento vigente de
+								repetição, contato habitual e pausa estão no{" "}
 								<Link to="/rules" hash="source">
 									regras.md canônico
 								</Link>

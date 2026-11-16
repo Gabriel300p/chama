@@ -3,7 +3,8 @@
 | Área | Fonte |
 | --- | --- |
 | Produto e limites atuais | [product/README.md](product/README.md) |
-| Regras e decisões de negócio | [product/rules.md](product/rules.md) |
+| Regras e decisões vigentes | [regras.md](../regras.md) |
+| Histórico de decisões | [product/historico-decisoes.md](product/historico-decisoes.md) |
 | Arquitetura, pacotes e reuso | [architecture/README.md](architecture/README.md) |
 | Direção visual e feedback de Gabriel | [design/README.md](design/README.md) |
 | Marca, case e exportações | [brand/README.md](brand/README.md) |

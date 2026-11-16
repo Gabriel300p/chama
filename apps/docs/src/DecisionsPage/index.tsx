@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CanonicalDecisions } from "../content/decisions";
 import { DocPage } from "../DocPage";
+import { SOURCE } from "../navigation";
 import { SourceNote } from "../SourceNote";
 
 function DecisionsPage() {
@@ -8,8 +9,54 @@ function DecisionsPage() {
 		<DocPage
 			category="Produto / Decisões"
 			title="Escolhas com motivo e consequência"
-			description="As decisões ligam o problema ao comportamento esperado. A adoção de uma escolha não comprova sua implementação ou validação com usuários."
+			description="As quatro perguntas do desafio, as escolhas vigentes e suas consequências. As hipóteses do produto ainda não foram validadas com usuários."
 			sections={[
+				{
+					id: "escolhas",
+					title: "Decisões vigentes da entrega",
+					content: (
+						<>
+							<p>
+								Os trechos abaixo são extraídos do{" "}
+								<Link to="/rules">regras.md da raiz</Link> durante o build.
+								Propostas e decisões substituídas permanecem no{" "}
+								<a href={`${SOURCE}docs/product/historico-decisoes.md`}>
+									histórico
+								</a>
+								, separado das regras atuais.
+							</p>
+							<section
+								className="docs-table"
+								aria-label="Situações e decisões"
+								// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
+								tabIndex={0}
+							>
+								<table data-testid="canonical-decisions">
+									<thead>
+										<tr>
+											<th>ID</th>
+											<th>Decisão e motivo</th>
+											<th>Consequência</th>
+										</tr>
+									</thead>
+									<tbody>
+										{CanonicalDecisions.map((item) => (
+											<tr key={item.id}>
+												<th>
+													<Link to="/rules" hash="source">
+														{item.id}
+													</Link>
+												</th>
+												<td>{item.decision}</td>
+												<td>{item.impact}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</section>
+						</>
+					),
+				},
 				{
 					id: "convencoes",
 					title: "Como interpretar cada situação",
@@ -58,66 +105,29 @@ function DecisionsPage() {
 					),
 				},
 				{
-					id: "escolhas",
-					title: "Decisões que atravessam o ciclo",
-					content: (
-						<>
-							<p>
-								Os trechos abaixo são extraídos do{" "}
-								<Link to="/rules">regras.md</Link> durante o build. A leitura
-								integral preserva a evolução e as justificativas anteriores.
-							</p>
-							<section
-								className="docs-table"
-								aria-label="Situações e decisões"
-								// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
-								tabIndex={0}
-							>
-								<table data-testid="canonical-decisions">
-									<thead>
-										<tr>
-											<th>ID</th>
-											<th>Decisão canônica</th>
-											<th>Consequência</th>
-										</tr>
-									</thead>
-									<tbody>
-										{CanonicalDecisions.map((item) => (
-											<tr key={item.id}>
-												<th>
-													<Link to="/rules" hash="source">
-														{item.id}
-													</Link>
-												</th>
-												<td>{item.decision}</td>
-												<td>{item.impact}</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
-							</section>
-						</>
-					),
-				},
-				{
 					id: "abertas",
 					title: "O que permanece aberto",
 					content: (
 						<>
 							<p>
 								Prazo e dinâmica da avaliação dependem de alinhamento com o
-								recrutador (L07). A instalação PWA e a revisão humana dos novos
-								fluxos continuam pendentes. O mock compartilhado integra os três
-								apps por HTTP e SSE.
+								recrutador (L07). A revisão com usuários permanece pendente. O
+								Entregador tem PWA e Web Push opcional publicados. Instalação e
+								permissão no Android foram relatadas por Gabriel; recebimento
+								com tela bloqueada e validação no iPhone permanecem pendentes. O
+								serviço em memória integra os três apps por HTTP e SSE.
 							</p>
 							<p>
 								Espera de 15 minutos não é SLA validado. Jornadas não são
-								pesquisa de campo. Apoio e pausa pertencem à evolução
-								especificada, ainda sem execução nos apps Nx.
+								pesquisa de campo. Pausa por loja e tempo de atenção já usam o
+								serviço compartilhado; apoio ao Admin ainda depende de
+								integração.
 							</p>
 							<p>
-								O kit de marca C foi finalizado em uma frente própria. Sua
-								existência não aplica a identidade automaticamente ao produto.
+								O <Link to="/product/backlog">backlog e evoluções</Link> reúne
+								perfis, orientação pelo Admin, confirmação bilateral, chat com
+								IA e temas, além de ideias recuperadas. Esses registros não
+								alteram as regras em funcionamento nem prometem prazo.
 							</p>
 						</>
 					),

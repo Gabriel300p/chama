@@ -460,12 +460,13 @@ try {
 		await visit("/product/decisions");
 		await expect(
 			page.getByTestId("canonical-decisions").locator("tbody tr"),
-		).toHaveCount(11);
-		await expect(page.getByTestId("canonical-decisions")).toContainText("D38");
+		).toHaveCount(4);
+		for (const id of ["P01", "P02", "P03", "P04"])
+			await expect(page.getByTestId("canonical-decisions")).toContainText(id);
 		await visit("/rules");
 		assert.equal(
 			await page.getByTestId("canonical-rules").textContent(),
-			await readFile("docs/product/rules.md", "utf8"),
+			await readFile("regras.md", "utf8"),
 		);
 		await page.setViewportSize({ width: 390, height: 844 });
 		await visit("/engineering/architecture#diagram-A03");
