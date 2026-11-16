@@ -3,22 +3,21 @@ import { describe, expect, it, vi } from "vitest";
 import { ContactStore } from "./store";
 
 describe("Sessão em memória", () => {
-	it("restaura seis exemplos coerentes para as três lojas originais", () => {
+	it("restaura três atendimentos concluídos sem pendências nas lojas originais", () => {
 		const store = new ContactStore([]);
 		store.reset("examples");
 		const contacts = store.list();
-		expect(contacts).toHaveLength(6);
-		expect(new Set(contacts.map((contact) => contact.id)).size).toBe(6);
-		expect(new Set(contacts.map((contact) => contact.reference)).size).toBe(6);
+		expect(contacts).toHaveLength(3);
+		expect(new Set(contacts.map((contact) => contact.id)).size).toBe(3);
+		expect(new Set(contacts.map((contact) => contact.reference)).size).toBe(3);
 		expect(new Set(contacts.map((contact) => contact.store))).toEqual(
 			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
 		);
 		for (const pair of Participants) {
 			const rows = contacts.filter((contact) => contact.storeId === pair.id);
-			expect(rows).toHaveLength(2);
+			expect(rows).toHaveLength(1);
 			expect(rows.map((contact) => contact.status).sort()).toEqual([
 				"attended",
-				"pending",
 			]);
 			for (const contact of rows) {
 				expect(contact).toMatchObject({
@@ -46,7 +45,7 @@ describe("Sessão em memória", () => {
 		}
 		expect(
 			contacts.filter((contact) => contact.courierId === "rafael"),
-		).toHaveLength(6);
+		).toHaveLength(3);
 		expect(
 			contacts.filter((contact) => contact.courierId === "lucas"),
 		).toHaveLength(0);
@@ -76,7 +75,7 @@ describe("Sessão em memória", () => {
 			store.settings.setAttentionMinutes(30);
 			clock.mockReturnValue(Date.now() + 3600000);
 			store.reset("examples");
-			expect(store.list()).toHaveLength(6);
+			expect(store.list()).toHaveLength(3);
 			expect(
 				store.list().some((contact) => contact.reference === "TESTE"),
 			).toBe(false);
@@ -114,8 +113,17 @@ describe("Sessão em memória", () => {
 				),
 			).toThrow("Loja não encontrada");
 		}
-		const contact = store.list().find((row) => row.status === "pending");
-		if (!contact) throw new Error("Pendência de exemplo ausente");
+		const contact = store.create(
+			"esquina",
+			{
+				reference: "NOVO",
+				contactName: "Ana",
+				phone: "11900000001",
+				message: "Confirmar o acesso.",
+			},
+			"test-confirm",
+		);
+		expect(contact.status).toBe("pending");
 		expect(() => store.confirm(contact.id, "lucas")).toThrow();
 		expect(store.confirm(contact.id, "rafael").status).toBe("attended");
 	});
