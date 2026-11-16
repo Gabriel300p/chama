@@ -1,0 +1,20 @@
+import { TextFilter } from "@chama/ui/composites";
+import { useState } from "react";
+
+function TextFilterDemo() {
+	const [value, setValue] = useState("");
+	return (
+		<div className="docs-component-demo">
+			<TextFilter
+				label="Buscar nos exemplos"
+				value={value}
+				onChange={setValue}
+				placeholder="Digite uma referência"
+			/>
+			<output aria-live="polite">
+				{value ? `Busca atual: ${value}` : "Nenhuma busca aplicada."}
+			</output>
+		</div>
+	);
+}
+export { TextFilterDemo };

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { expect } from "playwright/test";
@@ -9,7 +9,7 @@ const output =
 	process.env.CHAMA_PRESENTATION_OUTPUT ??
 	"output/playwright/chama-central-wefit";
 const part = process.env.CHAMA_PRESENTATION_PART ?? "all";
-assert.ok(["all", "layout", "interaction"].includes(part));
+assert.ok(["all", "layout", "interaction", "extended"].includes(part));
 const steps = [
 	"problema",
 	"decisoes",
@@ -76,7 +76,7 @@ async function audit(name) {
 	assert.deepEqual(violations, [], name);
 }
 try {
-	if (part !== "interaction") {
+	if (part === "all" || part === "layout") {
 		for (const theme of ["light", "dark"]) {
 			await visit("/");
 			await page.evaluate((value) => {
@@ -132,7 +132,7 @@ try {
 			}
 		}
 	}
-	if (part !== "layout") {
+	if (part === "all" || part === "interaction") {
 		await page.setViewportSize({ width: 1440, height: 1000 });
 		await visit("/");
 		await page
@@ -253,7 +253,7 @@ try {
 			.toBeGreaterThan(0);
 		await audit("keyboard-readable-canonical-rules");
 		await visit("/components");
-		await expect(page.locator(".brand-chapter-grid a")).toHaveCount(15);
+		await expect(page.locator(".brand-chapter-grid a")).toHaveCount(24);
 		await visit("/apresentacao/evidencias");
 		const evidence = await context.request.get(
 			new URL(
@@ -268,8 +268,157 @@ try {
 		assert.ok(evidenceReport.results.length >= 8);
 		assert.ok(evidenceReport.results.every((result) => result.passed));
 		report.checks.push(
-			"Mobile index placement, keyboard disclosure/anchor, menu Escape/focus, 15-component catalogue and actual evidence JSON",
+			"Mobile index placement, keyboard disclosure/anchor, menu Escape/focus, 24-entry catalogue and actual evidence JSON",
 		);
+	}
+
+	if (part === "all" || part === "extended") {
+		for (const theme of ["light", "dark"]) {
+			await page.setViewportSize({ width: 1440, height: 1000 });
+			await visit("/");
+			await page.evaluate(
+				(value) => localStorage.setItem("chama-docs-theme", value),
+				theme,
+			);
+			await visit("/components/data-table");
+			const table = page.locator(".docs-component-demo table");
+			await expect(table.locator("tbody tr").first()).toContainText(
+				"Exemplo C",
+			);
+			await page
+				.getByRole("button", { name: "Espera em minutos", exact: true })
+				.click();
+			await expect(table.locator("tbody tr").first()).toContainText(
+				"Exemplo B",
+			);
+			await audit(`${theme}-controlled-table-sorted`);
+			await page.setViewportSize({ width: 390, height: 844 });
+			await expect(page.locator(".docs-table-mobile-example")).toHaveCount(3);
+			await expect(table).not.toBeVisible();
+			await page.setViewportSize({ width: 1440, height: 1000 });
+			await visit("/components/data-pagination");
+			await page
+				.getByRole("button", { name: "Próxima página", exact: true })
+				.click();
+			await expect(page.locator(".docs-component-demo")).toContainText(
+				"11–20 de 32",
+			);
+			await page.getByLabel("Exemplos por página").selectOption("25");
+			await expect(page.locator(".docs-component-demo")).toContainText(
+				"1–25 de 32",
+			);
+			await page.getByLabel("Sem registros na paginação").check();
+			await expect(
+				page.getByRole("button", { name: "Próxima página", exact: true }),
+			).toBeDisabled();
+			await visit("/components/text-filter");
+			const search = page.getByRole("textbox", { name: "Buscar nos exemplos" });
+			await search.fill("ABC");
+			await page
+				.getByRole("button", { name: "Limpar busca", exact: true })
+				.click();
+			await expect(search).toBeFocused();
+			await expect(search).toHaveValue("");
+			await visit("/components/select-filter");
+			await page.getByLabel("Situação dos exemplos").selectOption("attended");
+			await expect(page.locator(".docs-component-demo output")).toHaveText(
+				"Conversa confirmada.",
+			);
+			await visit("/components/filter-toolbar");
+			await page.getByLabel("Buscar na barra de exemplo").fill("ABC");
+			await page
+				.getByLabel("Filtrar situação na barra")
+				.selectOption("pending");
+			await expect(page.locator(".docs-component-demo output")).toHaveText(
+				"2 filtros ativos.",
+			);
+			await page
+				.getByRole("button", { name: "Remover filtro: Busca: ABC" })
+				.click();
+			await expect(page.locator(".docs-component-demo output")).toHaveText(
+				"1 filtros ativos.",
+			);
+			await page
+				.getByRole("button", { name: "Limpar filtros", exact: true })
+				.click();
+			await expect(page.locator(".docs-component-demo output")).toHaveText(
+				"0 filtros ativos.",
+			);
+			await visit("/components/column-visibility");
+			const columns = page.getByRole("button", {
+				name: "Colunas",
+				exact: true,
+			});
+			await columns.click();
+			await expect(
+				page.getByRole("menuitemcheckbox", { name: "Referência", exact: true }),
+			).toHaveAttribute("aria-disabled", "true");
+			await page
+				.getByRole("menuitemcheckbox", { name: "Mensagem", exact: true })
+				.click();
+			await audit(`${theme}-column-menu-open`);
+			await page.keyboard.press("Escape");
+			await expect(columns).toBeFocused();
+			await expect(page.locator(".docs-component-demo output")).toHaveText(
+				"Colunas visíveis: Referência.",
+			);
+			await columns.click();
+			await page.getByRole("menuitem", { name: "Restaurar colunas" }).click();
+			await expect(page.locator(".docs-component-demo output")).toContainText(
+				"Referência, Mensagem",
+			);
+			await visit("/components/export-csv");
+			const [download] = await Promise.all([
+				page.waitForEvent("download"),
+				page.getByRole("button", { name: "Exportar CSV", exact: true }).click(),
+			]);
+			assert.equal(download.suggestedFilename(), "exemplo-central.csv");
+			const csv = await readFile(await download.path(), "utf8");
+			assert.ok(csv.startsWith("\uFEFF"));
+			assert.ok(csv.includes('Mensagem com ""aspas""'));
+			assert.ok(csv.includes("'=1+1"));
+			await page.getByLabel("Sem dados para exportar").check();
+			await expect(
+				page.getByRole("button", { name: "Exportar CSV", exact: true }),
+			).toBeDisabled();
+			await visit("/components/service-notice");
+			await page
+				.getByLabel("Estado da conexão de exemplo")
+				.selectOption("connected");
+			await expect(page.locator(".docs-component-demo output")).toHaveCount(0);
+			await page.getByLabel("Cenário local isolado de exemplo").check();
+			await expect(page.locator(".docs-component-demo output")).toContainText(
+				"Cenário local isolado",
+			);
+			await audit(`${theme}-service-notice-isolated`);
+			await visit("/components/toast");
+			await page.getByLabel("Manter aviso até fechar").check();
+			for (const type of ["success", "error", "warning", "info"]) {
+				await page.getByLabel("Tipo do aviso de exemplo").selectOption(type);
+				const trigger = page.getByRole("button", {
+					name: "Mostrar aviso de exemplo",
+				});
+				await trigger.click();
+				await expect(trigger).toBeFocused();
+				await expect(page.locator('[data-slot="toast"]')).toHaveCount(1);
+				await audit(`${theme}-toast-${type}-portal`);
+				if (type === "success") {
+					await page
+						.getByRole("button", { name: "Experimentar ação", exact: true })
+						.click();
+					await expect(page.locator(".docs-component-demo output")).toHaveText(
+						"Ação do aviso executada.",
+					);
+				} else
+					await page
+						.getByRole("button", { name: "Fechar notificação", exact: true })
+						.click();
+				await expect(page.locator('[data-slot="toast"]')).toHaveCount(0);
+			}
+			report.checks.push(
+				`${theme}: table sort/mobile renderer, pagination, filters/chips/reset, column portal, CSV bytes/disabled, service notice and four toast types/action/focus`,
+			);
+		}
 	}
 	assert.deepEqual(report.errors, []);
 	report.passed = true;

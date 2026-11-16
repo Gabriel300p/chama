@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-/** Published brand files stay canonical in brand/final. */
+/** Prepare distribution files from canonical packages/assets through brand:exports. */
 export function prepareBrandAssets() {
  const workspace = new URL("../../../", import.meta.url);
  execFileSync(process.execPath, [fileURLToPath(new URL("tools/brand/prepare-exports.mjs",workspace))]);

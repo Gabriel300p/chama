@@ -81,7 +81,9 @@ function Overview() {
 					<Link to="/brand">
 						<small>Design</small>
 						<strong>Identidade que vira sistema</strong>
-						<p>Marca aprovada, fundamentos e 15 componentes reais.</p>
+						<p>
+							Marca aprovada, fundamentos e 24 componentes e composições reais.
+						</p>
 						<span>Explorar marca e interface →</span>
 					</Link>
 					<Link to="/engineering/process">
