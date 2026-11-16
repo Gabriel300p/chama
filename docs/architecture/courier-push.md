@@ -108,3 +108,10 @@ Fontes técnicas consultadas: [WebKit — Web Push em iOS/iPadOS](https://webkit
 [Google — funcionamento do Web Push](https://web.dev/articles/push-notifications-overview),
 [web-push — código e contrato do sender](https://github.com/web-push-libs/web-push).
 Essas fontes confirmam a possibilidade técnica; não substituem teste nos aparelhos.
+
+Para repetir a QA no artefato ativo, use `CHAMA_PORTFOLIO_ROOT` com o destino de
+`output/push-preview/current`. `CHAMA_PUSH_CHECK` filtra os grupos independentes de
+fluxo e acesso, e `CHAMA_PUSH_QA_OUTPUT` separa os relatórios.
+`node tools/quality/push-preview.mjs` verifica o destino HTTPS e salva/restaura o
+limite pelo Admin. A mudança da operação invalida também as consultas de push:
+um aviso aberto não deve manter a validade antiga depois de reset.

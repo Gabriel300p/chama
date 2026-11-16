@@ -20,7 +20,7 @@ claro. Não há aprovação visual nova ou pesquisa com usuários.
   criptografada com chaves efêmeras de teste.
 - Entregador: 14 testes, incluindo o modelo/gaveta existente e três cenários do
   Service Worker (aviso visível, link seguro, janela aberta/fechada).
-- Suítes de regressão executadas: Domain 9, Mock 7, Data 4, Transport 6, Loja 8,
+- Suítes de regressão executadas: Domain 9, Mock 7, Data 5, Transport 6, Loja 8,
   UI 22. As verificações nativas de tipos, lint e fronteiras foram executadas para
   os módulos afetados. Verificar os registros finais de qualidade/publicação
   junto deste arquivo para a revisão efetivamente servida.
@@ -55,3 +55,11 @@ do link `output/push-preview/current` ocorre só após os três builds. Os units
 em memória. Não remover o checkout, chave ou artefato ativo enquanto usados.
 
 [Contrato e limites](../../architecture/courier-push.md).
+
+## Conferência final no artefato
+
+- [Fluxo no artefato servido](release-browser/flow/report.json): cinco cenários, quatro análises Axe sem violações.
+- [Recusa e instalação](release-browser/access/report.json): dois cenários, uma análise Axe sem violações.
+- [Conferência HTTPS privada](private-readback.json): HTMLs e worker comparados por SHA-256 com o artefato ativo, API com push configurado, convite entre contextos, worker no escopo correto e limite salvo/restaurado pelo Admin. Os handlers existentes do Tailscale foram preservados.
+
+A captura privada oculta o campo do convite. A revisão final de React preserva hooks incondicionais, efeitos para integração externa, permissão no gesto, credencial no cliente com prazo e consultas no Data. Receber ou ler continua distinto de confirmar. O Admin explica que o limite também pode disparar o lembrete em aparelhos ativados.

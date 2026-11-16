@@ -16,16 +16,16 @@ function AttentionSettings({
 				Quando uma pendência precisa de atenção?
 			</h2>
 			<p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-				Um destaque visual ajuda a reconhecer quem espera há mais tempo. Esse
-				tempo é igual para todas as lojas e não representa um prazo de
-				atendimento.
+				Esse tempo destaca quem espera há mais tempo e envia um único lembrete
+				aos aparelhos com avisos ativados. Vale para todas as lojas e não
+				representa um prazo de atendimento.
 			</p>
 			<form noValidate onSubmit={forms.submitAttention} className="mt-6">
 				<fieldset disabled={mutation.isPending} className="max-w-sm">
 					<Field
 						id="attention-minutes"
 						label="Tempo de atenção, em minutos"
-						description="Pendências recebem destaque ao alcançar esse tempo."
+						description="Ao alcançar esse tempo, a pendência ganha destaque e pode gerar um lembrete no celular."
 						error={attention.formState.errors.attentionMinutes?.message}
 					>
 						<Input

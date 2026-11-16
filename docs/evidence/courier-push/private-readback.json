@@ -1,0 +1,51 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:24443",
+  "release": {
+    "revision": "beb84d072bbf367c6fe19545748d06c39c41a53d",
+    "sourceDirty": true,
+    "builtAt": "2026-11-16T14:36:46.427Z",
+    "apps": [
+      "entregador",
+      "loja",
+      "admin"
+    ]
+  },
+  "checkedAt": "2026-11-16T14:44:26.918Z",
+  "checks": [
+    {
+      "path": "/loja/index.html",
+      "sha256": "e4947bdc9f601cf98fb2cacfb6087e183be4aca105034f6d9d5a98fb038ea5eb"
+    },
+    {
+      "path": "/entregador/index.html",
+      "sha256": "2728487187c086195a7da6fb6bbd4aa1640075e11cecee4b84a59d24c5fa6a91"
+    },
+    {
+      "path": "/admin/index.html",
+      "sha256": "f6a7fcd01917ebba04a42a20c60d8cf617f5c4256f6fea6c94e346d173a99ba1"
+    },
+    {
+      "path": "/entregador/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/entregador/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    }
+  ],
+  "pushConfigured": true,
+  "privateKeyExposed": false,
+  "otherServeHandlersPreserved": true,
+  "browser": {
+    "secureContext": true,
+    "invitationAcrossContexts": true,
+    "inviteScrubbed": true,
+    "adminAttentionSavedAndRestored": true,
+    "worker": {
+      "scope": "https://pure-pandora.tail323ebb.ts.net:24443/entregador/",
+      "script": "https://pure-pandora.tail323ebb.ts.net:24443/entregador/sw.js"
+    },
+    "errors": []
+  },
+  "physicalDeviceDeliveryVerified": false
+}

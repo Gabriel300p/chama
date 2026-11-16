@@ -1,0 +1,14 @@
+{
+  "scope": "Browser → API → in-memory delivery adapter; real Service Worker. Push subscription and provider delivery are controlled, not a physical-device test.",
+  "checks": [
+    "permission refusal preserves the invitation and leaves the app usable",
+    "iPhone browser explains installation before requesting permission"
+  ],
+  "axe": [
+    {
+      "label": "iPhone installation instructions",
+      "violations": []
+    }
+  ],
+  "errors": []
+}
