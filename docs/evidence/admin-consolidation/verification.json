@@ -1,0 +1,302 @@
+{
+  "at": "2026-11-16T06:15:58.284514+00:00",
+  "sourceRevision": "738c117",
+  "integratedRevision": "3ed5b74f9df6d0d8f31ef480cb179711add85edd",
+  "preview": "https://pure-pandora.tail323ebb.ts.net:20443/contatos",
+  "legacyPreview": "https://pure-pandora.tail323ebb.ts.net:19443",
+  "legacyRedirectsToIntegratedPreview": true,
+  "mainBranchIntentionallyUnchanged": true,
+  "unitTests": 83,
+  "checkedProjects": 12,
+  "nxTasks": 40,
+  "cachedTasks": 26,
+  "boundaries": {
+    "sourceFiles": 352,
+    "violations": 0
+  },
+  "codeChecks": {
+    "complete": true,
+    "results": [
+      {
+        "label": "admin-rebuild",
+        "exitCode": 0
+      },
+      {
+        "label": "all-checks",
+        "exitCode": 0
+      },
+      {
+        "label": "boundaries",
+        "exitCode": 0
+      }
+    ]
+  },
+  "reports": {
+    "admin-final": {
+      "at": "2026-11-16T05:59:57.003Z",
+      "origin": "http://localhost:4652",
+      "results": [
+        {
+          "name": "Dashboard: períodos, gráfico, brand e pendências independentes do período",
+          "passed": true
+        },
+        {
+          "name": "Tabela: paginação, tamanho, ordenação, reload e histórico do navegador",
+          "passed": true
+        },
+        {
+          "name": "Filtros combinados e diálogo: dados, foco, scroll e consulta preservados",
+          "passed": true
+        },
+        {
+          "name": "CSV e filtros pesquisáveis: teclado, chips e consulta completa",
+          "passed": true
+        },
+        {
+          "name": "Responsivo: shell, navegação móvel, cards e mensagem longa",
+          "passed": true
+        },
+        {
+          "name": "Vazio, carregamento, nova tentativa e links anteriores",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "failures": []
+    },
+    "settings-rest": {
+      "at": "2026-11-16T06:05:01.031Z",
+      "origin": "http://localhost:4652",
+      "results": [
+        {
+          "name": "Tabela: salvar, persistir, colunas, densidade, URL e falha de armazenamento",
+          "passed": true
+        },
+        {
+          "name": "Estados e responsividade: erro, nova tentativa, carregamento e teclado",
+          "passed": true
+        }
+      ],
+      "errors": []
+    },
+    "integration-verified": {
+      "observedAt": "2026-11-16T06:05:31.563Z",
+      "origins": {
+        "loja": "http://localhost:4650",
+        "entregador": "http://localhost:4651",
+        "admin": "http://localhost:4652"
+      },
+      "results": [
+        {
+          "name": "Sessão única; reinício com confirmação",
+          "passed": true
+        },
+        {
+          "name": "Criar, receber e confirmar: esquina",
+          "passed": true,
+          "createMs": 388,
+          "confirmMs": 660
+        },
+        {
+          "name": "Criar, receber e confirmar: central",
+          "passed": true,
+          "createMs": 283,
+          "confirmMs": 132
+        },
+        {
+          "name": "Métricas do admin refletem as duas conversas",
+          "passed": true
+        },
+        {
+          "name": "Perda de confirmação e reenvio não duplicam o registro",
+          "passed": true
+        },
+        {
+          "name": "Desconexão preserva dados e rascunho; reconexão recupera mudanças",
+          "passed": true
+        },
+        {
+          "name": "Reinício propaga, preserva rascunho e cenários locais ficam isolados",
+          "passed": true
+        },
+        {
+          "name": "Previews, navegação e evidências finais",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "insecure": []
+    },
+    "tailscale-admin": {
+      "at": "2026-11-16T06:08:46.115Z",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:20443",
+      "results": [
+        {
+          "name": "Filtros combinados e diálogo: dados, foco, scroll e consulta preservados",
+          "passed": true
+        },
+        {
+          "name": "CSV e filtros pesquisáveis: teclado, chips e consulta completa",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "failures": []
+    },
+    "tailscale-settings": {
+      "at": "2026-11-16T06:09:16.142Z",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:20443",
+      "results": [
+        {
+          "name": "Operação: motivo obrigatório, pausa, cancelamento, retomada e isolamento",
+          "passed": true
+        },
+        {
+          "name": "Tabela: salvar, persistir, colunas, densidade, URL e falha de armazenamento",
+          "passed": true
+        }
+      ],
+      "errors": []
+    },
+    "tailscale-attention": {
+      "at": "2026-11-16T06:14:19.236Z",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:20443",
+      "results": [
+        {
+          "name": "Atenção: validação, rascunhos, descarte e efeito sem mudar atendimento",
+          "passed": true
+        }
+      ],
+      "errors": []
+    }
+  },
+  "axeAudits": 32,
+  "axeViolations": {
+    "admin-final/axe-navigation-390.json": 0,
+    "admin-final/axe-dashboard-1024.json": 0,
+    "admin-final/axe-navigation-320.json": 0,
+    "admin-final/axe-error.json": 0,
+    "admin-final/axe-filter-popover.json": 0,
+    "admin-final/axe-dashboard-320.json": 0,
+    "admin-final/axe-dashboard-390.json": 0,
+    "admin-final/axe-loading.json": 0,
+    "admin-final/axe-activity.json": 0,
+    "admin-final/axe-table-1024.json": 0,
+    "admin-final/axe-dashboard-desktop.json": 0,
+    "admin-final/axe-detail-long-mobile.json": 0,
+    "admin-final/axe-empty-dashboard.json": 0,
+    "admin-final/axe-table-320.json": 0,
+    "admin-final/axe-table-390.json": 0,
+    "admin-final/axe-detail.json": 0,
+    "admin-final/axe-table-desktop.json": 0,
+    "admin-final/axe-empty-table.json": 0,
+    "settings-rest/axe-table-settings-desktop.json": 0,
+    "settings-rest/axe-table-1024.json": 0,
+    "settings-rest/axe-operation-1024.json": 0,
+    "settings-rest/axe-cards-preferences-mobile.json": 0,
+    "settings-rest/axe-table-320.json": 0,
+    "settings-rest/axe-table-390.json": 0,
+    "settings-rest/axe-operation-390.json": 0,
+    "settings-rest/axe-operation-320.json": 0,
+    "tailscale-admin/axe-filter-popover.json": 0,
+    "tailscale-admin/axe-detail.json": 0,
+    "tailscale-settings/axe-table-settings-desktop.json": 0,
+    "tailscale-settings/axe-pause-dialog.json": 0,
+    "tailscale-settings/axe-operation-desktop.json": 0,
+    "tailscale-settings/axe-cards-preferences-mobile.json": 0
+  },
+  "assets": {
+    "bricolage-BmIJQzag.woff2": {
+      "bytes": 205156,
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb",
+      "http": 200
+    },
+    "chama-horizontal-colorido-C6Jgplmf.svg": {
+      "bytes": 7314,
+      "sha256": "7dbc2528deed8cc993624f4086e854fc04a3517b734b8b0888bb3f0552007176",
+      "http": 200
+    },
+    "chama-horizontal-reverso-mj5TEslh.svg": {
+      "bytes": 7313,
+      "sha256": "cc287ce33ff5fec0decaea4076adfcec8536566f62a3a14c910b8db4a0cbcec7",
+      "http": 200
+    },
+    "dashboard-CVEw6XFo.js": {
+      "bytes": 372595,
+      "sha256": "e01b48789d948266a71fb4a90cc3b0ccab35a67830bc2a5e3c29b3bfdbcee192",
+      "http": 200
+    },
+    "favicon-Di0KMHha.svg": {
+      "bytes": 1129,
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378",
+      "http": 200
+    },
+    "index-CrslsTP5.js": {
+      "bytes": 836196,
+      "sha256": "42f1530b475c50ba266f03b722faf73c1c1b701836774b3cc6dfeddcdc6acd25",
+      "http": 200
+    },
+    "index-DN2COwFc.css": {
+      "bytes": 87344,
+      "sha256": "7fce89a09d12ceaea38f8ad3ebe09a6f5d06bbd0c16c41154b624567846c9af4",
+      "http": 200
+    },
+    "manrope-DfVztAU0.woff2": {
+      "bytes": 53696,
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e",
+      "http": 200
+    },
+    "settings-9fwKqFhk.js": {
+      "bytes": 52471,
+      "sha256": "c6d126691dc9a5d8d0019a2900bc5799a4e5c8a797bc81d228e062167c98e1c2",
+      "http": 200
+    }
+  },
+  "liveBefore": {
+    "status": "ok",
+    "sessionId": "b06a856c-327e-4fe4-8de3-10e445f5f7ba",
+    "revision": 0
+  },
+  "liveAfter": {
+    "status": "ok",
+    "sessionId": "b06a856c-327e-4fe4-8de3-10e445f5f7ba",
+    "revision": 0
+  },
+  "sessionPreserved": true,
+  "cleanupWorktrees": 3,
+  "allOtherTailscaleHandlersPreserved": true,
+  "referencesSha256": {
+    "docs/evidence/admin-v1/contatos-desktop.png": "2ea3147b1e24e4ee5751340936c2c40d53ac8dbd58c7770ddd6935442aa2bc23",
+    "packages/ui/bboss-port.json": "3e8362c265455fc223ed2a6e85a24df20002a605c435a272bb21f88a2d09526c"
+  },
+  "browserSandbox": true,
+  "certificateValidation": true,
+  "notes": [
+    "Contact data uses existing shared HTTP/SSE API; operational settings remain local to Admin.",
+    "Only visual preferences persist in browser.",
+    "Vite initial chunk still exceeds 500 kB.",
+    "Tests and screenshot review do not constitute user research."
+  ],
+  "concurrentIntegration": {
+    "sourceRevision": "862463dbd43bcba37d71af510a4c19b42deb0649",
+    "checksPassed": true,
+    "testCounts": [
+      9,
+      7,
+      22,
+      4,
+      4,
+      6,
+      8,
+      11,
+      17,
+      2
+    ],
+    "totalTests": 90,
+    "projects": 12,
+    "tasks": 40,
+    "cachedTasks": 34,
+    "privatePreviewSourceRevision": "738c117",
+    "note": "Preserved the completed portfolio work and its runtime contracts. Private preview evidence binds the earlier Admin deployment; no shared API restart was performed."
+  }
+}

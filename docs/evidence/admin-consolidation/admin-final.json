@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-16T05:59:57.003Z",
+  "origin": "http://localhost:4652",
+  "results": [
+    {
+      "name": "Dashboard: períodos, gráfico, brand e pendências independentes do período",
+      "passed": true
+    },
+    {
+      "name": "Tabela: paginação, tamanho, ordenação, reload e histórico do navegador",
+      "passed": true
+    },
+    {
+      "name": "Filtros combinados e diálogo: dados, foco, scroll e consulta preservados",
+      "passed": true
+    },
+    {
+      "name": "CSV e filtros pesquisáveis: teclado, chips e consulta completa",
+      "passed": true
+    },
+    {
+      "name": "Responsivo: shell, navegação móvel, cards e mensagem longa",
+      "passed": true
+    },
+    {
+      "name": "Vazio, carregamento, nova tentativa e links anteriores",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "failures": []
+}

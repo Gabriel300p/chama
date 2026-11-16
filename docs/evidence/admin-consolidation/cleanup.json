@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-16T05:41:46.693579+00:00",
+  "worktrees": [
+    {
+      "worktree": "/root/workspaces/chama-brand-case",
+      "head": "008a8fbeba871c6bb3aeba2adb79f706b9a1b9b3",
+      "branch": "feat/chama-brand-case",
+      "archive": "/root/workspaces/artifacts/chama-admin-sync-20261116/retired-worktrees/chama-brand-case-local-artifacts.tar.gz",
+      "bytes": 23939429,
+      "sha256": "2d2c1dbaa49adef39e44af3ef1c2caaa16af452f2f6a142b114d614839e23484",
+      "state": "removed; branch and artifacts retained",
+      "preservedMembers": 26,
+      "removeExitCode": 0
+    },
+    {
+      "worktree": "/root/workspaces/chama-central-brand",
+      "head": "9ac8d54d2060e3b62fa4c38f8eccf76b7078878a",
+      "branch": "feat/chama-central-brand",
+      "archive": "/root/workspaces/artifacts/chama-admin-sync-20261116/retired-worktrees/chama-central-brand-local-artifacts.tar.gz",
+      "bytes": 45860284,
+      "sha256": "63a33f2d342d4fe5abccebae68ca232dcac18e9a6a9a0593be0f0d953ff89c41",
+      "state": "removed; branch and artifacts retained",
+      "preservedMembers": 408,
+      "removeExitCode": 0
+    },
+    {
+      "worktree": "/root/workspaces/chama-requester-delivery",
+      "head": "e27ca62a7d96a01dec7da716bc268a00a267fa10",
+      "branch": "refactor/chama-requester-delivery",
+      "archive": "/root/workspaces/artifacts/chama-admin-sync-20261116/retired-worktrees/chama-requester-delivery-local-artifacts.tar.gz",
+      "bytes": 38488318,
+      "sha256": "e575365d1510bb7300a9133c33250e3a3f75e42a2f5adae6022db07f751f409d",
+      "state": "removed; branch and artifacts retained",
+      "preservedMembers": 291,
+      "removeExitCode": 0
+    }
+  ],
+  "completedAt": "2026-11-16T06:11:08.046741+00:00"
+}
