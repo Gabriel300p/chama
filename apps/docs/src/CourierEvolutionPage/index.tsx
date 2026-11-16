@@ -84,9 +84,7 @@ export function CourierEvolutionPage() {
 									<Link to="/engineering/process">
 										Construção com IA e fontes →
 									</Link>
-									<Link to="/product/delivery">
-										Consultar a entrega atual →
-									</Link>
+									<Link to="/product/delivery">Consultar a versão atual →</Link>
 								</div>
 							</>
 						),

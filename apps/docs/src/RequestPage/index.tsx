@@ -27,7 +27,9 @@ function RequestPage() {
 							<p>
 								O sucesso exige a criação do registro no serviço mockado (RN03).
 								Este fluxo especifica o comportamento do produto; a{" "}
-								<Link to="/product/delivery">entrega e suas evidências</Link>{" "}
+								<Link to="/product/delivery">
+									versão atual e suas evidências
+								</Link>{" "}
 								registram a implementação dos apps. Consulte também a{" "}
 								<Link to="/product/journey">jornada integrada</Link>.
 							</p>
