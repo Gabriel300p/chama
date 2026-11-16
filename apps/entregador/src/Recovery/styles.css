@@ -6,7 +6,7 @@
 	margin: 8px 22px 0;
 	padding: 12px 14px;
 	border-radius: 14px;
-	background: #232927;
+	background: var(--surface-raised);
 	color: #c2cfc8;
 	font-size: 12px;
 	line-height: 1.6;
@@ -50,14 +50,14 @@
 	padding: 12px 20px;
 	border: 0;
 	border-radius: 14px;
-	background: #2b3530;
+	background: var(--surface-hover);
 	color: #dce8e1;
 	font-weight: 600;
 }
 .courier-target-notice {
 	margin: 8px 22px;
 	padding: 12px 14px;
-	background: #232927;
+	background: var(--surface-raised);
 	color: #c2cfc8;
 	border-radius: 14px;
 	font-size: 12px;

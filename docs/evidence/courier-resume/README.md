@@ -1,0 +1,9 @@
+# Retomada e acabamento do Entregador
+
+A revisão atende aos relatos de estado antigo após inatividade e aos ajustes visuais pedidos por Gabriel. A retomada consulta contatos e configurações, renova SSE e usa o skeleton durante a reconciliação. Leitura de avisos e seleção continuam na mesma operação; gestos e drawers são recriados. Não há regra de trinta segundos nem fila de confirmações.
+
+Os avisos de tempo voltaram ao drawer com leitura própria. A entrada por push é consumida uma vez e o aviso antigo pode ser fechado. Saudação menor, ícones de 20 px em botões de 48 px separados por 12 px, card sem borda e referência completa do pedido em layouts estreitos.
+
+Fundos alinhados à referência do Admin publicado, inspecionada visualmente: #101112, #17191b e #252729. [Origem e contribuição](admin-reference.json). O refinamento está em [capturas e oito casos locais](final-style/report.json). Tipos e lint passaram; os 46 testes de lógica e as fronteiras foram verificados na implementação da retomada. A checagem Axe do drawer voltou a passar após ajustar o contraste do texto de confirmação na nova paleta.
+
+O primeiro deploy e seus seis casos públicos ficam preservados em public-v1. O recibo final identifica a publicação seguinte, feita a partir de fonte limpa. A API existente e os dados públicos não são reiniciados nem alterados pelos testes; as falhas e pedidos longos são controlados nas respostas do navegador de QA. Nenhum serviço pago novo. A reprodução física no celular de Gabriel continua distinta da automação em viewport móvel.

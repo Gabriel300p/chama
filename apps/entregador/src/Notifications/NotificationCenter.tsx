@@ -112,7 +112,7 @@ export function NotificationCenter({
 				}}
 			>
 				<Drawer.Trigger
-					className="notice-trigger notification-trigger relative grid size-11 shrink-0 place-items-center rounded-full border-0 bg-[#343a37] text-[#7cc9b7]"
+					className="notice-trigger notification-trigger relative grid size-12 shrink-0 place-items-center rounded-full border-0 bg-(--surface-raised) text-[#7cc9b7]"
 					data-pulsing={notifications.phase === "pulsing"}
 					data-pulse-id={notifications.pulseId}
 					aria-label={`Notificações, ${unread} não lidas`}

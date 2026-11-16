@@ -1,0 +1,17 @@
+{
+  "source": "https://chama-admin.vercel.app",
+  "capture": "admin-reference.png",
+  "sha256": "e235f202156451f4ee01c54f002b8fe78f43a60f8c959f161d1ba7e17112020e",
+  "observedTokens": {
+    "background": "#101112",
+    "surface": "#17191b",
+    "raised": "#252729",
+    "shell": "#141617"
+  },
+  "contribution": "neutral grayscale surfaces, card/panel hierarchy and quiet backgrounds; preserve action and status accents",
+  "feedback": {
+    "scope": "Chama Entregador backgrounds",
+    "text": "Troque as cores de fundo para ficar com o cinza mais parecido com o do app admin"
+  },
+  "analysis": "in-session visual inspection; no paid analysis"
+}

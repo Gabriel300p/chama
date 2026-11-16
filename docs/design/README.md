@@ -112,3 +112,10 @@ O h1 da visão geral passa a “O bairro chama.”, vindo da hero aprovada. O me
 Correção seguinte de Gabriel: “O bairro” e “chama.” em duas linhas, com “A conversa começa.” abaixo. O acesso à landing ganha um botão contornado na própria hero e destaque de superfície/borda no menu, preservando a hierarquia editorial existente. [Verificação publicada](../evidence/chama-home-brand-links/hero-emphasis/README.md).
 
 Direção atual, após novo pedido: “O bairro chama.” inteiro em uma linha. A hero usa os pesos reais da landing (500 no título, 450 na frase de apoio), com eixo óptico e espaçamentos conferidos no navegador. O tamanho se adapta até 320px. O botão destacado permanece. [Comparação tipográfica e publicação](../evidence/chama-home-brand-links/typography/README.md).
+
+
+## Entregador · fundos alinhados ao Admin · 16/11/2026
+
+Gabriel pediu: “Troque as cores de fundo para ficar com o cinza mais parecido com o do app admin”. A referência foi o Admin publicado, inspecionado no navegador: fundo #101112, cards #17191b e superfícies elevadas #252729. Esses tons guiam card, drawers, controles e skeleton do Entregador; a tonalidade marrom e a luz laranja de fundo saem. Cores de ação e de estado continuam indicando sua função. A direção se aplica ao Entregador do Chama, sem converter o pedido em preferência global. [Captura e origem](../evidence/courier-resume/admin-reference.json).
+
+No mesmo refino: card do carrossel sem contorno, ícones de 20 px em botões de 48 px com 12 px entre os controles do header, saudação menor e referência completa do pedido com quebra conforme o espaço disponível.

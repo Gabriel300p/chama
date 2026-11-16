@@ -34,7 +34,7 @@ export function CourierHeader({
 					</span>
 				</span>
 			</div>
-			<div className="courier-header-actions">
+			<div className="courier-header-actions flex shrink-0 items-center gap-3">
 				{shared && <QrCode key={pair.id} pair={pair} />}
 				{children}
 			</div>

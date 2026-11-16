@@ -130,7 +130,19 @@ try {
 				.withTags(["wcag2a", "wcag2aa"])
 				.analyze();
 			report.axe.push(audit.violations.map((v) => v.id));
-			assert.equal(audit.violations.length, 0);
+			assert.equal(
+				audit.violations.length,
+				0,
+				JSON.stringify(
+					audit.violations.map((v) => ({
+						id: v.id,
+						nodes: v.nodes.map((n) => ({
+							html: n.html,
+							summary: n.failureSummary,
+						})),
+					})),
+				),
+			);
 			await p.screenshot({ path: output + "/drawer.png" });
 			assert.equal(writes, 0);
 			await p.context().close();
@@ -389,7 +401,7 @@ try {
 					assert.ok(measurements.greeting <= 20);
 					assert.ok(
 						measurements.controls.every(
-							(c) => c.width >= 44 && c.width <= 44.1 && c.icon <= 20,
+							(c) => c.width >= 48 && c.width <= 48.1 && c.icon <= 20,
 						),
 						JSON.stringify(measurements),
 					);

@@ -22,7 +22,7 @@
 .courier-skeleton .skeleton-card {
 	padding: 24px;
 	border-radius: 24px;
-	background: #1b1d1f;
+	background: var(--surface);
 }
 .courier-skeleton .skeleton-store,
 .courier-skeleton .skeleton-row,

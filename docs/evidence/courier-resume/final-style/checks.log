@@ -1,0 +1,23 @@
+
+ NX   Running targets typecheck, lint for project entregador:
+
+- entregador
+
+
+
+> nx run entregador:lint
+
+> biome check apps/entregador/src
+
+Checked 63 files in 156ms. No fixes applied.
+
+> nx run entregador:typecheck
+
+> tsc -p apps/entregador/tsconfig.json
+
+
+
+
+ NX   Successfully ran targets typecheck, lint for project entregador
+
+

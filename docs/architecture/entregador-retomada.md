@@ -49,4 +49,7 @@ Automação de eventos de ciclo de vida e inspeção em viewport móvel não equ
 
 ## Ajustes visuais incluídos no mesmo pedido
 
-Saudação reduzida para 18 px em telas estreitas e 20 px nas demais. Ícones do header usam 20 px, com controles circulares de 44 px. O cabeçalho do card usa quebra intrínseca de flex: uma referência que não cabe ao lado da loja ocupa a linha seguinte e pode quebrar dentro do texto, sem cortar ou esconder parte do pedido. A decisão depende do espaço disponível, sem regra de contagem de caracteres para escolher o layout. Casos numéricos e alfanuméricos de quarenta caracteres foram verificados em 320, 390 e 768 px.
+Saudação reduzida para 18 px em telas estreitas e 20 px nas demais. Ícones do header usam 20 px, com controles circulares de 48 px e intervalo de 12 px após o ajuste solicitado por Gabriel. O cabeçalho do card usa quebra intrínseca de flex: uma referência que não cabe ao lado da loja ocupa a linha seguinte e pode quebrar dentro do texto, sem cortar ou esconder parte do pedido. A decisão depende do espaço disponível, sem regra de contagem de caracteres para escolher o layout. Casos numéricos e alfanuméricos de quarenta caracteres foram verificados em 320, 390 e 768 px.
+
+
+Refino posterior ao primeiro deploy: contorno e linha superior decorativa removidos do card do carrossel. Os ícones do header continuam com 20 px; o pedido de aumentar os botões refere-se aos alvos de notificação e QR/download, agora com 48 px e mais espaço entre eles.

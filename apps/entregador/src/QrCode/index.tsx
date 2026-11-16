@@ -58,7 +58,7 @@ export function QrCode({ pair }: { pair: Participant }) {
 			<Drawer.Trigger asChild>
 				<Button
 					variant="ghost"
-					className="courier-qr-trigger grid size-11 shrink-0 place-items-center rounded-full border-0 bg-[#282c2a] p-0 text-[#bbc2be] hover:bg-[#343936] hover:text-[#e4e8e5]"
+					className="courier-qr-trigger grid size-12 shrink-0 place-items-center rounded-full border-0 bg-(--surface-raised) p-0 text-[#bbc2be] hover:bg-(--surface-hover) hover:text-[#e4e8e5]"
 					aria-label="Instalar app ou abrir QR Code"
 					title="Instalar app ou abrir QR Code"
 				>

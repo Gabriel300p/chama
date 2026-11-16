@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-11-16T23:13:18.142650+00:00",
+  "deploymentId": "dpl_tam1u6k276HeqruzWEMEHfndpqgY",
+  "sourceRevision": "a94d95d7ae0be112bfdb726e5a7195d8266575fa",
+  "integratedConsumerRevision": "61ee8695a05e88c975e7f69fb1b9438eb5d71728",
+  "origin": "https://chama-entregador.vercel.app",
+  "publicChecks": 6,
+  "localChecks": 8,
+  "typecheckLintTests": "46 tests across entregador, data, transport; types and lint passed",
+  "boundaries": "413 source files passed",
+  "temporaryVerificationAccess": "two CLI-generated automation bypasses revoked; count returned to zero",
+  "apiRestarted": false,
+  "newPaidServices": false,
+  "physicalMobileValidation": "pending user verification"
+}

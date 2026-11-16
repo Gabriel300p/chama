@@ -44,7 +44,7 @@ function ContactFocus({
 		: null;
 	return (
 		<article
-			className="contact-card"
+			className="contact-card border-0 bg-(--surface)"
 			aria-label={`Contato do pedido ${contact.reference}`}
 		>
 			<div className="card-reading">

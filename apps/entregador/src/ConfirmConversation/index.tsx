@@ -20,7 +20,7 @@ function ConfirmConversation({
 			label="Deslize para confirmar"
 			doneLabel="Conversa confirmada"
 			errorLabel="Não foi possível confirmar. Tente novamente."
-			color="#46423D"
+			color="var(--surface-hover)"
 			threshold={0.9}
 			disabled={disabled}
 			ariaLabel={`Confirmar conversa do pedido ${contact.reference}. Deslize até o fim, toque duas vezes ou pressione Enter.`}

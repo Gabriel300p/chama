@@ -2,10 +2,10 @@
 .courier-confirm {
 	min-width: 0;
 	--stc-font: Manrope, sans-serif;
-	--stc-track: #282523;
+	--stc-track: var(--surface-raised);
 	--stc-fill: #a7c4b5;
 	--stc-knob-ink: #f2f1ef;
-	--stc-label-color: #ddd8d2;
+	--stc-label-color: #fff;
 	--stc-label-size: 12px;
 	--stc-success: var(--brand-teal);
 	--stc-success-ink: var(--brand-cream);
