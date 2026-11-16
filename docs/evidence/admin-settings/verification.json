@@ -1,0 +1,170 @@
+{
+  "at": "2026-11-16T04:57:45.466076+00:00",
+  "baseRevision": "18a420b566aaf88aaa2552c0e3e05cb48bd95983",
+  "scope": "Admin: disponibilidade simulada, atenção global e preferências da tabela",
+  "preview": "https://pure-pandora.tail323ebb.ts.net:19443/configuracoes",
+  "privatePreview": true,
+  "browserReports": {
+    "operation-and-attention": {
+      "at": "2026-11-16T04:54:41.085Z",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:19443",
+      "results": [
+        {
+          "name": "Operação: motivo obrigatório, pausa, cancelamento, retomada e isolamento",
+          "passed": true
+        },
+        {
+          "name": "Atenção: validação, rascunhos, descarte e efeito sem mudar atendimento",
+          "passed": true
+        }
+      ],
+      "errors": []
+    },
+    "preferences-and-states": {
+      "at": "2026-11-16T04:57:08.503Z",
+      "origin": "https://pure-pandora.tail323ebb.ts.net:19443",
+      "results": [
+        {
+          "name": "Tabela: salvar, persistir, colunas, densidade, URL e falha de armazenamento",
+          "passed": true
+        },
+        {
+          "name": "Estados e responsividade: erro, nova tentativa, carregamento e teclado",
+          "passed": true
+        }
+      ],
+      "errors": []
+    },
+    "contacts-regression": {
+      "at": "2026-11-16T04:53:43.850Z",
+      "origin": "http://localhost:4322",
+      "results": [
+        {
+          "name": "Tabela: paginação, tamanho, ordenação, reload e histórico do navegador",
+          "passed": true
+        },
+        {
+          "name": "Filtros combinados e diálogo: dados, foco, scroll e consulta preservados",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "failures": []
+    }
+  },
+  "axeViolations": {
+    "production/axe-pause-dialog.json": 0,
+    "production/axe-operation-desktop.json": 0,
+    "production-table/axe-table-settings-desktop.json": 0,
+    "production-table/axe-table-1024.json": 0,
+    "production-table/axe-operation-1024.json": 0,
+    "production-table/axe-cards-preferences-mobile.json": 0,
+    "production-table/axe-table-320.json": 0,
+    "production-table/axe-table-390.json": 0,
+    "production-table/axe-operation-390.json": 0,
+    "production-table/axe-operation-320.json": 0,
+    "regression/axe-detail.json": 0,
+    "regression/axe-table-desktop.json": 0
+  },
+  "axeAudits": 12,
+  "unitTests": {
+    "admin": 14,
+    "domain": 9,
+    "demo": 12,
+    "data": 2,
+    "total": 37
+  },
+  "checks": {
+    "command": "NX_DAEMON=false npm exec -- nx run-many -t typecheck,lint,test,build --projects=admin,chama-ui,chama-data,chama-demo,chama-domain,loja,entregador,docs --parallel=3",
+    "result": "Nx reports successful completion for 8 projects; tests run where configured",
+    "boundaries": {
+      "sourceFiles": 233,
+      "violations": 0
+    },
+    "browser": "Project Playwright runner, Chromium sandbox enabled, disposable profile, no certificate bypass",
+    "viewports": [
+      320,
+      390,
+      1024,
+      1440
+    ]
+  },
+  "deployedRoutes": {
+    "/": {
+      "http": 200,
+      "sha256": "a598be81f23cfa1ed88ef7a72947af0984f2135509dc378c87e87dba7d1fa7b0"
+    },
+    "/contatos": {
+      "http": 200,
+      "sha256": "a598be81f23cfa1ed88ef7a72947af0984f2135509dc378c87e87dba7d1fa7b0"
+    },
+    "/configuracoes": {
+      "http": 200,
+      "sha256": "a598be81f23cfa1ed88ef7a72947af0984f2135509dc378c87e87dba7d1fa7b0"
+    }
+  },
+  "servedAssets": {
+    "Storefront.es-DGKHqKsp.js": {
+      "http": 200,
+      "bytes": 4051,
+      "sha256": "ebeda405126f51598728a1be0a2d67bbfb964c96350326aa65b32d0d6810bcf6"
+    },
+    "bricolage-BmIJQzag.woff2": {
+      "http": 200,
+      "bytes": 205156,
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    "chama-horizontal-reverso-mj5TEslh.svg": {
+      "http": 200,
+      "bytes": 7313,
+      "sha256": "cc287ce33ff5fec0decaea4076adfcec8536566f62a3a14c910b8db4a0cbcec7"
+    },
+    "dashboard-Sa7N_1T9.js": {
+      "http": 200,
+      "bytes": 372949,
+      "sha256": "68fc677a6c405c029bcf634f3b84de695c28894f06ae614065741291beec4d90"
+    },
+    "favicon-Di0KMHha.svg": {
+      "http": 200,
+      "bytes": 1129,
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    "index-BBZ381Cc.js": {
+      "http": 200,
+      "bytes": 572954,
+      "sha256": "76c58004bbb1106bc63c9e81f3506e1050658c70e880051ec7c2167facb9eb49"
+    },
+    "index-CKV63Czy.css": {
+      "http": 200,
+      "bytes": 54433,
+      "sha256": "ca12dc6da79885366eb6a30c61d319f962969c54039cc348a6b3dfaee02b0a17"
+    },
+    "manrope-DfVztAU0.woff2": {
+      "http": 200,
+      "bytes": 53696,
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    "settings-CUw7XijJ.js": {
+      "http": 200,
+      "bytes": 57443,
+      "sha256": "3ed562ebecb6a40185851a9abe78fd844609bd59c9e05985fc843e355de7bd85"
+    }
+  },
+  "reusedVisualReferencesSha256": {
+    "docs/evidence/admin-v1/dashboard-desktop.png": "1e9e519b36a2e8a2b37dd032121c26724327ed0069e2460ffc9ad9e9c537d13c",
+    "docs/brand/case/previews/dark-guide.png": "c1c9aedc3781eebb5703284b2ac8ba41a94f0ab53a25e47bb9786ac256d51303"
+  },
+  "visualReview": [
+    "operation-desktop.png",
+    "table-settings-desktop.png",
+    "operation-mobile.png",
+    "table-settings-mobile.png"
+  ],
+  "limits": [
+    "Disponibilidade e limiar em memória; não bloqueiam o app da loja e reiniciam ao recarregar.",
+    "Somente preferências visuais persistem no navegador; sem sincronização entre dispositivos.",
+    "Sem backend, autenticação, histórico de pausas ou notificações.",
+    "Chunk inicial continua acima de 500 kB; Vite emite aviso.",
+    "Sem commit, push, serviço externo ou custo recorrente novo."
+  ]
+}

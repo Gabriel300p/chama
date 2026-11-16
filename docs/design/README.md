@@ -60,9 +60,23 @@ Plano alinhado com Gabriel: atualizar a Central, manter claro e escuro, organiza
 
 A implementação reutilizável fica em `@chama/ui/brand-theme.css`, ativada por `data-chama-theme`; Brand oferece a variante opcional `approved`. Os padrões anteriores continuam ativos nos apps até uma migração própria. A regra anterior de apenas tema escuro continua válida para a landing da marca. [Contrato, manutenção e validação da Central](../entrega-chama/central-marca.md).
 
-## Solicitante · componentes originais B-Boss · 16/11/2026
+## Admin · dashboard e contatos · 16/11/2026
 
-Correção aprovada: usar as implementações originais da família CRUD/filtros/toast, mantendo a direção escura Chama escolhida acima. O guia escuro já inspecionado contribui com superfícies, tipografia e contraste; a B-Boss em c88dee28 contribui com composição controlada, ordenação ASC/DESC, paginação numerada, filtros pesquisáveis com seleção e cartões expansíveis. Não estabelece uma nova direção de marca. O admin permanece fora da migração. [Origem e adaptações](../../packages/ui/REUSE.md).
+Esta revisão substitui a direção clara anterior somente em `apps/admin`. A identidade é a brand Chama C — Assinatura, com vetores e tokens canônicos de `@chama/assets`: base grafite, superfícies em dois níveis, laranja nas ações e navegação ativa, teal de apoio, Bricolage Grotesque nos títulos e Manrope no corpo. Os indicadores e gráficos não usam cores ou regras da B-Boss.
+
+Gabriel definiu: “Nada de aparencia especifica da B-Boss. Já temos a brand da chama”, confirmou o guia escuro atual, escolheu consulta completa de contatos, pendências de todos os períodos e detalhe em diálogo central. B-Boss é referência de arquitetura e comportamento: `app/features/shared`, shell com navegação recolhível, tabela controlada, paginação e cards no celular. A revisão de referência é `Gabriel300p/bboss@c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6`, confirmada no remoto durante o planejamento.
+
+Referências com pixels inspecionados: [guia escuro do Chama](../brand/case/previews/dark-guide.png), para hierarquia, papéis das cores e superfícies; [solicitante atual](../evidence/chama-requester-fields/desktop.png), para aplicação da identidade e agrupamento sem contornos decorativos. A captura local da B-Boss `bboss-portfolio-kit-artifacts-20261110/captures/corrected/management-raw.png` foi inspecionada somente para composição e alcance do shell, sem adoção de aparência. O corpus Pandora foi consultado no planejamento; nenhuma direção de mercado adicional foi selecionada. O feedback acima aplica-se ao Admin Chama.
+
+Dashboard: quatro indicadores, volume, distribuição por loja, pendências mais antigas e atividade recente. O período governa indicadores e gráficos; o bloco de pendências identifica explicitamente seu alcance global. Tabela: filtros rotulados, ordenação, paginação e detalhes sem perder consulta ou foco. Desktop mantém navegação lateral; celular usa menu modal e cards. Movimento curto e preferência de movimento reduzido preservados. [Registro de entrega e validação](../entrega-chama/admin-v1.md).
+
+## Admin · configurações de operação e tabela · 16/11/2026
+
+A configuração preserva a direção escura do Admin: os mesmos tokens, fontes, superfícies e diálogo central. Referências recuperadas e novamente inspecionadas: `docs/evidence/admin-v1/dashboard-desktop.png`, para shell, hierarquia e espaçamento; `docs/brand/case/previews/dark-guide.png`, para papéis das cores, contraste e campos. Não foi adotada outra direção estética.
+
+Gabriel escolheu Operação e Tabela, motivo obrigatório em texto livre para pausar, tempo de atenção único para toda a operação (15 minutos iniciais), preferências de visualização persistidas no navegador e aplicação por Salvar/Descartar. Configurações possui abas Operação/Tabela, sem substituir a navegação principal; os rascunhos são preservados ao alternar abas. A disponibilidade e seus motivos ficam no mock do Admin, e a tela explica seu alcance. O tempo configurado produz um sinal de atenção com ícone/texto no dashboard, tabela e cards, sem mudar atendimento.
+
+Loja/contato, entregador e espera podem ser ocultados. Pedido/data, situação e detalhes continuam presentes. Densidade confortável/compacta mantém os controles utilizáveis. Preferências locais afetam também os cards no celular. As evidências desta rodada ficam em `docs/evidence/admin-settings`; o registro funcional continua na [entrega do Admin](../entrega-chama/admin-v1.md).
 
 ## Central · apresentação WeFit · 16/11/2026
 
@@ -71,7 +85,9 @@ Gabriel escolheu revisar toda a Central com direção editorial da marca aprovad
 Referências reutilizadas e inspecionadas: guia escuro aprovado para papéis de cor e hierarquia; capturas da Central para navegação e leitura; capturas reais dos três apps em `docs/evidence/chama-shared-service` para a narrativa da implementação. Foto da lojista e mockup de celular vêm dos assets de IA já aprovados. Títulos expressivos, largura de leitura controlada, espaço e imagens substituem densidade na abertura; tabelas e diagramas continuam disponíveis no aprofundamento. Índice recolhível depois da abertura no celular. Laranja pontual, teal de apoio, Bricolage/Manrope e preferência de tema existentes preservados.
 
 Esta decisão vale para a Central do Chama. Não redesenha os apps, a landing ou o símbolo. Acesso externo à banca fica para etapa posterior à revisão pelo Tailscale. [Contrato da revisão](../entrega-chama/central-wefit.md).
+## Solicitante · componentes originais B-Boss · 16/11/2026
 
+Correção aprovada: usar as implementações originais da família CRUD/filtros/toast, mantendo a direção escura Chama escolhida acima. O guia escuro já inspecionado contribui com superfícies, tipografia e contraste; a B-Boss em c88dee28 contribui com composição controlada, ordenação ASC/DESC, paginação numerada, filtros pesquisáveis com seleção e cartões expansíveis. Não estabelece uma nova direção de marca. O admin permanece fora da migração. [Origem e adaptações](../../packages/ui/REUSE.md).
 
 ## Home da Central · cards 3D · 16/11/2026
 

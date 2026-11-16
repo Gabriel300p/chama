@@ -1,0 +1,34 @@
+import { z } from "zod";
+
+const ContactSearchSchema = z.object({
+	search: z.string().catch(""),
+	status: z.enum(["all", "pending", "attended"]).catch("all"),
+	store: z.string().catch("all"),
+	courier: z.string().catch("all"),
+	period: z.enum(["today", "7d", "30d", "all"]).catch("today"),
+	page: z.coerce
+		.number()
+		.int()
+		.positive()
+		.max(Number.MAX_SAFE_INTEGER)
+		.catch(1),
+	pageSize: z.coerce
+		.number()
+		.pipe(z.union([z.literal(10), z.literal(25), z.literal(50)]))
+		.catch(10),
+	sort: z
+		.enum(["createdAt", "reference", "store", "courier", "status", "waiting"])
+		.catch("createdAt"),
+	direction: z.enum(["asc", "desc"]).catch("desc"),
+});
+// Route input retains absence, so a saved preference can supply pageSize.
+const ContactRouteSearchSchema = ContactSearchSchema.extend({
+	pageSize: z.coerce
+		.number()
+		.pipe(z.union([z.literal(10), z.literal(25), z.literal(50)]))
+		.optional()
+		.catch(undefined),
+});
+type ContactSearch = z.infer<typeof ContactSearchSchema>;
+export { ContactSearchSchema, ContactRouteSearchSchema };
+export type { ContactSearch };
