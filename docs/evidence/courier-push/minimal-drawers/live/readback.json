@@ -1,0 +1,80 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:24443",
+  "release": {
+    "revision": "ea6c89836790cbb2c13ae3b6e7029027a0c5ab9d",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T17:43:15.120Z",
+    "apps": [
+      "entregador",
+      "loja",
+      "admin"
+    ]
+  },
+  "checkedAt": "2026-11-16T17:44:53.814Z",
+  "checks": [
+    {
+      "path": "/loja/index.html",
+      "sha256": "a79558cbdef65162ec2b37a1fbcd62d3eb989b4628becea23ca875caae7a0100"
+    },
+    {
+      "path": "/entregador/index.html",
+      "sha256": "cdcf601e61a1906c10e1dfc2aacabb6919475e734b36b1792f75f8c2c042f33e"
+    },
+    {
+      "path": "/admin/index.html",
+      "sha256": "a6d566816bad95cb7e1d87a2121364b6d05ed63b2c31ee75459f92740099fa89"
+    },
+    {
+      "path": "/entregador/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/entregador/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "qrWidth": 48,
+      "qrHeight": 48,
+      "radius": "50%",
+      "text": "",
+      "color": "rgb(187, 194, 190)",
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "qrWidth": 48,
+      "qrHeight": 48,
+      "radius": "50%",
+      "text": "",
+      "color": "rgb(187, 194, 190)",
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "qrWidth": 48,
+      "qrHeight": 48,
+      "radius": "50%",
+      "text": "",
+      "color": "rgb(187, 194, 190)",
+      "overlap": false,
+      "overflow": false
+    }
+  ],
+  "worker": {
+    "scope": "https://pure-pandora.tail323ebb.ts.net:24443/entregador/",
+    "script": "https://pure-pandora.tail323ebb.ts.net:24443/entregador/sw.js"
+  },
+  "previousDeckVerified": true,
+  "inlineCopyVerified": true,
+  "invitationScrubbed": true,
+  "settingsUnchanged": true,
+  "apiProcessPreserved": true,
+  "otherServeHandlersPreserved": true,
+  "physicalDeviceDeliveryVerified": false,
+  "errors": []
+}

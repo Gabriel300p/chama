@@ -95,7 +95,6 @@ try {
 	const context = await browser.newContext({
 		viewport: { width: 1440, height: 1000 },
 		locale: "pt-BR",
-		permissions: ["clipboard-read", "clipboard-write"],
 	});
 	context.on("page", (page) =>
 		page.on("pageerror", (error) => errors.push(error.message)),
@@ -110,6 +109,9 @@ try {
 		page.getByRole("dialog", { name: "Receba os avisos" }),
 	).toBeVisible();
 	await page.getByRole("button", { name: "Agora não", exact: true }).click();
+	// Granting only clipboard at context creation implicitly denies other permissions.
+	// Keep the native entry state intact, then grant clipboard for the copy check.
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	for (const width of [320, 390, 768]) {
 		await page.setViewportSize({ width, height: 844 });
 		await page.evaluate(() => document.fonts.ready);
