@@ -1,0 +1,62 @@
+{
+  "status": "READY",
+  "target": "production",
+  "framework": "Vite / React",
+  "sourceRevision": "2d70e6a54cd7a8fc5af7834e51d7102d1a74faea",
+  "integratedRevision": "c77e9b3",
+  "brandKit": "2.1.2",
+  "central": {
+    "url": "https://chama-portfolio.vercel.app/brand",
+    "deploymentId": "dpl_EPLvH9Gf9L9iCewYmhDEno9mcTj2",
+    "deploymentUrl": "https://chama-portfolio-lkh4adbxu-gabriel300ps-projects.vercel.app"
+  },
+  "landing": {
+    "url": "https://chama-marca-jade.vercel.app",
+    "deploymentId": "dpl_7LMFgY79gce5jgWteVUkTXQQhYKp",
+    "deploymentUrl": "https://chama-marca-8xbxemq6p-gabriel300ps-projects.vercel.app"
+  },
+  "private": {
+    "central": "https://pure-pandora.tail323ebb.ts.net:14443/brand",
+    "landing": "https://pure-pandora.tail323ebb.ts.net:18443/",
+    "tlsVerified": true,
+    "previousAssetsRetained": true,
+    "indexReplacedLast": true
+  },
+  "candidateAuthenticatedFiles": 27,
+  "publicAnonymousFiles": 179,
+  "privateReadbackFiles": 18,
+  "otherAppFilesRetained": 34,
+  "apiAndTailscaleConfiguration": "unchanged",
+  "productionErrorScan": {
+    "central": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T19:37:20.587Z",
+        "end": "2026-11-16T19:42:20.587Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    },
+    "landing": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T19:37:20.760Z",
+        "end": "2026-11-16T19:42:20.760Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    }
+  },
+  "drains": "Existing configuration preserved; not audited.",
+  "monitoring": "Point-in-time browser, byte readback and runtime error checks; no new monitoring service.",
+  "remainingWork": [],
+  "newServices": []
+}

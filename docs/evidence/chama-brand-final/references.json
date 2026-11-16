@@ -1,0 +1,28 @@
+[
+  {
+    "project": "Chama / guia da marca",
+    "source": "https://www.ibm.com/design/language/resources/",
+    "sourceResponseSha256": "142f5fdf5666dd7738f8bb1c8f13af7f3fef543cccbd5f9a58d7719c7826a403",
+    "capture": "/root/workspaces/artifacts/chama-brand-final-20261116/references/ibm.png",
+    "captureSha256": "800246ed2503c2aff1490def28bda207cdef5827b9e0f40ad84414596e49602e",
+    "capturedAt": "2026-11-16T19:41:05.261Z",
+    "contribution": "Índice persistente, capítulos temáticos e acesso previsível a recursos.",
+    "selection": "Escolha de Gabriel no planejamento desta entrega; escopo específico da Central.",
+    "evidence": "Página e captura inspecionadas; sem inferência de timing a partir da imagem.",
+    "pendingChoices": [],
+    "inspectedEvidence": "Planejamento: página e estrutura. Recaptura final: abertura e índice (IBM), abertura e escala visual (Dropbox)."
+  },
+  {
+    "project": "Chama / guia da marca",
+    "source": "https://brand.dropbox.com/logo",
+    "sourceResponseSha256": "0524b70c5d78476812fc90b6fffcad874f0cf1ffd9dddf1e2c3c0607562b25ce",
+    "capture": "/root/workspaces/artifacts/chama-brand-final-20261116/references/dropbox.png",
+    "captureSha256": "bc477d97351b7d1886d4930038b167e68cc4230e526bfa9d8af86c0330ee4a05",
+    "capturedAt": "2026-11-16T19:41:10.699Z",
+    "contribution": "Exemplos visuais amplos junto de regras curtas; categorias de identidade e expressão.",
+    "selection": "Escolha de Gabriel no planejamento desta entrega; escopo específico da Central.",
+    "evidence": "Página e captura inspecionadas; sem inferência de timing a partir da imagem.",
+    "pendingChoices": [],
+    "inspectedEvidence": "Planejamento: página e estrutura. Recaptura final: abertura e índice (IBM), abertura e escala visual (Dropbox)."
+  }
+]

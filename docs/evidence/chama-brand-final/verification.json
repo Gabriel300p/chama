@@ -1,0 +1,267 @@
+{
+  "runtimeSourceRevision": "2d70e6a54cd7a8fc5af7834e51d7102d1a74faea",
+  "integratedRevision": "c77e9b3",
+  "archive": "archive/chama-brand-before-final-cleanup-20261116",
+  "kit": {
+    "version": "2.1.2",
+    "logos_svg": 15,
+    "logos_png": 30,
+    "logos_pdf": 30,
+    "modelos_pdf": 4,
+    "approved_sources_unchanged": true,
+    "vector_pdfs": true,
+    "print_proof_performed": false,
+    "zip_bytes": 7146549,
+    "sha256": "7c109aea86e1d2fae0791ae052800fddea256758127f06950450d2012ad2dfb9"
+  },
+  "guide": {
+    "local": {
+      "passed": true,
+      "checks": 51,
+      "audits": 42,
+      "errors": [],
+      "reportSha256": "f091d67e20fb7a9fb58be09d7e292f0074fc0d151a4443b6db84d93eee82252b"
+    },
+    "public": {
+      "passed": true,
+      "checks": 37,
+      "audits": 28,
+      "errors": [],
+      "reportSha256": "7b5afca185eb1429d7b7f223cd6589a6b54c08af15a68c3eefaf39659a89ab9f"
+    },
+    "private": {
+      "passed": true,
+      "checks": 37,
+      "audits": 28,
+      "errors": [],
+      "reportSha256": "fbf1a542941da10a22ad2fa4293b674ad0c57097a2320250bbd8a80c2012691f"
+    }
+  },
+  "landing": {
+    "comparison": {
+      "origin": "http://127.0.0.1:4809/",
+      "viewports": [
+        {
+          "width": 1440,
+          "overflow": false,
+          "referenceMaxDeltaPx": 0
+        },
+        {
+          "width": 1024,
+          "overflow": false,
+          "referenceMaxDeltaPx": 0
+        },
+        {
+          "width": 768,
+          "overflow": false,
+          "referenceMaxDeltaPx": 0
+        },
+        {
+          "width": 390,
+          "overflow": false,
+          "referenceMaxDeltaPx": 0
+        },
+        {
+          "width": 320,
+          "overflow": false,
+          "referenceMaxDeltaPx": 0
+        }
+      ],
+      "errors": [],
+      "fonts": {
+        "bricolage": true,
+        "manrope": true,
+        "loaded": [
+          "Bricolage",
+          "Manrope"
+        ]
+      },
+      "zip": {
+        "bytes": 7146549,
+        "sha256": "7c109aea86e1d2fae0791ae052800fddea256758127f06950450d2012ad2dfb9"
+      },
+      "downloadLinks": 7,
+      "interactions": [
+        "primary action",
+        "context open/close",
+        "keyboard focus/activation",
+        "phone input",
+        "disabled action",
+        "anchor navigation",
+        "ZIP download",
+        "all local links",
+        "standalone kit guide"
+      ],
+      "passed": true
+    },
+    "public": {
+      "origin": "https://chama-marca-jade.vercel.app/",
+      "viewports": [
+        {
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "fonts": {
+        "bricolage": true,
+        "manrope": true,
+        "loaded": [
+          "Bricolage",
+          "Manrope"
+        ]
+      },
+      "zip": {
+        "bytes": 7146549,
+        "sha256": "7c109aea86e1d2fae0791ae052800fddea256758127f06950450d2012ad2dfb9"
+      },
+      "downloadLinks": 7,
+      "interactions": [
+        "primary action",
+        "context open/close",
+        "keyboard focus/activation",
+        "phone input",
+        "disabled action",
+        "anchor navigation",
+        "ZIP download",
+        "all local links",
+        "standalone kit guide"
+      ],
+      "passed": true
+    }
+  },
+  "motion": {
+    "local": {
+      "passed": true,
+      "checks": 3,
+      "audits": 0,
+      "errors": [],
+      "reportSha256": "cd68bb7bb80ddf1f450b3d2b66dcc2ba709fff3a2f2f052bd1279c8955567209"
+    },
+    "public": {
+      "passed": true,
+      "checks": 3,
+      "audits": 0,
+      "errors": [],
+      "reportSha256": "18317f4963e995c91c704605da24a7ef2ce4bb90c246568e03f3a09508c5a8a6"
+    }
+  },
+  "http": {
+    "staged": {
+      "passed": true,
+      "checks": 27,
+      "audits": 0,
+      "errors": [],
+      "reportSha256": "174dbf6a33ff7f7374942d6d66ccd1bf29624a9d2a87156e0c636226e9c47863"
+    },
+    "public": {
+      "passed": true,
+      "checks": 179,
+      "audits": 0,
+      "errors": [],
+      "reportSha256": "2e0175b9e2d03a3f455481a2e038656e5c0c52e2b6df2c648ad3747c6095ee21"
+    },
+    "private": {
+      "passed": true,
+      "checks": 18,
+      "audits": 0,
+      "errors": [],
+      "reportSha256": "b55aebbeeacb7f0146126c04f6b0d6fbe0afa2a0861ac35bc5438813b6ccc6e4"
+    }
+  },
+  "retainedApps": {
+    "baseline": "694ab57a8c21c98d2e693efed6b93bda662d0d24",
+    "preserved": {
+      "loja": {
+        "files": 8,
+        "identical": true
+      },
+      "entregador": {
+        "files": 16,
+        "identical": true
+      },
+      "admin": {
+        "files": 10,
+        "identical": true
+      }
+    },
+    "apiConfiguration": "unchanged",
+    "previousDocsHashedAssetsRetained": true
+  },
+  "checks": {
+    "docsMarcaTypesLintBuild": "passed",
+    "lojaTypesLintBuild": "passed",
+    "boundaries": "passed; 378 source files",
+    "integratedDocsTypecheck": "passed"
+  },
+  "runtimeErrorScan": {
+    "central": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T19:37:20.587Z",
+        "end": "2026-11-16T19:42:20.587Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    },
+    "landing": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T19:37:20.760Z",
+        "end": "2026-11-16T19:42:20.760Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    }
+  },
+  "sourceTree": {
+    "beforeImplementationFiles": 1902,
+    "afterImplementationFiles": 1447,
+    "beforeTrackedBytes": 219145369,
+    "afterTrackedBytes": 86595779,
+    "measurementRevision": "6e19b2f",
+    "scope": "Isolated implementation; subsequent closeout adds curated evidence."
+  },
+  "concurrency": {
+    "publishedBacklogRetained": "694ab57a8c21c98d2e693efed6b93bda662d0d24",
+    "unrelatedPendingFilesVerifiedUnchanged": 106,
+    "otherOngoingWritesPreserved": true,
+    "pendingRouteBuildInputAndDesignNoteChangesMerged": true
+  },
+  "rawReports": "/root/workspaces/artifacts/chama-brand-final-20261116/verification",
+  "limits": [
+    "Sem pesquisa de usabilidade ou benefício medido.",
+    "PDFs CMYK sem prova física ou certificação PDF/X.",
+    "Sem novos serviços ou dependências de runtime; geração de derivados usa Python/Playwright e a infraestrutura existente."
+  ],
+  "localUnversionedRemainder": {
+    "directory": "/root/workspaces/artifacts/chama-brand-final-20261116/local-material",
+    "files": 44,
+    "manifestSha256": "70c5f07832c123689b58e8cd4c0ce1deb479db9456ba3b46835ad130397f721a",
+    "activeTreeCopiesRemoved": true
+  }
+}
