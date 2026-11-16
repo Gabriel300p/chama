@@ -153,6 +153,8 @@ try {
 	await page.getByRole("button", { name: "QR Code", exact: true }).click();
 	const drawer = page.getByRole("dialog", { name: "No seu celular" });
 	await expect(drawer).toBeVisible();
+	const input = drawer.getByRole("textbox", { name: "Link do Entregador" });
+	const link = await input.inputValue();
 	drawerOverflow = await drawer.evaluate((el) => {
 		el.scrollTop = 100;
 		const body = el.querySelector(".qr-drawer-body");
@@ -162,8 +164,6 @@ try {
 		};
 	});
 	assert.deepEqual(drawerOverflow, { outer: 0, inner: 0 });
-	const input = drawer.getByRole("textbox", { name: "Link do Entregador" });
-	const link = await input.inputValue();
 	assert.ok(link.startsWith(`${origin}/entregador/`));
 	assert.match(link, /#convite=[a-f0-9]{48}$/);
 	await drawer

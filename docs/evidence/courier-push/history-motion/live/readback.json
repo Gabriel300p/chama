@@ -1,0 +1,86 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:24443",
+  "release": {
+    "revision": "843c213ead9d081b64d61eacbf6f22558c0b71dc",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T18:13:55.253Z",
+    "apps": [
+      "entregador",
+      "loja",
+      "admin"
+    ]
+  },
+  "checkedAt": "2026-11-16T18:14:34.167Z",
+  "checks": [
+    {
+      "path": "/loja/index.html",
+      "sha256": "a79558cbdef65162ec2b37a1fbcd62d3eb989b4628becea23ca875caae7a0100"
+    },
+    {
+      "path": "/entregador/index.html",
+      "sha256": "fca1644bdd333ccbca3d717dfc070e28fbbfa851f2aaba1228bb147012e352a0"
+    },
+    {
+      "path": "/admin/index.html",
+      "sha256": "a6d566816bad95cb7e1d87a2121364b6d05ed63b2c31ee75459f92740099fa89"
+    },
+    {
+      "path": "/entregador/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/entregador/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "qrWidth": 48,
+      "qrHeight": 48,
+      "radius": "50%",
+      "text": "",
+      "color": "rgb(187, 194, 190)",
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "qrWidth": 48,
+      "qrHeight": 48,
+      "radius": "50%",
+      "text": "",
+      "color": "rgb(187, 194, 190)",
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "qrWidth": 48,
+      "qrHeight": 48,
+      "radius": "50%",
+      "text": "",
+      "color": "rgb(187, 194, 190)",
+      "overlap": false,
+      "overflow": false
+    }
+  ],
+  "worker": {
+    "scope": "https://pure-pandora.tail323ebb.ts.net:24443/entregador/",
+    "script": "https://pure-pandora.tail323ebb.ts.net:24443/entregador/sw.js"
+  },
+  "previousDeckVerified": true,
+  "drawerOverflow": {
+    "outer": 0,
+    "inner": 0
+  },
+  "mountedHistoryRows": 7,
+  "historyDismissed": true,
+  "inlineCopyVerified": true,
+  "invitationScrubbed": true,
+  "settingsUnchanged": true,
+  "apiProcessPreserved": true,
+  "otherServeHandlersPreserved": true,
+  "physicalDeviceDeliveryVerified": false,
+  "errors": []
+}
