@@ -29,19 +29,458 @@
   "consumerSources": {
     "loja": {
       "baseRevision": "d9621cf74808748320e79ff273e3a4be85916d4a",
-      "revision": "900956372600f10973cab204657bd9f82f798866",
-      "snapshot": "/root/workspaces/chama-logo-alignment/output/snapshots/loja"
+      "revision": "900956372600f10973cab204657bd9f82f798866"
     },
     "admin": {
       "baseRevision": "bbdcf1fb572abf19842771981f300477261d787d",
-      "revision": "e5253f4a03e3f24ff29e7a5cb66a3681918c9d8f",
-      "snapshot": "/root/workspaces/chama-logo-alignment/output/snapshots/admin"
+      "revision": "e5253f4a03e3f24ff29e7a5cb66a3681918c9d8f"
     },
     "legacy": {
       "baseRevision": "5744ceb661b44e042576061d0158d171c3ee9cfa",
-      "revision": "5704a628d0e4d3d449de7b7e4cfad5325bdfd8f5",
-      "snapshot": "/root/workspaces/chama-logo-alignment/output/snapshots/legacy"
+      "revision": "5704a628d0e4d3d449de7b7e4cfad5325bdfd8f5"
     }
   },
-  "publication": "pending"
+  "publication": {
+    "central": {
+      "id": "dpl_3eT1qSDkfsXnzyd9gbPKgFkgaKuk",
+      "stagedUrl": "https://chama-portfolio-o6quhfgs4-gabriel300ps-projects.vercel.app",
+      "url": "https://chama-portfolio.vercel.app"
+    },
+    "marca": {
+      "id": "dpl_8uz861badvkP5RqBT3QxJcR8E7WL",
+      "stagedUrl": "https://chama-marca-g2vmc5ay6-gabriel300ps-projects.vercel.app",
+      "url": "https://chama-marca-jade.vercel.app"
+    },
+    "loja": {
+      "id": "dpl_HfhdtnB3WipPGtNqbfLRrqMcPqT2",
+      "stagedUrl": "https://chama-loja-nykvn5zur-gabriel300ps-projects.vercel.app",
+      "url": "https://chama-loja.vercel.app"
+    },
+    "admin": {
+      "id": "dpl_BpZ7crteS6QWzBFkBeM4mRkZNnvv",
+      "stagedUrl": "https://chama-admin-l4yp0m1pp-gabriel300ps-projects.vercel.app",
+      "url": "https://chama-admin.vercel.app"
+    }
+  },
+  "sourceRevision": "67f044670f88165406ffa03c57658c0c208b43af",
+  "integratedRevision": "a13446ff5a62b9f1314eb3db2cb4f44d2d2332a8",
+  "publishedVerification": {
+    "passed": true,
+    "checks": [
+      {
+        "app": "central",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://chama-portfolio.vercel.app/assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "central",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://chama-portfolio.vercel.app/assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "marca",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://chama-marca-jade.vercel.app/kit/logos/svg/chama-horizontal-branco.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "marca",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://chama-marca-jade.vercel.app/kit/logos/svg/chama-horizontal-branco.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "loja",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://chama-loja.vercel.app/assets/chama-horizontal-reverso-3igU3_h3.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "loja",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://chama-loja.vercel.app/assets/chama-horizontal-reverso-3igU3_h3.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "admin",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://chama-admin.vercel.app/assets/chama-horizontal-reverso-3igU3_h3.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "admin",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://chama-admin.vercel.app/assets/chama-horizontal-reverso-3igU3_h3.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-central",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:14443/assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-central",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:14443/assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-marca",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:18443/kit/logos/svg/chama-horizontal-branco.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-marca",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:18443/kit/logos/svg/chama-horizontal-branco.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-loja",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:17443/assets/chama-horizontal-reverso-3igU3_h3.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-loja",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:17443/assets/chama-horizontal-reverso-3igU3_h3.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-admin",
+        "width": 1440,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:20443/assets/chama-horizontal-reverso-mj5TEslh.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      },
+      {
+        "app": "private-admin",
+        "width": 390,
+        "rendered": true,
+        "logo": "https://pure-pandora.tail323ebb.ts.net:20443/assets/chama-horizontal-reverso-mj5TEslh.svg",
+        "margins": {
+          "left": 55.406341552734375,
+          "right": 55.406341552734375,
+          "top": 50.04530334472656,
+          "bottom": 50.04530334472656
+        }
+      }
+    ],
+    "errors": [],
+    "kitSha256": "9e4885dea3981458764d0d3079691db3529181cb05ec77575319fd8bff456bf5",
+    "downloadAliasesChecked": 6,
+    "motionGalleryPreserved": true,
+    "evolutionMilestones": 3
+  },
+  "anonymousHttpReadback": {
+    "passed": true,
+    "checks": [
+      {
+        "app": "central",
+        "path": "index.html",
+        "sha256": "f0175c40e005279cfb54c53f1826e787c8a56b2977c5eee06f96678ea3bd8be7"
+      },
+      {
+        "app": "central",
+        "path": "release.json",
+        "sha256": "49ec4040eacde93a000f6e740adfa3f5168db34051e762fff9ca0a68052a0cd3"
+      },
+      {
+        "app": "central",
+        "path": "assets/favicon-Di0KMHha.svg",
+        "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+      },
+      {
+        "app": "central",
+        "path": "assets/index-CK5LoDmD.js",
+        "sha256": "349d3317c216a669c8990625b04b1151cfc2a10bb30f4a9a352f0c684c3d7f26"
+      },
+      {
+        "app": "central",
+        "path": "assets/react-dom-NcVFnNBJ.js",
+        "sha256": "8d1c5c4b3f310b065d90df13406df9d73e6bcc71eaf2951997e78b1e71b8f800"
+      },
+      {
+        "app": "central",
+        "path": "assets/link-CedI6wE0.js",
+        "sha256": "390c1711ee893c71f5c45b9391dd0ea80a8de13e50a0d31cadb9cb0887b54ad3"
+      },
+      {
+        "app": "central",
+        "path": "assets/proxy-Bm5P7PCe.js",
+        "sha256": "c85dba51b78a7a3b66b980c0d63d5f14460c0f10bc79cb874d03682848d23567"
+      },
+      {
+        "app": "central",
+        "path": "assets/index-BvBLARaL.css",
+        "sha256": "9cd38119a59e5cd7a374cdf3b535e71e54f77a161428812eda6c21f8b321b318"
+      },
+      {
+        "app": "central",
+        "path": "api/health",
+        "status": 200,
+        "response": {
+          "status": "ok",
+          "mode": "public"
+        }
+      },
+      {
+        "app": "marca",
+        "path": "index.html",
+        "sha256": "b6d69de20fbee9bd17dfff7496ff25c803e82c29de0f94b618ba87b350334e10"
+      },
+      {
+        "app": "marca",
+        "path": "release.json",
+        "sha256": "38f1f1235266558c6f8b184eeea8e068bcd10b7034a7fa9e5dd1fbfc44a11872"
+      },
+      {
+        "app": "marca",
+        "path": "assets/index-Csm9ZJ2j.js",
+        "sha256": "494f428085dd9d19727dbe6bec4f194b2ba1f41a58a8f20d3798981f0da8f52b"
+      },
+      {
+        "app": "marca",
+        "path": "assets/index-BCQ3Mang.css",
+        "sha256": "e8de1776f4b908434847ee3c5b13ebb8bd7e050516c18395994fc096364e537b"
+      },
+      {
+        "app": "loja",
+        "path": "index.html",
+        "sha256": "ae34a2ec52ff73f0e7a3420b237022ca68ed6b867e8b61b4e0a3349746ba4eba"
+      },
+      {
+        "app": "loja",
+        "path": "release.json",
+        "sha256": "22d5e4d32aac8d6c620a9885527d4277f20acc622b1123243cf0780a92ffbdd9"
+      },
+      {
+        "app": "loja",
+        "path": "assets/favicon-Di0KMHha.svg",
+        "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+      },
+      {
+        "app": "loja",
+        "path": "assets/index-Bq0B8jlR.js",
+        "sha256": "14ca1f2dc0b744b0d792a337016c2a77b0f3d7d895c1657f460a312037d7f287"
+      },
+      {
+        "app": "loja",
+        "path": "assets/index-CjgO4vCw.css",
+        "sha256": "9a7c606bdc02d5e22155be2de3c566f9fa37405294048f99739904a8ea8edc9e"
+      },
+      {
+        "app": "loja",
+        "path": "api/health",
+        "status": 200,
+        "response": {
+          "status": "ok",
+          "mode": "public"
+        }
+      },
+      {
+        "app": "admin",
+        "path": "index.html",
+        "sha256": "4f59fcb6687b82388eb440a2e78e2de4cd77f55c928e8ace392630901eec35a4"
+      },
+      {
+        "app": "admin",
+        "path": "release.json",
+        "sha256": "a74b92f9c822753c7646e1089eb3db020d7c17d8598dbc12545ea23c391f7524"
+      },
+      {
+        "app": "admin",
+        "path": "assets/favicon-Di0KMHha.svg",
+        "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+      },
+      {
+        "app": "admin",
+        "path": "assets/index-B7qbueWe.js",
+        "sha256": "3d3c27af9fd7d1824edaa60b76c2a4df6ccc211c9d6063f652dd6419f7d322da"
+      },
+      {
+        "app": "admin",
+        "path": "assets/index-DZvRlu1N.css",
+        "sha256": "777902591a4f6c8f11dc8d37cc15008c9b94b6c7e6a71733fa9b98cecb159a18"
+      },
+      {
+        "app": "admin",
+        "path": "api/health",
+        "status": 200,
+        "response": {
+          "status": "ok",
+          "mode": "public"
+        }
+      }
+    ]
+  },
+  "privateInstallation": {
+    "entries": [
+      {
+        "app": "docs",
+        "oldIndex": "c86b820d933d2b72062058215a3d87dbc737186863bf23bf642500aa2ae13f43",
+        "newIndex": "9053edb2c7524c945a2df3fa18142386520afd095cd6fbafcf3c383f1e49aac4"
+      },
+      {
+        "app": "marca",
+        "oldIndex": "a633f3dda75cd1b60d5423920515b6a74eddd19366581f77a63765f881d4b2fc",
+        "newIndex": "b6d69de20fbee9bd17dfff7496ff25c803e82c29de0f94b618ba87b350334e10"
+      }
+    ],
+    "privateCompiledVectorsCorrected": 6,
+    "otherAppCodeAndProcesses": "preserved",
+    "svgCacheControl": "no-cache"
+  },
+  "publishedMotionRegressionPassed": true,
+  "isolatedTypesLintBuildAndBoundaries": "passed",
+  "integratedDocsTypecheck": "passed",
+  "newServicesAndRuntimeDependencies": [],
+  "errorScans": {
+    "central": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T20:32:22.066Z",
+        "end": "2026-11-16T20:37:22.066Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    },
+    "marca": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T20:32:22.044Z",
+        "end": "2026-11-16T20:37:22.044Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    },
+    "loja": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T20:32:22.044Z",
+        "end": "2026-11-16T20:37:22.044Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    },
+    "admin": {
+      "type": "summary",
+      "recordsReturned": 0,
+      "timeRange": {
+        "start": "2026-11-16T20:32:22.040Z",
+        "end": "2026-11-16T20:37:22.040Z"
+      },
+      "pagination": {
+        "hasMore": false,
+        "next": null
+      },
+      "excludedIntervals": []
+    }
+  }
 }
