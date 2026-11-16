@@ -142,7 +142,7 @@ O acesso público compartilha dados entre visitantes e usa identidades fictícia
 
 O systemd bloqueia acesso a diretórios pessoais, escrita no sistema e elevação de privilégios; arquivos temporários são privados. A configuração privada fica fora do Git e é carregada antes da troca de usuário. A saída de rede necessária ao Web Push é mantida. A API escuta apenas no loopback; Vercel e Funnel conservam os mesmos endereços.
 
-A base pública atual contém três lojas com Gabriel: Z Deli, Holy Burger e Osnir Hamburger. Restaurar exemplos cria seis contatos, uma pendência e um atendimento por loja. Isso continua sendo identidade fictícia, sem login.
+A base pública atual contém três lojas com Gabriel: Z Deli, Holy Burger e Osnir Hamburger. Inicializar ou restaurar exemplos cria 60 atendimentos concluídos, 20 por loja nos últimos 14 dias, sem solicitações pendentes. Novos pedidos de teste permanecem pendentes até confirmação explícita. Para preparar a próxima apresentação, use Admin → Configurações → Reiniciar dados → Restaurar exemplos; abrir ou recarregar um app não limpa a operação compartilhada. Isso continua sendo identidade fictícia, sem login.
 
 ## Parecer técnico e fontes
 

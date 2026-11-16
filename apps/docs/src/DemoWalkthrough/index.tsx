@@ -10,6 +10,13 @@ export function DemoWalkthrough() {
 				Loja, encontre o contato no Entregador e acompanhe a atualização na
 				Operação.
 			</p>
+			<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+				Antes de apresentar, abra Admin → Configurações → Reiniciar dados e
+				selecione Restaurar exemplos. A base volta a 60 atendimentos concluídos,
+				20 por loja nos últimos 14 dias, sem pendências. A restauração vale para
+				todas as pessoas conectadas. Repita ao terminar os testes para preparar
+				a próxima apresentação.
+			</p>
 			<DemoLinks />
 			<details className="mt-5 rounded-xl border border-border px-5">
 				<summary className="flex min-h-14 cursor-pointer items-center text-sm font-semibold">
