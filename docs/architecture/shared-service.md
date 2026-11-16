@@ -1,5 +1,7 @@
 # Serviço compartilhado do Chama
 
+> Publicação posterior: o portfólio usa salas isoladas por visitante e processo próprio. Veja [public-portfolio.md](public-portfolio.md); os detalhes abaixo preservam o contrato e o preview privado originais.
+
 ## Composição e ciclo de vida
 
 Uma API Node.js/TypeScript em um único processo mantém a sessão na memória. `@chama/mock` concentra regras e fixtures sem React; `@chama/transport` implementa `ContactService` por HTTP e SSE. Cada app possui seu QueryClient e uma conexão SSE, fechada ao desmontar o provider. O domínio não depende de transporte e UI não conhece serviços.

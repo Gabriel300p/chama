@@ -62,14 +62,17 @@ const server = createServer(async (req, res) => {
 			);
 			file = resolve(root, app ?? "", "index.html");
 		}
+		const contents = await readFile(file);
 		res.writeHead(200, {
 			"Content-Type": types[extname(file)] ?? "application/octet-stream",
 			"Cache-Control": "no-store",
 		});
-		res.end(await readFile(file));
+		res.end(contents);
 	} catch {
-		res.writeHead(404);
-		res.end();
+		if (!res.headersSent && !res.destroyed) {
+			res.writeHead(404);
+			res.end();
+		} else res.destroy();
 	}
 });
 server.listen(51925, "127.0.0.1", () =>

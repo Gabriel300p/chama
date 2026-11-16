@@ -46,3 +46,6 @@ Foram adaptados os padrões de composição; não foram copiados singleton de Qu
 ## Operação e limites
 
 [Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação, banco ou notificações externas. [Serviço compartilhado e HTTPS](shared-service.md).
+
+
+[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada na VPS e sessões por visitante; preserva os previews privados.

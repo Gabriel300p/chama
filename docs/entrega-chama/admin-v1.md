@@ -71,3 +71,8 @@ O alvo `admin:settings-e2e` usa o runner do projeto. `CHAMA_SETTINGS_CHECK` sele
 [Abrir Configurações no Tailscale](https://pure-pandora.tail323ebb.ts.net:19443/configuracoes). [Registro de verificação](../evidence/admin-settings/verification.json), [Operação](../evidence/admin-settings/operation-desktop.png), [pausa com motivo](../evidence/admin-settings/pause-dialog.png), [preferências](../evidence/admin-settings/table-settings-desktop.png) e [preferências no celular](../evidence/admin-settings/table-settings-mobile.png).
 
 O resultado permanece no checkout e no preview existente; sem commit ou push nesta evolução. Pausas e tempo de atenção continuam simulados no Admin. Somente as preferências da tabela ficam salvas neste navegador.
+
+
+## Integração posterior no portfólio público — 16/11/2026
+
+O relato acima preserva o recorte e o preview da frente do Admin. Na integração posterior, o acesso normal passou ao HttpContactService compartilhado. Disponibilidade e tempo de atenção ficam na sala em memória do visitante, persistem ao recarregar e atualizam por SSE. Pausa é revalidada na criação de contatos da Loja; retomada permite usar o rascunho preservado. Cenários explícitos continuam locais e isolados. A interface foi importada por cópia somente leitura, sem alterar o checkout de origem. [Entrega integrada, critérios e evidências](portfolio-publico.md).

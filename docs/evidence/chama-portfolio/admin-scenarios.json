@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-16T05:49:31.696Z",
+  "origin": "http://localhost:51925/admin",
+  "results": [
+    {
+      "name": "Operação: motivo obrigatório, pausa, cancelamento, retomada e isolamento",
+      "passed": true
+    },
+    {
+      "name": "Atenção: validação, rascunhos, descarte e efeito sem mudar atendimento",
+      "passed": true
+    },
+    {
+      "name": "Tabela: salvar, persistir, colunas, densidade, URL e falha de armazenamento",
+      "passed": true
+    },
+    {
+      "name": "Estados e responsividade: erro, nova tentativa, carregamento e teclado",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

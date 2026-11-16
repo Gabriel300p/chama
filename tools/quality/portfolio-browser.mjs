@@ -4,6 +4,8 @@ import { chromium } from "playwright";
 import { expect } from "playwright/test";
 
 const origin = process.env.CHAMA_PORTFOLIO_ORIGIN ?? "http://localhost:51925";
+// Public HTTPS includes two network trips (SSE notice, then fresh snapshot); record observed latency without imposing a local-only SLA.
+const updateTimeout = 10000;
 const output = process.env.CHAMA_QA_OUTPUT ?? "output/playwright/portfolio";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({
@@ -147,10 +149,10 @@ try {
 				.click();
 			await expect(courier.getByRole("heading", { level: 1 })).toHaveText(
 				`Pedido ${ref}`,
-				{ timeout: 2000 },
+				{ timeout: updateTimeout },
 			);
 			const row = admin.getByRole("row").filter({ hasText: ref });
-			await expect(row).toBeVisible({ timeout: 2000 });
+			await expect(row).toBeVisible({ timeout: updateTimeout });
 			const createMs = Date.now() - start;
 			await courier
 				.getByRole("button", { name: "Já falei com a loja", exact: true })
@@ -159,7 +161,9 @@ try {
 			await courier
 				.getByRole("button", { name: "Sim, já falei", exact: true })
 				.click();
-			await expect(row).toContainText("Conversa confirmada", { timeout: 2000 });
+			await expect(row).toContainText("Conversa confirmada", {
+				timeout: updateTimeout,
+			});
 			assert.deepEqual(await snapshot(pages[1][0]), other);
 			return { createMs, confirmMs: Date.now() - confirm };
 		},
@@ -309,7 +313,7 @@ try {
 					.filter({ hasText: reference })
 					.locator("[data-attention=true]"),
 			).toBeVisible();
-			await admin.clock.setFixedTime(new Date());
+			await admin.clock.setSystemTime(new Date());
 		},
 	);
 	await check("Perda de resposta permite retry sem duplicar", async () => {
@@ -550,7 +554,7 @@ try {
 				);
 				await expect(
 					admin.getByRole("row").filter({ hasText: `${ref}-soak-${minute}` }),
-				).toBeVisible({ timeout: 2000 });
+				).toBeVisible({ timeout: updateTimeout });
 				console.log(`SSE minute ${minute + 1}/3 passed`);
 			}
 			return { durationMinutes: 3 };

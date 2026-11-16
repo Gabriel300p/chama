@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-11-16T05:54:05.922598+00:00",
+  "checks": [
+    {
+      "app": "loja",
+      "url": "https://pure-pandora.tail323ebb.ts.net:17443/",
+      "tlsVerified": true,
+      "status": "200",
+      "error": null
+    },
+    {
+      "app": "entregador",
+      "url": "https://pure-pandora.tail323ebb.ts.net:21443/",
+      "tlsVerified": true,
+      "status": "200",
+      "error": null
+    },
+    {
+      "app": "admin",
+      "url": "https://pure-pandora.tail323ebb.ts.net:20443/",
+      "tlsVerified": true,
+      "status": "200",
+      "error": null
+    },
+    {
+      "app": "central",
+      "url": "https://pure-pandora.tail323ebb.ts.net:14443/",
+      "tlsVerified": true,
+      "status": "200",
+      "error": null
+    }
+  ]
+}
