@@ -1,8 +1,9 @@
 {
   "passed": true,
-  "reference_revision": "008a8fbeba871c6bb3aeba2adb79f706b9a1b9b3",
-  "page_routes": 39,
-  "catalog_components": 12,
+  "reference_revision": "e27ca62a7d96a01dec7da716bc268a00a267fa10",
+  "implementation_revision": "09dfefd",
+  "page_routes": 42,
+  "catalog_components": 15,
   "viewports": [
     1440,
     390
@@ -11,160 +12,27 @@
     "light",
     "dark"
   ],
-  "reports": [
+  "integrated_reports": [
     {
-      "path": "chama-central-brand--product--layout-report.json",
-      "passed": true,
-      "audits": 32
+      "path": "integrated-layout-a-layout-report.json",
+      "audits": 84,
+      "passed": true
     },
     {
-      "path": "chama-central-brand--brand-foundations--layout-report.json",
-      "passed": true,
-      "audits": 60
+      "path": "integrated-layout-b-layout-report.json",
+      "audits": 84,
+      "passed": true
     },
     {
-      "path": "chama-central-brand--catalog-patterns--layout-report.json",
-      "passed": true,
-      "audits": 64
-    },
-    {
-      "path": "chama-central-brand--tokens-final--layout-report.json",
-      "passed": true,
-      "audits": 8
-    },
-    {
-      "path": "chama-central-brand--interactions-final--interaction-report.json",
-      "passed": true,
-      "audits": 10
-    },
-    {
-      "path": "chama-docs-theme--report.json",
-      "passed": true,
-      "audits": 20
-    },
-    {
-      "path": "chama-central-brand--regression-dark-downloads--report.json",
-      "passed": true,
-      "audits": 0
-    },
-    {
-      "path": "chama-central-brand--regression-dark-f01--report.json",
-      "passed": true,
-      "audits": 7
-    },
-    {
-      "path": "chama-central-brand--regression-dark-feedback-status--report.json",
-      "passed": true,
-      "audits": 5
-    },
-    {
-      "path": "chama-central-brand--regression-dark-input--report.json",
-      "passed": true,
-      "audits": 17
-    },
-    {
-      "path": "chama-central-brand--regression-dark-navigation--report.json",
-      "passed": true,
-      "audits": 2
-    },
-    {
-      "path": "chama-central-brand--regression-light-downloads--report.json",
-      "passed": true,
-      "audits": 0
-    },
-    {
-      "path": "chama-central-brand--regression-light-f01--report.json",
-      "passed": true,
-      "audits": 7
-    },
-    {
-      "path": "chama-central-brand--regression-light-feedback-status--report.json",
-      "passed": true,
-      "audits": 5
-    },
-    {
-      "path": "chama-central-brand--regression-light-input--report.json",
-      "passed": true,
-      "audits": 17
-    },
-    {
-      "path": "chama-central-brand--regression-light-navigation--report.json",
-      "passed": true,
-      "audits": 2
-    },
-    {
-      "path": "chama-central-ampliada--dark--diagrams-admin--report.json",
-      "passed": true,
-      "audits": 3
-    },
-    {
-      "path": "chama-central-ampliada--dark--diagrams-architecture--report.json",
-      "passed": true,
-      "audits": 4
-    },
-    {
-      "path": "chama-central-ampliada--dark--diagrams-availability--report.json",
-      "passed": true,
-      "audits": 2
-    },
-    {
-      "path": "chama-central-ampliada--dark--diagrams-journey--report.json",
-      "passed": true,
-      "audits": 3
-    },
-    {
-      "path": "chama-central-ampliada--dark--diagrams-return--report.json",
-      "passed": true,
-      "audits": 3
-    },
-    {
-      "path": "chama-central-ampliada--dark--diagrams-states--report.json",
-      "passed": true,
-      "audits": 4
-    },
-    {
-      "path": "chama-central-ampliada--dark--diagrams-support--report.json",
-      "passed": true,
-      "audits": 2
-    },
-    {
-      "path": "chama-central-ampliada--light--diagrams-admin--report.json",
-      "passed": true,
-      "audits": 3
-    },
-    {
-      "path": "chama-central-ampliada--light--diagrams-architecture--report.json",
-      "passed": true,
-      "audits": 4
-    },
-    {
-      "path": "chama-central-ampliada--light--diagrams-availability--report.json",
-      "passed": true,
-      "audits": 2
-    },
-    {
-      "path": "chama-central-ampliada--light--diagrams-journey--report.json",
-      "passed": true,
-      "audits": 3
-    },
-    {
-      "path": "chama-central-ampliada--light--diagrams-return--report.json",
-      "passed": true,
-      "audits": 3
-    },
-    {
-      "path": "chama-central-ampliada--light--diagrams-states--report.json",
-      "passed": true,
-      "audits": 4
-    },
-    {
-      "path": "chama-central-ampliada--light--diagrams-support--report.json",
-      "passed": true,
-      "audits": 2
+      "path": "integrated-interactions-interaction-report.json",
+      "audits": 16,
+      "passed": true
     }
   ],
-  "axe_audits": 298,
+  "integrated_axe_audits": 184,
   "contrast_pairs": 48,
-  "compatibility": "All 3 app opening screenshots byte-identical to fresh baseline builds; legacy Brand covered by 2 tests.",
-  "app_smoke_limit": "The broader native app smoke passed layout and accessibility plus store/courier flows; Admin default row-count assertion expected 6 but found 5. Fresh baseline at 008a8fb also shows 5; no app data or logic changed."
+  "pre_integration_axe_audits": 298,
+  "compatibility": "Fresh builds of the current baseline and candidate: all 3 app opening screenshots byte-identical. Legacy/default, compact and unlinked Brand contracts covered by 3 tests.",
+  "scope_note": "The concurrent architecture introduced Select, Textarea and Field; all 15 components are documented. Apps and canonical assets have no changes relative to the integrated baseline.",
+  "app_smoke_limit": "A broader app smoke encountered Admin expected 6 default rows but got 5. Fresh baseline and candidate both show 5; no app data or logic changed."
 }

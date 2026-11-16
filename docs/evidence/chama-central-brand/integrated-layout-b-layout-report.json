@@ -1,0 +1,430 @@
+{
+  "origin": "http://localhost:4623",
+  "part": "layout",
+  "checks": [
+    "light 1440 /components/button",
+    "light 1440 /components/input",
+    "light 1440 /components/status",
+    "light 1440 /components/feedback",
+    "light 1440 /components/brand",
+    "light 1440 /components/select",
+    "light 1440 /components/textarea",
+    "light 1440 /components/field",
+    "light 1440 /components/modal",
+    "light 1440 /components/pagination",
+    "light 1440 /components/metric-card",
+    "light 1440 /components/contact-detail",
+    "light 1440 /components/app-home-header",
+    "light 1440 /components/dashboard-shell",
+    "light 1440 /components/state-transition",
+    "light 1440 /patterns/contact-request",
+    "light 1440 /patterns/return-and-confirm",
+    "light 1440 /patterns/admin-follow-up",
+    "light 1440 /patterns/operational-support",
+    "light 1440 /patterns/store-availability",
+    "light 1440 /patterns/states",
+    "light 390 /components/button",
+    "light 390 /components/input",
+    "light 390 /components/status",
+    "light 390 /components/feedback",
+    "light 390 /components/brand",
+    "light 390 /components/select",
+    "light 390 /components/textarea",
+    "light 390 /components/field",
+    "light 390 /components/modal",
+    "light 390 /components/pagination",
+    "light 390 /components/metric-card",
+    "light 390 /components/contact-detail",
+    "light 390 /components/app-home-header",
+    "light 390 /components/dashboard-shell",
+    "light 390 /components/state-transition",
+    "light 390 /patterns/contact-request",
+    "light 390 /patterns/return-and-confirm",
+    "light 390 /patterns/admin-follow-up",
+    "light 390 /patterns/operational-support",
+    "light 390 /patterns/store-availability",
+    "light 390 /patterns/states",
+    "dark 1440 /components/button",
+    "dark 1440 /components/input",
+    "dark 1440 /components/status",
+    "dark 1440 /components/feedback",
+    "dark 1440 /components/brand",
+    "dark 1440 /components/select",
+    "dark 1440 /components/textarea",
+    "dark 1440 /components/field",
+    "dark 1440 /components/modal",
+    "dark 1440 /components/pagination",
+    "dark 1440 /components/metric-card",
+    "dark 1440 /components/contact-detail",
+    "dark 1440 /components/app-home-header",
+    "dark 1440 /components/dashboard-shell",
+    "dark 1440 /components/state-transition",
+    "dark 1440 /patterns/contact-request",
+    "dark 1440 /patterns/return-and-confirm",
+    "dark 1440 /patterns/admin-follow-up",
+    "dark 1440 /patterns/operational-support",
+    "dark 1440 /patterns/store-availability",
+    "dark 1440 /patterns/states",
+    "dark 390 /components/button",
+    "dark 390 /components/input",
+    "dark 390 /components/status",
+    "dark 390 /components/feedback",
+    "dark 390 /components/brand",
+    "dark 390 /components/select",
+    "dark 390 /components/textarea",
+    "dark 390 /components/field",
+    "dark 390 /components/modal",
+    "dark 390 /components/pagination",
+    "dark 390 /components/metric-card",
+    "dark 390 /components/contact-detail",
+    "dark 390 /components/app-home-header",
+    "dark 390 /components/dashboard-shell",
+    "dark 390 /components/state-transition",
+    "dark 390 /patterns/contact-request",
+    "dark 390 /patterns/return-and-confirm",
+    "dark 390 /patterns/admin-follow-up",
+    "dark 390 /patterns/operational-support",
+    "dark 390 /patterns/store-availability",
+    "dark 390 /patterns/states"
+  ],
+  "audits": [
+    {
+      "name": "/components/button-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/input-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/status-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/select-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/textarea-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/field-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/modal-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/pagination-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/metric-card-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/contact-detail-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/app-home-header-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/dashboard-shell-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/state-transition-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/operational-support-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/store-availability-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/states-1440-light",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/input-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/status-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/select-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/textarea-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/field-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/modal-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/pagination-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/metric-card-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/contact-detail-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/app-home-header-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/dashboard-shell-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/state-transition-390-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-390-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-390-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-390-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/operational-support-390-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/store-availability-390-light",
+      "violations": []
+    },
+    {
+      "name": "/patterns/states-390-light",
+      "violations": []
+    },
+    {
+      "name": "/components/button-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/input-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/status-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/select-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/textarea-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/field-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/modal-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/pagination-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/metric-card-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/contact-detail-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/app-home-header-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/dashboard-shell-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/state-transition-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/operational-support-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/store-availability-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/states-1440-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/button-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/input-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/status-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/feedback-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/brand-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/select-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/textarea-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/field-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/modal-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/pagination-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/metric-card-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/contact-detail-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/app-home-header-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/dashboard-shell-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/components/state-transition-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/contact-request-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/return-and-confirm-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/admin-follow-up-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/operational-support-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/store-availability-390-dark",
+      "violations": []
+    },
+    {
+      "name": "/patterns/states-390-dark",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
