@@ -14,33 +14,38 @@ function ProductPage() {
 					id: "problema",
 					title: "Problema e oportunidade",
 					content: (
-						<>
-							<figure className="mb-6 overflow-hidden rounded-xl">
+						<div
+							data-problem-layout
+							className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-7"
+						>
+							<figure data-portrait className="m-0 min-w-0">
 								<img
 									src={photo}
 									width="1122"
 									height="1402"
 									alt="Lojista na entrada do comércio, em cena ilustrativa criada com IA"
-									className="max-h-80 w-full object-cover object-center"
+									className="block h-auto w-full rounded-2xl"
 								/>
-								<figcaption className="mt-2 text-xs text-muted-foreground">
+								<figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
 									Cena ilustrativa criada com IA. O contexto vem do briefing do
 									desafio.
 								</figcaption>
 							</figure>
-							<p>
-								No cenário last-mile da WeFind, lojas parceiras entram em
-								contato pelo telefone pessoal dos entregadores. O histórico fica
-								disperso e dados pessoais se expõem. Uma mensagem isolada também
-								perde referência, responsável e contexto.
-							</p>
-							<p>
-								A hipótese do Chama é reunir o pedido de retorno em um registro
-								compreensível: quem espera, o que precisa combinar e por qual
-								número pode receber a ligação. O produto apoia o contato; a
-								solução da entrega continua fora do aplicativo.
-							</p>
-						</>
+							<div className="min-w-0">
+								<p>
+									No cenário last-mile da WeFind, lojas parceiras entram em
+									contato pelo telefone pessoal dos entregadores. O histórico
+									fica disperso e dados pessoais se expõem. Uma mensagem isolada
+									também perde referência, responsável e contexto.
+								</p>
+								<p>
+									A hipótese do Chama é reunir o pedido de retorno em um
+									registro compreensível: quem espera, o que precisa combinar e
+									por qual número pode receber a ligação. O produto apoia o
+									contato; a solução da entrega continua fora do aplicativo.
+								</p>
+							</div>
+						</div>
 					),
 				},
 				{

@@ -43,15 +43,15 @@ try {
 		await page.waitForTimeout(250);
 		const card = page.locator(".app-card").first();
 		await card.hover();
-		await page.waitForTimeout(200);
+		await page.waitForTimeout(350);
 		const hover = await card.evaluate((el) => {
 			const style = getComputedStyle(el);
 			const matrix = new DOMMatrixReadOnly(style.transform);
 			return { y: matrix.m42, scale: matrix.a };
 		});
-		assert.ok(Math.abs(hover.y - (reducedMotion === "reduce" ? 0 : -2)) < 0.1);
+		assert.ok(Math.abs(hover.y - (reducedMotion === "reduce" ? 0 : -4)) < 0.1);
 		await page.mouse.down();
-		await page.waitForTimeout(200);
+		await page.waitForTimeout(350);
 		const pressScale = await card.evaluate(
 			(el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a,
 		);

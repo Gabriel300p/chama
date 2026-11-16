@@ -1,7 +1,7 @@
 @import "@chama/ui/styles.css";
 @import "@chama/assets/tokens/tokens.css";
 
-/* Central-only theme tokens: approved brand typography and app-action glow.
+/* Central-only theme tokens: approved brand typography and interaction timing.
    Layout and component states use Tailwind utilities directly in JSX. */
 @theme inline {
 	--color-brand-link: var(--chama-ui-link);
@@ -22,15 +22,6 @@
 	--text-case-section: clamp(26px, 2.6vw, 34px);
 	--text-case-section--line-height: 1.15;
 	--text-case-section--letter-spacing: -0.03em;
-	--background-image-app-action: linear-gradient(
-		135deg,
-		color-mix(in srgb, var(--card) 95%, var(--chama-ui-link)),
-		var(--card)
-	);
-	--shadow-app-action: 0 4px 20px -8px
-		color-mix(in srgb, var(--chama-ui-link) 28%, transparent);
-	--shadow-app-action-active: 0 6px 24px -7px
-		color-mix(in srgb, var(--chama-ui-link) 45%, transparent);
 	--ease-action: cubic-bezier(0.22, 1, 0.36, 1);
 	--breakpoint-reading: 56.25rem;
 	--breakpoint-compact: 40.625rem;
@@ -44,4 +35,15 @@
 	--color-identity-cream: var(--chama-brand-creme);
 	--color-identity-navy: var(--chama-brand-navy);
 	--color-identity-slate: var(--chama-brand-slate);
+}
+
+/* The selected Admin gray palette belongs only to the Central dark appearance. */
+:root[data-docs-theme="dark"][data-chama-theme="dark"] {
+	--chama-ui-background: #101112;
+	--chama-ui-surface: #17191b;
+	--chama-ui-surface-raised: #252729;
+	--chama-ui-text-primary: #f2f1ef;
+	--chama-ui-text-secondary: #aaa7a3;
+	--chama-ui-border-subtle: #ffffff1a;
+	--central-shell: #141617;
 }

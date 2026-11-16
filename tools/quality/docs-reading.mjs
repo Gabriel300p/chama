@@ -119,7 +119,7 @@ try {
 			for (const image of await page.locator(".app-card img").all())
 				assert.equal(
 					await image.evaluate((e) => e.complete && e.naturalWidth > 0),
-					true,
+					"true",
 				);
 		}
 		for (const theme of ["light", "dark"]) {
@@ -180,10 +180,12 @@ try {
 			if (entry.section)
 				assert.equal(
 					await nav
-						.locator("details")
+						.locator("[data-nav-section]")
 						.filter({ has: page.locator(`a[href="${entry.path}"]`) })
-						.evaluate((e) => e.open),
-					true,
+						.locator("button")
+						.first()
+						.getAttribute("aria-expanded"),
+					"true",
 				);
 			const position = ReadingOrder.findIndex((i) => i.path === entry.path);
 			if (position >= 0) {
@@ -207,7 +209,7 @@ try {
 	await page.setViewportSize({ width: 1440, height: 1100 });
 	await visit("/");
 	await nav.getByRole("button", { name: "Design", exact: false }).click();
-	await nav.locator("summary").filter({ hasText: "Componentes" }).focus();
+	await nav.getByRole("button", { name: "Componentes", exact: true }).focus();
 	await page.keyboard.press("Enter");
 	await expect(
 		nav.getByRole("link", { name: "Button", exact: true }),

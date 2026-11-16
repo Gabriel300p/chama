@@ -482,7 +482,7 @@ try {
 			exact: true,
 		});
 		await nav.getByRole("button", { name: "Design", exact: true }).click();
-		await nav.locator("summary").filter({ hasText: "Componentes" }).click();
+		await nav.getByRole("button", { name: "Componentes", exact: true }).click();
 		await nav.getByRole("link", { name: "Input", exact: true }).click();
 		await expect(page.locator("h1")).toHaveText("Input");
 		await expect(page.locator("main")).toBeFocused();

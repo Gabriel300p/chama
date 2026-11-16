@@ -10,8 +10,10 @@ import {
 	isBacklogPath,
 } from "../content/backlog-routes";
 import { NavGroup } from "../NavGroup";
+import { NavPageLink } from "../NavGroup/NavPageLink";
 import { Groups, PageNavigation, ReadingOrder } from "../navigation";
 import { PageTransition } from "../PageTransition";
+import { SidebarLanding } from "../SidebarLanding";
 import { ThemeSwitch } from "../ThemeSwitch";
 
 function Shell() {
@@ -89,18 +91,18 @@ function Shell() {
 						}
 					}}
 				>
-					<Link
-						className="docs-nav-home transition-colors duration-160 ease-action motion-reduce:transition-none"
-						to="/"
-						aria-current={path === "/" ? "page" : undefined}
-						onClick={() => setExpanded(false)}
-					>
-						Visão geral do Chama
-					</Link>
+					<NavPageLink
+						path="/"
+						label="Visão geral do Chama"
+						active={path === "/"}
+						home
+						onNavigate={() => setExpanded(false)}
+					/>
+					<SidebarLanding onNavigate={() => setExpanded(false)} />
 					<p className="docs-nav-caption">Explorar documentação</p>
 					{Groups.map((group) => (
 						<NavGroup
-							key={`${group}-${path}`}
+							key={group}
 							group={group}
 							path={detail ? BACKLOG_PATH : path}
 							activeGroup={current?.group ?? ""}

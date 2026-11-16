@@ -15,27 +15,6 @@
 .docs-nav .docs-nav-home {
 	margin-bottom: 8px;
 }
-.docs-nav .docs-nav-present {
-	margin-bottom: 28px;
-	display: flex;
-	justify-content: space-between;
-	color: var(--docs-link);
-	font-weight: 650;
-}
-.docs-nav .docs-nav-brand {
-	display: flex;
-	justify-content: space-between;
-	color: var(--muted-foreground);
-	background: none;
-	border: 0;
-	border-radius: 0;
-	font-weight: 400;
-}
-.docs-nav .docs-nav-brand:hover {
-	background: none;
-	color: var(--docs-link);
-	text-decoration: underline;
-}
 .docs-nav .docs-nav-caption {
 	font-size: 10px;
 	text-transform: uppercase;
