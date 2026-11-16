@@ -44,7 +44,10 @@ async function check(name, run) {
 }
 async function visit(app, query = "") {
 	await page.bringToFront();
-	await page.goto(Origins[app] + "/" + query);
+	const target = new URL(`${Origins[app]}/${query}`);
+	if (!target.searchParams.has("scenario"))
+		target.searchParams.set("scenario", "normal");
+	await page.goto(target.toString());
 	await page.locator(".loading-state").waitFor({ state: "detached" });
 	await page.waitForTimeout(650);
 }

@@ -9,7 +9,7 @@ function RequesterPage() {
 	return (
 		<div className={RequestStyles.columns}>
 			<RequestForm key={pair.id} pair={pair} onExisting={open} />
-			{query.isPending || query.isError ? (
+			{!query.data && (query.isPending || query.isError) ? (
 				<section className={RequestStyles.panel} aria-label="Acompanhamento">
 					<Feedback
 						loading={query.isPending}

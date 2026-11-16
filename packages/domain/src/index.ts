@@ -25,7 +25,12 @@ interface Contact extends RequestData {
 	attendedAt: string | null;
 	events: ContactEvent[];
 }
+type ContactConnectionStatus = "connecting" | "connected" | "reconnecting";
+type ContactServiceEvent =
+	| { type: "changed" }
+	| { type: "connection"; status: ContactConnectionStatus };
 interface ContactService {
+	subscribe?(listener: (event: ContactServiceEvent) => void): () => void;
 	list(): Promise<Contact[]>;
 	create(
 		storeId: string,
@@ -87,3 +92,5 @@ export type { RequestData, RequestInput } from "./schema";
 export { requestSchema } from "./schema";
 
 export { ContactServiceError } from "./service-error";
+
+export type { ContactConnectionStatus, ContactServiceEvent };

@@ -1,0 +1,12 @@
+{
+  "name": "@chama/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@chama/domain": "*",
+    "@chama/mock": "*",
+    "@chama/transport": "*",
+    "zod": "^4.4.3"
+  }
+}

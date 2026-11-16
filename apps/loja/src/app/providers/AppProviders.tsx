@@ -1,16 +1,12 @@
-import { DemoProvider } from "@chama/demo";
 import type { ReactNode } from "react";
-import { RequesterSearchSchema } from "../../features/requests";
+import { ContactRuntimeProvider } from "./ContactRuntimeProvider";
 import { RequesterSessionProvider } from "./RequesterSessionProvider";
 
 function AppProviders({ children }: { children: ReactNode }) {
-	const search = RequesterSearchSchema.parse(
-		Object.fromEntries(new URLSearchParams(location.search)),
-	);
 	return (
-		<DemoProvider scenario={search.scenario}>
+		<ContactRuntimeProvider>
 			<RequesterSessionProvider>{children}</RequesterSessionProvider>
-		</DemoProvider>
+		</ContactRuntimeProvider>
 	);
 }
 export { AppProviders };

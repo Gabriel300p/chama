@@ -13,7 +13,7 @@ function useContacts(storeId?: string) {
 				? contacts.filter((contact) => contact.storeId === storeId)
 				: contacts;
 		},
-		refetchInterval: 15000,
+		refetchInterval: service.subscribe ? false : 15000,
 	});
 }
 function useCreateContact() {

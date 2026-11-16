@@ -1,6 +1,7 @@
-import { useContacts } from "@chama/demo";
+import { useContactRuntime, useContacts } from "@chama/data";
 import { Participants } from "@chama/domain";
 import { Brand, Feedback } from "@chama/ui";
+import { ServiceNotice } from "@chama/ui/composites";
 import { Workspace } from "./Workspace";
 
 function App() {
@@ -9,6 +10,7 @@ function App() {
 			(p) => p.id === new URLSearchParams(location.search).get("participant"),
 		) ?? Participants[0];
 	const query = useContacts();
+	const { connection } = useContactRuntime();
 	return (
 		<div className="courier-app">
 			<a className="skip-link" href="#content">
@@ -18,6 +20,7 @@ function App() {
 				<Brand />
 				<span>{pair.courier.split(" ")[0]}</span>
 			</header>
+			<ServiceNotice status={connection} />
 			{query.data ? (
 				<Workspace
 					pair={pair}

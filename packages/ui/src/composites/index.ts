@@ -5,5 +5,6 @@ export { DashboardShell } from "./DashboardShell";
 export { Feedback } from "./Feedback";
 export { MetricCard } from "./MetricCard";
 export { Pagination } from "./Pagination";
+export { ServiceNotice } from "./ServiceNotice";
 export { StateTransition } from "./StateTransition";
 export { Status } from "./Status";

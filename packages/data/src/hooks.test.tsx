@@ -1,4 +1,9 @@
-import type { Contact, ContactService, RequestData } from "@chama/domain";
+import type {
+	Contact,
+	ContactService,
+	ContactServiceEvent,
+	RequestData,
+} from "@chama/domain";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -92,4 +97,50 @@ describe("Dados injetados por runtime", () => {
 		expect(second.result.current.data).toEqual([]);
 		expect(b.reads).toBe(1);
 	});
+});
+
+it("atualiza uma consulta iniciada antes do aviso e remove a assinatura ao sair", async () => {
+	let listener: ((event: ContactServiceEvent) => void) | undefined;
+	let stopped = false;
+	const service = Object.assign(new TestService([]), {
+		subscribe: (callback: (event: ContactServiceEvent) => void) => {
+			listener = callback;
+			return () => {
+				stopped = true;
+			};
+		},
+	});
+	let release: (rows: Contact[]) => void = () => {};
+	const originalList = service.list.bind(service);
+	let first = true;
+	service.list = async () => {
+		if (first) {
+			first = false;
+			return new Promise<Contact[]>((resolve) => {
+				release = resolve;
+			});
+		}
+		return originalList();
+	};
+	const hook = renderHook(() => useContacts("esquina"), {
+		wrapper: wrapper(service),
+	});
+	await act(async () => {
+		await service.create("esquina", {
+			reference: "live",
+			contactName: "Ana",
+			phone: "11900000001",
+			message: "Combinar acesso",
+		});
+		listener?.({ type: "changed" });
+	});
+	await waitFor(() =>
+		expect(hook.result.current.data?.[0].reference).toBe("live"),
+	);
+	await act(async () => {
+		release([]);
+	});
+	expect(hook.result.current.data?.[0].reference).toBe("live");
+	hook.unmount();
+	expect(stopped).toBe(true);
 });

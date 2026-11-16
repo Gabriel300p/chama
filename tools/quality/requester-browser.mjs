@@ -12,7 +12,10 @@ async function verifyRequester({ page, origin, output }) {
 	await mkdir(output, { recursive: true });
 	const visit = async (query = "") => {
 		await page.bringToFront();
-		await page.goto(`${origin}/${query}`);
+		const target = new URL(`${origin}/${query}`);
+		if (!target.searchParams.has("scenario"))
+			target.searchParams.set("scenario", "normal");
+		await page.goto(target.toString());
 		await expect(page.locator(".loading-state:visible")).toHaveCount(0);
 	};
 	const audit = async (name) => {

@@ -3,6 +3,7 @@ import path from "node:path";
 import ts from "typescript";
 
 const Roots = [
+	"apps/api",
 	"apps/loja",
 	"apps/entregador",
 	"apps/admin",
@@ -12,6 +13,8 @@ const Roots = [
 	"packages/domain",
 	"packages/demo",
 	"packages/data",
+	"packages/mock",
+	"packages/transport",
 	"packages/assets",
 ];
 const Owners = new Map(
@@ -66,6 +69,26 @@ function inspect(file, root, specifier) {
 	) {
 		violations.push(`${file}: data depends on implementation/UI: ${specifier}`);
 	}
+	if (
+		root === "packages/transport" &&
+		target &&
+		!["packages/transport", "packages/domain"].includes(target)
+	)
+		violations.push(
+			`${file}: transport depends on implementation/UI: ${specifier}`,
+		);
+	if (
+		root === "packages/mock" &&
+		target &&
+		!["packages/mock", "packages/domain"].includes(target)
+	)
+		violations.push(`${file}: mock depends on runtime/UI: ${specifier}`);
+	if (
+		root?.startsWith("apps/") &&
+		root !== "apps/api" &&
+		target === "packages/mock"
+	)
+		violations.push(`${file}: app imports server mock: ${specifier}`);
 	if (root === "packages/assets" && target && target !== root) {
 		violations.push(`${file}: assets depend on runtime: ${specifier}`);
 	}
