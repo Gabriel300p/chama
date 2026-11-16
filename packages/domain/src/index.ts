@@ -48,21 +48,30 @@ interface ContactService {
 const Participants: Participant[] = [
 	{
 		id: "esquina",
-		store: "Loja da Esquina",
-		courier: "Rafael Oliveira",
+		store: "Z Deli",
+		courier: "Gabriel",
 		courierId: "rafael",
 		phone: "11900000001",
 		internalPhone: "11900000011",
-		initials: "LE",
+		initials: "ZD",
 	},
 	{
 		id: "central",
-		store: "Mercado Central",
-		courier: "Luana Santos",
-		courierId: "luana",
+		store: "Holy Burger",
+		courier: "Gabriel",
+		courierId: "rafael",
 		phone: "11900000002",
 		internalPhone: "11900000012",
-		initials: "MC",
+		initials: "HB",
+	},
+	{
+		id: "jardim",
+		store: "Osnir Hamburger",
+		courier: "Gabriel",
+		courierId: "rafael",
+		phone: "11900000003",
+		internalPhone: "11900000013",
+		initials: "OH",
 	},
 ];
 function minutesWaiting(contact: Contact) {
@@ -101,3 +110,5 @@ export { ContactServiceError } from "./service-error";
 export type { ContactConnectionStatus, ContactServiceEvent };
 
 export * from "./admin-settings";
+
+export * from "./push";

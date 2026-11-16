@@ -1,0 +1,231 @@
+{
+  "source": "/root/workspaces/chama-courier-public",
+  "revision": "126bc19",
+  "pendingVisualSnapshot": true,
+  "files": [
+    {
+      "path": "apps/entregador/src/time.test.ts",
+      "sha256": "6927ba158afed85af84c9f612a2ced587a4da6dd07ec2428b011cdf6ed5baba1"
+    },
+    {
+      "path": "apps/entregador/src/styles.css",
+      "sha256": "d2c605c38486f57b3b90fa0e98700764c7874c329519077b4655bdc946c40c1a"
+    },
+    {
+      "path": "apps/entregador/src/time.ts",
+      "sha256": "efb20b04544177464647ce7a661fba7bf40b59b514b979e48027297f3ea8f8ae"
+    },
+    {
+      "path": "apps/entregador/src/main.tsx",
+      "sha256": "8e01149133570494f463811aa2e3b953b9bf3c330c54a87cb7ac9ac7a10a2c36"
+    },
+    {
+      "path": "apps/entregador/src/StoreMark.tsx",
+      "sha256": "04a6c87180d17e7a8c08c6984491dca787fded851459334d8239533c08980080"
+    },
+    {
+      "path": "apps/entregador/src/App.tsx",
+      "sha256": "16e794043d5ed34c35596d43a52a125d620cf47ca60c9fa6eb9df20b1c17f8cb"
+    },
+    {
+      "path": "apps/entregador/src/courier.css",
+      "sha256": "e3f959ff72a044613865d81ee08f9cca94492b9ec88b065a0d586810d00f1943"
+    },
+    {
+      "path": "apps/entregador/src/InstallApp/styles.ts",
+      "sha256": "1d4361bacb693302a5337359a93f643173556d2ef88959a379f9d85dec7df47a"
+    },
+    {
+      "path": "apps/entregador/src/InstallApp/useInstallApp.ts",
+      "sha256": "388c8f4099625afa8834559a1123b53aa6df414f40e323ff833206f7ef1f9870"
+    },
+    {
+      "path": "apps/entregador/src/InstallApp/index.tsx",
+      "sha256": "a2bbeaec0b42cdc37b6f8062ba370277c78fab25c3a2c91ae4fd35c064f72258"
+    },
+    {
+      "path": "apps/entregador/src/ContactSheet/index.tsx",
+      "sha256": "0dd962ee291cf21a97be70b59f5c712bfc892297f205f84278b7accd5440b1d1"
+    },
+    {
+      "path": "apps/entregador/src/Notifications/useCourierNotifications.test.tsx",
+      "sha256": "b166e89e748fdc14192c7e2f6d091f3a8879620948cb8daad8fdbd06c0f86008"
+    },
+    {
+      "path": "apps/entregador/src/Notifications/NotificationToast.tsx",
+      "sha256": "7d854fd73ad1addccf23f3ab9ea88905836a496df50347c5591b7b5a63400a2c"
+    },
+    {
+      "path": "apps/entregador/src/Notifications/useCourierNotifications.ts",
+      "sha256": "6d6c0dcfd716683bd058d052364f92184e302f048c5581b1e59f600c98037a27"
+    },
+    {
+      "path": "apps/entregador/src/Notifications/model.ts",
+      "sha256": "788052cb5009416baa5edca1e76f8f22a189904e19b0dfe9076f863de1b6ef2d"
+    },
+    {
+      "path": "apps/entregador/src/Notifications/model.test.ts",
+      "sha256": "4a7c0445963173a4affb957ce1e6e463aa2008c692ecb873c9b4dcc388848185"
+    },
+    {
+      "path": "apps/entregador/src/Notifications/NotificationCenter.tsx",
+      "sha256": "b1c670871b7106fe38681e5390ca963cc2976b5f45e271896451c1eec34ded3b"
+    },
+    {
+      "path": "apps/entregador/src/Notifications/testContacts.ts",
+      "sha256": "571fb1f57004e04265d6ab607f7d35173c3059ef6f7996b9a8300dc97b0f7b34"
+    },
+    {
+      "path": "apps/entregador/src/assets/empty-3d.png",
+      "sha256": "25cd988fc8acc174ce25ab7d0cfb725c066fd3230cf5f7d3c4485f567af7d0c6"
+    },
+    {
+      "path": "apps/entregador/src/assets/bricolage.woff2",
+      "sha256": "14dce2cf30873fb7ad878711f7508daf0f884b6a37d812dddefc643a071629e6"
+    },
+    {
+      "path": "apps/entregador/src/assets/provenance.json",
+      "sha256": "35898f59542acafcad73600d25aa9bc014e51d9d5d7dcb98e4ee6479aa95cdde"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-central.svg",
+      "sha256": "fd42fda058e7444cf931246c59c4259d3e372f4ff2db2bbef3c3b8c369252940"
+    },
+    {
+      "path": "apps/entregador/src/assets/Manrope-OFL.txt",
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    {
+      "path": "apps/entregador/src/assets/BricolageGrotesque-OFL.txt",
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba"
+    },
+    {
+      "path": "apps/entregador/src/assets/manrope.woff2",
+      "sha256": "7a1eddc9a0ae6fb093f88e71218c2efd343da535ea31179354804d812fb812bb"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-esquina.svg",
+      "sha256": "9fe59eabd496b65d50b2317f15a7007e277f34295a59f6d99a32225ca9779e71"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-jardim.svg",
+      "sha256": "8b9ec63d4efa7f847bb6d81141ec002f84ed7f045ff1aae2f2baef1938732083"
+    },
+    {
+      "path": "apps/entregador/src/Workspace/useContactReturn.ts",
+      "sha256": "1612ff68a9200480e5975e3a1da874de6b763ba354b8612b8ad9f4cfdea4bd82"
+    },
+    {
+      "path": "apps/entregador/src/Workspace/index.tsx",
+      "sha256": "166a35258a22104f6db42f0da030fd6e8ce93017ea9bacb88e4f02b77493b3a4"
+    },
+    {
+      "path": "apps/entregador/src/PendingContactItem/index.tsx",
+      "sha256": "e9cc36ddc04930f99ed50ea8b686d8b0cc6b66993791c1eda254dd8c1119707b"
+    },
+    {
+      "path": "apps/entregador/src/ContactFocus/index.tsx",
+      "sha256": "2a7d2df66f359445a250c59f98e09c3e347ca521210a1d0222f9db7fbfad8266"
+    },
+    {
+      "path": "apps/entregador/src/ConfirmConversation/index.tsx",
+      "sha256": "37d9df3f39b5ae9514c3ce6821fd9867cd681731d6b99efbb52dfe33718088b4"
+    },
+    {
+      "path": "apps/entregador/src/ConversationSection/index.tsx",
+      "sha256": "a13534efab73f74bcf38eac8f7348e4a63b23d1a880b07f56cff15a305969b61"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-brands/holy-burger.svg",
+      "sha256": "4e6fa8de24038f6f206ce870c7fe0f84e95b55ea92b9ebfb13b64fff32df0a35"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-brands/carrefour.svg",
+      "sha256": "e45ceec22b7f77b85907eca62eae5e06b680d13f280953a77f723a2f7a599313"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-brands/osnir.png",
+      "sha256": "075a98629ef3a455b200f29854b485424e107cc186fbe0e0c5f955562fa4472a"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-brands/provenance.json",
+      "sha256": "845f57b0613ee02fd7106dcc457b4896d225c4144179eefe58cb93d29e46ec49"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-brands/starbucks.svg",
+      "sha256": "b12ac9042b77a04d88f28e5be655719dd1e321b0b700ea5a280df4e1ca8c23c8"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-brands/zdeli.jpg",
+      "sha256": "9c362f07b6cd093b9c56f0041f7f2f796f8d52d43af49b16d07720035f920caa"
+    },
+    {
+      "path": "apps/entregador/src/assets/store-brands/mcdonalds.svg",
+      "sha256": "35c203615d2d5d61184ea1f4ded91ebbf329a59e7e2d52e0a640f3b8fd8b740a"
+    },
+    {
+      "path": "apps/entregador/src/app/providers/ContactRuntimeProvider.tsx",
+      "sha256": "75c031a90bd247052dc4a4c46641d0f4f5ad370333e6583fdcccbe1acf262c9d"
+    },
+    {
+      "path": "packages/ui/src/components/ui/card-deck-landscapes.ts",
+      "sha256": "2a5190b571f321e785ee017476fd478348cf1b29a9d56a1e0832ca1ac27e391c"
+    },
+    {
+      "path": "packages/ui/src/components/ui/card-deck-carousel.tsx",
+      "sha256": "0c45a75a4f236679a4e1a05d65b33eb8e155929c98576121e5902e64bca41c00"
+    },
+    {
+      "path": "packages/ui/src/components/ui/card-deck-carousel.css",
+      "sha256": "66d10f59f3eabe4135191d6361b7021fa90cad9e93d92a02f595ec957384915f"
+    },
+    {
+      "path": "packages/ui/src/components/ui/README.md",
+      "sha256": "12d134c6bf6a1f5599633ba16069c95c6ed84dafa67c952ec54a1c888dc74dfa"
+    },
+    {
+      "path": "packages/ui/src/components/ui/swipe-to-confirm.css",
+      "sha256": "8a994cc7c3652b90666b51c14ff51fc6cd662fcae7fdbbffa50e53e2cab0c71d"
+    },
+    {
+      "path": "packages/ui/src/components/ui/swipe-to-confirm.tsx",
+      "sha256": "f04872f60beeaf55fca6e0049d7cf64380b58de9b22572abdfce63e159af44dc"
+    },
+    {
+      "path": "apps/entregador/index.html",
+      "sha256": "95ebd0e1f5dfd04098cea5a08670261bcd4d296b689abba7f27d028b4dce68ea"
+    },
+    {
+      "path": "apps/entregador/public/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    },
+    {
+      "path": "apps/entregador/project.json",
+      "sha256": "44642f31664f16dbae36751d5b10b91d38d10d0d9439e39bbbbc0e12633307e9"
+    },
+    {
+      "path": "apps/entregador/vitest.config.ts",
+      "sha256": "44639a9027c6dcbfdcd79d7e7a343774ef5e7847390fde4ce8818d2152d3959a"
+    },
+    {
+      "path": "packages/ui/src/index.ts",
+      "sha256": "33aefdca391837e1160ccc226aea72a84690cf7f413e827774aeade80b1184db"
+    },
+    {
+      "path": "packages/domain/src/index.ts",
+      "sha256": "3943d15d9878d9c1c00f2bb92ceef64b8a4eda2fd0706904061af5e1c3c6a394"
+    },
+    {
+      "path": "packages/mock/src/fixtures.ts",
+      "sha256": "736719d59a41a964728386a702cef064d5ef6881b53afda1dde4f9b82c3cdf69"
+    },
+    {
+      "path": "packages/mock/src/admin-operation-service.test.ts",
+      "sha256": "a08fce803c0f608522750aa3630eba5b2256c7b44fa02e5abb4ed7728806dc42"
+    },
+    {
+      "path": "apps/api/src/server.test.ts",
+      "sha256": "1a47d2b559b91f3a193f5576b949c0e6a11ac7741fd4878585639cfcb6d8b275"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { configuredDelivery } from "./push/delivery";
 import { createContactServer } from "./server";
 
 const port = Number(process.env.CHAMA_API_PORT ?? 4330);
@@ -6,6 +7,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535)
 const publicMode = process.env.CHAMA_PUBLIC_DEMO === "true";
 const app = createContactServer({
 	publicMode,
+	push: configuredDelivery(),
 	...(process.env.CHAMA_ALLOWED_ORIGINS
 		? { allowedOrigins: process.env.CHAMA_ALLOWED_ORIGINS.split(",") }
 		: {}),

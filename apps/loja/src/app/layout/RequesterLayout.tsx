@@ -2,6 +2,7 @@ import { appPathname } from "@chama/config/navigation";
 import { useContactRuntime } from "@chama/data";
 import { ServiceNotice } from "@chama/ui/composites";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { InviteCourier } from "../../features/notifications/InviteCourier";
 import {
 	RequestDetails,
 	useRequesterController,
@@ -22,6 +23,11 @@ function RequesterLayout() {
 				Pular para conteúdo
 			</a>
 			<Header store={workspace.pair.store} />
+			{!!service.subscribe && (
+				<div className="mx-auto flex w-full max-w-[1200px] justify-end px-6 pt-5">
+					<InviteCourier key={workspace.pair.id} pair={workspace.pair} />
+				</div>
+			)}
 			<main id="content" tabIndex={-1} className={LayoutStyles.main}>
 				<div className={LayoutStyles.heading}>
 					<h1 className={LayoutStyles.title}>

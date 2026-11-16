@@ -12,7 +12,14 @@ import {
 	createSchema,
 	resetSchema,
 } from "@chama/transport/protocol";
+import {
+	inviteInput,
+	redeemInput,
+	subscribeInput,
+} from "@chama/transport/push-protocol";
 import { ZodError } from "zod";
+import type { PushDelivery } from "./push/delivery";
+import { PushHub } from "./push/hub";
 
 const defaultOrigins = [
 	4320, 4321, 4322, 4420, 4421, 4422, 51917, 51921, 51922, 51923,
@@ -61,6 +68,9 @@ interface ServerOptions {
 	heartbeatMs?: number;
 	publicMode?: boolean;
 	maxContacts?: number;
+	push?: PushDelivery;
+	now?: () => number;
+	pushIntervalMs?: number;
 }
 function createContactServer({
 	store,
@@ -68,6 +78,9 @@ function createContactServer({
 	heartbeatMs = 15000,
 	publicMode = false,
 	maxContacts = 500,
+	push,
+	now = Date.now,
+	pushIntervalMs = 5000,
 }: ServerOptions = {}) {
 	const sharedStore =
 		store ??
@@ -76,6 +89,12 @@ function createContactServer({
 			publicMode ? maxContacts : Number.POSITIVE_INFINITY,
 		);
 	const streams = new Set<ServerResponse>();
+	const notifications = new PushHub(sharedStore, push, now);
+	const pushTimer = setInterval(
+		() => void notifications.sweep(),
+		pushIntervalMs,
+	);
+	pushTimer.unref();
 	const publish = () => {
 		const info = sharedStore.info();
 		for (const stream of streams)
@@ -118,6 +137,52 @@ function createContactServer({
 				return;
 			}
 			const contactStore = sharedStore;
+
+			if (url.pathname.startsWith("/api/push/")) {
+				if (
+					req.method === "GET" &&
+					url.pathname === "/api/push/configuration"
+				) {
+					json(res, 200, notifications.configuration());
+					return;
+				}
+				if (req.method === "GET" && url.pathname === "/api/push/target") {
+					json(
+						res,
+						200,
+						notifications.target(
+							url.searchParams.get("sessionId"),
+							url.searchParams.get("contactId"),
+						),
+					);
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/invitations") {
+					const input = inviteInput.parse(await body(req));
+					json(res, 201, notifications.invite(input.storeId, input.sessionId));
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/redeem") {
+					const input = redeemInput.parse(await body(req));
+					json(res, 200, notifications.redeem(input.token));
+					return;
+				}
+				const token = req.headers.authorization?.replace(/^Bearer /, "") ?? "";
+				if (req.method === "GET" && url.pathname === "/api/push/device") {
+					json(res, 200, notifications.status(token));
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/subscribe") {
+					const input = subscribeInput.parse(await body(req));
+					json(res, 200, notifications.subscribe(token, input.subscription));
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/unsubscribe") {
+					await body(req);
+					json(res, 200, notifications.unsubscribe(token));
+					return;
+				}
+			}
 
 			if (req.method === "GET" && url.pathname === "/api/settings") {
 				json(res, 200, {
@@ -181,7 +246,10 @@ function createContactServer({
 					input.allowDuplicate,
 				);
 				json(res, 201, { ...contactStore.info(), contact });
-				if (before !== contactStore.revision) publish();
+				if (before !== contactStore.revision) {
+					publish();
+					notifications.created(contact);
+				}
 				return;
 			}
 			const match = url.pathname.match(/^\/api\/contacts\/([^/]+)\/confirm$/);
@@ -201,6 +269,7 @@ function createContactServer({
 				const input = resetSchema.parse(await body(req));
 				contactStore.assertSession(input.sessionId);
 				json(res, 200, contactStore.reset(input.mode));
+				void notifications.sweep();
 				publish();
 				return;
 			}
@@ -249,10 +318,15 @@ function createContactServer({
 			});
 		}
 	});
-	server.on("close", () => clearInterval(heartbeat));
+	server.on("close", () => {
+		clearInterval(heartbeat);
+		clearInterval(pushTimer);
+		notifications.close();
+	});
 	return {
 		server,
 		store: sharedStore,
+		notifications,
 		close: async () => {
 			for (const stream of streams) stream.end();
 			await new Promise<void>((resolve, reject) =>

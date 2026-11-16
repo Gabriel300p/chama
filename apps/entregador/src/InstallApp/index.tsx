@@ -13,6 +13,7 @@ function InstallApp() {
 			<Button
 				variant="ghost"
 				className={Styles.button}
+				title="Instalar app"
 				disabled={pending}
 				onClick={() =>
 					void install().then((prompted) => {
@@ -21,9 +22,10 @@ function InstallApp() {
 				}
 			>
 				<DownloadSimpleIcon aria-hidden="true" />
-				Instalar app
+				<span className="sr-only">Instalar app</span>
 			</Button>
 			<Modal
+				className="push-modal"
 				open={help}
 				onOpenChange={setHelp}
 				title="Instalar o Entregador"

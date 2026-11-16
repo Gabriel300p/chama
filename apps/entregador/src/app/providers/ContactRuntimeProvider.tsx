@@ -1,5 +1,9 @@
-import { ContactProvider } from "@chama/data";
-import { DemoProvider, type DemoScenario } from "@chama/demo";
+import { AdminOperationProvider, ContactProvider } from "@chama/data";
+import {
+	DemoProvider,
+	type DemoScenario,
+	LocalAdminOperationService,
+} from "@chama/demo";
 import { HttpContactService } from "@chama/transport";
 import { type ReactNode, useState } from "react";
 
@@ -17,12 +21,20 @@ function ContactRuntimeProvider({ children }: { children: ReactNode }) {
 		return {
 			scenario: scenarios.find((value) => value === selected),
 			service: new HttpContactService("/api"),
+			local: new LocalAdminOperationService(),
 		};
 	});
+	const content = (
+		<AdminOperationProvider
+			service={runtime.scenario ? runtime.local : runtime.service}
+		>
+			{children}
+		</AdminOperationProvider>
+	);
 	return runtime.scenario ? (
-		<DemoProvider scenario={runtime.scenario}>{children}</DemoProvider>
+		<DemoProvider scenario={runtime.scenario}>{content}</DemoProvider>
 	) : (
-		<ContactProvider service={runtime.service}>{children}</ContactProvider>
+		<ContactProvider service={runtime.service}>{content}</ContactProvider>
 	);
 }
 export { ContactRuntimeProvider };

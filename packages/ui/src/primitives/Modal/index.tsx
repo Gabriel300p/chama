@@ -10,6 +10,7 @@ function Modal({
 	description,
 	children,
 	restoreFocus,
+	className,
 }: {
 	open: boolean;
 	onOpenChange: (value: boolean) => void;
@@ -17,6 +18,7 @@ function Modal({
 	description: string;
 	children: ReactNode;
 	restoreFocus?: (opener: HTMLElement | null) => void;
+	className?: string;
 }) {
 	const opener = useRef<HTMLElement | null>(null);
 	return (
@@ -24,7 +26,7 @@ function Modal({
 			<Dialog.Portal>
 				<Dialog.Overlay className="modal-overlay" />
 				<Dialog.Content
-					className="modal-content"
+					className={["modal-content", className].filter(Boolean).join(" ")}
 					onOpenAutoFocus={() => {
 						opener.current =
 							document.activeElement instanceof HTMLElement
