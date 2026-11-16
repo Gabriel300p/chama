@@ -1,0 +1,48 @@
+{
+  "deploymentId": "dpl_3mVvP1hZ8PdQ1DsEZA5BvFgy4Xfa",
+  "origin": "https://chama-loja-p92nnkv31-gabriel300ps-projects.vercel.app",
+  "authenticated": true,
+  "publicAccessProven": false,
+  "files": [
+    {
+      "path": "release.json",
+      "sha256": "be05c2d9f4056ac100d49770e73db6fccb0b83785387ac7ac6c27f752b538118"
+    },
+    {
+      "path": "index.html",
+      "sha256": "098baeec92ad58aaa85f7eba1e4219cfa992972f87475f77126db16091a6c8e6"
+    },
+    {
+      "path": "assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+      "sha256": "c783d487e632065f8aadf8844b9f3c47b1057e9297ea52275a1a05fff199ceee"
+    },
+    {
+      "path": "assets/index-CJ9I-B-m.js",
+      "sha256": "4f8af1f7b407e9f0704fadd1c06570a87cca3a953cb815223fa4eca23c3ee7a6"
+    },
+    {
+      "path": "assets/manrope-DfVztAU0.woff2",
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    {
+      "path": "assets/index-DZTq47JA.css",
+      "sha256": "10e27b7d7cabdd44d8eb561fb847342b310075cc9570362a60629823f5225667"
+    },
+    {
+      "path": "assets/HistoryPage-D-SFdPMf.js",
+      "sha256": "92968d9d98727cc5a0d38e3257eff8a457e1c82c615753766a94837d6236766c"
+    },
+    {
+      "path": "assets/bricolage-BmIJQzag.woff2",
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    {
+      "path": "assets/chama-horizontal-reverso-3igU3_h3.svg",
+      "sha256": "1beafd4bfe29cdb04f29efe9721a0bd9f48fb8bfa1bb42f76c3b4a990e828e40"
+    },
+    {
+      "path": "assets/favicon-Di0KMHha.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    }
+  ]
+}

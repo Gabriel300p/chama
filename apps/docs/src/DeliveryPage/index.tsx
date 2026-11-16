@@ -68,6 +68,25 @@ function DeliveryPage() {
 					),
 				},
 				{
+					id: "loja-qualidade",
+					title: "Loja: experiência e fechamento técnico",
+					content: (
+						<>
+							<p>
+								Formulário com revisão antes do envio, contato recolhível,
+								acompanhamento com Gabriel e histórico responsivo. A revisão
+								preserva o recibo aceito pelo servidor, reconcilia a seleção e
+								evita repetir consultas ao trocar de página.
+							</p>
+							<p>
+								<Link to="/engineering/loja">
+									Conhecer a Loja, ver antes/depois e consultar as evidências →
+								</Link>
+							</p>
+						</>
+					),
+				},
+				{
 					id: "admin-qualidade",
 					title: "Admin: fechamento técnico e teste prático",
 					content: (

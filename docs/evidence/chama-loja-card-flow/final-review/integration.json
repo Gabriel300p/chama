@@ -1,0 +1,206 @@
+[
+  {
+    "path": "apps/loja/src/app/router.tsx",
+    "mode": "replace",
+    "before": "3ed74aa120f9ba1088d971e83b06ce1690133c00bd80c1d424aed54cf19f5856",
+    "after": "6070a35f7ade4cdbfc78a539f6356293400c2c469d02ef5c835ded9cdb9bfb46"
+  },
+  {
+    "path": "apps/loja/src/app/styles.css",
+    "mode": "replace",
+    "before": "db71e13e0ecf3b470cb193678c514b0b27ae70b02596c44bc6936affb133689b",
+    "after": "363b171404036884ec2d5df1d0d76be79287db7fed8b4c0f1df8065487daca23"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/History/HistoryEmpty.tsx",
+    "mode": "replace",
+    "before": "ac60ac72d30eeaaa63a535c7099ede09c26b2f367e3f9599b93d79a74c046bff",
+    "after": "5434890d8e503d4fdf2cf5c2193c4b3ce06a86a3fc532b54f4c3dd0e46fafd57"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/History/columns.tsx",
+    "mode": "replace",
+    "before": "76996c9213985c8481f3323a63c57bf8d6c38959b964bff1e64402f4dd432bfa",
+    "after": "c072766a351cb7933ba3308034b6887d6483a88fe75cada24ddf2a31703d65ce"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/History/index.tsx",
+    "mode": "replace",
+    "before": "63d2e1fa014d61d67e255a48e5e34bdc7e0028b29e869c5fd8bf7fcb28a3a08a",
+    "after": "9159b19a025ba5d4871f617d0bbe31b5962102c8cdf8a6dbf0a4a3d2eb519d26"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/History/mobileCard.tsx",
+    "mode": "replace",
+    "before": "37e408a343e80913bf810249043b475ee5c8d0f107af6b651619e54365c98f2b",
+    "after": "b79f94032684c1fdedfe6824655378c48bd2fbf57da542a7ea234335825f3d00"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/History/styles.ts",
+    "mode": "delete",
+    "before": "eef514444f6827b23301ece332a4b841637265d100c1e2b4de44dfc468c18eeb",
+    "after": null
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/HistoryToolbar/index.tsx",
+    "mode": "replace",
+    "before": "50b4c9f26d8e367adafbab77f0e75036fc37ba8061470521ec0b67deeba40ce1",
+    "after": "bdb458d226191cdd26dea2521785b760fc590538ebc936eb1da7a4aae071d71e"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/PendingRequestRow/index.tsx",
+    "mode": "replace",
+    "before": "1a1b30c4b03df93a4eda0a68ba753421cdd26182303fe758421ac8ab393e2b6a",
+    "after": "d9041f020166227b2daf6bcbe3f2e1d6e743e73eef576809468d01c4f2ca65ec"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/PendingRequests/index.tsx",
+    "mode": "replace",
+    "before": "fd55b6ee0327748d0b4872ea15def561334b67a610c007db6faf069a087434cb",
+    "after": "f6f9d69a11f829e0f06eed226ad522c7d8298467d114e4a4ce0e93ccbee17ea2"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/RequestForm/index.tsx",
+    "mode": "replace",
+    "before": "2b2c2106932fbc61ca8d275d8e3a7bd9924c16559cef3b507c0f9de820df8427",
+    "after": "b58db6162d98c271eb2d8339086d9d4a06206768d9b0d2d80d89ea3a98d709f3"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/RequestForm/types.ts",
+    "mode": "replace",
+    "before": "26608e1d174de3aad718a512ca5314658c01e86531f236018ef7a863831566a8",
+    "after": "f1e96562d85013be0415a668f7590bc6b66d3cb1eb6be53bea0023ac2aca0803"
+  },
+  {
+    "path": "apps/loja/src/features/requests/components/RequestForm/useRequestForm.ts",
+    "mode": "replace",
+    "before": "08fc30f6ee11d39f75e770f8b49f263156e3beb8aae2ffa262c417f70d455450",
+    "after": "2ff81b06d6395e1bb6e767c0557934e22343167d38d17ed406b72d42193cc131"
+  },
+  {
+    "path": "apps/loja/src/features/requests/hooks/useHistory.test.tsx",
+    "mode": "new",
+    "before": null,
+    "after": "9605a4a0de144c60d4bdaa2d748c26420f2a377a05592f42b042062799676778"
+  },
+  {
+    "path": "apps/loja/src/features/requests/hooks/useHistory.ts",
+    "mode": "replace",
+    "before": "404a769d53f028a2cd8ac7de3b8ff9c4055c591f8a91dd414bf334bcf8f7132a",
+    "after": "dab15b323ea415ff4c8253c94cc02bc2091143b6323082731a87854cad2bd027"
+  },
+  {
+    "path": "apps/loja/src/features/requests/hooks/useMinuteClock.ts",
+    "mode": "new",
+    "before": null,
+    "after": "a99a8fa30eaeafb6b7f4465b60f9a2fa57122bd3e9dbc91da49c514ab0ae7cd3"
+  },
+  {
+    "path": "apps/loja/src/features/requests/hooks/useRequesterController.ts",
+    "mode": "replace",
+    "before": "821e2e6b9bf250cb4a7b856c18c01d5419b219c9230e204e12ae8af1c2f5a6c1",
+    "after": "9e2b0129879b239edb597ab2ebd012bfad4a961f3423a603a8d8fcea1d78cdc1"
+  },
+  {
+    "path": "apps/loja/src/features/requests/hooks/useWaitingClock.ts",
+    "mode": "delete",
+    "before": "64dd8fa07b4f2551066becfd71fa90cedbcc7122e8f8bc3cd55fc54905a8b71a",
+    "after": null
+  },
+  {
+    "path": "apps/loja/src/features/requests/index.ts",
+    "mode": "replace",
+    "before": "69828323b3791d6a2ab44e83098ef86e27429e31a2aaaaa45a94c5d1b50918f1",
+    "after": "ee8b66d617257c015d9556a02568a05a8c51fd216f7ad4d74aa6172c86667686"
+  },
+  {
+    "path": "apps/loja/src/features/requests/model/history.ts",
+    "mode": "replace",
+    "before": "c11d1c425fdaca46094be35cf6ecc814a8268b07adc9681ad28f1dd1d38a6a6f",
+    "after": "9de50e31153f0c99e04ab7b7e9f2731099549d403ebc4c14450b56d64faf8125"
+  },
+  {
+    "path": "apps/loja/src/features/requests/model/workspace.ts",
+    "mode": "replace",
+    "before": "17b07b63ae8970ec97a8e884648202ebad7efb1cfa36ee43ee38b0a6a5adf69b",
+    "after": "dd3d9604795afe3b6d03a46b1295a7eb05e42e1d2ef1a8229b2af4e3b778484d"
+  },
+  {
+    "path": "apps/loja/src/features/requests/pages/RequesterPage.tsx",
+    "mode": "replace",
+    "before": "6d220af9f33cb8f5d933307934bb7e10b5831f39501494620cf2ccbb6d3b71d5",
+    "after": "e683ee47c383371c8f68b332d3e984998549c21835001cefac03610b18cfce64"
+  },
+  {
+    "path": "apps/loja/vitest.config.ts",
+    "mode": "replace",
+    "before": "59d059740b4baefe1d0d089e2b18e32e59d0ccee038ef616c03674fc219aa53b",
+    "after": "d1c4b9655f260234e644b83ee93c1785a582442eeba456d843fdd92dc936a5a8"
+  },
+  {
+    "path": "packages/data/src/hooks.test.tsx",
+    "mode": "replace",
+    "before": "7c04e4e98b7e9ddecd4f3f58ec5790229e09efa638e9cb50a12a4df3f9653ce9",
+    "after": "2fb80942cb58fddf6a2f2aa820752c6dcfa918fd3ba7bfdb0ae6cc64c4c43aaa"
+  },
+  {
+    "path": "packages/data/src/hooks.ts",
+    "mode": "replace",
+    "before": "fb3d2d1e2d1e04147752abe7b4f2529325553be26361f9ccfdac7e84c82ef57f",
+    "after": "b5fa5da797de798480396ce0156968523754f61c4d4de9c2c88846e5d8b6f8e7"
+  },
+  {
+    "path": "packages/ui/src/composites/Crud/crud-mobile-list.tsx",
+    "mode": "replace",
+    "before": "2348000cd9f3bdf42df4b1aa344b2a314289016969b3402c76d873aef81aa903",
+    "after": "0f599ed29ccde299d666e8e47a9d0895c422dc6fcaefbfa54557d2b62a218ac7"
+  },
+  {
+    "path": "packages/ui/src/composites/Crud/crud-table-filters.tsx",
+    "mode": "replace",
+    "before": "cdef8b336f37848f15dbf428418f2d3b00cc87a01ecf9a88207e8117ec4a3070",
+    "after": "8af92ede990d1bbd63401be04192c9ae87fe7070b999ecbefcfe37f3c93d0f83"
+  },
+  {
+    "path": "packages/ui/src/composites/ExportCsv/index.tsx",
+    "mode": "replace",
+    "before": "1f5ea0054b93adac1a8ec0bfecaae6a393ecb0b41dabc7f3a472dcea54411a73",
+    "after": "682793e1e6a64b815f269354a7ee76795e2e95f5a24bba6d6c3b90dcea87b64d"
+  },
+  {
+    "path": "packages/ui/src/composites/TableQueryActions.tsx",
+    "mode": "replace",
+    "before": "94dfb69ad4759a0b68b0609957d98fe6cd2deffbd1a95e6feffaf1e3aec141b3",
+    "after": "87e479cdcdd49e322cf5bc92c9634788c474c483e164e8dad2cdfc80b54e2977"
+  },
+  {
+    "path": "packages/ui/src/composites/Toast/ToastItem.tsx",
+    "mode": "replace",
+    "before": "6f5dc654d12f34886abc8e39b3e4fd2e413a36b0406e36097a01f8f9c1a3a2d1",
+    "after": "2ba1a9608e6c43739954398fa7c111ad5c21bf5d58ac7acc3f5e91c60790ae81"
+  },
+  {
+    "path": "packages/ui/src/composites/Toast/types.ts",
+    "mode": "replace",
+    "before": "0c5825568e805ac2b813fcae655c570d3753b9d7412d896e4f8973a5aaa958b9",
+    "after": "56ec132e48f38d70750d2bb3f870a97578505a227fc65dc58f73361299bae3bb"
+  },
+  {
+    "path": "tools/loja/build-release.mjs",
+    "mode": "new",
+    "before": null,
+    "after": "00c079436abe8556dbfda23ef19c54c962b5a5bb705173e40fd2797cd36a5a81"
+  },
+  {
+    "path": "tools/quality/requester-final-review-browser.mjs",
+    "mode": "new",
+    "before": null,
+    "after": "f567b9449cd71ffdccc687b5efd56695223a4558db317983f9739c9bedecd425"
+  },
+  {
+    "path": "tools/quality/requester-polish-browser.mjs",
+    "mode": "replace",
+    "before": "68438ad31aa68944d9df8200a1d2c8bea2fca866a883780f20e9bda4d005c01b",
+    "after": "54834a3ce69060fe78fa1b13a85c6c6817289821807a8ebd8078c05b9622325a"
+  }
+]

@@ -2,10 +2,7 @@
 	"name": "docs",
 	"projectType": "application",
 	"sourceRoot": "apps/docs/src",
-	"tags": [
-		"type:app",
-		"scope:docs"
-	],
+	"tags": ["type:app", "scope:docs"],
 	"targets": {
 		"dev": {
 			"executor": "nx:run-commands",
@@ -24,9 +21,7 @@
 			"options": {
 				"command": "vite build --config apps/docs/vite.config.ts"
 			},
-			"outputs": [
-				"{workspaceRoot}/apps/docs/dist"
-			],
+			"outputs": ["{workspaceRoot}/apps/docs/dist"],
 			"inputs": [
 				"default",
 				"^default",
@@ -59,7 +54,10 @@
 				"{workspaceRoot}/docs/engineering/**/*",
 				"{workspaceRoot}/docs/templates/*.md",
 				"{workspaceRoot}/docs/architecture/admin-finalizacao.md",
-				"{workspaceRoot}/docs/evidence/admin-finalization/**/*"
+				"{workspaceRoot}/docs/evidence/admin-finalization/**/*",
+				"{workspaceRoot}/docs/architecture/loja-finalizacao.md",
+				"{workspaceRoot}/docs/evidence/chama-loja-card-flow/final-review/**/*",
+				"{workspaceRoot}/docs/evidence/chama-loja-central/*.png"
 			]
 		},
 		"typecheck": {
