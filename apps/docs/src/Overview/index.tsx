@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { AppCards } from "../AppCards";
+import { brandLandingUrl } from "../content/presentation";
 import "./styles.css";
 
 function Overview() {
@@ -11,7 +12,10 @@ function Overview() {
 						<p className="docs-eyebrow">
 							Chama / Engenharia de Produto / Case WeFit
 						</p>
-						<h1>O bairro chama.</h1>
+						<h1>
+							O bairro <span>chama.</span>
+						</h1>
+						<p className="case-hero-tagline">A conversa começa.</p>
 					</div>
 					<div className="case-hero-intro">
 						<p>
@@ -22,6 +26,15 @@ function Overview() {
 							<Link className="editorial-button" to="/apresentacao">
 								Apresentar o case <span aria-hidden="true">↗</span>
 							</Link>
+							<a
+								className="editorial-button editorial-brand-button"
+								href={brandLandingUrl()}
+								target="_blank"
+								rel="noreferrer"
+								aria-label="Ver landing da marca (abre em nova aba)"
+							>
+								Ver landing da marca <span aria-hidden="true">↗</span>
+							</a>
 							<Link className="editorial-text-link" to="/product/overview">
 								Explorar documentação →
 							</Link>

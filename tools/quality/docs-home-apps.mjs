@@ -57,8 +57,18 @@ try {
 		await page.setViewportSize({ width: 1440, height: 1000 });
 		await page.goto(origin);
 		await expect(page.locator("main h1")).toHaveText("O bairro chama.");
+		await expect(page.locator(".case-hero-tagline")).toHaveText(
+			"A conversa começa.",
+		);
+		await expect(
+			page.getByRole("link", {
+				name: "Ver landing da marca (abre em nova aba)",
+				exact: true,
+			}),
+		).toHaveAttribute("target", "_blank");
 		const brandLink = page.getByRole("link", {
 			name: "Landing da marca (abre em nova aba)",
+			exact: true,
 		});
 		await expect(brandLink).toHaveAttribute("target", "_blank");
 		await expect(brandLink).toHaveAttribute("rel", "noreferrer");
@@ -69,6 +79,12 @@ try {
 					? `http://${new URL(origin).hostname}:4324`
 					: "https://pure-pandora.tail323ebb.ts.net:18443/";
 		await expect(brandLink).toHaveAttribute("href", expectedBrand);
+		await expect(
+			page.getByRole("link", {
+				name: "Ver landing da marca (abre em nova aba)",
+				exact: true,
+			}),
+		).toHaveAttribute("href", expectedBrand);
 		await page.evaluate(
 			(value) => localStorage.setItem("chama-docs-theme", value),
 			theme,
@@ -211,7 +227,10 @@ try {
 				await page.getByRole("button", { name: "Menu", exact: true }).click();
 			const popupPromise = page.waitForEvent("popup");
 			await page
-				.getByRole("link", { name: "Landing da marca (abre em nova aba)" })
+				.getByRole("link", {
+					name: "Landing da marca (abre em nova aba)",
+					exact: true,
+				})
 				.click();
 			const landing = await popupPromise;
 			try {

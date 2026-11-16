@@ -33,3 +33,7 @@ O título da visão geral passa a ser “O bairro chama.”, o mesmo h1 da hero 
 A landing React existente é incluída no build público sob `/marca/`, com suas fotografias, vetores, fontes e downloads resolvidos pelo prefixo. O capítulo `/brand` continua sendo o guia da Central. O preview da landing em 18443 preserva o endereço e conteúdo aprovados.
 
 Validação e publicação desta revisão: [registro específico](../evidence/chama-home-brand-links/README.md).
+
+### Correção da chamada e destaque da landing
+
+Gabriel especificou a composição completa: “O bairro” / “chama.” / “A conversa começa.”. A visão geral agora preserva as duas linhas do h1 e a frase de apoio abaixo, conforme a hero da landing novamente inspecionada. O acesso à marca ganha botão contornado na própria abertura, visível também com o menu móvel fechado, e destaque de superfície/borda no menu. Destinos e abertura em nova aba permanecem os mesmos. Evidências desta correção ficam em `docs/evidence/chama-home-brand-links/hero-emphasis`.
