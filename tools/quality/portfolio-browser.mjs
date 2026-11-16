@@ -574,6 +574,7 @@ try {
 			{
 				observedAt: new Date().toISOString(),
 				origin,
+				build,
 				results,
 				errors,
 				insecure,
