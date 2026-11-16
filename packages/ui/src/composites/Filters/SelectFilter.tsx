@@ -1,11 +1,10 @@
-import { useId } from "react";
-import { Select } from "../../primitives/Select";
-import { Styles } from "./styles";
+import { Funnel } from "../Crud/funnel-filter";
 
 interface FilterOption {
 	value: string;
 	label: string;
 }
+/** Compatibility adapter; selection is rendered by the original Funnel. */
 function SelectFilter({
 	label,
 	value,
@@ -17,25 +16,19 @@ function SelectFilter({
 	options: readonly FilterOption[];
 	onChange: (value: string) => void;
 }) {
-	const id = useId();
 	return (
-		<div className={Styles.field}>
-			<label htmlFor={id} className={Styles.label}>
-				{label}
-			</label>
-			<Select
-				id={id}
-				value={value}
-				onChange={(event) => onChange(event.target.value)}
-				className={Styles.select}
-			>
-				{options.map((option) => (
-					<option key={option.value} value={option.value}>
-						{option.label}
-					</option>
-				))}
-			</Select>
-		</div>
+		<Funnel
+			title={label}
+			value={[value]}
+			options={[...options]}
+			selectionMode="single"
+			placeholder={`Buscar ${label.toLowerCase()}…`}
+			emptyLabel="Nenhuma opção encontrada"
+			clearLabel="Limpar"
+			onChange={(selected) =>
+				onChange(String(selected[0] ?? options[0]?.value ?? ""))
+			}
+		/>
 	);
 }
 export { SelectFilter };

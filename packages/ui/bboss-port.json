@@ -1,0 +1,188 @@
+{
+  "repository": "gabriel300p/bboss",
+  "revision": "c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6",
+  "files": [
+    {
+      "origin": "packages/ui/src/composites/responsive-crud-data-table.tsx",
+      "target": "packages/ui/src/composites/Crud/responsive-crud-data-table.tsx",
+      "originSha256": "bf68d14ec721e26825a51d6873311326780309d75031673bd82ab924a94435fe",
+      "targetSha256": "aabdcd0bd5bfc41693e166936d41e44936e95be0683012ae510e5428844953d8"
+    },
+    {
+      "origin": "packages/ui/src/composites/optimized-table.tsx",
+      "target": "packages/ui/src/composites/Crud/optimized-table.tsx",
+      "originSha256": "f2083a397bc60587cff26bd8a1883f2ff35610f3a5cc3b723c51342dd2edd2be",
+      "targetSha256": "8cff299e3e691baa17aa941ca55feacf3346768914ab7c67af9cfd76b823e03b"
+    },
+    {
+      "origin": "packages/ui/src/composites/animated-table-row.tsx",
+      "target": "packages/ui/src/composites/Crud/animated-table-row.tsx",
+      "originSha256": "d12527b521f226e08107b53cb6a876c9ef12fd1b3507fe266c08fe20181b9dfc",
+      "targetSha256": "a52e56b34279a8db0404bfcac110d2c62882276f4d8b9a36278f36eac1d3f92c"
+    },
+    {
+      "origin": "packages/ui/src/composites/crud-mobile-list.tsx",
+      "target": "packages/ui/src/composites/Crud/crud-mobile-list.tsx",
+      "originSha256": "259ffd147a449f0e04973390b3f3f4172708051a2bea67330520355c7684ba71",
+      "targetSha256": "4b0ac65306fb859dfe97c892fd2cd99f65900b9a5a8114648d7ce6728b49609c"
+    },
+    {
+      "origin": "packages/ui/src/composites/crud-table-filters.tsx",
+      "target": "packages/ui/src/composites/Crud/crud-table-filters.tsx",
+      "originSha256": "52cb53233ed7515ceba8bb21917606a2b7b51573a12e4282243b4fecfeacda72",
+      "targetSha256": "52d64a0bcc61514e13680c3fdde2b2852169c047c0d52e9ff69d2c5b8db62a06"
+    },
+    {
+      "origin": "packages/ui/src/composites/text-filter.tsx",
+      "target": "packages/ui/src/composites/Crud/text-filter.tsx",
+      "originSha256": "f3062ec4846aeda9d7b7c9772286253201a8684ed66be0194b5dbb77a4935202",
+      "targetSha256": "d75413861f2457d75bd0c189e5b4ada14dbe0c008a39a048e84bf5a2c9e76dc4"
+    },
+    {
+      "origin": "packages/ui/src/composites/funnel-filter.tsx",
+      "target": "packages/ui/src/composites/Crud/funnel-filter.tsx",
+      "originSha256": "f87a2f0cd96e8da508515f8a0cef6aef74ddf88724801552b0a22721b057002a",
+      "targetSha256": "a69ddcb544517f9891b09b6ced46a928841fd6b11d70d02c6157d4d327556f83"
+    },
+    {
+      "origin": "packages/ui/src/composites/pagination.tsx",
+      "target": "packages/ui/src/composites/Crud/pagination.tsx",
+      "originSha256": "5249dcec97110fd1835849694ab676e061b2a8a3b8d1fbc99b7701daf45e3fa6",
+      "targetSha256": "296379c042cb87d3e1ea8767f2ca5110c6d342186424f8fc71513742598caf29"
+    },
+    {
+      "origin": "packages/ui/src/primitives/table.tsx",
+      "target": "packages/ui/src/primitives/ported/table.tsx",
+      "originSha256": "8e1ad45bdbf298b65a7a614c47c619ee77f2ca21ed43fddf046c407ec779e3ab",
+      "targetSha256": "b7034938e140da8c701daee29b1c025dd3931c9d35bfa52ede077bd4d00e5648"
+    },
+    {
+      "origin": "packages/ui/src/primitives/checkbox.tsx",
+      "target": "packages/ui/src/primitives/ported/checkbox.tsx",
+      "originSha256": "7c546a243a930883c1907dbd9c602b9beb6c3c7315888abb53a274ed1029e44c",
+      "targetSha256": "3e66886d3d86d44cb3e382435ed43fbb607728289d5aec5f245f4ab4c9422c2c"
+    },
+    {
+      "origin": "packages/ui/src/primitives/switch.tsx",
+      "target": "packages/ui/src/primitives/ported/switch.tsx",
+      "originSha256": "e9a5b24ac00a4a838c4116bc37d6d9f6a2b3d7ea510c145cc6a6a3e9a83222f0",
+      "targetSha256": "33dfce519c4e2f8c7180af076868162a0528e6969ca4d1e52e05984f508c401f"
+    },
+    {
+      "origin": "packages/ui/src/primitives/popover.tsx",
+      "target": "packages/ui/src/primitives/ported/popover.tsx",
+      "originSha256": "3bc6b6bce87e36b390930f1a9f2b21df2f47f14edce8af19d3c8dc40442d84f0",
+      "targetSha256": "75539d0375fc4b1f81e6357b479e73bdee55185f4e514130f69e5949c3d07700"
+    },
+    {
+      "origin": "packages/ui/src/primitives/badge.tsx",
+      "target": "packages/ui/src/primitives/ported/badge.tsx",
+      "originSha256": "74abae583cb119383196c5a552078205eb747737a61267f203ccf632e7bc6bfd",
+      "targetSha256": "2314e6f731637c846aef4d40e29d11f038eb14c7c751af054ee2768f7f199ad5"
+    },
+    {
+      "origin": "packages/ui/src/primitives/separator.tsx",
+      "target": "packages/ui/src/primitives/ported/separator.tsx",
+      "originSha256": "65811beba576984413e112e676f9cfccfefbdb198045e091f1f80bd82eabaf02",
+      "targetSha256": "06167f4d2d9edd69d48d20e1111033f9c75168430d93ba329dbe9ef844c4c1bd"
+    },
+    {
+      "origin": "packages/ui/src/primitives/command.tsx",
+      "target": "packages/ui/src/primitives/ported/command.tsx",
+      "originSha256": "c58b5967125bc39be7585963658c4866356562d64b8c17ed6a07e40123397cfb",
+      "targetSha256": "a007c3834cf155877909788c35e319edc33b68ea8761f3841bcdc7ca3406d50b"
+    },
+    {
+      "origin": "packages/ui/src/primitives/select.tsx",
+      "target": "packages/ui/src/primitives/ported/select.tsx",
+      "originSha256": "fd2a1861588e08b242c3412314c5eafd1981ecefb4003ab72004c3d8e8ec954e",
+      "targetSha256": "fc1c4388e14d408ae21c296ad6ec9ba3d504f5f0cd529de7102f22919e04e684"
+    },
+    {
+      "origin": "packages/ui/src/primitives/dialog.tsx",
+      "target": "packages/ui/src/primitives/ported/dialog.tsx",
+      "originSha256": "bf274e5f8d999941872dba722d95f6e0776b2895f68618ea5017bdbf6c031aea",
+      "targetSha256": "8dbdabd1e6ff32536e0156051b2fb4b2bb016de7100f72d169921b095562e012"
+    },
+    {
+      "origin": "packages/ui/src/animations/motion.tsx",
+      "target": "packages/ui/src/animations/motion.tsx",
+      "originSha256": "e0849c74a4fdb0e17187b1fdb9545de9d547d281389666fa0d00937838c7d1fd",
+      "targetSha256": "ccf935f15f01443204e04127c8cf71d751fae99b9902e80e818e04873c789bde"
+    },
+    {
+      "origin": "packages/ui/src/animations/variants.ts",
+      "target": "packages/ui/src/animations/variants.ts",
+      "originSha256": "206a5496e868278507b7fe7a17906ba66fecec60e109cce005a1e531aea7af35",
+      "targetSha256": "13e089283fb51cfe2c2dd6a75641fbf35051a882a4f0916adcf93d9cd6a3b5ce"
+    },
+    {
+      "origin": "packages/ui/src/composites/toast/toast-item.tsx",
+      "target": "packages/ui/src/composites/Toast/ToastItem.tsx",
+      "originSha256": "e8705cdf53e1573965d7a9990b89ee3575c9da88c3e93bb07a57a8c253f2d803",
+      "targetSha256": "e1803c7304d0096c0bd46a2bb40672e39da8110776cafa10799e587970820f65"
+    },
+    {
+      "origin": "packages/ui/src/composites/toast/toast-viewport.tsx",
+      "target": "packages/ui/src/composites/Toast/ToastViewport.tsx",
+      "originSha256": "ee75f3c0605e289843873be74ebe880b8c333efdb276166a8347f288ac344ed1",
+      "targetSha256": "a3f0692699039b2011b2f0e392623cb94d866c9b5e877a35dae610bf341afb5f"
+    },
+    {
+      "origin": "packages/ui/src/composites/toast/toast.types.ts",
+      "target": "packages/ui/src/composites/Toast/types.ts",
+      "originSha256": "2cc870c8840d8cb935dfe18883399098de6d88d6b70825f0c05c069a8debb403",
+      "targetSha256": "f4ef45f51f3edec3ffbf7d169786925236a907108401bdbe64ef9b8d8ef300fd"
+    },
+    {
+      "origin": "packages/contexts/src/toast-provider.tsx",
+      "target": "packages/ui/src/composites/Toast/ToastProvider.tsx",
+      "originSha256": "3567c30a3ac2af5273ff63c48463770bc611d3983dd43fa3699f53c855f9c25f",
+      "targetSha256": "25460ee20001b7c8d393914cb49e9115c50a1869d7c27ade3f2bb94e34a70c08"
+    },
+    {
+      "origin": "packages/ui/src/composites/table-sort.tsx",
+      "target": "packages/ui/src/composites/Crud/table-sort.tsx",
+      "originSha256": "a23987fb38b40b8eb997293f4468ecaa8905d186c5d1b94867f3c207e81ac82e",
+      "targetSha256": "dd08fdeb469a3bf96c396077316bf4c36385d73fb6b0ca8a2263badb68e34097"
+    }
+  ],
+  "adaptations": {
+    "all": [
+      "Imports locais; Radix agregado já instalado; tokens semânticos Chama; formatação Biome e textos em português."
+    ],
+    "responsive-crud-data-table": [
+      "Visibilidade de colunas controlada opcional, caption, tamanhos de página e slot de vazio; paginação e seleção originais preservadas."
+    ],
+    "optimized-table": [
+      "Caption, scope/aria-sort e nome acessível dos cabeçalhos; entrada desabilitada junto da animação das linhas."
+    ],
+    "crud-mobile-list": [
+      "Região nomeada, labels vinculados por ID e alvos de expansão maiores; lógica original de seleção e expansão preservada."
+    ],
+    "pagination": [
+      "Nome acessível, aria-current, labels do Select, tamanhos de página opcionais; distribuição móvel e botões de 48px."
+    ],
+    "table-sort": [
+      "Fieldset sem borda substitui div role group; controles e ciclo originais preservados."
+    ],
+    "funnel-filter": [
+      "Nome do Command informado também em label para cmdk; indicador checkbox não focável dentro da opção; Popover nomeado."
+    ],
+    "text-filter": [
+      "Retorno do foco ao input após limpar."
+    ],
+    "separator": [
+      "Root Radix substitui div manual para semântica correta."
+    ],
+    "checkbox/switch": [
+      "Vibração retirada; prop opcional preservada com padrão false."
+    ],
+    "toast": [
+      "Pausa por foco além de mouse; timers idempotentes com cleanup ao desmontar/descartar; estado sem efeitos dentro de updater; labels e aria-expanded; movimento reduzido; viewport móvel sem overflow."
+    ],
+    "animations": [
+      "Apenas imports locais; wrappers e variantes originais mantidos."
+    ]
+  }
+}

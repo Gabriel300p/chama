@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-16T05:45:17.784Z",
+  "origin": "http://localhost:4540",
+  "results": [
+    {
+      "name": "Solicitante: composição, campos sem borda e acessibilidade",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: vazio, validação, contato mantido e todas as pendências",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: duplicidade, consulta sem perder texto e reenvio explícito",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: rascunho no histórico, busca e isolamento por loja",
+      "passed": true
+    },
+    {
+      "name": "Solicitante: carregamento, erro recuperável e mensagem longa",
+      "passed": true
+    },
+    {
+      "name": "Histórico: tabela, cartões, campos sem borda e acessibilidade",
+      "passed": true
+    },
+    {
+      "name": "B-Boss: filtros pesquisáveis, expansão móvel e páginas numeradas",
+      "passed": true
+    },
+    {
+      "name": "Histórico: filtros combinados, indicadores e limpeza",
+      "passed": true
+    },
+    {
+      "name": "Histórico: ordenação, tamanho de página e voltar/avançar",
+      "passed": true
+    },
+    {
+      "name": "Histórico: colunas, URL, recarga e CSV de todos os resultados",
+      "passed": true
+    },
+    {
+      "name": "Histórico: vazio inicial, busca sem resultados e URL inválida",
+      "passed": true
+    },
+    {
+      "name": "Toasts: foco, pausa por mouse/teclado, ação e fechamento",
+      "passed": true
+    },
+    {
+      "name": "CSV: download com mensagem completa, aspas, quebras e fórmulas",
+      "passed": true
+    },
+    {
+      "name": "Solicitante móvel: toast e detalhe sem overflow e com movimento reduzido",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
