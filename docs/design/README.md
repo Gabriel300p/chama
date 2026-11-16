@@ -110,3 +110,5 @@ Gabriel confirmou a alternativa antes recomendada: sacola e terminal para Loja; 
 O h1 da visão geral passa a “O bairro chama.”, vindo da hero aprovada. O menu e o capítulo de identidade oferecem a landing em nova aba; no portfólio público ela é o app React existente em `/marca/`. [Decisão e implementação](../entrega-chama/central-home-3d.md), [imagens, verificações e publicação](../evidence/chama-home-brand-links/README.md).
 
 Correção seguinte de Gabriel: “O bairro” e “chama.” em duas linhas, com “A conversa começa.” abaixo. O acesso à landing ganha um botão contornado na própria hero e destaque de superfície/borda no menu, preservando a hierarquia editorial existente. [Verificação publicada](../evidence/chama-home-brand-links/hero-emphasis/README.md).
+
+Direção atual, após novo pedido: “O bairro chama.” inteiro em uma linha. A hero usa os pesos reais da landing (500 no título, 450 na frase de apoio), com eixo óptico e espaçamentos conferidos no navegador. O tamanho se adapta até 320px. O botão destacado permanece. [Comparação tipográfica e publicação](../evidence/chama-home-brand-links/typography/README.md).

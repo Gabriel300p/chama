@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-11-16T12:43:21.620001+00:00",
+  "build": {
+    "revision": "0e8f59032b299757d28db4cb07ac991aaba37064",
+    "sourceDirty": false,
+    "builtAt": "2026-11-16T12:40:58.831Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ]
+  },
+  "deployment": {
+    "id": "dpl_6TXdaEJGHjaouYqyzBbppszGce5c",
+    "url": "https://chama-portfolio-6fi6ejiyy-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/6TXdaEJGHjaouYqyzBbppszGce5c",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_6TXdaEJGHjaouYqyzBbppszGce5c",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "promoted": true,
+  "publicUrl": "https://chama-portfolio.vercel.app/",
+  "privateUrl": "https://pure-pandora.tail323ebb.ts.net:14443/",
+  "sameBricolageFileSha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb",
+  "checks": {
+    "docsTypecheckAndLint": "passed",
+    "viewportAndThemeCombinationsPerDestination": 10,
+    "axeAuditsPerDestination": 11,
+    "headingLineCount": 1,
+    "typographyComparedWithActualLandingAt": [
+      1440,
+      390
+    ],
+    "publicReadbackFiles": 31,
+    "privateReadbackFiles": 12,
+    "otherPublicAppEntries": "unchanged; independent Loja/UI source work preserved separately during Git integration"
+  },
+  "initialFinding": "Theme heading selector overrode the first weight rule; the compiled font shorthand reset optical settings. Scoped specificity and explicit font properties corrected the actual rendered result before promotion.",
+  "unpromotedEarlierDeployment": "dpl_GG15na3FDcTo6FLMwJ8bEyGCPRo7",
+  "protectionSettingsChanged": false,
+  "automationBypassCreated": false,
+  "newPaidPlanOrServer": false
+}

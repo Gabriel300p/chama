@@ -1,0 +1,88 @@
+{
+  "origin": "https://pure-pandora.tail323ebb.ts.net:14443",
+  "observedAt": "2026-11-16T12:40:41.872398+00:00",
+  "tlsVerification": true,
+  "resolverAddress": "100.64.50.73",
+  "sourceRevision": "0e8f59032b299757d28db4cb07ac991aaba37064",
+  "oldHtmlSha256": "1d61602fd42748e9f50b4b8cbde1f0d45f9a37c6bd35432a71cd28b22947d7b1",
+  "rollbackIndex": "/root/.cache/chama-home-brand-links/index-before-20261116T124040Z.html",
+  "copiedFiles": 213,
+  "retainedOlderAssets": true,
+  "indexReplacedLast": true,
+  "files": [
+    {
+      "path": "/index.html",
+      "bytes": 969,
+      "sha256": "8c03ee13f5db8d34ac7e5399a85950ece1f89cec8006f1f7f70f37cd3fa0f669",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "bytes": 1129,
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/index-BsEBOcPN.js",
+      "bytes": 771404,
+      "sha256": "f95eaef5a8351b8acd9a508653091e20b0e698fc7367b65770208bddc54ca7d8",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/react-dom-NcVFnNBJ.js",
+      "bytes": 12201,
+      "sha256": "8d1c5c4b3f310b065d90df13406df9d73e6bcc71eaf2951997e78b1e71b8f800",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/index-Duw5CXCl.css",
+      "bytes": 124443,
+      "sha256": "081a76394b2bf061099ee082661780ff801c66cfc752463bca50fa9b62e4c544",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/Presentation-B6xyhTV_.js",
+      "bytes": 13734,
+      "sha256": "13b38c43b87117f3e704901f3b2fb3d8cadd3a2f5b89aa8945cad218960b562f",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/ProcessPage-Da4wFVi3.js",
+      "bytes": 3304,
+      "sha256": "3d4df0d8d5454c975d51f4498e53a7a9ad09e88f81be433588aa184f493d5d9b",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/loja-v2-BTKuHVIz.png",
+      "bytes": 1140002,
+      "sha256": "d9f7d7a9fcafc0a37e4894666695dd997afb0a3765cfc70ad62059d0c382ed27",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/entregador-v1-BGw0-sSk.png",
+      "bytes": 1154837,
+      "sha256": "25cd988fc8acc174ce25ab7d0cfb725c066fd3230cf5f7d3c4485f567af7d0c6",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/operacao-v2-CBT9WXX7.png",
+      "bytes": 1165248,
+      "sha256": "6e2edc0168c32ab70720056426cd2fe84c029288757b57ca713ddc9ab463e91d",
+      "matchesBuild": true
+    },
+    {
+      "path": "/kit/fonts/bricolage.woff2",
+      "bytes": 205156,
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb",
+      "matchesBuild": true
+    },
+    {
+      "path": "/kit/fonts/manrope.woff2",
+      "bytes": 53696,
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e",
+      "matchesBuild": true
+    }
+  ],
+  "deepRoutesMatchIndex": true,
+  "passed": true
+}
