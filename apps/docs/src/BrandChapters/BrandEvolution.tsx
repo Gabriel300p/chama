@@ -2,7 +2,6 @@ import choice from "@chama/assets/brand/evolution/01-escolha.png";
 import beforeWhite from "@chama/assets/brand/evolution/02-antes-branco.svg";
 import before from "@chama/assets/brand/evolution/02-antes-colorido.svg";
 import applications from "@chama/assets/brand/evolution/03-aplicacoes.jpg";
-import motion from "@chama/assets/brand/evolution/04-movimento.png";
 import currentWhite from "@chama/assets/logos/chama-horizontal-branco.svg";
 import current from "@chama/assets/logos/chama-horizontal-colorido.svg";
 import { Link } from "@tanstack/react-router";
@@ -12,12 +11,11 @@ export function BrandEvolution() {
 	return (
 		<BrandLayout
 			title="Cada escolha deixou uma marca."
-			description="Quatro decisões visuais: da escolha da assinatura à identidade em uso. Um recorte do caminho que levou ao Chama de hoje."
+			description="Três decisões visuais: da escolha da assinatura à identidade em uso. Um recorte do caminho que levou ao Chama de hoje."
 			sections={[
 				{ id: "escolha", label: "01 / Escolher C" },
 				{ id: "refinamento", label: "02 / Refinar" },
 				{ id: "aplicacoes", label: "03 / Aplicar" },
-				{ id: "movimento", label: "04 / Mover" },
 			]}
 		>
 			<BrandSection
@@ -98,26 +96,6 @@ export function BrandEvolution() {
 					to="/brand/aplicacoes"
 				>
 					Explorar as oito aplicações →
-				</Link>
-			</BrandSection>
-			<BrandSection
-				id="movimento"
-				title="04 / A mesma marca, em movimento."
-				description="Abertura, loading, encerramento e social ganharam gestos próprios. Na home, as ilustrações 3D passaram a acompanhar a rolagem, com alternativa estática para movimento reduzido."
-			>
-				<img
-					className="h-auto w-full rounded-xl"
-					src={motion}
-					width="1440"
-					height="1000"
-					loading="lazy"
-					alt="Registro da galeria de animações de logo da Central, em tema escuro"
-				/>
-				<Link
-					className="mt-4 inline-flex min-h-11 items-center text-sm text-brand-link underline underline-offset-4"
-					to="/brand/movimento"
-				>
-					Experimentar as animações →
 				</Link>
 			</BrandSection>
 		</BrandLayout>

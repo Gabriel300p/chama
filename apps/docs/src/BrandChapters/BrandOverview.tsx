@@ -35,7 +35,7 @@ const chapters = [
 	{
 		path: "/brand/evolucao",
 		title: "Evolução",
-		text: "Quatro decisões que deram forma à marca.",
+		text: "Três decisões que deram forma à marca.",
 		image: evolution,
 		bg: "bg-identity-cream",
 		alt: "Comparação histórica do refinamento do símbolo",

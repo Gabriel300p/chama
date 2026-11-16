@@ -1,11 +1,10 @@
-# Quatro decisões que deram forma ao Chama
+# Três decisões que deram forma ao Chama
 
 | Marco | Decisão e resultado | Registro visual |
 | --- | --- | --- |
 | Escolher C | Gabriel: “Gostei da C.” A chama vertical e o nome em caixa baixa trouxeram calor e conversa; o letreiro ganhou dois “a” próprios. | [Comparação A/B/C](../../packages/assets/src/brand/evolution/01-escolha.png) |
 | Refinar | Menor junto ao nome, contorno arredondado e abertura transparente na base. Gabriel: “Beleza está bom.” | [Antes](../../packages/assets/src/brand/evolution/02-antes-colorido.svg) · [depois](../../packages/assets/src/logos/chama-horizontal-colorido.svg) |
 | Aplicar | A identidade chegou ao balcão, à vitrine, à roupa e à entrega. Fotos sintéticas e aplicações vetoriais mantêm a assinatura; a landing vigente abre com o ciclista. | [Painel de aplicações](../../packages/assets/src/brand/evolution/03-aplicacoes.jpg) |
-| Mover | Quatro usos do logo — intro, loading, encerramento e social — e ilustrações da home ligadas à rolagem, com alternativa de movimento reduzido. | [Registro da galeria](../../packages/assets/src/brand/evolution/04-movimento.png) · [experimentar](https://chama-portfolio.vercel.app/brand/movimento) |
 
 A Central apresenta esses marcos em `/brand/evolucao`. O histórico integral permanece na referência Git indicada no [README](README.md), sem expor estudos antigos como identidade vigente.
 
