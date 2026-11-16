@@ -1,4 +1,4 @@
-# Chama · brand kit 2.1
+# Chama · brand kit 2.1.1
 
 Revisão escura do case e style guide. Identidade C com o refinamento aprovado por Gabriel: símbolo vertical e arredondado, menor na assinatura e com abertura transparente na base. Letreiro e paleta preservados.
 
@@ -36,7 +36,7 @@ Sirva a pasta por HTTP para carregar os módulos JavaScript. Em `mockups-digitai
 </device-mockup>
 ```
 
-O arquivo já contém os componentes completos; altere somente os atributos. Use uma imagem de tela inteira com a proporção da área reservada (celular aproximadamente 412 × 880; tablet 842 × 510). `screen-src` substitui a arte dentro do recorte sem mudar moldura, mãos ou cenário. A imagem usa `object-fit: cover`; ajuste a exportação à proporção para evitar cortes. Remover o atributo restaura a arte da marca. Nenhuma alteração foi aplicada aos apps.
+O arquivo já contém os componentes completos; altere somente os atributos. Use uma imagem de tela inteira com a proporção da área reservada (celular aproximadamente 402 × 900; tablet 864 × 540). `screen-src` substitui a arte dentro do recorte sem mudar moldura, mãos ou cenário. A imagem usa `object-fit: cover`; ajuste a exportação à proporção para evitar cortes. Remover o atributo restaura a arte da marca. Nenhuma alteração foi aplicada aos apps.
 
 ## Impressão e imagens
 
@@ -52,4 +52,4 @@ Os tokens são isolados pela classe `.chama-ui-dark`. Os componentes são demons
 
 A apresentação é uma página longa. Não foi criada uma apresentação ou um novo guia em PDF. O guia antigo permanece no histórico do projeto e não acompanha este kit.
 
-Todas as nove bases fotográficas foram geradas novamente com o gerador integrado de IA; o logo foi aplicado separadamente a partir dos vetores aprovados. A identidade não implica vínculo com pessoas ou estabelecimentos reais. Veja os créditos antes de redistribuir materiais externos.
+As seis bases dos mockups foram recuperadas da revisão 2.0. A lojista, o ciclista e a textura da revisão 2.1 foram mantidos. Todas as imagens são de IA; o logo foi aplicado separadamente a partir dos vetores aprovados. A identidade não implica vínculo com pessoas ou estabelecimentos reais. Veja os créditos antes de redistribuir materiais externos.

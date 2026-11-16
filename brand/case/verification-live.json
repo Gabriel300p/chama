@@ -1,17 +1,17 @@
 {
   "url": "https://chama-marca-estudo-06-gabriel-20261115.gabriel-andrade200p.chatgpt.site",
-  "deployment_id": "appgdep_6afa65fef6348191b9f9c236533e68c3",
+  "deployment_id": "appgdep_6afa6c82e0b88191a6a58a0fb91415c3",
   "status": "passed",
   "routes": [
     {
       "path": "/",
       "status": 200,
-      "bytes": 21891
+      "bytes": 21886
     },
     {
       "path": "/styles.css",
       "status": 200,
-      "bytes": 18805
+      "bytes": 19755
     },
     {
       "path": "/components/device-mockup.js",
@@ -26,12 +26,12 @@
     {
       "path": "/assets/graphics/camiseta.svg",
       "status": 200,
-      "bytes": 336234
+      "bytes": 507066
     },
     {
-      "path": "/kit/chama-brand-kit-v2-1.zip",
+      "path": "/kit/chama-brand-kit-v2-1-1.zip",
       "status": 200,
-      "bytes": 6673807
+      "bytes": 7028947
     },
     {
       "path": "/estudos/",
@@ -54,6 +54,11 @@
       "bytes": 16629
     },
     {
+      "path": "/historico/v2-1/",
+      "status": 200,
+      "bytes": 21891
+    },
+    {
       "path": "/kit/style-guide.html",
       "status": 200,
       "bytes": 6628
@@ -71,5 +76,5 @@
       "status": 307
     }
   ],
-  "zip_sha256": "ed0089ced23c15022a632e8f4d0a5246aedbb5d4535d2d34761e1e4161ae55f5"
+  "zip_sha256": "384435b79bc3218e8ecb6d594bf0336ae16aadf9a0e999abcb3ab949d65364a8"
 }

@@ -1,6 +1,6 @@
 # Chama — case de identidade visual
 
-Página longa em português, com contexto e processo visual, oito cenas e download do kit 2.1. A direção aprovada combina bairro e estúdio, somente fotografias de IA, grafismos moderados e dispositivos com arte da marca até a chegada das telas dos apps.
+Página longa em português, com contexto e processo visual, oito cenas e download do kit 2.1.1. A direção aprovada combina bairro e estúdio, somente fotografias de IA, grafismos moderados e dispositivos com arte da marca até a chegada das telas dos apps.
 
 ## Escolhas confirmadas
 
@@ -14,7 +14,7 @@ Gabriel escolheu case e style guide escuros, sem alterar os apps; manter laranja
 
 Referência principal: [Tempo / Run Event Brand](https://www.behance.net/gallery/249464269/Tempo-Run-Event-Brand). Foi efetivamente inspecionado o quadro público de corredor na floresta com blocos tipográficos e fotografia enquadrada. A página completa retorna 403. As contribuições são fotografia de ação, enquadramento editorial e respiro; não foram inferidos movimento de interface ou outros módulos do projeto.
 
-As contribuições anteriores de Vakeso, Homly, Flaren, Minto e Uncommon foram documentadas na revisão 2.0, preservada em `../historico/c-v2/README.md` e no histórico Git. A revisão 2.1 usa somente imagens de IA. As nove bases ficam em `assets/photos/`, com prompts e hashes registrados. As fontes externas da versão anterior estão restritas ao histórico.
+As contribuições anteriores de Vakeso, Homly, Flaren, Minto e Uncommon foram documentadas na revisão 2.0, preservada em `../historico/c-v2/README.md` e no histórico Git. A revisão 2.1 usa somente imagens de IA. As bases ficam em `assets/photos/`, com prompts e hashes registrados. As fontes externas da versão anterior estão restritas ao histórico.
 
 ## Guia escuro
 
@@ -24,7 +24,7 @@ A seção `#guia-escuro` explica os papéis e mostra ações, entrada, superfíc
 
 `tools/build.py` otimiza as imagens e gera aplicações SVG editáveis com as fontes e bases incorporadas. As composições são nativas; os arquivos exatos do logo são inseridos em contornos. `components/device-mockup.js` aceita `screen-src` e `screen-alt` por dispositivo, preservando o posicionamento e restaurando a arte quando a imagem é removida.
 
-As imagens foram produzidas pelo `image_gen.imagegen` integrado. Prompts completos em `assets/image-prompts-v21.json`; arquivos finais em `assets/photos/`. Origem de todos os recursos em `assets/sources.json` e no crédito do kit.
+As imagens foram produzidas pelo `image_gen.imagegen` integrado. Prompts completos em `assets/image-prompts-v21.json` e `assets/image-prompts-v20.json`; arquivos finais em `assets/photos/`. Origem de todos os recursos em `assets/sources.json` e no crédito do kit.
 
 Reprodução (Python com `../final/tools/requirements.txt`, Playwright e Chrome disponíveis):
 
@@ -39,3 +39,7 @@ python brand/final/tools/package.py
 ```
 
 A página local está em `/case/`. `tools/export-site.py` copia o case para a raiz do Site, troca os caminhos de arquivos por `/kit/` e preserva as rotas históricas. O acesso privado existente é mantido. A versão 2.0 fica em `/historico/v2/`, incluindo o ZIP anterior.
+
+## Revisão 2.1.1 — seleção e posição das fotos
+
+Gabriel confirmou a lojista na hero e o ciclista na seção seguinte, recuperando os mockups anteriores e excluindo a cena de conversa no balcão. Foram restauradas as bases de camiseta, bolsa, placa, vitrine, celular e tablet da revisão 2.0. As telas dos dispositivos permanecem escuras e substituíveis. O guia, a paleta, o símbolo e a tipografia permanecem os da revisão 2.1. A hero usa o retrato com enquadramento próprio; a seção seguinte preserva a bicicleta inteira. Nenhuma imagem nova foi gerada. A revisão anterior está em `/historico/v2-1/`.

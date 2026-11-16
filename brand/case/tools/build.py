@@ -40,11 +40,10 @@ def main():
         image = Image.open(p).convert('RGB')
         image.thumbnail((1800,1800))
         image.save(p.with_suffix('.webp'), quality=92, method=6)
-    save('camiseta', photo('camiseta-v21') + f'<g opacity=".87">{logo(792,205,150,"branco")}</g>')
-    save('bolsa', photo('bolsa-v21') + logo(530,435,370) + text(715,595,'A conversa começa aqui.',28,anchor='middle'))
-    plaque=logo(50,70,300,'reverso')+text(50,310,'Precisou?',48,'#F5F5F5')+text(50,370,'Chama.',48,'#F5F5F5')+text(50,485,'O bairro está perto.',19,'#B5B5B5',family='Manrope',weight=500)+'<path d="M50 520H350" stroke="#EA580C" stroke-width="2"/>'
-    save('balcao',photo('balcao-v21')+'<g transform="matrix(.99 -.01 -.055 1 450 260)">'+plaque+'</g>')
-    save('vitrine', photo('vitrine-v21') + text(710,350,'GENTE DO BAIRRO',24,anchor='middle',family='Manrope',weight=700) + logo(490,394,440) + text(710,600,'AQUI A GENTE CHAMA.',27,anchor='middle',family='Manrope',weight=700))
+    save('camiseta', photo('camiseta-restaurado') + f'<g opacity=".93">{logo(604,285,240,"branco")}</g>')
+    save('bolsa', photo('bolsa-restaurado') + logo(524,420,400) + text(724,595,'A conversa começa aqui.',28,anchor='middle'))
+    save('balcao', photo('balcao-restaurado') + logo(560,365,326,'colorido') + text(557,565,'Precisou?',53) + text(557,628,'Chama.',53) + text(558,748,'O bairro está perto.',22,family='Manrope',weight=500) + '<path d="M558 790H884" stroke="#134E4A" stroke-width="2"/>')
+    save('vitrine', photo('vitrine-restaurado') + text(720,356,'GENTE DO BAIRRO',24,anchor='middle',family='Manrope',weight=700) + logo(500,402,440) + text(720,614,'AQUI A GENTE CHAMA.',27,anchor='middle',family='Manrope',weight=700))
     # Two supporting graphic families. These are backgrounds, never replacement logos.
     curves=''.join(f'<path d="M{140+i*62} 960 C{140+i*62} 620 {640+i*62} 550 {640+i*62} 220 C{640+i*62} 120 {590+i*62} 55 {555+i*62} 0" fill="none" stroke="#A7C4B5" stroke-width="2"/>' for i in range(15))
     save('grafismo-encontro','<rect width="1448" height="1086" fill="#134E4A"/>'+curves)
@@ -65,11 +64,11 @@ def main():
         save(f'post-{i+1}',posts[i],360,450)
     save('posts',social)
     app=FINAL/'aplicacoes';app.mkdir(exist_ok=True)
-    for old in ['simbolo-anterior.svg','celular-base.webp','tablet-base.webp']:(app/old).unlink(missing_ok=True)
+    for old in ['simbolo-anterior.svg','celular-base.webp','tablet-base.webp','celular-v21.webp','tablet-v21.webp']:(app/old).unlink(missing_ok=True)
     for p in (ROOT/'assets/graphics').glob('*.svg'):
         if p.name!='simbolo-anterior.svg':shutil.copyfile(p,app/p.name)
     shutil.copytree(ROOT/'components',app/'components',dirs_exist_ok=True)
-    for name in ['celular-v21.webp','tablet-v21.webp']:shutil.copyfile(photos/name,app/name)
+    for name in ['celular-restaurado.webp','tablet-restaurado.webp']:shutil.copyfile(photos/name,app/name)
     content=(ROOT/'index.html').read_text()
     devices=re.findall(r'<device-mockup\b.*?</device-mockup>',content,flags=re.S)
     devices='\n'.join(devices).replace('assets/photos/','').replace('../final/','../')
@@ -99,7 +98,7 @@ def make_ui_guide():
     guide=(ROOT/'components/guide.html').read_text().replace('../final/','')
     html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chama — style guide escuro 2.1</title><link rel="stylesheet" href="style-guide.css"><link rel="stylesheet" href="tokens/ui-dark.css"><link rel="stylesheet" href="aplicacoes/components/guide.css"><script type="module" src="aplicacoes/components/guide.js"></script></head><body><header class="wrap" style="padding-top:40px"><h1>Chama · guia escuro</h1></header><main>'+guide+'</main></body></html>'
     (FINAL/'style-guide.html').write_text(html)
-    manifest=json.loads((FINAL/'manifest.json').read_text());manifest.update({'version':'2.1.0','interface_mode':'dark-reference','photography':'AI only; nine new photographs','apps_modified':False})
+    manifest=json.loads((FINAL/'manifest.json').read_text());manifest.update({'version':'2.1.1','interface_mode':'dark-reference','photography':'AI only; six restored mockups and three retained editorial/texture images','apps_modified':False})
     (FINAL/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 
 if __name__ == '__main__':main()

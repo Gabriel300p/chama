@@ -1,66 +1,74 @@
 {
-  "revision": "2.1",
-  "reviewed_on": "2026-11-16",
+  "revision": "2.1.1",
   "photography": "AI only",
-  "tool": "image_gen.imagegen (built-in)",
-  "prompts": "image-prompts-v21.json",
   "images": [
     {
-      "file": "photos/balcao-v21.png",
-      "sha256": "03a5ffb3fd421fe4c796f048062d48630bbace43f3c5f8f1fd43e3898cbfa268",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "balcao-v21"
+      "file": "photos/balcao-restaurado.png",
+      "sha256": "08fc8da5c4a34cb8aec47ea0b327510f1e2f2a3b87720df80f7b766587c5cbee",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "balcao",
+      "prompts": "image-prompts-v20.json"
     },
     {
-      "file": "photos/bolsa-v21.png",
-      "sha256": "a4f5f73ee1d69a9f72fcab722a799e2810705c9da644128649512b7d945f9a03",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "bolsa-v21"
+      "file": "photos/bolsa-restaurado.png",
+      "sha256": "af7ad46a7e28d5bbb8253f409e1ce729fdafdbca17f6b16349dc440712caf7c9",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "bolsa",
+      "prompts": "image-prompts-v20.json"
     },
     {
-      "file": "photos/camiseta-v21.png",
-      "sha256": "54058158c662125023ab87ffc832eb077808e7835d0f965fa975966f16513dfb",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "camiseta-v21"
+      "file": "photos/camiseta-restaurado.png",
+      "sha256": "18b16793552def96080698bb59764bfc964f5d7be5ababf9452a500af905fc3b",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "camiseta",
+      "prompts": "image-prompts-v20.json"
     },
     {
-      "file": "photos/celular-v21.png",
-      "sha256": "d9a65d29d65d87a1b4fe97f0f0cef858ab6ac2f34168a69fca80ee672ec9a9c1",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "celular-v21"
+      "file": "photos/celular-restaurado.png",
+      "sha256": "ec225680c333ba2d3da3e661bf436bd81e1a77ef38802679d6dc780f71f9d12a",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "celular",
+      "prompts": "image-prompts-v20.json"
     },
     {
       "file": "photos/hero-bairro-v21.png",
       "sha256": "53b31ed080402c390d8f1dcfb576770f34bc03a6238c508c8ce576acecd89fc3",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "hero-bairro-v21"
+      "origin": "AI image retained from revision 2.1",
+      "prompt_key": "hero-bairro-v21",
+      "prompts": "image-prompts-v21.json"
     },
     {
       "file": "photos/loja-editorial-v21.png",
       "sha256": "5d48350be964ac519d68384929924e750b4fc90c9753254a94a0b7827da04ecb",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "loja-editorial-v21"
+      "origin": "AI image retained from revision 2.1",
+      "prompt_key": "loja-editorial-v21",
+      "prompts": "image-prompts-v21.json"
     },
     {
       "file": "photos/parede-v21.png",
       "sha256": "9307beb7b80a3076ee60a37c99048911d11eaa4e40d5209c5de280a6aa6563c4",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "parede-v21"
+      "origin": "AI image retained from revision 2.1",
+      "prompt_key": "parede-v21",
+      "prompts": "image-prompts-v21.json"
     },
     {
-      "file": "photos/tablet-v21.png",
-      "sha256": "9e1441abdf8f0724318fc611a1fa6457f00e82bc2b70b26ee497ef4acf7c5965",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "tablet-v21"
+      "file": "photos/tablet-restaurado.png",
+      "sha256": "4adb56f41ac06d38966f87b23a0627bdcab7a6ec7432b75fafb32d836bcb1919",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "tablet",
+      "prompts": "image-prompts-v20.json"
     },
     {
-      "file": "photos/vitrine-v21.png",
-      "sha256": "a35ad39288bba096b32fb469e847c6d570d46ef507a3d65d0954daa0a3f1e2fb",
-      "origin": "AI generated with image_gen.imagegen (built-in)",
-      "prompt_key": "vitrine-v21"
+      "file": "photos/vitrine-restaurado.png",
+      "sha256": "677793e9bb19d28929dd982c70d0e84aa299e5d08c65bc56cc3e94661ecd4ce4",
+      "origin": "AI image restored from revision 2.0",
+      "prompt_key": "vitrine",
+      "prompts": "image-prompts-v20.json"
     }
   ],
+  "hero": "loja-editorial-v21",
+  "following_section": "hero-bairro-v21",
+  "counter_conversation_photo_restored": false,
   "stock_assets_in_current_delivery": false,
-  "reference_images_redistributed": false,
   "logo": "Exact approved vector paths applied separately"
 }

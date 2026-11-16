@@ -9,10 +9,10 @@ try{
  await page.goto(base);
  const targets=await page.locator('a[href],img[src],link[href],script[src]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.href||n.src).filter(u=>u?.startsWith(location.origin)&&!u.includes('#')))]);
  for(const url of targets){const r=await page.request.get(url);assert.ok(r.ok(),`${r.status()} ${url}`);}
- const response=await page.request.get(base+'kit/chama-brand-kit-v2-1.zip');
+ const response=await page.request.get(base+'kit/chama-brand-kit-v2-1-1.zip');
  const hash=crypto.createHash('sha256').update(await response.body()).digest('hex');
- const expected=(await readFile(new URL('../../final/chama-brand-kit-v2-1.zip.sha256',import.meta.url),'utf8')).split(' ')[0];assert.equal(hash,expected);
- for(const route of ['estudos/','refino-c/','historico/v1/','historico/v2/']){const r=await page.request.get(base+route);assert.ok(r.ok(),route);}
+ const expected=(await readFile(new URL('../../final/chama-brand-kit-v2-1-1.zip.sha256',import.meta.url),'utf8')).split(' ')[0];assert.equal(hash,expected);
+ for(const route of ['estudos/','refino-c/','historico/v1/','historico/v2/','historico/v2-1/']){const r=await page.request.get(base+route);assert.ok(r.ok(),route);}
  await page.goto(base+'kit/style-guide.html');
  await page.locator('[data-demo-primary]').click();
  assert.match(await page.locator('[data-demo-feedback]').textContent(),/Exemplo acionado/);
