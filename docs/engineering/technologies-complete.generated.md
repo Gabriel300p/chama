@@ -60,7 +60,7 @@ Os manifests examinados exigem Node.js a partir de 22.12.0. A execução da API 
 
 | Parte | Tecnologia / mecanismo | Uso e limite |
 | --- | --- | --- |
-| Frontends | Vercel, build estático Vite | Central e apps têm artefatos e revisões próprios. Rotas antigas do portfólio permanecem compatíveis. |
+| Frontends | Vercel, build estático Vite | Central e apps têm artefatos e revisões próprios. Os endereços anteriores continuam compatíveis. |
 | API | Node.js, node:http, JavaScript CommonJS empacotado com esbuild | Um processo sem privilégios na VPS conserva a operação fictícia. TypeScript é empacotado antes da instalação; tsx continua disponível no desenvolvimento. Não existe banco durável ou coordenação entre réplicas. |
 | Publicação da API | Tailscale Funnel e encaminhamento HTTPS da Vercel | O navegador usa /api na própria origem. A API permanece no loopback da VPS; o caminho público depende dos serviços existentes. |
 | Supervisão | systemd | Mantém usuário exclusivo, código somente leitura e restrições de arquivos/privilégios. Limites de 512 MiB, uma CPU, 64 tarefas e 4.096 arquivos. Reiniciar encerra vínculos de push; handoff único pode transferir contatos/ajustes. |

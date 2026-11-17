@@ -278,7 +278,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Antes de uma implantação real, definir persistência, autenticação, permissões, recuperação de dados e responsabilidades de operação.",
 				current:
-					"O portfólio público usa uma operação fictícia compartilhada entre dispositivos. Reiniciar a API restaura os exemplos; os perfis da demonstração não são contas autenticadas.",
+					"A demonstração pública da Central usa uma operação fictícia compartilhada entre dispositivos. Reiniciar a API restaura os exemplos; os perfis da demonstração não são contas autenticadas.",
 				dependencies:
 					"Decisão de avançar além do protótipo, requisitos operacionais e avaliação explícita de infraestrutura e custos.",
 				questions: [
@@ -319,19 +319,19 @@ export const BacklogGroups: BacklogGroup[] = [
 			},
 			{
 				id: "B07",
-				title: "Case de portfólio aprofundado",
+				title: "Central do Produto: aprendizados e evolução",
 				status: "Parcialmente entregue",
 				problem:
 					"A ideia original pedia explicar exploração, aprendizados e resultados além das telas.",
-				audience: "Pessoas avaliadoras e leitoras do case.",
+				audience: "Pessoas avaliadoras e leitoras da Central.",
 				benefit: "Tornar decisões, processo e evidências compreensíveis.",
 				behavior:
 					"Relacionar problema, escolhas, construção e resultados efetivamente observados.",
 				current:
-					"A Central e a apresentação já cobrem produto, decisões, IA e evidências. Isso não comprova apresentação realizada, pesquisa ou benefício operacional; novos resultados dependem de evidência futura.",
+					"A Central já reúne produto, decisões, processo com IA e evidências em páginas próprias. Novos aprendizados e resultados devem ser incorporados após sua confirmação; a documentação não comprova pesquisa ou benefício operacional.",
 				dependencies:
 					"Reaproveitar o material existente e incorporar apenas aprendizados confirmados.",
-				questions: ["Que aprendizados novos justificam aprofundar o case?"],
+				questions: ["Que aprendizados novos precisam entrar na Central?"],
 				sources: [historicalMatrix, { label: "Central do Produto", to: "/" }],
 			},
 			{

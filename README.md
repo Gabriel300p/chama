@@ -84,8 +84,8 @@ A landing de marca permanece em [apps/marca](apps/marca/README.md), com sua comp
 A Central reúne a identidade aprovada, fundamentos, style guide claro/escuro e os 24 componentes e composições da biblioteca, com tema opcional pronto para adoção futura. [Contrato e validação](docs/entrega-chama/central-wefit.md). Os apps de produto preservam suas revisões atuais.
 
 
-A Central também oferece uma [trilha de apresentação para a WeFit](https://pure-pandora.tail323ebb.ts.net:14443/apresentacao), com seis etapas, telas reais e aprofundamento no processo com IA. [Recorte e validação](docs/entrega-chama/central-wefit.md). A publicação pública usa o build de portfólio descrito em [public-portfolio.md](docs/architecture/public-portfolio.md).
+A Central reúne uma visão geral do produto e capítulos para aprofundar as decisões, a experiência de uso, o design e a engenharia. Os endereços da apresentação anterior redirecionam para os capítulos correspondentes. [Estrutura e continuidade da entrega](docs/entrega-chama/central-consolidacao.md).
 
-## Portfólio público
+## Central pública
 
-Central e apresentação em `https://chama-portfolio.vercel.app`, com os apps em `/loja/`, `/entregador/` e `/admin/`. Cada visitante tem sua própria demonstração; as abas desse visitante compartilham os registros. A API continua em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites](docs/architecture/public-portfolio.md).
+[Central do Produto](https://chama-central.vercel.app), com acesso às frentes de [Loja](https://chama-loja.vercel.app), [Entregador](https://chama-entregador.vercel.app) e [Admin](https://chama-admin.vercel.app). O endereço anterior `chama-portfolio.vercel.app` e as rotas integradas continuam disponíveis. A demonstração usa uma operação fictícia compartilhada entre visitantes e dispositivos; reiniciar no Admin afeta todas as pessoas conectadas. A API mantém os dados em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites atuais](docs/architecture/public-demo.md).

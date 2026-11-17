@@ -1,4 +1,5 @@
 import { cn } from "@chama/ui/utils";
+import { HouseIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useMotionPreference } from "../BrandMotion/useMotionPreference";
@@ -27,7 +28,7 @@ export function NavPageLink({
 				active
 					? "font-semibold text-foreground"
 					: "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
-				home ? "mb-3 px-3" : "pl-10 pr-3",
+				home ? "mb-3 gap-3 px-3" : "pl-10 pr-3",
 			)}
 		>
 			{active && (
@@ -41,6 +42,9 @@ export function NavPageLink({
 							: { type: "spring", stiffness: 420, damping: 38 }
 					}
 				/>
+			)}
+			{home && (
+				<HouseIcon size={18} aria-hidden="true" className="relative shrink-0" />
 			)}
 			<span className="relative min-w-0">{label}</span>
 		</Link>

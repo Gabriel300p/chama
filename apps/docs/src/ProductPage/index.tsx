@@ -33,8 +33,8 @@ function ProductPage() {
 							</figure>
 							<div className="min-w-0">
 								<p>
-									No cenário last-mile da WeFind, lojas parceiras entram em
-									contato pelo telefone pessoal dos entregadores. O histórico
+									Na última etapa da entrega da WeFind, lojas parceiras entram
+									em contato pelo telefone pessoal dos entregadores. O histórico
 									fica disperso e dados pessoais se expõem. Uma mensagem isolada
 									também perde referência, responsável e contexto.
 								</p>
@@ -149,8 +149,13 @@ function ProductPage() {
 							</p>
 							<p>
 								Não fazem parte deste recorte: mapa, rastreamento, catálogo de
-								pedidos, chat, push externo, banco operacional, autenticação de
-								produção ou cadastro avançado de participantes.
+								pedidos, chat, banco operacional, autenticação de produção ou
+								cadastro avançado de participantes.
+							</p>
+							<p>
+								O Web Push do Entregador foi incluído como extensão da
+								demonstração. A entrega e a abertura dos avisos em aparelhos
+								reais ainda estão em validação.
 							</p>
 							<p>
 								<Link to="/product/delivery">

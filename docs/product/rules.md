@@ -100,7 +100,7 @@ O [pacote de definição](../definicao-chama/README.md) registra o novo alinhame
 | D11–D12 | Apoio operacional e pausa por loja foram incluídos, retirados por Gabriel e depois expressamente retomados. Estado final: ambos em escopo da evolução. | Pausa mantém efeito funcional das configurações; apoio é extensão escolhida. Admin registra ciência, loja vê “Operação avisada”, contato continua pendente. Repetição do apoio e retirada do destaque seguem em Q02. |
 | D13–D16 | Chama nos três apps; laranja/grafite, urbano e alto astral; chama mínima, ilustrações humanas e um tema principal após comparação. | Direção aprovada não equivale à aprovação do desenho ou dos tokens propostos. Linear retirado das referências. |
 | D17–D18 | Revisão por IA separada da criação; síntese e diário de IA distintos. | Não alegar teste com usuários ou validação humana externa. |
-| B01–B07 | Detalhes próprios de participantes, cadastros, vínculos avançados, orientação pelo Admin, reabertura, dois temas e case de portfólio ficam no backlog. | Não ampliar telas ou engenharia sem priorização. |
+| B01–B07 | Detalhes próprios de participantes, cadastros, vínculos avançados, orientação pelo Admin, reabertura, dois temas e aprofundamento da Central ficam no backlog. | Não ampliar telas ou engenharia sem priorização. |
 | D19 | Deploy discutido e adiado; candidata com três publicações e mock remoto em memória. | Não contratar, publicar nem introduzir banco nesta entrega. Condições de hospedagem ainda não verificadas na conta. |
 | D20 | Na execução, Gabriel apontou Auto Layout incorreto no Figma e propôs Paper, conectando o Desktop ao Codex. Material reconstruído no Paper e exportado para PDF/HTML. | O arquivo Figma permanece como rascunho substituído, sem validação visual final. O handoff passa a referenciar o arquivo de design atual e o catálogo futuro. Nenhum plano foi atualizado. |
 
@@ -188,7 +188,7 @@ Sucesso do envio usa toast com identificação do pedido e ação “Ver solicit
 A API compartilhada integrada em paralelo foi preservada conforme a seção 12. Esta etapa não acrescenta serviço, autenticação, notificações externas ou ações de cancelar/editar/confirmar pelo solicitante. [Componentes e contratos](../../packages/ui/README.md).
 
 
-## 14. Portfólio público e isolamento por visitante — 16/11/2026
+## 14. Central pública e isolamento por visitante — 16/11/2026
 
 A publicação autorizada usa Vercel Hobby para a Central, apresentação e três apps; a API permanece em memória na VPS existente, em processo separado do preview privado. O caminho `/api` mantém a mesma origem para os navegadores e encaminha o tráfego por HTTPS a uma porta dedicada de Tailscale Funnel. Isso substitui o adiamento de publicação pública descrito nas seções anteriores, preservando seus registros históricos.
 

@@ -52,7 +52,7 @@ const Captions = {
 	V02: "Leitura e ações essenciais em telas menores. A cena orienta os testes de uso móvel; não substitui validação em aparelhos reais.",
 	O01: "Acesso, dados e continuidade como frentes de preparação. A operação real ainda exige decisões e validação além do protótipo.",
 	B03: "Um entregador associado a várias lojas. A cena dá visibilidade a um cenário já parcialmente contemplado, com regras a aprofundar.",
-	B07: "Uma narrativa que conecta problema, decisões, experiência e evidências. O case precisa distinguir o que foi construído do que foi validado.",
+	B07: "Uma narrativa que conecta problema, decisões, experiência e evidências. A Central distingue o que foi construído do que foi validado.",
 	H01: "Da navegação no navegador ao acesso instalado. A prova de conceito existe; comportamento e instalação em aparelhos reais seguem em validação.",
 	H02: "Uma notificação fora da janela do app. A prova de conceito não comprova entrega em segundo plano ou abertura correta em todos os aparelhos.",
 };

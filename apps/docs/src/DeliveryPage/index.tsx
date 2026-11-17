@@ -56,10 +56,11 @@ function DeliveryPage() {
 									<p>
 										Landing React, identidade aprovada, temas claro e escuro,
 										diagramas e 24 componentes e composições documentados. No
-										portfólio público, Loja, Admin e Entregador têm interfaces
-										escuras; a alternância claro/escuro na Central não significa
-										que os três apps já ofereçam essa escolha. A evolução visual
-										do Entregador está documentada separadamente.
+										ambiente público da Central, Loja, Admin e Entregador têm
+										interfaces escuras; a alternância claro/escuro na Central
+										não significa que os três apps já ofereçam essa escolha. A
+										evolução visual do Entregador está documentada
+										separadamente.
 									</p>
 								</div>
 							</div>
@@ -145,17 +146,17 @@ function DeliveryPage() {
 								</p>
 							</div>
 							<p>
-								Recarregar o navegador preserva os registros no servidor. No
-								portfólio, todas as pessoas e dispositivos compartilham a mesma
+								Recarregar o navegador preserva os registros no servidor. Na
+								Central, todas as pessoas e dispositivos compartilham a mesma
 								operação fictícia. O Entregador pode ser instalado no celular e
 								precisa de conexão. Reiniciar no Admin ou no serviço afeta
 								todos. Cenários explícitos de demonstração continuam locais e
 								isolados.
 							</p>
 							<p>
-								A integração tem evidência nos previews privados e no portfólio
-								por HTTPS. Os registros anteriores com dois visitantes e seis
-								abas documentam a versão histórica com salas separadas. A
+								A integração tem evidência nos previews privados e na Central
+								pública por HTTPS. Os registros anteriores com dois visitantes e
+								seis abas documentam a versão histórica com salas separadas. A
 								existência de código compartilhado, sozinha, não seria evidência
 								dessa integração.
 							</p>

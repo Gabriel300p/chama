@@ -177,3 +177,9 @@ Gabriel aprovou o padrão da Loja e pediu sua aplicação a Entregador e Admin. 
 ## Central · código e qualidade · 17/11/2026
 
 Gabriel confirmou a avaliação de toda a Central e a aplicação das melhorias, documentadas na própria Central e no repositório. Confirmou também que todos os grupos e submenus devem iniciar fechados, inclusive em links diretos. A abertura passa a ser manual; a escolha persiste apenas durante a navegação SPA. A revisão reaproveita os componentes editoriais e a direção visual atual, com ícones apenas nas seções e landing discreta no rodapé. As camadas WebP já utilizadas nas ilustrações também fornecem a composição estática. Não há novas ilustrações ou escolha estética global. [Diagnóstico, exemplos e validação](../evidence/chama-central-review/README.md).
+
+## Central · textos, navegação e responsividade · 17/11/2026
+
+Gabriel pediu ícone de início, link da landing laranja com seta, revisão de textos/responsividade e troca de “portfolio” por “central”. Confirmou incluir `chama-central.vercel.app`, mantendo o endereço anterior funcionando. A exceção do ícone na home e a seta no link externo não se estendem às páginas do menu. A landing continua como link no rodapé.
+
+A direção visual anterior foi preservada. A revisão inspecionou o resumo editorial e a paginação em 768px: resumos/cards passam a usar a largura disponível, e a paginação responde ao próprio contêiner. O menu móvel também respeita exatamente o limite de 760px do shell editorial. Textos de abertura, navegação, versão atual, backlog e fichas usam “Central”; nomes operacionais, referências históricas e endereços antigos permanecem compatíveis. [Escopo e verificação](../evidence/chama-central-text/README.md).

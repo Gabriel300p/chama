@@ -1,6 +1,9 @@
 @import "@chama/ui/styles.css";
 @import "@chama/assets/tokens/tokens.css";
 
+/* Match the editorial shell's inclusive mobile breakpoint, including exactly 760px. */
+@custom-variant docs-mobile (@media (width <= 760px));
+
 /* Central-only theme tokens: approved brand typography and interaction timing.
    Layout and component states use Tailwind utilities directly in JSX. */
 @theme inline {

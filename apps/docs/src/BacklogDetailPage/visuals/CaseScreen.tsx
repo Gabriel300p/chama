@@ -21,7 +21,7 @@ export function CaseScreen() {
 	return (
 		<ScreenFrame
 			title="Dar contexto ao que foi construído"
-			subtitle="Case Chama · materiais já existentes e aprendizado futuro"
+			subtitle="Central do Produto · materiais existentes e aprendizados futuros"
 		>
 			<div className="rounded-2xl bg-primary/10 p-6 sm:p-8">
 				<p className="text-xs uppercase tracking-wider text-brand-link">

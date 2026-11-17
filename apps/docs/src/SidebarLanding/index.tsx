@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { brandLandingUrl } from "../content/product-apps";
 export function SidebarLanding({ onNavigate }: { onNavigate: () => void }) {
 	return (
@@ -7,9 +8,10 @@ export function SidebarLanding({ onNavigate }: { onNavigate: () => void }) {
 			rel="noreferrer"
 			aria-label="Landing da marca (abre em nova aba)"
 			onClick={onNavigate}
-			className="block min-h-11 rounded-lg px-3 py-3 text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+			className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-3 text-xs font-medium text-brand-link underline underline-offset-4 transition-colors hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
 		>
-			Landing da marca
+			<span>Landing da marca</span>
+			<ArrowUpRightIcon size={16} aria-hidden="true" className="shrink-0" />
 		</a>
 	);
 }

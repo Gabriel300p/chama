@@ -103,7 +103,7 @@ Mutações não têm fila offline ou repetição automática. Falhas preservam o
 
 ## Web Push e seus limites
 
-O [enunciado WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view) pede notificações sempre simuladas. Este portfólio mantém Web Push real como extensão deliberada, autorizada pelo responsável. Portanto, esse canal adicional diverge do recorte literal do desafio; não é requisito solicitado pela WeFit.
+O [enunciado WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view) pede notificações sempre simuladas. A demonstração pública da Central mantém Web Push real como extensão deliberada, autorizada pelo responsável. Portanto, esse canal adicional diverge do recorte literal do desafio; não é requisito solicitado pela WeFit.
 
 O Entregador usa Service Worker e opt-in do navegador para avisos nativos. É um canal diferente do aviso interno e do SSE. A configuração VAPID privada fica no servidor; o contrato expõe somente a chave pública.
 

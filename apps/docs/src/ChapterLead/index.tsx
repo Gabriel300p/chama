@@ -9,12 +9,12 @@ export function ChapterLead({
 		<section
 			id="essencial"
 			aria-label="O essencial deste capítulo"
-			className="my-7 scroll-mt-28 rounded-xl bg-card p-5 sm:p-6"
+			className="@container my-7 scroll-mt-28 rounded-xl bg-card p-5 sm:p-6"
 		>
 			<p className="mb-4 text-xs font-semibold uppercase tracking-wider text-brand-link">
 				O essencial
 			</p>
-			<ol className="m-0 grid list-none gap-5 p-0 sm:grid-cols-3">
+			<ol className="m-0 grid list-none gap-5 p-0 @xl:grid-cols-3">
 				{points.map((point, index) => (
 					<li key={point} className="min-w-0">
 						<span

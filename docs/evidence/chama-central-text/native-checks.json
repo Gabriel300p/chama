@@ -1,0 +1,21 @@
+{
+  "docs": {
+    "typecheck": true,
+    "lint": true,
+    "tests": 10
+  },
+  "chama-ui": {
+    "typecheck": true,
+    "lint": true,
+    "tests": 22
+  },
+  "technicalInventory": 24,
+  "boundaries": true,
+  "build": true,
+  "sources": {
+    "unit": "output/central-text/pagination-checks.log",
+    "finalTypesLintInventory": "output/central-text/final-native.log",
+    "boundaries": "output/central-text/boundaries.log",
+    "build": "output/central-text/build-local.log"
+  }
+}

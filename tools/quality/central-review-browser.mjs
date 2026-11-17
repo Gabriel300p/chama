@@ -82,9 +82,28 @@ try {
 				false,
 			);
 			const nav = await menu();
-			await expect(nav.locator("a svg")).toHaveCount(0);
+			await expect(nav.locator('a[href="/"] svg')).toHaveCount(1);
+			await expect(nav.locator(".docs-nav-group a svg")).toHaveCount(0);
+			await expect(nav.locator(":scope > footer:last-child a svg")).toHaveCount(
+				1,
+			);
 			await expect(nav.locator(":scope > footer:last-child a")).toHaveText(
 				"Landing da marca",
+			);
+			const colors = await page.evaluate(() => ({
+				landing: getComputedStyle(
+					document.querySelector("#docs-navigation footer a"),
+				).color,
+				brand: getComputedStyle(
+					document.querySelector(
+						'[data-central-home] a[href="/product/overview"]',
+					),
+				).color,
+			}));
+			assert.equal(
+				colors.landing,
+				colors.brand,
+				"Landing uses the orange brand link color",
 			);
 			assert.equal(
 				await nav.evaluate((e) => e.scrollWidth > e.clientWidth + 1),

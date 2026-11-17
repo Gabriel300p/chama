@@ -1,0 +1,2363 @@
+{
+  "origin": "http://127.0.0.1:4684",
+  "at": "2026-11-17T00:55:07.510Z",
+  "errors": [],
+  "checks": [
+    {
+      "path": "/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/journey",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/decisions",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/rules",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/traceability",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/contact-request",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/operational-support",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/store-availability",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/states",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/design/evolution/entregador",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/brand/identidade",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/brand/expressao",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/brand/aplicacoes",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/brand/arquivos",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/brand/evolucao",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/foundations",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/colors",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/typography",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/layout",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/interaction",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/button",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/input",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/status",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/feedback",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/brand",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/select",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/textarea",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/field",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/modal",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/pagination",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/metric-card",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/contact-detail",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/app-home-header",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/dashboard-shell",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/state-transition",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-table",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-pagination",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/text-filter",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/select-filter",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/filter-toolbar",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/column-visibility",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/export-csv",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/toast",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/components/service-notice",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/loja",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/admin",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/central",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/journey",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/decisions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/rules",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/traceability",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/contact-request",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/operational-support",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/store-availability",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/states",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/design/evolution/entregador",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/brand/identidade",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/brand/expressao",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/brand/aplicacoes",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/brand/arquivos",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/brand/evolucao",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/foundations",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/colors",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/typography",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/layout",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/interaction",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/button",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/input",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/status",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/feedback",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/brand",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/select",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/textarea",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/field",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/modal",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/pagination",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/metric-card",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/contact-detail",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/app-home-header",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/dashboard-shell",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/state-transition",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-table",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-pagination",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/text-filter",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/select-filter",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/filter-toolbar",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/column-visibility",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/export-csv",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/toast",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/components/service-notice",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/loja",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/admin",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/central",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/journey",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/decisions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/rules",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/traceability",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/contact-request",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/operational-support",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/store-availability",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/states",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/design/evolution/entregador",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/brand/identidade",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/brand/expressao",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/brand/aplicacoes",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/brand/arquivos",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/brand/evolucao",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/foundations",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/colors",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/typography",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/layout",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/interaction",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/button",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/input",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/status",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/feedback",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/brand",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/select",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/textarea",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/field",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/modal",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/pagination",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/metric-card",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/contact-detail",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/app-home-header",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/dashboard-shell",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/state-transition",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-table",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-pagination",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/text-filter",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/select-filter",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/filter-toolbar",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/column-visibility",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/export-csv",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/toast",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/components/service-notice",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/loja",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/admin",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/central",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/journey",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/decisions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/rules",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/traceability",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/contact-request",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/operational-support",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/store-availability",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/states",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/design/evolution/entregador",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/brand/identidade",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/brand/expressao",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/brand/aplicacoes",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/brand/arquivos",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/brand/evolucao",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/foundations",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/colors",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/typography",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/layout",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/interaction",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/button",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/input",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/status",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/feedback",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/brand",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/select",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/textarea",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/field",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/modal",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/pagination",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/metric-card",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/contact-detail",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/app-home-header",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/dashboard-shell",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/state-transition",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-table",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-pagination",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/text-filter",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/select-filter",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/filter-toolbar",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/column-visibility",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/export-csv",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/toast",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/components/service-notice",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/loja",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/admin",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/central",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/journey",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/decisions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/rules",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/traceability",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/contact-request",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/operational-support",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/store-availability",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/states",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/design/evolution/entregador",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/brand/identidade",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/brand/expressao",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/brand/aplicacoes",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/brand/arquivos",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/brand/evolucao",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/foundations",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/colors",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/typography",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/layout",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/foundations/interaction",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/button",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/input",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/status",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/feedback",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/brand",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/select",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/textarea",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/field",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/modal",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/pagination",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/metric-card",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/contact-detail",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/app-home-header",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/dashboard-shell",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/state-transition",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-table",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/data-pagination",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/text-filter",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/select-filter",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/filter-toolbar",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/column-visibility",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/export-csv",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/toast",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/components/service-notice",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/loja",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/admin",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/central",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "overflows": [],
+  "text": [
+    {
+      "path": "/rules",
+      "matches": [
+        " [Contrato e operação públicos](../architecture/public-portfolio.md).",
+        "e origem está em [admin-import.json](../evidence/chama-portfolio/admin-import.json). O acesso normal usa a API; `scenar"
+      ]
+    },
+    {
+      "path": "/engineering/process",
+      "matches": [
+        "Unit pública chama-portfolio-api.service, usuário chama-api, artefato CommonJS some"
+      ]
+    },
+    {
+      "path": "/engineering/architecture",
+      "matches": [
+        "Unit pública chama-portfolio-api.service, usuário chama-api, artefato CommonJS some"
+      ]
+    },
+    {
+      "path": "/engineering/technologies",
+      "matches": [
+        "Unit pública chama-portfolio-api.service, usuário chama-api, artefato CommonJS some"
+      ]
+    }
+  ],
+  "readability": [
+    {
+      "path": "/",
+      "width": 320,
+      "summaries": [],
+      "choices": [
+        280,
+        280,
+        280
+      ]
+    },
+    {
+      "path": "/product/overview",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/journey",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/decisions",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/delivery",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/brand",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/process",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/central",
+      "width": 320,
+      "summaries": [
+        240,
+        240,
+        240
+      ],
+      "choices": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "summaries": [],
+      "choices": [
+        350,
+        350,
+        350
+      ]
+    },
+    {
+      "path": "/product/overview",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/journey",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/decisions",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/delivery",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/brand",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/process",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/central",
+      "width": 390,
+      "summaries": [
+        310,
+        310,
+        310
+      ],
+      "choices": []
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "summaries": [],
+      "choices": [
+        476,
+        476,
+        476
+      ]
+    },
+    {
+      "path": "/product/overview",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/journey",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/decisions",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/delivery",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/brand",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/process",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/central",
+      "width": 768,
+      "summaries": [
+        428,
+        428,
+        428
+      ],
+      "choices": []
+    },
+    {
+      "path": "/",
+      "width": 1024,
+      "summaries": [],
+      "choices": [
+        217.328125,
+        217.328125,
+        217.328125
+      ]
+    },
+    {
+      "path": "/product/overview",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/journey",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/decisions",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/delivery",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/brand",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/process",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/central",
+      "width": 1024,
+      "summaries": [
+        204,
+        204,
+        204
+      ],
+      "choices": []
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "summaries": [],
+      "choices": [
+        350.65625,
+        350.671875,
+        350.65625
+      ]
+    },
+    {
+      "path": "/product/overview",
+      "width": 1440,
+      "summaries": [
+        230.65625,
+        230.671875,
+        230.671875
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/journey",
+      "width": 1440,
+      "summaries": [
+        337.328125,
+        337.328125,
+        337.34375
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/decisions",
+      "width": 1440,
+      "summaries": [
+        230.65625,
+        230.671875,
+        230.671875
+      ],
+      "choices": []
+    },
+    {
+      "path": "/product/delivery",
+      "width": 1440,
+      "summaries": [
+        230.65625,
+        230.671875,
+        230.671875
+      ],
+      "choices": []
+    },
+    {
+      "path": "/brand",
+      "width": 1440,
+      "summaries": [
+        273.328125,
+        273.328125,
+        273.34375
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/process",
+      "width": 1440,
+      "summaries": [
+        230.65625,
+        230.671875,
+        230.671875
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 1440,
+      "summaries": [
+        230.65625,
+        230.671875,
+        230.671875
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 1440,
+      "summaries": [
+        230.65625,
+        230.671875,
+        230.671875
+      ],
+      "choices": []
+    },
+    {
+      "path": "/engineering/central",
+      "width": 1440,
+      "summaries": [
+        230.65625,
+        230.671875,
+        230.671875
+      ],
+      "choices": []
+    }
+  ],
+  "passed": true
+}

@@ -68,4 +68,4 @@ Disponibilidade e tempo visual de atenção são contratos próprios do domínio
 `ContactService.reset` é uma capacidade opcional com modos `empty` e `examples`. `useResetPlatform` cancela leituras em curso, executa a mutação sem repetição automática e reconcilia consultas de contatos e operação, inclusive se a resposta se perder. O HTTP reutiliza `POST /api/demo/reset`; a apresentação não testa classes de transporte. Em Configurações, Ajustes da plataforma reúne atenção e reinício em linhas compactas, após o grid de lojas. [Entrega e validação](../entrega-chama/admin-platform-settings.md).
 
 
-[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e uma operação fictícia compartilhada entre dispositivos.
+[Central pública](public-portfolio.md): Vercel Hobby, API dedicada e uma operação fictícia compartilhada entre dispositivos.

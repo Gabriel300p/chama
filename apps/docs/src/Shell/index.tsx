@@ -24,7 +24,7 @@ function Shell() {
 	const context = readingContext(path);
 	const { current, detail } = context;
 	useEffect(() => {
-		document.title = `${current?.label ?? "Página não encontrada"} · Chama`;
+		document.title = `${current?.label ?? "Página não encontrada"} · Central do Produto`;
 		if (previous.current !== path) {
 			main.current?.focus({ preventScroll: isBacklogPath(path) });
 			if (!isBacklogPath(path)) window.scrollTo(0, 0);
@@ -39,7 +39,7 @@ function Shell() {
 			<header className="docs-topbar">
 				<OpeningBrand />
 				<span>Produto, design e engenharia</span>
-				<span className="docs-version">Central do produto</span>
+				<span className="docs-version">Central do Produto</span>
 				<ThemeSwitch />
 				<Button
 					type="button"
@@ -59,7 +59,7 @@ function Shell() {
 			<div className="docs-layout">
 				<nav
 					id="docs-navigation"
-					className="docs-nav sticky top-20 flex h-[calc(100dvh-80px)] max-h-[calc(100dvh-80px)] flex-col self-start overflow-y-auto border-r border-border px-3 py-6 max-[760px]:static max-[760px]:hidden max-[760px]:h-auto max-[760px]:border-b max-[760px]:border-r-0 max-[760px]:p-5 max-[760px]:data-[open=true]:block"
+					className="docs-nav sticky top-20 flex h-[calc(100dvh-80px)] max-h-[calc(100dvh-80px)] flex-col self-start overflow-y-auto border-r border-border px-3 py-6 docs-mobile:static docs-mobile:hidden docs-mobile:h-auto docs-mobile:border-b docs-mobile:border-r-0 docs-mobile:p-5 docs-mobile:data-[open=true]:block"
 					aria-label="Documentação"
 					data-open={expanded}
 					onKeyDown={(event) => {
@@ -99,7 +99,7 @@ function Shell() {
 					<ReadingPagination {...context} />
 					<footer className="docs-footer">
 						Chama · WeFind / desafio WeFit
-						<span>Case, padrões e implementação · documentação versionada</span>
+						<span>Produto, design e engenharia · documentação versionada</span>
 					</footer>
 				</main>
 			</div>

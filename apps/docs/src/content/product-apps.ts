@@ -23,7 +23,7 @@ export const ProductApps = [
 	},
 ] as const;
 
-/** Resolve the public portfolio and private previews without changing their build roots. */
+/** Resolve the public Central and private previews without changing their build roots. */
 export function demoOrigin(app: (typeof ProductApps)[number]) {
 	if (import.meta.env.VITE_PUBLIC_DEMO === "true") return PublicFronts[app.key];
 	return typeof window !== "undefined" &&

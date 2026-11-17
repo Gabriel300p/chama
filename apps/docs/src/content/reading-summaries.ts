@@ -26,7 +26,7 @@ export const ReadingSummaries: Record<string, readonly string[]> = {
 		"O produto atual usa regras programadas; chat com IA continua em exploração no backlog.",
 	],
 	"/engineering/technologies": [
-		"23 tecnologias têm função e uso identificados no código examinado.",
+		"O inventário identifica a função e o uso de cada tecnologia no código examinado.",
 		"Versões declaradas e resolvidas são vinculadas ao manifesto e lockfile de cada fonte.",
 		"Infraestrutura e APIs do navegador têm registro próprio, com seus limites operacionais.",
 	],

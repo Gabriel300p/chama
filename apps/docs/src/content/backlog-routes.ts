@@ -18,7 +18,7 @@ export const BacklogRoutes = [
 	{ id: "V02", slug: "uso-movel", label: "Uso móvel" },
 	{ id: "O01", slug: "operacao-real", label: "Operação real" },
 	{ id: "B03", slug: "multiplas-lojas", label: "Um entregador, várias lojas" },
-	{ id: "B07", slug: "case-de-portfolio", label: "Case de portfólio" },
+	{ id: "B07", slug: "case-de-portfolio", label: "Aprofundamento da Central" },
 	{ id: "H01", slug: "pwa-entregador", label: "PWA do Entregador" },
 	{ id: "H02", slug: "notificacoes-push", label: "Notificações push" },
 ] as const;
