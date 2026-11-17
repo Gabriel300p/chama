@@ -21,13 +21,13 @@
 	);
 	--f01-input: color-mix(
 		in srgb,
-		var(--chama-ui-action-background) 9%,
+		var(--central-editorial) 9%,
 		var(--chama-ui-surface)
 	);
 	--f01-decision-stroke: var(--chama-ui-warning);
 	--f01-system-stroke: var(--chama-ui-info);
 	--f01-success-stroke: var(--chama-ui-success);
-	--f01-input-stroke: var(--chama-ui-focus);
+	--f01-input-stroke: var(--central-editorial);
 	min-width: 0;
 }
 .f01-sheets {

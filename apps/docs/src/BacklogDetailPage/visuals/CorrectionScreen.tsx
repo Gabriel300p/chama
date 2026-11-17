@@ -21,7 +21,7 @@ export function CorrectionScreen() {
 					</p>
 					<div className="mt-8 flex items-start gap-4 rounded-xl bg-secondary p-5">
 						<ArrowCounterClockwiseIcon
-							className="shrink-0 text-brand-link"
+							className="shrink-0 text-editorial"
 							size={28}
 						/>
 						<div>
@@ -34,7 +34,7 @@ export function CorrectionScreen() {
 					</div>
 				</div>
 				<div className="rounded-2xl bg-secondary p-6">
-					<ClockCounterClockwiseIcon size={32} className="text-brand-link" />
+					<ClockCounterClockwiseIcon size={32} className="text-editorial" />
 					<p className="mt-5 font-display text-2xl">O histórico continua.</p>
 					<div className="mt-6 space-y-4">
 						{[

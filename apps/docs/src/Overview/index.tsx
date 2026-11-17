@@ -13,10 +13,10 @@ function Overview() {
 			<header className="pb-10 pt-4 sm:pb-14">
 				<div className="mb-9 grid items-center gap-7 xl:grid-cols-2 xl:gap-12">
 					<div>
-						<p className="text-xs font-semibold text-brand-link">
+						<p className="text-xs font-semibold text-editorial">
 							Chama / Central do Produto
 						</p>
-						<h1 className="mt-5 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
+						<h1 className="text-editorial-foreground mt-5 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
 							Precisou? Chama.
 						</h1>
 						<p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -60,7 +60,7 @@ function Overview() {
 				aria-labelledby="problema-title"
 				className="border-t border-border py-10 sm:py-12"
 			>
-				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+				<p className="text-xs font-medium uppercase tracking-wider text-editorial">
 					01 / O problema
 				</p>
 				<div className="mt-5 grid gap-6 md:grid-cols-2">
@@ -94,7 +94,7 @@ function Overview() {
 				aria-labelledby="funcionamento-title"
 				className="border-t border-border py-10 sm:py-12"
 			>
-				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+				<p className="text-xs font-medium uppercase tracking-wider text-editorial">
 					02 / O funcionamento
 				</p>
 				<h2
@@ -119,7 +119,7 @@ function Overview() {
 				aria-labelledby="decisoes-title"
 				className="border-t border-border py-10 sm:py-12"
 			>
-				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+				<p className="text-xs font-medium uppercase tracking-wider text-editorial">
 					03 / As escolhas
 				</p>
 				<h2
@@ -140,7 +140,7 @@ function Overview() {
 				aria-labelledby="construcao-title"
 				className="border-t border-border py-10 sm:py-12"
 			>
-				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+				<p className="text-xs font-medium uppercase tracking-wider text-editorial">
 					04 / A construção
 				</p>
 				<h2
@@ -203,7 +203,7 @@ function Overview() {
 				aria-labelledby="entrega-title"
 				className="border-t border-border py-10 sm:py-12"
 			>
-				<p className="text-xs font-medium uppercase tracking-wider text-brand-link">
+				<p className="text-xs font-medium uppercase tracking-wider text-editorial">
 					05 / O produto hoje
 				</p>
 				<h2

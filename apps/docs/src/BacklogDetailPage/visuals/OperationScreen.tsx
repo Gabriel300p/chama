@@ -40,7 +40,7 @@ export function OperationScreen() {
 			<div className="grid gap-4 md:grid-cols-3">
 				{Needs.map(({ icon: Icon, label, title, body }) => (
 					<div key={label} className="rounded-2xl bg-card p-6">
-						<Icon size={35} className="text-brand-link" />
+						<Icon size={35} className="text-editorial" />
 						<p className="mt-6 text-xs uppercase tracking-wider text-muted-foreground">
 							{label}
 						</p>

@@ -4,7 +4,7 @@ export function SupportConcept() {
 	return (
 		<div className="w-full max-w-xs space-y-3 rounded-2xl bg-secondary p-5 text-xs text-foreground shadow-sm">
 			<div className="flex items-center gap-3">
-				<span className="grid size-9 place-items-center rounded-xl bg-primary/15 font-semibold">
+				<span className="grid size-9 place-items-center rounded-xl bg-editorial-soft font-semibold">
 					G
 				</span>
 				<div>

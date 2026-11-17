@@ -94,7 +94,7 @@ export function MotionPreview({
 					aria-hidden="true"
 				>
 					<motion.div
-						className="h-full origin-left bg-brand-link"
+						className="h-full origin-left bg-editorial"
 						style={{ scaleX: progress }}
 					/>
 				</div>

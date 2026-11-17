@@ -49,9 +49,10 @@ const chapters: Record<string, DocPageProps> = {
 							))}
 						</div>
 						<p>
-							O escuro preserva os valores do guia aprovado. O claro é uma
-							extensão neutra: branco e cinzas, texto grafite, laranja na ação e
-							teal no apoio. A paleta do logo permanece a mesma.
+							A Central combina a base neutra com verde nos destaques de
+							conteúdo e creme nas superfícies editoriais. No escuro, os painéis
+							verdes recebem texto creme. O laranja fica nos links e botões; as
+							cores dos arquivos de marca permanecem originais.
 						</p>
 					</>
 				),
@@ -94,8 +95,9 @@ const chapters: Record<string, DocPageProps> = {
 					<>
 						<p>
 							Fundo sustenta a página; superfície agrupa informação; elevação
-							diferencia uma camada. Laranja destaca a ação principal, com texto
-							escuro. Ações secundárias usam superfícies neutras.
+							diferencia uma camada. Verde destaca títulos, etapas e contexto.
+							Creme dá calor aos cards e resumos no claro e contrasta com os
+							painéis verdes no escuro. Laranja sinaliza links e botões.
 						</p>
 						<p>
 							Teal é apoio contextual, com texto claro. Sucesso, atenção, erro e

@@ -52,9 +52,9 @@ function AppCards() {
 							duration: reduced ? 0 : 0.24,
 							ease: [0.22, 1, 0.36, 1],
 						}}
-						className="app-card group/app flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground no-underline transition-colors duration-200 hover:border-muted-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none"
+						className="app-card group/app flex min-w-0 flex-col overflow-hidden rounded-2xl border border-editorial-border bg-editorial-surface text-editorial-foreground no-underline transition-colors duration-200 hover:border-editorial focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none"
 					>
-						<div className="flex items-center justify-between gap-3 px-6 pt-5 text-xs text-muted-foreground">
+						<div className="flex items-center justify-between gap-3 px-6 pt-5 text-xs text-editorial-muted">
 							<span>{item.role}</span>
 							<span className="font-display tabular-nums">0{index + 1}</span>
 						</div>
@@ -68,14 +68,14 @@ function AppCards() {
 							<h2 className="font-display text-2xl font-medium leading-tight tracking-tight">
 								{item.title}
 							</h2>
-							<p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-muted-foreground">
+							<p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-editorial-muted">
 								{item.description}
 							</p>
 						</div>
-						<span className="app-card-action mx-6 flex min-h-16 items-center justify-between gap-3 border-t border-border py-4 text-[13px] font-semibold text-brand-link">
+						<span className="app-card-action mx-6 flex min-h-16 items-center justify-between gap-3 border-t border-editorial-border py-4 text-[13px] font-semibold text-brand-link">
 							<span>{item.action}</span>
 							<span
-								className="app-card-action-arrow grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-foreground transition-colors group-hover/app:bg-primary/15 group-hover/app:text-brand-link motion-reduce:transition-none"
+								className="app-card-action-arrow grid size-8 shrink-0 place-items-center rounded-full bg-editorial-soft text-brand-link transition-colors group-hover/app:bg-primary/15 motion-reduce:transition-none"
 								aria-hidden="true"
 							>
 								<ArrowUpRightIcon size={18} />

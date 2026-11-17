@@ -17,10 +17,10 @@ export function PeriodScreen() {
 				<span className="flex items-center gap-2 rounded-xl bg-card px-4 py-3">
 					<MagnifyingGlassIcon size={16} /> Pedido ou mensagem
 				</span>
-				<span className="rounded-xl bg-primary/10 px-4 py-3 text-brand-link">
+				<span className="rounded-xl bg-editorial-soft px-4 py-3 text-editorial">
 					De: 12 nov
 				</span>
-				<span className="rounded-xl bg-primary/10 px-4 py-3 text-brand-link">
+				<span className="rounded-xl bg-editorial-soft px-4 py-3 text-editorial">
 					Até: 16 nov
 				</span>
 			</div>

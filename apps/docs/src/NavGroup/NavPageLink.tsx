@@ -26,7 +26,7 @@ export function NavPageLink({
 			className={cn(
 				"relative flex min-h-11 shrink-0 items-center rounded-xl py-2.5 text-[13px] leading-snug transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
 				active
-					? "font-semibold text-foreground"
+					? "font-semibold text-editorial"
 					: "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
 				home ? "mb-3 gap-3 px-3" : "pl-10 pr-3",
 			)}
@@ -35,7 +35,7 @@ export function NavPageLink({
 				<motion.span
 					aria-hidden="true"
 					layoutId="central-navigation-active"
-					className="pointer-events-none absolute inset-0 rounded-xl bg-secondary"
+					className="pointer-events-none absolute inset-0 rounded-xl bg-editorial-soft"
 					transition={
 						reduced
 							? { duration: 0 }

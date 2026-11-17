@@ -20,6 +20,7 @@
 	padding: 8px 0 40px;
 }
 .docs-heading h1 {
+	color: var(--central-editorial-foreground);
 	font-size: clamp(32px, 3.5vw, 50px);
 	line-height: 1.1;
 	letter-spacing: -0.035em;
@@ -120,6 +121,7 @@
 	padding: 28px;
 }
 .docs-callout strong {
+	color: var(--central-editorial);
 	display: block;
 	font-family: "Chama Display", sans-serif;
 	font-size: 20px;

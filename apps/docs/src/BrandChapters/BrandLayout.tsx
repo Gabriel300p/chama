@@ -18,7 +18,7 @@ export function BrandLayout({
 		<article className="mx-auto w-full max-w-[1100px] pb-10">
 			<header className="pt-4 pb-10 sm:pb-12">
 				<div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-					<span className="font-semibold text-brand-link">
+					<span className="font-semibold text-editorial">
 						Chama / Guia da marca
 					</span>
 					<a
@@ -29,7 +29,7 @@ export function BrandLayout({
 						Baixar kit {release.version} <span aria-hidden="true">↘</span>
 					</a>
 				</div>
-				<h1 className="mt-4 max-w-4xl font-display text-4xl font-medium tracking-tight sm:text-5xl">
+				<h1 className="text-editorial-foreground mt-4 max-w-4xl font-display text-4xl font-medium tracking-tight sm:text-5xl">
 					{title}
 				</h1>
 				<p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">

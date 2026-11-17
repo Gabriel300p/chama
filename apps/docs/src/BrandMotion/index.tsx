@@ -7,10 +7,10 @@ export function BrandMotion() {
 	return (
 		<article className="mx-auto max-w-280 pb-10">
 			<header className="max-w-3xl pt-4 pb-10 sm:pb-14">
-				<p className="text-xs font-semibold text-brand-link">
+				<p className="text-xs font-semibold text-editorial">
 					Marca / Movimento
 				</p>
-				<h1 className="mt-5 font-display text-4xl font-medium tracking-tight sm:text-5xl">
+				<h1 className="text-editorial-foreground mt-5 font-display text-4xl font-medium tracking-tight sm:text-5xl">
 					A marca também se move.
 				</h1>
 				<p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">

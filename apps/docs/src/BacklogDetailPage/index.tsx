@@ -77,10 +77,10 @@ export function BacklogDetailPage() {
 				<ArrowLeftIcon size={16} aria-hidden="true" /> Voltar ao mosaico
 			</Link>
 			<header className="mb-8 mt-5 sm:mb-10">
-				<p className="text-xs font-medium uppercase tracking-widest text-brand-link">
+				<p className="text-xs font-medium uppercase tracking-widest text-editorial">
 					{highlight?.label ?? "Evolução do produto"} · {item.id}
 				</p>
-				<h1 className="mt-4 max-w-4xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+				<h1 className="text-editorial-foreground mt-4 max-w-4xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
 					{highlight?.title ?? route.label}
 				</h1>
 				<p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -110,7 +110,7 @@ export function BacklogDetailPage() {
 				className="my-10 grid gap-8 border-y border-border py-8 md:grid-cols-2 sm:my-12"
 			>
 				<div>
-					<p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-brand-link">
+					<p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-editorial">
 						<ArrowUpRightIcon size={17} aria-hidden="true" /> O que queremos
 						explorar
 					</p>

@@ -21,7 +21,7 @@ export function ParticipantsScreen() {
 							key={role}
 							className="mt-4 flex items-center gap-3 rounded-xl bg-secondary p-4"
 						>
-							<UserCircleIcon size={28} className="text-brand-link" />
+							<UserCircleIcon size={28} className="text-editorial" />
 							<span className="text-sm font-medium">{role}</span>
 							<span className="ml-auto text-xs text-muted-foreground">
 								Cadastro
@@ -29,12 +29,12 @@ export function ParticipantsScreen() {
 						</div>
 					))}
 				</div>
-				<div className="rounded-2xl bg-primary/10 p-6">
-					<LinkIcon size={34} className="text-brand-link" />
+				<div className="rounded-2xl bg-editorial-soft p-6">
+					<LinkIcon size={34} className="text-editorial" />
 					<p className="mt-5 font-display text-2xl">Um vínculo com contexto.</p>
 					<div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl bg-card p-4 text-sm">
 						<span>Loja</span>
-						<ArrowRightIcon className="text-brand-link" size={20} />
+						<ArrowRightIcon className="text-editorial" size={20} />
 						<span>Entregador</span>
 					</div>
 					<p className="mt-5 text-sm leading-relaxed text-muted-foreground">

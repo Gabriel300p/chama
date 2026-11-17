@@ -23,8 +23,8 @@ export function CaseScreen() {
 			title="Dar contexto ao que foi construído"
 			subtitle="Central do Produto · materiais existentes e aprendizados futuros"
 		>
-			<div className="rounded-2xl bg-primary/10 p-6 sm:p-8">
-				<p className="text-xs uppercase tracking-wider text-brand-link">
+			<div className="rounded-2xl bg-editorial-soft p-6 sm:p-8">
+				<p className="text-xs uppercase tracking-wider text-editorial">
 					Produto, design e construção
 				</p>
 				<p className="mt-4 max-w-lg font-display text-3xl leading-tight sm:text-4xl">
@@ -37,7 +37,7 @@ export function CaseScreen() {
 						className="flex items-start gap-4 rounded-2xl bg-card p-5"
 						key={title}
 					>
-						<Icon className="shrink-0 text-brand-link" size={28} />
+						<Icon className="shrink-0 text-editorial" size={28} />
 						<div>
 							<p className="font-medium">{title}</p>
 							<p className="mt-2 text-sm text-muted-foreground">{text}</p>

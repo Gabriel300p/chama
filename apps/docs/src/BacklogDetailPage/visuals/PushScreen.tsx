@@ -30,7 +30,7 @@ export function PushScreen() {
 					</p>
 				</div>
 				<div>
-					<BellIcon className="text-brand-link" size={42} weight="duotone" />
+					<BellIcon className="text-editorial" size={42} weight="duotone" />
 					<p className="mt-5 font-display text-3xl">
 						O aviso começa a conversa.
 					</p>
@@ -38,7 +38,7 @@ export function PushScreen() {
 						Entregar um aviso, abrir o app e confirmar contato são
 						acontecimentos diferentes.
 					</p>
-					<p className="mt-6 rounded-2xl bg-primary/10 p-5 text-sm leading-relaxed">
+					<p className="mt-6 rounded-2xl bg-editorial-soft p-5 text-sm leading-relaxed">
 						A entrega externa, a abertura do contato e o uso com a tela
 						bloqueada ainda precisam de validação física.
 					</p>

@@ -18,7 +18,7 @@ export function ChatScreen() {
 					</p>
 					<p className="font-display text-3xl">Pedido 1234</p>
 					<div className="flex items-center gap-3">
-						<span className="grid size-11 place-items-center rounded-xl bg-primary/15 font-semibold">
+						<span className="grid size-11 place-items-center rounded-xl bg-editorial-soft font-semibold">
 							Z
 						</span>
 						<div>
@@ -55,7 +55,7 @@ export function ChatScreen() {
 							Já posso conversar. Me conta o que precisamos alinhar.
 						</p>
 					</div>
-					<div className="mt-auto flex items-start gap-3 rounded-2xl bg-primary/10 p-4 text-brand-link">
+					<div className="mt-auto flex items-start gap-3 rounded-2xl bg-editorial-soft p-4 text-editorial">
 						<SparkleIcon className="shrink-0" size={22} />
 						<div>
 							<p className="text-sm font-medium">Onde a IA pode ajudar?</p>

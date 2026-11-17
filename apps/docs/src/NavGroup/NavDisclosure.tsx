@@ -40,7 +40,7 @@ export function NavDisclosure({
 					<Icon
 						size={18}
 						aria-hidden="true"
-						className="shrink-0 text-muted-foreground"
+						className="shrink-0 text-editorial"
 					/>
 					<span>{label}</span>
 				</span>

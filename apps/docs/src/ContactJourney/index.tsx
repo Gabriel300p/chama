@@ -35,7 +35,7 @@ export function ContactJourney() {
 		>
 			{Steps.map(({ title, text, Icon }, index) => (
 				<li key={title} className="rounded-xl bg-card p-5">
-					<div className="mb-5 flex items-center justify-between text-brand-link">
+					<div className="mb-5 flex items-center justify-between text-editorial">
 						<Icon size={26} aria-hidden="true" />
 						<span className="text-xs">0{index + 1}</span>
 					</div>

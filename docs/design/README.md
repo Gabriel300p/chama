@@ -183,3 +183,9 @@ Gabriel confirmou a avaliação de toda a Central e a aplicação das melhorias,
 Gabriel pediu ícone de início, link da landing laranja com seta, revisão de textos/responsividade e troca de “portfolio” por “central”. Confirmou incluir `chama-central.vercel.app`, mantendo o endereço anterior funcionando. A exceção do ícone na home e a seta no link externo não se estendem às páginas do menu. A landing continua como link no rodapé.
 
 A direção visual anterior foi preservada. A revisão inspecionou o resumo editorial e a paginação em 768px: resumos/cards passam a usar a largura disponível, e a paginação responde ao próprio contêiner. O menu móvel também respeita exatamente o limite de 760px do shell editorial. Textos de abertura, navegação, versão atual, backlog e fichas usam “Central”; nomes operacionais, referências históricas e endereços antigos permanecem compatíveis. [Escopo e verificação](../evidence/chama-central-text/README.md).
+
+## Central · verde e creme · 17/11/2026
+
+Gabriel pediu: “Use mais do verde e do creme de forma consciente. Deixe laranja apenas para links e botões”. Preferência específica à interface da Central, sem mudança da arte ou da paleta oficial. Verde organiza títulos, identificação e contexto; creme aquece as superfícies claras e fornece texto sobre painéis verdes no escuro. Laranja fica nas ações. A base cinza, composição, tipografia e ilustrações anteriores permanecem.
+
+Foram inspecionadas as referências do próprio projeto: paleta/assinaturas em Identidade visual, landing e home anterior. Os papéis editoriais têm tokens por tema, sem substituir os tokens canônicos ou o tema compartilhado dos apps. O guia mantém suas amostras de paleta e os conceitos ilustram botões em suas cores de ação. [Referências, diagnóstico, capturas e validação](../evidence/chama-central-colors/README.md).

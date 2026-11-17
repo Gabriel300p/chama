@@ -34,7 +34,7 @@ export function ResearchScreen() {
 			<div className="grid gap-4 md:grid-cols-3">
 				{Tasks.map(({ role, icon: Icon, task, question }) => (
 					<div className="rounded-2xl bg-card p-6" key={role}>
-						<Icon size={40} weight="duotone" className="text-brand-link" />
+						<Icon size={40} weight="duotone" className="text-editorial" />
 						<p className="mt-6 text-xs uppercase tracking-wider text-muted-foreground">
 							{role}
 						</p>
@@ -46,7 +46,7 @@ export function ResearchScreen() {
 					</div>
 				))}
 			</div>
-			<p className="mt-6 rounded-2xl bg-primary/10 p-5 text-sm leading-relaxed">
+			<p className="mt-6 rounded-2xl bg-editorial-soft p-5 text-sm leading-relaxed">
 				São perguntas de pesquisa. Ainda não representam resultados obtidos com
 				usuários.
 			</p>
