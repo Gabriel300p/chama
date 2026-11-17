@@ -10,8 +10,8 @@
 	{
 		"id": "teal",
 		"name": "Teal",
-		"hex": "#134E4A",
-		"rgb": [19, 78, 74],
+		"hex": "#164D49",
+		"rgb": [22, 77, 73],
 		"cmyk_reference": [100, 49, 69, 49],
 		"role": "Apoio e fundos escuros"
 	},

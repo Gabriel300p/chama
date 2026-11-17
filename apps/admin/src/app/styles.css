@@ -24,12 +24,18 @@
 		radial-gradient(ellipse at 0 0, #ea580c18, transparent 65%),
 		linear-gradient(#1a1b1c, #17191b);
 	--admin-cool-surface:
-		radial-gradient(ellipse at 100% 0, #134e4a66, transparent 70%),
+		radial-gradient(
+			ellipse at 100% 0,
+			color-mix(in srgb, var(--admin-teal) 40%, transparent),
+			transparent 70%
+		),
 		linear-gradient(#191c1d, #17191b);
 	--admin-warm-light:
 		inset 0 1px 0 #ffffff09, 0 0 40px #ea580c09, 0 16px 40px #00000020;
 	--admin-cool-light:
-		inset 0 1px 0 #ffffff09, 0 0 40px #134e4a22, 0 16px 40px #00000020;
+		inset 0 1px 0 #ffffff09,
+		0 0 40px color-mix(in srgb, var(--admin-teal) 13.33%, transparent),
+		0 16px 40px #00000020;
 	--admin-confirmed-light: 0 0 8px
 		color-mix(in srgb, var(--admin-teal) 40%, transparent);
 	--glow: 0 0 20px #ea580c26, 0 8px 24px #ea580c12;

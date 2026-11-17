@@ -68,9 +68,9 @@ export function StyleGuide() {
 					<code>#EA580C</code>
 				</div>
 				<div>
-					<i style={{ background: "#134E4A" }}></i>
+					<i style={{ background: "#164D49" }}></i>
 					<strong>Apoio</strong>
-					<code>#134E4A</code>
+					<code>#164D49</code>
 				</div>
 			</div>
 			<div className="ui-grid chama-ui-dark" data-ui-demo>
