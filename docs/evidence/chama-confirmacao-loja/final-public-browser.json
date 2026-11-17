@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "target": "central",
+      "rendered": true,
+      "overflow": false,
+      "title": "Retorno e decisão da Loja · Central do Produto",
+      "fonts": "loaded",
+      "brokenImages": 0,
+      "writes": 0,
+      "bootstrapRequests": 0
+    },
+    {
+      "target": "loja",
+      "rendered": true,
+      "overflow": false,
+      "title": "Chama · Loja",
+      "fonts": "loaded",
+      "brokenImages": 0,
+      "writes": 0,
+      "bootstrapRequests": 1
+    },
+    {
+      "target": "entregador",
+      "rendered": true,
+      "overflow": false,
+      "title": "Chama · Entregador",
+      "fonts": "loaded",
+      "brokenImages": 0,
+      "writes": 0,
+      "bootstrapRequests": 0
+    },
+    {
+      "target": "admin",
+      "rendered": true,
+      "overflow": false,
+      "title": "Chama · Admin",
+      "fonts": "loaded",
+      "brokenImages": 0,
+      "writes": 0,
+      "bootstrapRequests": 1
+    }
+  ],
+  "errors": [],
+  "checkedAt": "2026-11-17T22:58:08.231Z"
+}
