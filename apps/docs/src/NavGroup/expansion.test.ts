@@ -78,3 +78,11 @@ it("backlog details use Product; home and unknown URLs clear the branch", () => 
 			navigationExpansion(state, { type: "navigate", path }).open.size,
 		).toBe(0);
 });
+
+it("search explicitly reveals the current branch even on the same page", () => {
+	const state = initialNavigationExpansion("/engineering/central");
+	expect(
+		navigationExpansion(state, { type: "reveal", path: state.path }).open,
+	).toEqual(new Set(["nav-engineering"]));
+	expect(state.open.size).toBe(0);
+});

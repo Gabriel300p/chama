@@ -16,7 +16,7 @@ function AnimatedThemeToggle({
 		<Button
 			type="button"
 			onClick={onToggle}
-			className={cn("docs-theme-toggle", className)}
+			className={cn("docs-theme-toggle min-h-12 min-w-12 shrink-0", className)}
 			variant="outline"
 			size="icon"
 			role="switch"

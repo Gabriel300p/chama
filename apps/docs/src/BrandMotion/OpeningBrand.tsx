@@ -27,13 +27,13 @@ export function OpeningBrand() {
 	}, [autoplay, reduced]);
 	return (
 		<a
-			className="brand-approved w-33"
+			className="brand-approved flex min-h-12 w-30 shrink-0 items-center sm:w-33"
 			href="/"
 			aria-label="Chama — início"
 			translate="no"
 			data-brand-opening={autoplay && !reduced ? "playing-once" : "static"}
 		>
-			<span className="block h-10 w-33">
+			<span className="block h-10 w-30 sm:w-33">
 				<LogoAnimation variant="intro" progress={progress} />
 			</span>
 		</a>

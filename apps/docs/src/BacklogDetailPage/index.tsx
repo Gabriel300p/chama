@@ -3,6 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { BacklogContainer } from "../BacklogPage/BacklogContainer";
 import { BacklogDetails } from "../BacklogPage/BacklogDetails";
 import { BacklogGroups } from "../content/backlog";
+import { BacklogDetailAnchors } from "../content/backlog-detail-fields";
 import { BacklogHighlights } from "../content/backlog-highlights";
 import { BACKLOG_PATH, backlogRouteAt } from "../content/backlog-routes";
 import { NotFound } from "../NotFound";
@@ -58,6 +59,7 @@ const Captions = {
 };
 export function BacklogDetailPage() {
 	const path = useLocation({ select: (location) => location.pathname });
+	const hash = useLocation({ select: (location) => location.hash });
 	const route = backlogRouteAt(path);
 	const item = BacklogGroups.flatMap((group) => group.items).find(
 		(item) => item.id === route?.id,
@@ -106,6 +108,7 @@ export function BacklogDetailPage() {
 				</figcaption>
 			</figure>
 			<section
+				id="direcao"
 				aria-label="Direção da evolução"
 				className="my-10 grid gap-8 border-y border-border py-8 md:grid-cols-2 sm:my-12"
 			>
@@ -132,7 +135,10 @@ export function BacklogDetailPage() {
 					</p>
 				</div>
 			</section>
-			<details className="group rounded-2xl border border-border px-5 sm:px-7">
+			<details
+				open={BacklogDetailAnchors.has(hash)}
+				className="group rounded-2xl border border-border px-5 sm:px-7"
+			>
 				<summary className="flex min-h-20 cursor-pointer items-center justify-between gap-4 py-5 font-display text-lg font-medium">
 					<span>Ficha e pontos em aberto</span>
 					<span

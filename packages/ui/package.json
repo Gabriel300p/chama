@@ -36,7 +36,9 @@
     "./data-table": "./src/composites/DataTable/index.tsx",
     "./toast-types": "./src/composites/Toast/types.ts",
     "./toast": "./src/composites/Toast/ToastProvider.tsx",
-    "./csv": "./src/composites/ExportCsv/csv.ts"
+    "./csv": "./src/composites/ExportCsv/csv.ts",
+    "./command": "./src/primitives/ported/command.tsx",
+    "./dialog": "./src/primitives/ported/dialog.tsx"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

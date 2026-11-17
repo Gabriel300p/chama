@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { BacklogDetailFields } from "../content/backlog-detail-fields";
 import type { BacklogItem } from "../content/backlog-types";
 
 export function BacklogDetails({ item }: { item: BacklogItem }) {
@@ -8,20 +9,13 @@ export function BacklogDetails({ item }: { item: BacklogItem }) {
 				{item.id} · {item.status}
 			</p>
 			<dl className="grid gap-5">
-				{[
-					["Problema", item.problem],
-					["Públicos envolvidos", item.audience],
-					["Benefício esperado", item.benefit],
-					["Comportamento pretendido", item.behavior],
-					["Situação atual", item.current],
-					["Dependências", item.dependencies],
-				].map(([label, value]) => (
-					<div key={label}>
+				{BacklogDetailFields.map(({ id, label, key }) => (
+					<div key={id} id={id} data-search-section className="scroll-mt-28">
 						<dt className="font-semibold text-foreground">{label}</dt>
-						<dd className="mt-1 text-muted-foreground">{value}</dd>
+						<dd className="mt-1 text-muted-foreground">{item[key]}</dd>
 					</div>
 				))}
-				<div>
+				<div id="perguntas" data-search-section className="scroll-mt-28">
 					<dt className="font-semibold text-foreground">
 						Perguntas para o detalhamento
 					</dt>

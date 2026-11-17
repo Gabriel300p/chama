@@ -39,7 +39,11 @@ function DocPage({
 					</details>
 				</header>
 				{sections.map((section) => (
-					<section className="docs-section" id={section.id} key={section.id}>
+					<section
+						className="docs-section scroll-mt-28"
+						id={section.id}
+						key={section.id}
+					>
 						<h2>{section.title}</h2>
 						{section.content}
 					</section>

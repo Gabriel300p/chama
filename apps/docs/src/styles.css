@@ -9,26 +9,6 @@
 .docs-shell {
 	min-height: 100dvh;
 }
-.docs-topbar {
-	min-height: 80px;
-	padding: 16px 32px;
-	display: flex;
-	align-items: center;
-	gap: 32px;
-	border-bottom: 1px solid var(--border);
-	background: var(--card);
-}
-.docs-topbar > span {
-	font-size: 14px;
-}
-.docs-topbar .docs-version {
-	margin-left: auto;
-	font-size: 12px;
-	color: var(--muted-foreground);
-}
-.docs-topbar .docs-menu {
-	display: none;
-}
 .docs-layout {
 	display: grid;
 	grid-template-columns: 240px minmax(0, 1fr);
@@ -90,7 +70,6 @@
 .docs-section {
 	padding: 36px 0;
 	border-bottom: 1px solid var(--border);
-	scroll-margin-top: 24px;
 }
 .docs-section h2 {
 	font-size: 22px;
@@ -359,17 +338,6 @@
 	}
 }
 @media (max-width: 760px) {
-	.docs-topbar {
-		padding: 16px 20px;
-		gap: 16px;
-		flex-wrap: wrap;
-	}
-	.docs-topbar > span:not(.docs-version) {
-		display: none;
-	}
-	.docs-topbar .docs-menu {
-		display: inline-flex;
-	}
 	.docs-layout {
 		display: block;
 	}
@@ -409,19 +377,6 @@
 	}
 }
 
-@media (max-width: 760px) {
-	.docs-topbar {
-		gap: 8px;
-		padding-inline: 16px;
-	}
-	.docs-topbar .docs-version {
-		display: none;
-	}
-	.docs-topbar .docs-theme-toggle {
-		margin-left: auto;
-	}
-}
-
 :root[data-docs-theme="dark"] .docs-signature {
 	background: #fff;
 	padding: 16px;
@@ -446,11 +401,6 @@
 }
 
 /* Product central: Carbon-inspired tree, editorial hierarchy and contextual depth. */
-.docs-topbar {
-	position: sticky;
-	top: 0;
-	z-index: 40;
-}
 .docs-layout {
 	grid-template-columns: 256px minmax(0, 1fr);
 }
@@ -1007,16 +957,7 @@ tr[id^="E"] {
 .docs-nav {
 	background: var(--central-shell, var(--background));
 }
-.docs-topbar {
-	gap: 28px;
-}
-.docs-topbar .brand-approved {
-	margin-right: 8px;
-}
 
-.docs-topbar > .brand-approved {
-	min-height: 48px;
-}
 .brand-chapter-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1342,9 +1283,6 @@ tr[id^="E"] {
 	}
 	.brand-editorial-pair img {
 		height: 190px;
-	}
-	.docs-topbar {
-		gap: 16px;
 	}
 	.docs-sample-sidebar {
 		display: none;

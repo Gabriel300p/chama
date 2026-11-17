@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
-import { chromium, expect } from "playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { chromium, expect } from "playwright/test";
+
 const origin = process.env.CHAMA_CENTRAL_ORIGIN ?? "http://127.0.0.1:4689";
 const output =
 	process.env.CHAMA_QA_OUTPUT ?? "output/central-navigation/browser";
@@ -38,6 +39,13 @@ try {
 				if (
 					(await menu.isVisible()) &&
 					(await menu.getAttribute("aria-expanded")) === "false"
+				)
+					await menu.click();
+			}
+			async function closeMobile() {
+				if (
+					(await menu.isVisible()) &&
+					(await menu.getAttribute("aria-expanded")) === "true"
 				)
 					await menu.click();
 			}
@@ -94,6 +102,7 @@ try {
 			await nav
 				.getByRole("button", { name: "Componentes", exact: true })
 				.click();
+			await closeMobile();
 			await page.locator('main a[href="/engineering/loja"]').first().click();
 			await route("/engineering/loja");
 			await branch("/engineering/loja", ["nav-engineering"]);
@@ -120,12 +129,14 @@ try {
 			await nav
 				.getByRole("button", { name: "Componentes", exact: true })
 				.click();
+			await closeMobile();
 			await page.locator('main a[href="/foundations"]').first().click();
 			await route("/foundations");
 			await branch("/foundations", ["nav-design", "nav-section-foundations"]);
 			await audit("nested-section");
 			await nav.getByRole("button", { name: "Design", exact: true }).click();
 			await nav.getByRole("button", { name: "Produto", exact: true }).click();
+			await closeMobile();
 			const toc = page.locator(".docs-mobile-toc");
 			if (await toc.isVisible()) await toc.locator("summary").click();
 			const anchors = page.locator('main a[href="#adotar"]');
@@ -134,6 +145,7 @@ try {
 					await a.click();
 					break;
 				}
+			await reveal();
 			await expect(
 				nav.getByRole("button", { name: "Produto", exact: true }),
 			).toHaveAttribute("aria-expanded", "true");
@@ -160,6 +172,7 @@ try {
 			await page.locator('main a[href="/product/backlog"]').first().click();
 			await page.waitForURL((u) => u.pathname === "/product/backlog");
 			await branch("/product/backlog", ["nav-product"]);
+			await closeMobile();
 			await page
 				.locator('.docs-pagination a[href="/patterns/contact-request"]')
 				.click();
