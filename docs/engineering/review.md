@@ -51,4 +51,8 @@ O fluxo publicado Loja → API → SSE → Entregador/Admin → confirmação pa
 
 ### Estado atual após a atualização da base
 
-A API atualmente executa a revisão 3cd4283871501d60cec663f5cc582a872fdc7989, descendente direta da release isolada. Outra tarefa removeu as duas lojas adicionais por pedido do responsável, mantendo três lojas e seis exemplos ao restaurar a base. O runtime, seu hash e as restrições foram novamente conferidos após esse reinício. Os quatro módulos de backend passaram 52 testes, tipos e lint na fonte reconciliada. Essa atualização não foi um reset da tarefa de isolamento e não desfaz a preservação comprovada na troca inicial.
+Antes da preparação sem pendências, a API executava a revisão 3cd4283871501d60cec663f5cc582a872fdc7989, descendente direta da release isolada. Outra tarefa removeu as duas lojas adicionais por pedido do responsável, mantendo três lojas e seis exemplos ao restaurar a base. O runtime, seu hash e as restrições foram novamente conferidos após esse reinício. Os quatro módulos de backend passaram 52 testes, tipos e lint na fonte reconciliada. Essa atualização não foi um reset da tarefa de isolamento e não desfaz a preservação comprovada na troca inicial.
+
+## Preparação para apresentação
+
+A base padrão passa a conter 60 atendimentos concluídos, 20 por loja nos últimos 14 dias. Inicialização, cenário local normal e restauração usam a mesma fixture. A operação continua compartilhada e só é restaurada sob comando. Pedidos criados ao testar ficam pendentes até confirmação explícita; o histórico inicial não gera solicitações, push ou lembretes novos. Após a validação pública, os exemplos são restaurados novamente para retirar os registros de QA.
