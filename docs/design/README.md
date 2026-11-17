@@ -1,5 +1,9 @@
 # Chama · direção aprovada para a revisão
 
+## Admin · teal · 17/11/2026
+
+Gabriel solicitou substituir os verdes do Admin por teal. Indicadores de atendimento, gráficos, ícones e detalhes de apoio usam `#2DD4BF`, com o teal da marca `#134E4A` nos fundos de apoio. A mudança fica restrita ao Admin; os estados continuam identificados por texto e ícone.
+
 ## Solicitante · revisão escura de 16/11/2026
 
 Direção solicitada por Gabriel e plano aprovado para atualizar o app atual da loja: top bar, formulário maior à esquerda, solicitações à direita e passo a passo da primeira versão quando não houver pendências. Interface sóbria, com cuidado de composição inspirado na Apple, laranja predominante, teal de apoio e glow localizado. Esta revisão substitui a direção clara somente em `apps/loja`; entregador e admin preservam a direção anterior descrita abaixo.

@@ -6,7 +6,7 @@ function RulesPage() {
 		<DocPage
 			category="Referências"
 			title="Regras e decisões"
-			description="Fonte canônica versionada com o produto. O conteúdo abaixo é importado diretamente de regras.md durante o build."
+			description="Hipóteses, escolhas e mudanças registradas durante a construção. O conteúdo é importado de regras.md durante o build."
 			sections={[
 				{
 					id: "leitura",
@@ -14,7 +14,7 @@ function RulesPage() {
 					content: (
 						<>
 							<p>
-								O documento apresenta as regras vigentes e identifica a próxima
+								O documento registra as decisões P01–P04 e identifica a próxima
 								fase B11 como especificada, ainda sem implementação nos apps. O
 								histórico preserva as decisões anteriores.
 							</p>
@@ -26,7 +26,7 @@ function RulesPage() {
 									Baixar regras.md
 								</a>{" "}
 								·{" "}
-								<a href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-retorno-briefing/regras.md">
+								<a href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/main/regras.md">
 									Abrir no repositório ↗
 								</a>
 							</p>
