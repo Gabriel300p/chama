@@ -1,0 +1,30 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "at": "2026-11-17T19:40:58.916Z",
+  "checks": [
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    }
+  ],
+  "audits": [
+    {
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": false
+}

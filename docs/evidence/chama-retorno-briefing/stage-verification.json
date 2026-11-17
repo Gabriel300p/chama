@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "deploymentId": "dpl_9KYGn8TWUqfxCVrzDR68mGwfnrFh",
+  "revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
+  "uploadedStaticFilesVerified": 777,
+  "stagedRouteMatchesValidatedHtml": true,
+  "stagedDownloadMatchesCanonicalMarkdown": true,
+  "previousPublicRevision": "9c3c2da59b9eed761dd9b3e8184fc21e0e1e6687"
+}

@@ -1,0 +1,37 @@
+{
+  "revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
+  "publishedBase": "9c3c2da59b9eed761dd9b3e8184fc21e0e1e6687",
+  "docsTypecheck": true,
+  "docsLint": true,
+  "docsTests": {
+    "files": 7,
+    "passed": 27
+  },
+  "boundaries": {
+    "passed": true,
+    "sourceFiles": 589
+  },
+  "docsBuild": {
+    "passed": true,
+    "seconds": 17.95,
+    "existingLargeChunkWarning": true
+  },
+  "canonicalBriefingSha256": "566ce12cdcf07b7a9ac51ff2ad9ff08f62f1460a848cee4b5fa38d58e6a8b562",
+  "changedFilesFromPublishedBase": [
+    "apps/docs/project.json",
+    "apps/docs/src/app/pages/BacklogDetailPage.tsx",
+    "apps/docs/src/app/pages/BacklogDetailPage/visuals/CorrectionScreen.tsx",
+    "apps/docs/src/app/pages/BacklogPage/BacklogPage.tsx",
+    "apps/docs/src/app/pages/BacklogPage/concepts/ConfirmationConcept.tsx",
+    "apps/docs/src/app/pages/RulesPage.tsx",
+    "apps/docs/src/shared/content/backlog-highlights.ts",
+    "apps/docs/src/shared/content/backlog-routes.ts",
+    "apps/docs/src/shared/content/backlog.ts",
+    "docs/README.md",
+    "docs/entrega-chama/backlog-produto.md",
+    "docs/product/README.md",
+    "docs/product/briefing-finalizacao-contato.md",
+    "docs/product/historico-decisoes.md",
+    "regras.md"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-17T19:41:26.464Z",
+  "revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
+  "domains": [
+    {
+      "origin": "https://chama-central.vercel.app",
+      "revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
+      "routes": 5,
+      "briefingMatchesRepo": true,
+      "publicAccess": true
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
+      "routes": 5,
+      "briefingMatchesRepo": true,
+      "publicAccess": true
+    }
+  ],
+  "files": [
+    {
+      "path": "/assets/index-DO_wZqw2.js",
+      "sha256": "141cd737ab94b0570bf8746e84256f86333284f0be75c72d45c4d8705ba4b00e"
+    },
+    {
+      "path": "/assets/jsx-runtime-D8nDyRPw.js",
+      "sha256": "355c659debab70f9dd3572669cc5533df3222430cba61b1a0db12f789619abd7"
+    },
+    {
+      "path": "/assets/useStore-540naKhG.js",
+      "sha256": "730684bd7dcd0a5f264f63c691aec774ff0e17c3914b8555838d5949983270ef"
+    },
+    {
+      "path": "/assets/index-CVFVfxa2.css",
+      "sha256": "6474bbadf73cc2a45ddb61b6f2e6bce094449ef2bae4dead955df2c3d16f17b7"
+    },
+    {
+      "path": "/assets/central-search-index-BvKVK30O.json",
+      "sha256": "60d4acd5006caf331b32aabed53d0c0ad7f36bb8dfa6903232300e6ad1196b25"
+    }
+  ],
+  "passed": true,
+  "search": {
+    "pages": 76,
+    "briefingIndexed": true
+  }
+}
