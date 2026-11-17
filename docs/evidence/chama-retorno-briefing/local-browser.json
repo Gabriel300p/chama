@@ -1,0 +1,81 @@
+{
+  "origin": "http://127.0.0.1:51925",
+  "at": "2026-11-17T19:38:14.743Z",
+  "checks": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "gallery, B11 content and download, return focus, historical B09, linked B05"
+    },
+    {
+      "scenario": "global search finds the canonical briefing and navigates to its anchor",
+      "indexedEntries": 10,
+      "indexPages": 76
+    },
+    {
+      "scenario": "legacy hashes B11, B09 and B05 resolve to their detail pages"
+    },
+    {
+      "scenario": "canonical rules retain current behavior and identify B11 as pending"
+    }
+  ],
+  "audits": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

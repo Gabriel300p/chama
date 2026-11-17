@@ -1,0 +1,36 @@
+{
+  "previousRelease": {
+    "component": "central",
+    "revision": "9c3c2da59b9eed761dd9b3e8184fc21e0e1e6687",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T19:26:43.110Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ],
+    "packageLockVersion": 3
+  },
+  "revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
+  "retainedApps": {
+    "loja": {
+      "files": 8,
+      "identical": true
+    },
+    "entregador": {
+      "files": 21,
+      "identical": true
+    },
+    "admin": {
+      "files": 14,
+      "identical": true
+    },
+    "marca": {
+      "files": 179,
+      "identical": true
+    }
+  },
+  "retainedKitFiles": 151
+}
