@@ -1,5 +1,9 @@
 # Chama · direção aprovada para a revisão
 
+## Loja · toast padrão, telefone e ação principal · 17/11/2026
+
+Gabriel pediu o mesmo formato de toast do Admin, substituindo a variante teal anterior. A confirmação usa o `ToastItem` padrão compartilhado. O telefone mantém máscara durante a edição, e o contêiner reserva espaço para o foco externo. O botão principal tem padding horizontal de 12px e texto/ícone creme #fef3c7 sobre laranja #b34309, com contraste 5,06:1; hover #ba4509, 4,78:1. Preservadas as superfícies e a composição atuais. [Escopo, referências e verificação](../evidence/loja-phone-toast/README.md). O pedido não representa aprovação estética do resultado implementado.
+
 ## Solicitante · revisão escura de 16/11/2026
 
 Direção solicitada por Gabriel e plano aprovado para atualizar o app atual da loja: top bar, formulário maior à esquerda, solicitações à direita e passo a passo da primeira versão quando não houver pendências. Interface sóbria, com cuidado de composição inspirado na Apple, laranja predominante, teal de apoio e glow localizado. Esta revisão substitui a direção clara somente em `apps/loja`; entregador e admin preservam a direção anterior descrita abaixo.

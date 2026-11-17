@@ -32,7 +32,7 @@ function RequestAction({
 			{...props}
 			disabled={disabled || state === "sending" || state === "sent"}
 			aria-busy={state === "sending"}
-			className="group relative flex min-h-14 w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-primary px-4 py-4 text-sm font-bold text-primary-foreground shadow-[0_4px_0_var(--primary-pressed),0_10px_24px_-14px_var(--primary)] transition-[transform,box-shadow,background-color] duration-150 hover:bg-primary-hover motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-80 motion-reduce:transition-none sm:text-base"
+			className="group relative flex min-h-14 w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-(--request-action) px-3 py-4 text-sm font-bold text-(--request-action-foreground) shadow-[0_4px_0_var(--request-action-pressed),0_10px_24px_-14px_var(--request-action)] transition-[transform,box-shadow,background-color] duration-150 hover:bg-(--request-action-hover) motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-80 motion-reduce:transition-none sm:text-base"
 		>
 			<AnimatePresence mode="wait" initial={false}>
 				<motion.span

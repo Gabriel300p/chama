@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "focus": {
+        "visible": true,
+        "extent": 5,
+        "clipped": []
+      },
+      "contrast": {
+        "color": "rgb(254, 243, 199)",
+        "background": "rgb(179, 67, 9)",
+        "padding": "12px",
+        "ratio": 5.064822230156891,
+        "icon": "rgb(254, 243, 199)"
+      },
+      "toast": {
+        "background": "rgb(23, 25, 27)",
+        "radius": "12px 12px 12px 4px",
+        "font": "\"Manrope Variable\", Manrope, system-ui, sans-serif"
+      },
+      "passed": true
+    },
+    {
+      "width": 390,
+      "focus": {
+        "visible": true,
+        "extent": 5,
+        "clipped": []
+      },
+      "contrast": {
+        "color": "rgb(254, 243, 199)",
+        "background": "rgb(179, 67, 9)",
+        "padding": "12px",
+        "ratio": 5.064822230156891,
+        "icon": "rgb(254, 243, 199)"
+      },
+      "toast": {
+        "background": "rgb(23, 25, 27)",
+        "radius": "12px 12px 12px 4px",
+        "font": "\"Manrope Variable\", Manrope, system-ui, sans-serif"
+      },
+      "passed": true
+    },
+    {
+      "width": 320,
+      "focus": {
+        "visible": true,
+        "extent": 5,
+        "clipped": []
+      },
+      "contrast": {
+        "color": "rgb(254, 243, 199)",
+        "background": "rgb(179, 67, 9)",
+        "padding": "12px",
+        "ratio": 5.064822230156891,
+        "icon": "rgb(254, 243, 199)"
+      },
+      "toast": {
+        "background": "rgb(23, 25, 27)",
+        "radius": "12px 12px 12px 4px",
+        "font": "\"Manrope Variable\", Manrope, system-ui, sans-serif"
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

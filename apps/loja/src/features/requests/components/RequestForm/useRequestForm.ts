@@ -70,7 +70,6 @@ function useRequestForm(
 			form.reset(next);
 			showToast({
 				type: "success",
-				variant: "brand",
 				title: "Chama enviado!",
 				message: `${contact.courier} recebeu o pedido ${contact.reference}. Agora é aguardar o retorno.`,
 			});

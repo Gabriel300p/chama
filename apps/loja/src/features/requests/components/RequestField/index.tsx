@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import { useId } from "react";
 import { Controller } from "react-hook-form";
+import { PhoneInput } from "./PhoneInput";
 import type { RequestFieldProps } from "./types";
 
 const icons = {
@@ -29,6 +30,7 @@ function RequestField({
 	const id = useId();
 	const required = name !== "contactName";
 	const Icon = icons[name];
+	const FieldInput = name === "phone" ? PhoneInput : Input;
 	return (
 		<Controller
 			control={control}
@@ -94,7 +96,7 @@ function RequestField({
 								className="min-h-32 bg-field leading-relaxed hover:bg-secondary focus:bg-secondary"
 							/>
 						) : (
-							<Input
+							<FieldInput
 								{...props}
 								variant="request"
 								className="bg-field hover:bg-secondary focus:bg-secondary"
@@ -108,7 +110,7 @@ function RequestField({
 								inputMode={name === "phone" ? "tel" : undefined}
 								spellCheck={name === "reference" ? false : undefined}
 								maxLength={
-									name === "reference" ? 40 : name === "phone" ? 20 : 60
+									name === "reference" ? 40 : name === "phone" ? 15 : 60
 								}
 								autoComplete={
 									name === "phone"

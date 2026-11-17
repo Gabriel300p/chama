@@ -114,7 +114,7 @@ function ReturnDetails({ form, onEdit, courier }: ReturnDetailsProps) {
 							},
 							opacity: { duration: reduced ? 0 : 0.18 },
 						}}
-						className="overflow-hidden"
+						className="-mx-1.5 overflow-hidden px-1.5"
 					>
 						<div className="grid items-start gap-4 pt-5 sm:grid-cols-2">
 							<RequestField

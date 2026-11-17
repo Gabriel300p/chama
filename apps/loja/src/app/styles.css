@@ -7,10 +7,10 @@
 	--card: #17191b;
 	--field: #252729;
 	--store-shell: #141617;
-	--toast-brand-background: #0e2927;
-	--toast-brand-foreground: #fef3c7;
-	--toast-brand-muted: #c0d3cc;
-	--toast-brand-accent: #a7c4b5;
+	--request-action: #b34309;
+	--request-action-foreground: #fef3c7;
+	--request-action-hover: #ba4509;
+	--request-action-pressed: #923607;
 	--primary: #ea580c;
 	--primary-foreground: #121212;
 	--primary-hover: #f07630;
