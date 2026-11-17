@@ -1,0 +1,18 @@
+[
+  {
+    "source": "https://www.radix-ui.com/colors",
+    "capture": "docs/evidence/chama-foundation-plates/revision-2/radix-colors.png",
+    "sha256": "16693c31f8c741ebe8848b75f9eb6160c7399848aad9cff28f3380db87536ae8",
+    "contribution": "Amostras de cor agrupadas por função; nomes e valores acompanham a visualização.",
+    "preference": "unassessed",
+    "inspected": true
+  },
+  {
+    "source": "https://www.radix-ui.com/themes/docs/theme/typography",
+    "capture": "docs/evidence/chama-foundation-plates/revision-2/radix-typography.png",
+    "sha256": "3eedc91764f8b948061dbf75fcb591a3641ff25570a55bf35f0484e1c25f2f49",
+    "contribution": "Tipografia apresentada como sistema de tamanho, peso e ritmo, sem telas de produto.",
+    "preference": "unassessed",
+    "inspected": true
+  }
+]

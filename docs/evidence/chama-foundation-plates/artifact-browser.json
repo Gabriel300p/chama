@@ -1,0 +1,96 @@
+{
+  "origin": "http://127.0.0.1:51956",
+  "audits": [
+    {
+      "route": "/foundations",
+      "theme": "light",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "light",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "light",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "light",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "light",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "light",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "theme": "light",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 3,
+      "brokenImages": 0,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "native": {
+    "typecheck": true,
+    "lint": true,
+    "tests": 27,
+    "build": true,
+    "boundaries": true
+  },
+  "smallViewport": {
+    "width": 320,
+    "pages": 7,
+    "overflow": false,
+    "clippedParagraphs": false
+  }
+}

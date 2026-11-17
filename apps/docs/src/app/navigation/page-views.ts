@@ -76,7 +76,7 @@ export const PageViews = {
 		"ComponentCatalog",
 	),
 	FoundationPage: lazyRouteComponent(
-		() => import("../pages/FoundationPage"),
+		() => import("../pages/FoundationPage/FoundationPage"),
 		"FoundationPage",
 	),
 	ProductPage: lazyRouteComponent(

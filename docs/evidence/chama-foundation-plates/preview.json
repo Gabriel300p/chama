@@ -1,0 +1,159 @@
+{
+  "sourceRevision": "619c19e61bbbdf8687b17d8fce1a5a1bcb720c7e",
+  "baseRevision": "492ba4074274a129c12e90f578f68ca5bcd104da",
+  "branch": "feat/chama-foundation-plates",
+  "deployment": {
+    "id": "dpl_Hm3vPAYw8yaP7P1kKPhqWXuHFq21",
+    "url": "https://chama-portfolio-zpxyygmk4-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/Hm3vPAYw8yaP7P1kKPhqWXuHFq21",
+    "readyState": "READY",
+    "target": null,
+    "environment": "preview",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_Hm3vPAYw8yaP7P1kKPhqWXuHFq21",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "reviewUrl": "https://chama-portfolio-zpxyygmk4-gabriel300ps-projects.vercel.app/foundations",
+  "providerReadback": {
+    "origin": "https://chama-portfolio-zpxyygmk4-gabriel300ps-projects.vercel.app",
+    "deploymentId": "dpl_Hm3vPAYw8yaP7P1kKPhqWXuHFq21",
+    "environment": "preview",
+    "authentication": "existing Vercel CLI authentication; production protection preserved",
+    "results": [
+      {
+        "path": "/foundations",
+        "passed": true,
+        "bytes": 1132,
+        "sha256": "ee518d26d13efdc29cf5c7e15dd06f702c8ff3f3767d85bdf182443336268bba"
+      },
+      {
+        "path": "/foundations/colors",
+        "passed": true,
+        "bytes": 1132,
+        "sha256": "ee518d26d13efdc29cf5c7e15dd06f702c8ff3f3767d85bdf182443336268bba"
+      },
+      {
+        "path": "/foundations/typography",
+        "passed": true,
+        "bytes": 1132,
+        "sha256": "ee518d26d13efdc29cf5c7e15dd06f702c8ff3f3767d85bdf182443336268bba"
+      },
+      {
+        "path": "/foundations/layout",
+        "passed": true,
+        "bytes": 1132,
+        "sha256": "ee518d26d13efdc29cf5c7e15dd06f702c8ff3f3767d85bdf182443336268bba"
+      },
+      {
+        "path": "/foundations/iconography",
+        "passed": true,
+        "bytes": 1132,
+        "sha256": "ee518d26d13efdc29cf5c7e15dd06f702c8ff3f3767d85bdf182443336268bba"
+      },
+      {
+        "path": "/foundations/interaction",
+        "passed": true,
+        "bytes": 1132,
+        "sha256": "ee518d26d13efdc29cf5c7e15dd06f702c8ff3f3767d85bdf182443336268bba"
+      },
+      {
+        "path": "/components",
+        "passed": true,
+        "bytes": 1132,
+        "sha256": "ee518d26d13efdc29cf5c7e15dd06f702c8ff3f3767d85bdf182443336268bba"
+      },
+      {
+        "path": "/release.json",
+        "passed": true,
+        "bytes": 994,
+        "sha256": "52da54a5fc7856bf269e2689395982e6f07dad88bfaa4fe15d75651f0148abff"
+      },
+      {
+        "path": "/assets/LibraryPage-B4_q1ddO.js",
+        "passed": true,
+        "bytes": 583,
+        "sha256": "64f89fe8e139348a9d35282723830eba9759f4013a2208d3fd04b81e6543ec73"
+      },
+      {
+        "path": "/assets/FoundationPage-C5opQGRt.js",
+        "passed": true,
+        "bytes": 47795,
+        "sha256": "f33cab23a601791d2cd93a8bb09e64c27785f8379e68dd50b73e79c0758d4d26"
+      },
+      {
+        "path": "/assets/FoundationLayout-BfrhezbG.js",
+        "passed": true,
+        "bytes": 8880,
+        "sha256": "d668703272d48a6af211eef0eb0bea59c22829589968f3e190a39d6ac0894293"
+      },
+      {
+        "path": "/assets/central-search-index-BXL2OyhO.json",
+        "passed": true,
+        "bytes": 236939,
+        "sha256": "69a8252c8ab2f8722e18b5d1a0a6a7281d690383d9f781d66dd516a7f06b785d"
+      },
+      {
+        "path": "/assets/index-CCkB907U.js",
+        "passed": true,
+        "bytes": 527900,
+        "sha256": "5b7d34bf21d336060f93c3e346b380549ac37a422b30e80ede94c2c0a21ad4cd"
+      },
+      {
+        "path": "/assets/jsx-runtime-D8nDyRPw.js",
+        "passed": true,
+        "bytes": 8720,
+        "sha256": "355c659debab70f9dd3572669cc5533df3222430cba61b1a0db12f789619abd7"
+      },
+      {
+        "path": "/assets/useStore-540naKhG.js",
+        "passed": true,
+        "bytes": 5310,
+        "sha256": "730684bd7dcd0a5f264f63c691aec774ff0e17c3914b8555838d5949983270ef"
+      },
+      {
+        "path": "/assets/IconBase.es-BZuQdLis.js",
+        "passed": true,
+        "bytes": 605,
+        "sha256": "f9033ae7762632639d325a60d770501bd4933700fe83ab89135e4481f8218324"
+      },
+      {
+        "path": "/assets/index-CdvMRini.css",
+        "passed": true,
+        "bytes": 138489,
+        "sha256": "d2bf83fa51a10025479c43ebdd441e99e00a1e4588f595bc44c4bc14cf9b91b0"
+      }
+    ],
+    "productionRevision": "492ba4074274a129c12e90f578f68ca5bcd104da",
+    "productionUnchanged": true,
+    "passed": true
+  },
+  "validation": {
+    "nativeTests": 27,
+    "axeAudits": 28,
+    "pages": 7,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "legacyRedirects": 24
+  },
+  "productionPromoted": false,
+  "newDependencies": 0,
+  "newPermanentServices": 0,
+  "extraPaidAnalysis": false,
+  "supersededPreview": "dpl_GVzHxXjsCdcjVKgVkgD88uiFofCc"
+}
