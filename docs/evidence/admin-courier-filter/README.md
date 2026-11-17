@@ -16,3 +16,8 @@ recuperação de atualizações. O preview local comum recebeu 403 no handshake,
 pois sua origem não está autorizada na API pública; foi usado o cenário local
 já suportado, sem alterar essa proteção. A conferência final ocorre no endereço
 público com sua API normal.
+
+Publicado em https://chama-admin.vercel.app/contatos, READY/produção, fonte limpa
+6ab2e7e. Release, HTML e chunk de Contatos conferem por SHA-256. No endereço
+público, 1440 e 390 px passaram: uma opção Gabriel, seleção, limpeza e as três
+lojas preservadas; nenhum erro de página. Sem escritas ou reinício da API.
