@@ -6,6 +6,7 @@ import {
 	BacklogRoutes,
 	backlogHref,
 } from "./content/backlog-routes";
+import { LibraryEntries } from "./LibraryPage/catalog";
 import {
 	MenuGroups,
 	Navigation,
@@ -45,6 +46,11 @@ it("every page belongs to declared groups and sections; the tree covers all menu
 	expect(new Set(leaves.map((page) => page.path)).size).toBe(leaves.length);
 	expect(leaves.length).toBe(Navigation.length - 1);
 	expect(ComponentEntries.length).toBe(24);
+	const library = ComponentEntries.filter(
+		(entry) => entry.view === "LibraryPage",
+	);
+	expect(Object.keys(LibraryEntries).length).toBe(library.length);
+	for (const entry of library) expect(LibraryEntries[entry.path]).toBeDefined();
 });
 it("resolves sequential reading, all 15 backlog neighbors and unknown URLs", () => {
 	for (const [index, page] of ReadingOrder.entries()) {
