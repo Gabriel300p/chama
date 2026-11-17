@@ -1,5 +1,5 @@
+import { Button } from "@chama/ui/button";
 import { cn } from "@chama/ui/utils";
-import { Button } from "./button";
 import { SolarSwitch } from "./SolarSwitch";
 
 interface AnimatedThemeToggleProps {

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { AnimatedThemeToggle } from "../../shared/components/components/ui/animated-theme-toggle";
+import { AnimatedThemeToggle } from "../../shared/components/ThemeToggle/AnimatedThemeToggle";
 import {
 	getTheme,
 	setTheme,
