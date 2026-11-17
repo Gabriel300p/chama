@@ -31,5 +31,12 @@
     "repository": "passed",
     "build": "passed",
     "flowScenarios": 9
+  },
+  "finalIntegration": {
+    "source": "f00a68328d7bef9c0fda3f4b68f9fd510e8aa16e",
+    "checks": "typecheck, test, lint, boundaries, build passed",
+    "notificationAndEditorialBrowserChecks": 43,
+    "generalBrowserScenarios": 10,
+    "publication": "verified HTTP and browser"
   }
 }

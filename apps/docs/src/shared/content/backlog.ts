@@ -70,7 +70,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B11",
 				title: "Retorno e decisão da Loja",
-				status: "Revisão em validação · 17/11/2026",
+				status: "Publicado · revisão de 17/11/2026",
 				problem:
 					"A declaração do entregador precisa ser simples, enquanto a Loja decide se ainda necessita de retorno. O Admin precisa distinguir decisão da Loja, encerramento automático e legado.",
 				audience: "Entregador, Loja e Admin.",
@@ -79,7 +79,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"O entregador desliza e avança. A solicitação aguarda a Loja, que finaliza com descrição opcional ou reabre com descrição obrigatória. Sem decisão em 24 horas, encerra automaticamente como Loja não confirmou. Antes do retorno, a Loja pode dispensar com descrição.",
 				current:
-					"Gabriel rejeitou a primeira experiência com sete resultados. A revisão aprovada está implementada e em validação; o briefing e o diagrama abaixo representam a nova regra. A primeira versão permanece no histórico.",
+					"Gabriel rejeitou a primeira experiência com sete resultados. A revisão está publicada na API, no Entregador, na Loja e no Admin; o briefing e o diagrama abaixo representam a regra vigente. A primeira versão permanece no histórico.",
 				dependencies:
 					"Documentação P; implementação G. API e três apps usam protocolo 3 e publicação coordenada. A compreensão da decisão da Loja e dos prazos com os três perfis continua em V01.",
 				questions: [
@@ -211,7 +211,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B05",
 				title: "Reabrir ou corrigir um atendimento",
-				status: "Integrado à revisão de B11",
+				status: "Publicado em B11 revisado",
 				problem:
 					"Um encerramento equivocado precisava de correção sem apagar o histórico. A reabertura pela Loja foi entregue em B11.",
 				audience: "Loja na correção; Entregador e Admin no acompanhamento.",
