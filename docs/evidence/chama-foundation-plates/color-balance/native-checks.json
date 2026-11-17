@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "6743d307d0c0067b00f49b7727061593f86489ff",
+  "typecheck": "passed",
+  "lint": "passed",
+  "testFiles": 7,
+  "tests": 27,
+  "boundaries": "passed",
+  "boundarySourceFiles": 607,
+  "build": "passed",
+  "sourceDirtyAtBuild": false,
+  "reactReview": "Existing pure components; no hooks, effects, dependencies or public interfaces added. Native links, stable keys, focus and reduced-motion classes preserved."
+}

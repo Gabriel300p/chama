@@ -1,0 +1,121 @@
+{
+  "origin": "https://chama-portfolio-h9lhgr2eo-gabriel300ps-projects.vercel.app",
+  "sourceRevision": "6743d307d0c0067b00f49b7727061593f86489ff",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/foundations",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/foundations/colors",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/foundations/typography",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/engineering/central",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/product/overview",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/product/backlog/registro-retorno-contestacao",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/brand/identidade",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "311aad54142df300423784323c6b6db9d65448e53edea20215462f6b3b466d86"
+    },
+    {
+      "path": "/release.json",
+      "passed": true,
+      "bytes": 262,
+      "sha256": "78bb4f966a613f1728e54d6b16139a98d4051d52618fc4e95fa5bd771e952ce7"
+    },
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "passed": true,
+      "bytes": 1129,
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/assets/index-D0G9N8qT.js",
+      "passed": true,
+      "bytes": 534053,
+      "sha256": "042678e663dbc0763c6afe944b67d2120fd42399a49ab797e610985e1748f866"
+    },
+    {
+      "path": "/assets/jsx-runtime-D8nDyRPw.js",
+      "passed": true,
+      "bytes": 8720,
+      "sha256": "355c659debab70f9dd3572669cc5533df3222430cba61b1a0db12f789619abd7"
+    },
+    {
+      "path": "/assets/useStore-540naKhG.js",
+      "passed": true,
+      "bytes": 5310,
+      "sha256": "730684bd7dcd0a5f264f63c691aec774ff0e17c3914b8555838d5949983270ef"
+    },
+    {
+      "path": "/assets/IconBase.es-BZuQdLis.js",
+      "passed": true,
+      "bytes": 605,
+      "sha256": "f9033ae7762632639d325a60d770501bd4933700fe83ab89135e4481f8218324"
+    },
+    {
+      "path": "/assets/index-BMESFIGP.css",
+      "passed": true,
+      "bytes": 187696,
+      "sha256": "9c3cdc49dfebb246e5c9ca2ef84d03a7c23239cab521a585e94313274cd533f1"
+    },
+    {
+      "path": "/assets/FoundationPage-5rHcw6Rc.js",
+      "passed": true,
+      "bytes": 63069,
+      "sha256": "3fdafa3d1316ddff548159bfd3d7b443cc746a77bd89fff291ed787a190c66cf"
+    },
+    {
+      "path": "/assets/central-search-index-Dp5SAYfi.json",
+      "passed": true,
+      "bytes": 260788,
+      "sha256": "2ddd3cdf07deceb135e641aa5d45218097a8d673452034a54d581f79a4c615d3"
+    },
+    {
+      "path": "/assets/index-BrrxyN2w.js",
+      "passed": true,
+      "bytes": 534063,
+      "sha256": "0348350d39b4c66049d96a8019f3c0c34a155c8cc00aa3da3e5fbc3e6f6082ec"
+    },
+    {
+      "path": "/assets/index-CmyZpfjl.css",
+      "passed": true,
+      "bytes": 188146,
+      "sha256": "5c2d36511ef8ebe0bf34dff43aa8394acbcd9c70c4bb05b0c8bf96d3b78f2e4a"
+    }
+  ]
+}
