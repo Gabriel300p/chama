@@ -1,0 +1,23 @@
+# Equilíbrio cromático da Central · 17/11/2026
+
+Gabriel preservou a direção: “Eu gosto como está, mas precisamos equilibrar mais”. Escolheu suavizar também a abertura do design system e aplicar o ajuste em toda a Central. O plano aprovado mantém composição, tipografia e conteúdo, reduz grandes fundos verdes e conserva pequenos acentos, marca, ilustrações e demonstrações. A avaliação anterior permanece em `../home/green-evaluation.md`; a preferência vale para esta Central, sem rejeição global ao verde.
+
+Base da main remota conferida: `f42345b0f9dfc9032da89702a768e622b3bcd5c0`. Produção inicial: `c81c808c6ec25172e359bf44cc06e024ce8cb048`. A revisão paralela de README/regras está preservada. Implementação isolada em `feat/chama-color-balance`, checkout `chama-color-balance`.
+
+As capturas anteriores da própria Central foram recuperadas e inspecionadas: `before-system-light.png` orienta a preservação da composição com redução da área verde; `before-engineering-dark.png` mostra o resumo compartilhado cujo fundo se repete entre capítulos. A referência é o visual atual que Gabriel deseja preservar. Não foi escolhida outra linguagem visual.
+
+Abertura: superfície neutra com borda, título verde e ação laranja existente. Miniaturas: Cores/Composição/Interação neutras, Tipografia creme, Iconografia verde suave. Os resumos `ChapterLead` passam a usar superfície, texto e descrições neutros em todos os consumidores; links continuam laranja. Os cards de escolhas da home usam fundo neutro e mantêm numeração/detalhes verdes. Tokens globais, assinaturas, imagens, rotas, comportamento e exemplos de cores permanecem na base atual.
+
+## Publicação e validação
+
+Publicado em https://chama-central.vercel.app/foundations, deployment `dpl_2oNrsMzw4AsW7x1RdAbtjZPrXcve`, READY, production. A fonte do artefato é `6743d307d0c0067b00f49b7727061593f86489ff`, limpa no build e confirmada na main remota. O deployment foi preparado sem trocar o domínio, conferido e só então promovido. Dezenove respostas/assets coincidem com o artefato testado, incluindo arquivos anteriores retidos. Na primeira leitura pública, dois HTMLs ainda vinham da versão anterior; a revisão e o alias já apontavam ao destino novo, e a conferência posterior desses dois caminhos confirmou a propagação. O relatório final preserva quais caminhos foram repetidos.
+
+Typecheck, lint, 27 testes em sete arquivos, limites arquiteturais (607 fontes) e build passaram. Não foram adicionados testes que apenas reproduzem classes de estilo. A revisão React confirmou componentes puros, chaves estáveis, links nativos e preservação de foco/movimento reduzido, sem novas dependências ou interfaces públicas.
+
+O navegador local examinou home do sistema, home principal, Engenharia da Central e Visão do produto em 1440/768/390 px, nos dois temas: 24 cenários sem erros de página, overflow ou descompasso de tema. Abertura e resumos usam as superfícies neutras efetivas. As capturas de desktop claro, celular escuro, resumo de Engenharia e cards de escolhas foram inspecionadas e comparadas à direção anterior. Os cinco links dos fundamentos foram acionados por teclado; a ação principal manteve foco visível e abriu a âncora correta.
+
+O Axe do conteúdo principal encontrou dois tipos de apontamento fora das áreas alteradas: `label-content-name-mismatch` nos três acessos aos apps da home e `landmark-unique` no exemplo de código de Engenharia. Ambos foram reproduzidos na produção anterior. Os resumos e cards alterados não retornaram violações no recorte próprio, e as páginas de sistema/produto não retornaram achados no conteúdo principal. Não se afirma acessibilidade integral da Central. Relatórios completos em `local-browser.json` e `regression.json`.
+
+No endereço real foram conferidas as três páginas representativas nos dois temas e a home do sistema em celular, sem erro JavaScript ou overflow. `public-browser.json` registra a revisão efetiva e as cores computadas; `production-mobile.png` registra a abertura publicada. Quinze verificações das entradas e recursos principais de Loja, Entregador, Admin e Marca permaneceram idênticas à produção. Foram retidos 643 assets anteriores para páginas abertas.
+
+A intervenção modifica quatro componentes de apresentação da Central; não altera tokens globais, exemplos de marca, assets canônicos, apps, API, rotas ou dependências. A redução das superfícies verdes é observável; não foi medido benefício de experiência com usuários nem atribuída nova aprovação estética. Não foi contratado serviço permanente. A publicação canônica de referências mantém a pendência anterior da tarefa, sem criar fila ou iniciar análise paga.

@@ -1,0 +1,449 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "expectedTheme": "light",
+      "id": "system",
+      "path": "/foundations",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Uma linguagem.Muitas possibilidades.",
+      "violations": [],
+      "summaryBackground": null,
+      "heroBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "light",
+      "id": "home",
+      "path": "/",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Precisou? Chama.",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[data-app=\"loja\"]"
+            ],
+            [
+              "a[data-app=\"entregador\"]"
+            ],
+            [
+              "a[data-app=\"admin\"]"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": null,
+      "heroBackground": null
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "light",
+      "id": "engineering",
+      "path": "/engineering/central",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Clareza para continuar evoluindo.",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#navegacao-previsivel > .document-content.\\[\\&_h3\\]\\:text-size-xl.\\[\\&_h3\\]\\:font-semibold > .document-code.\\[\\&_pre\\]\\:\\[font\\:13px\\/1\\.7_ui-monospace\\,SFMono-Regular\\,Menlo\\,monospace\\].\\[\\&_code\\]\\:\\[font\\:inherit\\]:nth-child(2)"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": "rgb(239, 239, 239)",
+      "heroBackground": null
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "light",
+      "id": "product",
+      "path": "/product/overview",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Contexto para quem precisa responder",
+      "violations": [],
+      "summaryBackground": "rgb(239, 239, 239)",
+      "heroBackground": null
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "dark",
+      "id": "system",
+      "path": "/foundations",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Uma linguagem.Muitas possibilidades.",
+      "violations": [],
+      "summaryBackground": null,
+      "heroBackground": "rgb(23, 25, 27)"
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "dark",
+      "id": "home",
+      "path": "/",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Precisou? Chama.",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[data-app=\"loja\"]"
+            ],
+            [
+              "a[data-app=\"entregador\"]"
+            ],
+            [
+              "a[data-app=\"admin\"]"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": null,
+      "heroBackground": null
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "dark",
+      "id": "engineering",
+      "path": "/engineering/central",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Clareza para continuar evoluindo.",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#navegacao-previsivel > .document-content.\\[\\&_h3\\]\\:text-size-xl.\\[\\&_h3\\]\\:font-semibold > .document-code.\\[\\&_pre\\]\\:\\[font\\:13px\\/1\\.7_ui-monospace\\,SFMono-Regular\\,Menlo\\,monospace\\].\\[\\&_code\\]\\:\\[font\\:inherit\\]:nth-child(2)"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": "rgb(37, 39, 41)",
+      "heroBackground": null
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "dark",
+      "id": "product",
+      "path": "/product/overview",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Contexto para quem precisa responder",
+      "violations": [],
+      "summaryBackground": "rgb(37, 39, 41)",
+      "heroBackground": null
+    },
+    {
+      "width": 768,
+      "expectedTheme": "light",
+      "id": "system",
+      "path": "/foundations",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Uma linguagem.Muitas possibilidades.",
+      "violations": [],
+      "summaryBackground": null,
+      "heroBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "width": 768,
+      "expectedTheme": "light",
+      "id": "home",
+      "path": "/",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Precisou? Chama.",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[data-app=\"loja\"]"
+            ],
+            [
+              "a[data-app=\"entregador\"]"
+            ],
+            [
+              "a[data-app=\"admin\"]"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": null,
+      "heroBackground": null
+    },
+    {
+      "width": 768,
+      "expectedTheme": "light",
+      "id": "engineering",
+      "path": "/engineering/central",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Clareza para continuar evoluindo.",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#navegacao-previsivel > .document-content.\\[\\&_h3\\]\\:text-size-xl.\\[\\&_h3\\]\\:font-semibold > .document-code.\\[\\&_pre\\]\\:\\[font\\:13px\\/1\\.7_ui-monospace\\,SFMono-Regular\\,Menlo\\,monospace\\].\\[\\&_code\\]\\:\\[font\\:inherit\\]:nth-child(2)"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": "rgb(239, 239, 239)",
+      "heroBackground": null
+    },
+    {
+      "width": 768,
+      "expectedTheme": "light",
+      "id": "product",
+      "path": "/product/overview",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Contexto para quem precisa responder",
+      "violations": [],
+      "summaryBackground": "rgb(239, 239, 239)",
+      "heroBackground": null
+    },
+    {
+      "width": 768,
+      "expectedTheme": "dark",
+      "id": "system",
+      "path": "/foundations",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Uma linguagem.Muitas possibilidades.",
+      "violations": [],
+      "summaryBackground": null,
+      "heroBackground": "rgb(23, 25, 27)"
+    },
+    {
+      "width": 768,
+      "expectedTheme": "dark",
+      "id": "home",
+      "path": "/",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Precisou? Chama.",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[data-app=\"loja\"]"
+            ],
+            [
+              "a[data-app=\"entregador\"]"
+            ],
+            [
+              "a[data-app=\"admin\"]"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": null,
+      "heroBackground": null
+    },
+    {
+      "width": 768,
+      "expectedTheme": "dark",
+      "id": "engineering",
+      "path": "/engineering/central",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Clareza para continuar evoluindo.",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#navegacao-previsivel > .document-content.\\[\\&_h3\\]\\:text-size-xl.\\[\\&_h3\\]\\:font-semibold > .document-code.\\[\\&_pre\\]\\:\\[font\\:13px\\/1\\.7_ui-monospace\\,SFMono-Regular\\,Menlo\\,monospace\\].\\[\\&_code\\]\\:\\[font\\:inherit\\]:nth-child(2)"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": "rgb(37, 39, 41)",
+      "heroBackground": null
+    },
+    {
+      "width": 768,
+      "expectedTheme": "dark",
+      "id": "product",
+      "path": "/product/overview",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Contexto para quem precisa responder",
+      "violations": [],
+      "summaryBackground": "rgb(37, 39, 41)",
+      "heroBackground": null
+    },
+    {
+      "width": 390,
+      "expectedTheme": "light",
+      "id": "system",
+      "path": "/foundations",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Uma linguagem.Muitas possibilidades.",
+      "violations": [],
+      "summaryBackground": null,
+      "heroBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "width": 390,
+      "expectedTheme": "light",
+      "id": "home",
+      "path": "/",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Precisou? Chama.",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[data-app=\"loja\"]"
+            ],
+            [
+              "a[data-app=\"entregador\"]"
+            ],
+            [
+              "a[data-app=\"admin\"]"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": null,
+      "heroBackground": null
+    },
+    {
+      "width": 390,
+      "expectedTheme": "light",
+      "id": "engineering",
+      "path": "/engineering/central",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Clareza para continuar evoluindo.",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#navegacao-previsivel > .document-content.\\[\\&_h3\\]\\:text-size-xl.\\[\\&_h3\\]\\:font-semibold > .document-code.\\[\\&_pre\\]\\:\\[font\\:13px\\/1\\.7_ui-monospace\\,SFMono-Regular\\,Menlo\\,monospace\\].\\[\\&_code\\]\\:\\[font\\:inherit\\]:nth-child(2)"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": "rgb(239, 239, 239)",
+      "heroBackground": null
+    },
+    {
+      "width": 390,
+      "expectedTheme": "light",
+      "id": "product",
+      "path": "/product/overview",
+      "theme": "light",
+      "overflow": false,
+      "heading": "Contexto para quem precisa responder",
+      "violations": [],
+      "summaryBackground": "rgb(239, 239, 239)",
+      "heroBackground": null
+    },
+    {
+      "width": 390,
+      "expectedTheme": "dark",
+      "id": "system",
+      "path": "/foundations",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Uma linguagem.Muitas possibilidades.",
+      "violations": [],
+      "summaryBackground": null,
+      "heroBackground": "rgb(23, 25, 27)"
+    },
+    {
+      "width": 390,
+      "expectedTheme": "dark",
+      "id": "home",
+      "path": "/",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Precisou? Chama.",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[data-app=\"loja\"]"
+            ],
+            [
+              "a[data-app=\"entregador\"]"
+            ],
+            [
+              "a[data-app=\"admin\"]"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": null,
+      "heroBackground": null
+    },
+    {
+      "width": 390,
+      "expectedTheme": "dark",
+      "id": "engineering",
+      "path": "/engineering/central",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Clareza para continuar evoluindo.",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#navegacao-previsivel > .document-content.\\[\\&_h3\\]\\:text-size-xl.\\[\\&_h3\\]\\:font-semibold > .document-code.\\[\\&_pre\\]\\:\\[font\\:13px\\/1\\.7_ui-monospace\\,SFMono-Regular\\,Menlo\\,monospace\\].\\[\\&_code\\]\\:\\[font\\:inherit\\]:nth-child(2)"
+            ]
+          ]
+        }
+      ],
+      "summaryBackground": "rgb(37, 39, 41)",
+      "heroBackground": null
+    },
+    {
+      "width": 390,
+      "expectedTheme": "dark",
+      "id": "product",
+      "path": "/product/overview",
+      "theme": "dark",
+      "overflow": false,
+      "heading": "Contexto para quem precisa responder",
+      "violations": [],
+      "summaryBackground": "rgb(37, 39, 41)",
+      "heroBackground": null
+    }
+  ],
+  "errors": []
+}

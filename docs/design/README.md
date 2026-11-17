@@ -162,3 +162,7 @@ Gabriel rejeitou a primeira prévia porque as telas roubavam atenção e os fund
 ### Visão do sistema como home · 17/11/2026
 
 Gabriel pediu uma home própria para a Visão do sistema e apontou a repetição do capítulo de cores. A abertura agora apresenta a linguagem do Chama e orienta a exploração dos cinco fundamentos por entradas visuais. Paletas, valores, tokens e amostras detalhadas permanecem nos capítulos. A referência Wise Direction contribui com a organização dos acessos; a linguagem editorial da Central permanece. [Feedback e verificação](../evidence/chama-foundation-plates/home/README.md).
+
+### Equilíbrio cromático da Central · 17/11/2026
+
+Gabriel mantém a direção atual (“Eu gosto como está, mas precisamos equilibrar mais”) e escolheu suavizar também a abertura do design system, com ajuste em toda a Central. Grandes fundos de apresentação passam a ser neutros; títulos e pequenos acentos verdes permanecem. Creme e verde suave distinguem duas miniaturas, com ação principal laranja na abertura. Os resumos de capítulos e os cards de escolhas seguem a base neutra. Paleta, assinaturas, ilustrações e demonstrações mantêm seus valores. [Decisões e validação](../evidence/chama-foundation-plates/color-balance/README.md).
