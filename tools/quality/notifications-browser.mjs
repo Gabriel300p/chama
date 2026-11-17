@@ -235,7 +235,7 @@ try {
 					body = {
 						token: "a".repeat(48),
 						expiresAt: Date.now() + 600000,
-						storeId: contact.storeId,
+						courierId: "rafael",
 						participant: "esquina",
 					};
 			} else if (path.endsWith("/redeem")) {
@@ -243,7 +243,7 @@ try {
 				device = {
 					token: String(redemptions).repeat(48),
 					expiresAt: Date.now() + 7200000,
-					storeId: contact.storeId,
+					courierId: "rafael",
 					participant: "esquina",
 					sessionId,
 				};
