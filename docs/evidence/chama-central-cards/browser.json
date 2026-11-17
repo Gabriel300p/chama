@@ -1,0 +1,326 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "at": "2026-11-17T01:52:21.399Z",
+  "checks": [
+    {
+      "theme": "light",
+      "width": 320,
+      "surface": "rgb(255, 255, 255)",
+      "text": "rgb(23, 23, 23)",
+      "muted": "rgb(82, 82, 82)",
+      "link": "rgb(166, 56, 8)",
+      "editorial": "rgb(19, 78, 74)",
+      "title": "rgb(19, 78, 74)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 280
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 280
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 280
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "surface": "rgb(255, 255, 255)",
+      "text": "rgb(23, 23, 23)",
+      "muted": "rgb(82, 82, 82)",
+      "link": "rgb(166, 56, 8)",
+      "editorial": "rgb(19, 78, 74)",
+      "title": "rgb(19, 78, 74)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 350
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 350
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 350
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "surface": "rgb(255, 255, 255)",
+      "text": "rgb(23, 23, 23)",
+      "muted": "rgb(82, 82, 82)",
+      "link": "rgb(166, 56, 8)",
+      "editorial": "rgb(19, 78, 74)",
+      "title": "rgb(19, 78, 74)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 476
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 476
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 476
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "surface": "rgb(255, 255, 255)",
+      "text": "rgb(23, 23, 23)",
+      "muted": "rgb(82, 82, 82)",
+      "link": "rgb(166, 56, 8)",
+      "editorial": "rgb(19, 78, 74)",
+      "title": "rgb(19, 78, 74)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 350.65625
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 350.671875
+        },
+        {
+          "background": "rgb(255, 255, 255)",
+          "text": "rgb(23, 23, 23)",
+          "muted": "rgb(82, 82, 82)",
+          "action": "rgb(166, 56, 8)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 350.65625
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "surface": "rgb(23, 25, 27)",
+      "text": "rgb(242, 241, 239)",
+      "muted": "rgb(170, 167, 163)",
+      "link": "rgb(255, 173, 133)",
+      "editorial": "rgb(254, 243, 199)",
+      "title": "rgb(254, 243, 199)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 280
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 280
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 280
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "surface": "rgb(23, 25, 27)",
+      "text": "rgb(242, 241, 239)",
+      "muted": "rgb(170, 167, 163)",
+      "link": "rgb(255, 173, 133)",
+      "editorial": "rgb(254, 243, 199)",
+      "title": "rgb(254, 243, 199)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 350
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 350
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 350
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "surface": "rgb(23, 25, 27)",
+      "text": "rgb(242, 241, 239)",
+      "muted": "rgb(170, 167, 163)",
+      "link": "rgb(255, 173, 133)",
+      "editorial": "rgb(254, 243, 199)",
+      "title": "rgb(254, 243, 199)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 476
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 476
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 476
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "surface": "rgb(23, 25, 27)",
+      "text": "rgb(242, 241, 239)",
+      "muted": "rgb(170, 167, 163)",
+      "link": "rgb(255, 173, 133)",
+      "editorial": "rgb(254, 243, 199)",
+      "title": "rgb(254, 243, 199)",
+      "overflow": false,
+      "cards": [
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-loja.vercel.app/",
+          "width": 350.65625
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-entregador.vercel.app/",
+          "width": 350.671875
+        },
+        {
+          "background": "rgb(23, 25, 27)",
+          "text": "rgb(242, 241, 239)",
+          "muted": "rgb(170, 167, 163)",
+          "action": "rgb(255, 173, 133)",
+          "href": "https://chama-admin.vercel.app/",
+          "width": 350.65625
+        }
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

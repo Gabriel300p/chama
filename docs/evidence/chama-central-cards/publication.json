@@ -1,0 +1,50 @@
+{
+  "revision": "ee2391c0891c9abac7c0d67493768a3c268b49c8",
+  "deploymentId": "dpl_AkXroVswtUD8ArhAMbbxvUwYme3b",
+  "outcome": "promoted",
+  "artifact": {
+    "passed": true,
+    "checks": 8,
+    "audits": 4
+  },
+  "uploadFilesVerified": 1599,
+  "publicFilesVerified": 104,
+  "domains": [
+    {
+      "origin": "https://chama-central.vercel.app",
+      "revision": "ee2391c0891c9abac7c0d67493768a3c268b49c8",
+      "homeIdentical": true
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "revision": "ee2391c0891c9abac7c0d67493768a3c268b49c8",
+      "homeIdentical": true
+    }
+  ],
+  "retainedApps": {
+    "loja": {
+      "files": 16,
+      "identical": true
+    },
+    "entregador": {
+      "files": 35,
+      "identical": true
+    },
+    "admin": {
+      "files": 47,
+      "identical": true
+    },
+    "marca": {
+      "files": 180,
+      "identical": true
+    }
+  },
+  "retainedKitFiles": 151,
+  "typecheck": true,
+  "lint": true,
+  "previousAppCardsBlob": "ef3d613658da8b1b71398f165f1321b332c3391b",
+  "runtimeFilesChanged": [
+    "apps/docs/src/AppCards/index.tsx"
+  ],
+  "passed": true
+}
