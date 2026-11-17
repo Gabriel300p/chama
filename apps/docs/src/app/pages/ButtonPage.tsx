@@ -1,5 +1,5 @@
-import { ButtonPlayground } from "../../ButtonPlayground";
-import { SOURCE } from "../../content/source";
+import { ButtonPlayground } from "../../shared/components/ButtonPlayground";
+import { SOURCE } from "../../shared/content/source";
 import { DocPage } from "./DocPage/DocPage";
 
 function ButtonPage() {
@@ -37,7 +37,11 @@ function ButtonPage() {
 					title: "Variantes e tamanhos",
 					content: (
 						<>
-							<div className="docs-table">
+							<div
+								className={
+									"docs-table max-w-full overflow-x-auto [&_table]:text-size-sm [&_table]:text-left [&_th]:py-4 [&_th]:px-3 [&_td]:py-4 [&_td]:px-3 [&_th]:border-b [&_th]:[border-bottom-style:solid] [&_th]:border-b-(--border) [&_td]:border-b [&_td]:[border-bottom-style:solid] [&_td]:border-b-(--border) [&_th]:align-top [&_td]:align-top [&_thead]:bg-(--secondary) [&_tbody_th]:font-semibold max-760:[&_th]:py-3 max-760:[&_th]:px-2 max-760:[&_td]:py-3 max-760:[&_td]:px-2 rounded-lg [&_table]:w-full [&_table]:leading-[1.65] [&_th]:whitespace-normal"
+								}
+							>
 								<table>
 									<thead>
 										<tr>
@@ -134,7 +138,11 @@ function ButtonPage() {
 					title: "Propriedades e implementação",
 					content: (
 						<>
-							<div className="docs-table">
+							<div
+								className={
+									"docs-table max-w-full overflow-x-auto [&_table]:text-size-sm [&_table]:text-left [&_th]:py-4 [&_th]:px-3 [&_td]:py-4 [&_td]:px-3 [&_th]:border-b [&_th]:[border-bottom-style:solid] [&_th]:border-b-(--border) [&_td]:border-b [&_td]:[border-bottom-style:solid] [&_td]:border-b-(--border) [&_th]:align-top [&_td]:align-top [&_thead]:bg-(--secondary) [&_tbody_th]:font-semibold max-760:[&_th]:py-3 max-760:[&_th]:px-2 max-760:[&_td]:py-3 max-760:[&_td]:px-2 rounded-lg [&_table]:w-full [&_table]:leading-[1.65] [&_th]:whitespace-normal"
+								}
+							>
 								<table>
 									<thead>
 										<tr>

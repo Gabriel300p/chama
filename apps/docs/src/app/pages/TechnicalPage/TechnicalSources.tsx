@@ -5,7 +5,7 @@ import aiReview from "../../../../../../docs/definicao-chama/10-revisao-entrega.
 import reviewDownload from "../../../../../../docs/engineering/review.md?url&no-inline";
 import Sources from "../../../../../../docs/engineering/sources.json";
 import sourceDownload from "../../../../../../docs/engineering/sources.json?url&no-inline";
-import { ProcessExamples } from "../../../content/process";
+import { ProcessExamples } from "../../../shared/content/process";
 
 const ApiSources = [
 	["Servidor HTTP e SSE", "apps/api/src/server.ts"],
@@ -41,7 +41,9 @@ function TechnicalSources({
 				Os downloads desta página permanecem disponíveis na Central.
 			</p>
 			<section
-				className="diagram-table mt-5"
+				className={
+					"diagram-table mt-5 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--docs-focus) focus-visible:outline-offset-3 overflow-auto max-w-full [&_table]:w-full [&_table]:min-w-162.5 [&_table]:border-collapse [&_table]:text-size-sm [&_:is(th,_td)]:p-3.5 [&_:is(th,_td)]:border [&_:is(th,_td)]:border-solid [&_:is(th,_td)]:border-(--border) [&_:is(th,_td)]:align-top [&_:is(th,_td)]:text-left [&_th]:bg-(--secondary) rounded-lg"
+				}
 				aria-label="Revisões examinadas por componente"
 				// biome-ignore lint/a11y/noNoninteractiveTabindex: the table scrolls horizontally and needs keyboard access.
 				tabIndex={0}
@@ -72,7 +74,7 @@ function TechnicalSources({
 					</tbody>
 				</table>
 			</section>
-			<p className="docs-note mt-4">
+			<p className={"docs-note mt-4 text-size-sm text-(--muted-foreground)"}>
 				A linha da Central registra a base observada antes desta atualização. A
 				revisão documental publicada está no release.json atual. /api/health não
 				fornece hash de código: o vínculo da API usa a unit ativa, a árvore de
@@ -97,7 +99,9 @@ function TechnicalSources({
 			) : null}
 			{kind === "ai" ? (
 				<>
-					<h3 className="mt-8 font-display text-lg">Registros do processo</h3>
+					<h3 className="themed:font-brand-heading themed:font-display mt-8 font-display text-lg">
+						Registros do processo
+					</h3>
 					<ul>
 						<li>
 							<a href={aiSynthesis} download>
@@ -121,11 +125,17 @@ function TechnicalSources({
 						</summary>
 						{ProcessExamples.map((example) => (
 							<div key={example.title} className="mt-5">
-								<h3 className="font-semibold">{example.title}</h3>
+								<h3 className="themed:font-brand-heading themed:font-display font-semibold">
+									{example.title}
+								</h3>
 								<p>{example.proposal}</p>
 								<p>{example.judgment}</p>
 								<p>{example.result}</p>
-								<p className="docs-note">{example.source}</p>
+								<p
+									className={"docs-note text-size-sm text-(--muted-foreground)"}
+								>
+									{example.source}
+								</p>
 							</div>
 						))}
 					</details>

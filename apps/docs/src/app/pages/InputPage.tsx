@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { InputPlayground } from "../../InputPlayground";
+import { InputPlayground } from "../../shared/components/InputPlayground";
 import { ComponentDocPage } from "./ComponentDocPage";
 
 function InputPage() {

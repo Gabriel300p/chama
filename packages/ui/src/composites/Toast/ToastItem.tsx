@@ -126,9 +126,12 @@ export function ToastItem({
 						/>
 						<h3
 							className={cn(
-								"min-w-0 text-sm leading-tight font-semibold break-words text-foreground dark:text-foreground",
-								toast.variant === "brand" &&
-									"font-display text-base font-medium",
+								"themed:font-brand-heading themed:font-display",
+								cn(
+									"min-w-0 text-sm leading-tight font-semibold break-words text-foreground dark:text-foreground",
+									toast.variant === "brand" &&
+										"font-display text-base font-medium",
+								),
 							)}
 						>
 							{toast.title}

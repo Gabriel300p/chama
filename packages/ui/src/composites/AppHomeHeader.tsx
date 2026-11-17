@@ -33,7 +33,7 @@ const AppHomeHeader = memo(function AppHomeHeader({
 			)}
 		>
 			<div className="min-w-0 flex-1 pr-1">
-				<h1 className="text-foreground truncate text-left text-xl font-semibold">
+				<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display text-foreground truncate text-left text-xl font-semibold">
 					{title}
 				</h1>
 			</div>

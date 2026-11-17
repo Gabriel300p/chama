@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import matrix from "../../../../../docs/entrega-chama/marco-02/matrizes.md?raw";
 import matrixDownload from "../../../../../docs/entrega-chama/marco-02/matrizes.md?url";
-import { ArtifactLinks } from "../../ArtifactLinks";
-import { InlineContent } from "../../InlineContent";
+import { ArtifactLinks } from "../../shared/components/ArtifactLinks";
+import { InlineContent } from "../../shared/components/InlineContent";
 import { DocPage } from "./DocPage/DocPage";
 
 const CriterionRules: Record<string, string[]> = {
@@ -74,7 +74,9 @@ function TraceabilityPage() {
 								não equivale a comportamento demonstrado.
 							</p>
 							<section
-								className="diagram-table"
+								className={
+									"diagram-table focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--docs-focus) focus-visible:outline-offset-3 overflow-auto max-w-full [&_table]:w-full [&_table]:min-w-162.5 [&_table]:border-collapse [&_table]:text-size-sm [&_:is(th,_td)]:p-3.5 [&_:is(th,_td)]:border [&_:is(th,_td)]:border-solid [&_:is(th,_td)]:border-(--border) [&_:is(th,_td)]:align-top [&_:is(th,_td)]:text-left [&_th]:bg-(--secondary) rounded-lg"
+								}
 								aria-label="Matriz de critérios e rastreabilidade"
 								// biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable matrix needs keyboard access.
 								tabIndex={0}

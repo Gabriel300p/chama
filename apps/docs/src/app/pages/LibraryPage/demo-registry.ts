@@ -1,5 +1,5 @@
 import { type ComponentType, lazy } from "react";
-import type { LibraryComponentId } from "../../../component-registry";
+import type { LibraryComponentId } from "../../navigation/component-registry";
 
 const demos = {
 	"data-table": lazy(() =>

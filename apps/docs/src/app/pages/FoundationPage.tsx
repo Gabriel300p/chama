@@ -2,7 +2,7 @@ import { Button } from "@chama/ui/button";
 import { Input } from "@chama/ui/input";
 import { Status } from "@chama/ui/status";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ThemeTokens } from "../../ThemeTokens";
+import { ThemeTokens } from "../../shared/components/ThemeTokens";
 import { DocPage } from "./DocPage/DocPage";
 import type { DocPageProps } from "./DocPage/types";
 
@@ -18,7 +18,11 @@ const chapters: Record<string, DocPageProps> = {
 				title: "Uma linguagem para construir",
 				content: (
 					<>
-						<div className="brand-chapter-grid">
+						<div
+							className={
+								'brand-chapter-grid grid grid-cols-2 max-650:grid-cols-1 my-6 mx-0 [&_>_a]:grid [&_>_a]:grid-cols-[1fr_auto] [&_>_a]:gap-[10px_20px] [&_>_a]:p-6 [&_>_a]:bg-(--card) [&_>_a]:text-(--foreground) [&_>_a]:no-underline [&_>_a]:rounded-lg [&_>_a:hover]:bg-(--secondary) [&_strong]:text-size-lg [&_strong]:font-[550] [&_strong]:font-[family-name:"Chama_Display",_sans-serif] [&_a_>_span:first-of-type]:text-size-sm [&_a_>_span:first-of-type]:text-(--muted-foreground) [&_a_>_span:first-of-type]:col-[1] [&_a_>_span:last-child]:col-[2] [&_a_>_span:last-child]:row-[1_/_3] [&_a_>_span:last-child]:text-(--chama-ui-link) gap-5'
+							}
+						>
 							{[
 								[
 									"colors",
@@ -104,7 +108,11 @@ const chapters: Record<string, DocPageProps> = {
 							informação combinam cor, texto e ícone. Bordas de controle têm
 							mais contraste que divisórias decorativas.
 						</p>
-						<div className="docs-component-demo">
+						<div
+							className={
+								'docs-component-demo border border-solid border-(--border) bg-(--card) p-6 my-5 mx-0 [&_label]:block [&_label]:text-size-sm [&_label]:font-semibold [&_select]:block [&_select]:bg-(--card) [&_select]:text-(--foreground) [&_select]:border [&_select]:border-solid [&_select]:border-(--border) [&_select]:py-2.5 [&_select]:px-3 [&_select]:rounded-md [&_select]:my-2 [&_select]:mx-0 [&_select]:min-h-11 [&_select]:max-w-full [&_.ui-input]:bg-(--card) [&_.ui-input]:text-(--foreground) [&_.ui-input]:border-(--chama-ui-border-control) [&_.ui-input[aria-invalid="true"]]:border-(--chama-ui-error) [&_input::placeholder]:text-(--muted-foreground) [&_.ui-input:focus]:border-(--docs-focus) [&_.ui-input:focus]:outline-2 [&_.ui-input:focus]:outline-solid [&_.ui-input:focus]:outline-(--docs-focus) [&_.ui-input:focus]:outline-offset-3 [&_.ui-input:focus]:shadow-none [&_:is(.feedback_p,_.loading-state,_.input-trailing)]:text-(--muted-foreground) [&_.feedback_>_svg]:text-(--central-editorial) [&_.docs-check]:flex [&_.docs-check]:items-center [&_.docs-check]:gap-2 [&_form_label]:mb-2.5 [&_form_p]:text-size-label [&_form_p]:text-(--muted-foreground) [&_form_p]:my-3 [&_form_p]:mx-0 max-600:p-4'
+							}
+						>
 							<Status status="pending" />
 							{" · "}
 							<Status status="attended" />
@@ -150,7 +158,11 @@ const chapters: Record<string, DocPageProps> = {
 				content: (
 					<>
 						<p className="brand-display-sample">Contexto para a conversa.</p>
-						<div className="docs-table">
+						<div
+							className={
+								"docs-table max-w-full overflow-x-auto [&_table]:text-size-sm [&_table]:text-left [&_th]:py-4 [&_th]:px-3 [&_td]:py-4 [&_td]:px-3 [&_th]:border-b [&_th]:[border-bottom-style:solid] [&_th]:border-b-(--border) [&_td]:border-b [&_td]:[border-bottom-style:solid] [&_td]:border-b-(--border) [&_th]:align-top [&_td]:align-top [&_thead]:bg-(--secondary) [&_tbody_th]:font-semibold max-760:[&_th]:py-3 max-760:[&_th]:px-2 max-760:[&_td]:py-3 max-760:[&_td]:px-2 rounded-lg [&_table]:w-full [&_table]:leading-[1.65] [&_th]:whitespace-normal"
+							}
+						>
 							<table>
 								<thead>
 									<tr>
@@ -229,7 +241,11 @@ const chapters: Record<string, DocPageProps> = {
 				title: "Escala de espaço",
 				content: (
 					<>
-						<div className="docs-space-scale">
+						<div
+							className={
+								'docs-space-scale flex flex-wrap gap-6 py-6 px-0 [&_>_div]:grid [&_>_div]:gap-3 [&_>_div]:content-end [&_span]:block [&_span]:h-6 [&_span]:bg-(--central-editorial) [&_[data-space="4"]]:w-1 [&_[data-space="8"]]:w-2 [&_[data-space="12"]]:w-3 [&_[data-space="16"]]:w-4 [&_[data-space="24"]]:w-6 [&_[data-space="32"]]:w-8 [&_[data-space="48"]]:w-12'
+							}
+						>
 							{[4, 8, 12, 16, 24, 32, 48].map((value) => (
 								<div key={value}>
 									<span style={{ width: value }} />
@@ -254,10 +270,18 @@ const chapters: Record<string, DocPageProps> = {
 							px. Campos usam texto de 16 px. O foco tem contorno de 2 px e
 							afastamento de 3 px.
 						</p>
-						<div className="docs-component-demo">
+						<div
+							className={
+								'docs-component-demo border border-solid border-(--border) bg-(--card) p-6 my-5 mx-0 [&_label]:block [&_label]:text-size-sm [&_label]:font-semibold [&_select]:block [&_select]:bg-(--card) [&_select]:text-(--foreground) [&_select]:border [&_select]:border-solid [&_select]:border-(--border) [&_select]:py-2.5 [&_select]:px-3 [&_select]:rounded-md [&_select]:my-2 [&_select]:mx-0 [&_select]:min-h-11 [&_select]:max-w-full [&_.ui-input]:bg-(--card) [&_.ui-input]:text-(--foreground) [&_.ui-input]:border-(--chama-ui-border-control) [&_.ui-input[aria-invalid="true"]]:border-(--chama-ui-error) [&_input::placeholder]:text-(--muted-foreground) [&_.ui-input:focus]:border-(--docs-focus) [&_.ui-input:focus]:outline-2 [&_.ui-input:focus]:outline-solid [&_.ui-input:focus]:outline-(--docs-focus) [&_.ui-input:focus]:outline-offset-3 [&_.ui-input:focus]:shadow-none [&_:is(.feedback_p,_.loading-state,_.input-trailing)]:text-(--muted-foreground) [&_.feedback_>_svg]:text-(--central-editorial) [&_.docs-check]:flex [&_.docs-check]:items-center [&_.docs-check]:gap-2 [&_form_label]:mb-2.5 [&_form_p]:text-size-label [&_form_p]:text-(--muted-foreground) [&_form_p]:my-3 [&_form_p]:mx-0 max-600:p-4'
+							}
+						>
 							<label htmlFor="layout-input">Referência do pedido</label>
 							<Input id="layout-input" placeholder="Ex.: Pedido 042" />
-							<div className="docs-export-row">
+							<div
+								className={
+									'docs-export-row flex gap-3 flex-wrap mt-6 [&_[data-slot="button"]]:whitespace-normal max-650:flex-col'
+								}
+							>
 								<Button type="button">Ação principal</Button>
 								<Button variant="outline" type="button">
 									Ação secundária
@@ -289,7 +313,11 @@ const chapters: Record<string, DocPageProps> = {
 							próprios. Uma ação indisponível mantém seu rótulo e usa a
 							semântica nativa de disabled.
 						</p>
-						<div className="docs-component-demo docs-export-row">
+						<div
+							className={
+								'docs-component-demo docs-export-row border border-solid border-(--border) bg-(--card) p-6 my-5 mx-0 [&_label]:block [&_label]:text-size-sm [&_label]:font-semibold [&_select]:block [&_select]:bg-(--card) [&_select]:text-(--foreground) [&_select]:border [&_select]:border-solid [&_select]:border-(--border) [&_select]:py-2.5 [&_select]:px-3 [&_select]:rounded-md [&_select]:my-2 [&_select]:mx-0 [&_select]:min-h-11 [&_select]:max-w-full [&_.ui-input]:bg-(--card) [&_.ui-input]:text-(--foreground) [&_.ui-input]:border-(--chama-ui-border-control) [&_.ui-input[aria-invalid="true"]]:border-(--chama-ui-error) [&_input::placeholder]:text-(--muted-foreground) [&_.ui-input:focus]:border-(--docs-focus) [&_.ui-input:focus]:outline-2 [&_.ui-input:focus]:outline-solid [&_.ui-input:focus]:outline-(--docs-focus) [&_.ui-input:focus]:outline-offset-3 [&_.ui-input:focus]:shadow-none [&_:is(.feedback_p,_.loading-state,_.input-trailing)]:text-(--muted-foreground) [&_.feedback_>_svg]:text-(--central-editorial) [&_.docs-check]:flex [&_.docs-check]:items-center [&_.docs-check]:gap-2 [&_form_label]:mb-2.5 [&_form_p]:text-size-label [&_form_p]:text-(--muted-foreground) [&_form_p]:my-3 [&_form_p]:mx-0 max-600:p-4 flex gap-3 flex-wrap mt-6 [&_[data-slot="button"]]:whitespace-normal max-650:flex-col'
+							}
+						>
 							<Button type="button">Experimente o foco</Button>
 							<Button type="button" disabled>
 								Indisponível

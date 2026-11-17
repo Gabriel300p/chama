@@ -21,7 +21,7 @@ function AdminDemoPage() {
 			>
 				← Voltar ao Admin
 			</a>
-			<h1 className="font-display text-3xl font-[550]">
+			<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display font-display text-3xl font-[550]">
 				Demonstração do Admin
 			</h1>
 			<p className="text-sm text-muted-foreground">
@@ -36,7 +36,9 @@ function AdminDemoPage() {
 				Abrir ajustes da plataforma
 			</a>
 			<section className="rounded-2xl bg-card p-6">
-				<h2 className="font-display text-lg font-[550]">Contatos</h2>
+				<h2 className="themed:font-brand-heading themed:font-display font-display text-lg font-[550]">
+					Contatos
+				</h2>
 				<ul className="mt-4 space-y-2">
 					{contactScenarios.map(([value, label]) => (
 						<li key={value}>
@@ -51,7 +53,9 @@ function AdminDemoPage() {
 				</ul>
 			</section>
 			<section className="rounded-2xl bg-card p-6">
-				<h2 className="font-display text-lg font-[550]">Operação</h2>
+				<h2 className="themed:font-brand-heading themed:font-display font-display text-lg font-[550]">
+					Operação
+				</h2>
 				<p className="mt-2 text-sm text-muted-foreground">
 					Os cenários abaixo são locais e isolados. O acesso normal usa as
 					configurações compartilhadas pela API.

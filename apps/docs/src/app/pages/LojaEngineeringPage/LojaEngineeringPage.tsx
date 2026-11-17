@@ -1,9 +1,9 @@
-import source from "../../../../docs/architecture/loja-finalizacao.md?url&no-inline";
-import benchmark from "../../../../docs/evidence/chama-loja-card-flow/final-review/benchmark.json?url&no-inline";
-import publication from "../../../../docs/evidence/chama-loja-card-flow/final-review/public-readback.json?url&no-inline";
-import verification from "../../../../docs/evidence/chama-loja-card-flow/final-review/verification.json?url&no-inline";
-import body from "../../../content/engineering/loja.md?raw";
-import { documentSections } from "../../../DocumentContent/sections";
+import source from "../../../../../../docs/architecture/loja-finalizacao.md?url&no-inline";
+import benchmark from "../../../../../../docs/evidence/chama-loja-card-flow/final-review/benchmark.json?url&no-inline";
+import publication from "../../../../../../docs/evidence/chama-loja-card-flow/final-review/public-readback.json?url&no-inline";
+import verification from "../../../../../../docs/evidence/chama-loja-card-flow/final-review/verification.json?url&no-inline";
+import { documentSections } from "../../../shared/components/DocumentContent/sections";
+import body from "../../../shared/content/engineering/loja.md?raw";
 import { DocPage } from "../DocPage/DocPage";
 import { LojaShowcase } from "./LojaShowcase";
 

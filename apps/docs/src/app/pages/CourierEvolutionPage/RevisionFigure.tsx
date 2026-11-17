@@ -1,5 +1,4 @@
-import type { EvolutionRevision } from "../../../content/courier-evolution";
-import styles from "./styles.module.css";
+import type { EvolutionRevision } from "../../../shared/content/courier-evolution";
 
 export function RevisionFigure({
 	revision,
@@ -11,9 +10,16 @@ export function RevisionFigure({
 	archive?: boolean;
 }) {
 	return (
-		<figure className={styles.figure} data-archive={archive}>
+		<figure
+			className={
+				"evolution-figure m-0 w-full min-w-0 [&_.evolution-capture_img]:block [&_.evolution-capture_img]:w-full [&_.evolution-capture_img]:h-full [&_.evolution-capture_img]:object-cover [&_.evolution-capture_img]:object-top"
+			}
+			data-archive={archive}
+		>
 			<a
-				className={styles.capture}
+				className={
+					"evolution-capture block w-full aspect-[390_/_844] overflow-hidden rounded-[14px] bg-(--secondary) cursor-zoom-in focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-(--ring) focus-visible:outline-offset-5"
+				}
 				href={revision.image}
 				target="_blank"
 				rel="noreferrer"

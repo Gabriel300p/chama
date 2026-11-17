@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { StatusPlayground } from "../../StatusPlayground";
+import { StatusPlayground } from "../../shared/components/StatusPlayground";
 import { ComponentDocPage } from "./ComponentDocPage";
 
 function StatusPage() {

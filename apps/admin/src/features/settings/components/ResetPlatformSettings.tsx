@@ -22,7 +22,9 @@ function ResetPlatformSettings({
 	return (
 		<div className="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between">
 			<div className="min-w-0">
-				<h3 className="text-sm font-semibold">Reiniciar dados</h3>
+				<h3 className="themed:font-brand-heading themed:font-display text-sm font-semibold">
+					Reiniciar dados
+				</h3>
 				<p
 					id="reset-platform-help"
 					className="mt-1 text-sm text-muted-foreground"

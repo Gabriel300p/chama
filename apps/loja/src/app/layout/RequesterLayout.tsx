@@ -31,7 +31,7 @@ function RequesterLayout() {
 				className="mx-auto w-full max-w-[1264px] px-4 pb-6 pt-8 md:px-8 md:pt-10"
 			>
 				<div className="mb-7 space-y-2">
-					<h1 className="font-display text-4xl font-medium leading-tight tracking-tight">
+					<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display font-display text-4xl font-medium leading-tight tracking-tight">
 						{history
 							? "Meus contatos"
 							: workspace.selected

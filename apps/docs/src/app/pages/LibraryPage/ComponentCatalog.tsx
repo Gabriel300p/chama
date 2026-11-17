@@ -1,5 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ComponentEntries, ComponentGroups } from "../../../component-registry";
+import {
+	ComponentEntries,
+	ComponentGroups,
+} from "../../navigation/component-registry";
 import { DocPage } from "../DocPage/DocPage";
 
 const groups = ComponentGroups.map((group) => ({
@@ -20,8 +23,14 @@ export function ComponentCatalog() {
 						<div className="library-groups">
 							{groups.map((group) => (
 								<section key={group.id}>
-									<h3>{group.title}</h3>
-									<div className="brand-chapter-grid">
+									<h3 className="themed:font-brand-heading themed:font-display">
+										{group.title}
+									</h3>
+									<div
+										className={
+											'brand-chapter-grid grid grid-cols-2 max-650:grid-cols-1 my-6 mx-0 [&_>_a]:grid [&_>_a]:grid-cols-[1fr_auto] [&_>_a]:gap-[10px_20px] [&_>_a]:p-6 [&_>_a]:bg-(--card) [&_>_a]:text-(--foreground) [&_>_a]:no-underline [&_>_a]:rounded-lg [&_>_a:hover]:bg-(--secondary) [&_strong]:text-size-lg [&_strong]:font-[550] [&_strong]:font-[family-name:"Chama_Display",_sans-serif] [&_a_>_span:first-of-type]:text-size-sm [&_a_>_span:first-of-type]:text-(--muted-foreground) [&_a_>_span:first-of-type]:col-[1] [&_a_>_span:last-child]:col-[2] [&_a_>_span:last-child]:row-[1_/_3] [&_a_>_span:last-child]:text-(--chama-ui-link) gap-5'
+										}
+									>
 										{group.entries.map((entry) => (
 											<Link key={entry.id} to={entry.path}>
 												<strong>{entry.name}</strong>

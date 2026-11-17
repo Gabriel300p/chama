@@ -1,0 +1,165 @@
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground, var(--foreground));
+	--color-secondary: var(--secondary);
+	--color-muted: var(--secondary);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--secondary);
+	--color-accent-foreground: var(--foreground);
+	--color-destructive: var(--destructive, #b42318);
+	--color-border: var(--border);
+	--color-input: var(--border);
+	--color-ring: var(--focus, #9b402f);
+	--color-success: var(--status-attended, var(--chama-ui-success, #166534));
+	--color-warning: var(--status-pending, var(--chama-ui-warning, #854d0e));
+	--color-info: var(--status-info, var(--chama-ui-info, #1d4ed8));
+	--color-field: var(--field, var(--card));
+	--color-primary-hover: var(--primary-hover, var(--primary));
+	--color-primary-pressed: var(--primary-pressed, var(--primary));
+	--shadow-glow: var(--glow, none);
+	--color-admin-shell: var(--admin-shell, var(--card));
+	--color-admin-cream: var(--admin-cream, var(--foreground));
+	--color-admin-sage: var(--admin-sage, var(--foreground));
+	--color-admin-selection: var(--admin-selection, var(--secondary));
+	--shadow-admin-nav: var(--admin-nav-light, none);
+	--shadow-admin-shell: var(--admin-shell-light, none);
+	--background-image-admin-warm: var(--admin-warm-surface, none);
+	--background-image-admin-cool: var(--admin-cool-surface, none);
+	--shadow-admin-warm: var(--admin-warm-light, none);
+	--shadow-admin-cool: var(--admin-cool-light, none);
+	--drop-shadow-admin-confirmed: var(
+		--admin-confirmed-light,
+		0 0 0 transparent
+	);
+	--font-display: "Chama Display", sans-serif;
+	--color-popover: var(--card);
+	--color-popover-foreground: var(--foreground);
+	--font-sans: "Manrope Variable", Manrope, system-ui, sans-serif;
+}
+
+/* Font-size-only utilities preserve explicit leading when migrating CSS typography. */
+@utility text-size-* {
+	font-size: --value(--text-*, [length], [percentage]);
+}
+
+/* Existing editorial type sizes, named to avoid repeating arbitrary values. */
+@theme {
+	--text-2xs: 10px;
+	--text-caption: 11px;
+	--text-label: 13px;
+	--text-body: 15px;
+	--text-title: 28px;
+	--text-heading: 32px;
+}
+@custom-variant min-600 {
+	@media (min-width: 600px) {
+		@slot;
+	}
+}
+@custom-variant min-761 {
+	@media (min-width: 761px) {
+		@slot;
+	}
+}
+@custom-variant min-1600 {
+	@media (min-width: 1600px) {
+		@slot;
+	}
+}
+@custom-variant max-1250 {
+	@media (max-width: 1250px) {
+		@slot;
+	}
+}
+@custom-variant max-1200 {
+	@media (max-width: 1200px) {
+		@slot;
+	}
+}
+@custom-variant max-1199 {
+	@media (max-width: 1199px) {
+		@slot;
+	}
+}
+@custom-variant max-1150 {
+	@media (max-width: 1150px) {
+		@slot;
+	}
+}
+@custom-variant max-1050 {
+	@media (max-width: 1050px) {
+		@slot;
+	}
+}
+@custom-variant max-900 {
+	@media (max-width: 900px) {
+		@slot;
+	}
+}
+@custom-variant max-760 {
+	@media (max-width: 760px) {
+		@slot;
+	}
+}
+@custom-variant max-750 {
+	@media (max-width: 750px) {
+		@slot;
+	}
+}
+@custom-variant max-720 {
+	@media (max-width: 720px) {
+		@slot;
+	}
+}
+@custom-variant max-650 {
+	@media (max-width: 650px) {
+		@slot;
+	}
+}
+@custom-variant max-640 {
+	@media (max-width: 640px) {
+		@slot;
+	}
+}
+@custom-variant max-600 {
+	@media (max-width: 600px) {
+		@slot;
+	}
+}
+@custom-variant max-380 {
+	@media (max-width: 380px) {
+		@slot;
+	}
+}
+@custom-variant max-374 {
+	@media (max-width: 374px) {
+		@slot;
+	}
+}
+@custom-variant max-360 {
+	@media (max-width: 360px) {
+		@slot;
+	}
+}
+@custom-variant max-359 {
+	@media (max-width: 359px) {
+		@slot;
+	}
+}
+
+/* Existing editorial type sizes, named to avoid repeating arbitrary values. */
+
+@theme {
+	--font-weight-brand-heading: 550;
+	--font-weight-brand-lead: 450;
+}
+@custom-variant themed (&:is([data-chama-theme] *));
+@custom-variant theme-dark (&:is([data-chama-theme="dark"] *));
+@custom-variant theme-light (&:is([data-chama-theme="light"] *));
+
+/* Existing editorial type sizes, named to avoid repeating arbitrary values. */

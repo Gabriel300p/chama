@@ -20,7 +20,9 @@ const icons = {
 function RequestActivity({ events }: { events: Contact["events"] }) {
 	return (
 		<section aria-label="Atividade do contato">
-			<h3 className="mb-5 text-sm font-semibold">Atividade do contato</h3>
+			<h3 className="themed:font-brand-heading themed:font-display mb-5 text-sm font-semibold">
+				Atividade do contato
+			</h3>
 			<ol className="grid gap-5">
 				{events.map((event) => {
 					const Icon = icons[event.kind];

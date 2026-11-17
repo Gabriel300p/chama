@@ -1,6 +1,6 @@
 import photo from "@chama/assets/brand/photos/loja-editorial-v21.webp";
 import { Link } from "@tanstack/react-router";
-import { SourceNote } from "../../SourceNote";
+import { SourceNote } from "../../shared/components/SourceNote";
 import { DocPage } from "./DocPage/DocPage";
 
 function ProductPage() {
@@ -53,7 +53,9 @@ function ProductPage() {
 					title: "Públicos e tarefas",
 					content: (
 						<section
-							className="docs-table"
+							className={
+								"docs-table max-w-full overflow-x-auto [&_table]:text-size-sm [&_table]:text-left [&_th]:py-4 [&_th]:px-3 [&_td]:py-4 [&_td]:px-3 [&_th]:border-b [&_th]:[border-bottom-style:solid] [&_th]:border-b-(--border) [&_td]:border-b [&_td]:[border-bottom-style:solid] [&_td]:border-b-(--border) [&_th]:align-top [&_td]:align-top [&_thead]:bg-(--secondary) [&_tbody_th]:font-semibold max-760:[&_th]:py-3 max-760:[&_th]:px-2 max-760:[&_td]:py-3 max-760:[&_td]:px-2 rounded-lg [&_table]:w-full [&_table]:leading-[1.65] [&_th]:whitespace-normal"
+							}
 							aria-label="Públicos e tarefas"
 							// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
 							tabIndex={0}
@@ -97,7 +99,11 @@ function ProductPage() {
 					id: "principios",
 					title: "Decisões que orientam a solução",
 					content: (
-						<ol className="docs-editorial-list">
+						<ol
+							className={
+								"docs-editorial-list [&_li]:border-l-(--border) [&_li]:mb-7 [&_p]:text-size-body [&_p]:text-(--muted-foreground) [&_p]:mt-2 [&_li]:pt-0 [&_li]:px-0 [&_li]:pb-6 [&_li]:border-l-0 [&_li]:border-b [&_li]:[border-left-style:solid] [&_li]:[border-bottom-style:solid] [&_li]:border-b-(--border)"
+							}
+						>
 							<li>
 								<strong>Referência sem consulta externa</strong>
 								<p>

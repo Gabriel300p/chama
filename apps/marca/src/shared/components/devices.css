@@ -1,0 +1,10 @@
+@layer components {
+	.device-mockup {
+		container-type: inline-size;
+	}
+}
+@layer base {
+	[data-device="tablet"] .screen-art {
+		color: #f5f5f5;
+	}
+}

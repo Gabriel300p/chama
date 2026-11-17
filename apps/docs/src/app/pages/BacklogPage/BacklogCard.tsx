@@ -1,8 +1,8 @@
 import { cn } from "@chama/ui/utils";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import type { BacklogHighlights } from "../../../content/backlog-highlights";
-import { backlogHref } from "../../../content/backlog-routes";
+import type { BacklogHighlights } from "../../../shared/content/backlog-highlights";
+import { backlogHref } from "../../../shared/content/backlog-routes";
 import { ConceptPreview } from "./ConceptPreview";
 
 export function BacklogCard({
@@ -40,8 +40,11 @@ export function BacklogCard({
 				</p>
 				<h2
 					className={cn(
-						"mt-3 font-display text-2xl font-medium leading-tight tracking-tight",
-						featured && "md:text-3xl",
+						"themed:font-brand-heading themed:font-display",
+						cn(
+							"mt-3 font-display text-2xl font-medium leading-tight tracking-tight",
+							featured && "md:text-3xl",
+						),
 					)}
 				>
 					{title}

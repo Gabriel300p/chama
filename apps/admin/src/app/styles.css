@@ -54,19 +54,21 @@
 	--status-attended: #86d3a7;
 	--status-pending: #f3cc79;
 }
-body {
-	min-width: 320px;
-}
-:focus-visible {
-	outline: 2px solid var(--focus);
-	outline-offset: 3px;
-}
-::selection {
-	background: var(--chama-ui-support-background);
-	color: var(--foreground);
-}
-* {
-	scrollbar-color: var(--border) transparent;
+@layer base {
+	body {
+		min-width: 320px;
+	}
+	:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 3px;
+	}
+	::selection {
+		background: var(--chama-ui-support-background);
+		color: var(--foreground);
+	}
+	* {
+		scrollbar-color: var(--border) transparent;
+	}
 }
 @keyframes admin-surface-enter {
 	from {

@@ -9,9 +9,13 @@ function TechnologyInventory() {
 		<div className="mt-6 space-y-8">
 			{groups.map((group) => (
 				<div key={group}>
-					<h3 className="mb-4 font-display text-lg">{group}</h3>
+					<h3 className="themed:font-brand-heading themed:font-display mb-4 font-display text-lg">
+						{group}
+					</h3>
 					<section
-						className="diagram-table"
+						className={
+							"diagram-table focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--docs-focus) focus-visible:outline-offset-3 overflow-auto max-w-full [&_table]:w-full [&_table]:min-w-162.5 [&_table]:border-collapse [&_table]:text-size-sm [&_:is(th,_td)]:p-3.5 [&_:is(th,_td)]:border [&_:is(th,_td)]:border-solid [&_:is(th,_td)]:border-(--border) [&_:is(th,_td)]:align-top [&_:is(th,_td)]:text-left [&_th]:bg-(--secondary) rounded-lg"
+						}
 						aria-label={`Tecnologias: ${group}`}
 						// biome-ignore lint/a11y/noNoninteractiveTabindex: the table scrolls horizontally and needs keyboard access.
 						tabIndex={0}

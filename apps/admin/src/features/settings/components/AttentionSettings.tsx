@@ -15,7 +15,9 @@ function AttentionSettings({
 			className="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between"
 		>
 			<div className="min-w-0">
-				<h3 className="text-sm font-semibold">Tempo de atenção</h3>
+				<h3 className="themed:font-brand-heading themed:font-display text-sm font-semibold">
+					Tempo de atenção
+				</h3>
 				<p
 					id="attention-description"
 					className="mt-1 text-sm text-muted-foreground"

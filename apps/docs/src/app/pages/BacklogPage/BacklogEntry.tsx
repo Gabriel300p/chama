@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import { backlogHref } from "../../../content/backlog-routes";
-import type { BacklogItem } from "../../../content/backlog-types";
+import { backlogHref } from "../../../shared/content/backlog-routes";
+import type { BacklogItem } from "../../../shared/content/backlog-types";
 
 export function BacklogEntry({
 	item,

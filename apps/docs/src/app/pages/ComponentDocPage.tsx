@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { SOURCE } from "../../content/source";
+import { SOURCE } from "../../shared/content/source";
 import { DocPage } from "./DocPage/DocPage";
 
 function ComponentDocPage({
@@ -73,7 +73,9 @@ function ComponentDocPage({
 					content: (
 						<>
 							<section
-								className="diagram-table"
+								className={
+									"diagram-table focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--docs-focus) focus-visible:outline-offset-3 overflow-auto max-w-full [&_table]:w-full [&_table]:min-w-162.5 [&_table]:border-collapse [&_table]:text-size-sm [&_:is(th,_td)]:p-3.5 [&_:is(th,_td)]:border [&_:is(th,_td)]:border-solid [&_:is(th,_td)]:border-(--border) [&_:is(th,_td)]:align-top [&_:is(th,_td)]:text-left [&_th]:bg-(--secondary) rounded-lg"
+								}
 								aria-label={`Propriedades de ${name}`}
 								// biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable property table needs keyboard access.
 								tabIndex={0}

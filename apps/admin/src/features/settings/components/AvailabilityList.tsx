@@ -22,7 +22,7 @@ function AvailabilityList({ settings }: { settings: AdminOperationSettings }) {
 		>
 			<h2
 				id="availability-heading"
-				className="font-display text-lg font-semibold tracking-tight"
+				className="themed:font-brand-heading themed:font-display font-display text-lg font-semibold tracking-tight"
 			>
 				Disponibilidade das lojas
 			</h2>

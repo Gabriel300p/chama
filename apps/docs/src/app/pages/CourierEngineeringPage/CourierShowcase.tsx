@@ -1,6 +1,6 @@
-import conversation from "../../../../docs/evidence/chama-engineering-showcases/courier-conversation.png";
-import history from "../../../../docs/evidence/chama-engineering-showcases/courier-history.png";
-import { ShowcaseCapture } from "../../../ShowcaseCapture";
+import conversation from "../../../../../../docs/evidence/chama-engineering-showcases/courier-conversation.png";
+import history from "../../../../../../docs/evidence/chama-engineering-showcases/courier-history.png";
+import { ShowcaseCapture } from "../../../shared/components/ShowcaseCapture";
 
 export function CourierShowcase() {
 	return (
@@ -26,7 +26,9 @@ export function CourierShowcase() {
 					caption="02 · Retomar o histórico. Conversas confirmadas continuam disponíveis para consulta."
 				/>
 			</div>
-			<h3>Confirmar depois de conversar</h3>
+			<h3 className="themed:font-brand-heading themed:font-display">
+				Confirmar depois de conversar
+			</h3>
 			<p>
 				O carrossel permite alternar os pedidos; a lista ajuda a escolher
 				diretamente uma conversa. Ligar e confirmar são ações separadas, para

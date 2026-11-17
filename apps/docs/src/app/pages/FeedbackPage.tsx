@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { FeedbackPlayground } from "../../FeedbackPlayground";
+import { FeedbackPlayground } from "../../shared/components/FeedbackPlayground";
 import { ComponentDocPage } from "./ComponentDocPage";
 
 function FeedbackPage() {

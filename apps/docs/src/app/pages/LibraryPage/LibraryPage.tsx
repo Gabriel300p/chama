@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Suspense } from "react";
-import { ComponentsByPath } from "../../../component-registry";
-import { NotFound } from "../../../NotFound";
+import { NotFound } from "../../../shared/components/NotFound";
+import { ComponentsByPath } from "../../navigation/component-registry";
 import { ComponentDocPage } from "../ComponentDocPage";
 import { LibraryEntries } from "./catalog";
 import { DemoComponents } from "./demo-registry";

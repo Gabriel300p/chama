@@ -17,7 +17,10 @@ function ReviewParticipants({
 			aria-labelledby={id}
 			className="rounded-2xl bg-secondary/70 p-4 sm:p-5"
 		>
-			<h3 id={id} className="sr-only">
+			<h3
+				id={id}
+				className="themed:font-brand-heading themed:font-display sr-only"
+			>
 				Sua loja e o entregador
 			</h3>
 			<div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">

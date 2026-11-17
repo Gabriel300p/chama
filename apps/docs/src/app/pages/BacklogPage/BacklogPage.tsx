@@ -1,7 +1,7 @@
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { BacklogGroups } from "../../../content/backlog";
-import { BacklogHighlights } from "../../../content/backlog-highlights";
+import { BacklogGroups } from "../../../shared/content/backlog";
+import { BacklogHighlights } from "../../../shared/content/backlog-highlights";
 import { BacklogCard } from "./BacklogCard";
 import { BacklogContainer } from "./BacklogContainer";
 import { BacklogEntry } from "./BacklogEntry";
@@ -20,7 +20,7 @@ function BacklogPage() {
 				<p className="text-xs font-medium uppercase tracking-widest text-editorial">
 					Evoluções em exploração
 				</p>
-				<h1 className="text-editorial-foreground mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+				<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display text-editorial-foreground mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
 					O próximo capítulo do Chama.
 				</h1>
 				<div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">

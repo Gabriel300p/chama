@@ -1,5 +1,5 @@
 import rules from "../../../../../docs/product/rules.md?raw";
-import { SOURCE } from "../../content/source";
+import { SOURCE } from "../../shared/content/source";
 import { DocPage } from "./DocPage/DocPage";
 
 function RulesPage() {
@@ -39,7 +39,7 @@ function RulesPage() {
 					title: "Documento integral",
 					content: (
 						<section
-							className="docs-rules-scroll"
+							className={"docs-rules-scroll max-h-[70vh] overflow-auto"}
 							aria-label="Regras canônicas completas"
 							// biome-ignore lint/a11y/noNoninteractiveTabindex: A scrollable source document needs keyboard access.
 							tabIndex={0}

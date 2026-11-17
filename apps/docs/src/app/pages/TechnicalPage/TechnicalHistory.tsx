@@ -1,12 +1,12 @@
-import { ExpandedExplanations } from "../../../content/diagram-explanations";
-import { sheetsFor } from "../../../content/diagrams";
-import { Resources } from "../../../content/resources";
-import { DiagramExplorer } from "../../../DiagramExplorer/DiagramExplorer";
+import { DiagramExplorer } from "../../../shared/components/DiagramExplorer/DiagramExplorer";
+import { ExpandedExplanations } from "../../../shared/content/diagram-explanations";
+import { sheetsFor } from "../../../shared/content/diagrams";
+import { Resources } from "../../../shared/content/resources";
 
 function TechnicalHistory() {
 	return (
 		<div>
-			<p className="docs-note">
+			<p className={"docs-note text-size-sm text-(--muted-foreground)"}>
 				Marco 02 v0.5 · proposta histórica. Os diagramas A01–A03 e seus
 				downloads preservam a semântica de origem; não descrevem integralmente a
 				topologia pública atual.

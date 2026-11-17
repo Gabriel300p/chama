@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import source from "../../../../../../docs/architecture/entregador-finalizacao.md?url&no-inline";
-import body from "../../../content/engineering/entregador.md?raw";
-import { documentSections } from "../../../DocumentContent/sections";
+import { documentSections } from "../../../shared/components/DocumentContent/sections";
+import body from "../../../shared/content/engineering/entregador.md?raw";
 import { DocPage } from "../DocPage/DocPage";
 import { AuditEvidence } from "./AuditEvidence";
 import { CourierShowcase } from "./CourierShowcase";

@@ -1,15 +1,13 @@
 @layer theme, base, components, utilities;
 /* Preserve the existing editorial reset; Marca opts into utilities without Preflight. */
 @import "tailwindcss/theme.css" layer(theme);
+@import "@chama/ui/tailwind-theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "./styles/editorial.css";
 @import "@chama/assets/tokens.css";
 @import "@chama/assets/brand/guide.css";
-@import "./components/devices.css";
+@import "./shared/components/devices.css";
 
 /* Semantic output keeps the approved block layout of the live feedback. */
-.ui-feedback {
-	display: block;
-}
 
 @source "./";

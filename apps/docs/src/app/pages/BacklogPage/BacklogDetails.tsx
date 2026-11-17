@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { BacklogItem } from "../../../content/backlog-types";
+import type { BacklogItem } from "../../../shared/content/backlog-types";
 
 export function BacklogDetails({ item }: { item: BacklogItem }) {
 	return (

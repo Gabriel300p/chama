@@ -15,7 +15,9 @@ function QueryNotice({
 	if (loading)
 		return (
 			<div
-				className="loading-state space-y-5 rounded-2xl bg-card"
+				className={
+					"p-6 min-h-57.5 text-(--muted-foreground) text-size-sm loading-state space-y-5 rounded-2xl bg-card"
+				}
 				aria-busy="true"
 				aria-live="polite"
 			>
@@ -36,7 +38,7 @@ function QueryNotice({
 			>
 				<WarningCircleIcon className="size-6 shrink-0 text-destructive" />
 				<div className="flex-1">
-					<h2 className="text-base">
+					<h2 className="themed:font-brand-heading themed:font-display text-base">
 						{hasData
 							? "Não conseguimos atualizar os contatos"
 							: "Não conseguimos carregar os contatos"}

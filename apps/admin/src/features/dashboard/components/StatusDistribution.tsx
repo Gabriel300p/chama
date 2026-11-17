@@ -22,7 +22,10 @@ function StatusDistribution({
 			aria-labelledby="status-heading"
 			className="flex h-full min-w-0 flex-col rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
 		>
-			<h2 id="status-heading" className="font-display text-lg font-semibold">
+			<h2
+				id="status-heading"
+				className="themed:font-brand-heading themed:font-display font-display text-lg font-semibold"
+			>
 				Situação das solicitações
 			</h2>
 			<p className="mt-2 text-xs leading-relaxed text-muted-foreground">

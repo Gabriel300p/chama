@@ -137,7 +137,7 @@ function CrudMobileRecordCard({
 				{card.avatar ? <div className="shrink-0">{card.avatar}</div> : null}
 
 				<div className="min-w-0 flex-1 pt-0.5">
-					<h3 className="truncate text-[15px] leading-5 font-semibold text-foreground">
+					<h3 className="themed:font-brand-heading themed:font-display truncate text-[15px] leading-5 font-semibold text-foreground">
 						{card.title}
 					</h3>
 					{card.subtitle ? (

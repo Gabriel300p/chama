@@ -15,12 +15,21 @@ function Pagination({
 	const pages = Math.max(1, Math.ceil(total / pageSize));
 	if (total <= pageSize)
 		return (
-			<p className="result-count">
+			<p
+				className={
+					"text-size-sm text-(--muted-foreground) py-5 px-6 result-count"
+				}
+			>
 				{total} {total === 1 ? "contato" : "contatos"}
 			</p>
 		);
 	return (
-		<nav className="pagination" aria-label="Páginas dos contatos">
+		<nav
+			className={
+				"pagination max-760:p-4 max-760:flex-wrap max-760:[&_>_div]:ml-auto themed:border-(--border) themed:text-(--foreground)"
+			}
+			aria-label="Páginas dos contatos"
+		>
 			<span>
 				{(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} de{" "}
 				{total}

@@ -114,7 +114,7 @@ export function ConversationHistory({
 		<>
 			<ul
 				ref={listRef}
-				className="contact-list history-virtual-list"
+				className={"contact-list history-virtual-list relative"}
 				aria-label="Conversas anteriores"
 				style={{ height: virtualizer.getTotalSize() }}
 				onFocusCapture={(event) => {
@@ -156,16 +156,23 @@ export function ConversationHistory({
 			</ul>
 			<div
 				ref={sentinelRef}
-				className="history-sentinel"
+				className={"history-sentinel min-h-0.25"}
 				data-loaded={count}
 				data-total={contacts.length}
 			>
-				<output className="sr-only" aria-live="polite">
+				<output
+					className={
+						"sr-only absolute w-0.25 h-0.25 overflow-hidden whitespace-nowrap"
+					}
+					aria-live="polite"
+				>
 					{count} de {contacts.length} conversas disponíveis
 				</output>
 				{hasMore && (
 					<button
-						className="history-load-accessible"
+						className={
+							"history-load-accessible [&:not(:focus)]:absolute [&:not(:focus)]:w-0.25 [&:not(:focus)]:h-0.25 [&:not(:focus)]:overflow-hidden [&:not(:focus)]:whitespace-nowrap focus:block focus:min-h-11 focus:my-3 focus:mx-auto focus:py-2 focus:px-4 focus:rounded-xl focus:bg-[#252729] focus:text-[#f2f1ef]"
+						}
 						type="button"
 						onClick={loadMore}
 					>

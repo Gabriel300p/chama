@@ -41,7 +41,8 @@
     "./primitives/button": "./src/primitives/Button/Button.tsx",
     "./composites/toast": "./src/composites/Toast/index.ts",
     "./composites/service-notice": "./src/composites/ServiceNotice/ServiceNotice.tsx",
-    "./composites/contact-detail": "./src/composites/ContactDetail/ContactDetail.tsx"
+    "./composites/contact-detail": "./src/composites/ContactDetail/ContactDetail.tsx",
+    "./tailwind-theme.css": "./src/tailwind-theme.css"
   },
   "dependencies": {
     "@chama/assets": "*",

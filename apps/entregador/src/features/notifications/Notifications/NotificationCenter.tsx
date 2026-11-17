@@ -54,7 +54,9 @@ export function NotificationCenter({
 				<Drawer.Close asChild>
 					<button
 						type="button"
-						className="notice-row"
+						className={
+							'notice-row flex gap-3 text-left items-center py-3.75 px-0 w-full border-0 border-b border-solid border-b-[#ffffff0b] text-inherit bg-none min-h-22 [&_>_span]:flex-1 [&_>_span]:min-w-0 [&_strong]:text-size-sm [&_strong]:block [&_span_>_span]:text-size-caption [&_span_>_span]:text-[#e1c7b6] [&_span_>_span]:block [&_span_>_span]:mt-1 [&_small]:text-size-caption [&_small]:text-[#c6b6ab] [&_small]:block [&_small]:mt-1.25 [&_small]:leading-normal [&_i]:w-1.5 [&_i]:h-1.5 [&_i]:rounded-full [&_>_.store-logo]:flex-[0_0_44px] [&_>_.store-logo]:w-11 [&_>_.store-logo]:h-11 [&_.notice-copy_>_span]:text-[#d3d8d5] [&_.notice-copy_>_span]:text-size-xs [&_.notice-copy_>_span]:leading-[1.45] [&_.notice-copy_>_span]:mt-1 [&_.notice-copy_small]:text-[#aab4ae] [&_.notice-copy_small]:text-size-caption [&_.notice-copy_small]:leading-normal [&_.notice-copy_small]:mt-1.25 [&_i]:bg-[#7cc9b7] [&_i]:flex-[0_0_6px] [&[data-read="true"]]:opacity-100 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[#7cc9b7] focus-visible:-outline-offset-2 focus-visible:rounded-[10px]'
+						}
 						data-contact-id={contact.id}
 						disabled={busy}
 						onClick={() => select(notice)}
@@ -93,7 +95,13 @@ export function NotificationCenter({
 	};
 	return (
 		<>
-			<output className="sr-only" aria-live="polite" aria-atomic="true">
+			<output
+				className={
+					"sr-only absolute w-0.25 h-0.25 overflow-hidden whitespace-nowrap"
+				}
+				aria-live="polite"
+				aria-atomic="true"
+			>
 				{!open ? notifications.announcement : ""}
 			</output>
 			<Drawer.Root
@@ -112,7 +120,9 @@ export function NotificationCenter({
 				}}
 			>
 				<Drawer.Trigger
-					className="notice-trigger notification-trigger relative grid size-12 shrink-0 place-items-center rounded-full border-0 bg-(--surface-raised) text-[#7cc9b7]"
+					className={
+						'notice-trigger notification-trigger relative grid size-12 shrink-0 place-items-center rounded-full border-0 bg-(--surface-raised) text-inherit [&_#notice-count]:bg-[#a7c4b5] [&_#notice-count]:text-[#134e4a] [&_#notice-count]:border-(--bg) [&[data-pulsing="true"]]:animate-[notification-pulse_450ms_ease-in-out_2]'
+					}
 					data-pulsing={notifications.phase === "pulsing"}
 					data-pulse-id={notifications.pulseId}
 					aria-label={`Notificações, ${unread} não lidas`}
@@ -129,9 +139,15 @@ export function NotificationCenter({
 					)}
 				</Drawer.Trigger>
 				<Drawer.Portal>
-					<Drawer.Overlay className="courier-drawer-overlay" />
+					<Drawer.Overlay
+						className={
+							"courier-drawer-overlay fixed inset-0 z-30 backdrop-blur-[4px] bg-[#000c]"
+						}
+					/>
 					<Drawer.Content
-						className="courier-drawer"
+						className={
+							"courier-drawer fixed z-31 bottom-0 left-[50%] w-full max-w-120 max-h-[88dvh] flex flex-col pt-3 px-5.5 pb-[calc(24px_+_env(safe-area-inset-bottom))] [&_h2]:font-[family-name:Manrope,_system-ui,_sans-serif] [&_svg]:stroke-[none] [&_.store-logo]:w-11 [&_.store-logo]:h-11 [&_.store-logo_svg]:stroke-current motion-reduce:duration-80 bg-(--surface) text-(--text) font-[family-name:var(--font-body)] shadow-[0_-16px_64px_#0008] rounded-[28px_28px_0_0] [&_.drawer-heading_h2]:font-[family-name:var(--font-display)] [&_.drawer-heading_h2]:text-size-[25px] [&_.drawer-heading_h2]:font-[650] [&_.drawer-heading_p]:text-[#aaafac]"
+						}
 						aria-describedby="notification-description"
 						onCloseAutoFocus={(event) => {
 							if (navigating.current) {
@@ -141,10 +157,16 @@ export function NotificationCenter({
 						}}
 					>
 						<Drawer.Handle
-							className="courier-drawer-handle"
+							className={
+								"courier-drawer-handle w-10.5 h-1.25 shrink-0 mt-0 mx-auto mb-5.5 bg-[#606b65]"
+							}
 							aria-label="Arrastar para fechar notificações"
 						/>
-						<div className="drawer-heading">
+						<div
+							className={
+								"drawer-heading flex shrink-0 items-center justify-between mb-6 [&_h2]:font-[family-name:ChamaBricolage,_sans-serif] [&_h2]:text-size-[27px] [&_h2]:font-semibold [&_p]:text-size-xs [&_p]:text-[#c1b5ac] [&_p]:mt-1.25"
+							}
+						>
 							<div>
 								<Drawer.Title>Notificações</Drawer.Title>
 								<Drawer.Description id="notification-description">
@@ -154,40 +176,77 @@ export function NotificationCenter({
 								</Drawer.Description>
 							</div>
 							<Drawer.Close
-								className="icon-button"
+								className={
+									"icon-button grid place-items-center w-11 h-11 border border-solid border-[#ffffff20] rounded-full bg-[#ffffff05] text-(--text)"
+								}
 								aria-label="Fechar notificações"
 							>
 								<XIcon size={20} />
 							</Drawer.Close>
 						</div>
-						<output className="sr-only" aria-live="polite" aria-atomic="true">
+						<output
+							className={
+								"sr-only absolute w-0.25 h-0.25 overflow-hidden whitespace-nowrap"
+							}
+							aria-live="polite"
+							aria-atomic="true"
+						>
 							{open ? notifications.announcement : ""}
 						</output>
-						<div className="notice-scroll">
-							<section className="notice-group" aria-labelledby="unread-title">
-								<h3 id="unread-title">
+						<div
+							className={
+								"notice-scroll min-h-0 overflow-auto overscroll-contain pt-0 px-0.5 pb-0.5"
+							}
+						>
+							<section
+								className={
+									"notice-group [&_+_.notice-group]:mt-6.5 [&_h3]:flex [&_h3]:items-baseline [&_h3]:gap-2 [&_h3]:font-[650] [&_h3]:text-size-base [&_h3]:leading-[1.4] [&_h3]:font-[family-name:var(--font-display)] [&_h3]:text-(--text) [&_h3]:mt-0 [&_h3]:mx-0 [&_h3]:mb-2 [&_h3_>_span]:text-[#aab4ae] [&_h3_>_span]:font-medium [&_h3_>_span]:text-size-caption [&_h3_>_span]:leading-none [&_h3_>_span]:font-[family-name:var(--font-body)] [&_.notice-row]:min-h-23.5 [&_.notice-row]:border-b-[#ffffff0c] [&_.notice-row]:py-4 [&_.notice-row]:px-0 [&_.notice-row]:gap-3"
+								}
+								aria-labelledby="unread-title"
+							>
+								<h3
+									className="themed:font-brand-heading themed:font-display"
+									id="unread-title"
+								>
 									Não lidas <span>{unread}</span>
 								</h3>
 								{unread ? (
-									<ul className="notice-list">
+									<ul className={"notice-list list-none m-0 p-0"}>
 										{notifications.unread.map(row)}
 									</ul>
 								) : (
-									<p className="notice-empty">Nenhum aviso novo por aqui.</p>
+									<p
+										className={
+											"notice-empty text-[#aab4ae] text-size-label leading-[1.6] py-4 px-0"
+										}
+									>
+										Nenhum aviso novo por aqui.
+									</p>
 								)}
 							</section>
 							{notifications.read.length > 0 && (
 								<section
-									className="notice-group notice-read"
+									className={
+										"notice-group notice-read [&_+_.notice-group]:mt-6.5 [&_h3]:flex [&_h3]:items-baseline [&_h3]:gap-2 [&_h3]:font-[650] [&_h3]:text-size-base [&_h3]:leading-[1.4] [&_h3]:font-[family-name:var(--font-display)] [&_h3]:text-(--text) [&_h3]:mt-0 [&_h3]:mx-0 [&_h3]:mb-2 [&_h3_>_span]:text-[#aab4ae] [&_h3_>_span]:font-medium [&_h3_>_span]:text-size-caption [&_h3_>_span]:leading-none [&_h3_>_span]:font-[family-name:var(--font-body)] [&_.notice-row]:min-h-23.5 [&_.notice-row]:border-b-[#ffffff0c] [&_.notice-row]:py-4 [&_.notice-row]:px-0 [&_.notice-row]:gap-3"
+									}
 									aria-labelledby="read-title"
 								>
-									<div className="notice-read-heading">
-										<h3 id="read-title">
+									<div
+										className={
+											"notice-read-heading flex items-center justify-between gap-3 [&_h3]:m-0"
+										}
+									>
+										<h3
+											className="themed:font-brand-heading themed:font-display"
+											id="read-title"
+										>
 											Lidas <span>{notifications.read.length}</span>
 										</h3>
 										<button
 											type="button"
-											className="list-toggle"
+											className={
+												'list-toggle flex items-center justify-center gap-1.5 shrink-0 min-w-11 h-11 border-0 rounded-xl p-0 bg-transparent text-[#d0cbc5] text-size-caption font-medium [&_svg]:w-4.5 [&_svg]:h-4.5 [&_svg]:transition-[transform] [&_svg]:duration-320 [&_svg]:ease-[cubic-bezier(0.22,_1,_0.36,_1)] [&[aria-expanded="true"]_svg]:transform-[rotate(180deg)] motion-reduce:[&_svg]:duration-80'
+											}
 											aria-expanded={readOpen}
 											aria-controls="read-notifications"
 											aria-label={`${readOpen ? "Recolher" : "Expandir"} notificações lidas`}
@@ -198,13 +257,19 @@ export function NotificationCenter({
 									</div>
 									<div
 										id="read-notifications"
-										className="pending-accordion"
+										className={
+											'pending-accordion grid grid-rows-[0fr] opacity-0 [&[data-open="true"]]:grid-rows-[1fr] [&[data-open="true"]]:opacity-100 motion-reduce:duration-80'
+										}
 										data-open={readOpen}
 										inert={!readOpen}
 										aria-hidden={!readOpen}
 									>
-										<div className="pending-accordion-content">
-											<ul className="notice-list">
+										<div
+											className={
+												"pending-accordion-content min-h-0 overflow-hidden"
+											}
+										>
+											<ul className={"notice-list list-none m-0 p-0"}>
 												{readOpen && notifications.read.map(row)}
 											</ul>
 										</div>

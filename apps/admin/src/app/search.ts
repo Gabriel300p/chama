@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ContactRouteSearchSchema } from "../features/contacts/search";
+import { ContactRouteSearchSchema } from "../features/contacts/index";
 
 const AdminSearchSchema = ContactRouteSearchSchema.extend({
 	hidden: z.string().catch(""),

@@ -20,7 +20,9 @@ function Brand({
 	if (variant === "approved") {
 		return (
 			<Element
-				className="brand-approved"
+				className={
+					'brand-approved themed:inline-flex themed:shrink-0 themed:items-center themed:[&_img]:block themed:[&_img]:w-33 themed:[&_img]:h-auto themed:[&[data-compact="true"]_img]:w-8 themed:[&_.brand-on-dark]:hidden theme-dark:[&_.brand-on-light]:hidden theme-dark:[&_.brand-on-dark]:block'
+				}
 				data-compact={compact}
 				{...linkProps}
 				translate="no"
@@ -43,7 +45,13 @@ function Brand({
 		);
 	}
 	return (
-		<Element className="brand" {...linkProps} translate="no">
+		<Element
+			className={
+				"text-size-3xl font-extrabold tracking-[-0.04em] leading-none inline-flex items-baseline shrink-0 [&_>_span]:text-[#b84e38] [&_>_span]:ml-0.25 brand"
+			}
+			{...linkProps}
+			translate="no"
+		>
 			{compact ? "c" : "chama"}
 			<span aria-hidden="true">.</span>
 		</Element>

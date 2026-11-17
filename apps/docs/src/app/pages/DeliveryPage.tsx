@@ -5,7 +5,7 @@ import checks from "../../../../../docs/evidence/chama-shared-service/checks.jso
 import readback from "../../../../../docs/evidence/chama-shared-service/https-readback.json?url&no-inline";
 import report from "../../../../../docs/evidence/chama-shared-service/https-report.json?url&no-inline";
 import restart from "../../../../../docs/evidence/chama-shared-service/process-restart.json?url&no-inline";
-import { DemoLinks } from "../../DemoLinks";
+import { DemoLinks } from "../../shared/components/DemoLinks";
 import { DocPage } from "./DocPage/DocPage";
 
 function DeliveryPage() {
@@ -22,7 +22,9 @@ function DeliveryPage() {
 						<>
 							<div className="case-scope">
 								<div>
-									<h3>Loja</h3>
+									<h3 className="themed:font-brand-heading themed:font-display">
+										Loja
+									</h3>
 									<p>
 										Referência e mensagem, edição do contato na sessão,
 										validação, confirmação de duplicidade, envio e
@@ -32,7 +34,9 @@ function DeliveryPage() {
 									</p>
 								</div>
 								<div>
-									<h3>Entregador</h3>
+									<h3 className="themed:font-brand-heading themed:font-display">
+										Entregador
+									</h3>
 									<p>
 										Contexto do pedido, carrossel de contatos, abertura do
 										discador e confirmação explícita pelo entregador. PWA
@@ -42,7 +46,9 @@ function DeliveryPage() {
 									</p>
 								</div>
 								<div>
-									<h3>Admin</h3>
+									<h3 className="themed:font-brand-heading themed:font-display">
+										Admin
+									</h3>
 									<p>
 										Dashboard visual, contatos, lojas e entregadores com
 										filtros, detalhe e exportação. Atividade recente integra o
@@ -52,7 +58,9 @@ function DeliveryPage() {
 									</p>
 								</div>
 								<div>
-									<h3>Marca e documentação</h3>
+									<h3 className="themed:font-brand-heading themed:font-display">
+										Marca e documentação
+									</h3>
 									<p>
 										Landing React, identidade aprovada, temas claro e escuro,
 										diagramas e 24 componentes e composições documentados. No
@@ -137,7 +145,11 @@ function DeliveryPage() {
 					title: "O mesmo registro atravessa os três apps",
 					content: (
 						<>
-							<div className="docs-callout">
+							<div
+								className={
+									'docs-callout bg-(--central-editorial-soft) border-solid border-l-(--central-editorial) my-6 [&_p]:mt-2 border-0 rounded-[10px] p-7 [&_strong]:text-(--central-editorial) [&_strong]:block [&_strong]:font-[family-name:"Chama_Display",_sans-serif] [&_strong]:text-size-xl [&_strong]:font-[550] max-760:p-6'
+								}
+							>
 								<strong>Uma sessão demonstrativa compartilhada</strong>
 								<p>
 									A Loja registra o pedido na API em memória. Os outros apps
@@ -201,7 +213,11 @@ function DeliveryPage() {
 									</a>
 								</li>
 							</ul>
-							<details className="brand-history">
+							<details
+								className={
+									"brand-history [&_summary]:cursor-pointer [&_summary]:min-h-12 [&_summary]:py-3 [&_summary]:text-(--chama-ui-link)"
+								}
+							>
 								<summary>Consultar evidência de uma revisão anterior</summary>
 								<p>
 									A Foundation v0.1 corresponde a uma implementação anterior.

@@ -109,7 +109,7 @@ function ContactResults({
 				<>
 					<div className="flex min-h-64 flex-col items-center justify-center px-6 py-10 text-center">
 						<ChatsCircleIcon className="mb-4 size-8 text-muted-foreground" />
-						<h2 className="font-display text-lg font-[550]">
+						<h2 className="themed:font-brand-heading themed:font-display font-display text-lg font-[550]">
 							Nenhum contato corresponde aos filtros
 						</h2>
 						<p className="mt-2 max-w-sm text-sm text-muted-foreground">

@@ -30,7 +30,7 @@ function PendingRequests({
 				<div className="min-w-0 flex-1">
 					<h2
 						id="pending-title"
-						className="font-display text-xl font-medium tracking-tight"
+						className="themed:font-brand-heading themed:font-display font-display text-xl font-medium tracking-tight"
 					>
 						{pending.length ? "Aguardando retorno" : "Da loja ao entregador"}
 					</h2>

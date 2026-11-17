@@ -33,7 +33,7 @@ function VolumeChart({
 				<div>
 					<h2
 						id="volume-heading"
-						className="font-display text-xl font-semibold"
+						className="themed:font-brand-heading themed:font-display font-display text-xl font-semibold"
 					>
 						Evolução das solicitações
 					</h2>

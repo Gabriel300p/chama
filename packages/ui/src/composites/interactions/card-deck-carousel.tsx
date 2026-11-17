@@ -397,7 +397,12 @@ export default function CardDeckCarousel({
 	return (
 		<section
 			ref={rootRef}
-			className={["cd-root", className].filter(Boolean).join(" ")}
+			className={[
+				"cd-root relative w-full flex flex-col items-center justify-center gap-[clamp(28px,_5vh,_52px)] overflow-clip bg-(--cd-bg) text-(--cd-ink) outline-none pt-16 px-4 pb-6 box-border focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--cd-ink) focus-visible:outline-offset-4",
+				className,
+			]
+				.filter(Boolean)
+				.join(" ")}
 			style={
 				{
 					height,
@@ -433,7 +438,9 @@ export default function CardDeckCarousel({
 		>
 			<div
 				ref={deckRef}
-				className="cd-deck"
+				className={
+					"cd-deck relative w-(--cd-w) max-w-full aspect-[var(--cd-aspect)] touch-pan-y [&[data-content]]:aspect-[auto] [&[data-content]]:transition-[height] [&[data-content]]:duration-240 [&[data-content]]:ease-[cubic-bezier(0.2,_0.8,_0.2,_1)] [&[data-content]_.cd-card]:bottom-auto [&[data-content]_.cd-card]:h-auto motion-reduce:[&[data-content]]:transition-none [&:not([data-content])]:max-h-[calc(var(--cd-h)_*_0.62)] [&:not([data-content])]:max-w-[min(100%,_calc(var(--cd-h)_*_0.62_*_var(--cd-ar)))]"
+				}
 				data-content={autoHeight || undefined}
 				style={autoHeight ? { height: deckHeight } : undefined}
 			>
@@ -454,7 +461,9 @@ export default function CardDeckCarousel({
 						<div
 							key={slide.id ?? i}
 							ref={isTop ? activeRef : undefined}
-							className="cd-card"
+							className={
+								'cd-card absolute inset-0 rounded-[18px] overflow-hidden bg-[#d9d5cc] shadow-[0_1px_2px_#0001,_0_30px_60px_-30px_#0007] [&[data-top="1"]]:cursor-grab [&[data-drag="1"]]:cursor-grabbing [&[data-drag="1"]]:transition-none [&[data-snap="1"]]:transition-none [&_img]:absolute [&_img]:inset-0 [&_img]:w-full [&_img]:h-full [&_img]:max-w-none [&_img]:object-cover [&_img]:block [&_img]:pointer-events-none [&_img]:select-none motion-reduce:transition-[opacity] motion-reduce:duration-80 motion-reduce:ease-[ease] motion-reduce:[&[data-fly="1"]]:transition-[opacity] motion-reduce:[&[data-fly="1"]]:duration-80 motion-reduce:[&[data-fly="1"]]:ease-[ease] [&[data-drag="1"]]:select-none'
+							}
 							data-top={isTop ? "1" : "0"}
 							data-drag={o?.mode === "drag" ? "1" : "0"}
 							data-fly={o?.mode === "fly" ? "1" : "0"}
@@ -509,10 +518,16 @@ export default function CardDeckCarousel({
 					);
 				})}
 			</div>
-			<div className="cd-meta">
+			<div
+				className={
+					"cd-meta flex items-center gap-[clamp(16px,_3vw,_32px)] w-[min(var(--cd-w),_100%)] max-w-140"
+				}
+			>
 				<button
 					type="button"
-					className="cd-btn"
+					className={
+						"cd-btn appearance-none border border-solid border-(--cd-line) bg-transparent text-inherit w-11 h-11 rounded-full grid place-items-center cursor-pointer flex-none transition-[background,color] duration-200 ease-[ease] disabled:opacity-30 disabled:cursor-default [&:active:not(:disabled)]:transform-[scale(0.97)] [&_svg]:stroke-current [&_svg]:stroke-[1.4] [&_svg]:fill-[none] [&_svg]:pointer-events-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--cd-ink) focus-visible:outline-offset-3"
+					}
 					aria-label={labels.previous}
 					disabled={disabled || n < 2 || (!loop && top === 0)}
 					onClick={() => move(-1)}
@@ -520,19 +535,46 @@ export default function CardDeckCarousel({
 					<ArrowLeft size={16} />
 				</button>
 				{showCaption && (
-					<div className="cd-cap" key={active?.id ?? top} aria-hidden="true">
-						{active?.title && <span className="cd-title">{active.title}</span>}
+					<div
+						className={
+							"cd-cap flex-1 min-w-0 overflow-hidden pb-[0.2em] [&_>_*]:block [&_>_*]:animate-[cd-in_0.6s_cubic-bezier(0.2,_0.8,_0.2,_1)_both] motion-reduce:[&_>_*]:animate-none"
+						}
+						key={active?.id ?? top}
+						aria-hidden="true"
+					>
+						{active?.title && (
+							<span
+								className={
+									"cd-title font-medium text-size-[clamp(18px,_2.2vw,_24px)] leading-[1.15] font-[family-name:ui-serif,_Georgia,_serif] tracking-[-0.01em] whitespace-nowrap overflow-hidden text-ellipsis"
+								}
+							>
+								{active.title}
+							</span>
+						)}
 						{active?.caption && (
-							<span className="cd-sub">{active.caption}</span>
+							<span
+								className={
+									"cd-sub mt-1 font-normal text-size-label leading-[1.4] font-[family-name:system-ui,_sans-serif] text-(--cd-muted)"
+								}
+							>
+								{active.caption}
+							</span>
 						)}
 					</div>
 				)}
-				<span className="cd-count" aria-hidden="true">
+				<span
+					className={
+						"cd-count font-medium text-size-xs leading-none font-[family-name:ui-monospace,_monospace] tracking-[0.14em] text-(--cd-muted) [&_b]:text-(--cd-ink) [&_b]:font-medium"
+					}
+					aria-hidden="true"
+				>
 					<b>{n ? pad2(top + 1) : "00"}</b> / {pad2(n)}
 				</span>
 				<button
 					type="button"
-					className="cd-btn"
+					className={
+						"cd-btn appearance-none border border-solid border-(--cd-line) bg-transparent text-inherit w-11 h-11 rounded-full grid place-items-center cursor-pointer flex-none transition-[background,color] duration-200 ease-[ease] disabled:opacity-30 disabled:cursor-default [&:active:not(:disabled)]:transform-[scale(0.97)] [&_svg]:stroke-current [&_svg]:stroke-[1.4] [&_svg]:fill-[none] [&_svg]:pointer-events-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--cd-ink) focus-visible:outline-offset-3"
+					}
 					aria-label={labels.next}
 					disabled={disabled || n < 2 || (!loop && top === n - 1)}
 					onClick={() => move(1)}
@@ -540,7 +582,12 @@ export default function CardDeckCarousel({
 					<ArrowRight size={16} />
 				</button>
 			</div>
-			<output className="cd-sr" aria-live="polite">
+			<output
+				className={
+					"cd-sr absolute w-0.25 h-0.25 overflow-hidden whitespace-nowrap"
+				}
+				aria-live="polite"
+			>
 				{n
 					? `Cartão ${top + 1} de ${n}${active?.title ? `: ${active.title}` : ""}`
 					: "Nenhum cartão"}

@@ -19,7 +19,10 @@ function PendingContacts({
 			aria-labelledby="pending-heading"
 			className="h-full min-w-0 rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
 		>
-			<h2 id="pending-heading" className="font-display text-lg font-semibold">
+			<h2
+				id="pending-heading"
+				className="themed:font-brand-heading themed:font-display font-display text-lg font-semibold"
+			>
 				Mais tempo aguardando
 			</h2>
 			<p className="mt-2 text-xs leading-relaxed text-muted-foreground">

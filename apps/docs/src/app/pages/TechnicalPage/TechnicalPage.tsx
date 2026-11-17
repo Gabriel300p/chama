@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { TechnicalDocuments } from "../../../content/technical-documents";
-import { DocumentContent } from "../../../DocumentContent/DocumentContent";
-import { NotFound } from "../../../NotFound";
+import { DocumentContent } from "../../../shared/components/DocumentContent/DocumentContent";
+import { NotFound } from "../../../shared/components/NotFound";
+import { TechnicalDocuments } from "../../../shared/content/technical-documents";
 import { DocPage } from "../DocPage/DocPage";
 import { ArchitectureMap } from "./ArchitectureMap";
 import { TechnicalArchive } from "./TechnicalArchive";

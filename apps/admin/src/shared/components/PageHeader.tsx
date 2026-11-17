@@ -27,7 +27,7 @@ function PageHeader({
 			)}
 		>
 			<div className="min-w-0">
-				<h1 className="font-display text-[28px] font-[650] tracking-tight sm:text-[32px]">
+				<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display font-display text-[28px] font-[650] tracking-tight sm:text-[32px]">
 					{title}
 				</h1>
 				{description && (

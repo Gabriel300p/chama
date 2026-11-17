@@ -21,7 +21,7 @@ function AvailabilityCard({
 	return (
 		<li className="flex min-w-0 flex-col rounded-2xl border border-border/60 bg-secondary/20 p-4 sm:p-5">
 			<div className="flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3">
-				<h3 className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+				<h3 className="themed:font-brand-heading themed:font-display flex min-w-0 items-center gap-2 text-sm font-semibold">
 					<StorefrontIcon
 						aria-hidden="true"
 						className="size-4 shrink-0 text-muted-foreground"

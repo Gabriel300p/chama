@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Resources } from "../../content/resources";
-import { F01Explorer } from "../../F01Explorer";
-import { SourceNote } from "../../SourceNote";
+import { F01Explorer } from "../../shared/components/F01Explorer";
+import { SourceNote } from "../../shared/components/SourceNote";
+import { Resources } from "../../shared/content/resources";
 import { DocPage } from "./DocPage/DocPage";
 
 function RequestPage() {

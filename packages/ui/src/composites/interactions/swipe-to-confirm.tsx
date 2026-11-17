@@ -1,4 +1,6 @@
-"use client";
+import { cn } from "../../cn";
+
+("use client");
 
 import { ArrowRight, Check, LoaderCircle, X } from "lucide-react";
 import { Dialog } from "radix-ui";
@@ -268,7 +270,7 @@ export function SwipeToConfirm({
 	};
 	return (
 		<div
-			className={`stc-root ${className}`}
+			className={`stc-root w-full font-[family-name:var(--stc-font,_inherit)] [&[data-disabled]_.stc-track]:opacity-50 [&[data-state="done"]_.stc-track]:bg-[var(--stc-success,_#22c55e)] [&[data-state="done"]_.stc-success]:opacity-100 [&[data-state="done"]_.stc-success]:transform-none [&[data-state="done"]_.stc-knob]:opacity-0 [&[data-state="done"]_.stc-knob]:scale-[0.5] [&[data-state="done"]_.stc-fill-mask]:opacity-0 [&[data-state="error"]_.stc-fill-mask]:opacity-0 [&[data-state="done"]_.stc-label]:opacity-0 [&[data-state="loading"]_.stc-label]:opacity-0 [&[data-state="error"]_.stc-knob]:bg-(--stc-danger) [&[data-state="error"]_.stc-knob]:text-white [&[data-state="error"]_.stc-label]:pl-11 [&[data-state="error"]_.stc-label]:text-size-xs [&[data-state="error"]_.stc-label]:opacity-100 ${className}`}
 			data-state={state}
 			data-disabled={
 				(disabled && state !== "loading" && state !== "done") || undefined
@@ -286,22 +288,45 @@ export function SwipeToConfirm({
 		>
 			<div
 				ref={track}
-				className="stc-track"
+				className={
+					"stc-track relative h-16 select-none overflow-hidden rounded-full bg-[var(--stc-track,_var(--stc-muted))] touch-pan-y isolate [&[data-armed]_.stc-label]:text-size-xs [&[data-armed]_.stc-label]:pl-10 [&[data-dragging]_.stc-knob]:cursor-grabbing [&[data-dragging]_.stc-knob]:scale-[1.03] motion-reduce:duration-80 motion-reduce:[&[data-dragging]_.stc-knob]:scale-[1]"
+				}
 				data-dragging={dragging || undefined}
 				data-armed={armed || undefined}
 				aria-busy={state === "loading"}
 			>
-				<div className="stc-fill-mask" aria-hidden="true">
-					<div ref={fill} className="stc-fill" />
+				<div
+					className={
+						"stc-fill-mask absolute inset-0 pointer-events-none transition-[opacity] duration-200 ease-[ease] motion-reduce:duration-80"
+					}
+					aria-hidden="true"
+				>
+					<div
+						ref={fill}
+						className={
+							"stc-fill absolute inset-[0_auto_0_0] w-16 rounded-full bg-[var(--stc-fill,_var(--stc-tint))] opacity-22"
+						}
+					/>
 				</div>
-				<div ref={text} className="stc-label" aria-hidden="true">
+				<div
+					ref={text}
+					className={
+						"stc-label absolute inset-0 grid place-items-center pointer-events-none opacity-[var(--stc-fade,_1)] text-size-[var(--stc-label-size,_17px)] font-semibold leading-[1.3] text-[var(--stc-label-color,_var(--stc-text))] transition-[opacity] duration-140 ease-[ease] motion-reduce:duration-80"
+					}
+					aria-hidden="true"
+				>
 					{state === "error"
 						? "Deslize para tentar novamente"
 						: armed
 							? "Toque novamente para confirmar"
 							: label}
 				</div>
-				<div className="stc-success" aria-hidden="true">
+				<div
+					className={
+						"stc-success absolute inset-0 flex items-center justify-center gap-2 text-size-[var(--stc-label-size,_17px)] font-[650] text-[var(--stc-success-ink,_#052e16)] opacity-0 transform-[scale(0.96)] pointer-events-none [&_.stc-check]:w-5.5 [&_.stc-check]:h-5.5 [&_.stc-check]:stroke-[var(--stc-success-icon,_currentColor)] [&_.stc-check]:fill-[none] [&_.stc-check]:stroke-[3] [&_.stc-check]:[stroke-linecap:round] [&_.stc-check]:[stroke-linejoin:round] [&_.stc-check]:animate-[stc-draw_350ms_cubic-bezier(0.2,_0.9,_0.25,_1)_60ms_both] motion-reduce:duration-80 motion-reduce:transform-none motion-reduce:[&_.stc-check]:animate-none"
+					}
+					aria-hidden="true"
+				>
 					{state === "done" && (
 						<>
 							<Check size={22} className="stc-check" />
@@ -318,7 +343,9 @@ export function SwipeToConfirm({
 					aria-valuemax={100}
 					aria-valuenow={0}
 					aria-disabled={off}
-					className="stc-knob"
+					className={
+						'stc-knob absolute left-1 top-1 w-14 h-14 grid place-items-center rounded-full outline-none bg-(--stc-tint) text-[var(--stc-knob-ink,_var(--stc-default-knob-ink,_#fff))] shadow-[0_4px_14px_color-mix(in_srgb,_var(--stc-tint)_35%,_transparent)] cursor-grab touch-none z-2 [&[aria-disabled="true"]]:cursor-default focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--stc-focus,_var(--stc-tint))] focus-visible:outline-offset-3 [&_svg]:w-6.5 [&_svg]:h-6.5 [&_svg]:stroke-current [&_svg]:fill-[none] [&_svg]:stroke-[2.6] [&_svg]:pointer-events-none motion-reduce:duration-80'
+					}
 					onPointerDown={(e) => {
 						if (off || e.button !== 0 || !e.isPrimary) return;
 						prepare(true);
@@ -426,16 +453,28 @@ export function SwipeToConfirm({
 					}}
 					onContextMenu={(e) => e.preventDefault()}
 				>
-					<span className="stc-glyph">
+					<span
+						className={"stc-glyph relative grid place-items-center w-6.5 h-6.5"}
+					>
 						{state === "loading" ? (
-							<LoaderCircle size={26} className="stc-spinner" />
+							<LoaderCircle
+								size={26}
+								className={
+									"stc-spinner animate-[stc-spin_0.8s_linear_infinite]"
+								}
+							/>
 						) : (
 							(icon ?? <ArrowRight size={26} />)
 						)}
 					</span>
 				</div>
 			</div>
-			<output className="stc-sr" aria-live="polite">
+			<output
+				className={
+					"stc-sr absolute w-0.25 h-0.25 overflow-hidden whitespace-nowrap"
+				}
+				aria-live="polite"
+			>
 				{state === "loading"
 					? "Confirmando…"
 					: state === "done"
@@ -445,7 +484,12 @@ export function SwipeToConfirm({
 							: ""}
 			</output>
 			{error && (
-				<p className="stc-error" role="alert">
+				<p
+					className={
+						"stc-error text-size-label leading-[1.55] text-[var(--stc-error-ink,_var(--stc-danger))] mt-2.5 mx-1 mb-0 wrap-anywhere"
+					}
+					role="alert"
+				>
 					{error}
 				</p>
 			)}
@@ -498,18 +542,39 @@ function PanelBody({
 	onClose?: () => void;
 	busy: boolean;
 }) {
-	const heading = <h2 className="stc-panel-title">{p.title}</h2>;
+	const heading = (
+		<h2
+			className={cn(
+				"themed:font-brand-heading themed:font-display",
+				"stc-panel-title text-size-xl font-bold leading-[1.3] m-0",
+			)}
+		>
+			{p.title}
+		</h2>
+	);
 	return (
 		<>
-			<header className="stc-panel-header">
+			<header
+				className={"stc-panel-header flex justify-between items-start gap-4"}
+			>
 				<div>
 					{inSheet ? <Dialog.Title asChild>{heading}</Dialog.Title> : heading}
-					{p.caption && <p className="stc-panel-caption">{p.caption}</p>}
+					{p.caption && (
+						<p
+							className={
+								"stc-panel-caption text-[var(--color-muted-foreground,_var(--muted-foreground,_#666))] text-size-label mt-1 mx-0 mb-0"
+							}
+						>
+							{p.caption}
+						</p>
+					)}
 				</div>
 				{inSheet && (
 					<button
 						type="button"
-						className="stc-close"
+						className={
+							"stc-close grid place-items-center border-0 rounded-full bg-[var(--color-muted,_var(--secondary,_#eee))] text-inherit w-11 h-11 shrink-0 cursor-pointer [&_svg]:w-4 [&_svg]:h-4 [&_svg]:stroke-current [&_svg]:fill-[none]"
+						}
 						disabled={busy}
 						onClick={onClose}
 						aria-label="Fechar"
@@ -519,8 +584,16 @@ function PanelBody({
 				)}
 			</header>
 			{p.party && (
-				<div className="stc-party">
-					<span className="stc-avatar">
+				<div
+					className={
+						"stc-party flex gap-3 items-center mt-5 [&_>_div]:min-w-0 [&_strong]:block [&_strong]:text-size-[17px] [&_strong]:font-[650] [&_strong]:wrap-anywhere [&_p]:text-size-label [&_p]:text-[var(--color-muted-foreground,_var(--muted-foreground,_#666))] [&_p]:mt-0.75 [&_p]:mx-0 [&_p]:mb-0"
+					}
+				>
+					<span
+						className={
+							"stc-avatar w-11 h-11 rounded-full grid place-items-center shrink-0 overflow-hidden bg-[var(--color-muted,_var(--secondary,_#eee))] font-semibold"
+						}
+					>
 						{p.party.avatar ?? p.party.name.trim().charAt(0).toUpperCase()}
 					</span>
 					<div>
@@ -530,11 +603,19 @@ function PanelBody({
 				</div>
 			)}
 			{p.amount && (
-				<div className="stc-amount">
+				<div
+					className={
+						"stc-amount mt-6.5 mx-0 mb-1.5 text-center [&_>_div]:flex [&_>_div]:items-center [&_>_div]:justify-center [&_>_div]:gap-3 [&_strong]:text-size-[56px] [&_strong]:leading-none [&_strong]:font-bold [&_strong]:tracking-[-2px] [&_strong]:tabular-nums [&_>_p]:text-size-body [&_>_p]:text-[var(--color-muted-foreground,_var(--muted-foreground,_#666))] [&_>_p]:mt-1.5"
+					}
+				>
 					<div>
 						<strong>{p.amount.value}</strong>
 						{p.amount.token && (
-							<span className="stc-token">
+							<span
+								className={
+									"stc-token inline-flex items-center gap-1.5 pt-1.25 pr-3 pb-1.25 pl-1.25 rounded-[30px] bg-[var(--color-muted,_var(--secondary,_#eee))] font-[650] text-size-[17px] [&_>_span]:grid [&_>_span]:place-items-center [&_>_span]:w-6 [&_>_span]:h-6"
+								}
+							>
 								{p.amount.token.icon && <span>{p.amount.token.icon}</span>}
 								{p.amount.token.symbol}
 							</span>
@@ -543,9 +624,13 @@ function PanelBody({
 					{p.amount.fiat && <p>{p.amount.fiat}</p>}
 				</div>
 			)}
-			{p.hero && <div className="stc-panel-hero">{p.hero}</div>}
+			{p.hero && <div className={"stc-panel-hero mt-5"}>{p.hero}</div>}
 			{p.rows?.length ? (
-				<dl className="stc-rows">
+				<dl
+					className={
+						"stc-rows bg-[var(--color-muted,_var(--secondary,_#eee))] rounded-[14px] mt-5 mx-0 mb-4.5 py-0.5 px-3.5 [&_>_div]:flex [&_>_div]:justify-between [&_>_div]:gap-4 [&_>_div]:py-2.75 [&_>_div]:px-0 [&_>_div]:text-size-body [&_>_div_+_div]:border-t [&_>_div_+_div]:[border-top-style:solid] [&_>_div_+_div]:border-t-[var(--color-border,_var(--border,_#ddd))] [&_dt]:text-[var(--color-muted-foreground,_var(--muted-foreground,_#666))] [&_dd]:m-0 [&_dd]:text-right [&_dd]:wrap-anywhere [&_dd]:tabular-nums"
+					}
+				>
 					{p.rows.map((row) => (
 						<div key={row.label}>
 							<dt>{row.label}</dt>
@@ -554,7 +639,7 @@ function PanelBody({
 					))}
 				</dl>
 			) : (
-				<div className="stc-panel-gap" />
+				<div className={"stc-panel-gap h-5"} />
 			)}
 		</>
 	);
@@ -628,7 +713,9 @@ export function ConfirmPanel(props: ConfirmPanelProps) {
 	);
 	if (!asSheet)
 		return (
-			<div className={`stc-panel stc-panel-card ${className}`}>
+			<div
+				className={`stc-panel stc-panel-card w-full bg-[var(--color-card,_var(--card,_#fff))] text-[var(--color-card-foreground,_var(--foreground,_#111))] font-[family-name:var(--stc-font,_inherit)] pt-5.5 px-5 pb-5 [&_:is(button,_[role="slider"]):focus-visible]:outline-2 [&_:is(button,_[role="slider"]):focus-visible]:outline-solid [&_:is(button,_[role="slider"]):focus-visible]:outline-[var(--stc-focus,_var(--color-primary,_#134e4a))] [&_:is(button,_[role="slider"]):focus-visible]:outline-offset-3 max-w-95 rounded-[28px] shadow-[0_0_0_1px_var(--color-border,_var(--border,_#ddd)),_0_24px_60px_#0002] ${className}`}
+			>
 				<PanelBody p={props} inSheet={false} busy={busy} />
 				{slider}
 			</div>
@@ -636,11 +723,11 @@ export function ConfirmPanel(props: ConfirmPanelProps) {
 	const content = (
 		<>
 			<Dialog.Overlay
-				className={`stc-overlay ${sheetContainer === "parent" ? "stc-parent" : ""}`}
+				className={`stc-overlay fixed inset-0 z-50 bg-[#0006] ${sheetContainer === "parent" ? "stc-parent absolute" : ""}`}
 			/>
 			<Dialog.Content
 				ref={sheet}
-				className={`stc-panel stc-panel-sheet ${sheetContainer === "parent" ? "stc-parent" : ""} ${className}`}
+				className={`stc-panel stc-panel-sheet w-full bg-[var(--color-card,_var(--card,_#fff))] text-[var(--color-card-foreground,_var(--foreground,_#111))] font-[family-name:var(--stc-font,_inherit)] px-5 [&_:is(button,_[role="slider"]):focus-visible]:outline-2 [&_:is(button,_[role="slider"]):focus-visible]:outline-solid [&_:is(button,_[role="slider"]):focus-visible]:outline-[var(--stc-focus,_var(--color-primary,_#134e4a))] [&_:is(button,_[role="slider"]):focus-visible]:outline-offset-3 fixed bottom-0 left-0 right-0 z-51 rounded-[22px_22px_0_0] max-h-[90dvh] overflow-auto overscroll-contain pt-2 pb-[max(30px,_env(safe-area-inset-bottom))] shadow-[0_-10px_40px_#0003] animate-[stc-sheet-in_360ms_cubic-bezier(0.32,_0.72,_0,_1)] transition-[transform] duration-320 ease-[cubic-bezier(0.32,_0.72,_0,_1)] [&[data-state="closed"]]:animate-[stc-sheet-out_240ms_cubic-bezier(0.32,_0.72,_0,_1)] [&.stc-parent]:max-h-full motion-reduce:duration-80 motion-reduce:[&[data-state="closed"]]:duration-80 ${sheetContainer === "parent" ? "stc-parent absolute" : ""} ${className}`}
 				onOpenAutoFocus={(event) => {
 					returnFocus.current = document.activeElement as HTMLElement | null;
 					event.preventDefault();
@@ -657,12 +744,18 @@ export function ConfirmPanel(props: ConfirmPanelProps) {
 					if (pending.current) e.preventDefault();
 				}}
 			>
-				<Dialog.Description className="stc-sr">
+				<Dialog.Description
+					className={
+						"stc-sr absolute w-0.25 h-0.25 overflow-hidden whitespace-nowrap"
+					}
+				>
 					Confira as informações e deslize para confirmar.
 				</Dialog.Description>
 				<button
 					type="button"
-					className="stc-grabber"
+					className={
+						"stc-grabber grid place-items-center bg-none border-0 w-full h-8 touch-none cursor-grab mt-0 mx-0 mb-2 text-inherit [&_span]:block [&_span]:w-9 [&_span]:h-1.25 [&_span]:rounded-[9px]"
+					}
 					aria-label="Fechar painel"
 					disabled={busy}
 					onClick={(event) => {

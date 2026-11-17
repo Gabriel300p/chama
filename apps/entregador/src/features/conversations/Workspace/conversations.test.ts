@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { contact } from "../../notifications/Notifications/testContacts";
+import { contact } from "../../notifications/index";
 import { indexConversations, oldestPending } from "./conversations";
 
 it("indexes without mutating the snapshot and selects the oldest pending in one pass", () => {

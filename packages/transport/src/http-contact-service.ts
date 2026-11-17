@@ -6,17 +6,18 @@ import {
 	type ContactServiceEvent,
 	type RequestData,
 } from "@chama/domain";
+import { ContactHttpClient } from "./contact-http-client";
 import {
-	errorSchema,
 	resultSchema,
 	sessionSchema,
 	settingsResultSchema,
 	snapshotSchema,
 } from "./protocol";
-import { requestLifetime } from "./request-lifetime";
+import { ServerClock } from "./server-clock";
 
 class HttpContactService implements ContactService, AdminOperationService {
-	private serverClock: { time: number; observedAt: number } | undefined;
+	private readonly http: ContactHttpClient;
+	private readonly clock = new ServerClock();
 	private revisions = { contacts: -1, settings: -1 };
 	private pendingReads = new Set<Promise<unknown>>();
 	private sessionId: string | undefined;
@@ -70,24 +71,17 @@ class HttpContactService implements ContactService, AdminOperationService {
 	constructor(
 		private readonly baseUrl = "/api",
 		private readonly visitorSession = false,
-	) {}
+	) {
+		this.http = new ContactHttpClient(baseUrl, {
+			emit: (event) => this.emit(event),
+			expire: () => this.markExpired(),
+			observeDate: (date) => this.clock.observe(date),
+		});
+	}
 	now() {
-		return this.serverClock
-			? this.serverClock.time +
-					Math.max(0, performance.now() - this.serverClock.observedAt)
-			: Date.now();
+		return this.clock.now();
 	}
-	private synchronizeClock(date: string | null) {
-		const stamp = date ? Date.parse(date) : NaN;
-		if (!Number.isFinite(stamp)) return;
-		// HTTP Date has second precision. Include its whole second so a newly
-		// accepted contact is never filtered out because of fractional rounding.
-		const time = Math.max(
-			stamp + 1000,
-			this.serverClock ? this.now() : -Infinity,
-		);
-		this.serverClock = { time, observedAt: performance.now() };
-	}
+
 	private emit(event: ContactServiceEvent) {
 		for (const listener of this.listeners) listener(event);
 	}
@@ -149,74 +143,8 @@ class HttpContactService implements ContactService, AdminOperationService {
 			throw error;
 		}
 	}
-	private async request(
-		path: string,
-		input?: unknown,
-		signal?: AbortSignal,
-	): Promise<unknown> {
-		const lifetime = requestLifetime(signal);
-		try {
-			signal?.throwIfAborted();
-			let response: Response;
-			try {
-				response = await fetch(`${this.baseUrl}${path}`, {
-					method: input === undefined ? "GET" : "POST",
-					headers:
-						input === undefined
-							? undefined
-							: { "Content-Type": "application/json" },
-					body: input === undefined ? undefined : JSON.stringify(input),
-					cache: "no-store",
-					signal: lifetime.signal,
-				});
-			} catch {
-				if (signal?.aborted)
-					throw signal.reason ?? new DOMException("Cancelled", "AbortError");
-				this.emit({ type: "connection", status: "reconnecting" });
-				throw new ContactServiceError(
-					"Sem confirmação do serviço. Seus dados foram preservados; tente novamente.",
-					undefined,
-					"unavailable",
-				);
-			}
-			let payload: unknown;
-			try {
-				payload = await response.json();
-			} catch {
-				if (signal?.aborted)
-					throw signal.reason ?? new DOMException("Cancelled", "AbortError");
-				this.emit({ type: "connection", status: "reconnecting" });
-				throw new ContactServiceError(
-					"A resposta do serviço foi interrompida. Confira os dados e tente novamente.",
-					undefined,
-					"unavailable",
-				);
-			}
-			if (!response.ok) {
-				if (response.status >= 500)
-					this.emit({ type: "connection", status: "reconnecting" });
-				const error = errorSchema.safeParse(payload);
-				if (error.success) {
-					if (error.data.code === "session_expired") this.markExpired();
-					if (error.data.code === "session_changed")
-						this.emit({ type: "changed" });
-					throw new ContactServiceError(
-						error.data.message,
-						error.data.existingId,
-						error.data.code,
-					);
-				}
-				throw new ContactServiceError(
-					"Não foi possível consultar o serviço. Tente novamente.",
-					undefined,
-					"unavailable",
-				);
-			}
-			this.synchronizeClock(response.headers.get("date"));
-			return payload;
-		} finally {
-			lifetime.dispose();
-		}
+	private request(path: string, input?: unknown, signal?: AbortSignal) {
+		return this.http.request(path, input, signal);
 	}
 	private trackRead<T>(read: Promise<T>): Promise<T> {
 		this.pendingReads.add(read);

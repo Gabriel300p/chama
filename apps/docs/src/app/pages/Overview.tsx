@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { AppCards } from "../../AppCards";
-import { ContactJourney } from "../../ContactJourney";
-import { brandLandingUrl } from "../../content/product-apps";
-import { ProductChoices } from "../../ProductChoices";
+import { AppCards } from "../../shared/components/AppCards";
+import { ContactJourney } from "../../shared/components/ContactJourney";
+import { ProductChoices } from "../../shared/components/ProductChoices";
+import { brandLandingUrl } from "../../shared/content/product-apps";
 
 function Overview() {
 	return (
@@ -16,7 +16,7 @@ function Overview() {
 						<p className="text-xs font-semibold text-editorial">
 							Chama / Central do Produto
 						</p>
-						<h1 className="text-editorial-foreground mt-5 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
+						<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display text-editorial-foreground mt-5 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">
 							Precisou? Chama.
 						</h1>
 						<p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -66,7 +66,7 @@ function Overview() {
 				<div className="mt-5 grid gap-6 md:grid-cols-2">
 					<h2
 						id="problema-title"
-						className="max-w-lg font-display text-3xl font-medium leading-tight tracking-tight"
+						className="themed:font-brand-heading themed:font-display max-w-lg font-display text-3xl font-medium leading-tight tracking-tight"
 					>
 						Quem precisa conversar não deveria perder o contexto.
 					</h2>
@@ -99,7 +99,7 @@ function Overview() {
 				</p>
 				<h2
 					id="funcionamento-title"
-					className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+					className="themed:font-brand-heading themed:font-display mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
 				>
 					Um contato. Três perspectivas.
 				</h2>
@@ -124,7 +124,7 @@ function Overview() {
 				</p>
 				<h2
 					id="decisoes-title"
-					className="mb-7 mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+					className="themed:font-brand-heading themed:font-display mb-7 mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
 				>
 					Menos procura. Mais contexto.
 				</h2>
@@ -145,13 +145,13 @@ function Overview() {
 				</p>
 				<h2
 					id="construcao-title"
-					className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+					className="themed:font-brand-heading themed:font-display mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
 				>
 					Da intenção à experiência.
 				</h2>
 				<div className="mt-7 grid gap-7 md:grid-cols-2">
 					<div>
-						<h3 className="font-display text-xl font-medium">
+						<h3 className="themed:font-brand-heading themed:font-display font-display text-xl font-medium">
 							Uma identidade que vira sistema.
 						</h3>
 						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -174,7 +174,7 @@ function Overview() {
 						</p>
 					</div>
 					<div>
-						<h3 className="font-display text-xl font-medium">
+						<h3 className="themed:font-brand-heading themed:font-display font-display text-xl font-medium">
 							IA na execução. Critério nas escolhas.
 						</h3>
 						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -208,7 +208,7 @@ function Overview() {
 				</p>
 				<h2
 					id="entrega-title"
-					className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
+					className="themed:font-brand-heading themed:font-display mt-4 font-display text-3xl font-medium leading-tight tracking-tight"
 				>
 					Explore o que existe. Entenda o que vem depois.
 				</h2>

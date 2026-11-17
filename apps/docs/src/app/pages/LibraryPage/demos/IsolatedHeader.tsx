@@ -7,7 +7,11 @@ export function IsolatedHeader() {
 	const [help, setHelp] = useState(false);
 	const name = new URLSearchParams(location.search).get("name");
 	return (
-		<main className="docs-isolated-header">
+		<main
+			className={
+				"docs-isolated-header p-6 [&_>_p]:mt-6 [&_>_p]:text-size-sm max-650:p-4 [&_>_output]:block [&_>_output]:mt-6 [&_>_output]:text-size-sm"
+			}
+		>
 			<AppHomeHeader
 				greeting="Bom dia"
 				userName={name}

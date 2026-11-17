@@ -15,7 +15,7 @@ function PlatformSettings({
 		>
 			<h2
 				id="platform-heading"
-				className="font-display text-lg font-semibold tracking-tight"
+				className="themed:font-brand-heading themed:font-display font-display text-lg font-semibold tracking-tight"
 			>
 				Ajustes da plataforma
 			</h2>

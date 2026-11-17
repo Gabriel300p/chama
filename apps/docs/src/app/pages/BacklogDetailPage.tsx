@@ -1,9 +1,12 @@
 import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { BacklogGroups } from "../../content/backlog";
-import { BacklogHighlights } from "../../content/backlog-highlights";
-import { BACKLOG_PATH, backlogRouteAt } from "../../content/backlog-routes";
-import { NotFound } from "../../NotFound";
+import { NotFound } from "../../shared/components/NotFound";
+import { BacklogGroups } from "../../shared/content/backlog";
+import { BacklogHighlights } from "../../shared/content/backlog-highlights";
+import {
+	BACKLOG_PATH,
+	backlogRouteAt,
+} from "../../shared/content/backlog-routes";
 import { CaseScreen } from "./BacklogDetailPage/visuals/CaseScreen";
 import { ChatScreen } from "./BacklogDetailPage/visuals/ChatScreen";
 import { ConfirmationScreen } from "./BacklogDetailPage/visuals/ConfirmationScreen";
@@ -80,7 +83,7 @@ export function BacklogDetailPage() {
 				<p className="text-xs font-medium uppercase tracking-widest text-editorial">
 					{highlight?.label ?? "Evolução do produto"} · {item.id}
 				</p>
-				<h1 className="text-editorial-foreground mt-4 max-w-4xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+				<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display text-editorial-foreground mt-4 max-w-4xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
 					{highlight?.title ?? route.label}
 				</h1>
 				<p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -114,13 +117,15 @@ export function BacklogDetailPage() {
 						<ArrowUpRightIcon size={17} aria-hidden="true" /> O que queremos
 						explorar
 					</p>
-					<h2 className="font-display text-xl font-medium">{item.title}</h2>
+					<h2 className="themed:font-brand-heading themed:font-display font-display text-xl font-medium">
+						{item.title}
+					</h2>
 					<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
 						{item.behavior}
 					</p>
 				</div>
 				<div>
-					<h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+					<h2 className="themed:font-brand-heading themed:font-display text-xs font-medium uppercase tracking-wider text-muted-foreground">
 						O que existe hoje
 					</h2>
 					<p className="mt-3 text-sm leading-relaxed text-muted-foreground">

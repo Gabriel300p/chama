@@ -2,7 +2,6 @@ import { DownloadSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import { pwaInstaller } from "./installer";
 import { useInstallState } from "./useInstallState";
-import "./styles.css";
 
 export function InstallApp({
 	variant = "button",
@@ -34,7 +33,7 @@ export function InstallApp({
 			<>
 				<button
 					type="button"
-					className="courier-install-trigger grid size-12 shrink-0 place-items-center rounded-full border-0 bg-(--surface-raised) p-0 text-[#bbc2be] hover:bg-(--surface-hover) hover:text-[#e4e8e5] disabled:opacity-60"
+					className="courier-install-trigger grid size-12 shrink-0 place-items-center rounded-full border-0 bg-(--surface-raised) p-0 text-inherit hover:bg-(--surface-hover) disabled:opacity-60"
 					aria-label={state.busy ? "Abrindo instalação…" : "Instalar app"}
 					title="Instalar app"
 					aria-describedby={help || message ? helpId : undefined}
@@ -71,10 +70,12 @@ export function InstallApp({
 			</>
 		);
 	return (
-		<div className="pwa-install" data-install-ready={state.canPrompt}>
+		<div className={"pwa-install mt-4"} data-install-ready={state.canPrompt}>
 			<button
 				type="button"
-				className="pwa-install-button"
+				className={
+					"pwa-install-button flex items-center justify-center gap-2.5 w-full min-h-12 py-3 px-4 border-0 rounded-[14px] bg-[#2b322e] text-[#e3e9e6] text-size-sm font-[650] cursor-pointer transition-[background-color] duration-160 ease-[ease] hover:bg-[#38423b] disabled:opacity-65 disabled:cursor-wait [&_svg]:text-[#84cbb7] [&_svg]:stroke-[none] [&_svg]:shrink-0 motion-reduce:transition-none"
+				}
 				onClick={() => void install()}
 				disabled={state.busy}
 				aria-describedby={help ? helpId : undefined}
@@ -83,7 +84,12 @@ export function InstallApp({
 				{state.busy ? "Abrindo instalação…" : "Instalar app"}
 			</button>
 			{help && (
-				<div id={helpId} className="pwa-install-help">
+				<div
+					id={helpId}
+					className={
+						"pwa-install-help mt-3 p-3.5 rounded-[14px] bg-[#1c211e] text-[#bbc4bd] text-size-label leading-[1.65] [&_strong]:text-[#e3e9e6] [&_strong]:font-semibold [&_ol]:list-decimal [&_ol]:mt-2 [&_ol]:mx-0 [&_ol]:mb-0 [&_ol]:pl-4.5 [&_li_+_li]:mt-1.5"
+					}
+				>
 					{apple ? (
 						<>
 							<strong>Adicione à tela de início</strong>
@@ -103,7 +109,12 @@ export function InstallApp({
 					)}
 				</div>
 			)}
-			<output className="pwa-install-status" aria-live="polite">
+			<output
+				className={
+					"pwa-install-status block text-[#bbc4bd] text-size-xs leading-[1.6] [&:not(:empty)]:mt-2.5"
+				}
+				aria-live="polite"
+			>
 				{message}
 			</output>
 		</div>

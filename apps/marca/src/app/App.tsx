@@ -1,20 +1,27 @@
-import { Footer } from "../components/Footer";
-import { Header } from "../components/Header";
-import { Applications } from "../features/brand/Applications";
-import { Brand } from "../features/brand/Brand";
-import { BrandKit } from "../features/brand/BrandKit";
-import { Context } from "../features/brand/Context";
-import { Graphics } from "../features/brand/Graphics";
-import { Hero } from "../features/brand/Hero";
-import { Palette } from "../features/brand/Palette";
-import { Personality } from "../features/brand/Personality";
-import { StyleGuide } from "../features/brand/StyleGuide";
-import { Typography } from "../features/brand/Typography";
+import {
+	Applications,
+	Brand,
+	BrandKit,
+	Context,
+	Graphics,
+	Hero,
+	Palette,
+	Personality,
+	StyleGuide,
+	Typography,
+} from "../features/brand/index";
+import { Footer } from "../shared/components/Footer";
+import { Header } from "../shared/components/Header";
 
 export function App() {
 	return (
 		<>
-			<a className="skip" href="#projeto">
+			<a
+				className={
+					"skip fixed z-100 top-2 left-2 p-0 w-0.25 h-0.25 overflow-hidden bg-(--surface) focus:py-3 focus:px-5 focus:w-auto focus:h-auto"
+				}
+				href="#projeto"
+			>
 				Pular para o conteúdo
 			</a>
 			<Header />

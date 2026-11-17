@@ -5,7 +5,7 @@ import {
 	lazyRouteComponent,
 	Outlet,
 } from "@tanstack/react-router";
-import { App } from "../app/App";
+import { App } from "./App";
 
 const rootRoute = createRootRoute({ component: Outlet });
 

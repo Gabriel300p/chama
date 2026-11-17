@@ -21,7 +21,11 @@ function DuplicateRequestDialog({
 			title="Já existe uma solicitação pendente"
 			description="Você pode consultar o contato ou enviar uma nova solicitação com este contexto."
 		>
-			<div className="dialog-actions">
+			<div
+				className={
+					"flex justify-end gap-2.5 mt-6 flex-wrap [&_button]:text-size-sm dialog-actions max-760:flex-col-reverse max-760:[&_button]:w-full"
+				}
+			>
 				<Button variant="ghost" onClick={close}>
 					Voltar
 				</Button>

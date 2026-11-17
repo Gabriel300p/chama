@@ -1,16 +1,16 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArtifactLinks } from "../../ArtifactLinks";
-import { ContactJourney } from "../../ContactJourney";
-import { ChapterSummaries } from "../../content/chapter-summaries";
-import { ExpandedExplanations } from "../../content/diagram-explanations";
-import { sheetsFor } from "../../content/diagrams";
-import { ExpandedDocuments } from "../../content/expanded-documents";
-import { ReadingSummaries } from "../../content/reading-summaries";
-import { DemoWalkthrough } from "../../DemoWalkthrough";
-import { DiagramExplorer } from "../../DiagramExplorer/DiagramExplorer";
-import { DocumentContent } from "../../DocumentContent/DocumentContent";
-import { NotFound } from "../../NotFound";
-import { SourceNote } from "../../SourceNote";
+import { ArtifactLinks } from "../../shared/components/ArtifactLinks";
+import { ContactJourney } from "../../shared/components/ContactJourney";
+import { DemoWalkthrough } from "../../shared/components/DemoWalkthrough";
+import { DiagramExplorer } from "../../shared/components/DiagramExplorer/DiagramExplorer";
+import { DocumentContent } from "../../shared/components/DocumentContent/DocumentContent";
+import { NotFound } from "../../shared/components/NotFound";
+import { SourceNote } from "../../shared/components/SourceNote";
+import { ChapterSummaries } from "../../shared/content/chapter-summaries";
+import { ExpandedExplanations } from "../../shared/content/diagram-explanations";
+import { sheetsFor } from "../../shared/content/diagrams";
+import { ExpandedDocuments } from "../../shared/content/expanded-documents";
+import { ReadingSummaries } from "../../shared/content/reading-summaries";
 import { DocPage } from "./DocPage/DocPage";
 
 function ExpandedPage() {
@@ -32,7 +32,11 @@ function ExpandedPage() {
 								id: "essencial",
 								title: "O essencial",
 								content: (
-									<div className="chapter-summary">
+									<div
+										className={
+											"chapter-summary bg-(--card) rounded-[10px] p-7 [&_p]:m-0 [&_ul]:mt-4 max-760:p-6"
+										}
+									>
 										<p>{summary.message}</p>
 										<ul>
 											{summary.points.map((point) => (
@@ -76,7 +80,7 @@ function ExpandedPage() {
 					title: "Contexto e orientações",
 					content: (
 						<>
-							<p className="docs-note">
+							<p className={"docs-note text-size-sm text-(--muted-foreground)"}>
 								{document.id === "Arquitetura"
 									? "Leitura da arquitetura atual. Os diagramas preservam a proposta de origem, identificada nas fontes."
 									: "Especificação de experiência dos marcos de produto. Consulte a versão atual do produto para distinguir o comportamento previsto do já implementado."}

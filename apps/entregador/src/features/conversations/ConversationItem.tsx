@@ -1,4 +1,5 @@
 import { type Contact, minutesWaiting } from "@chama/domain";
+import { cn } from "@chama/ui/cn";
 import { CheckIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
 import type { CSSProperties, Ref } from "react";
@@ -45,7 +46,9 @@ export function ConversationItem({
 		>
 			<motion.button
 				type="button"
-				className="queue-row conversation-item"
+				className={
+					'queue-row conversation-item flex items-center gap-2.75 w-full border-0 border-b border-solid border-b-(--line) bg-transparent py-3.25 px-0 text-left [&_.store-logo]:w-9.5 [&_.store-logo]:h-9.5 [&_.store-logo]:rounded-xl [&_.store-logo]:text-size-[21px] [&_.store-logo_svg]:w-5.75 [&_.store-logo_svg]:h-5.75 [&[aria-current="true"]_.row-state]:bg-(--attention) [&[aria-current="true"]_.row-state]:shadow-[0_0_12px_#ea580c66] [&[aria-current="true"]_.row-copy_strong]:text-[#eee8e1] [&[data-attention="true"]_.row-tail]:text-(--attention) [&_.row-copy_>_.pending-contact-caption]:flex [&_.row-copy_>_.pending-contact-caption]:items-center [&_.row-copy_>_.pending-contact-caption]:gap-1.5 [&_.row-copy_>_.pending-contact-caption]:flex-wrap [&_.pending-focus-label]:invisible [&_.pending-focus-label]:opacity-0 [&_.pending-focus-label]:py-0.5 [&_.pending-focus-label]:px-1.25 [&_.pending-focus-label]:rounded-[5px] [&_.pending-focus-label]:bg-[#383b3e] [&_.pending-focus-label]:text-[#e3e5e7] [&_.pending-focus-label]:text-size-[9px] [&_.pending-focus-label]:font-[650] [&_.pending-focus-label]:leading-normal [&_.pending-focus-label]:transition-[opacity] [&_.pending-focus-label]:duration-160 [&_.pending-focus-label]:ease-[ease] [&[aria-current="true"]_.pending-focus-label]:visible [&[aria-current="true"]_.pending-focus-label]:opacity-100 [&_.row-copy_strong]:wrap-anywhere [&_.store-logo]:shrink-0 [&_.row-tail]:shrink-0 motion-reduce:[&_.pending-focus-label]:duration-80'
+				}
 				aria-current={active ? "true" : undefined}
 				data-attention={!attended && minutes >= threshold}
 				disabled={disabled}
@@ -69,7 +72,11 @@ export function ConversationItem({
 				onClick={(event) => onChoose(contact.id, event.detail === 0)}
 			>
 				<StoreMark storeId={contact.storeId} store={contact.store} />
-				<span className="row-copy">
+				<span
+					className={
+						"row-copy min-w-0 flex-1 [&_strong]:text-size-label [&_strong]:font-[650] [&_strong]:block [&_small]:block [&_small]:text-size-caption [&_small]:text-(--muted) [&_small]:mt-1 [&_>_span]:block [&_>_span]:text-size-caption [&_>_span]:text-(--muted) [&_>_span]:mt-1"
+					}
+				>
 					<strong>{contact.store}</strong>
 					<span className="pending-contact-caption">
 						<span>Pedido {contact.reference}</span>
@@ -78,15 +85,27 @@ export function ConversationItem({
 						</span>
 					</span>
 				</span>
-				<span className="row-tail">
+				<span
+					className={cn(
+						"row-tail flex items-center gap-2.5 text-size-sm whitespace-nowrap text-(--muted) [&_small]:text-size-[9px] [&_small]:font-[450] [&_.row-state]:w-1.5 [&_.row-state]:h-1.5",
+						attended && "text-size-2xs",
+					)}
+				>
 					{attended ? (
 						<>
 							<span
-								className="history-check-badge"
+								className={
+									'history-check-badge grid place-items-center w-4.5 h-7 bg-none shadow-none [&[data-fresh="true"]]:animate-[receipt-check_380ms_cubic-bezier(0.22,_1,_0.36,_1)_both] motion-reduce:[&[data-fresh="true"]]:animate-none'
+								}
 								data-fresh={fresh}
 								aria-hidden="true"
 							>
-								<CheckIcon className="history-check" weight="bold" />
+								<CheckIcon
+									className={
+										"history-check text-(--confirmed) w-4 h-4 stroke-[none] drop-shadow-[0_0_5px_#34d39988]"
+									}
+									weight="bold"
+								/>
 							</span>
 							<time dateTime={contact.attendedAt ?? contact.createdAt}>
 								{formatBrasiliaTime(contact.attendedAt ?? contact.createdAt)}

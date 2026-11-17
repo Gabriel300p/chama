@@ -7,8 +7,8 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { useCourierNotifications } from "../../notifications/Notifications/useCourierNotifications";
-import { PushNotifications } from "../../push/PushNotifications/PushNotifications";
+import { useCourierNotifications } from "../../notifications/index";
+import { PushNotifications } from "../../push/index";
 import { Workspace } from "./Workspace";
 
 /** Keep read/selection continuity while recreating gestures and drawers after suspension. */

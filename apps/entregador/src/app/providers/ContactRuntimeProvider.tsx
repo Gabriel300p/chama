@@ -2,7 +2,7 @@ import { AdminOperationProvider, ContactProvider } from "@chama/data";
 import type { DemoScenario } from "@chama/demo";
 import { HttpContactService } from "@chama/transport";
 import { lazy, type ReactNode, Suspense, useState } from "react";
-import { WorkspaceSkeleton } from "../../features/conversations/WorkspaceSkeleton/WorkspaceSkeleton";
+import { WorkspaceSkeleton } from "../../features/conversations/index";
 
 const ScenarioRuntime = lazy(() => import("./ScenarioRuntime"));
 const scenarios: DemoScenario[] = [

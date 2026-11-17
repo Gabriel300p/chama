@@ -4,7 +4,7 @@ import type { Contact, ContactService } from "@chama/domain";
 import { cleanup, renderHook, waitFor } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import { selectDashboard } from "../../features/dashboard/models/dashboard";
+import { selectDashboard } from "../../features/dashboard/index";
 import { useOperationClock } from "./useOperationClock";
 
 const serverNow = Date.parse("2026-11-17T13:13:41Z");

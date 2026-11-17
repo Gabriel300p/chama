@@ -5,7 +5,7 @@ import {
 	lazyRouteComponent,
 	redirect,
 } from "@tanstack/react-router";
-import { resolveDirectorySearch } from "../features/directory/schemas/search";
+import { resolveDirectorySearch } from "../features/directory/index";
 import { AdminLayout } from "./layout/AdminLayout";
 import { AdminDemoPage } from "./pages/AdminDemoPage";
 import { AdminSearchSchema } from "./search";
@@ -102,7 +102,9 @@ const router = createRouter({
 	scrollToTopSelectors: ["#admin-scroll"],
 	defaultNotFoundComponent: () => (
 		<div className="rounded-2xl bg-card p-8">
-			<h1 className="font-display">Página não encontrada</h1>
+			<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display font-display">
+				Página não encontrada
+			</h1>
 			<a
 				className="mt-4 inline-flex min-h-12 items-center underline"
 				href={import.meta.env.BASE_URL}

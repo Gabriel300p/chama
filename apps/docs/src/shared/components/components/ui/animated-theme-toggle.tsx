@@ -1,0 +1,34 @@
+import { cn } from "@chama/ui/utils";
+import { Button } from "./button";
+import { SolarSwitch } from "./SolarSwitch";
+
+interface AnimatedThemeToggleProps {
+	className?: string;
+	isDark: boolean;
+	onToggle: () => void;
+}
+function AnimatedThemeToggle({
+	className,
+	isDark,
+	onToggle,
+}: AnimatedThemeToggleProps) {
+	return (
+		<Button
+			type="button"
+			onClick={onToggle}
+			className={cn("docs-theme-toggle w-11 h-11 p-0 [&_svg]:block", className)}
+			variant="outline"
+			size="icon"
+			role="switch"
+			aria-checked={isDark}
+			aria-label="Tema escuro"
+			title={isDark ? "Ativar tema claro" : "Ativar tema escuro"}
+		>
+			<SolarSwitch isDark={isDark} />
+		</Button>
+	);
+}
+
+export { AnimatedThemeToggle };
+
+export type { AnimatedThemeToggleProps };

@@ -1,6 +1,6 @@
-import toast from "../../../../docs/evidence/chama-loja-card-flow/final-review/toast-mobile.png";
-import form from "../../../../docs/evidence/chama-loja-central/form-desktop.png";
-import tracking from "../../../../docs/evidence/chama-loja-central/tracking-desktop.png";
+import toast from "../../../../../../docs/evidence/chama-loja-card-flow/final-review/toast-mobile.png";
+import form from "../../../../../../docs/evidence/chama-loja-central/form-desktop.png";
+import tracking from "../../../../../../docs/evidence/chama-loja-central/tracking-desktop.png";
 
 export function LojaShowcase() {
 	return (
@@ -45,7 +45,9 @@ export function LojaShowcase() {
 			))}
 			<div className="grid items-start gap-6 sm:grid-cols-2">
 				<div>
-					<h3>03 · Confirmar, sem perder o contexto</h3>
+					<h3 className="themed:font-brand-heading themed:font-display">
+						03 · Confirmar, sem perder o contexto
+					</h3>
 					<p>
 						O feedback “Chama enviado!” usa teal escuro e informa quem recebeu o
 						pedido. O card continua sendo o ponto de acesso aos detalhes.

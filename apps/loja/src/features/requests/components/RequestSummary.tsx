@@ -24,7 +24,10 @@ function RequestSummary({
 							<HashIcon size={22} aria-hidden="true" />
 						</span>
 						<div className="min-w-0">
-							<h3 id={id} className="text-xs font-medium text-muted-foreground">
+							<h3
+								id={id}
+								className="themed:font-brand-heading themed:font-display text-xs font-medium text-muted-foreground"
+							>
 								Pedido
 							</h3>
 							<p className="mt-0.5 break-words font-display text-xl font-semibold leading-tight">

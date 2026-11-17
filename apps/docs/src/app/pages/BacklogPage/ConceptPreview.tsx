@@ -1,4 +1,4 @@
-import type { BacklogConcept } from "../../../content/backlog-highlights";
+import type { BacklogConcept } from "../../../shared/content/backlog-highlights";
 import { ChatConcept } from "./concepts/ChatConcept";
 import { ConfirmationConcept } from "./concepts/ConfirmationConcept";
 import { ProfileConcept } from "./concepts/ProfileConcept";

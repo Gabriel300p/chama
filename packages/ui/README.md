@@ -65,3 +65,13 @@ Todas preservam o comportamento anterior por padrão:
 - `TableQueryActions.exportIconOnly` e `ExportCsv.iconOnly` (padrão `false`): exportação apenas por ícone em todas as larguras, com nome acessível e título. `compact` mantém sua semântica anterior, de ocultar o texto apenas no mobile.
 - `CrudMobileCardConfig.hidePreviewWhenExpanded` (padrão `false`): permite que o card expandido mostre a mensagem completa sem repetir a prévia. `layout: "stacked"` é respeitado tanto na prévia quanto na expansão; o recuo do valor só existe se houver ícone.
 - `ToastData.variant: "brand"` (opcional): apresentação de apoio definida pelo app com `--toast-brand-background`, `--toast-brand-foreground`, `--toast-brand-muted` e `--toast-brand-accent`. A Loja fornece o tema teal escuro. Sem a opção, o toast padrão continua ativo. Duração, pausa e ações seguem o mesmo contrato.
+
+## Contrato de estilos e entradas públicas
+
+Cada frontend compila sua própria entrada Tailwind e declara `@source` para seu código e os packages de apresentação consumidos. `@chama/ui/styles.css` mantém os estilos base, fontes e animações; `@chama/ui/brand-theme.css` mantém o tema opcional. Os caminhos públicos anteriores continuam disponíveis, mesmo quando o arquivo interno mudou de nome.
+
+`@chama/ui/tailwind-theme.css` centraliza os tokens de utilities, variantes de tema e breakpoints inclusivos usados pelas entregas existentes. Use utilities no elemento que possui o estilo. CVA fica reservado a variantes reais, como tamanho e aparência de Button; não crie objetos de classes para os elementos de uma página.
+
+`text-size-*` define somente `font-size`. Ele preserva um `leading-*` escolhido separadamente; `text-*` continua com a semântica normal do Tailwind, incluindo sua altura de linha padrão. `cn` conhece os tamanhos semânticos e resolve conflitos entre esses dois grupos sem apagar leading ou cores. Há testes de regressão para essa combinação.
+
+CSS manual de interações mantém apenas mecanismos específicos: máscaras, regras de movimento reduzido, animações e integração com o navegador. Valores calculados durante gestos, medição de tabelas/listas e amostras de tokens continuam dinâmicos; eles não devem virar uma matriz de classes geradas em tempo de execução.

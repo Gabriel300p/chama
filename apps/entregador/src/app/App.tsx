@@ -5,15 +5,17 @@ import {
 } from "@chama/data";
 import { Participants } from "@chama/domain";
 import { useMemo } from "react";
-import { WorkspaceSession } from "../features/conversations/Workspace/WorkspaceSession";
-import { WorkspaceSkeleton } from "../features/conversations/WorkspaceSkeleton/WorkspaceSkeleton";
-import { usePushEntry } from "../features/push/PushEntry/usePushEntry";
+import {
+	WorkspaceSession,
+	WorkspaceSkeleton,
+} from "../features/conversations/index";
+import { usePushEntry } from "../features/push/index";
 import {
 	RecoveryNotice,
 	RecoveryState,
-} from "../features/recovery/Recovery/index";
-import { useRecovery } from "../features/recovery/Recovery/useRecovery";
-import { useResumeRefresh } from "../features/recovery/Recovery/useResumeRefresh";
+	useRecovery,
+	useResumeRefresh,
+} from "../features/recovery/index";
 
 function App() {
 	const pair =
@@ -59,13 +61,26 @@ function App() {
 		/>
 	);
 	return (
-		<div className="courier-app">
-			<a className="skip-link" href="#content">
+		<div
+			className={
+				"courier-app max-w-120 m-auto bg-(--bg) min-h-[100svh] isolate"
+			}
+		>
+			<a
+				className={
+					"rounded-lg focus:top-3 skip-link fixed left-3 top-3 transform-[translateY(-180%)] p-3 bg-[#fef3c7] text-[#111] z-100 focus:transform-none"
+				}
+				href="#content"
+			>
 				Pular para conteúdo
 			</a>
 
 			{entry.notice && (
-				<output className="courier-target-notice">
+				<output
+					className={
+						"courier-target-notice my-2 mx-5.5 py-3 px-3.5 bg-(--surface-raised) text-[#c2cfc8] rounded-[14px] text-size-xs leading-[1.6] [&_button]:min-h-11 [&_button]:underline"
+					}
+				>
 					{entry.notice}{" "}
 					<button
 						type="button"
@@ -77,7 +92,12 @@ function App() {
 				</output>
 			)}
 			{entry.error && (
-				<div role="alert" className="courier-target-notice">
+				<div
+					role="alert"
+					className={
+						"courier-target-notice my-2 mx-5.5 py-3 px-3.5 bg-(--surface-raised) text-[#c2cfc8] rounded-[14px] text-size-xs leading-[1.6] [&_button]:min-h-11 [&_button]:underline"
+					}
+				>
 					Não foi possível abrir a solicitação deste aviso.{" "}
 					<button type="button" onClick={entry.retry}>
 						Tentar novamente
@@ -109,14 +129,23 @@ function App() {
 			)}
 			{(!query.data || entry.opening || resuming) &&
 				(phase === "unavailable" || phase === "expired" ? (
-					<main id="content" className="courier-recovery-initial">
+					<main
+						id="content"
+						className={
+							"courier-recovery-initial pt-[calc(76px_+_env(safe-area-inset-top))]"
+						}
+					>
 						{recovery}
 					</main>
 				) : (
 					<>
 						<WorkspaceSkeleton shared={!!service.subscribe} />
 						{phase === "slow" && (
-							<output className="courier-loading-detail">
+							<output
+								className={
+									"courier-loading-detail my-4 mx-5.5 text-(--muted) text-size-label leading-[1.6]"
+								}
+							>
 								Está levando um pouco mais de tempo. Aguardando conexão para
 								atualizar suas conversas…
 							</output>

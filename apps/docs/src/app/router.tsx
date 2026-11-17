@@ -6,33 +6,33 @@ import {
 	notFound,
 	redirect,
 } from "@tanstack/react-router";
+import { NotFound } from "../shared/components/NotFound";
 import {
 	BACKLOG_PATH,
 	BacklogRoutes,
 	backlogHref,
 	backlogRoute,
 	isBacklogPath,
-} from "../content/backlog-routes";
-import { LegacyPresentationRoutes } from "../content/legacy-presentation";
-import { NotFound } from "../NotFound";
-import { PageRegistry } from "../page-registry";
-import { PageViews } from "../page-views";
+} from "../shared/content/backlog-routes";
+import { LegacyPresentationRoutes } from "../shared/content/legacy-presentation";
 import { DocsRoot } from "./layout/DocsRoot";
+import { PageRegistry } from "./navigation/page-registry";
+import { PageViews } from "./navigation/page-views";
 
 const BacklogPage = lazyRouteComponent(
-	() => import("../app/pages/BacklogPage/BacklogPage"),
+	() => import("./pages/BacklogPage/BacklogPage"),
 	"BacklogPage",
 );
 const BacklogDetailPage = lazyRouteComponent(
-	() => import("../app/pages/BacklogDetailPage"),
+	() => import("./pages/BacklogDetailPage"),
 	"BacklogDetailPage",
 );
 const IsolatedHeader = lazyRouteComponent(
-	() => import("../app/pages/LibraryPage/demos/IsolatedHeader"),
+	() => import("./pages/LibraryPage/demos/IsolatedHeader"),
 	"IsolatedHeader",
 );
 const IsolatedDashboard = lazyRouteComponent(
-	() => import("../app/pages/LibraryPage/demos/IsolatedDashboard"),
+	() => import("./pages/LibraryPage/demos/IsolatedDashboard"),
 	"IsolatedDashboard",
 );
 const rootRoute = createRootRoute({

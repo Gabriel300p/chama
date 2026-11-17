@@ -34,7 +34,7 @@ function RequestReview({
 						id="review-title"
 						data-panel-heading
 						tabIndex={-1}
-						className="font-display text-2xl font-medium leading-tight tracking-tight"
+						className="themed:font-brand-heading themed:font-display font-display text-2xl font-medium leading-tight tracking-tight"
 					>
 						Tudo certo para chamar?
 					</h2>

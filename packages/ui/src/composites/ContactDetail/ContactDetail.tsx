@@ -107,10 +107,14 @@ function ContactDetail({
 						<div className="min-h-0 overflow-y-auto overscroll-contain">
 							<div className="grid md:grid-cols-[minmax(0,1fr)_18rem]">
 								<div className="min-w-0 px-5 py-6 sm:px-8 md:col-start-1 md:row-start-1">
-									<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+									<h2 className="themed:font-brand-heading themed:font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 										Mensagem da loja
 									</h2>
-									<p className="detail-message mt-4 whitespace-pre-wrap break-words text-lg leading-relaxed sm:text-xl">
+									<p
+										className={
+											"mx-0 mb-6 detail-message mt-4 whitespace-pre-wrap break-words text-lg leading-relaxed sm:text-xl"
+										}
+									>
 										{contact.message}
 									</p>
 									<dl className="mt-6 grid gap-4 rounded-2xl bg-secondary/50 p-4 text-xs sm:grid-cols-2">
@@ -156,7 +160,7 @@ function ContactDetail({
 									aria-label="Participantes do contato"
 									className="min-w-0 border-y border-border/60 bg-secondary/20 px-5 py-6 sm:px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:border-y-0 md:border-l md:px-6"
 								>
-									<h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+									<h2 className="themed:font-brand-heading themed:font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 										Participantes
 									</h2>
 									<dl className="mt-5 space-y-5 text-sm">
@@ -225,7 +229,7 @@ function ContactDetail({
 									aria-label="Histórico do contato"
 									className="min-w-0 px-5 pb-7 pt-6 sm:px-8 md:col-start-1 md:row-start-2 md:pt-0"
 								>
-									<h2 className="font-display text-base font-semibold">
+									<h2 className="themed:font-brand-heading themed:font-display font-display text-base font-semibold">
 										Histórico do contato
 									</h2>
 									{events.length ? (

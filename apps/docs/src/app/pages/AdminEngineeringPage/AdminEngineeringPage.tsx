@@ -1,7 +1,7 @@
-import source from "../../../../docs/architecture/admin-finalizacao.md?url&no-inline";
-import verification from "../../../../docs/evidence/admin-finalization/verification.json?url&no-inline";
-import body from "../../../content/engineering/admin.md?raw";
-import { documentSections } from "../../../DocumentContent/sections";
+import source from "../../../../../../docs/architecture/admin-finalizacao.md?url&no-inline";
+import verification from "../../../../../../docs/evidence/admin-finalization/verification.json?url&no-inline";
+import { documentSections } from "../../../shared/components/DocumentContent/sections";
+import body from "../../../shared/content/engineering/admin.md?raw";
 import { DocPage } from "../DocPage/DocPage";
 import { AdminShowcase } from "./AdminShowcase";
 

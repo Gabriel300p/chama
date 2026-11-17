@@ -31,7 +31,9 @@ function ArchitectureMap() {
 						<p className="text-xs font-semibold text-muted-foreground">
 							{String(index + 1).padStart(2, "0")} / {layer.technology}
 						</p>
-						<h3 className="my-3 font-display text-xl">{layer.title}</h3>
+						<h3 className="themed:font-brand-heading themed:font-display my-3 font-display text-xl">
+							{layer.title}
+						</h3>
 						<p className="text-sm text-muted-foreground">{layer.text}</p>
 						<details className="mt-4 text-sm">
 							<summary className="cursor-pointer py-2 text-foreground">

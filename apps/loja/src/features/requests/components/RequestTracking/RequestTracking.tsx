@@ -27,7 +27,7 @@ function RequestTracking({
 						id="tracking-title"
 						data-panel-heading
 						tabIndex={-1}
-						className="min-w-0 max-w-full break-words font-display text-xl font-medium leading-tight tracking-tight min-[360px]:text-2xl sm:text-3xl"
+						className="themed:font-brand-heading themed:font-display min-w-0 max-w-full break-words font-display text-xl font-medium leading-tight tracking-tight min-[360px]:text-2xl sm:text-3xl"
 					>
 						Pedido {contact.reference}
 					</h2>
@@ -50,7 +50,7 @@ function RequestTracking({
 			</div>
 			<div className="grid gap-3 rounded-2xl bg-secondary/35 p-5 sm:p-6">
 				<div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-					<h3 className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+					<h3 className="themed:font-brand-heading themed:font-display flex items-center gap-2 text-xs font-semibold text-muted-foreground">
 						<ChatTextIcon size={16} aria-hidden="true" />
 						Sua mensagem
 					</h3>

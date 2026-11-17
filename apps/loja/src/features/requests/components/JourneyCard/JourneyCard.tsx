@@ -22,7 +22,7 @@ function JourneyCard() {
 	return (
 		<div data-testid="request-journey" className="pb-2">
 			<ContactScene />
-			<h3 className="font-display text-2xl font-medium leading-tight tracking-tight">
+			<h3 className="themed:font-brand-heading themed:font-display font-display text-2xl font-medium leading-tight tracking-tight">
 				Nenhum retorno pendente.
 			</h3>
 			<p className="mt-3 text-sm leading-relaxed text-muted-foreground">

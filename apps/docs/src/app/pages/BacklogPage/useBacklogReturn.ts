@@ -1,6 +1,6 @@
 import { useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { backlogRoute } from "../../../content/backlog-routes";
+import { backlogRoute } from "../../../shared/content/backlog-routes";
 import { backlogView } from "./return-state";
 
 export function useBacklogReturn() {

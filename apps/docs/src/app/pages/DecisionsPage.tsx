@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { CanonicalDecisions } from "../../content/decisions";
-import { SourceNote } from "../../SourceNote";
+import { SourceNote } from "../../shared/components/SourceNote";
+import { CanonicalDecisions } from "../../shared/content/decisions";
 import { DocPage } from "./DocPage/DocPage";
 
 function DecisionsPage() {
@@ -21,7 +21,9 @@ function DecisionsPage() {
 								integral preserva a evolução e as justificativas anteriores.
 							</p>
 							<section
-								className="docs-table"
+								className={
+									"docs-table max-w-full overflow-x-auto [&_table]:text-size-sm [&_table]:text-left [&_th]:py-4 [&_th]:px-3 [&_td]:py-4 [&_td]:px-3 [&_th]:border-b [&_th]:[border-bottom-style:solid] [&_th]:border-b-(--border) [&_td]:border-b [&_td]:[border-bottom-style:solid] [&_td]:border-b-(--border) [&_th]:align-top [&_td]:align-top [&_thead]:bg-(--secondary) [&_tbody_th]:font-semibold max-760:[&_th]:py-3 max-760:[&_th]:px-2 max-760:[&_td]:py-3 max-760:[&_td]:px-2 rounded-lg [&_table]:w-full [&_table]:leading-[1.65] [&_th]:whitespace-normal"
+								}
 								aria-label="Situações e decisões"
 								// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
 								tabIndex={0}
@@ -57,7 +59,9 @@ function DecisionsPage() {
 					title: "Como interpretar cada situação",
 					content: (
 						<section
-							className="docs-table"
+							className={
+								"docs-table max-w-full overflow-x-auto [&_table]:text-size-sm [&_table]:text-left [&_th]:py-4 [&_th]:px-3 [&_td]:py-4 [&_td]:px-3 [&_th]:border-b [&_th]:[border-bottom-style:solid] [&_th]:border-b-(--border) [&_td]:border-b [&_td]:[border-bottom-style:solid] [&_td]:border-b-(--border) [&_th]:align-top [&_td]:align-top [&_thead]:bg-(--secondary) [&_tbody_th]:font-semibold max-760:[&_th]:py-3 max-760:[&_th]:px-2 max-760:[&_td]:py-3 max-760:[&_td]:px-2 rounded-lg [&_table]:w-full [&_table]:leading-[1.65] [&_th]:whitespace-normal"
+							}
 							aria-label="Situações e decisões"
 							// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
 							tabIndex={0}

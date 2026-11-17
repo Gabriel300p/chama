@@ -6,9 +6,14 @@ import { Brand } from "./Brand";
 afterEach(cleanup);
 it("keeps the original default and compact signatures for existing apps", () => {
 	const { container, rerender } = render(<Brand />);
-	expect(container.querySelector("a")?.outerHTML).toBe(
-		'<a class="brand" href="/" aria-label="Chama — início" translate="no">chama<span aria-hidden="true">.</span></a>',
-	);
+	const link = container.querySelector("a");
+	expect(link?.getAttribute("href")).toBe("/");
+	expect(link?.getAttribute("aria-label")).toBe("Chama — início");
+	expect(link?.getAttribute("translate")).toBe("no");
+	expect(link?.classList.contains("brand")).toBe(true);
+	expect(link?.textContent).toBe("chama.");
+	expect(link?.querySelector("span")?.getAttribute("aria-hidden")).toBe("true");
+
 	rerender(<Brand compact />);
 	expect(container.querySelector("a")?.textContent).toBe("c.");
 	expect(container.querySelectorAll("img")).toHaveLength(0);

@@ -30,7 +30,7 @@ const historyRoute = createRoute({
 	getParentRoute: () => layoutRoute,
 	path: "/contatos",
 	component: lazyRouteComponent(
-		() => import("../features/requests/pages/HistoryPage"),
+		() => import("../features/requests/index"),
 		"HistoryPage",
 	),
 });

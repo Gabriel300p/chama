@@ -1,7 +1,7 @@
-import body from "../../../../docs/architecture/central-refatoracao.md?raw";
-import download from "../../../../docs/architecture/central-refatoracao.md?url&no-inline";
-import benchmark from "../../../../docs/evidence/chama-central-review/benchmark.json?url&no-inline";
-import { documentSections } from "../../DocumentContent/sections";
+import body from "../../../../../docs/architecture/central-refatoracao.md?raw";
+import download from "../../../../../docs/architecture/central-refatoracao.md?url&no-inline";
+import benchmark from "../../../../../docs/evidence/chama-central-review/benchmark.json?url&no-inline";
+import { documentSections } from "../../shared/components/DocumentContent/sections";
 import { DocPage } from "./DocPage/DocPage";
 
 const sections = documentSections(body);

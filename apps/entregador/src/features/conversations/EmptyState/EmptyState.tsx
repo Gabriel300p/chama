@@ -1,7 +1,6 @@
+import emptyArt from "@chama/assets/courier/empty-3d.webp";
 import { motion } from "framer-motion";
 import { type Ref, useEffect, useRef, useState } from "react";
-import emptyArt from "../../../assets/empty-3d.webp";
-import "./styles.css";
 
 export function EmptyState({
 	reduced,
@@ -47,12 +46,22 @@ export function EmptyState({
 	}, []);
 	return (
 		<motion.section
-			className="empty-card"
+			className={
+				"empty-card text-center px-4 pb-6.75 min-h-73 [&_img]:w-47.5 [&_img]:h-43.75 [&_img]:object-contain [&_img]:block [&_h1]:text-size-3xl [&_h1]:tracking-[-1px] [&_h1]:leading-[1.1] [&_p]:text-size-xs [&_p]:text-(--muted) [&_p]:leading-[1.6] [&_p]:mt-2.25 pt-4 [&_img]:m-auto"
+			}
 			aria-busy={!ready}
 			exit={{ opacity: 0, y: reduced ? 0 : -6 }}
 			transition={{ duration: reduced ? 0 : 0.16 }}
 		>
-			{!ready && <output className="sr-only">Preparando seus contatos…</output>}
+			{!ready && (
+				<output
+					className={
+						"sr-only absolute w-0.25 h-0.25 overflow-hidden whitespace-nowrap"
+					}
+				>
+					Preparando seus contatos…
+				</output>
+			)}
 			<motion.div
 				initial={{ opacity: 0, y: reduced ? 0 : 12 }}
 				animate={{ opacity: 1, y: 0 }}
@@ -72,7 +81,12 @@ export function EmptyState({
 						transition: reduced ? "none" : "opacity .2s ease",
 					}}
 				/>
-				<h1 id="empty-heading" ref={headingRef} tabIndex={-1}>
+				<h1
+					className="max-760:text-size-2xl themed:font-brand-heading themed:font-display"
+					id="empty-heading"
+					ref={headingRef}
+					tabIndex={-1}
+				>
 					{hasPending ? "Escolha uma conversa." : "Por aqui, tudo em dia."}
 				</h1>
 				<p>

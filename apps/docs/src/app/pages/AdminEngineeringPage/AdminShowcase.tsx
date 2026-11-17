@@ -1,7 +1,7 @@
-import dashboard from "../../../../docs/evidence/chama-engineering-showcases/admin-dashboard.png";
-import detail from "../../../../docs/evidence/chama-engineering-showcases/admin-detail.png";
-import mobile from "../../../../docs/evidence/chama-engineering-showcases/admin-mobile.png";
-import { ShowcaseCapture } from "../../../ShowcaseCapture";
+import dashboard from "../../../../../../docs/evidence/chama-engineering-showcases/admin-dashboard.png";
+import detail from "../../../../../../docs/evidence/chama-engineering-showcases/admin-detail.png";
+import mobile from "../../../../../../docs/evidence/chama-engineering-showcases/admin-mobile.png";
+import { ShowcaseCapture } from "../../../shared/components/ShowcaseCapture";
 
 export function AdminShowcase() {
 	return (
@@ -26,7 +26,9 @@ export function AdminShowcase() {
 			/>
 			<div className="grid items-start gap-6 sm:grid-cols-2">
 				<div>
-					<h3>03 · Ajustar a operação</h3>
+					<h3 className="themed:font-brand-heading themed:font-display">
+						03 · Ajustar a operação
+					</h3>
 					<p>
 						As configurações reúnem a disponibilidade das lojas e o tempo que
 						orienta o destaque de atenção. Uma pausa bloqueia novos pedidos da

@@ -205,7 +205,7 @@ function DirectoryTable({
 			mobileLabels={labels}
 			emptyState={
 				<div className="px-6 py-14 text-center">
-					<h2 className="font-display text-lg font-semibold">
+					<h2 className="themed:font-brand-heading themed:font-display font-display text-lg font-semibold">
 						Nenhum cadastro corresponde aos filtros
 					</h2>
 					<p className="mt-2 text-sm text-muted-foreground">

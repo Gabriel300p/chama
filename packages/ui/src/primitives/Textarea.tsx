@@ -9,7 +9,10 @@ function Textarea({
 }: ComponentProps<"textarea"> & { variant?: "filled" | "request" }) {
 	return (
 		<textarea
-			className={cn(inputVariants({ variant }), "min-h-32 resize-y", className)}
+			className={cn(
+				'ui-textarea themed:bg-(--chama-ui-surface) themed:text-(--foreground) themed:border themed:border-solid themed:border-(--chama-ui-border-control) themed:rounded-lg themed:min-h-12 themed:focus:border-(--chama-ui-focus) themed:focus:outline-2 themed:focus:outline-solid themed:focus:outline-(--chama-ui-focus) themed:focus:outline-offset-3 themed:focus:shadow-none themed:[&[aria-invalid="true"]]:border-(--chama-ui-error)',
+				cn(inputVariants({ variant }), "min-h-32 resize-y", className),
+			)}
 			{...props}
 		/>
 	);

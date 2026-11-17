@@ -46,7 +46,10 @@ function ReturnDetails({ form, onEdit, courier }: ReturnDetailsProps) {
 						<PhoneCallIcon size={21} aria-hidden="true" />
 					</span>
 					<div className="min-w-0 flex-1">
-						<h2 id={id} className="text-sm font-semibold">
+						<h2
+							id={id}
+							className="themed:font-brand-heading themed:font-display text-sm font-semibold"
+						>
 							Contato para retorno
 						</h2>
 						<AnimatePresence mode="wait" initial={false}>
