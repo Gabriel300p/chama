@@ -5,6 +5,10 @@ import {
 	Participants,
 } from "@chama/domain";
 import { ContactDetail } from "@chama/ui/composites/contact-detail";
+import {
+	adminContactStatus,
+	contactStatusLabels,
+} from "../models/contact-status";
 import { ContactFlags } from "./ContactFlags";
 
 import { EntityLink } from "./EntityLink";
@@ -37,7 +41,13 @@ function ContactDialog({
 		<ContactDetail
 			contact={
 				contact
-					? { ...contact, statusLabel: contactStatusLabel(contact) }
+					? {
+							...contact,
+							statusLabel:
+								adminContactStatus(contact) === "reopened"
+									? contactStatusLabels.reopened
+									: contactStatusLabel(contact),
+						}
 					: undefined
 			}
 			eventLabels={Object.fromEntries(

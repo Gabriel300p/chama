@@ -64,10 +64,7 @@ function contactMobileCard(
 					label: "Situação",
 					value: (
 						<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-							<ContactStatus
-								status={contact.status}
-								closureKind={contact.closureKind}
-							/>
+							<ContactStatus contact={contact} />
 							<AttentionBadge contact={contact} minutes={minutes} />
 						</div>
 					),
