@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss" source(none);
+@import "@chama/ui/styles.css";
 @import "@chama/assets/tokens.css";
 
 .chama-store {
@@ -40,3 +43,8 @@ body {
 	background: #134e4a;
 	color: var(--foreground);
 }
+
+/* Each frontend owns its utility scan; shared UI never scans its consumers. */
+@source "../";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/demo/src";

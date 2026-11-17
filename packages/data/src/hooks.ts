@@ -1,9 +1,16 @@
-import { ContactServiceError, type Contact, type RequestData } from "@chama/domain";
+import {
+	type Contact,
+	ContactServiceError,
+	type RequestData,
+} from "@chama/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContactRuntime } from "./context";
 import { contactKeys } from "./query-keys";
 
-function useContacts(storeId?: string, { recovery = false }: { recovery?: boolean } = {}) {
+function useContacts(
+	storeId?: string,
+	{ recovery = false }: { recovery?: boolean } = {},
+) {
 	const { service, id } = useContactRuntime();
 	return useQuery({
 		queryKey: contactKeys.list(id, storeId),

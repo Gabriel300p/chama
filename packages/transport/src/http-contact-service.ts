@@ -93,7 +93,10 @@ class HttpContactService implements ContactService, AdminOperationService {
 	}
 	private observe(sessionId: string) {
 		const changed = !!this.sessionId && this.sessionId !== sessionId;
-		if (changed) { this.epoch += 1; this.revisions = { contacts: -1, settings: -1 }; }
+		if (changed) {
+			this.epoch += 1;
+			this.revisions = { contacts: -1, settings: -1 };
+		}
 		this.sessionId = sessionId;
 		if (changed) this.emit({ type: "changed", operationChanged: true });
 	}

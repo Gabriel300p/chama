@@ -1,12 +1,12 @@
 import { expect, it } from "vitest";
 import baseline from "../../../docs/evidence/chama-central-review/baseline-navigation.json";
+import { LibraryEntries } from "./app/pages/LibraryPage/catalog";
 import { ComponentEntries } from "./component-registry";
 import {
 	BACKLOG_PATH,
 	BacklogRoutes,
 	backlogHref,
 } from "./content/backlog-routes";
-import { LibraryEntries } from "./LibraryPage/catalog";
 import {
 	MenuGroups,
 	Navigation,

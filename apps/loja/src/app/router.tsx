@@ -6,7 +6,10 @@ import {
 	lazyRouteComponent,
 	Outlet,
 } from "@tanstack/react-router";
-import { RequesterPage, RequesterSearchSchema } from "../features/requests";
+import {
+	RequesterPage,
+	RequesterSearchSchema,
+} from "../features/requests/index";
 import { RequesterLayout } from "./layout/RequesterLayout";
 
 const rootRoute = createRootRoute({

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DataTable } from "./index";
+import { DataTable } from "./DataTable";
 import type { DataTableProps } from "./types";
 
 const rows = [{ id: "1", reference: "1042", message: "Portaria lateral" }];

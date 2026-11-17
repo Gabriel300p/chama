@@ -1,6 +1,6 @@
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 
 function CopyValue({ value, label }: { value: string; label: string }) {
 	const [result, setResult] = useState<"idle" | "copied" | "error">("idle");

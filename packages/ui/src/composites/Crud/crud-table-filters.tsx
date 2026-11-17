@@ -2,7 +2,7 @@ import { ArrowCounterClockwiseIcon, XIcon } from "@phosphor-icons/react";
 import type * as React from "react";
 
 import { cn } from "../../cn";
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 import { Separator } from "../../primitives/ported/separator";
 
 export interface CrudTableFilterChip {

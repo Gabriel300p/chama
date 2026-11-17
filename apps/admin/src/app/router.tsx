@@ -21,7 +21,7 @@ const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/",
 	component: lazyRouteComponent(
-		() => import("../features/dashboard"),
+		() => import("../features/dashboard/index"),
 		"DashboardPage",
 	),
 	beforeLoad: ({ search }) => {
@@ -37,7 +37,7 @@ const contactsRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/contatos",
 	component: lazyRouteComponent(
-		() => import("../features/contacts"),
+		() => import("../features/contacts/index"),
 		"ContactsPage",
 	),
 });
@@ -61,7 +61,7 @@ const storesRoute = createRoute({
 	path: "/lojas",
 	validateSearch: resolveDirectorySearch,
 	component: lazyRouteComponent(
-		() => import("../features/directory"),
+		() => import("../features/directory/index"),
 		"StoresPage",
 	),
 });
@@ -70,7 +70,7 @@ const couriersRoute = createRoute({
 	path: "/entregadores",
 	validateSearch: resolveDirectorySearch,
 	component: lazyRouteComponent(
-		() => import("../features/directory"),
+		() => import("../features/directory/index"),
 		"CouriersPage",
 	),
 });
@@ -78,7 +78,7 @@ const settingsRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/configuracoes",
 	component: lazyRouteComponent(
-		() => import("../features/settings"),
+		() => import("../features/settings/index"),
 		"SettingsPage",
 	),
 });

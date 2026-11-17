@@ -1,6 +1,6 @@
 import type { Contact } from "@chama/domain";
 import { CheckIcon, ClockIcon } from "@phosphor-icons/react";
-import { statusVariants } from "./styles";
+import { statusVariants } from "./variants";
 
 function ContactStatus({ status }: { status: Contact["status"] }) {
 	const Icon = status === "attended" ? CheckIcon : ClockIcon;

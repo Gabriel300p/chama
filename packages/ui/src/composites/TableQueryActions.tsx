@@ -1,5 +1,8 @@
-import { ColumnVisibility, type VisibleColumn } from "./ColumnVisibility";
-import { ExportCsv } from "./ExportCsv";
+import {
+	ColumnVisibility,
+	type VisibleColumn,
+} from "./ColumnVisibility/ColumnVisibility";
+import { ExportCsv } from "./ExportCsv/ExportCsv";
 
 function TableQueryActions({
 	columns,

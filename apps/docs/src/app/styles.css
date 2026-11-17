@@ -1,0 +1,10 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss" source(none);
+@import "../theme.css";
+@import "@chama/ui/brand-theme.css";
+@import "../styles.css";
+@import "../editorial.css";
+
+/* Each frontend owns its utility scan; shared UI never scans its consumers. */
+@source "../";
+@source "../../../../packages/ui/src";

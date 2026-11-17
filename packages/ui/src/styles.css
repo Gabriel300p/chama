@@ -1,9 +1,5 @@
 @import "@chama/assets/fonts.css";
-@import "tailwindcss" source(none);
 @import "tw-animate-css";
-@source "./";
-@source "../../../apps/";
-@source "../../demo/src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
 	--color-background: var(--background);

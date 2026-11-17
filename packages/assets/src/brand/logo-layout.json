@@ -1,12 +1,12 @@
 {
-  "horizontal": {
-    "width": 856.178,
-    "height": 256,
-    "symbolSplit": 190.594139
-  },
-  "vertical": {
-    "width": 420,
-    "height": 430,
-    "symbolSplit": 291.206665
-  }
+	"horizontal": {
+		"width": 856.178,
+		"height": 256,
+		"symbolSplit": 190.594139
+	},
+	"vertical": {
+		"width": 420,
+		"height": 430,
+		"symbolSplit": 291.206665
+	}
 }

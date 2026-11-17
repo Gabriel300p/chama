@@ -9,7 +9,7 @@ import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { MobileNavigation } from "./MobileNavigation";
 import { Navigation } from "./Navigation";
-import { account, sidebar } from "./styles";
+import { account, sidebar } from "./variants";
 
 function AdminLayout() {
 	const { service, connection } = useContactRuntime();

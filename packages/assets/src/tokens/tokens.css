@@ -1,11 +1,11 @@
 :root {
-  --chama-brand-laranja: #EA580C;
-  --chama-brand-teal: #134E4A;
-  --chama-brand-salvia: #A7C4B5;
-  --chama-brand-creme: #FEF3C7;
-  --chama-brand-slate: #334155;
-  --chama-brand-navy: #0F172A;
-  --chama-brand-laranja-luz: #F5A261;
-  --chama-font-display: "Bricolage Grotesque", sans-serif;
-  --chama-font-body: "Manrope", sans-serif;
+	--chama-brand-laranja: #ea580c;
+	--chama-brand-teal: #134e4a;
+	--chama-brand-salvia: #a7c4b5;
+	--chama-brand-creme: #fef3c7;
+	--chama-brand-slate: #334155;
+	--chama-brand-navy: #0f172a;
+	--chama-brand-laranja-luz: #f5a261;
+	--chama-font-display: "Bricolage Grotesque", sans-serif;
+	--chama-font-body: "Manrope", sans-serif;
 }

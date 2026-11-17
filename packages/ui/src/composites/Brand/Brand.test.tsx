@@ -1,7 +1,7 @@
 import symbol from "@chama/assets/logos/chama-simbolo-colorido.svg";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
-import { Brand } from "./index";
+import { Brand } from "./Brand";
 
 afterEach(cleanup);
 it("keeps the original default and compact signatures for existing apps", () => {

@@ -10,7 +10,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { cn } from "../../cn";
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 import {
 	TOAST_CONFIG,
 	type ToastData,

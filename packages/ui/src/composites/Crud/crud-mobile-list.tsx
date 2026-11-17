@@ -3,7 +3,7 @@ import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import * as React from "react";
 
 import { cn } from "../../cn";
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 import { Checkbox } from "../../primitives/ported/checkbox";
 import { Separator } from "../../primitives/ported/separator";
 import { Switch } from "../../primitives/ported/switch";

@@ -1,4 +1,4 @@
-import type { Contact } from "./index";
+import type { Contact } from "./contracts";
 
 type Period = "today" | "7d" | "30d";
 const TIME_ZONE = "America/Sao_Paulo";

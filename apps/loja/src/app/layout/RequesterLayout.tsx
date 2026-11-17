@@ -6,7 +6,7 @@ import {
 	RequestDetails,
 	useRequesterController,
 	WorkspaceContext,
-} from "../../features/requests";
+} from "../../features/requests/index";
 import { Header } from "./Header";
 import { PageEntrance } from "./PageEntrance";
 

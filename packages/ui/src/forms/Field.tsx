@@ -1,16 +1,19 @@
-import { FieldStyles } from "./styles";
 import type { FieldProps } from "./types";
 
 function Field({ id, label, description, error, children }: FieldProps) {
 	return (
-		<div className={FieldStyles.root}>
-			<label className={FieldStyles.label} htmlFor={id}>
+		<div className={"grid min-w-0 gap-2"}>
+			<label className={"text-sm font-semibold text-foreground"} htmlFor={id}>
 				{label}
 			</label>
 			{children}
 			<p
 				id={`${id}-help`}
-				className={error ? FieldStyles.error : FieldStyles.description}
+				className={
+					error
+						? "text-xs leading-relaxed text-destructive"
+						: "text-xs leading-relaxed text-muted-foreground empty:hidden"
+				}
 				role={error ? "alert" : undefined}
 			>
 				{error ?? description}

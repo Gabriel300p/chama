@@ -1,6 +1,52 @@
-export { Button } from "./Button";
-export { Input } from "./Input";
+export { Button } from "./Button/Button";
+export { Input } from "./Input/Input";
 export { Modal } from "./Modal";
-export * from "./ported";
+export type { BadgeProps, CheckboxVariant } from "./ported/index";
+export {
+	Badge,
+	BadgeWithoutDot,
+	badgeVariants,
+	Checkbox,
+	Command,
+	CommandDialog,
+	CommandEmpty,
+	CommandGroup,
+	CommandInput,
+	CommandItem,
+	CommandList,
+	CommandSeparator,
+	CommandShortcut,
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogOverlay,
+	DialogPortal,
+	DialogTitle,
+	DialogTrigger,
+	dotVariants,
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectRoot,
+	SelectTrigger,
+	SelectValue,
+	Separator,
+	Switch,
+	Table,
+	TableBody,
+	TableCaption,
+	TableCell,
+	TableFooter,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "./ported/index";
 export { Select } from "./Select";
 export { Textarea } from "./Textarea";

@@ -1,7 +1,7 @@
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import type { Table } from "@tanstack/react-table";
 
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 import {
 	Select,
 	SelectContent,

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "../cn";
-import { inputVariants } from "./Input/styles";
+import { inputVariants } from "./Input/variants";
 
 function Select({ className, ...props }: ComponentProps<"select">) {
 	return (

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { useCallback, useMemo } from "react";
 import { cn } from "../../cn";
 
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 import { Badge, BadgeWithoutDot } from "../../primitives/ported/badge";
 import { Checkbox } from "../../primitives/ported/checkbox";
 import {

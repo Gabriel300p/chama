@@ -1,42 +1,33 @@
 {
-  "reference": "/root/workspaces/welearn-chama-courier-night/apps/entregador/src/assets/empty-3d.png",
-  "referenceScope": "Ilustração do estado vazio do Entregador; aprovação explícita de Gabriel e reutilização escolhida nesta conversa.",
-  "assets": [
-    {
-      "file": "entregador-v1.png",
-      "dimensions": [
-        1254,
-        1254
-      ],
-      "bytes": 1154837,
-      "sha256": "25cd988fc8acc174ce25ab7d0cfb725c066fd3230cf5f7d3c4485f567af7d0c6",
-      "origin": "existing approved illustration, copied without changes",
-      "transparent": true
-    },
-    {
-      "file": "loja-v2.png",
-      "dimensions": [
-        1254,
-        1254
-      ],
-      "bytes": 1140002,
-      "sha256": "d9f7d7a9fcafc0a37e4894666695dd997afb0a3765cfc70ad62059d0c382ed27",
-      "origin": "built-in image generation, using entregador-v1.png as style reference",
-      "transparent": true,
-      "decision": "Gabriel confirmed bag and terminal for Loja; clipboard, status cards and chart for Operação. Replaces v1 in the home only."
-    },
-    {
-      "file": "operacao-v2.png",
-      "dimensions": [
-        1254,
-        1254
-      ],
-      "bytes": 1165248,
-      "sha256": "6e2edc0168c32ab70720056426cd2fe84c029288757b57ca713ddc9ab463e91d",
-      "origin": "built-in image generation, using entregador-v1.png as style reference",
-      "transparent": true,
-      "decision": "Gabriel confirmed bag and terminal for Loja; clipboard, status cards and chart for Operação. Replaces v1 in the home only."
-    }
-  ],
-  "historical_sources": "archive/chama-brand-before-final-cleanup-20261116:packages/assets/src/illustrations/apps/"
+	"reference": "/root/workspaces/welearn-chama-courier-night/apps/entregador/src/assets/empty-3d.png",
+	"referenceScope": "Ilustração do estado vazio do Entregador; aprovação explícita de Gabriel e reutilização escolhida nesta conversa.",
+	"assets": [
+		{
+			"file": "entregador-v1.png",
+			"dimensions": [1254, 1254],
+			"bytes": 1154837,
+			"sha256": "25cd988fc8acc174ce25ab7d0cfb725c066fd3230cf5f7d3c4485f567af7d0c6",
+			"origin": "existing approved illustration, copied without changes",
+			"transparent": true
+		},
+		{
+			"file": "loja-v2.png",
+			"dimensions": [1254, 1254],
+			"bytes": 1140002,
+			"sha256": "d9f7d7a9fcafc0a37e4894666695dd997afb0a3765cfc70ad62059d0c382ed27",
+			"origin": "built-in image generation, using entregador-v1.png as style reference",
+			"transparent": true,
+			"decision": "Gabriel confirmed bag and terminal for Loja; clipboard, status cards and chart for Operação. Replaces v1 in the home only."
+		},
+		{
+			"file": "operacao-v2.png",
+			"dimensions": [1254, 1254],
+			"bytes": 1165248,
+			"sha256": "6e2edc0168c32ab70720056426cd2fe84c029288757b57ca713ddc9ab463e91d",
+			"origin": "built-in image generation, using entregador-v1.png as style reference",
+			"transparent": true,
+			"decision": "Gabriel confirmed bag and terminal for Loja; clipboard, status cards and chart for Operação. Replaces v1 in the home only."
+		}
+	],
+	"historical_sources": "archive/chama-brand-before-final-cleanup-20261116:packages/assets/src/illustrations/apps/"
 }

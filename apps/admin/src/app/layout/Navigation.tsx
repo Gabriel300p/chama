@@ -7,7 +7,7 @@ import {
 	UserIcon,
 } from "@phosphor-icons/react";
 import { Link, useRouterState, useSearch } from "@tanstack/react-router";
-import { navLink } from "./styles";
+import { navLink } from "./variants";
 
 const items = [
 	{ path: "/", label: "Visão geral", icon: SquaresFourIcon },

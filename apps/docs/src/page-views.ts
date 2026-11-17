@@ -1,72 +1,111 @@
 import { lazyRouteComponent } from "@tanstack/react-router";
-import { Overview } from "./Overview";
+import { Overview } from "./app/pages/Overview";
 /** Routing owns view imports; metadata stays usable without executing browser modules. */
 export const PageViews = {
 	Overview,
 	TechnicalPage: lazyRouteComponent(
-		() => import("./TechnicalPage"),
+		() => import("./app/pages/TechnicalPage/TechnicalPage"),
 		"TechnicalPage",
 	),
 	AdminEngineeringPage: lazyRouteComponent(
-		() => import("./AdminEngineeringPage"),
+		() => import("./app/pages/AdminEngineeringPage/AdminEngineeringPage"),
 		"AdminEngineeringPage",
 	),
 	LojaEngineeringPage: lazyRouteComponent(
-		() => import("./LojaEngineeringPage"),
+		() => import("./app/pages/LojaEngineeringPage/LojaEngineeringPage"),
 		"LojaEngineeringPage",
 	),
 	CourierEngineeringPage: lazyRouteComponent(
-		() => import("./CourierEngineeringPage"),
+		() => import("./app/pages/CourierEngineeringPage/CourierEngineeringPage"),
 		"CourierEngineeringPage",
 	),
 	CentralEngineeringPage: lazyRouteComponent(
-		() => import("./CentralEngineeringPage"),
+		() => import("./app/pages/CentralEngineeringPage"),
 		"CentralEngineeringPage",
 	),
 	CourierEvolutionPage: lazyRouteComponent(
-		() => import("./CourierEvolutionPage"),
+		() => import("./app/pages/CourierEvolutionPage/CourierEvolutionPage"),
 		"CourierEvolutionPage",
 	),
-	JourneyPage: lazyRouteComponent(() => import("./JourneyPage"), "JourneyPage"),
-	RequestPage: lazyRouteComponent(() => import("./RequestPage"), "RequestPage"),
-	ReturnPage: lazyRouteComponent(() => import("./ReturnPage"), "ReturnPage"),
-	AdminPage: lazyRouteComponent(() => import("./AdminPage"), "AdminPage"),
+	JourneyPage: lazyRouteComponent(
+		() => import("./app/pages/JourneyPage/index"),
+		"JourneyPage",
+	),
+	RequestPage: lazyRouteComponent(
+		() => import("./app/pages/RequestPage"),
+		"RequestPage",
+	),
+	ReturnPage: lazyRouteComponent(
+		() => import("./app/pages/ReturnPage/index"),
+		"ReturnPage",
+	),
+	AdminPage: lazyRouteComponent(
+		() => import("./app/pages/AdminPage/index"),
+		"AdminPage",
+	),
 	DeliveryPage: lazyRouteComponent(
-		() => import("./DeliveryPage"),
+		() => import("./app/pages/DeliveryPage"),
 		"DeliveryPage",
 	),
-	BacklogPage: lazyRouteComponent(() => import("./BacklogPage"), "BacklogPage"),
+	BacklogPage: lazyRouteComponent(
+		() => import("./app/pages/BacklogPage/BacklogPage"),
+		"BacklogPage",
+	),
 	ExpandedPage: lazyRouteComponent(
-		() => import("./ExpandedPage"),
+		() => import("./app/pages/ExpandedPage"),
 		"ExpandedPage",
 	),
 	TraceabilityPage: lazyRouteComponent(
-		() => import("./TraceabilityPage"),
+		() => import("./app/pages/TraceabilityPage"),
 		"TraceabilityPage",
 	),
-	BrandMotion: lazyRouteComponent(() => import("./BrandMotion"), "BrandMotion"),
-	BrandPage: lazyRouteComponent(() => import("./BrandPage"), "BrandPage"),
+	BrandMotion: lazyRouteComponent(
+		() => import("./BrandMotion/BrandMotion"),
+		"BrandMotion",
+	),
+	BrandPage: lazyRouteComponent(
+		() => import("./app/pages/BrandPage/index"),
+		"BrandPage",
+	),
 	ComponentCatalog: lazyRouteComponent(
-		() => import("./LibraryPage/ComponentCatalog"),
+		() => import("./app/pages/LibraryPage/ComponentCatalog"),
 		"ComponentCatalog",
 	),
 	FoundationPage: lazyRouteComponent(
-		() => import("./FoundationPage"),
+		() => import("./app/pages/FoundationPage"),
 		"FoundationPage",
 	),
-	ProductPage: lazyRouteComponent(() => import("./ProductPage"), "ProductPage"),
+	ProductPage: lazyRouteComponent(
+		() => import("./app/pages/ProductPage"),
+		"ProductPage",
+	),
 	DecisionsPage: lazyRouteComponent(
-		() => import("./DecisionsPage"),
+		() => import("./app/pages/DecisionsPage"),
 		"DecisionsPage",
 	),
-	RulesPage: lazyRouteComponent(() => import("./RulesPage"), "RulesPage"),
-	ButtonPage: lazyRouteComponent(() => import("./ButtonPage"), "ButtonPage"),
-	InputPage: lazyRouteComponent(() => import("./InputPage"), "InputPage"),
-	StatusPage: lazyRouteComponent(() => import("./StatusPage"), "StatusPage"),
+	RulesPage: lazyRouteComponent(
+		() => import("./app/pages/RulesPage"),
+		"RulesPage",
+	),
+	ButtonPage: lazyRouteComponent(
+		() => import("./app/pages/ButtonPage"),
+		"ButtonPage",
+	),
+	InputPage: lazyRouteComponent(
+		() => import("./app/pages/InputPage"),
+		"InputPage",
+	),
+	StatusPage: lazyRouteComponent(
+		() => import("./app/pages/StatusPage"),
+		"StatusPage",
+	),
 	FeedbackPage: lazyRouteComponent(
-		() => import("./FeedbackPage"),
+		() => import("./app/pages/FeedbackPage"),
 		"FeedbackPage",
 	),
-	LibraryPage: lazyRouteComponent(() => import("./LibraryPage"), "LibraryPage"),
+	LibraryPage: lazyRouteComponent(
+		() => import("./app/pages/LibraryPage/LibraryPage"),
+		"LibraryPage",
+	),
 };
 export type PageViewId = keyof typeof PageViews;

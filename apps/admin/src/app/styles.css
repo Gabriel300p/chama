@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss" source(none);
+@import "@chama/ui/styles.css";
 @import "@chama/assets/tokens.css";
 .chama-admin {
 	color-scheme: dark;
@@ -75,3 +78,8 @@ body {
 		transform: translateY(0);
 	}
 }
+
+/* Each frontend owns its utility scan; shared UI never scans its consumers. */
+@source "../";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/demo/src";

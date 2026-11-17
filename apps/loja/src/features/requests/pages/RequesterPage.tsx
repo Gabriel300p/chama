@@ -1,6 +1,6 @@
 import { Feedback } from "@chama/ui/composites";
 import { PendingRequests } from "../components/PendingRequests";
-import { RequestForm } from "../components/RequestForm";
+import { RequestForm } from "../components/RequestForm/RequestForm";
 import { useRequesterWorkspace } from "../model/workspace-context";
 
 function RequesterPage() {

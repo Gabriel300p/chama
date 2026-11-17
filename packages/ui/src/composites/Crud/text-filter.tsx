@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { useCallback, useRef } from "react";
 import { cn } from "../../cn";
 
-import { Button } from "../../primitives/Button";
-import { Input } from "../../primitives/Input";
+import { Button } from "../../primitives/Button/Button";
+import { Input } from "../../primitives/Input/Input";
 
 export type TextFilterSize = "sm" | "md" | "lg";
 
