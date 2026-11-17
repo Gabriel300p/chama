@@ -1,0 +1,74 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "release": {
+    "component": "central",
+    "revision": "68b4ce871be56a720ca4c835429facb9cb2d9e2d",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T19:49:41.916Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ],
+    "packageLockVersion": 3
+  },
+  "pages": [
+    {
+      "path": "/foundations",
+      "title": "Design system",
+      "overflow": false
+    },
+    {
+      "path": "/foundations/colors",
+      "title": "Cores do sistema",
+      "overflow": false
+    },
+    {
+      "path": "/foundations/typography",
+      "title": "Tipografia",
+      "overflow": false
+    },
+    {
+      "path": "/foundations/layout",
+      "title": "Espaço e superfícies",
+      "overflow": false
+    },
+    {
+      "path": "/foundations/iconography",
+      "title": "Iconografia",
+      "overflow": false
+    },
+    {
+      "path": "/foundations/interaction",
+      "title": "Estados e movimento",
+      "overflow": false
+    },
+    {
+      "path": "/design/creative-process",
+      "title": "Nada nasceu pronto.",
+      "overflow": false
+    },
+    {
+      "path": "/engineering/central",
+      "title": "Clareza para continuar evoluindo.",
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/registro-retorno-contestacao",
+      "title": "Cada retorno tem um resultado.",
+      "overflow": false
+    }
+  ],
+  "sidebarLinks": [
+    "/foundations",
+    "/foundations/colors",
+    "/foundations/typography",
+    "/foundations/layout",
+    "/foundations/iconography",
+    "/foundations/interaction"
+  ],
+  "mobileOverflow": false,
+  "errors": []
+}

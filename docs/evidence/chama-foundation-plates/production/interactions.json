@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "direct chapters",
+      "links": [
+        "/foundations",
+        "/foundations/colors",
+        "/foundations/typography",
+        "/foundations/layout",
+        "/foundations/iconography",
+        "/foundations/interaction"
+      ]
+    },
+    {
+      "name": "independent branches",
+      "subgroups": 0
+    },
+    {
+      "name": "theme toggle",
+      "theme": "dark"
+    },
+    {
+      "name": "legacy redirects",
+      "results": [
+        {
+          "path": "/components",
+          "target": "/foundations"
+        },
+        {
+          "path": "/components/button",
+          "target": "/foundations"
+        },
+        {
+          "path": "/components/data-table",
+          "target": "/foundations"
+        },
+        {
+          "path": "/components/toast",
+          "target": "/foundations"
+        }
+      ]
+    },
+    {
+      "name": "reduced motion replay",
+      "state": "confirmed",
+      "transform": "none"
+    },
+    {
+      "name": "motion replay",
+      "state": "pending"
+    }
+  ],
+  "searchDialog": "Encontre na Central\n\nProduto, experiência, design, engenharia e próximos passos.\n\nPesquisar na Central\nCarregando os assuntos da Central…\nPesquise páginas e conteúdo\n↑ ↓ navegar · Enter abrir · Esc fechar"
+}

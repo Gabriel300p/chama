@@ -1,3 +1,5 @@
+> Continuidade: a revisão foi integrada e publicada na [Central real](../production/README.md). Este registro preserva a etapa anterior.
+
 # Revisão 2 · foco nos fundamentos do design system
 
 Gabriel rejeitou a primeira prévia: “os exemplos da tela roubam muita a atenção”, “Está minimo agora as cores e etc. É para focar no design system” e “não precisa de sistema de uso”. Pediu separar Marca de Design; escolheu o nome **Design system** e retirar também a barra horizontal, navegando pelos capítulos pela lateral. Esse feedback é específico à Central do Chama.

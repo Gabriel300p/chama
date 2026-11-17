@@ -1,3 +1,5 @@
+> Continuidade: a revisão foi integrada e publicada na [Central real](production/README.md). Este registro preserva a etapa anterior.
+
 # Chama · fundamentos em pranchas visuais
 
 **A primeira prévia abaixo foi rejeitada. A direção vigente e a entrega corrigida estão em [Revisão 2](revision-2/README.md).**

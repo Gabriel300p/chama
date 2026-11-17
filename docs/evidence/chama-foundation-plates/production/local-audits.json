@@ -1,0 +1,395 @@
+{
+  "checks": 24,
+  "errors": [],
+  "report": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "slug": "",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hover\\:bg-secondary"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "slug": "/colors",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".bg-background"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "slug": "/typography",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".bg-background"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "slug": "/layout",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hover\\:bg-secondary"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "slug": "/iconography",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".bg-background"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "slug": "/interaction",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hover\\:bg-secondary"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "slug": "",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hover\\:bg-secondary"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "slug": "/colors",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".bg-background"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "slug": "/typography",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".bg-background"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "slug": "/layout",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hover\\:bg-secondary"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "slug": "/iconography",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".bg-background"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "slug": "/interaction",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hover\\:bg-secondary"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "/colors",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "/typography",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "/layout",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "/iconography",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "/interaction",
+      "actualTheme": "light",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "/colors",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "/typography",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "/layout",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "/iconography",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "/interaction",
+      "actualTheme": "dark",
+      "overflow": false,
+      "images": 0,
+      "horizontalNav": 0,
+      "fonts": "loaded",
+      "violations": []
+    }
+  ],
+  "preexistingShellFinding": {
+    "rule": "label-content-name-mismatch",
+    "element": "Desktop search trigger",
+    "scope": "Existing unchanged search header outside the new foundation article; mobile audits reported no violations. No claim of zero full-page desktop findings."
+  }
+}
