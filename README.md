@@ -1,80 +1,107 @@
-# Chama
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="packages/assets/src/logos/chama-horizontal-branco.svg">
+    <img src="packages/assets/src/logos/chama-horizontal-teal.svg" alt="Chama" width="240">
+  </picture>
+</h1>
 
-Um pedido de retorno conecta a loja, o entregador e quem acompanha a operação. A Loja informa o assunto e um telefone de retorno; o Entregador conversa e confirma; o Admin acompanha o mesmo registro.
+<p align="center">
+  <strong>Um pedido de retorno. Três visões da mesma conversa.</strong><br>
+  A Loja chama, o Entregador conversa e o Admin acompanha.
+</p>
 
-Projeto de Gabriel Andrade para o desafio da WeFit. Participantes e dados de exemplo são fictícios. A entrega reúne cinco aplicações web, uma API em memória e uma Central que explica o produto e seu processo de construção.
+<p align="center">
+  <a href="https://chama-central.vercel.app"><strong>Explorar a Central do Produto ↗</strong></a>
+  · <a href="https://chama-central.vercel.app/design/creative-process">Conhecer o processo criativo</a>
+</p>
 
-## Explorar a entrega
+![Dashboard do Admin: solicitações, pendências e evolução dos contatos.](docs/evidence/chama-engineering-showcases/admin-dashboard.png)
 
-| Experiência | Endereço |
+*Captura da demonstração em 16/11/2026, com dados fictícios.*
+
+Projeto de **Gabriel Andrade** para o desafio da **WeFit**. O Chama conecta quem precisa de retorno na loja a quem está na rua, sem expor o telefone pessoal do entregador à loja.
+
+## Experimente
+
+| [Loja ↗](https://chama-loja.vercel.app) | [Entregador ↗](https://chama-entregador.vercel.app) | [Admin ↗](https://chama-admin.vercel.app) |
+| :--- | :--- | :--- |
+| Informe pedido, mensagem e telefone; revise antes de enviar. | Leia o contexto, retorne a ligação e confirme a conversa. | Acompanhe contatos, indicadores, filtros e configurações. |
+
+```mermaid
+flowchart LR
+  L[Loja] -->|Solicita retorno| C[Contato compartilhado]
+  C -->|Referência, mensagem e telefone| E[Entregador]
+  E -->|Confirma a conversa| C
+  C -->|Solicitações e atendimento| A[Admin]
+```
+
+A criação e as atualizações aparecem nos três apps por HTTP/SSE. Abrir o discador não confirma atendimento.
+
+> A demonstração pública compartilha a mesma operação entre pessoas e dispositivos. Use dados fictícios. Limpar ou restaurar pelo Admin afeta toda a operação conectada.
+
+## Do produto ao processo
+
+| Explore | Encontre |
 | --- | --- |
-| Central do Produto | [chama-central.vercel.app](https://chama-central.vercel.app) |
-| Processo criativo | [Como o Chama ganhou forma](https://chama-central.vercel.app/design/creative-process) |
-| Loja | [chama-loja.vercel.app](https://chama-loja.vercel.app) |
-| Entregador | [chama-entregador.vercel.app](https://chama-entregador.vercel.app) |
-| Administração | [chama-admin.vercel.app](https://chama-admin.vercel.app) |
-| Marca | [chama-marca-jade.vercel.app](https://chama-marca-jade.vercel.app) |
+| [Central do Produto](https://chama-central.vercel.app) | Jornadas, regras, decisões, backlog e fichas de engenharia. |
+| [Processo criativo](https://chama-central.vercel.app/design/creative-process) | A história das escolhas, com comparações e registros da evolução. |
+| [Design system](https://chama-central.vercel.app/foundations) | Cores, tipografia, composição, ícones e movimento. |
+| [Marca](https://chama-marca-jade.vercel.app) | Identidade visual, aplicações e arquivos. |
 
-Os endereços antigos continuam compatíveis. A Central oferece o conteúdo essencial sem exigir acesso ao repositório privado ou às ferramentas usadas nos estudos.
+**Disponível:** solicitação com revisão e tratamento de duplicidade; fila e histórico do Entregador; dashboard, consultas e CSV no Admin; sincronização entre apps; PWA e Web Push opcional.
+
+**Próxima fase:** [registro de retorno e contestação — B11](docs/product/briefing-finalizacao-contato.md). O briefing está definido; esse fluxo ainda não está implementado nos apps.
 
 ## Executar localmente
 
-Use Node.js 22.12+ e npm. O lockfile versionado fixa a resolução das dependências.
+Use **Node.js 22.12+** e npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-O comando inicia a API em `127.0.0.1:4330` e Loja/Entregador/Admin nas portas 4320/4321/4322. Cada app encaminha `/api` para o mesmo processo. Em terminais adicionais:
+| Serviço | Endereço |
+| --- | --- |
+| Loja · Entregador · Admin | `localhost:4320` · `localhost:4321` · `localhost:4322` |
+| API compartilhada | `127.0.0.1:4330` |
+| Central · `npm run dev:docs` | `localhost:4323` |
+| Marca · `npm run dev:marca` | `localhost:4324` |
 
-```sh
-npm run dev:docs   # Central: 4323
-npm run dev:marca  # Marca: 4324
+Os avisos internos funcionam sem credenciais. Web Push real exige configuração externa da API; chaves e arquivos de ambiente ficam fora do Git. Para iniciar apenas a API, use `npm run dev:api`.
+
+## Por dentro do código
+
+```text
+apps/       Loja · Entregador · Admin · Central · Marca · API
+packages/   UI · assets · domínio · dados · transporte · mock · cenários
+docs/      Decisões · fontes · documentação · evidências
+tools/     Builds · verificações · exportação da marca
+ops/       Modelo de operação da API
 ```
 
-No desenvolvimento, notificações internas funcionam sem credenciais. Web Push real só é habilitado quando a API recebe configuração externa de envio; não coloque credenciais no repositório. Para um app de produto isolado, mantenha `npm run dev:api` em outro terminal.
+Os apps separam composição em `app`, comportamento em `features` e reutilização local em `shared`. Tailwind no JSX é o padrão de apresentação; packages expõem APIs explícitas e têm limites de responsabilidade verificados.
 
-## Experimentar
-
-1. Na Loja, preencha referência e mensagem, confira o contato e revise o pedido antes de enviar.
-2. No Entregador, encontre o contato, leia o contexto e use o telefone de retorno. Confirmar significa declarar que houve conversa; abrir o discador não confirma atendimento.
-3. No Admin, acompanhe o registro, consulte o histórico e experimente filtros, detalhes e CSV.
-
-A demonstração pública compartilha uma operação entre pessoas e dispositivos. Não informe dados pessoais reais. Limpar/restaurar pelo Admin exige confirmação e afeta a operação conectada inteira. Testes destrutivos e de notificações devem usar uma API exclusiva.
-
-## O que está implementado
-
-Formulário com revisão e confirmação de duplicidade; fila, histórico e confirmação pelo Entregador; consultas, indicadores, diretórios e configurações no Admin; sincronização HTTP/SSE; componentes compartilhados; PWA e Web Push opcional; guia da identidade, diagramas, catálogo de componentes e processo criativo na Central.
-
-A API conserva dados na memória, sem banco ou autenticação de produção. Reinícios podem descartar o estado. A interface preserva rascunhos durante falhas e reconsulta o serviço ao reconectar; não há fila de envio offline. Instalação e notificações dependem do dispositivo, navegador e permissão.
-
-O [recorte original do desafio e a evolução posterior](regras.md#7-recorte-de-avaliação-e-evolução-publicada) são distintos: o desafio prevê aviso simulado; a publicação possui Web Push real opcional. Não houve pesquisa com usuários nem demonstração de benefício operacional medido.
-
-## Estrutura
-
-| Diretório | Responsabilidade |
-| --- | --- |
-| `apps` | Loja, Entregador, Admin, Central, Marca e API |
-| `packages` | UI, assets, domínio, dados, transporte, mock, cenários e configuração |
-| `docs` | Documentos atuais, história selecionada, fontes editáveis e evidências revisadas |
-| `tools` | Builds, distribuição da marca e verificações reproduzíveis |
-| `ops` | Modelo de operação da API; configuração privada fica fora do Git |
-
-Os apps organizam composição em `app`, comportamento em `features` e reutilização local em `shared`. Packages possuem responsabilidades verificadas; componentes têm arquivos nomeados e APIs públicas explícitas. Tailwind no JSX é o padrão de apresentação.
-
-## Verificar
+<details>
+<summary><strong>Comandos de verificação</strong></summary>
 
 ```sh
 npm run typecheck
 npm run lint
 npm test
 npm run check:boundaries
+npm run check:repository
 npm run build
 ```
 
-A [avaliação final](docs/entrega-final/README.md) registra cobertura, revisão e limitações. Ela explica também como executar os testes de navegador com uma API descartável e Chrome com sandbox, sob usuário sem privilégios. Passar nos checks não certifica todos os dispositivos ou substitui pesquisa com usuários.
+A [avaliação da entrega](docs/entrega-final/README.md) registra a revisão examinada, a cobertura e as limitações. Testes que criam ou limpam contatos usam uma API descartável.
 
-## Documentação
+</details>
 
-Comece pelo [mapa da documentação](docs/README.md), pelas [regras vigentes](regras.md) ou pelo [processo criativo](docs/design/processo-criativo.md). [AGENTS.md](AGENTS.md) reúne as convenções de desenvolvimento. O histórico de commits preserva a evolução; materiais brutos e versões substituídas foram separados da entrega atual.
+## Escopo e documentação
+
+A API guarda dados em memória, sem banco ou autenticação de produção. Reinícios podem perder registros. Falhas preservam rascunhos, mas não há envio offline. Instalação e notificações dependem do navegador e da permissão.
+
+O desafio prevê notificações simuladas; a publicação acrescenta Web Push real opcional. As [regras](regras.md#7-recorte-de-avaliação-e-evolução-publicada) distinguem esses recortes. Não houve pesquisa com usuários nem medição de benefício operacional.
+
+[Mapa da documentação](docs/README.md) · [Regras do produto](regras.md) · [Arquitetura](docs/architecture/README.md) · [Convenções de desenvolvimento](AGENTS.md)
