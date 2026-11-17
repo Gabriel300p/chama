@@ -1,0 +1,127 @@
+{
+  "origin": "https://chama-portfolio-op8k42k0q-gabriel300ps-projects.vercel.app",
+  "deployment": {
+    "id": "dpl_Dxdp4ZLK7puLX1z4pGvSXrrbB86q",
+    "url": "https://chama-portfolio-op8k42k0q-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/Dxdp4ZLK7puLX1z4pGvSXrrbB86q",
+    "readyState": "READY",
+    "target": null,
+    "environment": "preview",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_Dxdp4ZLK7puLX1z4pGvSXrrbB86q",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "sourceRevision": "2e3509af21310df726d5f853cbc0b192ce82deb4",
+  "results": [
+    {
+      "path": "/foundations",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "7b7b241191a44f10de9d1669268196ccfab518cc4cd54a037d7e479d96302159"
+    },
+    {
+      "path": "/foundations/colors",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "7b7b241191a44f10de9d1669268196ccfab518cc4cd54a037d7e479d96302159"
+    },
+    {
+      "path": "/foundations/typography",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "7b7b241191a44f10de9d1669268196ccfab518cc4cd54a037d7e479d96302159"
+    },
+    {
+      "path": "/foundations/layout",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "7b7b241191a44f10de9d1669268196ccfab518cc4cd54a037d7e479d96302159"
+    },
+    {
+      "path": "/foundations/iconography",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "7b7b241191a44f10de9d1669268196ccfab518cc4cd54a037d7e479d96302159"
+    },
+    {
+      "path": "/foundations/interaction",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "7b7b241191a44f10de9d1669268196ccfab518cc4cd54a037d7e479d96302159"
+    },
+    {
+      "path": "/components",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "7b7b241191a44f10de9d1669268196ccfab518cc4cd54a037d7e479d96302159"
+    },
+    {
+      "path": "/release.json",
+      "passed": true,
+      "bytes": 1027,
+      "sha256": "14951f00b10f6747b93b02f9c1d43c805c6ee147454b74d5235bb6122fc22018"
+    },
+    {
+      "path": "/assets/central-search-index-BZntJWEL.json",
+      "passed": true,
+      "bytes": 234411,
+      "sha256": "555135536fa0bab7ea88f05b2f2f4769ef9fdfdf5fce720dd75488da56ff579a"
+    },
+    {
+      "path": "/assets/FoundationPage-Bo8Wr3RN.js",
+      "passed": true,
+      "bytes": 53495,
+      "sha256": "29a1f6c79d4399a19c9a5e3978195a774060c0cda46e06b126d9e6cdf726295d"
+    },
+    {
+      "path": "/assets/index-c-9kt7OL.js",
+      "passed": true,
+      "bytes": 527427,
+      "sha256": "3b5c715ca0e456817d03b3e6c7fcd9f9dae7cf0fe38691e776228a94caaf8831"
+    },
+    {
+      "path": "/assets/jsx-runtime-D8nDyRPw.js",
+      "passed": true,
+      "bytes": 8720,
+      "sha256": "355c659debab70f9dd3572669cc5533df3222430cba61b1a0db12f789619abd7"
+    },
+    {
+      "path": "/assets/useStore-540naKhG.js",
+      "passed": true,
+      "bytes": 5310,
+      "sha256": "730684bd7dcd0a5f264f63c691aec774ff0e17c3914b8555838d5949983270ef"
+    },
+    {
+      "path": "/assets/IconBase.es-BZuQdLis.js",
+      "passed": true,
+      "bytes": 605,
+      "sha256": "f9033ae7762632639d325a60d770501bd4933700fe83ab89135e4481f8218324"
+    },
+    {
+      "path": "/assets/index-CdWQlp5h.css",
+      "passed": true,
+      "bytes": 141206,
+      "sha256": "a9b629c6d3b7f558f144f99a9989abbcebab65a27da185ab1a4eadcd26889834"
+    }
+  ],
+  "productionUnchanged": false,
+  "productionRevision": "9c3c2da59b9eed761dd9b3e8184fc21e0e1e6687",
+  "productionPromoted": false,
+  "passed": true,
+  "authentication": "existing Vercel CLI authentication; preview remains protected",
+  "reviewUrl": "https://chama-portfolio-op8k42k0q-gabriel300ps-projects.vercel.app/foundations/colors",
+  "nativeTests": 27,
+  "finalAxeAudits": 24,
+  "previewBaseRevision": "492ba4074274a129c12e90f578f68ca5bcd104da",
+  "productionAdvancedDuringTask": true,
+  "productionIntegrationPending": true
+}

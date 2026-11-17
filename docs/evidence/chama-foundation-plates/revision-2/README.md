@@ -12,4 +12,10 @@ As referências Radix Colors e Radix Typography foram inspecionadas, preservadas
 
 `browser.json` registra 24 auditorias finais sem violações, temas claro/escuro, desktop/mobile, ausência de capturas e menus internos, atualização de tokens, teclado, preferência de movimento ao vivo, redirecionamentos e busca por âncora. Os seis capítulos também foram conferidos em 320 px, sem overflow. A estrutura semântica das listas de cores foi corrigida após a primeira auditoria; uma leitura durante troca de tema foi reconciliada com a verificação do estado estável no artefato. Typecheck, lint, 27 testes, build e limites arquiteturais passaram. A avaliação estética desta revisão ainda cabe a Gabriel.
 
-A publicação é uma prévia protegida no projeto Vercel existente. Apps, kit de marca e produção são preservados; `preview.json` vincula a fonte e o readback. Nenhuma dependência ou serviço permanente foi acrescentado.
+A publicação é uma prévia protegida no projeto Vercel existente. Os apps e o kit de marca preservam a base da prévia; a produção não é alterada por esta tarefa; `preview.json` vincula a fonte e o readback. Nenhuma dependência ou serviço permanente foi acrescentado.
+
+Prévia READY: [Cores](https://chama-portfolio-op8k42k0q-gabriel300ps-projects.vercel.app/foundations/colors) e [Tipografia](https://chama-portfolio-op8k42k0q-gabriel300ps-projects.vercel.app/foundations/typography). O readback autenticado conferiu 15 respostas e assets do build; a autenticação Vercel existente foi preservada. A fonte da implementação é `2e3509a`.
+
+### Avanço paralelo da produção
+
+Durante a preparação da prévia, a produção avançou de `492ba4074274a129c12e90f578f68ca5bcd104da` para `9c3c2da59b9eed761dd9b3e8184fc21e0e1e6687`, com uma reorganização ampla da Central (`app/layout`, entre outros). Esta tarefa criou somente deploy de ambiente preview e não promoveu domínio. Por isso, a comparação “produção inalterada” falhou: os arquivos da prévia foram conferidos, mas a produção foi atualizada por outra frente. Não foi feito reset nem rebase sobre trabalho concorrente. A prévia visual continua isolada; antes de uma publicação final, portar os capítulos e o registro de navegação para a estrutura nova e repetir as verificações pertinentes. A aprovação visual desta revisão ainda está pendente.
