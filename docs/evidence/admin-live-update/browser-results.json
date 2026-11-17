@@ -1,0 +1,27 @@
+{
+  "origin": "http://127.0.0.1:51965",
+  "realApi": true,
+  "publicWrites": false,
+  "results": [
+    {
+      "name": "nova solicitação por SSE",
+      "ms": 173,
+      "passed": true
+    },
+    {
+      "name": "mudança de status por SSE",
+      "ms": 83,
+      "passed": true
+    },
+    {
+      "name": "aviso SSE perdido recuperado sem F5",
+      "ms": 15041,
+      "passed": true
+    },
+    {
+      "name": "retorno à aba atualiza cache recente sem F5",
+      "ms": 85,
+      "passed": true
+    }
+  ]
+}

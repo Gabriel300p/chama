@@ -57,3 +57,7 @@ Logs: `journalctl -u chama-api-preview.service`. Saúde: `/api/health` por qualq
 A suíte integrada aceita `CHAMA_REQUESTER_ORIGIN`, `CHAMA_COURIER_ORIGIN`, `CHAMA_ADMIN_ORIGIN`, `CHAMA_CHROME`, `CHAMA_QA_OUTPUT` e, se o ambiente não resolver MagicDNS, `CHAMA_TAILNET_IP` para resolução no Chrome com TLS verificado. Usa Chrome com sandbox e launcher sem privilégios, seguindo o padrão existente do projeto. [Resultados e capturas revisadas no destino](../evidence/chama-shared-service/README.md).
 
 Não houve pesquisa com usuários reais. O requisito de atualização imediata é para apps abertos e conectados; o serviço não implementa push para apps fechados. Há consumo adicional de memória e CPU no host; não foi adicionado custo de provedor.
+
+## Recuperação de contatos · 17/11/2026
+
+O hook de contatos mantém SSE imediato e acrescenta uma conferência HTTP a cada 15 segundos enquanto a aba estiver visível. Ao voltar ao primeiro plano, reconsulta mesmo com cache de menos de 30 segundos. Isso recupera avisos perdidos e leituras que falharam após um aviso; a conferência é suspensa em segundo plano. A primeira publicação desta correção é o Admin. Mutações continuam sem repetição automática. [Reprodução e verificação](../evidence/admin-live-update/README.md).

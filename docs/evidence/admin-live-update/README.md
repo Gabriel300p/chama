@@ -1,0 +1,9 @@
+# Admin · atualização de solicitações · 17/11/2026
+
+Gabriel relatou que uma nova solicitação ou mudança de status só aparecia após F5. A consulta usava SSE sem conferência periódica; com cache fresco, voltar à aba também não obrigava uma leitura. Foram reproduzidas em testes três condições de desatualização: aviso perdido, falha na leitura disparada por aviso e retorno à aba em menos de 30 segundos. Isso comprova lacunas de recuperação, sem identificar o evento exato ocorrido no aparelho do usuário.
+
+O hook preserva o SSE imediato e a reutilização de cache nas trocas de tela. Agora confere contatos a cada 15 segundos enquanto a aba está visível e reconsulta sempre que ela volta ao primeiro plano. As consultas periódicas ficam suspensas com a aba oculta. Não há repetição automática de mutações nem alteração da API ou dos dados existentes.
+
+Os três testes de reprodução falharam antes da correção. Depois passaram os 15 testes da camada de dados, incluindo suspensão em segundo plano, tipos do Admin/Data, lint e fronteiras. O build do Admin também passou. A verificação no navegador usa o artefato de produção e uma API real isolada, sem escrever na operação pública: solicitação nova por SSE em 173ms, status por SSE em 83ms, aviso perdido recuperado pela consulta periódica em 15.041ms e retorno à aba com status atualizado em 85ms. São observações dessa execução, não metas de latência.
+
+A publicação parte da revisão pública do Admin `58e3a1c1fa033cc6bc17e26fc30d0267f6ae824b` e acrescenta apenas a correção, testes e evidências. A prévia privada também foi reconstruída, preservando as outras alterações locais. Não foi acrescentada dependência ou serviço. A conferência adiciona uma leitura HTTP a cada 15 segundos por consulta ativa e visível; usa os recursos de API, rede e hospedagem existentes.

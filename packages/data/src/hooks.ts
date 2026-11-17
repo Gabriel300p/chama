@@ -14,7 +14,9 @@ function useContacts(storeId?: string) {
 				: contacts;
 		},
 		staleTime: 30000,
-		refetchInterval: service.subscribe ? false : 15000,
+		// SSE is immediate; visible-tab reads recover missed events or failed refreshes.
+		refetchInterval: 15000,
+		refetchOnWindowFocus: "always",
 	});
 }
 function useCreateContact() {
