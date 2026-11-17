@@ -125,3 +125,47 @@ it("keeps results varied while retaining the count of matching passages", () => 
 		true,
 	);
 });
+
+it("shows a matching delivered section before repeating the same backlog page", () => {
+	const backlog = Array.from({ length: 4 }, (_, index) => ({
+		...document(
+			"/product/backlog/notificacoes-push",
+			"Notificações push",
+			"Web Push publicado; validação física pendente.",
+		),
+		sectionId: `backlog-${index}`,
+	}));
+	const delivery = {
+		...document(
+			"/product/delivery",
+			"Versão atual",
+			"As notificações estão implementadas.",
+			"Notificações e Web Push já implementados",
+		),
+		sectionId: "notificacoes",
+	};
+	const engineering = document(
+		"/engineering/entregador",
+		"Entregador",
+		"As notificações estão publicadas.",
+		"Notificações e Web Push no Entregador",
+	);
+	const find = createSearchEngine([...backlog, delivery, engineering]);
+	for (const query of ["notificações", "notificações push", "push"]) {
+		const results = find(query).results;
+		expect(results.slice(0, 3).map((item) => item.path)).toEqual([
+			backlog[0].path,
+			delivery.path,
+			engineering.path,
+		]);
+		expect(results[1].sectionId).toBe("notificacoes");
+		expect(
+			results.filter((item) => item.path === backlog[0].path),
+		).toHaveLength(3);
+	}
+	expect(find("notificações", 2).results.map((item) => item.path)).toEqual([
+		backlog[0].path,
+		delivery.path,
+	]);
+	expect(find("notificações").total).toBe(6);
+});

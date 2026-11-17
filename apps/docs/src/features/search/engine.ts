@@ -84,11 +84,14 @@ export function createSearchEngine(documents: readonly SearchDocument[]) {
 		}
 		ranked.sort((a, b) => b.score - a.score || a.order - b.order);
 		const perPage = new Map<string, number>();
-		const varied = ranked.filter((result) => {
+		const passages: (typeof ranked)[] = [[], [], []];
+		for (const result of ranked) {
 			const count = perPage.get(result.path) ?? 0;
 			perPage.set(result.path, count + 1);
-			return count < 3;
-		});
+			if (count < passages.length) passages[count].push(result);
+		}
+		// Show each page's best passage before repeating a page's other sections.
+		const varied = passages.flat();
 		return {
 			results: varied
 				.slice(0, limit)

@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "project": "Chama · B11 revisado",
+      "path": "docs/evidence/code-quality-refinement/courier-after.png",
+      "sha256": "0e7681fdc38f49cc5dbd27e89dc4c5de5194875d98d13f3fc74966eb11b74618",
+      "inspected": true,
+      "contribution": "Hierarquia compacta, superfícies e histórico do Entregador.",
+      "assessment": "Referência existente; sem nova preferência de Gabriel atribuída à imagem."
+    },
+    {
+      "project": "Chama · B11 revisado",
+      "path": "docs/evidence/code-quality-refinement/loja-after.png",
+      "sha256": "2abdfb7d439ca43e653f47ba6a40ab97807c1dae41c334ee298ccf4fc7f104c6",
+      "inspected": true,
+      "contribution": "Superfícies, tipografia e agrupamento do acompanhamento da Loja.",
+      "assessment": "Referência existente; sem nova preferência de Gabriel atribuída à imagem."
+    }
+  ],
+  "feedback": {
+    "quote": "Não gostei como ficou.",
+    "scope": "Experiência de confirmação da primeira implementação de B11; o usuário determinou restaurar o Entregador e transferir a decisão final à Loja.",
+    "appliesToSourceImages": false
+  }
+}

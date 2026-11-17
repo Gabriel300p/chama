@@ -1,0 +1,170 @@
+[
+  {
+    "query": "notificações",
+    "before": [
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "",
+        "title": ""
+      },
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "direcao",
+        "title": "Web Push para o Entregador"
+      },
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "problema",
+        "title": "Problema"
+      }
+    ],
+    "after": [
+      {
+        "path": "/product/delivery",
+        "section": "notificacoes",
+        "title": "Notificações e Web Push já implementados"
+      },
+      {
+        "path": "/engineering/entregador",
+        "section": "avisos-no-app-e-fora-dele",
+        "title": "Notificações e Web Push no Entregador"
+      },
+      {
+        "path": "/product/backlog/uso-movel",
+        "section": "",
+        "title": ""
+      },
+      {
+        "path": "/product/backlog/pwa-entregador",
+        "section": "",
+        "title": ""
+      }
+    ]
+  },
+  {
+    "query": "notificações push",
+    "before": [
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "direcao",
+        "title": "Web Push para o Entregador"
+      },
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "",
+        "title": ""
+      },
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "comportamento",
+        "title": "Comportamento pretendido"
+      }
+    ],
+    "after": [
+      {
+        "path": "/product/delivery",
+        "section": "notificacoes",
+        "title": "Notificações e Web Push já implementados"
+      },
+      {
+        "path": "/engineering/entregador",
+        "section": "avisos-no-app-e-fora-dele",
+        "title": "Notificações e Web Push no Entregador"
+      },
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "",
+        "title": ""
+      },
+      {
+        "path": "/engineering/architecture",
+        "section": "web-push-e-seus-limites",
+        "title": "Web Push e seus limites"
+      }
+    ]
+  },
+  {
+    "query": "push",
+    "before": [
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "direcao",
+        "title": "Web Push para o Entregador"
+      },
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "",
+        "title": ""
+      },
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "comportamento",
+        "title": "Comportamento pretendido"
+      }
+    ],
+    "after": [
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "direcao",
+        "title": "Validar recebimento do Web Push em celulares"
+      },
+      {
+        "path": "/product/delivery",
+        "section": "notificacoes",
+        "title": "Notificações e Web Push já implementados"
+      },
+      {
+        "path": "/engineering/architecture",
+        "section": "web-push-e-seus-limites",
+        "title": "Web Push e seus limites"
+      },
+      {
+        "path": "/engineering/entregador",
+        "section": "avisos-no-app-e-fora-dele",
+        "title": "Notificações e Web Push no Entregador"
+      }
+    ]
+  },
+  {
+    "query": "notificação",
+    "before": [
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "",
+        "title": ""
+      },
+      {
+        "path": "/product/delivery",
+        "section": "notificacoes",
+        "title": "Notificações do Entregador"
+      },
+      {
+        "path": "/design/evolution/entregador",
+        "section": "acompanhamento",
+        "title": "05 / Dar um lugar para cada aviso"
+      }
+    ],
+    "after": [
+      {
+        "path": "/product/backlog/notificacoes-push",
+        "section": "",
+        "title": ""
+      },
+      {
+        "path": "/product/delivery",
+        "section": "notificacoes",
+        "title": "Notificações e Web Push já implementados"
+      },
+      {
+        "path": "/design/evolution/entregador",
+        "section": "acompanhamento",
+        "title": "05 / Dar um lugar para cada aviso"
+      },
+      {
+        "path": "/engineering/entregador",
+        "section": "o-contexto-vem-primeiro",
+        "title": "O contexto vem primeiro"
+      }
+    ]
+  }
+]

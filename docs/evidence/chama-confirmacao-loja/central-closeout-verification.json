@@ -1,0 +1,25 @@
+[
+  {
+    "target": "central",
+    "id": "dpl_G7EGtVqsebmC8mhBQR1TZWc9WPFt",
+    "url": "https://chama-portfolio-hg76gtn56-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "central",
+      "revision": "1bff3cd66047b7baffc7333cc279529a00211238",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T22:52:57.844Z",
+      "apps": [
+        "docs",
+        "loja",
+        "entregador",
+        "admin",
+        "marca"
+      ],
+      "packageLockVersion": 3,
+      "embeddedAppsRevision": "f3fdbec90201b3ea15074cf583e8cd7447f8fec1",
+      "embeddedAppsPreserved": true
+    },
+    "verifiedStaticFiles": 1990,
+    "htmlAndRelease": "matched through authenticated HTTP"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "port": 4331,
+  "contacts": 66,
+  "revision": 18,
+  "protocolVersion": 3,
+  "settings": "preserved",
+  "creationOperations": 1,
+  "lifecycleReceipts": 5,
+  "fullMigration": "matched",
+  "sourceSha256": "3a2f728541ca92cff564753c3ae39453513d09dfd950a4296b969d4e9f400689",
+  "checkedAt": "2026-11-17T22:43:30.465Z"
+}

@@ -12,52 +12,52 @@
     {
       "name": "reset confirmado pela UI reconcilia os três apps",
       "passed": true,
-      "elapsedMs": 1924
+      "elapsedMs": 1605
     },
     {
       "name": "máscara, revisão e envio preservam o contato e atualizam HTTP/SSE",
       "passed": true,
-      "elapsedMs": 996
+      "elapsedMs": 1295
     },
     {
       "name": "filtros e CSV mantêm o conjunto consultado",
       "passed": true,
-      "elapsedMs": 518
+      "elapsedMs": 595
     },
     {
       "name": "confirmação por teclado atualiza histórico e preserva foco",
       "passed": true,
-      "elapsedMs": 331
+      "elapsedMs": 338
     },
     {
       "name": "salvar e descartar configurações usam o mesmo contrato",
       "passed": true,
-      "elapsedMs": 755
+      "elapsedMs": 919
     },
     {
       "name": "rotas diretas, redirects e temas da Central continuam disponíveis",
       "passed": true,
-      "elapsedMs": 3357
+      "elapsedMs": 3923
     },
     {
       "name": "Marca e PWA preservam assets e downloads",
       "passed": true,
-      "elapsedMs": 123
+      "elapsedMs": 142
     },
     {
       "name": "duplicidade exige confirmação e permite voltar sem perder os dados",
       "passed": true,
-      "elapsedMs": 3092
+      "elapsedMs": 3047
     },
     {
       "name": "falha de envio preserva a revisão e a nova tentativa cria um único registro",
       "passed": true,
-      "elapsedMs": 652
+      "elapsedMs": 735
     },
     {
       "name": "exemplos restaurados sem pendências e sem erros JavaScript",
       "passed": true,
-      "elapsedMs": 362
+      "elapsedMs": 203
     }
   ],
   "errors": []

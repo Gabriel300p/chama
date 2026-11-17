@@ -1,0 +1,41 @@
+{
+  "loja": {
+    "release": {
+      "component": "loja",
+      "revision": "61f16abf7f9518039bc6517664bb33cdf027b000",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T22:38:53.663Z",
+      "apps": [
+        "loja"
+      ],
+      "packageLockVersion": 3
+    },
+    "htmlSha256": "a0cbc35a144da328eb0e882f85d356721417e19ea6d90063acb2ea604117a87d"
+  },
+  "entregador": {
+    "release": {
+      "component": "entregador",
+      "revision": "61f16abf7f9518039bc6517664bb33cdf027b000",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T22:38:55.009Z",
+      "apps": [
+        "entregador"
+      ],
+      "packageLockVersion": 3
+    },
+    "htmlSha256": "6fccc573dfcd5f48d76ef06a1c89c20bfbe890ea6366bfa4e05325e82103c2f4"
+  },
+  "admin": {
+    "release": {
+      "component": "admin",
+      "revision": "f3fdbec90201b3ea15074cf583e8cd7447f8fec1",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T22:44:35.002Z",
+      "apps": [
+        "admin"
+      ],
+      "packageLockVersion": 3
+    },
+    "htmlSha256": "d8993cb7e67583fa6af8aedaf8c1e5e5ec5044f226b8db1357ae1bc186c6e43b"
+  }
+}

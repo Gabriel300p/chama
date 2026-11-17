@@ -1,10 +1,11 @@
 ## O que já funciona
 
-O Entregador tem avisos dentro do app e Web Push real opcional. O aviso interno é o canal simulado escolhido para o desafio; push é uma evolução publicada. A atualização por SSE mantém os dados sincronizados enquanto a página está conectada, mas não é uma notificação do sistema.
+As notificações do Entregador já estão implementadas: avisos dentro do app e Web Push real opcional. O aviso interno é o canal simulado escolhido para o desafio; push é uma evolução publicada. A atualização por SSE mantém os dados sincronizados enquanto a página está conectada, mas não é uma notificação do sistema.
 
 | Canal | Comportamento entregue | Condições e limites |
 | --- | --- | --- |
-| Avisos no app | Novo contato e tempo de atenção aparecem na gaveta. Novos acontecimentos podem gerar um aviso breve; ao entrar, o app recupera as pendências sem repetir os avisos breves antigos. | Exige o app aberto e conectado para receber atualizações. A marcação de leitura pertence à sessão da página; recarregar pode mostrar avisos novamente. |
+| Avisos no Entregador | Novo contato e tempo de atenção aparecem na gaveta. Novos acontecimentos podem gerar um aviso breve; ao entrar, o app recupera as pendências sem repetir os avisos breves antigos. | Exige o app aberto e conectado para receber atualizações. A marcação de leitura pertence à sessão da página; recarregar pode mostrar avisos novamente. |
+| Avisos na Loja | Ao receber o retorno informado pelo Entregador, a Loja vê “Confirme o retorno”. O encerramento automático também gera aviso, com a ação Ver contato para abrir o acompanhamento. | São avisos dentro do app, após uma atualização dos registros. Não são Web Push para a Loja. |
 | SSE | Sinaliza mudanças e faz o app consultar o estado atual. Ao reconectar ou retomar a página, o app reconcilia os registros. | Não avisa sozinho na tela bloqueada e não oferece envio offline. |
 | Web Push | Uma criação aceita tenta avisar os aparelhos vinculados ao entregador; um único lembrete pode ocorrer ao atingir o tempo de atenção atual do Admin. | Depende de configuração do servidor, suporte e permissão no aparelho. Não envia o nome, telefone ou mensagem do solicitante: mostra loja e referência do pedido. |
 

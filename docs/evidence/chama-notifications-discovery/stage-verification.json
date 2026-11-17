@@ -1,0 +1,24 @@
+[
+  {
+    "target": "central",
+    "id": "dpl_DTm6ndAWYtMW2oR9e7b4SH4bTaYM",
+    "url": "https://chama-portfolio-n6aad8aed-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "central",
+      "revision": "a2a8dcafc1693d775821251d5c9df6a0d1664a72",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T22:58:35.054Z",
+      "apps": [
+        "docs",
+        "loja",
+        "entregador",
+        "admin",
+        "marca"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 2066,
+    "http": "release and HTML matched with existing CLI authentication",
+    "checkedAt": "2026-11-17T23:06:36.639Z"
+  }
+]
