@@ -1,7 +1,7 @@
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import type { Table } from "@tanstack/react-table";
 
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 import {
 	Select,
 	SelectContent,
@@ -83,18 +83,18 @@ export function Pagination<TData>({
 	};
 
 	return (
-		<nav aria-label="Paginação" className="@container/pagination pt-4">
-			<div className="flex w-full flex-col justify-between gap-3 @2xl/pagination:flex-row @2xl/pagination:flex-wrap @2xl/pagination:items-center">
-				<div className="flex shrink-0 items-center gap-3">
-					<p className="whitespace-nowrap text-xs font-medium text-foreground @xl/pagination:text-sm dark:text-foreground">
+		<nav aria-label="Paginação" className="pt-4">
+			<div className="flex w-full flex-col justify-between gap-3 sm:flex-row sm:items-center">
+				<div className="flex items-center gap-3">
+					<p className="text-xs font-medium text-foreground sm:text-sm dark:text-foreground">
 						{totalItems}{" "}
 						<span className="font-normal text-muted-foreground dark:text-muted-foreground">
 							{labels?.items ?? ""}
 						</span>
 					</p>
-					<hr className="hidden h-4 border border-border @xl/pagination:block @2xl/pagination:h-6 dark:border-border" />
+					<hr className="hidden h-4 border border-border sm:block md:h-6 dark:border-border" />
 					<div className="flex items-center space-x-2">
-						<p className="hidden whitespace-nowrap text-xs text-muted-foreground @xl/pagination:block @xl/pagination:text-sm dark:text-muted-foreground">
+						<p className="hidden whitespace-nowrap text-xs text-muted-foreground sm:block sm:text-sm dark:text-muted-foreground">
 							{labels?.rowsPerPage ?? ""}
 						</p>
 						<Select
@@ -111,7 +111,7 @@ export function Pagination<TData>({
 						>
 							<SelectTrigger
 								aria-label={labels?.rowsPerPage || "Registros por página"}
-								className="text-xs @xl/pagination:text-sm dark:border-border dark:bg-card dark:text-foreground"
+								className="text-xs sm:text-sm dark:border-border dark:bg-card dark:text-foreground"
 							>
 								<SelectValue placeholder={pageSize} />
 							</SelectTrigger>
@@ -133,12 +133,12 @@ export function Pagination<TData>({
 					</div>
 				</div>
 
-				<div className="flex max-w-full shrink-0 flex-col gap-2 @xl/pagination:flex-row @xl/pagination:flex-wrap @xl/pagination:items-center @xl/pagination:gap-4">
-					<span className="hidden text-center text-xs font-medium text-muted-foreground @xl/pagination:block @xl/pagination:text-left @xl/pagination:text-sm dark:text-muted-foreground">
+				<div className="flex flex-col space-y-2 sm:flex-row sm:items-center sm:space-x-4 sm:space-y-0">
+					<span className="hidden text-center text-xs font-medium text-muted-foreground sm:block sm:text-left sm:text-sm dark:text-muted-foreground">
 						{labels?.page(currentPage, totalPages) ?? ""}
 					</span>
 
-					<div className="flex max-w-full flex-wrap items-center justify-center gap-1 @xl/pagination:gap-2">
+					<div className="flex items-center justify-center space-x-1 sm:space-x-2">
 						<Button
 							variant="outline"
 							size="sm"
@@ -151,19 +151,19 @@ export function Pagination<TData>({
 								table.previousPage();
 							}}
 							disabled={!table.getCanPreviousPage() || isBusy}
-							className="h-11 w-11 p-0 @xl/pagination:h-12 @xl/pagination:w-12 disabled:opacity-30  dark:border-border dark:bg-card dark:text-foreground"
+							className="h-12 w-12 p-0 disabled:opacity-30  dark:border-border dark:bg-card dark:text-foreground"
 						>
-							<CaretLeftIcon className="h-3 w-3 @xl/pagination:h-4 @xl/pagination:w-4" />
+							<CaretLeftIcon className="h-3 w-3 sm:h-4 sm:w-4" />
 							<span className="sr-only">{labels?.previous ?? ""}</span>
 						</Button>
 
-						<div className="flex items-center space-x-0.5 @xl/pagination:space-x-1">
+						<div className="flex items-center space-x-0.5 sm:space-x-1">
 							{getVisiblePages().map((page) => {
 								if (typeof page === "string") {
 									return (
 										<span
 											key={page}
-											className="hidden px-1 text-xs text-muted-foreground @xl/pagination:inline @xl/pagination:px-2 @xl/pagination:text-sm dark:text-muted-foreground"
+											className="hidden px-1 text-xs text-muted-foreground sm:inline sm:px-2 sm:text-sm dark:text-muted-foreground"
 										>
 											...
 										</span>
@@ -188,7 +188,7 @@ export function Pagination<TData>({
 											table.setPageIndex(page - 1);
 										}}
 										disabled={isBusy}
-										className={`${page !== 1 && page !== totalPages && !isActive ? "hidden @xl/pagination:inline-flex" : ""} h-11 w-11 p-0 @xl/pagination:h-12 @xl/pagination:w-12 text-xs  @xl/pagination:text-sm ${
+										className={`${page !== 1 && page !== totalPages && !isActive ? "hidden sm:inline-flex" : ""} h-12 w-12 p-0 text-xs  sm:text-sm ${
 											isActive
 												? "bg-primary text-primary-foreground transition-opacity duration-300 hover:opacity-80"
 												: "text-muted-foreground hover:text-foreground dark:border-border dark:bg-card dark:text-foreground dark:hover:text-foreground"
@@ -212,9 +212,9 @@ export function Pagination<TData>({
 								table.nextPage();
 							}}
 							disabled={!table.getCanNextPage() || isBusy}
-							className="h-11 w-11 p-0 @xl/pagination:h-12 @xl/pagination:w-12 disabled:opacity-30  dark:border-border dark:bg-card dark:text-foreground"
+							className="h-12 w-12 p-0 disabled:opacity-30  dark:border-border dark:bg-card dark:text-foreground"
 						>
-							<CaretRightIcon className="h-3 w-3 @xl/pagination:h-4 @xl/pagination:w-4" />
+							<CaretRightIcon className="h-3 w-3 sm:h-4 sm:w-4" />
 							<span className="sr-only">{labels?.next ?? ""}</span>
 						</Button>
 					</div>

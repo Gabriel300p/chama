@@ -1,33 +1,12 @@
-import { DemoControls } from "@chama/demo";
-import {
-	createRootRoute,
-	createRoute,
-	createRouter,
-	Outlet,
-	RouterProvider,
-} from "@tanstack/react-router";
+import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
+import { initializeApp } from "./app/initialize";
 import { ContactRuntimeProvider } from "./app/providers/ContactRuntimeProvider";
-import "@chama/ui/styles.css";
-import "./styles.css";
-const rootRoute = createRootRoute({ component: Outlet });
-const indexRoute = createRoute({
-	getParentRoute: () => rootRoute,
-	path: "/",
-	component: App,
-	validateSearch: (search: Record<string, unknown>) => search,
-});
-const demoRoute = createRoute({
-	getParentRoute: () => rootRoute,
-	path: "/__demo",
-	component: DemoControls,
-});
-const router = createRouter({
-	basepath: import.meta.env.BASE_URL,
-	routeTree: rootRoute.addChildren([indexRoute, demoRoute]),
-});
+import { router } from "./app/router";
+import "./app/styles.css";
+const dispose = initializeApp();
+import.meta.hot?.dispose(dispose);
 const container = document.getElementById("root");
 if (!container) throw new Error("Elemento raiz ausente");
 createRoot(container).render(

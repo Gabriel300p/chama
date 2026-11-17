@@ -1,0 +1,100 @@
+[
+  {
+    "theme": "light",
+    "tone": "neutral",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "tone": "accent",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "tone": "success",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "tone": "positive",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "tone": "danger",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "tone": "negative",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "tone": "info",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "tone": "warning",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "artifactSubflows": [
+      {
+        "text": "F02.2 · Retornar e confirmar →",
+        "href": "/patterns/return-and-confirm#diagram-F02.2"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "tone": "neutral",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "tone": "accent",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "tone": "success",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "tone": "positive",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "tone": "danger",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "tone": "negative",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "tone": "info",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "tone": "warning",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "artifactSubflows": [
+      {
+        "text": "F02.2 · Retornar e confirmar →",
+        "href": "/patterns/return-and-confirm#diagram-F02.2"
+      }
+    ]
+  }
+]

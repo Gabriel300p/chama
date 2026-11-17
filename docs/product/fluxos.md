@@ -1,8 +1,8 @@
 # Fluxos e estados — Chama
 
-> **Primeira versão implementada:** veja [o estado atual](../primeira-versao.md) e as decisões adotadas em [regras.md](./rules.md). As seções abaixo preservam a especificação original; propostas em aberto à época têm sua resolução na seção 5 de regras.md.
+> **Documento histórico:** veja a [primeira versão](../primeira-versao.md) e suas escolhas na seção 5 do [histórico de decisões](historico-decisoes.md). As seções abaixo preservam a especificação original. Para o comportamento da entrega, consulte as [regras vigentes](../../regras.md).
 
-Fonte: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), seções 1, 2 e 7–9. Referências: [requisitos](requisitos.md), [regras e pendências](./rules.md) e [critérios de aceite](criterios-aceite.md).
+Fonte: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), seções 1, 2 e 7–9. Referências: [requisitos](requisitos.md), [regras vigentes](../../regras.md) e [critérios de aceite](criterios-aceite.md).
 
 Os fluxos descrevem comportamento esperado, ainda não implementado. O que depende de uma decisão é indicado pelo ID da pendência. Não fixam URLs, arquitetura de backend ou layout.
 

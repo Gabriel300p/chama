@@ -3,20 +3,18 @@ import type { Contact } from "@chama/domain";
 import { DEFAULT_ATTENTION_MINUTES } from "@chama/domain";
 import {
 	DataPagination,
-	ExportCsv,
 	ResponsiveCrudDataTable,
+	TableSortControls,
 } from "@chama/ui/composites";
-import { Select } from "@chama/ui/primitives";
 import { ChatsCircleIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
-import { useTablePreferences } from "../../../shared/preferences/context";
+import { ContactColumns } from "../models/columns";
 import type { ContactSearch } from "../schemas/search";
 import { contactColumns } from "./columns";
 import { contactMobileCard, contactMobileLabels } from "./mobile-card";
-import { contactTable } from "./styles";
 
 const sorts: { value: ContactSearch["sort"]; label: string }[] = [
-	{ value: "createdAt", label: "Data de criação" },
+	{ value: "createdAt", label: "Data" },
 	{ value: "reference", label: "Pedido" },
 	{ value: "store", label: "Loja" },
 	{ value: "courier", label: "Entregador" },
@@ -30,10 +28,8 @@ function ContactResults({
 	filters,
 	update,
 	open,
-	onExport,
 	refreshing,
 }: {
-	onExport: () => void;
 	refreshing: boolean;
 	rows: Contact[];
 	total: number;
@@ -42,7 +38,6 @@ function ContactResults({
 	update: (patch: Partial<ContactSearch>) => void;
 	open: (id: string) => void;
 }) {
-	const { preferences } = useTablePreferences();
 	const operation = useAdminOperationSettings();
 	const attentionMinutes =
 		operation.data?.attentionMinutes ?? DEFAULT_ATTENTION_MINUTES;
@@ -52,51 +47,22 @@ function ContactResults({
 	);
 	const sorting = [{ id: filters.sort, desc: filters.direction === "desc" }];
 	return (
-		<div className={contactTable({ density: preferences.density })}>
-			<div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/50 py-3">
-				<output className="text-xs text-muted-foreground">
-					{total} {total === 1 ? "contato encontrado" : "contatos encontrados"}
-				</output>
-				<div className="flex flex-wrap gap-2">
-					<ExportCsv disabled={!total} onExport={onExport} />
-					<label className="sr-only" htmlFor="sort-contacts">
-						Ordenar por
-					</label>
-					<Select
-						id="sort-contacts"
-						className="min-h-12 w-auto py-2 text-xs"
-						value={filters.sort}
-						onChange={(event) =>
-							update({ sort: event.target.value as ContactSearch["sort"] })
-						}
-					>
-						{sorts.map((sort) => (
-							<option key={sort.value} value={sort.value}>
-								{sort.label}
-							</option>
-						))}
-					</Select>
-					<label className="sr-only" htmlFor="sort-direction">
-						Direção da ordenação
-					</label>
-					<Select
-						id="sort-direction"
-						className="min-h-12 w-auto py-2 text-xs"
-						value={filters.direction}
-						onChange={(event) =>
-							update({
-								direction: event.target.value as ContactSearch["direction"],
-							})
-						}
-					>
-						<option value="desc">Decrescente</option>
-						<option value="asc">Crescente</option>
-					</Select>
-				</div>
-			</div>
+		<div className="px-5 pb-5 sm:px-6">
+			<TableSortControls
+				sort={filters.sort}
+				direction={filters.direction}
+				options={sorts}
+				onChange={update}
+			/>
 			{total ? (
 				<ResponsiveCrudDataTable
 					columns={columns}
+					columnVisibility={Object.fromEntries(
+						ContactColumns.map((column) => [
+							column.id,
+							column.required || !filters.hidden.split(",").includes(column.id),
+						]),
+					)}
 					enableAnimations={false}
 					isFiltering={refreshing}
 					manualSorting
@@ -120,7 +86,6 @@ function ContactResults({
 						previous: "Página anterior",
 						next: "Próxima página",
 					}}
-					columnVisibility={preferences.columns}
 					data={rows}
 					caption="Solicitações de contato e situação do retorno"
 					getRowId={(contact) => contact.id}
@@ -137,14 +102,14 @@ function ContactResults({
 							});
 					}}
 					renderMobileCard={(contact) =>
-						contactMobileCard(contact, open, attentionMinutes, preferences)
+						contactMobileCard(contact, open, attentionMinutes, filters.hidden)
 					}
 				/>
 			) : (
 				<>
 					<div className="flex min-h-64 flex-col items-center justify-center px-6 py-10 text-center">
 						<ChatsCircleIcon className="mb-4 size-8 text-muted-foreground" />
-						<h2 className="font-display text-lg font-[550]">
+						<h2 className="themed:font-brand-heading themed:font-display font-display text-lg font-[550]">
 							Nenhum contato corresponde aos filtros
 						</h2>
 						<p className="mt-2 max-w-sm text-sm text-muted-foreground">

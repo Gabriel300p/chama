@@ -37,7 +37,6 @@ export function ToastViewport({
 			className="pointer-events-none fixed top-4 right-4 z-[100] flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col-reverse overflow-y-auto"
 			style={{ maxWidth: TOAST_CONFIG.maxWidth }}
 			aria-label={resolvedLabels.notifications}
-			aria-live="polite"
 		>
 			<style>
 				{

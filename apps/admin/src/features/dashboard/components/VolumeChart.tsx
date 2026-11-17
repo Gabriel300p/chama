@@ -1,4 +1,4 @@
-import { type Contact, type Period, volumeSeries } from "@chama/domain";
+import type { Period, volumeSeries } from "@chama/domain";
 import { useReducedMotion } from "framer-motion";
 import {
 	Area,
@@ -9,118 +9,155 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
-import { panel, sectionHeading } from "../../../shared/components/styles";
+import { AnimatedNumber } from "./AnimatedNumber";
+import { DashboardEmptyState } from "./DashboardEmptyState";
+import { VolumeTooltip } from "./VolumeTooltip";
 
 function VolumeChart({
-	contacts,
+	data,
 	period,
+	averageMinutes,
 }: {
-	contacts: Contact[];
+	data: ReturnType<typeof volumeSeries>;
 	period: Period;
+	averageMinutes: number | null;
 }) {
-	const data = volumeSeries(contacts, period);
-	const reduced = useReducedMotion();
 	const total = data.reduce((sum, item) => sum + item.count, 0);
+	const reduced = useReducedMotion();
 	return (
-		<section className={`${panel} min-w-0`} aria-label="Volume de solicitações">
-			<div className="flex flex-wrap items-center justify-between gap-3">
+		<section
+			aria-labelledby="volume-heading"
+			className="h-full min-w-0 rounded-2xl border border-border/60 bg-card p-4 sm:p-6"
+		>
+			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
-					<h2 className={sectionHeading}>Pedidos de retorno</h2>
-					<p className="mt-1 text-xs text-muted-foreground">
-						{period === "today"
-							? "Solicitações ao longo do dia"
-							: "Solicitações ao longo do período"}
+					<h2
+						id="volume-heading"
+						className="themed:font-brand-heading themed:font-display font-display text-xl font-semibold"
+					>
+						Evolução das solicitações
+					</h2>
+					<p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+						Contatos agrupados pela data de criação.
 					</p>
 				</div>
-				<span className="flex items-center gap-2 text-xs text-muted-foreground">
-					<span className="size-2 rounded-full bg-primary" />
+				<p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+					<span aria-hidden="true" className="h-0.5 w-4 rounded bg-primary" />
 					Solicitações
-				</span>
+				</p>
 			</div>
-			<div
-				className="mt-7 h-[240px] w-full min-w-0"
-				role="img"
-				aria-label={`${total} solicitações no período. Consulte a tabela de valores abaixo.`}
-			>
-				<ResponsiveContainer width="100%" height="100%" minWidth={0}>
-					<AreaChart
-						data={data}
-						margin={{ top: 12, right: 8, left: -26, bottom: 0 }}
-						accessibilityLayer={false}
+			{total ? (
+				<div className="mt-6 h-64 w-full min-w-0 sm:h-72">
+					<ResponsiveContainer width="100%" height="100%" minWidth={0}>
+						<AreaChart
+							data={data}
+							margin={{ top: 16, right: 8, left: -12, bottom: 0 }}
+							accessibilityLayer
+							aria-label="Evolução das solicitações. Use as setas para consultar os pontos ou abra a tabela de valores."
+						>
+							<CartesianGrid
+								vertical={false}
+								stroke="var(--border)"
+								strokeOpacity={0.6}
+							/>
+							<XAxis
+								dataKey="label"
+								tickLine={false}
+								axisLine={false}
+								minTickGap={28}
+								tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+							/>
+							<YAxis
+								allowDecimals={false}
+								tickLine={false}
+								axisLine={false}
+								tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+								width={40}
+							/>
+							<Tooltip
+								content={VolumeTooltip}
+								cursor={{
+									stroke: "var(--muted-foreground)",
+									strokeDasharray: "3 4",
+									strokeOpacity: 0.5,
+								}}
+								isAnimationActive={!reduced}
+								animationDuration={180}
+							/>
+							<Area
+								type="monotone"
+								dataKey="count"
+								name="Solicitações"
+								stroke="var(--primary)"
+								strokeWidth={2.5}
+								fill="var(--primary)"
+								fillOpacity={0.05}
+								activeDot={{ r: 4, stroke: "var(--card)", strokeWidth: 2 }}
+								isAnimationActive={!reduced}
+								animationDuration={650}
+								animationEasing="ease-out"
+							/>
+						</AreaChart>
+					</ResponsiveContainer>
+				</div>
+			) : (
+				<DashboardEmptyState
+					className="mt-6 h-64 sm:h-72"
+					title="Nenhuma solicitação no período"
+					description="Quando chegarem novos pedidos, você acompanha a evolução aqui."
+				/>
+			)}
+			<div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border/60 pt-3">
+				<p className="text-xs leading-relaxed text-muted-foreground">
+					Tempo médio até a confirmação{" "}
+					<span
+						data-testid="period-average"
+						className="ml-1 font-semibold text-foreground"
 					>
-						<CartesianGrid
-							vertical={false}
-							stroke="var(--border)"
-							strokeOpacity={0.55}
-							strokeDasharray="3 5"
-						/>
-						<XAxis
-							dataKey="label"
-							tickLine={false}
-							axisLine={false}
-							minTickGap={34}
-							tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
-						/>
-						<YAxis
-							allowDecimals={false}
-							tickLine={false}
-							axisLine={false}
-							tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
-							width={48}
-						/>
-						<Tooltip
-							contentStyle={{
-								background: "var(--card)",
-								border: "1px solid var(--border)",
-								borderRadius: 12,
-								color: "var(--foreground)",
-								fontSize: 12,
-							}}
-							itemStyle={{ color: "var(--foreground)" }}
-							formatter={(value) => [value, "Solicitações"]}
-						/>
-						<Area
-							type="monotone"
-							dataKey="count"
-							stroke="var(--primary)"
-							strokeWidth={2.5}
-							fill="var(--primary)"
-							fillOpacity={0.08}
-							activeDot={{ r: 4, stroke: "var(--background)", strokeWidth: 2 }}
-							isAnimationActive={!reduced}
-							animationDuration={200}
-						/>
-					</AreaChart>
-				</ResponsiveContainer>
+						{averageMinutes === null ? (
+							"—"
+						) : (
+							<>
+								<AnimatedNumber value={averageMinutes} /> min
+							</>
+						)}
+					</span>
+				</p>
+				<details className="chart-values w-full text-xs text-muted-foreground sm:w-auto">
+					<summary className="flex min-h-12 w-fit cursor-pointer items-center rounded underline-offset-4 hover:underline">
+						Ver valores
+					</summary>
+					<div className="max-h-52 overflow-y-auto">
+						<table className="w-full min-w-44">
+							<caption className="sr-only">
+								Solicitações por horário ou dia
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col" className="py-2 text-left font-medium">
+										{period === "today" ? "Hora" : "Dia"}
+									</th>
+									<th scope="col" className="py-2 text-right font-medium">
+										Solicitações
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								{data.map((item) => (
+									<tr key={item.key} className="border-t border-border/50">
+										<th scope="row" className="py-2 text-left font-normal">
+											{item.label}
+										</th>
+										<td className="py-2 text-right tabular-nums">
+											{item.count}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</details>
 			</div>
-			<details className="chart-values mt-4 text-xs text-muted-foreground">
-				<summary className="flex min-h-12 w-fit items-center underline underline-offset-4">
-					Ver valores
-				</summary>
-				<table className="mt-3">
-					<caption className="sr-only">Solicitações por horário ou dia</caption>
-					<thead>
-						<tr>
-							<th scope="col" className="py-2 text-left font-medium">
-								Período
-							</th>
-							<th scope="col" className="py-2 text-right font-medium">
-								Solicitações
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{data.map((item) => (
-							<tr key={item.key}>
-								<td className="border-t border-border/50 py-2">{item.label}</td>
-								<td className="border-t border-border/50 py-2 text-right">
-									{item.count}
-								</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</details>
 		</section>
 	);
 }

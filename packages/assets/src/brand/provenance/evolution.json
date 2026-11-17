@@ -1,35 +1,35 @@
 {
-  "archive": "archive/chama-brand-before-final-cleanup-20261116",
-  "milestones": [
-    {
-      "file": "evolution/01-escolha.png",
-      "historicalSource": "docs/brand/propostas-06/previews/comparacao.png",
-      "sha256": "bf852d79cd61d756b90b66deb740819aa438bbe540fb5776fb054d8334a5e380"
-    },
-    {
-      "file": "evolution/02-antes-colorido.svg",
-      "historicalSource": "docs/brand/refino-c/assets/atual-logo-colorido.svg",
-      "sha256": "c0a0ada86cbab7c0cee7b2b971c5f98e9f7f6cd4993b474bc00c19cb218a5998"
-    },
-    {
-      "file": "evolution/02-antes-branco.svg",
-      "historicalSource": "docs/brand/refino-c/assets/atual-logo-branco.svg",
-      "sha256": "5e66562f49452b54f7dec6edf157adddac400d800b411c384bf746fc528d5e83"
-    },
-    {
-      "file": "evolution/02-antes-simbolo.svg",
-      "historicalSource": "docs/brand/case/assets/graphics/simbolo-anterior.svg",
-      "sha256": "2ef91fda3072f74117b53411589c9afcb9ecd15f0cd4e457bc185a0392d07eea"
-    },
-    {
-      "file": "evolution/03-aplicacoes.jpg",
-      "historicalSource": "docs/brand/case/previews/applications-review.jpg",
-      "sha256": "f870e1bec68dda8ba7df67236c2fd2c23ccf5947875c768eba1b0ebf38210839"
-    },
-    {
-      "file": "evolution/04-movimento.png",
-      "historicalSource": "docs/evidence/chama-brand-motion/public/dark-1440-gallery.png",
-      "sha256": "95c9a73c77a9d366d9dcb12aed52d869bdc762b1c9fa5c1e137405d4eb248e93"
-    }
-  ]
+	"archive": "archive/chama-brand-before-final-cleanup-20261116",
+	"milestones": [
+		{
+			"file": "evolution/01-escolha.png",
+			"historicalSource": "docs/brand/propostas-06/previews/comparacao.png",
+			"sha256": "bf852d79cd61d756b90b66deb740819aa438bbe540fb5776fb054d8334a5e380"
+		},
+		{
+			"file": "evolution/02-antes-colorido.svg",
+			"historicalSource": "docs/brand/refino-c/assets/atual-logo-colorido.svg",
+			"sha256": "c0a0ada86cbab7c0cee7b2b971c5f98e9f7f6cd4993b474bc00c19cb218a5998"
+		},
+		{
+			"file": "evolution/02-antes-branco.svg",
+			"historicalSource": "docs/brand/refino-c/assets/atual-logo-branco.svg",
+			"sha256": "5e66562f49452b54f7dec6edf157adddac400d800b411c384bf746fc528d5e83"
+		},
+		{
+			"file": "evolution/02-antes-simbolo.svg",
+			"historicalSource": "docs/brand/case/assets/graphics/simbolo-anterior.svg",
+			"sha256": "2ef91fda3072f74117b53411589c9afcb9ecd15f0cd4e457bc185a0392d07eea"
+		},
+		{
+			"file": "evolution/03-aplicacoes.jpg",
+			"historicalSource": "docs/brand/case/previews/applications-review.jpg",
+			"sha256": "f870e1bec68dda8ba7df67236c2fd2c23ccf5947875c768eba1b0ebf38210839"
+		},
+		{
+			"file": "evolution/04-movimento.png",
+			"historicalSource": "docs/evidence/chama-brand-motion/public/dark-1440-gallery.png",
+			"sha256": "95c9a73c77a9d366d9dcb12aed52d869bdc762b1c9fa5c1e137405d4eb248e93"
+		}
+	]
 }

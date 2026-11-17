@@ -1,35 +1,52 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss" source(none);
+@import "@chama/ui/styles.css";
 @import "@chama/assets/tokens.css";
 
 .chama-store {
 	color-scheme: dark;
-	--background: #121212;
-	--foreground: #f5f5f5;
-	--card: #1c1c1c;
-	--field: #292929;
+	--background: #101112;
+	--foreground: #f2f1ef;
+	--card: #17191b;
+	--field: #252729;
+	--store-shell: #141617;
+	--request-action: #b34309;
+	--request-action-foreground: #fef3c7;
+	--request-action-hover: #ba4509;
+	--request-action-pressed: #923607;
 	--primary: #ea580c;
 	--primary-foreground: #121212;
 	--primary-hover: #f07630;
 	--primary-pressed: #d9510b;
-	--secondary: #242424;
-	--muted-foreground: #b5b5b5;
-	--border: #3a3a3a;
+	--scene: #173b38;
+	--scene-foreground: #a7c4b5;
+	--secondary: #252729;
+	--muted-foreground: #aaa7a3;
+	--border: #ffffff1a;
 	--focus: #ea580c;
 	--destructive: #f09898;
 	--status-pending: #f3cc79;
 	--status-attended: #86d3a7;
 	--status-info: #93c5fd;
-	--input-autofill: #292929;
+	--input-autofill: var(--field);
 	--glow: 0 4px 24px -8px #ea580c66;
 }
 
-body {
-	min-width: 320px;
+@layer base {
+	body {
+		min-width: 320px;
+	}
+	:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 3px;
+	}
+	::selection {
+		background: #134e4a;
+		color: var(--foreground);
+	}
 }
-:focus-visible {
-	outline: 2px solid var(--focus);
-	outline-offset: 3px;
-}
-::selection {
-	background: #134e4a;
-	color: #f5f5f5;
-}
+
+/* Each frontend owns its utility scan; shared UI never scans its consumers. */
+@source "../";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/demo/src";

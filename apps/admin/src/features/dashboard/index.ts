@@ -1,2 +1,2 @@
-export { ActivityPage } from "./pages/ActivityPage";
+export { selectDashboard } from "./models/dashboard";
 export { DashboardPage } from "./pages/DashboardPage";

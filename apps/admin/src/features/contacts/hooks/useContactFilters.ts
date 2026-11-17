@@ -1,19 +1,18 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { useTablePreferences } from "../../../shared/preferences/context";
 import { resetContactFilters } from "../models/contacts";
 import { resolveContactFilters } from "../models/resolve-filters";
 import type { ContactSearch } from "../schemas/search";
 
 function useContactFilters() {
 	const raw = useSearch({ strict: false });
-	const { preferences } = useTablePreferences();
-	const filters = resolveContactFilters(raw, preferences);
+	const filters = resolveContactFilters(raw);
 	const navigate = useNavigate();
 	const update = (patch: Partial<ContactSearch>) =>
 		void navigate({
 			to: "/contatos",
 			search: { ...raw, ...filters, page: 1, ...patch },
 			resetScroll: false,
+			replace: patch.search !== undefined,
 		});
 	return {
 		filters,

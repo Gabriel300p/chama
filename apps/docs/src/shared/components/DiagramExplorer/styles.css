@@ -1,0 +1,65 @@
+.f01-explorer,
+.f01-expanded {
+	--f01-edge: var(--chama-ui-text-secondary);
+	--f01-neutral: var(--chama-ui-surface);
+	--f01-lane: var(--chama-ui-background);
+	--f01-header: var(--chama-ui-surface-raised);
+	--f01-decision: color-mix(
+		in srgb,
+		var(--chama-ui-warning) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-system: color-mix(
+		in srgb,
+		var(--chama-ui-info) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-success: color-mix(
+		in srgb,
+		var(--chama-ui-success) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-input: color-mix(
+		in srgb,
+		var(--central-editorial) 9%,
+		var(--chama-ui-surface)
+	);
+	--f01-decision-stroke: var(--chama-ui-warning);
+	--f01-system-stroke: var(--chama-ui-info);
+	--f01-success-stroke: var(--chama-ui-success);
+	--f01-input-stroke: var(--central-editorial);
+}
+@layer components {
+	.f01-node[aria-pressed="true"] .f01-focus {
+		stroke-dasharray: 5 4;
+	}
+	.f01-node:focus-visible .f01-focus {
+		stroke-dasharray: none;
+	}
+	.f01-edge text {
+		paint-order: stroke;
+	}
+}
+@layer base {
+	:is(.f01-explorer, .f01-expanded)
+		:is(button, summary, [tabindex="0"]):focus-visible {
+		outline: 2px solid var(--docs-focus);
+		outline-offset: 3px;
+	}
+}
+
+@layer components {
+	@media (prefers-reduced-motion: no-preference) {
+		:root.docs-theme-changing :is(.f01-explorer, .f01-expanded) .f01-svg * {
+			transition:
+				fill 650ms cubic-bezier(0.23, 1, 0.32, 1),
+				stroke 650ms cubic-bezier(0.23, 1, 0.32, 1),
+				color 650ms cubic-bezier(0.23, 1, 0.32, 1);
+		}
+	}
+	.diagram-cell-text {
+		white-space: pre-line;
+	}
+}
+
+/* The F01 class names remain stable for existing interaction contracts. */

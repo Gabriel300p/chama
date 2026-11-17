@@ -1,5 +1,7 @@
 # Fechamento técnico da Loja · 16/11/2026
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 ## Resultado e escopo
 
 Revisão do código atual da Loja, dos componentes CRUD/toast utilizados por ela e do caminho de dados de criação. Os trabalhos concorrentes do checkout integrado foram preservados. A comparação usa uma cópia dos arquivos anteriores à revisão, não uma reconstrução de memória. Os exemplos abaixo foram abreviados somente para mostrar o ponto relevante.

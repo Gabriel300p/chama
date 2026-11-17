@@ -1,5 +1,7 @@
 # Verificação da entrega 02
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 **v0.3 · 15/11/2026 · materiais de produto e arquitetura para revisão humana.** Este relatório não declara aprovação de produto, biblioteca visual final ou funcionalidades implementadas.
 
 ## Resultado produzido

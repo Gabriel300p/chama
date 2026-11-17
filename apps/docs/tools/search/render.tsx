@@ -1,14 +1,17 @@
 import { PassThrough } from "node:stream";
 import { renderToPipeableStream } from "react-dom/server";
-import { BacklogDetailPage } from "../../src/BacklogDetailPage";
-import { BacklogRoutes, backlogHref } from "../../src/content/backlog-routes";
-import { MotionPreferenceContext } from "../../src/motion-preference/context";
 import {
 	PageGroups,
 	PageRegistry,
 	PageSections,
-} from "../../src/page-registry";
-import { PageViews } from "../../src/page-views";
+} from "../../src/app/navigation/page-registry";
+import { PageViews } from "../../src/app/navigation/page-views";
+import { BacklogDetailPage } from "../../src/app/pages/BacklogDetailPage";
+import { MotionPreferenceContext } from "../../src/app/providers/motion-preference/context";
+import {
+	BacklogRoutes,
+	backlogHref,
+} from "../../src/shared/content/backlog-routes";
 import { SearchLocation } from "./router";
 
 export const pages = [

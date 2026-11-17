@@ -1,5 +1,7 @@
 # Chama — Central ampliada
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Entrega executada em três frentes acordadas com Gabriel: experiência completa, relações de engenharia e catálogo real. A documentação antecipa a estrutura para acompanhar a construção dos apps. D38 registra a ampliação no `regras.md`; nenhum requisito de negócio foi alterado.
 
 Prévia: https://pure-pandora.tail323ebb.ts.net:14443/.

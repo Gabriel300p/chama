@@ -1,0 +1,14 @@
+@layer components {
+	.contact-actions .call-action {
+		transition:
+			box-shadow 180ms ease,
+			transform 120ms ease;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.contact-actions .call-action:hover {
+			box-shadow:
+				0 0 32px #f8803e73,
+				0 8px 28px #e968203d;
+		}
+	}
+}

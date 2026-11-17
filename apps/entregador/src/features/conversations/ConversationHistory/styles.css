@@ -1,0 +1,8 @@
+@layer components {
+	.history-virtual-list {
+		overflow-anchor: none;
+	}
+	.history-load-accessible:not(:focus) {
+		clip-path: inset(50%);
+	}
+}

@@ -10,17 +10,20 @@ import {
 	StorefrontIcon,
 	UserIcon,
 } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import { type ContactSearch, ContactSearchSchema } from "../schemas/search";
 
 function ContactFilters({
 	filters,
 	update,
 	clear,
+	actions,
 }: {
 	filters: ContactSearch;
 	update: (patch: Partial<ContactSearch>) => void;
 	clear: () => void;
 	active: boolean;
+	actions?: ReactNode;
 }) {
 	const chips = [
 		...(filters.search.trim()
@@ -87,10 +90,14 @@ function ContactFilters({
 			key: "courier",
 			title: "Entregador",
 			icon: UserIcon,
-			options: Participants.map((p) => ({
-				value: p.courierId,
-				label: p.courier,
-			})),
+			options: [
+				...new Map(
+					Participants.map((p) => [
+						p.courierId,
+						{ value: p.courierId, label: p.courier },
+					]),
+				).values(),
+			],
 		},
 		{
 			key: "period",
@@ -106,19 +113,24 @@ function ContactFilters({
 	return (
 		<div className="p-5 sm:p-6">
 			<CrudTableFilters
+				actions={actions}
 				chips={chips}
 				hasActiveFilters={chips.length > 0}
 				onReset={clear}
 				resetLabel="Limpar filtros"
+				filtersClassName="md:self-end"
 				search={
-					<TextFilter
-						value={filters.search}
-						onChange={(search) => update({ search })}
-						placeholder="Buscar referência do pedido"
-						aria-label="Buscar referência"
-						clearLabel="Limpar busca"
-						className="w-full sm:w-80"
-					/>
+					<div className="w-full sm:w-80">
+						<TextFilter
+							id="contact-reference-search"
+							value={filters.search}
+							onChange={(search) => update({ search })}
+							placeholder="Pedido ou trecho da mensagem…"
+							aria-label="Buscar pedido ou mensagem"
+							clearLabel="Limpar busca"
+							className="w-full"
+						/>
+					</div>
 				}
 			>
 				{controls.map(({ key, title, icon: Icon, options }) => (
@@ -129,6 +141,8 @@ function ContactFilters({
 						options={[...options]}
 						value={filters[key] === "all" ? [] : [filters[key]]}
 						selectionMode="single"
+						className="rounded-xl bg-secondary/60 font-medium hover:bg-secondary"
+						contentClassName="max-w-[calc(100vw-32px)] rounded-2xl p-1 shadow-admin-shell"
 						onChange={(values) => {
 							const value = typeof values[0] === "string" ? values[0] : "all";
 							update({ [key]: ContactSearchSchema.shape[key].parse(value) });

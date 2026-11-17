@@ -1,0 +1,76 @@
+@keyframes stc-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@keyframes stc-draw {
+	from {
+		stroke-dashoffset: 32;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes stc-sheet-in {
+	from {
+		opacity: 0;
+		transform: translateY(100%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes stc-sheet-out {
+	to {
+		opacity: 0;
+		transform: translateY(100%);
+	}
+}
+.stc-root {
+	--stc-text: var(--color-card-foreground, var(--foreground, #161513));
+	--stc-secondary: var(--color-muted-foreground, var(--muted-foreground, #666));
+	--stc-muted: var(--color-muted, var(--secondary, #eee));
+	--stc-danger: var(--color-destructive, #b42318);
+}
+@layer components {
+	.stc-track {
+		-webkit-user-select: none;
+		transition:
+			background-color 280ms ease,
+			opacity 180ms ease;
+	}
+	.stc-knob {
+		transition:
+			opacity 200ms ease,
+			scale 240ms cubic-bezier(0.2, 0.9, 0.25, 1),
+			background-color 180ms ease;
+		-webkit-touch-callout: none;
+	}
+	.stc-success {
+		transition:
+			opacity 220ms ease,
+			transform 280ms cubic-bezier(0.2, 0.9, 0.25, 1);
+	}
+	.stc-success .stc-check {
+		stroke-dasharray: 32;
+	}
+	.stc-sr {
+		clip-path: inset(50%);
+	}
+	.stc-panel {
+		-webkit-font-smoothing: antialiased;
+	}
+	.stc-grabber span {
+		background: color-mix(in srgb, currentColor 35%, transparent);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.stc-success .stc-check {
+			stroke-dashoffset: 0;
+		}
+		.stc-panel-sheet,
+		.stc-panel-sheet[data-state="closed"] {
+			animation-duration: 80ms;
+		}
+	}
+}

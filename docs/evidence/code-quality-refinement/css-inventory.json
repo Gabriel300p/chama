@@ -1,0 +1,41 @@
+{
+  "reference": "912d03e",
+  "before": {
+    "files": 33,
+    "lines": 8233
+  },
+  "after": {
+    "files": 28,
+    "lines": 1965
+  },
+  "remaining": {
+    "apps/loja/src/app/styles.css": 52,
+    "apps/marca/src/styles/editorial.css": 105,
+    "apps/marca/src/styles.css": 13,
+    "apps/marca/src/shared/components/devices.css": 10,
+    "apps/admin/src/app/styles.css": 87,
+    "apps/docs/src/styles.css": 29,
+    "apps/docs/src/app/styles.css": 9,
+    "packages/ui/src/tailwind-theme.css": 165,
+    "packages/ui/src/styles.css": 230,
+    "packages/ui/src/composites/interactions/swipe-to-confirm.css": 76,
+    "packages/ui/src/composites/interactions/card-deck-carousel.css": 52,
+    "packages/ui/src/brand-theme.css": 134,
+    "apps/docs/src/shared/components/DiagramExplorer/styles.css": 65,
+    "apps/docs/src/theme.css": 85,
+    "packages/assets/src/fonts.css": 12,
+    "packages/assets/src/brand/guide.css": 376,
+    "packages/assets/src/tokens/ui-dark.css": 23,
+    "packages/assets/src/tokens/tokens.css": 11,
+    "apps/entregador/src/courier.css": 319,
+    "apps/entregador/src/app/styles.css": 14,
+    "apps/entregador/src/features/push/PushNotifications/styles.css": 3,
+    "apps/entregador/src/features/push/QrCode/styles.css": 4,
+    "apps/entregador/src/features/notifications/Notifications/styles.css": 33,
+    "apps/entregador/src/features/recovery/Recovery/styles.css": 10,
+    "apps/entregador/src/features/conversations/ConfirmConversation/styles.css": 14,
+    "apps/entregador/src/features/conversations/ContactFocus/styles.css": 14,
+    "apps/entregador/src/features/conversations/WorkspaceSkeleton/styles.css": 12,
+    "apps/entregador/src/features/conversations/ConversationHistory/styles.css": 8
+  }
+}

@@ -1,68 +1,59 @@
 import { useSetAttentionMinutes } from "@chama/data";
+import { DEFAULT_ATTENTION_MINUTES } from "@chama/domain";
 import { useToast } from "@chama/ui/composites";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTablePreferences } from "../../../shared/preferences/context";
-import {
-	type TablePreferences,
-	tablePreferencesSchema,
-} from "../../../shared/preferences/schema";
 import { type AttentionForm, attentionFormSchema } from "../schemas/forms";
 
-function useSettingsForms(initialMinutes: number) {
+function useSettingsForms(savedMinutes: number) {
 	const { showToast } = useToast();
-	const { preferences, save } = useTablePreferences();
+	const [baselineMinutes, setBaselineMinutes] = useState(savedMinutes);
 	const attention = useForm<AttentionForm>({
 		resolver: zodResolver(attentionFormSchema),
-		defaultValues: { attentionMinutes: initialMinutes },
+		defaultValues: { attentionMinutes: savedMinutes },
 		mode: "onBlur",
 	});
-	const table = useForm<TablePreferences>({
-		resolver: zodResolver(tablePreferencesSchema),
-		defaultValues: preferences,
-	});
+	const { isDirty } = attention.formState;
+	const { reset } = attention;
+	// Synchronize the external form system only while no local edit is in progress.
+	useEffect(() => {
+		if (!isDirty) {
+			reset({ attentionMinutes: savedMinutes });
+			setBaselineMinutes(savedMinutes);
+		}
+	}, [savedMinutes, isDirty, reset]);
 	const mutation = useSetAttentionMinutes();
-	const [tableError, setTableError] = useState<string | null>(null);
-	const submitAttention = attention.handleSubmit((data) => {
+	const submitAttention = attention.handleSubmit((data) =>
 		mutation.mutate(data.attentionMinutes, {
 			onSuccess: (minutes) => {
 				attention.reset({ attentionMinutes: minutes });
-				showToast({ type: "success", title: "Tempo de atenção atualizado." });
+				setBaselineMinutes(minutes);
+				showToast({
+					type: "success",
+					title: "Tempo de atenção atualizado",
+					message: `${minutes} minutos para destacar pendências.`,
+				});
 			},
-		});
-	});
-	const submitTable = table.handleSubmit((data) => {
-		setTableError(null);
-		try {
-			save(data);
-			table.reset(data);
-			showToast({
-				type: "success",
-				title: "Preferências da tabela salvas neste navegador.",
-			});
-		} catch {
-			setTableError(
-				"Não foi possível salvar neste navegador. Suas alterações continuam no formulário.",
-			);
-		}
-	});
+		}),
+	);
 	return {
 		attention,
-		table,
+		savedMinutes,
+		externallyChanged: isDirty && savedMinutes !== baselineMinutes,
 		mutation,
-		tableError,
 		submitAttention,
-		submitTable,
 		discardAttention: () => {
-			attention.reset();
+			attention.reset({ attentionMinutes: savedMinutes });
+			setBaselineMinutes(savedMinutes);
 			mutation.reset();
 		},
-		discardTable: () => {
-			table.reset(preferences);
-			setTableError(null);
+		resetAttention: () => {
+			attention.reset({ attentionMinutes: DEFAULT_ATTENTION_MINUTES });
+			setBaselineMinutes(DEFAULT_ATTENTION_MINUTES);
+			mutation.reset();
 		},
-		dirty: attention.formState.isDirty || table.formState.isDirty,
+		dirty: isDirty,
 	};
 }
 export { useSettingsForms };

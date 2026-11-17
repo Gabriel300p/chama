@@ -1,5 +1,7 @@
 # Solicitante: componentes originais da B-Boss
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Gabriel apontou que a tabela e os filtros originais não estavam em uso. A implementação anterior eram adaptações simplificadas. O plano aprovado foi portar a família original e ligar o solicitante diretamente a ela, preservando o tema escuro Chama e o escopo da loja.
 
 ## Implementação

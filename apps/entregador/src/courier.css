@@ -1,0 +1,319 @@
+@font-face {
+	font-family: Manrope;
+	src: url("@chama/assets/courier/manrope.woff2") format("woff2");
+	font-weight: 200 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: Bricolage;
+	src: url("@chama/assets/courier/bricolage.woff2") format("woff2");
+	font-weight: 200 800;
+	font-display: swap;
+}
+:root {
+	color-scheme: dark;
+	--brand-cream: #fef3c7;
+	--brand-orange: #ea580c;
+	--brand-teal: #134e4a;
+	--brand-sage: #a7c4b5;
+	--confirmed: #63e6ae;
+	--font-display: Bricolage, system-ui, sans-serif;
+	--font-body: Manrope, system-ui, sans-serif;
+	--bg: #101112;
+	--surface: #17191b;
+	--surface-raised: #252729;
+	--surface-hover: #303234;
+	--text: #f2f1ef;
+	--muted: #aaa7a3;
+	--sage: var(--brand-sage);
+	--teal: var(--brand-teal);
+	--attention: #ffb27d;
+	--line: rgba(255, 255, 255, 0.1);
+	font-family: Manrope, system-ui, sans-serif;
+	font-synthesis: none;
+	color: var(--text);
+	background: var(--bg);
+}
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+	body {
+		margin: 0;
+	}
+	button,
+	input,
+	select {
+		font: inherit;
+	}
+	button,
+	a,
+	input,
+	select {
+		-webkit-tap-highlight-color: transparent;
+	}
+	button,
+	a {
+		touch-action: manipulation;
+	}
+	button {
+		cursor: pointer;
+		color: inherit;
+	}
+	button:focus-visible,
+	a:focus-visible,
+	input:focus-visible,
+	select:focus-visible {
+		outline: 2px solid #ead4c4;
+		outline-offset: 4px;
+	}
+	button {
+		user-select: none;
+	}
+	a {
+		color: inherit;
+	}
+	button:disabled {
+		cursor: default;
+	}
+	svg {
+		width: 24px;
+		height: 24px;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		flex-shrink: 0;
+	}
+	h1,
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: Bricolage, system-ui, sans-serif;
+		font-weight: 650;
+	}
+	button:active {
+		filter: brightness(0.9);
+	}
+}
+/* Keep the legacy icon defaults below component utilities in the cascade. */
+@layer components {
+	.sr-only {
+		clip-path: inset(50%);
+	}
+}
+
+@layer base {
+	#notice-count {
+		position: absolute;
+		right: -3px;
+		top: -3px;
+		min-width: 17px;
+		height: 17px;
+		padding: 0 4px;
+		display: grid;
+		place-items: center;
+		font-size: 9px;
+		font-weight: 750;
+		line-height: 1;
+		color: #20120b;
+		background: #f29358;
+		border: 2px solid var(--bg);
+		border-radius: 50%;
+	}
+	#notice-count[hidden] {
+		display: none;
+	}
+}
+@layer components {
+	@media (hover: hover) and (pointer: fine) {
+		.history-deck-close:hover:not(:disabled) {
+			background: var(--surface-raised);
+			color: var(--text);
+		}
+	}
+}
+@layer base {
+	#carousel-position {
+		font-size: 12px;
+		font-weight: 650;
+		letter-spacing: 0.5px;
+		color: #e0d2c7;
+		font-variant-numeric: tabular-nums;
+	}
+	#carousel-prev svg {
+		transform: rotate(180deg);
+	}
+}
+@layer components {
+	.store-logo .store-brand-mark {
+		mask-size: contain;
+		mask-position: center;
+		mask-repeat: no-repeat;
+		-webkit-mask-size: contain;
+		-webkit-mask-position: center;
+		-webkit-mask-repeat: no-repeat;
+	}
+}
+@layer base {
+	#pending-count[hidden] {
+		display: none;
+	}
+}
+@layer components {
+	.pending-accordion {
+		transition:
+			grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 240ms ease;
+	}
+	.history-title {
+		font-family: Bricolage, sans-serif;
+		font-size: 18px;
+		margin: 48px 0 12px;
+	}
+}
+@layer base {
+	dialog h2 {
+		font-size: 28px;
+		letter-spacing: -1px;
+		margin: 6px 0 12px;
+	}
+	dialog label {
+		display: grid;
+		gap: 8px;
+		font-size: 12px;
+		margin-top: 20px;
+		color: #d6d0c9;
+	}
+	dialog select,
+	dialog input {
+		min-height: 44px;
+		width: 100%;
+		border: 1px solid #ffffff29;
+		background: #0e0e0f;
+		color: #f2f5f3;
+		border-radius: 10px;
+		padding: 8px;
+		font-size: 16px;
+	}
+	dialog > a {
+		font-size: 12px;
+		color: #c0d8ca;
+	}
+	body[data-framed="true"] .app-header {
+		padding-top: 0;
+		height: 64px;
+	}
+}
+@layer components {
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			scroll-behavior: auto;
+		}
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		.contact-card {
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+			background: #171718;
+		}
+		.back-contact {
+			backdrop-filter: none;
+			background: #242322;
+		}
+	}
+	@supports not (backdrop-filter: blur(1px)) {
+		.contact-card {
+			background: #171718;
+		}
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.queue-row:hover {
+			background: #ffffff04;
+		}
+		.call-action:hover {
+			box-shadow:
+				0 0 32px #ea580c55,
+				0 8px 24px #ea580c20;
+		}
+		.list-toggle:hover {
+			background: #ffffff0a;
+		}
+	}
+	.courier-drawer {
+		translate: -50% 0;
+	}
+}
+
+@layer base {
+	html[data-chama-surface="courier"] {
+		--background: #101112;
+		--foreground: #f2f1ef;
+		--font-sans: Manrope, system-ui, sans-serif;
+		--muted-foreground: #aaa7a3;
+		scroll-padding-top: 16px;
+		scrollbar-width: none;
+	}
+	html[data-chama-surface="courier"]::-webkit-scrollbar {
+		display: none;
+	}
+	body {
+		background: var(--bg);
+		color: var(--text);
+		font-family: Manrope, system-ui, sans-serif;
+	}
+}
+@keyframes receipt-check {
+	from {
+		transform: scale(0.75);
+		opacity: 0.4;
+	}
+	60% {
+		transform: scale(1.1);
+		opacity: 1;
+	}
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+/* The shared deck owns transforms; the contact card retains the chosen v08 material. */
+
+@layer base {
+	html[data-chama-surface="courier"] {
+		overflow-x: clip;
+	}
+}
+
+/* Pending selection is a raised surface; keyboard focus keeps its own outline. */
+@layer components {
+	.queue-section .pending-contact-list {
+		overflow-anchor: none;
+	}
+	.queue-section .conversation-item {
+		transition:
+			padding-inline-start 240ms ease,
+			border-radius 240ms ease,
+			background-color 240ms ease,
+			border-color 240ms ease,
+			box-shadow 280ms ease;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.queue-section
+			.conversation-item:hover:not(:disabled):not([aria-current="true"]) {
+			background-color: #ffffff06;
+		}
+	}
+	.queue-section {
+		overflow-anchor: none;
+	}
+}
+/* The deck above changes height while the list animates its own positions. */

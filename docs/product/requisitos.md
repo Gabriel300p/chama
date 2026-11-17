@@ -1,12 +1,12 @@
 # Requisitos do produto — Chama
 
-> **Primeira versão implementada:** veja [o estado atual](../primeira-versao.md) e as decisões adotadas em [regras.md](./rules.md). As seções abaixo preservam a especificação original; propostas em aberto à época têm sua resolução na seção 5 de regras.md.
+> **Documento histórico:** veja a [primeira versão](../primeira-versao.md) e suas escolhas na seção 5 do [histórico de decisões](historico-decisoes.md). As seções abaixo preservam a especificação original. Para o comportamento da entrega, consulte as [regras vigentes](../../regras.md).
 
 ## 1. Fonte e estado
 
 Base: [desafio-wefit_3.pdf](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view), consultado em 12/11/2026. Os números de seção abaixo se referem ao PDF. A documentação especifica o comportamento esperado; não atesta implementação.
 
-As regras fixas e as decisões em aberto têm sua referência central em [regras.md](./rules.md). As propostas desse arquivo não ampliam automaticamente o escopo obrigatório.
+As regras fixas e as decisões vigentes têm sua referência central em [regras.md](../../regras.md). As propostas históricas não ampliam automaticamente o escopo obrigatório.
 
 ## 2. Problema e objetivo
 

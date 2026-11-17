@@ -2,7 +2,7 @@ import displayFont from "@chama/assets/fonts/bricolage.woff2?url";
 import { StrictMode } from "react";
 import { preload } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
+import { App } from "./app/App";
 import "./styles.css";
 
 preload(displayFont, {

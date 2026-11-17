@@ -46,3 +46,7 @@ test-results/
 .vercel/
 .vercel
 .env*
+
+# App-local brand distributions and browser state are generated privately.
+**/.brand-assets/
+**/playwright/.auth/

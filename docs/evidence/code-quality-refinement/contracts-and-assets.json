@@ -1,0 +1,475 @@
+{
+  "revision": "912d03ea16fb05efaaec3dd487636c9cc2c1afcb",
+  "contracts": [
+    {
+      "package": "@chama/assets",
+      "entry": ".",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/config",
+      "entry": "./navigation",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/data",
+      "entry": ".",
+      "before": 16,
+      "after": 16,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/demo",
+      "entry": ".",
+      "before": 12,
+      "after": 12,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/domain",
+      "entry": ".",
+      "before": 44,
+      "after": 44,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/mock",
+      "entry": ".",
+      "before": 4,
+      "after": 4,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/transport",
+      "entry": ".",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/transport",
+      "entry": "./protocol",
+      "before": 10,
+      "after": 10,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/transport",
+      "entry": "./push-protocol",
+      "before": 11,
+      "after": 11,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": ".",
+      "before": 128,
+      "after": 128,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./primitives",
+      "before": 51,
+      "after": 51,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./forms",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./composites",
+      "before": 64,
+      "after": 64,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./utils",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./status",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./button",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./input",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./modal",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./feedback",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./brand",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./column-visibility",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./state-transition",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./select-filter",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./export-csv",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./textarea",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./pagination",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./metric-card",
+      "before": 4,
+      "after": 4,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./dashboard-shell",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./text-filter",
+      "before": 4,
+      "after": 4,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./select",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./service-notice",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./data-pagination",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./app-home-header",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./filter-toolbar",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./field",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./contact-detail",
+      "before": 3,
+      "after": 3,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./data-table",
+      "before": 2,
+      "after": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./toast-types",
+      "before": 6,
+      "after": 6,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./toast",
+      "before": 9,
+      "after": 9,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./csv",
+      "before": 3,
+      "after": 3,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./cn",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./primitives/button",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./composites/toast",
+      "before": 13,
+      "after": 13,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./composites/service-notice",
+      "before": 1,
+      "after": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "package": "@chama/ui",
+      "entry": "./composites/contact-detail",
+      "before": 3,
+      "after": 3,
+      "removed": [],
+      "added": []
+    }
+  ],
+  "assets": [
+    {
+      "from": "apps/entregador/src/assets/BricolageGrotesque-OFL.txt",
+      "to": "packages/assets/src/courier/BricolageGrotesque-OFL.txt",
+      "hash": "a397658a5c4ab27c349964553b7caca61a4346f6",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/Manrope-OFL.txt",
+      "to": "packages/assets/src/courier/Manrope-OFL.txt",
+      "hash": "793d053a8ff58d7185913fc7a33903b58a9826ba",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/bricolage.woff2",
+      "to": "packages/assets/src/courier/bricolage.woff2",
+      "hash": "a4d06bf43f21002fad3e09eb8a309ab644b746ee",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/empty-3d.png",
+      "to": "packages/assets/src/courier/empty-3d.png",
+      "hash": "f1b1f428f8fff0510a5aac625d4eb282b3037159",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/empty-3d.webp",
+      "to": "packages/assets/src/courier/empty-3d.webp",
+      "hash": "39b7ea1f1e8ace9ef244959e2e41d8634cefd9cc",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/manrope.woff2",
+      "to": "packages/assets/src/courier/manrope.woff2",
+      "hash": "e5427eba8919a1991bda2f0d59bf8968e7a4df1f",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/provenance.json",
+      "to": "packages/assets/src/courier/provenance.json",
+      "hash": "863118789edaf72e0af6247d1f6daa2d2077189a",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/reconnecting.webp",
+      "to": "packages/assets/src/courier/reconnecting.webp",
+      "hash": "4830f7d9d9c1595f7ffcc70642a27d1316ae630a",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-brands/carrefour.svg",
+      "to": "packages/assets/src/courier/store-brands/carrefour.svg",
+      "hash": "e47c4b222af66d2e959ba12f6b7dffa882c2cafc",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-brands/holy-burger.svg",
+      "to": "packages/assets/src/courier/store-brands/holy-burger.svg",
+      "hash": "ada159fa89880a9f6a4f8e4476fa15aa48f0af93",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-brands/mcdonalds.svg",
+      "to": "packages/assets/src/courier/store-brands/mcdonalds.svg",
+      "hash": "7abd27377ce69746d206ac814738167af64c05ce",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-brands/osnir.png",
+      "to": "packages/assets/src/courier/store-brands/osnir.png",
+      "hash": "ff9b6784a7938dd3efb39871bf754b0880f7ac88",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-brands/provenance.json",
+      "to": "packages/assets/src/courier/store-brands/provenance.json",
+      "hash": "546dc3e3971f7989cbaeda85b92febef698da8ad",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-brands/starbucks.svg",
+      "to": "packages/assets/src/courier/store-brands/starbucks.svg",
+      "hash": "e0ec14651dc0b367124ce518b90f4a1477901479",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-brands/zdeli.jpg",
+      "to": "packages/assets/src/courier/store-brands/zdeli.jpg",
+      "hash": "6b875ece818ca425702d1ca46f92e933d76de8c5",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-central.svg",
+      "to": "packages/assets/src/courier/store-central.svg",
+      "hash": "ddd3d6a93ad560833e881d9b9c9aa1156462c911",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-esquina.svg",
+      "to": "packages/assets/src/courier/store-esquina.svg",
+      "hash": "dcca49371fb6e4bf1e7a9f07ebaf760bd3530745",
+      "unchanged": true
+    },
+    {
+      "from": "apps/entregador/src/assets/store-jardim.svg",
+      "to": "packages/assets/src/courier/store-jardim.svg",
+      "hash": "bc62261d4ce2bd6074910a98b924e84a38f213af",
+      "unchanged": true
+    }
+  ]
+}

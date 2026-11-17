@@ -1,5 +1,3 @@
-import { SharedDemoReset } from "./SharedDemoReset";
-
 const contactScenarios = [
 	["normal", "Contatos de exemplo"],
 	["empty", "Nenhum contato"],
@@ -23,18 +21,24 @@ function AdminDemoPage() {
 			>
 				← Voltar ao Admin
 			</a>
-			<h1 className="font-display text-3xl font-[550]">
+			<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display font-display text-3xl font-[550]">
 				Demonstração do Admin
 			</h1>
 			<p className="text-sm text-muted-foreground">
 				A entrada normal acompanha os contatos da sessão compartilhada. Os
-				cenários abaixo usam contatos locais isolados. Pausas e tempo de atenção
-				são temporários neste Admin; as preferências da tabela permanecem neste
-				navegador.
+				cenários abaixo usam contatos locais isolados. Os ajustes da plataforma
+				e o reinício dos dados ficam em Configurações.
 			</p>
-			<SharedDemoReset />
+			<a
+				href={`${import.meta.env.BASE_URL}configuracoes#ajustes-da-plataforma`}
+				className="inline-flex min-h-12 items-center underline underline-offset-4"
+			>
+				Abrir ajustes da plataforma
+			</a>
 			<section className="rounded-2xl bg-card p-6">
-				<h2 className="font-display text-lg font-[550]">Contatos</h2>
+				<h2 className="themed:font-brand-heading themed:font-display font-display text-lg font-[550]">
+					Contatos
+				</h2>
 				<ul className="mt-4 space-y-2">
 					{contactScenarios.map(([value, label]) => (
 						<li key={value}>
@@ -49,7 +53,9 @@ function AdminDemoPage() {
 				</ul>
 			</section>
 			<section className="rounded-2xl bg-card p-6">
-				<h2 className="font-display text-lg font-[550]">Operação</h2>
+				<h2 className="themed:font-brand-heading themed:font-display font-display text-lg font-[550]">
+					Operação
+				</h2>
 				<p className="mt-2 text-sm text-muted-foreground">
 					Os cenários abaixo são locais e isolados. O acesso normal usa as
 					configurações compartilhadas pela API.

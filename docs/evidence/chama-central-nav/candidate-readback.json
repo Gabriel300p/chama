@@ -1,8 +1,0 @@
-{
-  "deploymentId": "dpl_H5R2SwEmA3EZEK2KRXjq1vETXLpU",
-  "at": "2026-11-16T22:21:03.162Z",
-  "authenticatedFilesVerified": 942,
-  "identical": true,
-  "mechanism": "Authenticated deployment files API; content-addressed UID compared with SHA-1 of every local static file",
-  "protection": "Preserved; no automation bypass created"
-}

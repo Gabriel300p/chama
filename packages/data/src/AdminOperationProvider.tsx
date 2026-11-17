@@ -15,7 +15,10 @@ function AdminOperationProvider({
 	useEffect(
 		() =>
 			runtime.service.subscribe?.((event) => {
-				if (event.type === "changed")
+				if (
+					event.type === "changed" &&
+					(!event.resources || event.resources.includes("settings"))
+				)
 					void client.invalidateQueries({
 						queryKey: ["admin-operation", runtime.id],
 					});

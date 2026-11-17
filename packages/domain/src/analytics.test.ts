@@ -6,7 +6,7 @@ import {
 	periodWindow,
 	volumeSeries,
 } from "./analytics";
-import type { Contact } from "./index";
+import type { Contact } from "./contracts";
 
 function contact(createdAt: string, attendedAt: string | null = null): Contact {
 	return {

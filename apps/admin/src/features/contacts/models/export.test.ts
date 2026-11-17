@@ -1,6 +1,5 @@
 import type { Contact } from "@chama/domain";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_TABLE_PREFERENCES } from "../../../shared/preferences/schema";
 import { ContactSearchSchema } from "../schemas/search";
 import { selectContacts } from "./contacts";
 import { exportContacts } from "./export";
@@ -23,6 +22,39 @@ function contact(reference: string, index: number): Contact {
 	};
 }
 describe("CSV da consulta do Admin", () => {
+	it("busca mensagem e aplica os demais filtros", () => {
+		const contacts = [
+			contact("P1", 1),
+			{ ...contact("P2", 2), storeId: "outra", message: "Portão lateral" },
+		];
+		expect(
+			selectContacts(
+				contacts,
+				ContactSearchSchema.parse({ period: "all", search: "PORTÃO" }),
+			).filtered.map((row) => row.reference),
+		).toEqual(["P2"]);
+		expect(
+			selectContacts(
+				contacts,
+				ContactSearchSchema.parse({
+					period: "all",
+					search: "PORTÃO",
+					store: "esquina",
+				}),
+			).total,
+		).toBe(0);
+	});
+	it("respeita colunas ocultas sem permitir ocultar pedido ou detalhes", () => {
+		const filters = ContactSearchSchema.parse({
+			hidden: "store,courier,reference,details,invalid",
+		});
+		expect(filters.hidden).toBe("store,courier");
+		const csv = exportContacts([contact("P1", 1)], filters.hidden);
+		expect(csv).not.toContain("Rafael");
+		expect(csv).not.toContain("Marina");
+		expect(csv).toContain('"Pedido"');
+	});
+
 	it("exporta o conjunto filtrado e ordenado inteiro, além da página", () => {
 		const contacts = Array.from({ length: 26 }, (_, index) =>
 			contact(`P${index}`, index),
@@ -36,24 +68,19 @@ describe("CSV da consulta do Admin", () => {
 		});
 		const selected = selectContacts(contacts, filters);
 		expect(selected.rows).toHaveLength(10);
-		const csv = exportContacts(selected.filtered, DEFAULT_TABLE_PREFERENCES);
+		const csv = exportContacts(selected.filtered);
 		expect(csv.split("\r\n").filter(Boolean)).toHaveLength(27);
 		expect(csv.indexOf('"P2"')).toBeLessThan(csv.indexOf('"P10"'));
 		expect(csv).not.toContain("Mensagem não exibida");
 		expect(csv).not.toContain("contact-0");
 	});
-	it("respeita colunas ocultas, preserva caracteres e usa o serializador seguro", () => {
-		const csv = exportContacts([contact("=2+2", 1)], {
-			...DEFAULT_TABLE_PREFERENCES,
-			columns: { store: false, courier: false, waiting: false },
-		});
+	it("inclui todas as colunas e preserva caracteres com o serializador seguro", () => {
+		const csv = exportContacts([contact("=2+2", 1)]);
 		expect(csv.startsWith("\uFEFF")).toBe(true);
 		expect(csv).toContain("'=2+2");
-		expect(csv).not.toContain("Rafael");
-		expect(csv).not.toContain("Loja");
-		expect(csv).not.toContain('"Espera"');
-		expect(
-			exportContacts([contact("Pedido", 1)], DEFAULT_TABLE_PREFERENCES),
-		).toContain('Marina; ""Equipe""');
+		expect(csv).toContain("Rafael");
+		expect(csv).toContain("Loja");
+		expect(csv).toContain('"Espera"');
+		expect(csv).toContain('Marina; ""Equipe""');
 	});
 });

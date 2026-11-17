@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import Ports from "../../packages/config/dev-ports.json";
 import { prepareBrandAssets } from "./tools/brand-assets";
-import { centralSearchIndex } from "./tools/search";
+import { centralSearchIndex } from "./tools/search/index";
 export default defineConfig(({ command, isPreview }) => ({
 	root: fileURLToPath(new URL(".", import.meta.url)),
 	plugins: [react(), tailwind(), centralSearchIndex()],

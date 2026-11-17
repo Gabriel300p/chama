@@ -1,127 +1,86 @@
 import { type Contact, Participants } from "@chama/domain";
 
 const Examples = [
+	["esquina", 1040, "Marina", "Pode me ligar para combinar a entrada lateral?"],
 	[
-		"1042",
-		"esquina",
-		24,
-		"O cliente pediu para receber pela entrada lateral. Pode me ligar para combinarmos?",
-		"Marina",
-		"pending",
-	],
-	[
-		"1043",
-		"esquina",
-		12,
-		"O número do apartamento não está no pedido. Tenho a informação aqui na loja.",
-		"Marina",
-		"pending",
-	],
-	[
-		"2087",
 		"central",
-		18,
-		"O cliente avisou que estará na portaria. Precisamos combinar o horário.",
+		2085,
 		"Bruno",
-		"pending",
+		"O cliente vai receber na portaria. Pode confirmar o horário?",
 	],
 	[
-		"1040",
-		"esquina",
-		47,
-		"Precisamos confirmar um detalhe do endereço antes da entrega.",
-		"Marina",
-		"attended",
-	],
-	[
-		"2085",
-		"central",
-		65,
-		"A entrega deve ser recebida na recepção do prédio.",
-		"Bruno",
-		"attended",
-	],
-	[
-		"1038",
-		"esquina",
-		83,
-		"O cliente solicitou uma alteração no ponto de encontro.",
-		"Marina",
-		"attended",
+		"jardim",
+		3016,
+		"Ana",
+		"Tenho o número do apartamento. Pode retornar para a loja?",
 	],
 ] as const;
+const Names = ["Marina", "Bruno", "Ana", "Carla", "João", "Rafaela"];
+const Messages = [
+	"Pode retornar para combinar o acesso pela entrada lateral?",
+	"O cliente vai receber na portaria. Pode confirmar o horário?",
+	"Tenho o número do apartamento. Pode retornar para a loja?",
+	"O acesso principal está fechado. Vamos combinar outro ponto de encontro?",
+	"Pode confirmar com a loja onde o pedido será entregue?",
+	"Precisamos ajustar a orientação de chegada. Pode retornar?",
+];
+const ResponseMinutes = [4, 8, 12, 18, 26, 7, 15, 22, 10, 31];
+
+// Twenty completed conversations per store, spread across fourteen days.
+// Pending requests are created only by an explicit test action/scenario.
 function seedContacts(): Contact[] {
-	const recent = Examples.map<Contact>(
-		([reference, storeId, minutes, message, contactName, status], index) => {
-			const pair = Participants.find((p) => p.id === storeId);
-			if (!pair) throw new Error("Dupla de exemplo inválida");
-			const createdAt = new Date(Date.now() - minutes * 60000).toISOString();
-			const attendedAt =
-				status === "attended"
-					? new Date(Date.parse(createdAt) + 8 * 60000).toISOString()
-					: null;
-			return {
-				id: `CH-${String(index + 1).padStart(4, "0")}`,
-				reference,
-				storeId,
-				courierId: pair.courierId,
-				store: pair.store,
-				courier: pair.courier,
-				phone: pair.phone,
-				contactName,
-				message,
-				status,
-				createdAt,
-				attendedAt,
-				events: [
-					{ kind: "created", at: createdAt, actor: pair.store },
-					{ kind: "notified", at: createdAt, actor: "Aviso interno simulado" },
-					...(attendedAt
-						? [
-								{
-									kind: "confirmed" as const,
-									at: attendedAt,
-									actor: pair.courier,
-								},
-							]
-						: []),
-				],
-			};
-		},
-	);
-	const history: Contact[] = [];
-	const now = new Date();
-	for (let day = 1; day < 30; day += 1) {
-		const count = 2 + ((day * 7) % 9);
-		for (let index = 0; index < count; index += 1) {
-			const pair = Participants[(day + index) % Participants.length];
-			const createdAt = new Date(
-				now.getTime() - day * 86400000 - index * 420000,
-			).toISOString();
-			const attendedAt = new Date(
-				Date.parse(createdAt) + (4 + ((day + index * 3) % 22)) * 60000,
-			).toISOString();
-			history.push({
-				id: `H-${day}-${index}`,
-				reference: `${3000 + day * 20 + index}`,
-				storeId: pair.id,
-				courierId: pair.courierId,
-				store: pair.store,
-				courier: pair.courier,
-				phone: pair.phone,
-				contactName: pair.id === "esquina" ? "Marina" : "Bruno",
-				message: "Combinamos o acesso ao endereço com o entregador.",
-				status: "attended",
-				createdAt,
-				attendedAt,
-				events: [
-					{ kind: "created", at: createdAt, actor: pair.store },
-					{ kind: "notified", at: createdAt, actor: "Aviso interno simulado" },
-					{ kind: "confirmed", at: attendedAt, actor: pair.courier },
-				],
-			});
-		}
-	}
-	return [...recent, ...history];
+	const now = Date.now();
+	return Array.from({ length: 20 }, (_, sample) =>
+		Examples.map<Contact>(
+			([storeId, reference, contactName, message], index) => {
+				const pair = Participants.find(
+					(participant) => participant.id === storeId,
+				);
+				if (!pair) throw new Error("Loja de exemplo inválida");
+				const day = sample % 14;
+				const ageMinutes =
+					day * 1440 +
+					Math.floor(sample / 14) * 180 +
+					45 +
+					index * 15 +
+					(day % 3) * 30;
+				const createdAt = new Date(now - ageMinutes * 60000).toISOString();
+				const responseMinutes =
+					ResponseMinutes[(sample + index * 3) % ResponseMinutes.length];
+				const attendedAt = new Date(
+					Date.parse(createdAt) + responseMinutes * 60000,
+				).toISOString();
+				return {
+					id: `CH-${String((sample * 3 + index) * 2 + 2).padStart(4, "0")}`,
+					reference: String(reference + sample),
+					storeId,
+					courierId: pair.courierId,
+					store: pair.store,
+					courier: pair.courier,
+					phone: pair.phone,
+					contactName:
+						sample === 0 ? contactName : Names[(sample + index) % Names.length],
+					message:
+						sample === 0
+							? message
+							: Messages[(sample + index) % Messages.length],
+					status: "attended",
+					createdAt,
+					attendedAt,
+					events: [
+						{ kind: "created", at: createdAt, actor: pair.store },
+						{
+							kind: "notified",
+							at: createdAt,
+							actor: "Aviso interno simulado",
+						},
+						{ kind: "confirmed", at: attendedAt, actor: pair.courier },
+					],
+				};
+			},
+		),
+	)
+		.flat()
+		.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
 }
 export { seedContacts };

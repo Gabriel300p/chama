@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Contact } from "./index";
+import type { Contact } from "./contracts";
 
 const DEFAULT_ATTENTION_MINUTES = 15;
 const attentionMinutesSchema = z
@@ -32,9 +32,9 @@ interface AdminOperationSettings {
 type AvailabilityChange = z.infer<typeof availabilityChangeSchema>;
 interface AdminOperationService {
 	subscribe?(
-		listener: (event: import("./index").ContactServiceEvent) => void,
+		listener: (event: import("./contracts").ContactServiceEvent) => void,
 	): () => void;
-	read(): Promise<AdminOperationSettings>;
+	read(signal?: AbortSignal): Promise<AdminOperationSettings>;
 	setAvailability(input: AvailabilityChange): Promise<StoreAvailability>;
 	setAttentionMinutes(minutes: number): Promise<number>;
 }

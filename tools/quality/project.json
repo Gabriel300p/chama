@@ -1,54 +1,52 @@
 {
-  "name": "quality",
-  "projectType": "application",
-  "targets": {
-    "boundaries": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "node tools/quality/boundaries.mjs"
-      }
-    },
-    "e2e": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "command": "node tools/quality/browser.mjs"
-      }
-    },
-    "format": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "command": "biome check --write --config-path=packages/config apps/loja/src apps/entregador/src apps/admin/src packages/ui/src packages/domain/src packages/demo/src packages/data/src packages/assets/src/index.ts apps/api/src packages/mock/src packages/transport/src"
-      }
-    },
-    "format-tools": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "command": "biome format --write --config-path=packages/config tools/quality/*.mjs"
-      }
-    },
-    "record-review": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "command": "node tools/quality/record-review.mjs"
-      }
-    },
-    "requester-e2e": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "command": "node tools/quality/requester-browser.mjs"
-      }
-    },
-    "integration-e2e": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "command": "node tools/quality/integration-browser.mjs"
-      }
-    }
-  }
+	"name": "quality",
+	"projectType": "application",
+	"targets": {
+		"boundaries": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "node tools/quality/boundaries.mjs"
+			}
+		},
+		"format": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "biome check --write apps packages tools"
+			}
+		},
+		"test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "node --test tools/quality/architecture-policy.test.mjs"
+			}
+		},
+		"lint": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "biome check tools/quality/*.mjs tools/release/*.mjs"
+			}
+		},
+		"architecture-e2e": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "node tools/quality/architecture-browser.mjs"
+			}
+		},
+		"e2e": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "node tools/quality/architecture-browser.mjs"
+			}
+		},
+		"central-e2e": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "node tools/quality/final-review.mjs"
+			}
+		}
+	}
 }

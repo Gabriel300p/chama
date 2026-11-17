@@ -6,15 +6,20 @@ import {
 	type ContactServiceEvent,
 	type RequestData,
 } from "@chama/domain";
+import { ContactHttpClient } from "./contact-http-client";
 import {
-	errorSchema,
 	resultSchema,
 	sessionSchema,
 	settingsResultSchema,
 	snapshotSchema,
 } from "./protocol";
+import { ServerClock } from "./server-clock";
 
 class HttpContactService implements ContactService, AdminOperationService {
+	private readonly http: ContactHttpClient;
+	private readonly clock = new ServerClock();
+	private revisions = { contacts: -1, settings: -1 };
+	private pendingReads = new Set<Promise<unknown>>();
 	private sessionId: string | undefined;
 	private visitorReady: Promise<void> | undefined;
 	private expired = false;
@@ -24,20 +29,70 @@ class HttpContactService implements ContactService, AdminOperationService {
 	private epoch = 0;
 	private stream: EventSource | undefined;
 	private streamConnected = false;
-	private online = () => this.emit({ type: "changed" });
+	private online = () => {
+		this.emit({ type: "changed" });
+		if (!this.expired && this.listeners.size) {
+			if (this.stream?.readyState === 2) {
+				this.stream.close();
+				this.stream = undefined;
+				this.streamConnected = false;
+			}
+			this.startStream();
+		}
+	};
+	private backgrounded = false;
+	private resume = () => {
+		if (this.backgrounded) {
+			this.backgrounded = false;
+			this.stream?.close();
+			this.stream = undefined;
+			this.streamConnected = false;
+			if (this.retryTimer) clearTimeout(this.retryTimer);
+			this.retryTimer = undefined;
+		}
+		this.online();
+	};
+	private visible = () => {
+		if (document.visibilityState === "hidden") this.backgrounded = true;
+		else this.resume();
+	};
+	private pageHide = () => {
+		this.backgrounded = true;
+	};
+	private pageShow = (event: PageTransitionEvent) => {
+		if (event.persisted) {
+			this.backgrounded = true;
+			this.resume();
+		}
+	};
 	private offline = () =>
 		this.emit({ type: "connection", status: "reconnecting" });
 	private listeners = new Set<(event: ContactServiceEvent) => void>();
 	constructor(
 		private readonly baseUrl = "/api",
 		private readonly visitorSession = false,
-	) {}
+	) {
+		this.http = new ContactHttpClient(baseUrl, {
+			emit: (event) => this.emit(event),
+			expire: () => this.markExpired(),
+			observeDate: (date) => this.clock.observe(date),
+		});
+	}
+	now() {
+		return this.clock.now();
+	}
+
 	private emit(event: ContactServiceEvent) {
 		for (const listener of this.listeners) listener(event);
 	}
 	private observe(sessionId: string) {
-		if (this.sessionId && this.sessionId !== sessionId) this.epoch += 1;
+		const changed = !!this.sessionId && this.sessionId !== sessionId;
+		if (changed) {
+			this.epoch += 1;
+			this.revisions = { contacts: -1, settings: -1 };
+		}
 		this.sessionId = sessionId;
+		if (changed) this.emit({ type: "changed", operationChanged: true });
 	}
 	private markExpired() {
 		this.expired = true;
@@ -88,64 +143,23 @@ class HttpContactService implements ContactService, AdminOperationService {
 			throw error;
 		}
 	}
-	private async request(path: string, input?: unknown): Promise<unknown> {
-		let response: Response;
-		try {
-			response = await fetch(`${this.baseUrl}${path}`, {
-				method: input === undefined ? "GET" : "POST",
-				headers:
-					input === undefined
-						? undefined
-						: { "Content-Type": "application/json" },
-				body: input === undefined ? undefined : JSON.stringify(input),
-				cache: "no-store",
-				signal: AbortSignal.timeout(10000),
-			});
-		} catch {
-			this.emit({ type: "connection", status: "reconnecting" });
-			throw new ContactServiceError(
-				"Sem confirmação do serviço. Seus dados foram preservados; tente novamente.",
-				undefined,
-				"unavailable",
-			);
-		}
-		let payload: unknown;
-		try {
-			payload = await response.json();
-		} catch {
-			this.emit({ type: "connection", status: "reconnecting" });
-			throw new ContactServiceError(
-				"A resposta do serviço foi interrompida. Confira os dados e tente novamente.",
-				undefined,
-				"unavailable",
-			);
-		}
-		if (!response.ok) {
-			if (response.status >= 500)
-				this.emit({ type: "connection", status: "reconnecting" });
-			const error = errorSchema.safeParse(payload);
-			if (error.success) {
-				if (error.data.code === "session_expired") this.markExpired();
-				if (error.data.code === "session_changed")
-					this.emit({ type: "changed" });
-				throw new ContactServiceError(
-					error.data.message,
-					error.data.existingId,
-					error.data.code,
-				);
-			}
-			throw new ContactServiceError(
-				"Não foi possível consultar o serviço. Tente novamente.",
-				undefined,
-				"unavailable",
-			);
-		}
-		return payload;
+	private request(path: string, input?: unknown, signal?: AbortSignal) {
+		return this.http.request(path, input, signal);
 	}
-	async read() {
+	private trackRead<T>(read: Promise<T>): Promise<T> {
+		this.pendingReads.add(read);
+		void read.finally(() => this.pendingReads.delete(read)).catch(() => {});
+		return read;
+	}
+	read(signal?: AbortSignal) {
+		return this.trackRead(this.readSettings(signal));
+	}
+	private async readSettings(signal?: AbortSignal) {
 		if (this.visitorSession) await this.ensureVisitor();
 		const epoch = this.epoch;
-		const result = settingsResultSchema.parse(await this.request("/settings"));
+		const result = settingsResultSchema.parse(
+			await this.request("/settings", undefined, signal),
+		);
 		if (epoch !== this.epoch && result.sessionId !== this.sessionId)
 			throw new ContactServiceError(
 				"A demonstração mudou. Atualize as configurações.",
@@ -153,6 +167,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 				"session_changed",
 			);
 		this.observe(result.sessionId);
+		this.revisions.settings = result.revision;
 		return result.settings;
 	}
 	private async changeSettings(path: string, input: object) {
@@ -186,10 +201,16 @@ class HttpContactService implements ContactService, AdminOperationService {
 		return (await this.changeSettings("/settings/attention", { minutes }))
 			.attentionMinutes;
 	}
-	async list() {
+	list(options?: AbortSignal | { signal?: AbortSignal }) {
+		const signal = options && "aborted" in options ? options : options?.signal;
+		return this.trackRead(this.readContacts(signal));
+	}
+	private async readContacts(signal?: AbortSignal) {
 		if (this.visitorSession) await this.ensureVisitor();
 		const epoch = this.epoch;
-		const snapshot = snapshotSchema.parse(await this.request("/contacts"));
+		const snapshot = snapshotSchema.parse(
+			await this.request("/contacts", undefined, signal),
+		);
 		if (epoch !== this.epoch && snapshot.sessionId !== this.sessionId)
 			throw new ContactServiceError(
 				"A demonstração foi reiniciada. Atualizando os contatos.",
@@ -197,6 +218,8 @@ class HttpContactService implements ContactService, AdminOperationService {
 				"session_changed",
 			);
 		this.observe(snapshot.sessionId);
+		// A late older read still needs reconciliation, even if another query read a newer revision.
+		this.revisions.contacts = snapshot.revision;
 		if (this.streamConnected)
 			this.emit({ type: "connection", status: "connected" });
 		return snapshot.contacts;
@@ -257,6 +280,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 		this.stream = stream;
 		stream.addEventListener("expired", () => this.markExpired());
 		stream.addEventListener("changed", (event: MessageEvent<string>) => {
+			if (this.stream !== stream) return;
 			let payload: unknown;
 			try {
 				payload = JSON.parse(event.data);
@@ -272,32 +296,48 @@ class HttpContactService implements ContactService, AdminOperationService {
 			this.observe(parsed.data.sessionId);
 			this.streamConnected = true;
 			this.retryDelay = 1000;
-			this.emit({ type: "changed" });
+			void this.reconcile(parsed.data.sessionId, parsed.data.revision);
 			this.emit({ type: "connection", status: "connected" });
 		});
 		stream.onerror = () => {
-			if (!this.expired) {
+			if (!this.expired && this.stream === stream) {
 				this.streamConnected = false;
 				this.emit({ type: "connection", status: "reconnecting" });
 				// HTTP distinguishes an expired session if SSE was interrupted before its expiry event.
 				this.emit({ type: "changed" });
+				if (stream.readyState === 2) {
+					stream.close();
+					this.stream = undefined;
+					this.retryStream();
+				}
 			}
 		};
+	}
+	private async reconcile(sessionId: string, revision: number) {
+		await Promise.allSettled([...this.pendingReads]);
+		if (sessionId !== this.sessionId || !this.listeners.size || this.expired)
+			return;
+		const resources = (["contacts", "settings"] as const).filter(
+			(resource) => this.revisions[resource] < revision,
+		);
+		if (resources.length) this.emit({ type: "changed", resources });
+	}
+
+	private retryStream() {
+		if (this.listeners.size && !this.expired && !this.retryTimer) {
+			this.retryTimer = setTimeout(() => {
+				this.retryTimer = undefined;
+				this.startStream();
+			}, this.retryDelay);
+			this.retryDelay = Math.min(this.retryDelay * 2, 15000);
+		}
 	}
 	private startStream() {
 		if (!this.visitorSession) {
 			this.openStream();
 			return;
 		}
-		void this.ensureVisitor().catch(() => {
-			if (this.listeners.size && !this.expired && !this.retryTimer) {
-				this.retryTimer = setTimeout(() => {
-					this.retryTimer = undefined;
-					this.startStream();
-				}, this.retryDelay);
-				this.retryDelay = Math.min(this.retryDelay * 2, 15000);
-			}
-		});
+		void this.ensureVisitor().catch(() => this.retryStream());
 	}
 	subscribe(listener: (event: ContactServiceEvent) => void) {
 		const first = !this.listeners.size;
@@ -310,6 +350,9 @@ class HttpContactService implements ContactService, AdminOperationService {
 			if (typeof window !== "undefined") {
 				window.addEventListener("online", this.online);
 				window.addEventListener("offline", this.offline);
+				window.addEventListener("pagehide", this.pageHide);
+				window.addEventListener("pageshow", this.pageShow);
+				document.addEventListener("visibilitychange", this.visible);
 			}
 			if (this.visitorSession && typeof BroadcastChannel !== "undefined") {
 				this.channel = new BroadcastChannel("chama-demo-session");
@@ -326,6 +369,9 @@ class HttpContactService implements ContactService, AdminOperationService {
 				if (typeof window !== "undefined") {
 					window.removeEventListener("online", this.online);
 					window.removeEventListener("offline", this.offline);
+					window.removeEventListener("pagehide", this.pageHide);
+					window.removeEventListener("pageshow", this.pageShow);
+					document.removeEventListener("visibilitychange", this.visible);
 				}
 				this.stream?.close();
 				this.stream = undefined;

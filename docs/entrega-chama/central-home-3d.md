@@ -1,5 +1,7 @@
 # Home da Central — apps em 3D
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Gabriel escolheu três cards equivalentes, a paleta do capacete do estado vazio, reutilização dessa imagem e duas cenas novas: fachada comercial para Loja e monitor com indicadores em volume para Operação.
 
 ## Implementação
@@ -58,4 +60,4 @@ A home agora usa Tailwind nos elementos, sem os objetos `styles` da tentativa an
 
 [Evidências e exceções legadas pontuais](../brand/README.md#histórico-preservado), com cinco larguras, dois temas, comparação tipográfica com a landing, auditorias e gravações de movimento normal/reduzido. Não houve nova aprovação estética após o render.
 
-A revisão foi integrada ao checkout principal e publicada na [Central pública](https://chama-portfolio.vercel.app/) e no [Tailscale](https://pure-pandora.tail323ebb.ts.net:14443/). Os arquivos dos outros quatro apps, as rotas da API e a PWA foram preservados. Readbacks, testes nos dois destinos e gravações no endereço público estão no registro de evidência desta rodada.
+A revisão foi integrada ao checkout principal e publicada na [Central pública](https://chama-central.vercel.app/) e no [Tailscale](https://pure-pandora.tail323ebb.ts.net:14443/). Os arquivos dos outros quatro apps, as rotas da API e a PWA foram preservados. Readbacks, testes nos dois destinos e gravações no endereço público estão no registro de evidência desta rodada.

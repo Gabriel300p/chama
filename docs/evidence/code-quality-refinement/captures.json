@@ -1,0 +1,212 @@
+[
+  {
+    "name": "loja",
+    "width": 390,
+    "url": "http://127.0.0.1:49420/?participant=esquina&search=&status=all&page=1&period=all&sort=createdAt&direction=desc&pageSize=10&hidden=",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "loja",
+    "width": 768,
+    "url": "http://127.0.0.1:49420/?participant=esquina&search=&status=all&page=1&period=all&sort=createdAt&direction=desc&pageSize=10&hidden=",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "loja",
+    "width": 1440,
+    "url": "http://127.0.0.1:49420/?participant=esquina&search=&status=all&page=1&period=all&sort=createdAt&direction=desc&pageSize=10&hidden=",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "entregador",
+    "width": 390,
+    "url": "http://127.0.0.1:49421/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "entregador",
+    "width": 768,
+    "url": "http://127.0.0.1:49421/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "entregador",
+    "width": 1440,
+    "url": "http://127.0.0.1:49421/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "admin",
+    "width": 390,
+    "url": "http://127.0.0.1:49422/?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "admin",
+    "width": 768,
+    "url": "http://127.0.0.1:49422/?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "admin",
+    "width": 1440,
+    "url": "http://127.0.0.1:49422/?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "docs",
+    "width": 390,
+    "url": "http://127.0.0.1:49423/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "docs",
+    "width": 768,
+    "url": "http://127.0.0.1:49423/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "docs",
+    "width": 1440,
+    "url": "http://127.0.0.1:49423/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "marca",
+    "width": 390,
+    "url": "http://127.0.0.1:49424/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "marca",
+    "width": 768,
+    "url": "http://127.0.0.1:49424/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "marca",
+    "width": 1440,
+    "url": "http://127.0.0.1:49424/",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "input",
+    "width": 390,
+    "url": "http://127.0.0.1:49423/components/input",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "input",
+    "width": 768,
+    "url": "http://127.0.0.1:49423/components/input",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "input",
+    "width": 1440,
+    "url": "http://127.0.0.1:49423/components/input",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "button",
+    "width": 390,
+    "url": "http://127.0.0.1:49423/components/button",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "button",
+    "width": 768,
+    "url": "http://127.0.0.1:49423/components/button",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "button",
+    "width": 1440,
+    "url": "http://127.0.0.1:49423/components/button",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "history",
+    "width": 390,
+    "url": "http://127.0.0.1:49420/historico?participant=esquina&search=&status=all&page=1&period=all&sort=createdAt&direction=desc&pageSize=10&hidden=",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "history",
+    "width": 768,
+    "url": "http://127.0.0.1:49420/historico?participant=esquina&search=&status=all&page=1&period=all&sort=createdAt&direction=desc&pageSize=10&hidden=",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "history",
+    "width": 1440,
+    "url": "http://127.0.0.1:49420/historico?participant=esquina&search=&status=all&page=1&period=all&sort=createdAt&direction=desc&pageSize=10&hidden=",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "contacts",
+    "width": 390,
+    "url": "http://127.0.0.1:49422/contatos?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "contacts",
+    "width": 768,
+    "url": "http://127.0.0.1:49422/contatos?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "contacts",
+    "width": 1440,
+    "url": "http://127.0.0.1:49422/contatos?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "settings",
+    "width": 390,
+    "url": "http://127.0.0.1:49422/configuracoes?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "settings",
+    "width": 768,
+    "url": "http://127.0.0.1:49422/configuracoes?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "settings",
+    "width": 1440,
+    "url": "http://127.0.0.1:49422/configuracoes?search=&hidden=&status=all&store=all&courier=all&period=today&page=1&sort=createdAt&direction=desc&availability=all",
+    "errors": [],
+    "overflow": false
+  }
+]

@@ -1,5 +1,7 @@
 # F01 completo — documentação web
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Recorte acordado com Gabriel: usar **Solicitar contato** como primeiro fluxo exemplar, preparar a estrutura enquanto os apps são construídos e revisar o resultado antes de expandir os demais. Três diagramas completos e conectados; explicações junto às decisões; conteúdo existente, sem novos selos de construção ou aprofundamento editorial nesta rodada. Decisão registrada em D37 do `regras.md`.
 
 ## Implementação

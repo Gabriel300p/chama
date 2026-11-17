@@ -2,17 +2,18 @@ import type { AddressInfo } from "node:net";
 import { ContactServiceError } from "@chama/domain";
 import { ContactStore } from "@chama/mock";
 import { HttpContactService } from "@chama/transport";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createContactServer } from "./server";
 
 const apps: ReturnType<typeof createContactServer>[] = [];
 afterEach(async () => {
 	await Promise.all(apps.splice(0).map((app) => app.close()));
 });
-async function setup() {
+async function setup(maxStreams?: number) {
 	const app = createContactServer({
 		store: new ContactStore([]),
 		heartbeatMs: 20,
+		maxStreams,
 	});
 	apps.push(app);
 	await new Promise<void>((resolve) =>
@@ -28,6 +29,51 @@ const data = {
 	message: "Combinar o acesso à loja.",
 };
 describe("API compartilhada e contrato HTTP", () => {
+	it("limita conexões SSE e libera capacidade após desconexão", async () => {
+		const { base } = await setup(1);
+		const controller = new AbortController();
+		const first = await fetch(`${base}/events`, { signal: controller.signal });
+		expect(first.status).toBe(200);
+		const overflow = await fetch(`${base}/events`);
+		expect(overflow.status).toBe(503);
+		expect(overflow.headers.get("retry-after")).toBe("5");
+		expect(overflow.headers.get("cache-control")).toBe("no-store");
+		expect(await overflow.json()).toMatchObject({ code: "unavailable" });
+		expect((await fetch(`${base}/health`)).status).toBe(200);
+		controller.abort();
+		await first.body?.cancel().catch(() => {});
+		await vi.waitFor(async () => {
+			const retry = await fetch(`${base}/events`);
+			await retry.body?.cancel();
+			expect(retry.status).toBe(200);
+		});
+	});
+	it("preserva as três lojas originais e rejeita lojas retiradas", async () => {
+		const { client } = await setup();
+		await client.list();
+		await client.reset("examples");
+		const contacts = await client.list();
+		expect(new Set(contacts.map((c) => c.store))).toEqual(
+			new Set(["Z Deli", "Holy Burger", "Osnir Hamburger"]),
+		);
+		expect(contacts).toHaveLength(60);
+		expect(contacts.every((contact) => contact.courierId === "rafael")).toBe(
+			true,
+		);
+		for (const storeId of ["buzina", "patties"]) {
+			await expect(client.create(storeId, data, storeId)).rejects.toMatchObject(
+				{ code: "not_found" },
+			);
+		}
+		const created = await client.create("jardim", data, "third-store");
+		expect(created).toMatchObject({
+			store: "Osnir Hamburger",
+			courier: "Gabriel",
+		});
+		expect((await client.confirm(created.id, created.courierId)).status).toBe(
+			"attended",
+		);
+	});
 	it("compartilha registros entre clientes, valida vínculo e confirma uma única vez", async () => {
 		const { base, client } = await setup();
 		const courier = new HttpContactService(base);
@@ -109,7 +155,7 @@ describe("API compartilhada e contrato HTTP", () => {
 		expect(await late.json()).toMatchObject({ code: "session_changed" });
 		expect(await client.list()).toEqual([]);
 		await client.reset("examples");
-		expect((await client.list()).length).toBeGreaterThan(6);
+		expect(await client.list()).toHaveLength(60);
 	});
 	it("emite eventos somente após alterações e entrega o estado atual ao reconectar", async () => {
 		const { base, client } = await setup();

@@ -1,8 +1,10 @@
 import { z } from "zod";
-import { ContactRouteSearchSchema } from "../features/contacts";
+import { ContactRouteSearchSchema } from "../features/contacts/index";
 
 const AdminSearchSchema = ContactRouteSearchSchema.extend({
-	section: z.enum(["operation", "table"]).optional().catch(undefined),
+	hidden: z.string().catch(""),
+	sort: z.string().catch("createdAt"),
+	availability: z.enum(["all", "available", "paused"]).catch("all"),
 	settingsScenario: z
 		.enum(["normal", "read-error", "save-error", "slow"])
 		.optional()

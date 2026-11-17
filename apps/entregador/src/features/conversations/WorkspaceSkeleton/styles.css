@@ -1,0 +1,12 @@
+.courier-skeleton {
+	--skeleton-fill: #2c2e30;
+}
+@keyframes courier-skeleton-pulse {
+	0%,
+	100% {
+		opacity: 0.65;
+	}
+	50% {
+		opacity: 1;
+	}
+}

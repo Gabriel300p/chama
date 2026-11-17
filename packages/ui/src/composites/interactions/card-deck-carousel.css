@@ -1,0 +1,52 @@
+.cd-root {
+	--cd-muted: color-mix(in srgb, var(--cd-ink) 65%, transparent);
+	--cd-line: color-mix(in srgb, var(--cd-ink) 22%, transparent);
+}
+@layer components {
+	.cd-card {
+		transition:
+			transform var(--cd-settle, 0.6s) cubic-bezier(0.2, 0.8, 0.2, 1),
+			opacity 0.4s ease,
+			filter 0.4s ease;
+		will-change: transform;
+	}
+	.cd-card[data-fly="1"] {
+		transition:
+			transform var(--cd-throw, 0.45s) cubic-bezier(0.3, 0.5, 0.3, 1),
+			opacity var(--cd-throw, 0.45s) ease;
+	}
+	.cd-sub {
+		animation-delay: 0.05s;
+	}
+	.cd-sr {
+		clip-path: inset(50%);
+	}
+}
+@keyframes cd-in {
+	from {
+		transform: translateY(100%);
+		opacity: 0;
+	}
+	to {
+		transform: none;
+		opacity: 1;
+	}
+}
+@layer components {
+	@media (hover: hover) and (pointer: fine) {
+		.cd-btn:hover:not(:disabled) {
+			background: var(--cd-ink);
+			color: var(--cd-bg);
+		}
+	}
+
+	.cd-card[data-drag="1"] {
+		-webkit-user-select: none;
+	}
+	@media (max-height: 500px) {
+		.cd-root:not(.courier-contact-deck) {
+			padding: 20px 16px;
+			gap: 12px;
+		}
+	}
+}

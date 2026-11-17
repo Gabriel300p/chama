@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@chama/assets": "*",
     "@chama/ui": "*",
-    "@phosphor-icons/react": "2.1.10",
-    "@tanstack/react-query": "5.101.1",
     "@tanstack/react-router": "latest",
-    "framer-motion": "^12.38.0",
+    "@phosphor-icons/react": "2.1.10",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "framer-motion": "^12.38.0",
+    "@chama/assets": "*",
+    "@tanstack/react-query": "5.101.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",

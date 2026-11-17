@@ -1,0 +1,137 @@
+import type { contactMetrics, Period } from "@chama/domain";
+import { Link, useSearch } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "framer-motion";
+import { contactsSearch } from "../../../shared/navigation";
+import { AnimatedNumber } from "./AnimatedNumber";
+import { DashboardEmptyState } from "./DashboardEmptyState";
+
+function StatusDistribution({
+	metrics,
+	period,
+}: {
+	metrics: ReturnType<typeof contactMetrics>;
+	period: Period;
+}) {
+	const raw = useSearch({ strict: false });
+	const reduced = useReducedMotion();
+	const rate = metrics.total
+		? Math.round((metrics.attended / metrics.total) * 100)
+		: null;
+	return (
+		<section
+			aria-labelledby="status-heading"
+			className="flex h-full min-w-0 flex-col rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
+		>
+			<h2
+				id="status-heading"
+				className="themed:font-brand-heading themed:font-display font-display text-lg font-semibold"
+			>
+				Situação das solicitações
+			</h2>
+			<p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+				Do grupo criado no período.
+			</p>
+			<div className="flex min-h-56 flex-1 items-center justify-center py-6">
+				{rate === null ? (
+					<DashboardEmptyState
+						className="min-h-0 py-0"
+						title="Sem solicitações para comparar"
+						description="Pedidos aguardando e conversas confirmadas aparecem aqui."
+					/>
+				) : (
+					<div className="relative size-44">
+						<svg
+							viewBox="0 0 160 160"
+							role="img"
+							aria-label={
+								rate === null
+									? "Sem solicitações para calcular a proporção"
+									: `${rate}% das solicitações do período estão confirmadas`
+							}
+							className="size-full -rotate-90"
+						>
+							<circle
+								cx="80"
+								cy="80"
+								r="64"
+								fill="none"
+								strokeWidth="12"
+								className="stroke-muted-foreground/55"
+							/>
+							{rate !== null && (
+								<motion.circle
+									cx="80"
+									cy="80"
+									r="64"
+									fill="none"
+									strokeWidth="12"
+									pathLength="100"
+									initial={reduced ? false : { strokeDasharray: "0 100" }}
+									animate={{ strokeDasharray: `${rate} 100` }}
+									transition={{
+										duration: reduced ? 0 : 0.65,
+										ease: [0.22, 1, 0.36, 1],
+									}}
+									strokeLinecap={rate === 0 || rate === 100 ? "butt" : "round"}
+									className="stroke-success"
+								/>
+							)}
+						</svg>
+						<div
+							aria-hidden="true"
+							className="absolute inset-0 flex flex-col items-center justify-center"
+						>
+							<span
+								data-testid="confirmation-rate"
+								className="font-display text-4xl font-semibold tracking-tight"
+							>
+								{rate === null ? (
+									"—"
+								) : (
+									<>
+										<AnimatedNumber value={rate} />%
+									</>
+								)}
+							</span>
+							<span className="mt-1 text-xs text-muted-foreground">
+								confirmadas
+							</span>
+						</div>
+					</div>
+				)}
+			</div>
+			<div className="mt-auto grid gap-1 text-xs">
+				{(
+					[
+						{
+							status: "attended",
+							label: "Confirmadas",
+							count: metrics.attended,
+						},
+						{ status: "pending", label: "Aguardando", count: metrics.pending },
+					] as const
+				).map((item) => (
+					<Link
+						key={item.status}
+						to="/contatos"
+						search={contactsSearch(raw, { period, status: item.status })}
+						aria-label={`Ver ${item.label.toLowerCase()} do período pela situação`}
+						className="flex min-h-12 items-center justify-between gap-3 rounded-lg px-2 transition-colors hover:bg-secondary/50 motion-reduce:transition-none"
+					>
+						<span className="inline-flex items-center gap-2 text-muted-foreground">
+							<span
+								aria-hidden="true"
+								className={`size-2 rounded-full ${item.status === "attended" ? "bg-success" : "bg-muted-foreground/55"}`}
+							/>
+							{item.label}
+						</span>
+						<span className="font-semibold tabular-nums">
+							<AnimatedNumber value={item.count} />
+						</span>
+					</Link>
+				))}
+			</div>
+		</section>
+	);
+}
+export { StatusDistribution };

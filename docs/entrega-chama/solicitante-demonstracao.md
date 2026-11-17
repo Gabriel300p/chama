@@ -1,5 +1,7 @@
 # Solicitante — fechamento para demonstração
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Entrega de 16/11/2026, aprovada após alinhamento de escopo: experiência completa do solicitante, desktop prioritário, composição escura existente preservada. Histórico em tabela, recursos de consulta, escolha de colunas, CSV e toasts da B-Boss em componentes compartilhados. O admin poderá adotar a base posteriormente; não foi migrado nesta etapa.
 
 ## Implementação

@@ -1,12 +1,11 @@
 import { Feedback } from "@chama/ui/composites";
-import { History } from "../components/History";
+import { History } from "../components/History/History";
 import { useRequesterWorkspace } from "../model/workspace-context";
-import { RequestStyles } from "../styles";
 
 function HistoryPage() {
 	const { query, open } = useRequesterWorkspace();
 	return !query.data && (query.isPending || query.isError) ? (
-		<div className={RequestStyles.panel}>
+		<div className={"min-w-0 rounded-2xl bg-card p-5 md:rounded-[20px] md:p-7"}>
 			<Feedback
 				loading={query.isPending}
 				error={query.isError}

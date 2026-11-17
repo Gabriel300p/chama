@@ -5,7 +5,13 @@ import type {
 	RequestData,
 } from "@chama/domain";
 import { onlineManager } from "@tanstack/react-query";
-import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	render,
+	renderHook,
+	waitFor,
+} from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ContactProvider } from "./ContactProvider";
@@ -178,4 +184,103 @@ it("não enfileira envio offline para executar quando a rede voltar", async () =
 		onlineManager.setOnline(true);
 	}
 	expect(calls).toBe(1);
+});
+
+it("mantém o contato aceito no cache se a leitura seguinte falhar, sem contaminar outra loja", async () => {
+	const service = new TestService([
+		makeContact("esquina", "old"),
+		makeContact("central", "other"),
+	]);
+	const hook = renderHook(
+		() => ({
+			own: useContacts("esquina"),
+			other: useContacts("central"),
+			all: useContacts(),
+			create: useCreateContact(),
+		}),
+		{ wrapper: wrapper(service) },
+	);
+	await waitFor(() =>
+		expect(
+			hook.result.current.own.isSuccess &&
+				hook.result.current.other.isSuccess &&
+				hook.result.current.all.isSuccess,
+		).toBe(true),
+	);
+	service.list = async () => {
+		throw new Error("Falha ao atualizar a lista");
+	};
+	await act(async () => {
+		await hook.result.current.create.mutateAsync({
+			storeId: "esquina",
+			data: {
+				reference: "new",
+				message: "Combinar acesso.",
+				contactName: "Ana",
+				phone: "11900000001",
+			},
+			operationId: "receipt",
+		});
+	});
+	await waitFor(() => expect(hook.result.current.own.isError).toBe(true));
+	expect(hook.result.current.own.data?.map((row) => row.reference)).toEqual([
+		"new",
+		"old",
+	]);
+	expect(hook.result.current.other.data?.map((row) => row.reference)).toEqual([
+		"other",
+	]);
+	expect(hook.result.current.all.data?.map((row) => row.reference)).toContain(
+		"new",
+	);
+});
+
+it("reutiliza cache fresco ao trocar a tela e continua aplicando avisos SSE", async () => {
+	let listener: ((event: ContactServiceEvent) => void) | undefined;
+	const service = Object.assign(new TestService([]), {
+		subscribe(callback: (event: ContactServiceEvent) => void) {
+			listener = callback;
+			return () => {};
+		},
+	});
+	function Probe() {
+		const query = useContacts();
+		return <output>{query.isSuccess ? "pronto" : "carregando"}</output>;
+	}
+	const view = render(
+		<ContactProvider service={service}>
+			<Probe key="dashboard" />
+		</ContactProvider>,
+	);
+	await waitFor(() => expect(view.getByText("pronto")).toBeDefined());
+	expect(service.reads).toBe(1);
+	view.rerender(
+		<ContactProvider service={service}>
+			<Probe key="contacts" />
+		</ContactProvider>,
+	);
+	await waitFor(() => expect(view.getByText("pronto")).toBeDefined());
+	expect(service.reads).toBe(1);
+	await act(async () => {
+		listener?.({ type: "changed", resources: ["settings"] });
+	});
+	expect(service.reads).toBe(1);
+	await act(async () => {
+		listener?.({ type: "changed", resources: ["contacts"] });
+	});
+	await waitFor(() => expect(service.reads).toBe(2));
+});
+it("repassa o cancelamento quando a consulta perde seu último observador", async () => {
+	let signal: AbortSignal | undefined;
+	const service = new TestService([]);
+	service.list = async (received?: AbortSignal) => {
+		signal = received;
+		return new Promise<Contact[]>((_resolve, reject) =>
+			received?.addEventListener("abort", () => reject(received.reason)),
+		);
+	};
+	const hook = renderHook(() => useContacts(), { wrapper: wrapper(service) });
+	await waitFor(() => expect(signal).toBeDefined());
+	hook.unmount();
+	expect(signal?.aborted).toBe(true);
 });

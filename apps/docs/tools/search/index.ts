@@ -16,22 +16,24 @@ const { JSDOM } = createRequire(import.meta.url)("jsdom") as {
 	};
 };
 
-import type { SearchDocument } from "../../src/search/types";
+import type { SearchDocument } from "../../src/features/search/types";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const virtualId = "virtual:central-search-index";
 const resolvedId = `\0${virtualId}`;
 // Only interactive subtrees without editorial copy are omitted from the projection.
 const excludedModules: Record<string, string> = {
-	"BrandMotion/LogoAnimation.tsx": "export const LogoAnimation = () => null;",
-	"ThemeTokens/index.tsx": "export const ThemeTokens = () => null;",
-	"LibraryPage/demo-registry.ts":
+	"shared/components/BrandMotion/LogoAnimation.tsx":
+		"export const LogoAnimation = () => null;",
+	"shared/components/ThemeTokens.tsx": "export const ThemeTokens = () => null;",
+	"app/pages/LibraryPage/demo-registry.ts":
 		"export const DemoComponents = { get: () => () => null };",
-	"TechnicalPage/TechnicalArchive.tsx":
+	"app/pages/TechnicalPage/TechnicalArchive.tsx":
 		"export const TechnicalArchive = () => null;",
-	"CourierEvolutionPage/RevisionArchive.tsx":
+	"app/pages/CourierEvolutionPage/RevisionArchive.tsx":
 		"export const RevisionArchive = () => null;",
-	"DiagramExplorer/index.tsx": "export const DiagramExplorer = () => null;",
+	"shared/components/DiagramExplorer/DiagramExplorer.tsx":
+		"export const DiagramExplorer = () => null;",
 };
 const clean = (text: string | null | undefined) =>
 	(text ?? "").replace(/\s+/g, " ").trim();

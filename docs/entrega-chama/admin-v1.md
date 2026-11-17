@@ -1,5 +1,7 @@
 # Admin Chama · dashboard e consulta de contatos
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Implementação de 16/11/2026, no checkout `chama-requester-architecture`, sobre a base `18a420b566aaf88aaa2552c0e3e05cb48bd95983`, preservando alterações concorrentes de loja, central e marca. Escopo definido em conversa antes da implementação; nenhuma mudança foi feita durante o planejamento.
 
 ## Decisões e resultado

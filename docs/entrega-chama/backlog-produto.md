@@ -1,5 +1,7 @@
 # Backlog e evoluções · Central do Chama
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 ## Alinhamento e fonte
 
 Gabriel solicitou uma seção própria para evoluções futuras e confirmou: somente documentação; fichas de produto; confirmação bilateral de conversa, sem exigir solução da entrega; auxílio humano com orientação do Admin; papel da IA em exploração; consolidação do histórico com contexto; sem prioridades ou prazos; publicação na Central existente. As perguntas de cada funcionalidade ficam abertas para sua etapa futura.

@@ -1,5 +1,7 @@
 # Chama — central de produto
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Migração editorial do essencial do Notion para o portal React existente. O recorte e a navegação foram definidos com Gabriel: público principal avaliador; case na entrada; ciclo principal completo; justificativas de produto; diagramas redesenhados para a web, com exceções sob demanda; detalhe ao lado no desktop e abaixo no mobile; árvore lateral inspirada no Carbon. Manutenção futura no repositório. Notion preservado, sem sincronização automática.
 
 ## Conteúdo entregue

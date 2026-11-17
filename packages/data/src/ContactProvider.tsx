@@ -24,19 +24,39 @@ function ContactProvider({
 	const [connection, setConnection] = useState<ContactConnectionStatus>(
 		service.subscribe ? "connecting" : "connected",
 	);
-	useEffect(
-		() =>
-			runtime.service.subscribe?.((event) => {
-				if (event.type === "connection") setConnection(event.status);
-				else {
-					const queryKey = contactKeys.all(runtime.id);
-					void client
-						.cancelQueries({ queryKey })
-						.then(() => client.invalidateQueries({ queryKey }));
+	useEffect(() => {
+		let alive = true;
+		let queued = false;
+		let changedOperation = false;
+		const stop = runtime.service.subscribe?.((event) => {
+			if (event.type === "connection") {
+				setConnection(event.status);
+				return;
+			}
+			if (event.resources && !event.resources.includes("contacts")) return;
+			changedOperation ||= event.operationChanged === true;
+			if (queued) return;
+			queued = true;
+			queueMicrotask(async () => {
+				const queryKey = contactKeys.all(runtime.id);
+				await client.cancelQueries({ queryKey });
+				if (alive) {
+					if (changedOperation) {
+						void client.resetQueries({ queryKey });
+						void client.resetQueries({ queryKey: ["push", "target"] });
+					} else void client.invalidateQueries({ queryKey });
+					void client.invalidateQueries({ queryKey: ["push"] });
 				}
-			}),
-		[runtime, client],
-	);
+				changedOperation = false;
+				queued = false;
+			});
+		});
+		return () => {
+			alive = false;
+			stop?.();
+		};
+	}, [runtime, client]);
+
 	return (
 		<ContactContext.Provider value={{ ...runtime, connection }}>
 			<QueryClientProvider client={client}>{children}</QueryClientProvider>

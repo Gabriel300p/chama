@@ -1,0 +1,33 @@
+/* Arrival and attention notices share the drawer and transient summaries. */
+@keyframes notification-pulse {
+	0%,
+	100% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 #7cc9b700;
+	}
+	50% {
+		transform: scale(1.08);
+		box-shadow:
+			0 0 0 6px #7cc9b722,
+			0 0 20px #7cc9b733;
+	}
+}
+@layer components {
+	.notification-toast-layer {
+		translate: -50% 0;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.notice-trigger[data-pulsing="true"] {
+			animation-name: notification-pulse-reduced;
+		}
+		@keyframes notification-pulse-reduced {
+			0%,
+			100% {
+				background: #343a37;
+			}
+			50% {
+				background: #496255;
+			}
+		}
+	}
+}

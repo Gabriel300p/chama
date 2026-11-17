@@ -12,8 +12,14 @@ import {
 	createSchema,
 	resetSchema,
 } from "@chama/transport/protocol";
+import {
+	inviteInput,
+	redeemInput,
+	subscribeInput,
+} from "@chama/transport/push-protocol";
 import { ZodError } from "zod";
-import { type DemoRoom, DemoSessions } from "./demo-sessions";
+import type { PushDelivery } from "./push/delivery";
+import { PushHub } from "./push/hub";
 
 const defaultOrigins = [
 	4320, 4321, 4322, 4420, 4421, 4422, 51917, 51921, 51922, 51923,
@@ -56,28 +62,44 @@ function json(res: ServerResponse, status: number, value: unknown) {
 	});
 	res.end(JSON.stringify(value));
 }
+interface ServerOptions {
+	store?: ContactStore;
+	allowedOrigins?: string[];
+	heartbeatMs?: number;
+	publicMode?: boolean;
+	maxContacts?: number;
+	maxStreams?: number;
+	push?: PushDelivery;
+	now?: () => number;
+	pushIntervalMs?: number;
+}
 function createContactServer({
-	store = new ContactStore(),
+	store,
 	allowedOrigins = defaultOrigins,
 	heartbeatMs = 15000,
 	publicMode = false,
-	idleMs = 2 * 60 * 60 * 1000,
-	maxRooms = 100,
 	maxContacts = 500,
-	secureCookies = true,
+	maxStreams = publicMode ? 200 : Number.POSITIVE_INFINITY,
+	push,
 	now = Date.now,
-} = {}) {
-	const sessions = new DemoSessions({
-		publicMode,
-		store,
-		idleMs,
-		maxRooms,
-		maxContacts,
-		now,
-	});
-	const publish = (room: DemoRoom) => {
-		const info = room.store.info();
-		for (const stream of room.streams)
+	pushIntervalMs = 5000,
+}: ServerOptions = {}) {
+	const sharedStore =
+		store ??
+		new ContactStore(
+			undefined,
+			publicMode ? maxContacts : Number.POSITIVE_INFINITY,
+		);
+	const streams = new Set<ServerResponse>();
+	const notifications = new PushHub(sharedStore, push, now);
+	const pushTimer = setInterval(
+		() => void notifications.sweep(),
+		pushIntervalMs,
+	);
+	pushTimer.unref();
+	const publish = () => {
+		const info = sharedStore.info();
+		for (const stream of streams)
 			if (
 				!stream.write(
 					`id: ${info.sessionId}:${info.revision}\nevent: changed\ndata: ${JSON.stringify(info)}\n\n`,
@@ -85,17 +107,9 @@ function createContactServer({
 			)
 				stream.destroy();
 	};
-	const cookie = (res: ServerResponse, room: DemoRoom) => {
-		if (publicMode)
-			res.setHeader(
-				"Set-Cookie",
-				`chama-demo=${room.id}; Path=/api; HttpOnly; SameSite=Lax; Max-Age=${Math.ceil(idleMs / 1000)}${secureCookies ? "; Secure" : ""}`,
-			);
-	};
 	const heartbeat = setInterval(() => {
-		sessions.sweep();
-		for (const room of sessions.all())
-			for (const stream of room.streams) stream.write(": heartbeat\n\n");
+		for (const stream of streams)
+			if (!stream.write(": heartbeat\n\n")) stream.destroy();
 	}, heartbeatMs);
 	heartbeat.unref();
 	const server = createServer(async (req, res) => {
@@ -114,21 +128,63 @@ function createContactServer({
 					200,
 					publicMode
 						? { status: "ok", mode: "public" }
-						: { status: "ok", ...store.info() },
+						: { status: "ok", ...sharedStore.info() },
 				);
 				return;
 			}
 			if (req.method === "POST" && url.pathname === "/api/demo/session") {
 				await body(req);
-				const room = sessions.start(req.headers.cookie);
-				cookie(res, room);
-				json(res, 200, { ...room.store.info(), expiresAt: now() + idleMs });
+				// Compatibility bootstrap: every device joins the same public operation.
+				json(res, 200, sharedStore.info());
 				return;
 			}
-			const room = sessions.resolve(req.headers.cookie);
-			const contactStore = room.store;
-			const streams = room.streams;
-			cookie(res, room);
+			const contactStore = sharedStore;
+
+			if (url.pathname.startsWith("/api/push/")) {
+				if (
+					req.method === "GET" &&
+					url.pathname === "/api/push/configuration"
+				) {
+					json(res, 200, notifications.configuration());
+					return;
+				}
+				if (req.method === "GET" && url.pathname === "/api/push/target") {
+					json(
+						res,
+						200,
+						notifications.target(
+							url.searchParams.get("sessionId"),
+							url.searchParams.get("contactId"),
+						),
+					);
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/invitations") {
+					const input = inviteInput.parse(await body(req));
+					json(res, 201, notifications.invite(input.storeId, input.sessionId));
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/redeem") {
+					const input = redeemInput.parse(await body(req));
+					json(res, 200, notifications.redeem(input.token));
+					return;
+				}
+				const token = req.headers.authorization?.replace(/^Bearer /, "") ?? "";
+				if (req.method === "GET" && url.pathname === "/api/push/device") {
+					json(res, 200, notifications.status(token));
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/subscribe") {
+					const input = subscribeInput.parse(await body(req));
+					json(res, 200, notifications.subscribe(token, input.subscription));
+					return;
+				}
+				if (req.method === "POST" && url.pathname === "/api/push/unsubscribe") {
+					await body(req);
+					json(res, 200, notifications.unsubscribe(token));
+					return;
+				}
+			}
 
 			if (req.method === "GET" && url.pathname === "/api/settings") {
 				json(res, 200, {
@@ -158,7 +214,7 @@ function createContactServer({
 					...contactStore.info(),
 					settings: contactStore.settings.read(),
 				});
-				publish(room);
+				publish();
 				return;
 			}
 			if (req.method === "GET" && url.pathname === "/api/contacts") {
@@ -166,6 +222,15 @@ function createContactServer({
 				return;
 			}
 			if (req.method === "GET" && url.pathname === "/api/events") {
+				if (streams.size >= maxStreams) {
+					res.setHeader("Retry-After", "5");
+					json(res, 503, {
+						message:
+							"Limite de conexões atingido. Tente novamente em instantes.",
+						code: "unavailable",
+					});
+					return;
+				}
 				res.writeHead(200, {
 					"Content-Type": "text/event-stream",
 					"Cache-Control": "no-cache, no-transform",
@@ -192,7 +257,10 @@ function createContactServer({
 					input.allowDuplicate,
 				);
 				json(res, 201, { ...contactStore.info(), contact });
-				if (before !== contactStore.revision) publish(room);
+				if (before !== contactStore.revision) {
+					publish();
+					notifications.created(contact);
+				}
 				return;
 			}
 			const match = url.pathname.match(/^\/api\/contacts\/([^/]+)\/confirm$/);
@@ -205,14 +273,15 @@ function createContactServer({
 					input.courierId,
 				);
 				json(res, 200, { ...contactStore.info(), contact });
-				if (before !== contactStore.revision) publish(room);
+				if (before !== contactStore.revision) publish();
 				return;
 			}
 			if (req.method === "POST" && url.pathname === "/api/demo/reset") {
 				const input = resetSchema.parse(await body(req));
 				contactStore.assertSession(input.sessionId);
 				json(res, 200, contactStore.reset(input.mode));
-				publish(room);
+				void notifications.sweep();
+				publish();
 				return;
 			}
 			json(res, 404, {
@@ -260,12 +329,17 @@ function createContactServer({
 			});
 		}
 	});
-	server.on("close", () => clearInterval(heartbeat));
+	server.on("close", () => {
+		clearInterval(heartbeat);
+		clearInterval(pushTimer);
+		notifications.close();
+	});
 	return {
 		server,
-		store,
+		store: sharedStore,
+		notifications,
 		close: async () => {
-			sessions.close();
+			for (const stream of streams) stream.end();
 			await new Promise<void>((resolve, reject) =>
 				server.close((error) => (error ? reject(error) : resolve())),
 			);

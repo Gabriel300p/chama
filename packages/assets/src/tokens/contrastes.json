@@ -1,38 +1,38 @@
 {
-  "pairs": [
-    {
-      "foreground": "navy",
-      "background": "laranja",
-      "ratio": 5.02,
-      "normal_text_AA": true
-    },
-    {
-      "foreground": "navy",
-      "background": "creme",
-      "ratio": 16.03,
-      "normal_text_AA": true
-    },
-    {
-      "foreground": "teal",
-      "background": "creme",
-      "ratio": 8.51,
-      "normal_text_AA": true
-    },
-    {
-      "foreground": "slate",
-      "background": "creme",
-      "ratio": 9.3,
-      "normal_text_AA": true
-    },
-    {
-      "foreground": "teal",
-      "background": "salvia",
-      "ratio": 5.06,
-      "normal_text_AA": true
-    }
-  ],
-  "excluded_normal_text": [
-    "branco sobre laranja: 3,56:1",
-    "teal sobre laranja: 2,66:1"
-  ]
+	"pairs": [
+		{
+			"foreground": "navy",
+			"background": "laranja",
+			"ratio": 5.02,
+			"normal_text_AA": true
+		},
+		{
+			"foreground": "navy",
+			"background": "creme",
+			"ratio": 16.03,
+			"normal_text_AA": true
+		},
+		{
+			"foreground": "teal",
+			"background": "creme",
+			"ratio": 8.51,
+			"normal_text_AA": true
+		},
+		{
+			"foreground": "slate",
+			"background": "creme",
+			"ratio": 9.3,
+			"normal_text_AA": true
+		},
+		{
+			"foreground": "teal",
+			"background": "salvia",
+			"ratio": 5.06,
+			"normal_text_AA": true
+		}
+	],
+	"excluded_normal_text": [
+		"branco sobre laranja: 3,56:1",
+		"teal sobre laranja: 2,66:1"
+	]
 }

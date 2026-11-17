@@ -1,5 +1,7 @@
 # Primeira versão — Chama
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](entrega-final/README.md) para o estado atual.
+
 Implementação na branch `feat/chama-v1`, a partir de `5febcb5e6d808a134fcb1ed30c0d3062e4969132`. O objetivo é demonstrar o contato entre uma loja e um entregador, com controle operacional e privacidade dos telefones.
 
 ## O que funciona
@@ -11,7 +13,7 @@ Implementação na branch `feat/chama-v1`, a partir de `5febcb5e6d808a134fcb1ed3
 | Admin `/admin` | Indicadores calculados sobre os registros; tabela em desktop/lista no celular; status, busca e período combinados; detalhes com telefones distintos e horários do aviso e atendimento. |
 | Configurações `/configuracoes` | Nome da loja, nome/telefone do entregador e pausa/retomada de novos contatos; efeito nos próximos registros sem reescrever os anteriores; reinício com confirmação. |
 
-P01–P04 e L01–L06/L08 estão decididas na seção 5 de [regras.md](./product/rules.md). L07, sobre o prazo e a sessão de construção, depende de alinhamento com a pessoa recrutadora.
+P01–P04 e L01–L06/L08 desta primeira versão estão na seção 5 do [histórico de decisões](./product/historico-decisoes.md). L07, sobre o prazo e a sessão de construção, foi registrada como pendência de alinhamento com a pessoa recrutadora. As [regras vigentes](../regras.md) descrevem a entrega posterior.
 
 ## Arquitetura e limites
 

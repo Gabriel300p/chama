@@ -3,13 +3,13 @@ import {
 	createRootRoute,
 	createRoute,
 	createRouter,
+	lazyRouteComponent,
 	Outlet,
 } from "@tanstack/react-router";
 import {
-	HistoryPage,
 	RequesterPage,
 	RequesterSearchSchema,
-} from "../features/requests";
+} from "../features/requests/index";
 import { RequesterLayout } from "./layout/RequesterLayout";
 
 const rootRoute = createRootRoute({
@@ -29,7 +29,10 @@ const indexRoute = createRoute({
 const historyRoute = createRoute({
 	getParentRoute: () => layoutRoute,
 	path: "/contatos",
-	component: HistoryPage,
+	component: lazyRouteComponent(
+		() => import("../features/requests/index"),
+		"HistoryPage",
+	),
 });
 const demoRoute = createRoute({
 	getParentRoute: () => rootRoute,

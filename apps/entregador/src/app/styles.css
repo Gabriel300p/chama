@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss" source(none);
+@import "@chama/ui/styles.css";
+@import "../courier.css";
+@import "../features/conversations/ConfirmConversation/styles.css";
+@import "../features/conversations/ContactFocus/styles.css";
+@import "../features/notifications/Notifications/styles.css";
+@import "../features/push/PushNotifications/styles.css";
+@import "../features/push/QrCode/styles.css";
+
+/* Each frontend owns its utility scan; shared UI never scans its consumers. */
+@source "../";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/demo/src";

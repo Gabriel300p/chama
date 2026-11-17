@@ -20,6 +20,7 @@ import type {
 import { CrudMobileList } from "./crud-mobile-list";
 import { OptimizedTable } from "./optimized-table";
 import { Pagination, type PaginationLabels } from "./pagination";
+import { useDesktopLayout } from "./use-desktop-layout";
 
 export interface CrudPaginationState {
 	limit: number;
@@ -122,52 +123,47 @@ export function ResponsiveCrudDataTable<TData, TValue>({
 		},
 	});
 
-	const mobileData = table.getRowModel().rows.map((row) => row.original);
+	const desktop = useDesktopLayout();
 
 	return (
 		<div data-slot="responsive-crud-table" className="w-full space-y-4">
 			{!data.length && emptyState ? (
 				emptyState
+			) : !desktop ? (
+				<CrudMobileList
+					data={table.getRowModel().rows.map((row) => row.original)}
+					getIsRowSelectable={getIsRowSelectable}
+					getRowId={getRowId}
+					isBulkSelectionEnabled={isBulkSelectionEnabled}
+					labels={mobileLabels}
+					onRowSelectionChange={finalOnRowSelectionChange}
+					renderCard={renderMobileCard}
+					rowSelection={finalRowSelection}
+					totalItems={pagination?.total}
+				/>
 			) : (
-				<>
-					<CrudMobileList
-						data={mobileData}
-						getIsRowSelectable={getIsRowSelectable}
-						getRowId={getRowId}
-						isBulkSelectionEnabled={isBulkSelectionEnabled}
-						labels={mobileLabels}
-						onRowSelectionChange={finalOnRowSelectionChange}
-						renderCard={renderMobileCard}
-						rowSelection={finalRowSelection}
-						totalItems={pagination?.total}
-					/>
-
-					<div className={cn("hidden md:block", desktopClassName)}>
-						<div className="relative" aria-busy={isFiltering}>
-							{isFiltering ? (
-								<div
-									aria-hidden="true"
-									className="pointer-events-none absolute inset-x-4 top-0 z-10 h-0.5 overflow-hidden rounded-full"
-								>
-									<div className="via-primary/80 h-full w-full animate-pulse bg-gradient-to-r from-transparent to-transparent" />
-								</div>
-							) : null}
-
+				<div className={desktopClassName}>
+					<div className="relative" aria-busy={isFiltering}>
+						{isFiltering ? (
 							<div
-								className={cn(
-									"transition-opacity",
-									isFiltering && "opacity-85",
-								)}
+								aria-hidden="true"
+								className="pointer-events-none absolute inset-x-4 top-0 z-10 h-0.5 overflow-hidden rounded-full"
 							>
-								<OptimizedTable
-									table={table}
-									enableAnimations={enableAnimations ?? data.length <= 50}
-									caption={caption}
-								/>
+								<div className="via-primary/80 h-full w-full animate-pulse bg-gradient-to-r from-transparent to-transparent" />
 							</div>
+						) : null}
+
+						<div
+							className={cn("transition-opacity", isFiltering && "opacity-85")}
+						>
+							<OptimizedTable
+								table={table}
+								enableAnimations={enableAnimations ?? data.length <= 50}
+								caption={caption}
+							/>
 						</div>
 					</div>
-				</>
+				</div>
 			)}
 			<Pagination
 				table={table}

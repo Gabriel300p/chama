@@ -1,19 +1,43 @@
-import type { RequestData } from "@chama/domain";
+import {
+	type Contact,
+	ContactServiceError,
+	type RequestData,
+} from "@chama/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContactRuntime } from "./context";
 import { contactKeys } from "./query-keys";
 
-function useContacts(storeId?: string) {
+function useContacts(
+	storeId?: string,
+	{ recovery = false }: { recovery?: boolean } = {},
+) {
 	const { service, id } = useContactRuntime();
 	return useQuery({
 		queryKey: contactKeys.list(id, storeId),
-		queryFn: async () => {
-			const contacts = await service.list();
+		queryFn: async ({ signal }) => {
+			const contacts = await service.list(signal);
 			return storeId
 				? contacts.filter((contact) => contact.storeId === storeId)
 				: contacts;
 		},
-		refetchInterval: service.subscribe ? false : 15000,
+		staleTime: 30000,
+		// SSE is immediate; visible-tab reads recover missed events or failed refreshes.
+		refetchInterval: (query) =>
+			!recovery || query.state.status === "error"
+				? 15000
+				: service.subscribe
+					? false
+					: 15000,
+		refetchOnWindowFocus: recovery ? !service.subscribe : "always",
+		refetchOnReconnect: !(recovery && service.subscribe),
+		networkMode: recovery ? "online" : "always",
+		retry: recovery
+			? (failures, error) =>
+					failures < 2 &&
+					error instanceof ContactServiceError &&
+					["unavailable", "session_changed"].includes(error.code)
+			: false,
+		retryDelay: (attempt) => (attempt === 0 ? 1000 : 3000),
 	});
 }
 function useCreateContact() {
@@ -32,8 +56,20 @@ function useCreateContact() {
 				input.operationId,
 				input.allowDuplicate,
 			),
-		onSuccess: () =>
-			client.invalidateQueries({ queryKey: contactKeys.all(id) }),
+		onSuccess: (contact) => {
+			// Preserve the server's accepted receipt even if the refresh fails.
+			for (const key of [
+				contactKeys.list(id),
+				contactKeys.list(id, contact.storeId),
+			]) {
+				client.setQueryData<Contact[]>(key, (current) =>
+					current
+						? [contact, ...current.filter((row) => row.id !== contact.id)]
+						: undefined,
+				);
+			}
+			return client.invalidateQueries({ queryKey: contactKeys.all(id) });
+		},
 	});
 }
 function useConfirmContact() {
@@ -44,6 +80,7 @@ function useConfirmContact() {
 			service.confirm(input.id, input.courierId),
 		onSuccess: () =>
 			client.invalidateQueries({ queryKey: contactKeys.all(id) }),
+		onError: () => client.invalidateQueries({ queryKey: contactKeys.all(id) }),
 	});
 }
 export { useContacts, useCreateContact, useConfirmContact };

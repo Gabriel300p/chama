@@ -1,5 +1,7 @@
 # Chama — Foundation v0.1
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Área de documentação no workspace oficial `WeLearn-Academy/Gabriel300p-engenheiro-de-produto`, baseada no estado local `5db1a54adc6dc0e9c4e85542f2b2ac61b567961a`, branch `feat/chama-v1`. A inspeção inicial encontrou árvore limpa e uma única worktree. Não houve reset, substituição de stack ou alteração de trabalho concorrente.
 
 ## Implementação

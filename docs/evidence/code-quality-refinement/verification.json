@@ -1,0 +1,79 @@
+{
+  "codeRevision": "45b8cb0b53b9d50ec9ea5d6a1d24af9f45b35466",
+  "checks": {
+    "typecheckAndLint": "passed for all applicable projects; Nx cached results reused for unchanged inputs",
+    "vitest": {
+      "files": 53,
+      "tests": 202,
+      "passed": true
+    },
+    "architecturePolicy": {
+      "tests": 5,
+      "passed": true
+    },
+    "boundaries": {
+      "sourceFiles": 571,
+      "passed": true
+    },
+    "build": {
+      "projects": [
+        "api",
+        "loja",
+        "entregador",
+        "admin",
+        "docs",
+        "marca"
+      ],
+      "passed": true
+    },
+    "browser": {
+      "scenarios": 8,
+      "passed": true
+    },
+    "visual": {
+      "routes": 10,
+      "widths": [
+        390,
+        768,
+        1440
+      ],
+      "pageErrors": 0,
+      "horizontalOverflows": 0,
+      "matchingImageDimensions": 30
+    },
+    "courierViewportComparison": {
+      "widths": [
+        390,
+        768,
+        1440
+      ],
+      "scrollPositions": [
+        0,
+        750,
+        1300
+      ],
+      "sameApi": true,
+      "pairs": 9,
+      "pixelsChangedAbove10": 0
+    }
+  },
+  "runtimeUsed": {
+    "component": "chama-api",
+    "revision": "16e3b3fb8306f85533686460f5773bc0167a914c",
+    "sourceDirty": true,
+    "builtAt": "2026-11-17T14:35:47.426Z",
+    "node": "v22.23.3",
+    "esbuild": "0.28.1",
+    "format": "commonjs",
+    "bundledInputs": 148,
+    "runtimeBytes": 821470,
+    "runtimeSha256": "b5c7c8167a7d0fd06e58d0ac6186b03ed104ff5065956b8aa455833023b307cf"
+  },
+  "limitations": [
+    "Local isolated production builds, not a production deployment.",
+    "Browser Date fixed; HTTP Date and demo fixture timestamps remain real and affect data labels/charts.",
+    "Full-page screenshot is unreliable for virtualized history; fresh baseline/current viewport pairs are the relevant courier comparison.",
+    "Physical device installation and end-to-end push delivery were not repeated.",
+    "No claim of performance improvement or user-research validation."
+  ]
+}

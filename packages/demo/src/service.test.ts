@@ -9,6 +9,26 @@ const Data = {
 	contactName: "Marina",
 };
 describe("Serviço local da revisão", () => {
+	it("começa com histórico atendido e reserva pendências para testes explícitos", async () => {
+		const normal = new LocalContactService();
+		const initial = await normal.list();
+		expect(initial).toHaveLength(60);
+		expect(initial.every((row) => row.status === "attended")).toBe(true);
+		const created = await normal.create("esquina", Data, "manual");
+		expect(created.status).toBe("pending");
+		const long = await new LocalContactService("long").list();
+		expect(long.filter((row) => row.status === "pending")).toHaveLength(1);
+		expect(long.find((row) => row.status === "pending")?.message).toHaveLength(
+			500,
+		);
+		const incoming = new LocalContactService("incoming");
+		expect(
+			(await incoming.list()).some((row) => row.status === "pending"),
+		).toBe(false);
+		expect(
+			(await incoming.list()).filter((row) => row.status === "pending"),
+		).toHaveLength(1);
+	});
 	it("mantém runtimes independentes e retorna cópias dos registros", async () => {
 		const a = new LocalContactService("empty");
 		const b = new LocalContactService("empty");

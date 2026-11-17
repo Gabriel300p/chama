@@ -145,55 +145,8 @@ Referência recuperada e inspecionada: `docs/evidence/chama-backlog-mosaic/selec
 Galeria e páginas usam o mesmo limite de 1100px do shell. Rotas próprias, breadcrumb, item pai ativo e leitura anterior/próxima substituem o modal. A ficha canônica fica recolhível como apoio; situações atuais, hipóteses e validações permanecem explícitas. O retorno preserva grupo, rolagem e foco. A direção aprovada de movimento sutil no mosaico permanece, com redução de movimento respeitada. Nenhum novo asset pago, biblioteca ou serviço. [Implementação e evidências](../evidence/chama-backlog-pages/README.md).
 
 
-## Central · leitura em camadas e consolidação · 16/11/2026
+## Central · processo criativo e fechamento · 17/11/2026
 
-Gabriel quer que a própria Central explique o produto para a banca e leitores futuros, tanto em consulta rápida quanto em aprofundamento. Escolheu estrutura e narrativa agora, revisão factual quando os ajustes dos apps terminarem; home como síntese e Visão do produto como capítulo; quatro grupos de navegação com **submenus completos**. Esta escolha substitui a apresentação separada e não reduz os capítulos a páginas de índice. Feedback “Perfeito, ficou muito bom” refere-se às páginas do backlog já entregues; não constitui aprovação antecipada das novas telas.
+Gabriel escolheu um capítulo visual próprio na Central, com entrada no menu e na home, voz editorial em terceira pessoa e foco em sua trajetória de decisões. A direção editorial aprovada, os dois temas, Bricolage/Manrope e os papéis das cores foram preservados. A abertura e a metodologia da WeFit foram inspecionadas para orientar a progressão entre desafio, escolhas, execução e resultado, sem adotar outra identidade visual.
 
-Referência reutilizada e inspecionada: `docs/evidence/chama-home-navigation/dark-1440.png`. Contribui com cards 3D equivalentes, shell editorial, superfícies e tipografia. A nova home organiza problema, funcionamento, escolhas, construção e entrega. A abertura usa “Precisou? Chama.”, sem alterar o slogan da landing ou os arquivos da marca. Os capítulos principais recebem sínteses abertas antes do aprofundamento, e a Jornada absorve o roteiro de demonstração. Os dois temas e a redução de movimento existentes permanecem. Backlog e catálogo mantêm suas experiências aprovadas. [Decisão, revisão final pendente e evidências](../entrega-chama/central-consolidacao.md).
-
-
-## Central · fichas técnicas · 16/11/2026
-
-Gabriel escolheu manter a linguagem atual da Central nas páginas de arquitetura, tecnologias e IA. Reutilizados shell, temas, tipografia, abertura em camadas, tabelas e navegação; o mapa atual usa blocos de responsabilidades expansíveis. Referências inspecionadas: Fundamentos no celular para hierarquia editorial e legibilidade; Construção para a relação entre participação da IA, decisão humana e resultado; Central a150b37 para a organização vigente. Não foi escolhida outra direção visual. Origem, contribuições e verificações em [evidências das fichas](../evidence/chama-technical-sheets/README.md).
-
-## Central · acabamento visual e navegação · 16/11/2026
-
-Gabriel pediu a foto de Problema e oportunidade vertical com texto ao lado, o cinza do Admin, mais visibilidade para Padrões de uso e landing, ícones e navegação mais fluida. Sobre os cards da home: “Gosto das ilutrações mas o resto queria mudar”; rejeitou o raio inconsistente e o botão com sombra. O feedback vale para esta Central.
-
-Referências efetivamente inspecionadas: Admin/Configurações para fundo grafite e hierarquia de superfícies; Central anterior para grade, ilustrações e shell. A revisão preserva os objetos 3D, usa cards com raio de 16px e ação integrada sem sombra, retrato sem recorte e navegação com ícones Phosphor. Padrões inicia aberto; a landing ganha painel próprio abaixo de Visão geral. Framer Motion coordena páginas, cards e expansão, respeitando a preferência de movimento reduzido inclusive quando muda com a sessão aberta. As quatro famílias e os submenus completos continuam. Não há nova aprovação estética do resultado nem medição de benefício. [Fontes, hashes e verificação](../evidence/chama-central-polish/README.md).
-
-Correção posterior de Gabriel: ícones apenas para seções, sem ícones em cada página; a landing ficou aparente demais e deve ser um link no fundo da navbar. Esta escolha substitui o painel destacado descrito acima. O menu agora mantém ícones nos grupos/subseções e apresenta a landing como link textual discreto no rodapé. Feedback restrito à navegação desta Central. [Implementação e verificação](../evidence/chama-central-nav/README.md).
-
-Nova revisão da organização: Gabriel pediu Processos em lugar de Processos de Design, Padrões de uso fora de Produto com um nome melhor que Fluxos e o conteúdo de Entrega dentro de Produto. A navegação usa **Produto, Experiência de uso, Design e Engenharia**. Experiência de uso reúne os seis capítulos operacionais; Produto incorpora Versão atual, critérios e backlog. Processos é o submenu de Design; categorias, breadcrumbs, links e leitura sequencial foram adaptados, preservando os endereços. A revisão é editorial e mantém a direção visual anterior. [Decisões e verificações](../evidence/chama-central-sections/README.md).
-
-## Loja · demonstração na Central · 16/11/2026
-
-O capítulo `/engineering/loja` segue a composição editorial existente de Entregador e Admin, cujas imagens foram inspecionadas: hierarquia e índice do Entregador; avaliação, código antes/depois e evidências do Admin. A abertura apresenta capturas reais do formulário, acompanhamento e confirmação, seguida do roteiro e da revisão técnica. Preservada a organização da Central em `f1cf324`. [Referências, escopo e verificação](../evidence/chama-loja-central/README.md). A solicitação é específica à Loja na Central; não estabelece preferência global.
-
-## Central · demonstração de Entregador e Admin · 16/11/2026
-
-Gabriel aprovou o padrão da Loja e pediu sua aplicação a Entregador e Admin. Acrescentou “Só cuidado com os textos. Uma pessoa vai ler isso”, rejeitando detalhes de auditoria na apresentação. Os três capítulos agora usam textos editoriais próprios, com problema, experiência, exemplos de código e resultados; os relatórios completos permanecem em downloads. Capturas reais, roteiro e hierarquia seguem a Loja inspecionada. A preferência é específica a estas páginas da Central. [Escopo, fontes e validação](../evidence/chama-engineering-showcases/README.md).
-
-## Central · código e qualidade · 17/11/2026
-
-Gabriel confirmou a avaliação de toda a Central e a aplicação das melhorias, documentadas na própria Central e no repositório. Confirmou também que todos os grupos e submenus devem iniciar fechados, inclusive em links diretos. A abertura passa a ser manual; a escolha persiste apenas durante a navegação SPA. A revisão reaproveita os componentes editoriais e a direção visual atual, com ícones apenas nas seções e landing discreta no rodapé. As camadas WebP já utilizadas nas ilustrações também fornecem a composição estática. Não há novas ilustrações ou escolha estética global. [Diagnóstico, exemplos e validação](../evidence/chama-central-review/README.md).
-
-## Central · textos, navegação e responsividade · 17/11/2026
-
-Gabriel pediu ícone de início, link da landing laranja com seta, revisão de textos/responsividade e troca de “portfolio” por “central”. Confirmou incluir `chama-central.vercel.app`, mantendo o endereço anterior funcionando. A exceção do ícone na home e a seta no link externo não se estendem às páginas do menu. A landing continua como link no rodapé.
-
-A direção visual anterior foi preservada. A revisão inspecionou o resumo editorial e a paginação em 768px: resumos/cards passam a usar a largura disponível, e a paginação responde ao próprio contêiner. O menu móvel também respeita exatamente o limite de 760px do shell editorial. Textos de abertura, navegação, versão atual, backlog e fichas usam “Central”; nomes operacionais, referências históricas e endereços antigos permanecem compatíveis. [Escopo e verificação](../evidence/chama-central-text/README.md).
-
-## Central · verde e creme · 17/11/2026
-
-Gabriel pediu: “Use mais do verde e do creme de forma consciente. Deixe laranja apenas para links e botões”. Preferência específica à interface da Central, sem mudança da arte ou da paleta oficial. Verde organiza títulos, identificação e contexto; creme aquece as superfícies claras e fornece texto sobre painéis verdes no escuro. Laranja fica nas ações. A base cinza, composição, tipografia e ilustrações anteriores permanecem.
-
-Foram inspecionadas as referências do próprio projeto: paleta/assinaturas em Identidade visual, landing e home anterior. Os papéis editoriais têm tokens por tema, sem substituir os tokens canônicos ou o tema compartilhado dos apps. O guia mantém suas amostras de paleta e os conceitos ilustram botões em suas cores de ação. [Referências, diagnóstico, capturas e validação](../evidence/chama-central-colors/README.md).
-
-Correção posterior, restrita aos três cards dos apps na home: “Os cards dos apps da home deixe como estava”. Restauradas as superfícies neutras, bordas, textos e seta da revisão `66c737c`; o verde e o creme permanecem no restante da Central. [Restauração e verificação](../evidence/chama-central-cards/README.md).
-
-Correção de comportamento: ao navegar para outra página, inclusive por um link no conteúdo, fechar os demais grupos e abrir o grupo/subseção do destino, com a página selecionada. Entrada inicial e recarga continuam com tudo fechado. A exploração manual da mesma página permanece, e o histórico acompanha a página acessada. Este pedido substitui a permanência irrestrita da expansão manual entre páginas, registrada na primeira revisão de código. [Reprodução e validação](../evidence/chama-central-navigation/README.md).
-
-## Central · pesquisa global · 17/11/2026
-
-Campo no cabeçalho e painel de busca por páginas/trechos, incluindo backlog; no celular, logo e ícones de pesquisa, tema e menu. O painel reutiliza superfícies cinza, títulos verdes, destaques creme e ações laranja, preservando os cards neutros da home. A [home móvel aprovada](../evidence/chama-central-cards/home-light-390.png) foi inspecionada para hierarquia, marca e espaçamento. O menu móvel abre sobre a página para continuar acessível após saltar a um trecho, preservando a posição de leitura. O foco passa do campo ao resultado e respeita movimento reduzido. Escopo, referências e validação em [pesquisa global](../evidence/chama-central-search/README.md); sem nova preferência global atribuída a Gabriel.
+O capítulo usa capturas históricas e vetores do projeto, comparação de versões, decisões expansíveis e links para os aprofundamentos. A colaboração com IA é descrita com decisão e revisão humanas. O registro e suas fontes estão em [processo-criativo.md](processo-criativo.md). Essa direção vale para o Chama e não estabelece uma preferência visual global.

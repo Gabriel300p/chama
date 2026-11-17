@@ -1,8 +1,10 @@
-import { ContactProvider } from "@chama/data";
-import { DemoProvider, type DemoScenario } from "@chama/demo";
+import { AdminOperationProvider, ContactProvider } from "@chama/data";
+import type { DemoScenario } from "@chama/demo";
 import { HttpContactService } from "@chama/transport";
-import { type ReactNode, useState } from "react";
+import { lazy, type ReactNode, Suspense, useState } from "react";
+import { WorkspaceSkeleton } from "../../features/conversations/index";
 
+const ScenarioRuntime = lazy(() => import("./ScenarioRuntime"));
 const scenarios: DemoScenario[] = [
 	"normal",
 	"empty",
@@ -12,20 +14,26 @@ const scenarios: DemoScenario[] = [
 	"long",
 ];
 function ContactRuntimeProvider({ children }: { children: ReactNode }) {
-	const [runtime] = useState(() => {
-		const selected = new URLSearchParams(location.search).get("scenario");
-		return {
-			scenario: scenarios.find((value) => value === selected),
-			service: new HttpContactService(
-				"/api",
-				import.meta.env.VITE_PUBLIC_DEMO === "true",
-			),
-		};
-	});
-	return runtime.scenario ? (
-		<DemoProvider scenario={runtime.scenario}>{children}</DemoProvider>
-	) : (
-		<ContactProvider service={runtime.service}>{children}</ContactProvider>
+	const [runtime] = useState(() => ({
+		scenario: scenarios.find(
+			(value) => value === new URLSearchParams(location.search).get("scenario"),
+		),
+		service: new HttpContactService("/api"),
+	}));
+	if (runtime.scenario)
+		return (
+			<Suspense fallback={<WorkspaceSkeleton shared={false} />}>
+				<ScenarioRuntime scenario={runtime.scenario}>
+					{children}
+				</ScenarioRuntime>
+			</Suspense>
+		);
+	return (
+		<ContactProvider service={runtime.service}>
+			<AdminOperationProvider service={runtime.service}>
+				{children}
+			</AdminOperationProvider>
+		</ContactProvider>
 	);
 }
 export { ContactRuntimeProvider };

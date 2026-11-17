@@ -1,8 +1,9 @@
 import type { Column } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import { useCallback, useMemo } from "react";
+import { cn } from "../../cn";
 
-import { Button } from "../../primitives/Button";
+import { Button } from "../../primitives/Button/Button";
 import { Badge, BadgeWithoutDot } from "../../primitives/ported/badge";
 import { Checkbox } from "../../primitives/ported/checkbox";
 import {
@@ -30,6 +31,8 @@ export interface FilterOption {
 }
 
 export interface FunnelFilterProps<TData = unknown, TValue = unknown> {
+	className?: string;
+	contentClassName?: string;
 	column?: Column<TData, TValue>;
 	title?: string;
 	options: FilterOption[];
@@ -49,6 +52,8 @@ export interface FunnelFilterProps<TData = unknown, TValue = unknown> {
 }
 
 export function FunnelFilter<TData = unknown, TValue = unknown>({
+	className,
+	contentClassName,
 	column,
 	title,
 	options,
@@ -143,7 +148,7 @@ export function FunnelFilter<TData = unknown, TValue = unknown>({
 					data-slot="funnel-filter"
 					variant="secondary"
 					size="md"
-					className="min-h-12"
+					className={cn("min-h-12", className)}
 				>
 					{icon}
 					{title}
@@ -183,7 +188,10 @@ export function FunnelFilter<TData = unknown, TValue = unknown>({
 				</Button>
 			</PopoverTrigger>
 			<PopoverContent
-				className="w-fit max-w-md border-border bg-card p-0 text-foreground shadow-xl shadow-black/30"
+				className={cn(
+					"w-fit max-w-md border-border bg-card p-0 text-foreground shadow-xl shadow-black/30",
+					contentClassName,
+				)}
 				align="start"
 				aria-label={title}
 			>

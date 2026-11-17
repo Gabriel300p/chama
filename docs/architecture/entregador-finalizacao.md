@@ -1,5 +1,7 @@
 # Entregador: engenharia e acabamento
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Revisão da demonstração integrada. A interface e os gestos aprovados permanecem; o trabalho concentra responsabilidades, corrige recuperação de conexão e registra o que foi comprovado. Gabriel confirmou instalação e permissão de notificações no Android. O recebimento com tela bloqueada e o ciclo completo no iPhone continuam critérios obrigatórios pendentes.
 
 ## O problema que este código resolve

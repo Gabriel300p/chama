@@ -1,0 +1,66 @@
+{
+  "reviewDate": "2026-11-17",
+  "native": {
+    "vitestTests": 212,
+    "architecturePolicyTests": 5,
+    "projects": 14,
+    "passed": true
+  },
+  "central": {
+    "routes": 75,
+    "pageThemeViewportChecks": 300,
+    "widths": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "pageErrors": 0,
+    "horizontalOverflows": 0,
+    "seriousOrCriticalAxeFindings": 0
+  },
+  "apps": {
+    "pageAndScenarioChecks": 52,
+    "pageErrors": 0,
+    "horizontalOverflows": 0
+  },
+  "flows": {
+    "scenarios": 10,
+    "passed": true
+  },
+  "componentStates": {
+    "metricTonesAndThemes": 16,
+    "artifactSubflowNavigation": true
+  },
+  "credentialAudit": {
+    "counts": {
+      "historyTextObjects": 4374,
+      "currentFiles": 1649,
+      "archives": 8,
+      "archiveMembers": 271,
+      "pdfs": 53
+    },
+    "credentialPatternFindings": 0,
+    "scope": "current tracked/new nonignored files, text Git objects, ZIP members and PDF text; values never included"
+  },
+  "curation": {
+    "obsoleteEvidenceFilesRemoved": 329,
+    "recoveryPrivate": true
+  },
+  "limitations": [
+    "Não houve pesquisa com usuários ou medição de impacto operacional.",
+    "Push e instalação em aparelhos físicos não foram certificados nesta execução.",
+    "Auditoria automatizada de acessibilidade cobre os estados examinados e não é certificação."
+  ],
+  "keyboard": {
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "skipLinkFirstTab": true,
+    "contentFocus": true,
+    "seriousOrCriticalFindings": 0
+  }
+}

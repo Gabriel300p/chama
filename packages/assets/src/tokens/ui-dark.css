@@ -1,1 +1,23 @@
-.chama-ui-dark{color-scheme:dark;--chama-ui-background:#121212;--chama-ui-surface:#1C1C1C;--chama-ui-surface-raised:#242424;--chama-ui-text-primary:#F5F5F5;--chama-ui-text-secondary:#B5B5B5;--chama-ui-border-subtle:#3A3A3A;--chama-ui-border-control:#737373;--chama-ui-action-background:#EA580C;--chama-ui-action-text:#121212;--chama-ui-action-hover:#F07630;--chama-ui-action-pressed:#D9510B;--chama-ui-focus:#EA580C;--chama-ui-support-background:#134E4A;--chama-ui-support-text:#F5F5F5;--chama-ui-disabled-background:#303030;--chama-ui-disabled-text:#A0A0A0;--chama-ui-success:#86D3A7;--chama-ui-warning:#F3CC79;--chama-ui-error:#F09898;--chama-ui-info:#A5C8E8;}
+.chama-ui-dark {
+	color-scheme: dark;
+	--chama-ui-background: #121212;
+	--chama-ui-surface: #1c1c1c;
+	--chama-ui-surface-raised: #242424;
+	--chama-ui-text-primary: #f5f5f5;
+	--chama-ui-text-secondary: #b5b5b5;
+	--chama-ui-border-subtle: #3a3a3a;
+	--chama-ui-border-control: #737373;
+	--chama-ui-action-background: #ea580c;
+	--chama-ui-action-text: #121212;
+	--chama-ui-action-hover: #f07630;
+	--chama-ui-action-pressed: #d9510b;
+	--chama-ui-focus: #ea580c;
+	--chama-ui-support-background: #134e4a;
+	--chama-ui-support-text: #f5f5f5;
+	--chama-ui-disabled-background: #303030;
+	--chama-ui-disabled-text: #a0a0a0;
+	--chama-ui-success: #86d3a7;
+	--chama-ui-warning: #f3cc79;
+	--chama-ui-error: #f09898;
+	--chama-ui-info: #a5c8e8;
+}

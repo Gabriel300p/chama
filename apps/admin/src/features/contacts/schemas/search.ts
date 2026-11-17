@@ -1,7 +1,9 @@
 import { z } from "zod";
+import { contactHidden } from "../models/columns";
 
 const ContactSearchSchema = z.object({
 	search: z.string().catch(""),
+	hidden: z.string().catch("").transform(contactHidden),
 	status: z.enum(["all", "pending", "attended"]).catch("all"),
 	store: z.string().catch("all"),
 	courier: z.string().catch("all"),
@@ -21,7 +23,7 @@ const ContactSearchSchema = z.object({
 		.catch("createdAt"),
 	direction: z.enum(["asc", "desc"]).catch("desc"),
 });
-// Route input retains absence, so a saved preference can supply pageSize.
+// Keep the input optional; the query uses ten rows when no size is supplied.
 const ContactRouteSearchSchema = ContactSearchSchema.extend({
 	pageSize: z.coerce
 		.number()

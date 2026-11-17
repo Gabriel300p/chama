@@ -5,7 +5,7 @@ import {
 	lazyRouteComponent,
 	redirect,
 } from "@tanstack/react-router";
-import { ContactsPage } from "../features/contacts";
+import { resolveDirectorySearch } from "../features/directory/index";
 import { AdminLayout } from "./layout/AdminLayout";
 import { AdminDemoPage } from "./pages/AdminDemoPage";
 import { AdminSearchSchema } from "./search";
@@ -21,13 +21,13 @@ const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/",
 	component: lazyRouteComponent(
-		() => import("../features/dashboard"),
+		() => import("../features/dashboard/index"),
 		"DashboardPage",
 	),
 	beforeLoad: ({ search }) => {
 		if (search.view === "contacts" || search.view === "activity")
 			throw redirect({
-				to: search.view === "contacts" ? "/contatos" : "/atividade",
+				to: "/contatos",
 				search: { ...search, view: undefined },
 				replace: true,
 			});
@@ -36,21 +36,49 @@ const indexRoute = createRoute({
 const contactsRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/contatos",
-	component: ContactsPage,
+	component: lazyRouteComponent(
+		() => import("../features/contacts/index"),
+		"ContactsPage",
+	),
 });
 const activityRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/atividade",
+	beforeLoad: ({ search }) => {
+		throw redirect({
+			to: "/contatos",
+			search: {
+				scenario: search.scenario,
+				settingsScenario: search.settingsScenario,
+				period: search.period,
+			},
+			replace: true,
+		});
+	},
+});
+const storesRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/lojas",
+	validateSearch: resolveDirectorySearch,
 	component: lazyRouteComponent(
-		() => import("../features/dashboard"),
-		"ActivityPage",
+		() => import("../features/directory/index"),
+		"StoresPage",
+	),
+});
+const couriersRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/entregadores",
+	validateSearch: resolveDirectorySearch,
+	component: lazyRouteComponent(
+		() => import("../features/directory/index"),
+		"CouriersPage",
 	),
 });
 const settingsRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/configuracoes",
 	component: lazyRouteComponent(
-		() => import("../features/settings"),
+		() => import("../features/settings/index"),
 		"SettingsPage",
 	),
 });
@@ -65,6 +93,8 @@ const router = createRouter({
 		indexRoute,
 		contactsRoute,
 		activityRoute,
+		storesRoute,
+		couriersRoute,
 		settingsRoute,
 		demoRoute,
 	]),
@@ -72,7 +102,9 @@ const router = createRouter({
 	scrollToTopSelectors: ["#admin-scroll"],
 	defaultNotFoundComponent: () => (
 		<div className="rounded-2xl bg-card p-8">
-			<h1 className="font-display">Página não encontrada</h1>
+			<h1 className="max-760:text-size-2xl themed:font-brand-heading themed:font-display font-display">
+				Página não encontrada
+			</h1>
 			<a
 				className="mt-4 inline-flex min-h-12 items-center underline"
 				href={import.meta.env.BASE_URL}

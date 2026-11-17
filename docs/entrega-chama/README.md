@@ -1,5 +1,7 @@
 # Chama — produto, fluxos e arquitetura
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 **Entrega 02 · v0.3 · 15/11/2026 · para revisão de Gabriel.**
 
 ## Marco atual · produto e arquitetura v0.5

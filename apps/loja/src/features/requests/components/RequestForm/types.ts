@@ -1,7 +1,11 @@
-import type { Participant } from "@chama/domain";
+import type { Contact, Participant } from "@chama/domain";
 
 interface RequestFormProps {
 	pair: Participant;
-	onExisting: (id: string) => void;
+	selected?: Contact;
+	select: (id: string) => void;
+	compose: () => void;
+	onSending: (sending: boolean) => void;
+	focus: boolean;
 }
 export type { RequestFormProps };

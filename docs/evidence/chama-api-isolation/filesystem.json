@@ -1,6 +1,0 @@
-{
-  "homeDenied": true,
-  "secretFileDenied": true,
-  "runtimeWriteDenied": true,
-  "systemWriteDenied": true
-}
