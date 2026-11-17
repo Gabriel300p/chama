@@ -4,7 +4,6 @@ import { Button } from "@chama/ui/primitives";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { AttentionBadge } from "../../../shared/components/AttentionBadge";
-import { ContactFlags } from "../../../shared/components/ContactFlags";
 import { ContactStatus } from "../../../shared/components/ContactStatus";
 import { EntityLink } from "../../../shared/components/EntityLink";
 import { dateTime, waitingLabel } from "../../../shared/format";
@@ -116,7 +115,6 @@ function contactColumns(
 						status={row.original.status}
 						closureKind={row.original.closureKind}
 					/>
-					<ContactFlags contact={row.original} />
 					<AttentionBadge contact={row.original} minutes={attentionMinutes} />
 				</div>
 			),

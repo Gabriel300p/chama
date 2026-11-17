@@ -16,7 +16,6 @@ import { PageHeader } from "../../../shared/components/PageHeader";
 import { QueryNotice } from "../../../shared/components/QueryNotice";
 import { useOperationClock } from "../../../shared/hooks/useOperationClock";
 import { paginateRows } from "../../../shared/models/pagination";
-import { DirectoryMetrics } from "../components/DirectoryMetrics";
 import { DirectoryTable } from "../components/DirectoryTable";
 import {
 	type DirectoryKind,
@@ -136,129 +135,120 @@ function DirectoryPage({ kind }: { kind: DirectoryKind }) {
 				</div>
 			)}
 			{query.data && (
-				<>
-					<DirectoryMetrics
-						count={result.all.length}
-						kind={kind}
-						metrics={result.metrics}
-					/>
-					<section
-						aria-label={
-							kind === "stores"
-								? "Consulta de lojas"
-								: "Consulta de entregadores"
+				<section
+					aria-label={
+						kind === "stores" ? "Consulta de lojas" : "Consulta de entregadores"
+					}
+					className="overflow-hidden rounded-3xl bg-card p-5 shadow-admin-shell sm:p-6"
+				>
+					<CrudTableFilters
+						className="mb-5"
+						chips={chips}
+						hasActiveFilters={chips.length > 0}
+						onReset={() =>
+							update({
+								search: "",
+								store: "all",
+								courier: "all",
+								availability: "all",
+							})
 						}
-						className="overflow-hidden rounded-3xl bg-card p-5 shadow-admin-shell sm:p-6"
+						resetLabel="Limpar filtros"
+						search={
+							<TextFilter
+								className="w-full sm:w-72"
+								value={filters.search}
+								onChange={(search) => update({ search })}
+								placeholder="Nome ou telefone…"
+								aria-label={
+									kind === "stores" ? "Buscar loja" : "Buscar entregador"
+								}
+								clearLabel="Limpar busca"
+							/>
+						}
+						actions={
+							<TableQueryActions
+								columns={definitions}
+								hidden={filters.hidden}
+								onHiddenChange={(hidden) => update({ hidden })}
+								disabled={!result.all.length}
+								onExport={() => {
+									downloadCsv(
+										exportDirectory(result.all, kind, filters.hidden),
+										`chama-${kind === "stores" ? "lojas" : "entregadores"}-${dayKey(new Date())}.csv`,
+									);
+									showToast({
+										type: "success",
+										title: "CSV gerado",
+										message: `${result.all.length} ${kind === "stores" ? (result.all.length === 1 ? "loja exportada" : "lojas exportadas") : result.all.length === 1 ? "entregador exportado" : "entregadores exportados"}.`,
+									});
+								}}
+							/>
+						}
 					>
-						<CrudTableFilters
-							className="mb-5"
-							chips={chips}
-							hasActiveFilters={chips.length > 0}
-							onReset={() =>
+						<FunnelFilter
+							title="Período dos contatos"
+							selectionMode="single"
+							value={filters.period === "all" ? [] : [filters.period]}
+							options={[
+								{ value: "today", label: "Hoje" },
+								{ value: "7d", label: "7 dias" },
+								{ value: "30d", label: "30 dias" },
+							]}
+							onChange={(values) =>
 								update({
-									search: "",
-									store: "all",
-									courier: "all",
-									availability: "all",
+									period: DirectorySearchSchema.shape.period.parse(
+										values[0] ?? "all",
+									),
 								})
 							}
-							resetLabel="Limpar filtros"
-							search={
-								<TextFilter
-									className="w-full sm:w-72"
-									value={filters.search}
-									onChange={(search) => update({ search })}
-									placeholder="Nome ou telefone…"
-									aria-label={
-										kind === "stores" ? "Buscar loja" : "Buscar entregador"
-									}
-									clearLabel="Limpar busca"
-								/>
-							}
-							actions={
-								<TableQueryActions
-									columns={definitions}
-									hidden={filters.hidden}
-									onHiddenChange={(hidden) => update({ hidden })}
-									disabled={!result.all.length}
-									onExport={() => {
-										downloadCsv(
-											exportDirectory(result.all, kind, filters.hidden),
-											`chama-${kind === "stores" ? "lojas" : "entregadores"}-${dayKey(new Date())}.csv`,
-										);
-										showToast({
-											type: "success",
-											title: "CSV gerado",
-											message: `${result.all.length} ${kind === "stores" ? (result.all.length === 1 ? "loja exportada" : "lojas exportadas") : result.all.length === 1 ? "entregador exportado" : "entregadores exportados"}.`,
-										});
-									}}
-								/>
-							}
-						>
+							placeholder="Buscar período…"
+							emptyLabel="Nenhuma opção encontrada"
+							clearLabel="Todos os períodos"
+						/>
+						{kind === "stores" && (
 							<FunnelFilter
-								title="Período dos contatos"
+								title="Disponibilidade"
 								selectionMode="single"
-								value={filters.period === "all" ? [] : [filters.period]}
+								value={
+									filters.availability === "all" ? [] : [filters.availability]
+								}
 								options={[
-									{ value: "today", label: "Hoje" },
-									{ value: "7d", label: "7 dias" },
-									{ value: "30d", label: "30 dias" },
+									{ value: "available", label: "Disponíveis" },
+									{ value: "paused", label: "Pausadas" },
 								]}
 								onChange={(values) =>
 									update({
-										period: DirectorySearchSchema.shape.period.parse(
-											values[0] ?? "all",
-										),
+										availability:
+											DirectorySearchSchema.shape.availability.parse(
+												values[0] ?? "all",
+											),
 									})
 								}
-								placeholder="Buscar período…"
+								placeholder="Buscar disponibilidade…"
 								emptyLabel="Nenhuma opção encontrada"
-								clearLabel="Todos os períodos"
+								clearLabel="Todas as lojas"
 							/>
-							{kind === "stores" && (
-								<FunnelFilter
-									title="Disponibilidade"
-									selectionMode="single"
-									value={
-										filters.availability === "all" ? [] : [filters.availability]
-									}
-									options={[
-										{ value: "available", label: "Disponíveis" },
-										{ value: "paused", label: "Pausadas" },
-									]}
-									onChange={(values) =>
-										update({
-											availability:
-												DirectorySearchSchema.shape.availability.parse(
-													values[0] ?? "all",
-												),
-										})
-									}
-									placeholder="Buscar disponibilidade…"
-									emptyLabel="Nenhuma opção encontrada"
-									clearLabel="Todas as lojas"
-								/>
-							)}
-						</CrudTableFilters>
-						<TableSortControls
-							sort={filters.sort}
-							direction={filters.direction}
-							options={definitions.map((column) => ({
-								value: column.id as DirectorySearch["sort"],
-								label: column.label,
-							}))}
-							onChange={update}
-						/>
-						<DirectoryTable
-							kind={kind}
-							rows={result.rows}
-							total={result.all.length}
-							page={result.page}
-							filters={filters}
-							update={update}
-						/>
-					</section>
-				</>
+						)}
+					</CrudTableFilters>
+					<TableSortControls
+						sort={filters.sort}
+						direction={filters.direction}
+						options={definitions.map((column) => ({
+							value: column.id as DirectorySearch["sort"],
+							label: column.label,
+						}))}
+						onChange={update}
+					/>
+					<DirectoryTable
+						kind={kind}
+						rows={result.rows}
+						total={result.all.length}
+						page={result.page}
+						filters={filters}
+						update={update}
+					/>
+				</section>
 			)}
 		</>
 	);

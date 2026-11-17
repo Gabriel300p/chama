@@ -47,59 +47,71 @@ function VolumeChart({
 				</p>
 			</div>
 			{total ? (
-				<div className="mt-6 min-h-64 w-full min-w-0 flex-1 sm:min-h-72">
-					<ResponsiveContainer width="100%" height="100%" minWidth={0}>
-						<AreaChart
-							data={data}
-							margin={{ top: 16, right: 8, left: -12, bottom: 0 }}
-							accessibilityLayer
-							aria-label="Evolução das solicitações. Use as setas para consultar os pontos."
-						>
-							<CartesianGrid
-								vertical={false}
-								stroke="var(--border)"
-								strokeOpacity={0.6}
-							/>
-							<XAxis
-								dataKey="label"
-								tickLine={false}
-								axisLine={false}
-								minTickGap={28}
-								tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
-							/>
-							<YAxis
-								allowDecimals={false}
-								tickLine={false}
-								axisLine={false}
-								tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
-								width={40}
-							/>
-							<Tooltip
-								content={VolumeTooltip}
-								cursor={{
-									stroke: "var(--muted-foreground)",
-									strokeDasharray: "3 4",
-									strokeOpacity: 0.5,
-								}}
-								isAnimationActive={!reduced}
-								animationDuration={180}
-							/>
-							<Area
-								type="monotone"
-								dataKey="count"
-								name="Solicitações"
-								stroke="var(--primary)"
-								strokeWidth={2.5}
-								fill="var(--primary)"
-								fillOpacity={0.05}
-								activeDot={{ r: 4, stroke: "var(--card)", strokeWidth: 2 }}
-								isAnimationActive={!reduced}
-								animationDuration={650}
-								animationEasing="ease-out"
-							/>
-						</AreaChart>
-					</ResponsiveContainer>
-				</div>
+				<section
+					className="mt-6 flex min-h-64 w-full min-w-0 flex-1 overflow-x-auto overflow-y-hidden sm:min-h-72"
+					aria-label="Horários das solicitações"
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: The scrollable chart supports keyboard panning.
+					tabIndex={0}
+				>
+					<div
+						className={
+							period === "today" ? "min-w-160 flex-1" : "min-w-0 flex-1"
+						}
+					>
+						<ResponsiveContainer width="100%" height="100%" minWidth={0}>
+							<AreaChart
+								data={data}
+								margin={{ top: 16, right: 16, left: -12, bottom: 0 }}
+								accessibilityLayer
+								aria-label="Evolução das solicitações. Use as setas para consultar os pontos."
+							>
+								<CartesianGrid
+									vertical={false}
+									stroke="var(--border)"
+									strokeOpacity={0.6}
+								/>
+								<XAxis
+									dataKey="label"
+									tickLine={false}
+									axisLine={false}
+									interval={period === "today" ? 0 : "preserveStartEnd"}
+									minTickGap={8}
+									tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+								/>
+								<YAxis
+									allowDecimals={false}
+									tickLine={false}
+									axisLine={false}
+									tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+									width={40}
+								/>
+								<Tooltip
+									content={VolumeTooltip}
+									cursor={{
+										stroke: "var(--muted-foreground)",
+										strokeDasharray: "3 4",
+										strokeOpacity: 0.5,
+									}}
+									isAnimationActive={!reduced}
+									animationDuration={180}
+								/>
+								<Area
+									type="monotone"
+									dataKey="count"
+									name="Solicitações"
+									stroke="var(--primary)"
+									strokeWidth={2.5}
+									fill="var(--primary)"
+									fillOpacity={0.05}
+									activeDot={{ r: 4, stroke: "var(--card)", strokeWidth: 2 }}
+									isAnimationActive={!reduced}
+									animationDuration={650}
+									animationEasing="ease-out"
+								/>
+							</AreaChart>
+						</ResponsiveContainer>
+					</div>
+				</section>
 			) : (
 				<DashboardEmptyState
 					className="mt-6 min-h-64 flex-1 sm:min-h-72"

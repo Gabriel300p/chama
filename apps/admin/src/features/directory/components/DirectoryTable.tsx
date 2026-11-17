@@ -4,10 +4,16 @@ import {
 	ResponsiveCrudDataTable,
 	TableSort,
 } from "@chama/ui/composites";
+import {
+	CheckCircleIcon,
+	MinusCircleIcon,
+	PauseCircleIcon,
+} from "@phosphor-icons/react";
 import { Link, useSearch } from "@tanstack/react-router";
 import type { ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";
 import { EntityLink } from "../../../shared/components/EntityLink";
+import { StatusBadge } from "../../../shared/components/StatusBadge";
 import { StoreLogo } from "../../../shared/components/StoreLogo";
 import { contactsSearch } from "../../../shared/navigation";
 import {
@@ -96,13 +102,24 @@ function DirectoryTable({
 			case "availability":
 				return (
 					<div>
-						<span
-							className={
+						<StatusBadge
+							tone={
 								row.availability
 									? row.availability.paused
-										? "text-warning"
-										: "inline-flex rounded-full bg-admin-teal px-2 py-1 text-admin-cream"
-									: "text-muted-foreground"
+										? "warning"
+										: "brand"
+									: "neutral"
+							}
+							icon={
+								row.availability ? (
+									row.availability.paused ? (
+										<PauseCircleIcon className="size-3.5" aria-hidden="true" />
+									) : (
+										<CheckCircleIcon className="size-3.5" aria-hidden="true" />
+									)
+								) : (
+									<MinusCircleIcon className="size-3.5" aria-hidden="true" />
+								)
 							}
 						>
 							{row.availability
@@ -110,7 +127,7 @@ function DirectoryTable({
 									? "Pausada"
 									: "Disponível"
 								: "Não informada"}
-						</span>
+						</StatusBadge>
 						{row.availability?.paused && row.availability.reason && (
 							<p className="mt-2 max-w-xs whitespace-pre-wrap break-words text-xs text-muted-foreground">
 								{row.availability.reason}

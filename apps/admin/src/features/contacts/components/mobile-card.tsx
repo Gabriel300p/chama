@@ -6,7 +6,6 @@ import type {
 import { Button } from "@chama/ui/primitives";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { AttentionBadge } from "../../../shared/components/AttentionBadge";
-import { ContactFlags } from "../../../shared/components/ContactFlags";
 import { ContactStatus } from "../../../shared/components/ContactStatus";
 import { EntityLink } from "../../../shared/components/EntityLink";
 import { dateTime, waitingLabel } from "../../../shared/format";
@@ -69,7 +68,6 @@ function contactMobileCard(
 								status={contact.status}
 								closureKind={contact.closureKind}
 							/>
-							<ContactFlags contact={contact} />
 							<AttentionBadge contact={contact} minutes={minutes} />
 						</div>
 					),

@@ -11,6 +11,7 @@ import {
 	UserIcon,
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
+import { contactStatusLabels } from "../../../shared/models/contact-status";
 import { type ContactSearch, ContactSearchSchema } from "../schemas/search";
 
 function ContactFilters({
@@ -69,12 +70,7 @@ function ContactFilters({
 			? [
 					{
 						id: "status",
-						label:
-							filters.status === "pending"
-								? "Aguardando retorno"
-								: filters.status === "closed"
-									? "Encerrada"
-									: "Aguardando Loja",
+						label: contactStatusLabels[filters.status],
 						onRemove: () => update({ status: "all" }),
 					},
 				]
@@ -104,24 +100,6 @@ function ContactFilters({
 	].map((chip) => ({ ...chip, removeLabel: `Remover filtro: ${chip.label}` }));
 	const controls = [
 		{
-			key: "result",
-			title: "Retorno",
-			icon: CheckCircleIcon,
-			options: [
-				{ value: "informed", label: "Com retorno informado" },
-				{ value: "dismissed", label: "Retorno dispensado" },
-			],
-		},
-		{
-			key: "closure",
-			title: "Encerramento",
-			icon: CheckCircleIcon,
-			options: Object.entries(closureLabels).map(([value, label]) => ({
-				value,
-				label,
-			})),
-		},
-		{
 			key: "reopened",
 			title: "Reabertura",
 			icon: CheckCircleIcon,
@@ -132,9 +110,9 @@ function ContactFilters({
 			title: "Status",
 			icon: CheckCircleIcon,
 			options: [
-				{ value: "pending", label: "Aguardando retorno" },
-				{ value: "awaiting_store", label: "Aguardando Loja" },
-				{ value: "closed", label: "Encerrada" },
+				{ value: "pending", label: contactStatusLabels.pending },
+				{ value: "awaiting_store", label: contactStatusLabels.awaiting_store },
+				{ value: "closed", label: contactStatusLabels.closed },
 			],
 		},
 		{

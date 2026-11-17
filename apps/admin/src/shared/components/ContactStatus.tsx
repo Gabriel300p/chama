@@ -1,6 +1,11 @@
 import { type Contact, contactStatusLabel } from "@chama/domain";
-import { CheckIcon, ClockIcon } from "@phosphor-icons/react";
-import { statusVariants } from "./variants";
+import {
+	CheckCircleIcon,
+	ClockIcon,
+	HourglassIcon,
+} from "@phosphor-icons/react";
+import { contactStatusLabels } from "../models/contact-status";
+import { StatusBadge } from "./StatusBadge";
 
 function ContactStatus({
 	status,
@@ -9,12 +14,26 @@ function ContactStatus({
 	status: Contact["status"];
 	closureKind?: Contact["closureKind"];
 }) {
-	const Icon = status === "closed" ? CheckIcon : ClockIcon;
+	const Icon =
+		status === "closed"
+			? CheckCircleIcon
+			: status === "awaiting_store"
+				? HourglassIcon
+				: ClockIcon;
 	return (
-		<span className={statusVariants({ status })}>
-			<Icon className="size-4 shrink-0" aria-hidden="true" />
-			{contactStatusLabel({ status, closureKind })}
-		</span>
+		<StatusBadge
+			tone={
+				status === "closed"
+					? "brand"
+					: status === "awaiting_store"
+						? "attention"
+						: "warning"
+			}
+			icon={<Icon className="size-3.5 shrink-0" aria-hidden="true" />}
+			title={contactStatusLabel({ status, closureKind })}
+		>
+			{contactStatusLabels[status]}
+		</StatusBadge>
 	);
 }
 export { ContactStatus };

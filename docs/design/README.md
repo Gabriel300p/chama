@@ -1,5 +1,11 @@
 # Chama · direção aprovada para a revisão
 
+## Admin · tabelas e filtros · 17/11/2026
+
+Revisão solicitada por Gabriel: retirar os indicadores grandes de Lojas e Entregadores; tornar os badges das tabelas mais leves; recuperar a organização anterior dos filtros de Contatos. A referência visual inspecionada foi a variante [soft do Radix Badge](https://www.radix-ui.com/themes/docs/components/badge): preenchimento discreto, escala compacta e texto legível. A adaptação mantém a paleta Chama, badges de 24 px e um estado atual por contato; reabertura, encerramento anterior e vínculo ficam no detalhe. Filtros recuperados da revisão `6c8c1e6`, com os estados atuais do produto. Consultas avançadas recebidas por link continuam identificadas por chips removíveis.
+
+Correções adicionais solicitadas: ícone de Encerradas sem fundo preenchido; todas as horas no eixo de Hoje, incluindo 05h e 08h. Em larguras estreitas, somente a área do gráfico rola horizontalmente, sem comprimir os rótulos.
+
 ## Admin · teal · 17/11/2026
 
 Cor corrigida explicitamente por Gabriel em 17/11/2026: **`#164D49`**, substituindo `#134E4A` nas definições atuais da paleta. O Admin usa esse token nos fundos de status, detalhes de apoio e gráfico. O creme `#FEF3C7` permanece nos rótulos. O gráfico não tem contorno decorativo; o anel de 208 px e o intervalo de 8 px entre percentual e legenda central dão espaço ao conteúdo. As referências anteriores abaixo registram a paleta usada à época.
