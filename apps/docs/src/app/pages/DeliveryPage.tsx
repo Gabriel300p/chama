@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import verificationDownload from "../../../../../docs/entrega-final/avaliacao.json?url&no-inline";
 import review from "../../../../../docs/entrega-final/README.md?raw";
 import reviewDownload from "../../../../../docs/entrega-final/README.md?url&no-inline";
 import { DemoLinks } from "../../shared/components/DemoLinks";
@@ -60,6 +61,11 @@ function DeliveryPage() {
 					content: (
 						<>
 							<DocumentContent markdown={review} />
+							<p>
+								<a href={verificationDownload} download>
+									Baixar resumo dos checks · JSON
+								</a>
+							</p>
 							<p>
 								<a href={reviewDownload} download>
 									Baixar o registro da entrega e da avaliação · Markdown

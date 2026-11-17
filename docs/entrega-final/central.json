@@ -1,0 +1,2813 @@
+{
+  "origin": "http://127.0.0.1:49523",
+  "routes": [
+    "/",
+    "/brand",
+    "/brand/aplicacoes",
+    "/brand/arquivos",
+    "/brand/evolucao",
+    "/brand/expressao",
+    "/brand/identidade",
+    "/brand/movimento",
+    "/components",
+    "/components/app-home-header",
+    "/components/brand",
+    "/components/button",
+    "/components/column-visibility",
+    "/components/contact-detail",
+    "/components/dashboard-shell",
+    "/components/data-pagination",
+    "/components/data-table",
+    "/components/export-csv",
+    "/components/feedback",
+    "/components/field",
+    "/components/filter-toolbar",
+    "/components/input",
+    "/components/metric-card",
+    "/components/modal",
+    "/components/pagination",
+    "/components/select",
+    "/components/select-filter",
+    "/components/service-notice",
+    "/components/state-transition",
+    "/components/status",
+    "/components/text-filter",
+    "/components/textarea",
+    "/components/toast",
+    "/design/creative-process",
+    "/design/evolution/entregador",
+    "/engineering/admin",
+    "/engineering/architecture",
+    "/engineering/central",
+    "/engineering/entregador",
+    "/engineering/loja",
+    "/engineering/process",
+    "/engineering/technologies",
+    "/foundations",
+    "/foundations/colors",
+    "/foundations/interaction",
+    "/foundations/layout",
+    "/foundations/typography",
+    "/patterns/admin-follow-up",
+    "/patterns/contact-request",
+    "/patterns/operational-support",
+    "/patterns/return-and-confirm",
+    "/patterns/states",
+    "/patterns/store-availability",
+    "/product/backlog",
+    "/product/backlog/apoio-operacional",
+    "/product/backlog/cadastros-e-vinculos",
+    "/product/backlog/case-de-portfolio",
+    "/product/backlog/chat-com-ia",
+    "/product/backlog/compreensao-do-fluxo",
+    "/product/backlog/confirmacao-bilateral",
+    "/product/backlog/correcao-de-atendimento",
+    "/product/backlog/multiplas-lojas",
+    "/product/backlog/notificacoes-push",
+    "/product/backlog/operacao-real",
+    "/product/backlog/perfis-de-usuario",
+    "/product/backlog/periodo-personalizado",
+    "/product/backlog/pwa-entregador",
+    "/product/backlog/temas-claro-escuro",
+    "/product/backlog/uso-movel",
+    "/product/decisions",
+    "/product/delivery",
+    "/product/journey",
+    "/product/overview",
+    "/product/traceability",
+    "/rules"
+  ],
+  "results": [
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "light",
+      "title": "Precisou? Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand",
+      "width": 390,
+      "theme": "light",
+      "title": "Uma identidade para aproximar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/aplicacoes",
+      "width": 390,
+      "theme": "light",
+      "title": "Da tela para a rua.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/arquivos",
+      "width": 390,
+      "theme": "light",
+      "title": "Pode levar. Pode chamar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/evolucao",
+      "width": 390,
+      "theme": "light",
+      "title": "Cada escolha deixou uma marca.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/expressao",
+      "width": 390,
+      "theme": "light",
+      "title": "O encontro ganha expressão.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/identidade",
+      "width": 390,
+      "theme": "light",
+      "title": "O desenho tem um porquê.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/movimento",
+      "width": 390,
+      "theme": "light",
+      "title": "A marca também se move.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "width": 390,
+      "theme": "light",
+      "title": "Componentes para construir.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/app-home-header",
+      "width": 390,
+      "theme": "light",
+      "title": "AppHomeHeader",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/brand",
+      "width": 390,
+      "theme": "light",
+      "title": "Brand",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/button",
+      "width": 390,
+      "theme": "light",
+      "title": "Button",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/column-visibility",
+      "width": 390,
+      "theme": "light",
+      "title": "ColumnVisibility",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/contact-detail",
+      "width": 390,
+      "theme": "light",
+      "title": "ContactDetail",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/dashboard-shell",
+      "width": 390,
+      "theme": "light",
+      "title": "DashboardShell",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-pagination",
+      "width": 390,
+      "theme": "light",
+      "title": "DataPagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-table",
+      "width": 390,
+      "theme": "light",
+      "title": "DataTable",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/export-csv",
+      "width": 390,
+      "theme": "light",
+      "title": "ExportCsv",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/feedback",
+      "width": 390,
+      "theme": "light",
+      "title": "Feedback",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/field",
+      "width": 390,
+      "theme": "light",
+      "title": "Field",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/filter-toolbar",
+      "width": 390,
+      "theme": "light",
+      "title": "FilterToolbar",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/input",
+      "width": 390,
+      "theme": "light",
+      "title": "Input",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/metric-card",
+      "width": 390,
+      "theme": "light",
+      "title": "MetricCard",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/modal",
+      "width": 390,
+      "theme": "light",
+      "title": "Modal",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/pagination",
+      "width": 390,
+      "theme": "light",
+      "title": "Pagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select",
+      "width": 390,
+      "theme": "light",
+      "title": "Select",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select-filter",
+      "width": 390,
+      "theme": "light",
+      "title": "SelectFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/service-notice",
+      "width": 390,
+      "theme": "light",
+      "title": "ServiceNotice",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/state-transition",
+      "width": 390,
+      "theme": "light",
+      "title": "StateTransition",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/status",
+      "width": 390,
+      "theme": "light",
+      "title": "Status",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/text-filter",
+      "width": 390,
+      "theme": "light",
+      "title": "TextFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/textarea",
+      "width": 390,
+      "theme": "light",
+      "title": "Textarea",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/toast",
+      "width": 390,
+      "theme": "light",
+      "title": "Toast",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/creative-process",
+      "width": 390,
+      "theme": "light",
+      "title": "Nada nasceu pronto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/evolution/entregador",
+      "width": 390,
+      "theme": "light",
+      "title": "Evolução do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/admin",
+      "width": 390,
+      "theme": "light",
+      "title": "Uma operação. Recortes confiáveis.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/architecture",
+      "width": 390,
+      "theme": "light",
+      "title": "Arquitetura da API e dos apps",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/central",
+      "width": 390,
+      "theme": "light",
+      "title": "Clareza para continuar evoluindo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/entregador",
+      "width": 390,
+      "theme": "light",
+      "title": "Uma conversa. Um estado confiável.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/loja",
+      "width": 390,
+      "theme": "light",
+      "title": "Um pedido. O retorno mais perto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/process",
+      "width": 390,
+      "theme": "light",
+      "title": "Ficha de inteligência artificial",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/technologies",
+      "width": 390,
+      "theme": "light",
+      "title": "Ficha de tecnologias",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "width": 390,
+      "theme": "light",
+      "title": "A marca vira interface.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "width": 390,
+      "theme": "light",
+      "title": "Cor acompanha função.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "width": 390,
+      "theme": "light",
+      "title": "Estados visíveis. Ações claras.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "width": 390,
+      "theme": "light",
+      "title": "Espaço para entender.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "width": 390,
+      "theme": "light",
+      "title": "Hierarquia que ajuda a ler.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/admin-follow-up",
+      "width": 390,
+      "theme": "light",
+      "title": "Acompanhar na operação",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/contact-request",
+      "width": 390,
+      "theme": "light",
+      "title": "Solicitar contato",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/operational-support",
+      "width": 390,
+      "theme": "light",
+      "title": "Apoio e ciência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/return-and-confirm",
+      "width": 390,
+      "theme": "light",
+      "title": "Retornar e confirmar conversa",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/states",
+      "width": 390,
+      "theme": "light",
+      "title": "Estados e transições",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/store-availability",
+      "width": 390,
+      "theme": "light",
+      "title": "Disponibilidade da loja",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog",
+      "width": 390,
+      "theme": "light",
+      "title": "O próximo capítulo do Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/apoio-operacional",
+      "width": 390,
+      "theme": "light",
+      "title": "Ninguém precisa resolver sozinho.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/cadastros-e-vinculos",
+      "width": 390,
+      "theme": "light",
+      "title": "Cadastros e vínculos",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/case-de-portfolio",
+      "width": 390,
+      "theme": "light",
+      "title": "Aprofundamento da Central",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/chat-com-ia",
+      "width": 390,
+      "theme": "light",
+      "title": "Mais contexto. Menos desencontro.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/compreensao-do-fluxo",
+      "width": 390,
+      "theme": "light",
+      "title": "Compreensão do fluxo",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/confirmacao-bilateral",
+      "width": 390,
+      "theme": "light",
+      "title": "Uma conversa reconhecida pelos dois.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/correcao-de-atendimento",
+      "width": 390,
+      "theme": "light",
+      "title": "Correção de atendimento",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/multiplas-lojas",
+      "width": 390,
+      "theme": "light",
+      "title": "Um entregador, várias lojas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/notificacoes-push",
+      "width": 390,
+      "theme": "light",
+      "title": "Notificações push",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/operacao-real",
+      "width": 390,
+      "theme": "light",
+      "title": "Operação real",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/perfis-de-usuario",
+      "width": 390,
+      "theme": "light",
+      "title": "Cada pessoa tem seu lugar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/periodo-personalizado",
+      "width": 390,
+      "theme": "light",
+      "title": "Período personalizado",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/pwa-entregador",
+      "width": 390,
+      "theme": "light",
+      "title": "PWA do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/temas-claro-escuro",
+      "width": 390,
+      "theme": "light",
+      "title": "O Chama no seu ritmo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/uso-movel",
+      "width": 390,
+      "theme": "light",
+      "title": "Uso móvel",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/decisions",
+      "width": 390,
+      "theme": "light",
+      "title": "Escolhas com motivo e consequência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/delivery",
+      "width": 390,
+      "theme": "light",
+      "title": "Uma entrega para explorar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/journey",
+      "width": 390,
+      "theme": "light",
+      "title": "Um contato, três perspectivas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/overview",
+      "width": 390,
+      "theme": "light",
+      "title": "Contexto para quem precisa responder",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/traceability",
+      "width": 390,
+      "theme": "light",
+      "title": "Critérios, regras e verificações",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/rules",
+      "width": 390,
+      "theme": "light",
+      "title": "Regras e decisões",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "dark",
+      "title": "Precisou? Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand",
+      "width": 390,
+      "theme": "dark",
+      "title": "Uma identidade para aproximar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/aplicacoes",
+      "width": 390,
+      "theme": "dark",
+      "title": "Da tela para a rua.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/arquivos",
+      "width": 390,
+      "theme": "dark",
+      "title": "Pode levar. Pode chamar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/evolucao",
+      "width": 390,
+      "theme": "dark",
+      "title": "Cada escolha deixou uma marca.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/expressao",
+      "width": 390,
+      "theme": "dark",
+      "title": "O encontro ganha expressão.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/identidade",
+      "width": 390,
+      "theme": "dark",
+      "title": "O desenho tem um porquê.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/movimento",
+      "width": 390,
+      "theme": "dark",
+      "title": "A marca também se move.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "width": 390,
+      "theme": "dark",
+      "title": "Componentes para construir.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/app-home-header",
+      "width": 390,
+      "theme": "dark",
+      "title": "AppHomeHeader",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/brand",
+      "width": 390,
+      "theme": "dark",
+      "title": "Brand",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/button",
+      "width": 390,
+      "theme": "dark",
+      "title": "Button",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/column-visibility",
+      "width": 390,
+      "theme": "dark",
+      "title": "ColumnVisibility",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/contact-detail",
+      "width": 390,
+      "theme": "dark",
+      "title": "ContactDetail",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/dashboard-shell",
+      "width": 390,
+      "theme": "dark",
+      "title": "DashboardShell",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-pagination",
+      "width": 390,
+      "theme": "dark",
+      "title": "DataPagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-table",
+      "width": 390,
+      "theme": "dark",
+      "title": "DataTable",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/export-csv",
+      "width": 390,
+      "theme": "dark",
+      "title": "ExportCsv",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/feedback",
+      "width": 390,
+      "theme": "dark",
+      "title": "Feedback",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/field",
+      "width": 390,
+      "theme": "dark",
+      "title": "Field",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/filter-toolbar",
+      "width": 390,
+      "theme": "dark",
+      "title": "FilterToolbar",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/input",
+      "width": 390,
+      "theme": "dark",
+      "title": "Input",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/metric-card",
+      "width": 390,
+      "theme": "dark",
+      "title": "MetricCard",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/modal",
+      "width": 390,
+      "theme": "dark",
+      "title": "Modal",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/pagination",
+      "width": 390,
+      "theme": "dark",
+      "title": "Pagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select",
+      "width": 390,
+      "theme": "dark",
+      "title": "Select",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select-filter",
+      "width": 390,
+      "theme": "dark",
+      "title": "SelectFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/service-notice",
+      "width": 390,
+      "theme": "dark",
+      "title": "ServiceNotice",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/state-transition",
+      "width": 390,
+      "theme": "dark",
+      "title": "StateTransition",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/status",
+      "width": 390,
+      "theme": "dark",
+      "title": "Status",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/text-filter",
+      "width": 390,
+      "theme": "dark",
+      "title": "TextFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/textarea",
+      "width": 390,
+      "theme": "dark",
+      "title": "Textarea",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/toast",
+      "width": 390,
+      "theme": "dark",
+      "title": "Toast",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/creative-process",
+      "width": 390,
+      "theme": "dark",
+      "title": "Nada nasceu pronto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/evolution/entregador",
+      "width": 390,
+      "theme": "dark",
+      "title": "Evolução do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/admin",
+      "width": 390,
+      "theme": "dark",
+      "title": "Uma operação. Recortes confiáveis.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/architecture",
+      "width": 390,
+      "theme": "dark",
+      "title": "Arquitetura da API e dos apps",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/central",
+      "width": 390,
+      "theme": "dark",
+      "title": "Clareza para continuar evoluindo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/entregador",
+      "width": 390,
+      "theme": "dark",
+      "title": "Uma conversa. Um estado confiável.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/loja",
+      "width": 390,
+      "theme": "dark",
+      "title": "Um pedido. O retorno mais perto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/process",
+      "width": 390,
+      "theme": "dark",
+      "title": "Ficha de inteligência artificial",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/technologies",
+      "width": 390,
+      "theme": "dark",
+      "title": "Ficha de tecnologias",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "width": 390,
+      "theme": "dark",
+      "title": "A marca vira interface.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "width": 390,
+      "theme": "dark",
+      "title": "Cor acompanha função.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "width": 390,
+      "theme": "dark",
+      "title": "Estados visíveis. Ações claras.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "width": 390,
+      "theme": "dark",
+      "title": "Espaço para entender.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "width": 390,
+      "theme": "dark",
+      "title": "Hierarquia que ajuda a ler.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/admin-follow-up",
+      "width": 390,
+      "theme": "dark",
+      "title": "Acompanhar na operação",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/contact-request",
+      "width": 390,
+      "theme": "dark",
+      "title": "Solicitar contato",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/operational-support",
+      "width": 390,
+      "theme": "dark",
+      "title": "Apoio e ciência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/return-and-confirm",
+      "width": 390,
+      "theme": "dark",
+      "title": "Retornar e confirmar conversa",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/states",
+      "width": 390,
+      "theme": "dark",
+      "title": "Estados e transições",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/store-availability",
+      "width": 390,
+      "theme": "dark",
+      "title": "Disponibilidade da loja",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog",
+      "width": 390,
+      "theme": "dark",
+      "title": "O próximo capítulo do Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/apoio-operacional",
+      "width": 390,
+      "theme": "dark",
+      "title": "Ninguém precisa resolver sozinho.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/cadastros-e-vinculos",
+      "width": 390,
+      "theme": "dark",
+      "title": "Cadastros e vínculos",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/case-de-portfolio",
+      "width": 390,
+      "theme": "dark",
+      "title": "Aprofundamento da Central",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/chat-com-ia",
+      "width": 390,
+      "theme": "dark",
+      "title": "Mais contexto. Menos desencontro.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/compreensao-do-fluxo",
+      "width": 390,
+      "theme": "dark",
+      "title": "Compreensão do fluxo",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/confirmacao-bilateral",
+      "width": 390,
+      "theme": "dark",
+      "title": "Uma conversa reconhecida pelos dois.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/correcao-de-atendimento",
+      "width": 390,
+      "theme": "dark",
+      "title": "Correção de atendimento",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/multiplas-lojas",
+      "width": 390,
+      "theme": "dark",
+      "title": "Um entregador, várias lojas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/notificacoes-push",
+      "width": 390,
+      "theme": "dark",
+      "title": "Notificações push",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/operacao-real",
+      "width": 390,
+      "theme": "dark",
+      "title": "Operação real",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/perfis-de-usuario",
+      "width": 390,
+      "theme": "dark",
+      "title": "Cada pessoa tem seu lugar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/periodo-personalizado",
+      "width": 390,
+      "theme": "dark",
+      "title": "Período personalizado",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/pwa-entregador",
+      "width": 390,
+      "theme": "dark",
+      "title": "PWA do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/temas-claro-escuro",
+      "width": 390,
+      "theme": "dark",
+      "title": "O Chama no seu ritmo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/uso-movel",
+      "width": 390,
+      "theme": "dark",
+      "title": "Uso móvel",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/decisions",
+      "width": 390,
+      "theme": "dark",
+      "title": "Escolhas com motivo e consequência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/delivery",
+      "width": 390,
+      "theme": "dark",
+      "title": "Uma entrega para explorar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/journey",
+      "width": 390,
+      "theme": "dark",
+      "title": "Um contato, três perspectivas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/overview",
+      "width": 390,
+      "theme": "dark",
+      "title": "Contexto para quem precisa responder",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/traceability",
+      "width": 390,
+      "theme": "dark",
+      "title": "Critérios, regras e verificações",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/rules",
+      "width": 390,
+      "theme": "dark",
+      "title": "Regras e decisões",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "title": "Precisou? Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uma identidade para aproximar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/aplicacoes",
+      "width": 1440,
+      "theme": "light",
+      "title": "Da tela para a rua.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/arquivos",
+      "width": 1440,
+      "theme": "light",
+      "title": "Pode levar. Pode chamar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/evolucao",
+      "width": 1440,
+      "theme": "light",
+      "title": "Cada escolha deixou uma marca.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/expressao",
+      "width": 1440,
+      "theme": "light",
+      "title": "O encontro ganha expressão.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/identidade",
+      "width": 1440,
+      "theme": "light",
+      "title": "O desenho tem um porquê.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/movimento",
+      "width": 1440,
+      "theme": "light",
+      "title": "A marca também se move.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "width": 1440,
+      "theme": "light",
+      "title": "Componentes para construir.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/app-home-header",
+      "width": 1440,
+      "theme": "light",
+      "title": "AppHomeHeader",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/brand",
+      "width": 1440,
+      "theme": "light",
+      "title": "Brand",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/button",
+      "width": 1440,
+      "theme": "light",
+      "title": "Button",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/column-visibility",
+      "width": 1440,
+      "theme": "light",
+      "title": "ColumnVisibility",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/contact-detail",
+      "width": 1440,
+      "theme": "light",
+      "title": "ContactDetail",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/dashboard-shell",
+      "width": 1440,
+      "theme": "light",
+      "title": "DashboardShell",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-pagination",
+      "width": 1440,
+      "theme": "light",
+      "title": "DataPagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-table",
+      "width": 1440,
+      "theme": "light",
+      "title": "DataTable",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/export-csv",
+      "width": 1440,
+      "theme": "light",
+      "title": "ExportCsv",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/feedback",
+      "width": 1440,
+      "theme": "light",
+      "title": "Feedback",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/field",
+      "width": 1440,
+      "theme": "light",
+      "title": "Field",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/filter-toolbar",
+      "width": 1440,
+      "theme": "light",
+      "title": "FilterToolbar",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/input",
+      "width": 1440,
+      "theme": "light",
+      "title": "Input",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/metric-card",
+      "width": 1440,
+      "theme": "light",
+      "title": "MetricCard",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/modal",
+      "width": 1440,
+      "theme": "light",
+      "title": "Modal",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/pagination",
+      "width": 1440,
+      "theme": "light",
+      "title": "Pagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select",
+      "width": 1440,
+      "theme": "light",
+      "title": "Select",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select-filter",
+      "width": 1440,
+      "theme": "light",
+      "title": "SelectFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/service-notice",
+      "width": 1440,
+      "theme": "light",
+      "title": "ServiceNotice",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/state-transition",
+      "width": 1440,
+      "theme": "light",
+      "title": "StateTransition",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/status",
+      "width": 1440,
+      "theme": "light",
+      "title": "Status",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/text-filter",
+      "width": 1440,
+      "theme": "light",
+      "title": "TextFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/textarea",
+      "width": 1440,
+      "theme": "light",
+      "title": "Textarea",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/toast",
+      "width": 1440,
+      "theme": "light",
+      "title": "Toast",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/creative-process",
+      "width": 1440,
+      "theme": "light",
+      "title": "Nada nasceu pronto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/evolution/entregador",
+      "width": 1440,
+      "theme": "light",
+      "title": "Evolução do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/admin",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uma operação. Recortes confiáveis.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/architecture",
+      "width": 1440,
+      "theme": "light",
+      "title": "Arquitetura da API e dos apps",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/central",
+      "width": 1440,
+      "theme": "light",
+      "title": "Clareza para continuar evoluindo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/entregador",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uma conversa. Um estado confiável.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/loja",
+      "width": 1440,
+      "theme": "light",
+      "title": "Um pedido. O retorno mais perto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/process",
+      "width": 1440,
+      "theme": "light",
+      "title": "Ficha de inteligência artificial",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/technologies",
+      "width": 1440,
+      "theme": "light",
+      "title": "Ficha de tecnologias",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "width": 1440,
+      "theme": "light",
+      "title": "A marca vira interface.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "width": 1440,
+      "theme": "light",
+      "title": "Cor acompanha função.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "width": 1440,
+      "theme": "light",
+      "title": "Estados visíveis. Ações claras.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "width": 1440,
+      "theme": "light",
+      "title": "Espaço para entender.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "width": 1440,
+      "theme": "light",
+      "title": "Hierarquia que ajuda a ler.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/admin-follow-up",
+      "width": 1440,
+      "theme": "light",
+      "title": "Acompanhar na operação",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/contact-request",
+      "width": 1440,
+      "theme": "light",
+      "title": "Solicitar contato",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/operational-support",
+      "width": 1440,
+      "theme": "light",
+      "title": "Apoio e ciência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/return-and-confirm",
+      "width": 1440,
+      "theme": "light",
+      "title": "Retornar e confirmar conversa",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/states",
+      "width": 1440,
+      "theme": "light",
+      "title": "Estados e transições",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/store-availability",
+      "width": 1440,
+      "theme": "light",
+      "title": "Disponibilidade da loja",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog",
+      "width": 1440,
+      "theme": "light",
+      "title": "O próximo capítulo do Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/apoio-operacional",
+      "width": 1440,
+      "theme": "light",
+      "title": "Ninguém precisa resolver sozinho.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/cadastros-e-vinculos",
+      "width": 1440,
+      "theme": "light",
+      "title": "Cadastros e vínculos",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/case-de-portfolio",
+      "width": 1440,
+      "theme": "light",
+      "title": "Aprofundamento da Central",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/chat-com-ia",
+      "width": 1440,
+      "theme": "light",
+      "title": "Mais contexto. Menos desencontro.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/compreensao-do-fluxo",
+      "width": 1440,
+      "theme": "light",
+      "title": "Compreensão do fluxo",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/confirmacao-bilateral",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uma conversa reconhecida pelos dois.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/correcao-de-atendimento",
+      "width": 1440,
+      "theme": "light",
+      "title": "Correção de atendimento",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/multiplas-lojas",
+      "width": 1440,
+      "theme": "light",
+      "title": "Um entregador, várias lojas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/notificacoes-push",
+      "width": 1440,
+      "theme": "light",
+      "title": "Notificações push",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/operacao-real",
+      "width": 1440,
+      "theme": "light",
+      "title": "Operação real",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/perfis-de-usuario",
+      "width": 1440,
+      "theme": "light",
+      "title": "Cada pessoa tem seu lugar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/periodo-personalizado",
+      "width": 1440,
+      "theme": "light",
+      "title": "Período personalizado",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/pwa-entregador",
+      "width": 1440,
+      "theme": "light",
+      "title": "PWA do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/temas-claro-escuro",
+      "width": 1440,
+      "theme": "light",
+      "title": "O Chama no seu ritmo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/uso-movel",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uso móvel",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/decisions",
+      "width": 1440,
+      "theme": "light",
+      "title": "Escolhas com motivo e consequência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/delivery",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uma entrega para explorar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/journey",
+      "width": 1440,
+      "theme": "light",
+      "title": "Um contato, três perspectivas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/overview",
+      "width": 1440,
+      "theme": "light",
+      "title": "Contexto para quem precisa responder",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/traceability",
+      "width": 1440,
+      "theme": "light",
+      "title": "Critérios, regras e verificações",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/rules",
+      "width": 1440,
+      "theme": "light",
+      "title": "Regras e decisões",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Precisou? Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Uma identidade para aproximar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/aplicacoes",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Da tela para a rua.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/arquivos",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Pode levar. Pode chamar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/evolucao",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Cada escolha deixou uma marca.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/expressao",
+      "width": 1440,
+      "theme": "dark",
+      "title": "O encontro ganha expressão.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/identidade",
+      "width": 1440,
+      "theme": "dark",
+      "title": "O desenho tem um porquê.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/brand/movimento",
+      "width": 1440,
+      "theme": "dark",
+      "title": "A marca também se move.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Componentes para construir.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/app-home-header",
+      "width": 1440,
+      "theme": "dark",
+      "title": "AppHomeHeader",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/brand",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Brand",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/button",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Button",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/column-visibility",
+      "width": 1440,
+      "theme": "dark",
+      "title": "ColumnVisibility",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/contact-detail",
+      "width": 1440,
+      "theme": "dark",
+      "title": "ContactDetail",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/dashboard-shell",
+      "width": 1440,
+      "theme": "dark",
+      "title": "DashboardShell",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-pagination",
+      "width": 1440,
+      "theme": "dark",
+      "title": "DataPagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/data-table",
+      "width": 1440,
+      "theme": "dark",
+      "title": "DataTable",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/export-csv",
+      "width": 1440,
+      "theme": "dark",
+      "title": "ExportCsv",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/feedback",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Feedback",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/field",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Field",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/filter-toolbar",
+      "width": 1440,
+      "theme": "dark",
+      "title": "FilterToolbar",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/input",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Input",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/metric-card",
+      "width": 1440,
+      "theme": "dark",
+      "title": "MetricCard",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/modal",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Modal",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/pagination",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Pagination",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Select",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/select-filter",
+      "width": 1440,
+      "theme": "dark",
+      "title": "SelectFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/service-notice",
+      "width": 1440,
+      "theme": "dark",
+      "title": "ServiceNotice",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/state-transition",
+      "width": 1440,
+      "theme": "dark",
+      "title": "StateTransition",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/status",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Status",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/text-filter",
+      "width": 1440,
+      "theme": "dark",
+      "title": "TextFilter",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/textarea",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Textarea",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/components/toast",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Toast",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/creative-process",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Nada nasceu pronto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/design/evolution/entregador",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Evolução do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/admin",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Uma operação. Recortes confiáveis.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/architecture",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Arquitetura da API e dos apps",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/central",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Clareza para continuar evoluindo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/entregador",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Uma conversa. Um estado confiável.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/loja",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Um pedido. O retorno mais perto.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/process",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Ficha de inteligência artificial",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/engineering/technologies",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Ficha de tecnologias",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "width": 1440,
+      "theme": "dark",
+      "title": "A marca vira interface.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Cor acompanha função.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Estados visíveis. Ações claras.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Espaço para entender.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Hierarquia que ajuda a ler.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/admin-follow-up",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Acompanhar na operação",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/contact-request",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Solicitar contato",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/operational-support",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Apoio e ciência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/return-and-confirm",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Retornar e confirmar conversa",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/states",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Estados e transições",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/patterns/store-availability",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Disponibilidade da loja",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog",
+      "width": 1440,
+      "theme": "dark",
+      "title": "O próximo capítulo do Chama.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/apoio-operacional",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Ninguém precisa resolver sozinho.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/cadastros-e-vinculos",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Cadastros e vínculos",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/case-de-portfolio",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Aprofundamento da Central",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/chat-com-ia",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Mais contexto. Menos desencontro.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/compreensao-do-fluxo",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Compreensão do fluxo",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/confirmacao-bilateral",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Uma conversa reconhecida pelos dois.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/correcao-de-atendimento",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Correção de atendimento",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/multiplas-lojas",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Um entregador, várias lojas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/notificacoes-push",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Notificações push",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/operacao-real",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Operação real",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/perfis-de-usuario",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Cada pessoa tem seu lugar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/periodo-personalizado",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Período personalizado",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/pwa-entregador",
+      "width": 1440,
+      "theme": "dark",
+      "title": "PWA do Entregador",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/temas-claro-escuro",
+      "width": 1440,
+      "theme": "dark",
+      "title": "O Chama no seu ritmo.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/backlog/uso-movel",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Uso móvel",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/decisions",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Escolhas com motivo e consequência",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/delivery",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Uma entrega para explorar.",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/journey",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Um contato, três perspectivas",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/overview",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Contexto para quem precisa responder",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/product/traceability",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Critérios, regras e verificações",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "route": "/rules",
+      "width": 1440,
+      "theme": "dark",
+      "title": "Regras e decisões",
+      "overflow": false,
+      "brokenImages": [],
+      "violations": []
+    }
+  ],
+  "interactions": [
+    {
+      "width": 390,
+      "theme": "light",
+      "creativeDetails": true,
+      "comparison": true,
+      "search": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "creativeDetails": true,
+      "comparison": true,
+      "search": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "creativeDetails": true,
+      "comparison": true,
+      "search": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "creativeDetails": true,
+      "comparison": true,
+      "search": true
+    }
+  ],
+  "errors": []
+}

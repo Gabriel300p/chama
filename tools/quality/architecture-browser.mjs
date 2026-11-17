@@ -278,6 +278,128 @@ try {
 		);
 	});
 	await check(
+		"duplicidade exige confirmação e permite voltar sem perder os dados",
+		async () => {
+			await admin.goto(`${origins.admin}/configuracoes`);
+			await admin
+				.getByRole("button", { name: "Reiniciar…", exact: true })
+				.click();
+			const reset = admin.getByRole("dialog");
+			await reset
+				.getByRole("radio", { name: "Começar vazio", exact: true })
+				.check();
+			await reset
+				.getByRole("button", { name: "Limpar dados", exact: true })
+				.click();
+			await expect
+				.poll(async () => (await api("/contacts")).contacts.length)
+				.toBe(0);
+			await store.goto(origins.loja);
+			const prepare = async () => {
+				const compose = store.getByRole("button", {
+					name: "Nova solicitação",
+					exact: true,
+				});
+				if (!(await store.getByLabel("Referência do pedido").isVisible()))
+					await compose.click();
+				await store.getByLabel("Referência do pedido").fill("DUP-1701");
+				await store
+					.getByLabel("O que precisa combinar?")
+					.fill("Conferir o acesso lateral da loja.");
+				await store.getByLabel("Telefone com DDD").fill("11912345678");
+				await store
+					.getByRole("button", { name: "Revisar solicitação", exact: true })
+					.click();
+				await store
+					.getByRole("button", {
+						name: "Confirmar e pedir retorno",
+						exact: true,
+					})
+					.click();
+			};
+			await prepare();
+			await expect
+				.poll(async () => (await api("/contacts")).contacts.length)
+				.toBe(1);
+			await prepare();
+			const dialog = store.getByRole("dialog", {
+				name: "Já existe uma solicitação pendente",
+				exact: true,
+			});
+			await expect(dialog).toBeVisible();
+			await dialog.getByRole("button", { name: "Voltar", exact: true }).click();
+			await store
+				.getByRole("button", { name: "Editar dados", exact: true })
+				.click();
+			await expect(store.getByLabel("Referência do pedido")).toHaveValue(
+				"DUP-1701",
+			);
+			await expect(store.getByLabel("Telefone com DDD")).toHaveValue(
+				"(11) 91234-5678",
+			);
+			await store
+				.getByRole("button", { name: "Revisar solicitação", exact: true })
+				.click();
+			await store
+				.getByRole("button", { name: "Confirmar e pedir retorno", exact: true })
+				.click();
+			await dialog
+				.getByRole("button", { name: "Enviar novamente", exact: true })
+				.click();
+			await expect
+				.poll(async () => (await api("/contacts")).contacts.length)
+				.toBe(2);
+		},
+	);
+	await check(
+		"falha de envio preserva a revisão e a nova tentativa cria um único registro",
+		async () => {
+			const compose = store.getByRole("button", {
+				name: "Nova solicitação",
+				exact: true,
+			});
+			if (!(await store.getByLabel("Referência do pedido").isVisible()))
+				await compose.click();
+			await store.getByLabel("Referência do pedido").fill("RETRY-1701");
+			await store
+				.getByLabel("O que precisa combinar?")
+				.fill("Confirmar os dados depois da reconexão.");
+			await store
+				.getByRole("button", { name: "Revisar solicitação", exact: true })
+				.click();
+			await store.route("**/api/contacts", async (route) => {
+				if (route.request().method() === "POST") await route.abort("failed");
+				else await route.continue();
+			});
+			await store
+				.getByRole("button", { name: "Confirmar e pedir retorno", exact: true })
+				.click();
+			await expect(
+				store
+					.getByRole("alert")
+					.filter({ hasText: "Seus dados foram mantidos" }),
+			).toBeVisible();
+			assert.equal(
+				(await api("/contacts")).contacts.filter(
+					(c) => c.reference === "RETRY-1701",
+				).length,
+				0,
+			);
+			await store.unroute("**/api/contacts");
+			await store
+				.getByRole("button", { name: "Confirmar e pedir retorno", exact: true })
+				.click();
+			await expect
+				.poll(
+					async () =>
+						(await api("/contacts")).contacts.filter(
+							(c) => c.reference === "RETRY-1701",
+						).length,
+				)
+				.toBe(1);
+		},
+	);
+	await check(
 		"exemplos restaurados sem pendências e sem erros JavaScript",
 		async () => {
 			await admin

@@ -1,0 +1,473 @@
+{
+  "results": [
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/historico",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/?scenario=normal",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/?scenario=empty",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/?scenario=loading",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/?scenario=error",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/?scenario=incoming",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 390,
+      "route": "/?scenario=long",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 390,
+      "route": "/",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 390,
+      "route": "/?scenario=normal",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 390,
+      "route": "/?scenario=empty",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 390,
+      "route": "/?scenario=loading",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 390,
+      "route": "/?scenario=error",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 390,
+      "route": "/?scenario=incoming",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 390,
+      "route": "/?scenario=long",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/contatos",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/lojas",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/entregadores",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/configuracoes",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/?scenario=normal",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/?scenario=empty",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/?scenario=loading",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/?scenario=error",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/?scenario=incoming",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "route": "/?scenario=long",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/historico",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/?scenario=normal",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/?scenario=empty",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/?scenario=loading",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/?scenario=error",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/?scenario=incoming",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "loja",
+      "width": 1440,
+      "route": "/?scenario=long",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 1440,
+      "route": "/",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 1440,
+      "route": "/?scenario=normal",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 1440,
+      "route": "/?scenario=empty",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 1440,
+      "route": "/?scenario=loading",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 1440,
+      "route": "/?scenario=error",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 1440,
+      "route": "/?scenario=incoming",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "entregador",
+      "width": 1440,
+      "route": "/?scenario=long",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/contatos",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/lojas",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/entregadores",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/configuracoes",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/?scenario=normal",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/?scenario=empty",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/?scenario=loading",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/?scenario=error",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/?scenario=incoming",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "route": "/?scenario=long",
+      "overflow": false,
+      "rendered": true,
+      "brokenImages": [],
+      "violations": []
+    }
+  ],
+  "errors": []
+}

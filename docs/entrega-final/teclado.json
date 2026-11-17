@@ -1,0 +1,14 @@
+[
+  {
+    "theme": "light",
+    "focused": true,
+    "mainFocused": true,
+    "seriousOrCriticalFindings": 0
+  },
+  {
+    "theme": "dark",
+    "focused": true,
+    "mainFocused": true,
+    "seriousOrCriticalFindings": 0
+  }
+]

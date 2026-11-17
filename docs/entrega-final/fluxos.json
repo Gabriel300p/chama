@@ -1,0 +1,64 @@
+{
+  "origins": {
+    "loja": "http://127.0.0.1:49520",
+    "entregador": "http://127.0.0.1:49521",
+    "admin": "http://127.0.0.1:49522",
+    "docs": "http://127.0.0.1:49523",
+    "marca": "http://127.0.0.1:49524"
+  },
+  "apiOrigin": "http://127.0.0.1:49530",
+  "browser": "157.0.8103.38",
+  "checks": [
+    {
+      "name": "reset confirmado pela UI reconcilia os três apps",
+      "passed": true,
+      "elapsedMs": 2859
+    },
+    {
+      "name": "máscara, revisão e envio preservam o contato e atualizam HTTP/SSE",
+      "passed": true,
+      "elapsedMs": 1235
+    },
+    {
+      "name": "filtros e CSV mantêm o conjunto consultado",
+      "passed": true,
+      "elapsedMs": 519
+    },
+    {
+      "name": "confirmação por teclado atualiza histórico e preserva foco",
+      "passed": true,
+      "elapsedMs": 542
+    },
+    {
+      "name": "salvar e descartar configurações usam o mesmo contrato",
+      "passed": true,
+      "elapsedMs": 1162
+    },
+    {
+      "name": "rotas diretas, redirects e temas da Central continuam disponíveis",
+      "passed": true,
+      "elapsedMs": 5472
+    },
+    {
+      "name": "Marca e PWA preservam assets e downloads",
+      "passed": true,
+      "elapsedMs": 217
+    },
+    {
+      "name": "duplicidade exige confirmação e permite voltar sem perder os dados",
+      "passed": true,
+      "elapsedMs": 4787
+    },
+    {
+      "name": "falha de envio preserva a revisão e a nova tentativa cria um único registro",
+      "passed": true,
+      "elapsedMs": 1448
+    },
+    {
+      "name": "exemplos restaurados sem pendências e sem erros JavaScript",
+      "passed": true,
+      "elapsedMs": 687
+    }
+  ],
+  "errors": []
+}

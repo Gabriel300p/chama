@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -18,6 +19,31 @@ await cp(
 	resolve(destination, ".vercel/output/static"),
 	{ recursive: true },
 );
+// Keep the preceding immutable assets so an already-open page can finish lazy loading.
+const retainedManifest = resolve(
+	"output/previous-static",
+	target,
+	"manifest.json",
+);
+if (existsSync(retainedManifest)) {
+	const assets = JSON.parse(await readFile(retainedManifest, "utf8"));
+	const staticRoot = resolve(destination, ".vercel/output/static");
+	for (const asset of assets) {
+		if (
+			!/^assets\/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$/.test(asset.path)
+		)
+			throw new Error("Invalid retained asset path");
+		const from = resolve("output/previous-static", target, asset.path);
+		const to = resolve(staticRoot, asset.path);
+		if (existsSync(to)) {
+			if (!(await readFile(to)).equals(await readFile(from)))
+				throw new Error("Immutable asset fingerprint collision");
+		} else {
+			await mkdir(resolve(staticRoot, "assets"), { recursive: true });
+			await cp(from, to);
+		}
+	}
+}
 const routes = [
 	{
 		src: "/release.json",

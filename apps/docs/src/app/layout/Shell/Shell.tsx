@@ -101,7 +101,7 @@ function Shell() {
 		<div className={"docs-shell min-h-[100dvh]"}>
 			<a
 				className={
-					"fixed left-3 -top-25 z-100 bg-white py-3 px-5 rounded-lg focus:top-3 skip-link"
+					"fixed left-3 -top-25 z-100 bg-card text-foreground border border-border py-3 px-5 rounded-lg focus:top-3 focus-visible:outline-2 focus-visible:outline-ring skip-link"
 				}
 				href="#content"
 			>

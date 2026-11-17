@@ -143,3 +143,10 @@ Revisão do feedback, limitada ao backlog do Chama: Gabriel manteve a aprovaçã
 Referência recuperada e inspecionada: `docs/evidence/chama-backlog-mosaic/selected-reference.png`, SHA-256 `0d4af9e0bf9b9d67caeaac5607afe755240b20c4775cc5354f8500c9f39325d0`. Contribui com hierarquia editorial, miniinterfaces e agrupamento. Motion+ continua como princípio de mostrar o conceito antes da explicação; SafeStep contribui com cena acompanhada de texto curto. O novo detalhe amplia esses princípios com uma interface específica por assunto. A referência estática não estabelece movimento.
 
 Galeria e páginas usam o mesmo limite de 1100px do shell. Rotas próprias, breadcrumb, item pai ativo e leitura anterior/próxima substituem o modal. A ficha canônica fica recolhível como apoio; situações atuais, hipóteses e validações permanecem explícitas. O retorno preserva grupo, rolagem e foco. A direção aprovada de movimento sutil no mosaico permanece, com redução de movimento respeitada. Nenhum novo asset pago, biblioteca ou serviço. [Implementação e evidências](../evidence/chama-backlog-pages/README.md).
+
+
+## Central · processo criativo e fechamento · 17/11/2026
+
+Gabriel escolheu um capítulo visual próprio na Central, com entrada no menu e na home, voz editorial em terceira pessoa e foco em sua trajetória de decisões. A direção editorial aprovada, os dois temas, Bricolage/Manrope e os papéis das cores foram preservados. A abertura e a metodologia da WeFit foram inspecionadas para orientar a progressão entre desafio, escolhas, execução e resultado, sem adotar outra identidade visual.
+
+O capítulo usa capturas históricas e vetores do projeto, comparação de versões, decisões expansíveis e links para os aprofundamentos. A colaboração com IA é descrita com decisão e revisão humanas. O registro e suas fontes estão em [processo-criativo.md](processo-criativo.md). Essa direção vale para o Chama e não estabelece uma preferência visual global.
