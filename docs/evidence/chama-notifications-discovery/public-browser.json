@@ -1,0 +1,167 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "query": "notificação",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#",
+        "/product/delivery#notificacoes",
+        "/design/evolution/entregador#acompanhamento"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "query": "push",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#direcao",
+        "/product/delivery#notificacoes",
+        "/engineering/architecture#web-push-e-seus-limites"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "query": "notificações push",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/notificacoes-push#"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "query": "notificações",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/uso-movel#"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "query": "notificação",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#",
+        "/product/delivery#notificacoes",
+        "/design/evolution/entregador#acompanhamento"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "query": "push",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#direcao",
+        "/product/delivery#notificacoes",
+        "/engineering/architecture#web-push-e-seus-limites"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "query": "notificações push",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/notificacoes-push#"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "query": "notificações",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/uso-movel#"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "query": "notificação",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#",
+        "/product/delivery#notificacoes",
+        "/design/evolution/entregador#acompanhamento"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "query": "push",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#direcao",
+        "/product/delivery#notificacoes",
+        "/engineering/architecture#web-push-e-seus-limites"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "query": "notificações push",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/notificacoes-push#"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "query": "notificações",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/uso-movel#"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "query": "notificação",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#",
+        "/product/delivery#notificacoes",
+        "/design/evolution/entregador#acompanhamento"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "query": "push",
+      "firstThree": [
+        "/product/backlog/notificacoes-push#direcao",
+        "/product/delivery#notificacoes",
+        "/engineering/architecture#web-push-e-seus-limites"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "query": "notificações push",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/notificacoes-push#"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "query": "notificações",
+      "firstThree": [
+        "/product/delivery#notificacoes",
+        "/engineering/entregador#avisos-no-app-e-fora-dele",
+        "/product/backlog/uso-movel#"
+      ]
+    }
+  ],
+  "errors": [],
+  "checkedAt": "2026-11-17T23:07:40.617Z"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "app": "loja",
+    "files": 12,
+    "unchanged": true
+  },
+  {
+    "app": "entregador",
+    "files": 25,
+    "unchanged": true
+  },
+  {
+    "app": "admin",
+    "files": 28,
+    "unchanged": true
+  },
+  {
+    "app": "marca",
+    "files": 181,
+    "unchanged": true
+  }
+]

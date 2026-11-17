@@ -1,0 +1,19 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "release": {
+    "component": "central",
+    "revision": "a2a8dcafc1693d775821251d5c9df6a0d1664a72",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T22:58:35.054Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ],
+    "packageLockVersion": 3
+  },
+  "htmlMatched": true,
+  "checkedAt": "2026-11-17T23:07:27.889Z"
+}
