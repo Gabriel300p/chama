@@ -405,7 +405,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			},
 			{
 				id: "H02",
-				title: "Web Push para o Entregador",
+				title: "Validar recebimento do Web Push em celulares",
 				status: "Publicado · validação física pendente",
 				problem:
 					"A atualização por SSE exige o app aberto e não demonstra aviso com o celular bloqueado.",

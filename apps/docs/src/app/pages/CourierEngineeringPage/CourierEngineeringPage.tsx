@@ -6,7 +6,12 @@ import { DocPage } from "../DocPage/DocPage";
 import { AuditEvidence } from "./AuditEvidence";
 import { CourierShowcase } from "./CourierShowcase";
 
-const sections = documentSections(body);
+// Preserve the published anchor while giving notifications an explicit heading.
+const sections = documentSections(body).map((section) =>
+	section.id === "notificacoes-e-web-push-no-entregador"
+		? { ...section, id: "avisos-no-app-e-fora-dele" }
+		: section,
+);
 
 export function CourierEngineeringPage() {
 	return (
@@ -50,8 +55,8 @@ export function CourierEngineeringPage() {
 								Use as setas do carrossel ou a lista para mudar de conversa.
 							</li>
 							<li>
-								A ação Ligar abre o discador. Depois da conversa, use a
-								confirmação do card para registrar o atendimento.
+								A ação Ligar abre o discador. Depois da conversa, deslize para
+								informar o retorno; a Loja acompanha e decide o encerramento.
 							</li>
 							<li>
 								Consulte uma conversa anterior e abra a opção de instalação para

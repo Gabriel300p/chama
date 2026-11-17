@@ -4,11 +4,11 @@
 
 O entregador precisa entender quem chamou, qual é o pedido e o que precisa combinar. A conversa reúne essas informações com o telefone da loja e o tempo de espera.
 
-Ler a mensagem ou abrir o discador não confirma o atendimento. O Entregador registra um dos sete resultados: Contato realizado fica Atendido; dispensa informada fica Dispensado; tentativas e impedimentos continuam Pendentes. A Loja pode contestar o encerramento em até 24 horas. Isso mantém o significado do status igual para Loja, Entregador e Admin.
+Ler a mensagem, abrir uma notificação ou o discador não informa que houve retorno. Depois da conversa, o Entregador desliza para informar o retorno; a Loja então pode finalizar, dispensar ou reabrir conforme os prazos de B11. Isso mantém o significado do status igual para Loja, Entregador e Admin.
 
-## Avisos no app e fora dele
+## Notificações e Web Push no Entregador
 
-A gaveta de avisos e o Web Push opcional já estão publicados. SSE atualiza os dados com a página conectada; Web Push tenta avisar fora da página. Um novo contato pode gerar push e um único lembrete ao atingir o tempo de atenção do Admin. Falha do canal externo não desfaz o registro.
+As notificações internas, a gaveta de avisos e o Web Push opcional já estão implementados e publicados. SSE atualiza os dados com a página conectada; Web Push tenta avisar fora da página. Um novo contato pode gerar push e um único lembrete ao atingir o tempo de atenção do Admin. Falha do canal externo não desfaz o registro.
 
 O [guia na entrega atual](https://chama-central.vercel.app/product/delivery#notificacoes) reúne permissão, instalação, abertura, recuperação e o roteiro físico de H01/H02/V02. O vínculo dura duas horas; o app com permissão já concedida tenta recuperá-lo quando expira. O servidor mantém inscrições em memória e reiniciar exige novo vínculo.
 
