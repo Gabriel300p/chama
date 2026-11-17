@@ -55,8 +55,8 @@ function StatusDistribution({
 								cy="80"
 								r="64"
 								fill="none"
-								strokeWidth="16"
-								className="stroke-admin-cream"
+								strokeWidth="12"
+								className="stroke-muted-foreground/55"
 							/>
 							{rate !== null && (
 								<motion.circle
@@ -139,7 +139,7 @@ function StatusDistribution({
 						<span className="inline-flex items-center gap-2 text-muted-foreground">
 							<span
 								aria-hidden="true"
-								className={`size-2 rounded-full ${item.status === "attended" ? "bg-admin-teal ring-1 ring-admin-cream" : item.status === "pending" ? "bg-warning" : "bg-muted-foreground/55"}`}
+								className={`size-2 rounded-full ${item.status === "attended" ? "bg-admin-teal" : item.status === "pending" ? "bg-warning" : "bg-muted-foreground/55"}`}
 							/>
 							{item.label}
 						</span>
