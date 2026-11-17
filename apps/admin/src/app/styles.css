@@ -10,11 +10,11 @@
 	--chama-ui-text-primary: #f2f1ef;
 	--chama-ui-text-secondary: #aaa7a3;
 	--chama-ui-border-subtle: #ffffff1a;
-	--chama-ui-success: #63e6ae;
+	--chama-ui-success: var(--admin-teal);
 	--chama-ui-warning: #ffb27d;
 	--admin-shell: #141617;
 	--admin-cream: #fef3c7;
-	--admin-sage: #a7c4b5;
+	--admin-teal: #2dd4bf;
 	--admin-selection: #252729;
 	--admin-nav-light:
 		inset 0 1px 0 #ffffff08, inset 0 0 0 1px #ea580c26, 0 6px 24px #ea580c0a;
@@ -29,7 +29,7 @@
 		inset 0 1px 0 #ffffff09, 0 0 40px #ea580c09, 0 16px 40px #00000020;
 	--admin-cool-light:
 		inset 0 1px 0 #ffffff09, 0 0 40px #134e4a22, 0 16px 40px #00000020;
-	--admin-confirmed-light: 0 0 8px #63e6ae66;
+	--admin-confirmed-light: 0 0 8px #2dd4bf66;
 	--glow: 0 0 20px #ea580c26, 0 8px 24px #ea580c12;
 	--background: var(--chama-ui-background);
 	--foreground: var(--chama-ui-text-primary);
@@ -51,7 +51,7 @@
 .chama-dashboard {
 	--foreground: #f5f5f5;
 	--muted-foreground: #b5b5b5;
-	--status-attended: #86d3a7;
+	--status-attended: var(--chama-ui-success);
 	--status-pending: #f3cc79;
 }
 @layer base {
