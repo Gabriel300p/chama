@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build:portfolio",
-  "outputDirectory": "output/portfolio",
+  "buildCommand": "npm run build:central",
+  "outputDirectory": "output/releases/central",
   "installCommand": "npm ci",
   "rewrites": [
     {
