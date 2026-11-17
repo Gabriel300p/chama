@@ -1,6 +1,8 @@
+import { useContactRuntime } from "@chama/data";
 import { useEffect, useState } from "react";
 
 function useOperationClock(updatedAt: number) {
+	const { service } = useContactRuntime();
 	const [tick, setTick] = useState(Date.now);
 	useEffect(() => {
 		const refresh = () => setTick(Date.now());
@@ -11,7 +13,8 @@ function useOperationClock(updatedAt: number) {
 			document.removeEventListener("visibilitychange", refresh);
 		};
 	}, []);
-	// New SSE snapshots become visible immediately between clock ticks.
-	return new Date(Math.max(tick, updatedAt));
+	// HTTP runtimes use service time so a local clock cannot hide accepted contacts.
+	// Explicit local scenarios retain the original clock and snapshot behavior.
+	return new Date(service.now ? service.now() : Math.max(tick, updatedAt));
 }
 export { useOperationClock };

@@ -15,6 +15,7 @@ import {
 } from "./protocol";
 
 class HttpContactService implements ContactService, AdminOperationService {
+	private serverClock: { time: number; observedAt: number } | undefined;
 	private sessionId: string | undefined;
 	private revisions = { contacts: -1, settings: -1 };
 	private pendingReads = new Set<Promise<unknown>>();
@@ -34,6 +35,23 @@ class HttpContactService implements ContactService, AdminOperationService {
 		private readonly baseUrl = "/api",
 		private readonly visitorSession = false,
 	) {}
+	now() {
+		return this.serverClock
+			? this.serverClock.time +
+					Math.max(0, performance.now() - this.serverClock.observedAt)
+			: Date.now();
+	}
+	private synchronizeClock(date: string | null) {
+		const stamp = date ? Date.parse(date) : NaN;
+		if (!Number.isFinite(stamp)) return;
+		// HTTP Date has second precision. Include its whole second so a newly
+		// accepted contact is never filtered out because of fractional rounding.
+		const time = Math.max(
+			stamp + 1000,
+			this.serverClock ? this.now() : -Infinity,
+		);
+		this.serverClock = { time, observedAt: performance.now() };
+	}
 	private emit(event: ContactServiceEvent) {
 		for (const listener of this.listeners) listener(event);
 	}
@@ -154,6 +172,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 				"unavailable",
 			);
 		}
+		this.synchronizeClock(response.headers.get("date"));
 		return payload;
 	}
 	private trackRead<T>(read: Promise<T>): Promise<T> {

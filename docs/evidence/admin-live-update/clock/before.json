@@ -1,0 +1,16 @@
+{
+  "apiReference": "1238",
+  "createdAt": "2026-11-17T13:13:40.381Z",
+  "browserClock": "2026-11-17T13:11:40.381Z",
+  "before": {
+    "total": "1\n1",
+    "pending": "1\n1",
+    "recentReference": 1
+  },
+  "reloaded": {
+    "total": "1\n1",
+    "pending": "1\n1",
+    "recentReference": 1
+  },
+  "listHasNewest": 0
+}

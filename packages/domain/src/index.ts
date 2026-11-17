@@ -35,6 +35,8 @@ type ContactServiceEvent =
 	| { type: "connection"; status: ContactConnectionStatus };
 type ResetMode = "empty" | "examples";
 interface ContactService {
+	/** Current service time, when the transport can synchronize it. */
+	now?(): number;
 	reset?(mode: ResetMode): Promise<void>;
 	renewSession?(): Promise<void>;
 	subscribe?(listener: (event: ContactServiceEvent) => void): () => void;
