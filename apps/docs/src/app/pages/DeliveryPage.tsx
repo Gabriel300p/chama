@@ -1,11 +1,20 @@
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import verificationDownload from "../../../../../docs/entrega-final/avaliacao.json?url&no-inline";
 import review from "../../../../../docs/entrega-final/README.md?raw";
 import reviewDownload from "../../../../../docs/entrega-final/README.md?url&no-inline";
 import notifications from "../../../../../docs/product/notificacoes-entregador.md?raw";
-import { DemoLinks } from "../../shared/components/DemoLinks";
 import { DocumentContent } from "../../shared/components/DocumentContent/DocumentContent";
+import { demoOrigin, ProductApps } from "../../shared/content/product-apps";
 import { DocPage } from "./DocPage/DocPage";
+
+const appDescriptions = {
+	loja: "Solicitação com revisão, máscara do telefone, confirmação de duplicidade, acompanhamento, histórico e decisão de finalizar, dispensar ou reabrir com os prazos de B11.",
+	entregador:
+		"Contato em foco, navegação da fila, discador, deslize direto para informar retorno, avanço da fila, histórico, notificações no app, PWA e Web Push opcional.",
+	admin:
+		"Indicadores, consulta completa, três estados, origem do encerramento, reaberturas, filtros, paginação, CSV, diretórios, disponibilidade e tempo de atenção.",
+};
 
 function DeliveryPage() {
 	return (
@@ -20,39 +29,38 @@ function DeliveryPage() {
 					content: (
 						<>
 							<div className="grid gap-6 lg:grid-cols-3">
-								{[
-									{
-										name: "Loja",
-										text: "Solicitação com revisão, máscara do telefone, confirmação de duplicidade, acompanhamento, histórico e decisão de finalizar, dispensar ou reabrir com os prazos de B11.",
-									},
-									{
-										name: "Entregador",
-										text: "Contato em foco, navegação da fila, discador, deslize direto para informar retorno, avanço da fila, histórico, notificações no app, PWA e Web Push opcional.",
-									},
-									{
-										name: "Admin",
-										text: "Indicadores, consulta completa, três estados, origem do encerramento, reaberturas, filtros, paginação, CSV, diretórios, disponibilidade e tempo de atenção.",
-									},
-								].map((app) => (
-									<div key={app.name} className="rounded-xl bg-card p-5">
-										<h3 className="font-display text-lg font-medium">
-											{app.name}
-										</h3>
+								{ProductApps.map((app) => (
+									<article
+										key={app.key}
+										aria-labelledby={`delivery-${app.key}-title`}
+										className="rounded-xl bg-card p-5"
+									>
+										<div className="flex items-center justify-between gap-3">
+											<h3
+												id={`delivery-${app.key}-title`}
+												className="font-display text-lg font-medium"
+											>
+												{app.name}
+											</h3>
+											<a
+												href={demoOrigin(app)}
+												target="_blank"
+												rel="noreferrer"
+												aria-label={`Abrir ${app.name} (abre em nova aba)`}
+												className="grid size-11 shrink-0 place-items-center rounded-lg transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+											>
+												<ArrowUpRight
+													size={20}
+													className="text-identity-orange"
+													aria-hidden="true"
+												/>
+											</a>
+										</div>
 										<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-											{app.text}
+											{appDescriptions[app.key]}
 										</p>
-										{app.name === "Entregador" && (
-											<p className="mt-4 text-sm">
-												<Link to="/product/delivery" hash="notificacoes">
-													Como funcionam as notificações e o Web Push
-												</Link>
-											</p>
-										)}
-									</div>
+									</article>
 								))}
-							</div>
-							<div className="mt-6">
-								<DemoLinks />
 							</div>
 							<p className="mt-6">
 								A Central reúne regras, jornadas, diagramas, marca, componentes,

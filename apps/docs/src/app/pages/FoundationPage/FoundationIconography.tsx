@@ -44,11 +44,11 @@ export function FoundationIconography() {
 				title="Uma família, diferentes papéis."
 				description="Uma seleção de Phosphor Icons usada na linguagem do Chama. As amostras ampliadas revelam o traço; na interface, o tamanho acompanha o texto e o controle."
 			>
-				<div className="grid grid-cols-2 overflow-hidden rounded-2xl bg-identity-cream text-identity-teal sm:grid-cols-3 sm:rounded-3xl">
+				<div className="grid grid-cols-2 overflow-hidden rounded-2xl bg-identity-teal text-white sm:grid-cols-3 sm:rounded-3xl">
 					{examples.map(({ Icon, label, meaning }) => (
 						<div
 							key={label}
-							className="flex min-h-52 flex-col items-start justify-between border-b border-r border-identity-teal/20 p-5 sm:min-h-64 sm:p-8"
+							className="flex min-h-52 flex-col items-start justify-between border-b border-r border-white/20 p-5 sm:min-h-64 sm:p-8"
 						>
 							<Icon size={48} weight="regular" aria-hidden="true" />
 							<div>
