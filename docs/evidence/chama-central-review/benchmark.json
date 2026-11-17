@@ -1,0 +1,335 @@
+{
+  "at": "2026-11-16T23:38:59.677Z",
+  "localSource": {
+    "revision": "0db17801ec87027236c6d743a499a0baacfcd3e2",
+    "dirty": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "notes": [
+    "Fresh browser contexts; no network or CPU throttling",
+    "gzip bytes recomputed at the same compression level; server transfer sizes are not comparable with a local preview",
+    "CDP heap excludes decoded bitmaps/GPU; warm modules and browser history can retain memory"
+  ],
+  "samples": [
+    {
+      "release": {
+        "revision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T23:33:25.125Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "previousCentralRevision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+        "retainedAppsRevision": "5704a628d0e4d3d449de7b7e4cfad5325bdfd8f5",
+        "updatedApps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin"
+        ],
+        "brandKit": "2.1.3",
+        "brandAssetsRevision": "67f044670f88165406ffa03c57658c0c208b43af",
+        "technicalSheets": 1,
+        "apiSourceRevision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+        "classroomSubmission": false,
+        "previousDocumentationRevision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+        "retainedConsumerSourceFingerprint": "092ef77cceb51fa3afd5a041cbbb536d8a6a811f05cd6dfa5b363f2117ae7e63",
+        "integratedDocumentationRevision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "mockBase": "three-stores-sixty-completed-fourteen-days"
+      },
+      "origin": "https://chama-portfolio.vercel.app",
+      "reducedMotion": "reduce",
+      "javascriptBytes": 869671,
+      "standardGzipBytes": 265586,
+      "javascriptFiles": [
+        {
+          "path": "/assets/index-CgTuDo06.js",
+          "bytes": 834390
+        },
+        {
+          "path": "/assets/react-dom-NcVFnNBJ.js",
+          "bytes": 12201
+        },
+        {
+          "path": "/assets/link-CedI6wE0.js",
+          "bytes": 23080
+        }
+      ],
+      "imageBytes": 3460087,
+      "images": [
+        {
+          "path": "/assets/loja-v2-BTKuHVIz.png",
+          "bytes": 1140002
+        },
+        {
+          "path": "/assets/entregador-v1-BGw0-sSk.png",
+          "bytes": 1154837
+        },
+        {
+          "path": "/assets/operacao-v2-CBT9WXX7.png",
+          "bytes": 1165248
+        }
+      ],
+      "initial": {
+        "name": "cold-home",
+        "heapBytes": 4588272,
+        "DOMNodes": 589,
+        "activeReducedListeners": 79,
+        "mediaQueries": 238
+      },
+      "cycles": [
+        {
+          "name": "cycle-1",
+          "heapBytes": 7216760,
+          "DOMNodes": 626,
+          "activeReducedListeners": 79,
+          "mediaQueries": 614
+        },
+        {
+          "name": "cycle-2",
+          "heapBytes": 8338656,
+          "DOMNodes": 625,
+          "activeReducedListeners": 79,
+          "mediaQueries": 1388
+        },
+        {
+          "name": "cycle-3",
+          "heapBytes": 8657444,
+          "DOMNodes": 859,
+          "activeReducedListeners": 79,
+          "mediaQueries": 2162
+        },
+        {
+          "name": "cycle-4",
+          "heapBytes": 8822428,
+          "DOMNodes": 625,
+          "activeReducedListeners": 79,
+          "mediaQueries": 2936
+        }
+      ]
+    },
+    {
+      "release": {
+        "revision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "sourceDirty": false,
+        "builtAt": "2026-11-16T23:33:25.125Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "previousCentralRevision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+        "retainedAppsRevision": "5704a628d0e4d3d449de7b7e4cfad5325bdfd8f5",
+        "updatedApps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin"
+        ],
+        "brandKit": "2.1.3",
+        "brandAssetsRevision": "67f044670f88165406ffa03c57658c0c208b43af",
+        "technicalSheets": 1,
+        "apiSourceRevision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+        "classroomSubmission": false,
+        "previousDocumentationRevision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+        "retainedConsumerSourceFingerprint": "092ef77cceb51fa3afd5a041cbbb536d8a6a811f05cd6dfa5b363f2117ae7e63",
+        "integratedDocumentationRevision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "mockBase": "three-stores-sixty-completed-fourteen-days"
+      },
+      "origin": "https://chama-portfolio.vercel.app",
+      "reducedMotion": "no-preference",
+      "javascriptBytes": 869671,
+      "standardGzipBytes": 265586,
+      "javascriptFiles": [
+        {
+          "path": "/assets/index-CgTuDo06.js",
+          "bytes": 834390
+        },
+        {
+          "path": "/assets/react-dom-NcVFnNBJ.js",
+          "bytes": 12201
+        },
+        {
+          "path": "/assets/link-CedI6wE0.js",
+          "bytes": 23080
+        }
+      ],
+      "imageBytes": 150010,
+      "images": [
+        {
+          "path": "/assets/loja-base-27Q2_6X3.webp",
+          "bytes": 36218
+        },
+        {
+          "path": "/assets/loja-detail-DF03yZW-.webp",
+          "bytes": 15180
+        },
+        {
+          "path": "/assets/entregador-base-CFTpxb3X.webp",
+          "bytes": 34370
+        },
+        {
+          "path": "/assets/entregador-detail-D2Fmhhrl.webp",
+          "bytes": 15826
+        },
+        {
+          "path": "/assets/operacao-base-DVq30Y4m.webp",
+          "bytes": 37150
+        },
+        {
+          "path": "/assets/operacao-detail-Daq4UPrO.webp",
+          "bytes": 11266
+        }
+      ],
+      "initial": {
+        "name": "cold-home",
+        "heapBytes": 4833452,
+        "DOMNodes": 595,
+        "activeReducedListeners": 79,
+        "mediaQueries": 238
+      },
+      "cycles": []
+    },
+    {
+      "origin": "http://127.0.0.1:4682",
+      "reducedMotion": "reduce",
+      "javascriptBytes": 530981,
+      "standardGzipBytes": 166548,
+      "javascriptFiles": [
+        {
+          "path": "/assets/index-B8KYNHyt.js",
+          "bytes": 522261
+        },
+        {
+          "path": "/assets/jsx-runtime-D8nDyRPw.js",
+          "bytes": 8720
+        }
+      ],
+      "imageBytes": 150010,
+      "images": [
+        {
+          "path": "/assets/loja-base-27Q2_6X3.webp",
+          "bytes": 36218
+        },
+        {
+          "path": "/assets/loja-detail-DF03yZW-.webp",
+          "bytes": 15180
+        },
+        {
+          "path": "/assets/entregador-base-CFTpxb3X.webp",
+          "bytes": 34370
+        },
+        {
+          "path": "/assets/entregador-detail-D2Fmhhrl.webp",
+          "bytes": 15826
+        },
+        {
+          "path": "/assets/operacao-base-DVq30Y4m.webp",
+          "bytes": 37150
+        },
+        {
+          "path": "/assets/operacao-detail-Daq4UPrO.webp",
+          "bytes": 11266
+        }
+      ],
+      "initial": {
+        "name": "cold-home",
+        "heapBytes": 4167976,
+        "DOMNodes": 600,
+        "activeReducedListeners": 1,
+        "mediaQueries": 2
+      },
+      "cycles": [
+        {
+          "name": "cycle-1",
+          "heapBytes": 7902524,
+          "DOMNodes": 637,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        },
+        {
+          "name": "cycle-2",
+          "heapBytes": 8332044,
+          "DOMNodes": 649,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        },
+        {
+          "name": "cycle-3",
+          "heapBytes": 8529908,
+          "DOMNodes": 649,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        },
+        {
+          "name": "cycle-4",
+          "heapBytes": 8638376,
+          "DOMNodes": 645,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        }
+      ]
+    },
+    {
+      "origin": "http://127.0.0.1:4682",
+      "reducedMotion": "no-preference",
+      "javascriptBytes": 530981,
+      "standardGzipBytes": 166548,
+      "javascriptFiles": [
+        {
+          "path": "/assets/index-B8KYNHyt.js",
+          "bytes": 522261
+        },
+        {
+          "path": "/assets/jsx-runtime-D8nDyRPw.js",
+          "bytes": 8720
+        }
+      ],
+      "imageBytes": 150010,
+      "images": [
+        {
+          "path": "/assets/loja-base-27Q2_6X3.webp",
+          "bytes": 36218
+        },
+        {
+          "path": "/assets/loja-detail-DF03yZW-.webp",
+          "bytes": 15180
+        },
+        {
+          "path": "/assets/entregador-base-CFTpxb3X.webp",
+          "bytes": 34370
+        },
+        {
+          "path": "/assets/entregador-detail-D2Fmhhrl.webp",
+          "bytes": 15826
+        },
+        {
+          "path": "/assets/operacao-base-DVq30Y4m.webp",
+          "bytes": 37150
+        },
+        {
+          "path": "/assets/operacao-detail-Daq4UPrO.webp",
+          "bytes": 11266
+        }
+      ],
+      "initial": {
+        "name": "cold-home",
+        "heapBytes": 4358620,
+        "DOMNodes": 603,
+        "activeReducedListeners": 1,
+        "mediaQueries": 2
+      },
+      "cycles": []
+    }
+  ],
+  "passed": true
+}

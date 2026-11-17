@@ -1,0 +1,29 @@
+{
+  "node": "v22.23.3",
+  "measurement": "7 repeats, median wall time, same process; microbenchmark, not browser latency",
+  "results": [
+    {
+      "size": 184,
+      "scenario": "filter 7d + sort reference + pages 1..5",
+      "beforeMs": 4.127631000000008,
+      "afterMs": 0.20692200000002003
+    },
+    {
+      "size": 2000,
+      "scenario": "filter 7d + sort reference + pages 1..5",
+      "beforeMs": 27.613822000000027,
+      "afterMs": 1.490940999999907
+    },
+    {
+      "size": 10000,
+      "scenario": "filter 7d + sort reference + pages 1..5",
+      "beforeMs": 158.58763399999998,
+      "afterMs": 7.652609000000211
+    },
+    {
+      "scenario": "format 2000 dates",
+      "beforeMs": 215.04965300000003,
+      "afterMs": 4.944868000000042
+    }
+  ]
+}

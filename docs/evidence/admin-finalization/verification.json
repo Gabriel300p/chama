@@ -1,0 +1,347 @@
+{
+  "verifiedAt": "2026-11-16T21:42:28.637636+00:00",
+  "scope": "Admin e Central; outras frentes somente no fluxo integrado; sem Classroom",
+  "unit": {
+    "totalPassed": 91,
+    "adminPassed": 29,
+    "projects": 7,
+    "tasksFromCache": 5
+  },
+  "static": {
+    "adminTypecheck": "passed",
+    "docsTypecheck": "passed",
+    "lint": "passed",
+    "boundaries": {
+      "passed": true,
+      "sourceFiles": 453
+    },
+    "technicalInventory": {
+      "technologies": 23,
+      "passed": true
+    }
+  },
+  "checks": {
+    "integrationPrivate": {
+      "origins": {
+        "admin": "http://127.0.0.1:4665",
+        "loja": "http://127.0.0.1:4666",
+        "courier": "http://127.0.0.1:4667"
+      },
+      "api": "http://127.0.0.1:4359",
+      "checks": [
+        {
+          "name": "CA01/CA10: perfis separados e Entregador vazio",
+          "passed": true
+        },
+        {
+          "name": "CA09: formulário limpo acompanha outra aba; edição local é preservada",
+          "passed": true
+        },
+        {
+          "name": "Falha ao salvar mantém rascunho e não anuncia sucesso",
+          "passed": true
+        },
+        {
+          "name": "Reinício informa o alcance compartilhado; cancelar preserva dados e rascunho",
+          "passed": true
+        },
+        {
+          "name": "CA02–CA06/CA11: referência livre chega diretamente ao Entregador e Admin",
+          "passed": true
+        },
+        {
+          "name": "CA07–CA08: ler não confirma; confirmação explícita altera filtro do Admin",
+          "passed": true
+        },
+        {
+          "name": "CA09: pausa impede envio, retomar permite; limiar não confirma contatos",
+          "passed": true
+        },
+        {
+          "name": "Reset vazio e exemplos atualizam a outra aba e restauram configurações",
+          "passed": true
+        },
+        {
+          "name": "CA09: tempo de atenção muda destaque sem confirmar atendimento",
+          "passed": true
+        },
+        {
+          "name": "Falha inicial difere de snapshot desatualizado",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "axe": [
+        {
+          "name": "configurações com rascunho e atualização externa",
+          "violations": []
+        },
+        {
+          "name": "contatos confirmados",
+          "violations": []
+        }
+      ]
+    },
+    "integrationPublicBuild": {
+      "origins": {
+        "admin": "http://127.0.0.1:4668",
+        "loja": "http://127.0.0.1:4666",
+        "courier": "http://127.0.0.1:4667"
+      },
+      "api": "http://127.0.0.1:4359",
+      "checks": [
+        {
+          "name": "CA01/CA10: perfis separados e Entregador vazio",
+          "passed": true
+        },
+        {
+          "name": "CA09: formulário limpo acompanha outra aba; edição local é preservada",
+          "passed": true
+        },
+        {
+          "name": "Falha ao salvar mantém rascunho e não anuncia sucesso",
+          "passed": true
+        },
+        {
+          "name": "Reinício informa o alcance compartilhado; cancelar preserva dados e rascunho",
+          "passed": true
+        },
+        {
+          "name": "CA02–CA06/CA11: referência livre chega diretamente ao Entregador e Admin",
+          "passed": true
+        },
+        {
+          "name": "CA07–CA08: ler não confirma; confirmação explícita altera filtro do Admin",
+          "passed": true
+        },
+        {
+          "name": "CA09: pausa impede envio, retomar permite; limiar não confirma contatos",
+          "passed": true
+        },
+        {
+          "name": "Reset vazio e exemplos atualizam a outra aba e restauram configurações",
+          "passed": true
+        },
+        {
+          "name": "CA09: tempo de atenção muda destaque sem confirmar atendimento",
+          "passed": true
+        },
+        {
+          "name": "Falha inicial difere de snapshot desatualizado",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "axe": [
+        {
+          "name": "configurações com rascunho e atualização externa",
+          "violations": []
+        },
+        {
+          "name": "contatos confirmados",
+          "violations": []
+        }
+      ]
+    },
+    "dashboard": {
+      "origin": "http://127.0.0.1:4665",
+      "live": false,
+      "results": [
+        {
+          "name": "Cohort totals, smooth curve, ring and shared period",
+          "passed": true
+        },
+        {
+          "name": "Filtered destinations, contact detail, activity and focus",
+          "passed": true
+        },
+        {
+          "name": "Desktop composition, three lower cards, mobile priority and brand",
+          "passed": true
+        },
+        {
+          "name": "Rollover keeps old pending contacts and handles no records",
+          "passed": true
+        },
+        {
+          "name": "Fluid counts, bars and ring honor reduced motion",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "writes": []
+    },
+    "central": {
+      "origin": "http://127.0.0.1:4669",
+      "checks": [
+        "Página do Admin: seis exemplos, tabelas, ambos os temas, 320/390/1440px sem overflow",
+        "Contexto e link funcional em /product/delivery",
+        "Contexto e link funcional em /product/traceability",
+        "Contexto e link funcional em /engineering/process",
+        "Preservado /",
+        "Preservado /engineering/entregador",
+        "Preservado /engineering/architecture",
+        "Preservado /product/backlog",
+        "Preservado /components/contact-detail",
+        "Preservado /apresentacao"
+      ],
+      "axe": [
+        {
+          "theme": "light",
+          "violations": []
+        },
+        {
+          "theme": "dark",
+          "violations": []
+        }
+      ],
+      "errors": []
+    }
+  },
+  "dashboardAxe": {
+    "axe-dashboard-1024.json": [],
+    "axe-dashboard-1440.json": [],
+    "axe-dashboard-320.json": [],
+    "axe-dashboard-390.json": [],
+    "axe-empty.json": [],
+    "axe-detail.json": []
+  },
+  "visualReview": [
+    "dashboard 1440px: composição aprovada preservada",
+    "Central dark 390px: leitura e navegação conferidas"
+  ],
+  "limits": [
+    "Não é pesquisa com usuários ou benchmark de performance.",
+    "Push externo é evolução posterior; validação física permanece na trilha do Entregador.",
+    "Não houve submissão ao Classroom."
+  ],
+  "convergence": {
+    "publishedDocumentationRevision": "99e865a74f29e128f7fa47f162539f04bfb09c48",
+    "previousConcurrentDeployment": "dpl_83ExkzhL83iFujBjjYbzAa2BX4rp",
+    "restoredBeforeIntegration": true,
+    "preserved": [
+      "fichas técnicas de IA, arquitetura e tecnologias",
+      "navegação consolidada e redirecionamentos legados"
+    ],
+    "checks": {
+      "origin": "http://127.0.0.1:4669",
+      "checks": [
+        "Página do Admin: seis exemplos, tabelas, ambos os temas, 320/390/1440px sem overflow",
+        "Contexto e link funcional em /product/delivery",
+        "Contexto e link funcional em /product/traceability",
+        "Contexto e link funcional em /engineering/process",
+        "Preservado /",
+        "Preservado /engineering/entregador",
+        "Preservado /engineering/architecture",
+        "Preservado /product/backlog",
+        "Preservado /components/contact-detail",
+        "Preservado /apresentacao"
+      ],
+      "axe": [
+        {
+          "theme": "light",
+          "violations": []
+        },
+        {
+          "theme": "dark",
+          "violations": []
+        }
+      ],
+      "errors": []
+    },
+    "technicalBrowser": {
+      "origin": "http://127.0.0.1:4669",
+      "checkedAt": "2026-11-16T21:53:04.072Z",
+      "checks": [
+        "/engineering/architecture: source/template/provenance downloads match; both themes at 320/390/1440px; Axe",
+        "/engineering/technologies: source/template/provenance downloads match; both themes at 320/390/1440px; Axe",
+        "/engineering/process: source/template/provenance downloads match; both themes at 320/390/1440px; Axe",
+        "historical diagrams are explicit, loaded on request; existing A02 hash selects the historical sheet",
+        "23 versioned technology rows; navigation between sheets, focus and distinction of planned AI",
+        "published Central structure, courier chapters and legacy presentation redirect preserved"
+      ],
+      "audits": [
+        {
+          "path": "/engineering/architecture",
+          "theme": "light",
+          "violations": []
+        },
+        {
+          "path": "/engineering/architecture",
+          "theme": "dark",
+          "violations": []
+        },
+        {
+          "path": "/engineering/technologies",
+          "theme": "light",
+          "violations": []
+        },
+        {
+          "path": "/engineering/technologies",
+          "theme": "dark",
+          "violations": []
+        },
+        {
+          "path": "/engineering/process",
+          "theme": "light",
+          "violations": []
+        },
+        {
+          "path": "/engineering/process",
+          "theme": "dark",
+          "violations": []
+        }
+      ],
+      "errors": [],
+      "passed": true
+    }
+  },
+  "publishedAdmin": {
+    "private": {
+      "origin": "https://pure-pandora.tail323ebb.ts.net:20443",
+      "live": true,
+      "results": [
+        {
+          "name": "Cohort totals, smooth curve, ring and shared period",
+          "passed": true
+        },
+        {
+          "name": "Filtered destinations, contact detail, activity and focus",
+          "passed": true
+        },
+        {
+          "name": "Desktop composition, three lower cards, mobile priority and brand",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "writes": [],
+      "bootstraps": []
+    },
+    "public": {
+      "origin": "https://chama-admin.vercel.app",
+      "live": true,
+      "results": [
+        {
+          "name": "Cohort totals, smooth curve, ring and shared period",
+          "passed": true
+        },
+        {
+          "name": "Filtered destinations, contact detail, activity and focus",
+          "passed": true
+        },
+        {
+          "name": "Desktop composition, three lower cards, mobile priority and brand",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "writes": [],
+      "bootstraps": [
+        "https://chama-admin.vercel.app/api/demo/session",
+        "https://chama-admin.vercel.app/api/demo/session",
+        "https://chama-admin.vercel.app/api/demo/session"
+      ]
+    }
+  }
+}
