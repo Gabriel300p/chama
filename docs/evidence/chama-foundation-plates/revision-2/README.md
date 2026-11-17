@@ -19,3 +19,7 @@ Prévia READY: [Cores](https://chama-portfolio-op8k42k0q-gabriel300ps-projects.v
 ### Avanço paralelo da produção
 
 Durante a preparação da prévia, a produção avançou de `492ba4074274a129c12e90f578f68ca5bcd104da` para `9c3c2da59b9eed761dd9b3e8184fc21e0e1e6687`, com uma reorganização ampla da Central (`app/layout`, entre outros). Esta tarefa criou somente deploy de ambiente preview e não promoveu domínio. Por isso, a comparação “produção inalterada” falhou: os arquivos da prévia foram conferidos, mas a produção foi atualizada por outra frente. Não foi feito reset nem rebase sobre trabalho concorrente. A prévia visual continua isolada; antes de uma publicação final, portar os capítulos e o registro de navegação para a estrutura nova e repetir as verificações pertinentes. A aprovação visual desta revisão ainda está pendente.
+
+### Retorno de Gabriel · 17/11/2026
+
+Após receber a segunda revisão, Gabriel respondeu: “Beleza, melhorou”. O retorno positivo se refere à apresentação revisada do design system da Central. Mantemos essa direção para próximos ajustes; a mensagem não solicita publicação nem integração. A integração com a estrutura atual da produção permanece pendente.
