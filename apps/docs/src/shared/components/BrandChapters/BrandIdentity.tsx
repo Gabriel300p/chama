@@ -17,7 +17,7 @@ const colors = [
 	},
 	{
 		name: "Teal",
-		hex: "#134E4A",
+		hex: "#164D49",
 		role: "Apoio e fundos",
 		className: "bg-identity-teal",
 	},

@@ -55,7 +55,7 @@ export function Palette() {
 				>
 					<strong>Teal</strong>
 					<span>Apoio</span>
-					<code>#134E4A</code>
+					<code>#164D49</code>
 				</div>
 				<div
 					className={
