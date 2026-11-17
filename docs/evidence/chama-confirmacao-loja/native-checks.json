@@ -12,5 +12,14 @@
   "lintProjects": 14,
   "builtTargets": 6,
   "browserFlowScenarios": 9,
-  "browserRegressionScenarios": 10
+  "browserRegressionScenarios": 10,
+  "clockFollowup": {
+    "checks": [
+      "chama-mock: typecheck, test, lint",
+      "api: typecheck, test, lint"
+    ],
+    "result": "passed",
+    "reason": "prazo ancorado no mesmo instante registrado para o retorno; relógio avançando entre chamadas",
+    "checkedAt": "2026-11-17T22:20:04.873170+00:00"
+  }
 }

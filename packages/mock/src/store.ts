@@ -181,13 +181,13 @@ class ContactStore {
 		this.receipts = new Map(receipts);
 	}
 	/** Settles each elapsed review exactly once, at its original deadline. */
-	expireReviews() {
+	expireReviews(now = this.now()) {
 		let changed = false;
 		this.contacts = this.contacts.map((c) => {
 			if (
 				c.status !== "awaiting_store" ||
 				!c.storeReviewDeadlineAt ||
-				this.now() < Date.parse(c.storeReviewDeadlineAt)
+				now < Date.parse(c.storeReviewDeadlineAt)
 			)
 				return c;
 			changed = true;
@@ -218,7 +218,8 @@ class ContactStore {
 		action: "confirm" | "finalize" | "dismiss" | "reopen",
 	) {
 		this.assertSession(input.sessionId);
-		this.expireReviews();
+		const changedAt = this.now();
+		this.expireReviews(changedAt);
 		const signature = JSON.stringify({ id, action, input });
 		const prior = this.receipts.get(input.operationId);
 		if (prior) {
@@ -269,7 +270,7 @@ class ContactStore {
 				undefined,
 				"reopen_expired",
 			);
-		const at = new Date(this.now()).toISOString(),
+		const at = new Date(changedAt).toISOString(),
 			eventId = crypto.randomUUID();
 		const status =
 			action === "confirm"
@@ -302,7 +303,7 @@ class ContactStore {
 						: contact.attendedAt,
 			storeReviewDeadlineAt:
 				action === "confirm"
-					? new Date(this.now() + 86400000).toISOString()
+					? new Date(changedAt + 86400000).toISOString()
 					: null,
 			closedAt: status === "closed" ? at : null,
 			closureKind:

@@ -259,3 +259,19 @@ describe("B11 revisado · decisão da Loja", () => {
 		);
 	});
 });
+
+it("ancora as 24 horas no mesmo instante registrado, mesmo com relógio avançando entre chamadas", () => {
+	let tick = Date.parse("2026-11-17T12:00:00Z");
+	const store = new ContactStore([], Infinity, () => tick++);
+	const contact = store.create("esquina", request, "create");
+	const informed = store.confirmReturn(contact.id, {
+		courierId: contact.courierId,
+		expectedVersion: 0,
+		sessionId: store.sessionId,
+		operationId: "confirm",
+	}).contact;
+	expect(
+		Date.parse(informed.storeReviewDeadlineAt ?? "") -
+			Date.parse(informed.courierConfirmedAt ?? ""),
+	).toBe(REOPEN_WINDOW_MS);
+});
