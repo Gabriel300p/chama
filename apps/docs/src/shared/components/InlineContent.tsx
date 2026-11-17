@@ -23,9 +23,7 @@ function InlineContent({ text }: { text: string }) {
 				const code = match[1].match(
 					/^(?:F0[0-8](?:\.[12])?|[AS]0[1-3]|B01|V00|J0[1-3])\b/,
 				)?.[0];
-				const artifact = code
-					? ArtifactRoutes[code.split("./InlineContent")[0]]
-					: undefined;
+				const artifact = code ? ArtifactRoutes[code.split(".")[0]] : undefined;
 				if (artifact)
 					return (
 						<Link key={key} to={artifact.path} hash={`diagram-${code}`}>

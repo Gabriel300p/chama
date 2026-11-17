@@ -50,6 +50,12 @@ function Overview() {
 						</div>
 					</div>
 				</div>
+				<Link
+					to="/design/creative-process"
+					className="mb-8 inline-flex min-h-12 items-center gap-3 text-sm font-semibold text-brand-link underline underline-offset-4"
+				>
+					Como o Chama ganhou forma <span aria-hidden="true">→</span>
+				</Link>
 				<AppCards />
 				<p className="mt-5 text-xs leading-relaxed text-muted-foreground">
 					Produto fictício para o desafio da WeFit · Gabriel · Ilustrações de

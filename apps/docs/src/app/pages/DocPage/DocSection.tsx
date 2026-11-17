@@ -22,7 +22,7 @@ function DocSection({
   [&_.brand-download]:inline-flex [&_.brand-download]:items-center [&_.brand-download]:min-h-12 [&_.brand-download]:py-3.5 [&_.brand-download]:px-5
   [&_.brand-download]:rounded-lg [&_.brand-download]:bg-(--chama-ui-action-background) [&_.brand-download]:text-(--chama-ui-action-text)
   [&_.brand-download]:font-[650] [&_.brand-download]:no-underline [&_.brand-panel_figcaption]:text-inherit [&_.brand-symbol-row_figcaption]:text-inherit
-  py-10 scroll-mt-27.5 [&:first-of-type]:border-t [&:first-of-type]:[border-top-style:solid] [&:first-of-type]:border-t-(--border)
+  py-10 scroll-mt-28 [&:first-of-type]:border-t [&:first-of-type]:[border-top-style:solid] [&:first-of-type]:border-t-(--border)
   [&_h2]:text-size-[26px] [&_h2]:leading-tight [&_h2]:tracking-[-0.02em] [&_h2]:max-w-[32ch] [&_h3]:leading-[1.4] [&_p]:max-w-[76ch]
   [&_:where(p,_li,_td)]:wrap-break-word [&_ul:not([class])]:max-w-[76ch] [&_ol:not([class])]:max-w-[76ch] [&_li]:my-4 [&_pre]:rounded-lg
   [&_pre]:leading-[1.8] [&_figure]:min-w-0 [&_.docs-editorial-list]:list-none [&_.docs-editorial-list]:pl-0 max-760:py-8 max-760:[&_h2]:text-size-2xl

@@ -42,7 +42,9 @@
     "./composites/toast": "./src/composites/Toast/index.ts",
     "./composites/service-notice": "./src/composites/ServiceNotice/ServiceNotice.tsx",
     "./composites/contact-detail": "./src/composites/ContactDetail/ContactDetail.tsx",
-    "./tailwind-theme.css": "./src/tailwind-theme.css"
+    "./tailwind-theme.css": "./src/tailwind-theme.css",
+    "./command": "./src/primitives/ported/command.tsx",
+    "./dialog": "./src/primitives/ported/dialog.tsx"
   },
   "dependencies": {
     "@chama/assets": "*",

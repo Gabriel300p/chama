@@ -1,5 +1,7 @@
 # Refinamento de arquitetura — 17/11/2026
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 ## Contrato da entrega
 
 Revisar apps e packages preservando apresentação, comportamento, exports, props e protocolo HTTP/SSE. Tailwind no JSX é o padrão; CVA expressa variantes reais. Componentes têm arquivos nomeados; `index.ts` define APIs públicas. Apps compõem rotas e providers; features possuem comportamento; shared contém reutilização comprovada.

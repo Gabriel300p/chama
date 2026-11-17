@@ -1,23 +1,22 @@
-# Chama · contexto aprovado
+# Produto · Chama
 
-## Platform
-Web. Loja e admin desktop responsivos; entregador orientado ao celular.
+A loja pede retorno sem conhecer o telefone pessoal do entregador. O entregador recebe mensagem e telefone de retorno e confirma que conversou. O Admin acompanha os registros. **Atendimento significa conversa confirmada, não entrega concluída.**
 
-## Público e tarefa
-Pessoas não técnicas. A loja pede retorno sem expor o celular pessoal do entregador. O entregador lê o contexto, liga e confirma que conversou. O admin acompanha os registros. Atendimento significa conversa realizada, não entrega concluída.
+## Entrega atual
 
-## Stack
-Nx, npm workspaces, React, TanStack Router/Query, shadcn/Radix; arquitetura e componentes reaproveitados da B-Boss.
+- **Loja:** web responsiva, revisão antes do envio, acompanhamento da pendência, contato editável e histórico com busca, filtros e paginação.
+- **Entregador:** experiência para celular com contato em destaque, discador e confirmação explícita. No desafio, o aviso é interno e simulado; a evolução pública acrescentou PWA e Web Push real opcional, fora do escopo original.
+- **Admin:** dashboard, listagem e detalhe de contatos, filtros, consultas de participantes e configurações de pausa por loja e tempo de atenção.
+- **Central e Marca:** documentação, decisões, fichas técnicas, componentes e identidade visual.
 
-## Decisões confirmadas nesta conversa
-Loja com formulário curto, resumo editável de telefone/nome, só pendências na entrada e histórico separado. Entregador com contato destacado e painel inferior sempre parcialmente visível; gesto e botão; cenário prioritário de 1–3 pendências. Admin com dashboard completo e página de listagem com métricas próprias; períodos Hoje/7/30 dias.
+## Regras e limites
 
-## Direção aprovada
-Solicitante (16/11/2026): app atual da loja com top bar, tema escuro, brand kit 2.1, laranja predominante, teal de apoio e glow localizado. Formulário maior à esquerda; todas as pendências à direita, recentes primeiro; com zero pendências, passo a passo recuperado da primeira versão. Histórico e interações existentes preservados. Entregador e admin mantêm a direção clara anterior em Manrope, grafite e coral. Implementação autorizada pelo usuário após plano aprovado.
+[regras.md na raiz](../../regras.md) é a fonte canônica vigente. O [histórico](historico-decisoes.md) preserva propostas e revisões; os [critérios de aceite](criterios-aceite.md) mantêm a rastreabilidade do desafio.
 
-## Limites e evidência
-Acesso normal integrado por HTTP/SSE em memória, com sessões por visitante no portfólio público. Configurações do Admin controlam pausa por loja e destaque por tempo de espera; cenários explícitos permanecem locais. Sem autenticação de produção, notificações externas ou pesquisa com usuários. Marca final aplicada à Loja e ao Admin; Entregador preserva a direção anterior. [Publicação e limites](../architecture/public-portfolio.md).
+A demonstração pública compartilha contatos e configurações entre pessoas e dispositivos por API HTTP/SSE em memória. Não há banco ou autenticação de produção. A publicação inclui envio real opcional de Web Push e não representa um ambiente de notificações exclusivamente simuladas. O recorte original deve ser avaliado no mock integrado deste checkout, sem provedor externo. Validação física completa do push e pesquisa com usuários permanecem pendentes.
 
-## Integração compartilhada — 16/11/2026
+O checkout principal e os componentes publicados têm revisões diferentes. Consulte a [arquitetura atual](https://chama-central.vercel.app/engineering/architecture), as [fontes por componente](https://chama-central.vercel.app/engineering/architecture) e o [README](../../README.md) antes de executar ou comparar versões.
 
-Acesso normal dos três apps integrado por API HTTP e SSE em memória. Dados fictícios compartilhados, sem banco ou notificações externas; cenários explícitos continuam locais e isolados. [Contrato e operação](../architecture/shared-service.md).
+## Evoluções
+
+Confirmação bilateral, auxílio do Admin, chat com IA, perfis e temas são propostas de [backlog na Central](https://chama-central.vercel.app/product/backlog), sem prazo ou compromisso de implementação.

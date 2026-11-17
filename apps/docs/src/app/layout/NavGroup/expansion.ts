@@ -6,7 +6,7 @@ export interface NavigationExpansion {
 }
 type ExpansionAction =
 	| { type: "toggle"; id: string }
-	| { type: "navigate"; path: string };
+	| { type: "navigate" | "reveal"; path: string };
 
 export function initialNavigationExpansion(path: string): NavigationExpansion {
 	return { path, open: new Set() };
@@ -23,7 +23,7 @@ export function navigationExpansion(
 		else open.add(action.id);
 		return { ...state, open };
 	}
-	if (state.path === action.path) return state;
+	if (action.type === "navigate" && state.path === action.path) return state;
 	const page = PagesByPath.get(action.path);
 	const open = new Set<string>();
 	if (page?.groupId) open.add(`nav-${page.groupId}`);

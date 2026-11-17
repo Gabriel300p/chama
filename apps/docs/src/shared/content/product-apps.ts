@@ -23,20 +23,18 @@ export const ProductApps = [
 	},
 ] as const;
 
-/** Resolve the public Central and private previews without changing their build roots. */
+/** Local development uses native ports; published and shared links use canonical fronts. */
 export function demoOrigin(app: (typeof ProductApps)[number]) {
-	if (import.meta.env.VITE_PUBLIC_DEMO === "true") return PublicFronts[app.key];
 	return typeof window !== "undefined" &&
-		["localhost", "127.0.0.1"].includes(window.location.hostname)
+		["localhost", "127.0.0.1"].includes(window.location.hostname) &&
+		import.meta.env.VITE_PUBLIC_DEMO !== "true"
 		? `http://${window.location.hostname}:${app.localPort}`
-		: `https://pure-pandora.tail323ebb.ts.net:${app.port}`;
+		: PublicFronts[app.key];
 }
-
-/** The brand landing has its own app and remains separate from the brand guide. */
 export function brandLandingUrl() {
-	if (import.meta.env.VITE_PUBLIC_DEMO === "true") return PublicFronts.marca;
 	return typeof window !== "undefined" &&
-		["localhost", "127.0.0.1"].includes(window.location.hostname)
+		["localhost", "127.0.0.1"].includes(window.location.hostname) &&
+		import.meta.env.VITE_PUBLIC_DEMO !== "true"
 		? `http://${window.location.hostname}:4324`
-		: "https://pure-pandora.tail323ebb.ts.net:18443/";
+		: PublicFronts.marca;
 }

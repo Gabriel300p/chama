@@ -27,15 +27,13 @@ export function OpeningBrand() {
 	}, [autoplay, reduced]);
 	return (
 		<a
-			className={
-				'brand-approved w-33 themed:inline-flex themed:shrink-0 themed:items-center themed:[&_img]:block themed:[&_img]:w-33 themed:[&_img]:h-auto themed:[&[data-compact="true"]_img]:w-8 themed:[&_.brand-on-dark]:hidden theme-dark:[&_.brand-on-light]:hidden theme-dark:[&_.brand-on-dark]:block'
-			}
+			className="brand-approved flex min-h-12 w-30 shrink-0 items-center sm:w-33"
 			href="/"
 			aria-label="Chama — início"
 			translate="no"
 			data-brand-opening={autoplay && !reduced ? "playing-once" : "static"}
 		>
-			<span className="block h-10 w-33">
+			<span className="block h-10 w-30 sm:w-33">
 				<LogoAnimation variant="intro" progress={progress} />
 			</span>
 		</a>

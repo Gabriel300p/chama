@@ -1,42 +1,67 @@
 # Chama
 
-Solicitações de retorno entre lojas e entregadores. Monorepo Nx com cinco aplicações web independentes, UI compartilhada e uma API demonstrativa em memória.
+Um pedido de retorno conecta a loja, o entregador e quem acompanha a operação. A Loja informa o assunto e um telefone de retorno; o Entregador conversa e confirma; o Admin acompanha o mesmo registro.
 
-## Começar
+Projeto de Gabriel Andrade para o desafio da WeFit. Participantes e dados de exemplo são fictícios. A entrega reúne cinco aplicações web, uma API em memória e uma Central que explica o produto e seu processo de construção.
 
-Node.js 22.12+ e npm:
+## Explorar a entrega
+
+| Experiência | Endereço |
+| --- | --- |
+| Central do Produto | [chama-central.vercel.app](https://chama-central.vercel.app) |
+| Processo criativo | [Como o Chama ganhou forma](https://chama-central.vercel.app/design/creative-process) |
+| Loja | [chama-loja.vercel.app](https://chama-loja.vercel.app) |
+| Entregador | [chama-entregador.vercel.app](https://chama-entregador.vercel.app) |
+| Administração | [chama-admin.vercel.app](https://chama-admin.vercel.app) |
+| Marca | [chama-marca-jade.vercel.app](https://chama-marca-jade.vercel.app) |
+
+Os endereços antigos continuam compatíveis. A Central oferece o conteúdo essencial sem exigir acesso ao repositório privado ou às ferramentas usadas nos estudos.
+
+## Executar localmente
+
+Use Node.js 22.12+ e npm. O lockfile versionado fixa a resolução das dependências.
 
 ```sh
 npm ci
 npm run dev
-# Só o solicitante (com `npm run dev:api` em outro terminal):
-npm run dev:loja
 ```
 
-| App | Desenvolvimento | Preview após build |
-| --- | --- | --- |
-| Loja / solicitante | http://localhost:4320 | http://localhost:4420 |
-| Entregador | http://localhost:4321 | http://localhost:4421 |
-| Administração | http://localhost:4322 | http://localhost:4422 |
-| Marca / case | `npm run dev:marca` · http://localhost:4324 | `npm run preview:marca` · http://localhost:4424 |
-| Central de produto | `npm run dev:docs` · http://localhost:4323 | `npm run preview:docs` · http://localhost:4423 |
+O comando inicia a API em `127.0.0.1:4330` e Loja/Entregador/Admin nas portas 4320/4321/4322. Cada app encaminha `/api` para o mesmo processo. Em terminais adicionais:
 
-`npm run build` verifica a API e gera os cinco apps web. `npm run dev` e `npm run preview` iniciam a API em `127.0.0.1:4330` junto dos três apps de produto. Cada app encaminha `/api` para esse único processo.
+```sh
+npm run dev:docs   # Central: 4323
+npm run dev:marca  # Marca: 4324
+```
+
+No desenvolvimento, notificações internas funcionam sem credenciais. Web Push real só é habilitado quando a API recebe configuração externa de envio; não coloque credenciais no repositório. Para um app de produto isolado, mantenha `npm run dev:api` em outro terminal.
+
+## Experimentar
+
+1. Na Loja, preencha referência e mensagem, confira o contato e revise o pedido antes de enviar.
+2. No Entregador, encontre o contato, leia o contexto e use o telefone de retorno. Confirmar significa declarar que houve conversa; abrir o discador não confirma atendimento.
+3. No Admin, acompanhe o registro, consulte o histórico e experimente filtros, detalhes e CSV.
+
+A demonstração pública compartilha uma operação entre pessoas e dispositivos. Não informe dados pessoais reais. Limpar/restaurar pelo Admin exige confirmação e afeta a operação conectada inteira. Testes destrutivos e de notificações devem usar uma API exclusiva.
+
+## O que está implementado
+
+Formulário com revisão e confirmação de duplicidade; fila, histórico e confirmação pelo Entregador; consultas, indicadores, diretórios e configurações no Admin; sincronização HTTP/SSE; componentes compartilhados; PWA e Web Push opcional; guia da identidade, diagramas, catálogo de componentes e processo criativo na Central.
+
+A API conserva dados na memória, sem banco ou autenticação de produção. Reinícios podem descartar o estado. A interface preserva rascunhos durante falhas e reconsulta o serviço ao reconectar; não há fila de envio offline. Instalação e notificações dependem do dispositivo, navegador e permissão.
+
+O [recorte original do desafio e a evolução posterior](regras.md#7-recorte-de-avaliação-e-evolução-publicada) são distintos: o desafio prevê aviso simulado; a publicação possui Web Push real opcional. Não houve pesquisa com usuários nem demonstração de benefício operacional medido.
 
 ## Estrutura
 
-- `apps`: entradas, rotas, providers e funcionalidades de cada experiência.
-- `packages/ui`: primitivas, formulários e composições acessíveis.
-- `packages/data`: React Query sobre a interface de serviço do domínio.
-- `packages/domain`: contratos, validação e cálculos, sem React.
-- `packages/mock`: regras e fixtures do serviço em memória, sem React.
-- `packages/transport`: cliente HTTP/SSE e schemas do protocolo.
-- `packages/demo`: cenários locais isolados de revisão.
-- `apps/api`: sessão compartilhada, operações HTTP e avisos SSE.
-- `packages/assets`: fonte canônica dos vetores aprovados, fontes e tokens.
-- `packages/config`: configurações compartilhadas e portas.
-- `docs`: produto, arquitetura, direção visual, marca, entregas e evidências.
-- `tools`: verificações, conversores de documentação e geração das distribuições de marca.
+| Diretório | Responsabilidade |
+| --- | --- |
+| `apps` | Loja, Entregador, Admin, Central, Marca e API |
+| `packages` | UI, assets, domínio, dados, transporte, mock, cenários e configuração |
+| `docs` | Documentos atuais, história selecionada, fontes editáveis e evidências revisadas |
+| `tools` | Builds, distribuição da marca e verificações reproduzíveis |
+| `ops` | Modelo de operação da API; configuração privada fica fora do Git |
+
+Os apps organizam composição em `app`, comportamento em `features` e reutilização local em `shared`. Packages possuem responsabilidades verificadas; componentes têm arquivos nomeados e APIs públicas explícitas. Tailwind no JSX é o padrão de apresentação.
 
 ## Verificar
 
@@ -44,48 +69,12 @@ npm run dev:loja
 npm run typecheck
 npm run lint
 npm test
-npm run build
 npm run check:boundaries
-# Com os servidores de desenvolvimento ativos:
-npm run test:loja:e2e
-npm run test:e2e
-# Integração real entre os três apps (reinicia os dados fictícios):
-npm run test:integration:e2e
+npm run build
 ```
 
-Os testes de navegador usam Chrome com sandbox ativo. Execute-os sob usuário sem privilégios; `CHAMA_CHROME` aceita um launcher equivalente. `CHAMA_QA_PORT_OFFSET=100` usa previews. O teste do solicitante aceita `CHAMA_REQUESTER_ORIGIN` para verificar um endereço específico.
-
-## Experimentar
-
-Na loja, preencha referência e mensagem, confira o contato e peça retorno. Nome e telefone editados são mantidos nesta sessão por loja; o envio limpa apenas o pedido. Todas as pendências aparecem com as recentes primeiro. O histórico preserva o rascunho ao navegar e oferece busca, filtro e paginação. Uma referência repetida exige confirmação antes de novo envio.
-
-O acesso normal usa a sessão compartilhada: criar na loja e confirmar no entregador atualiza os três apps por SSE. Recarregar preserva registros enquanto o processo estiver rodando; rascunhos e contato editado continuam locais à sessão da loja. `?participant=central` seleciona a segunda dupla fictícia. Não há banco, autenticação ou envio de notificações externas.
-
-No `/__demo` do admin, “Limpar demonstração” e “Restaurar exemplos” exigem confirmação e afetam todos os apps conectados. Reiniciar a API restaura os exemplos. URLs explícitas com `?scenario=normal|empty|loading|error|incoming|long` selecionam cenários locais isolados; não alteram o servidor e recarregar os restaura. Uma falha de conexão nunca aciona um mock local automaticamente.
-
-[Contrato, configuração e preview HTTPS privado](docs/architecture/shared-service.md).
+A [avaliação final](docs/entrega-final/README.md) registra cobertura, revisão e limitações. Ela explica também como executar os testes de navegador com uma API descartável e Chrome com sandbox, sob usuário sem privilégios. Passar nos checks não certifica todos os dispositivos ou substitui pesquisa com usuários.
 
 ## Documentação
 
-- [Mapa da documentação](docs/README.md)
-- [Produto](docs/product/README.md) e [regras canônicas](docs/product/rules.md)
-- [Arquitetura e referência B-Boss](docs/architecture/README.md)
-- [Direção visual](docs/design/README.md)
-- [Marca e entregáveis](docs/brand/README.md)
-- [Recuperar versões anteriores](docs/architecture/legacy-recovery.md)
-- [Instruções de desenvolvimento](AGENTS.md)
-
-A B-Boss é referência de organização e composição, não dependência do build. Os estudos históricos não representam funcionalidades implementadas. Nenhum teste com usuários reais foi realizado.
-
-A landing de marca permanece em [apps/marca](apps/marca/README.md), com sua composição aprovada e publicação própria. A reorganização adapta os caminhos sem redesenhar esse app.
-
-## Marca e design system na Central
-
-A Central reúne a identidade aprovada, fundamentos, style guide claro/escuro e os 24 componentes e composições da biblioteca, com tema opcional pronto para adoção futura. [Contrato e validação](docs/entrega-chama/central-wefit.md). Os apps de produto preservam suas revisões atuais.
-
-
-A Central também oferece uma [trilha de apresentação para a WeFit](https://pure-pandora.tail323ebb.ts.net:14443/apresentacao), com seis etapas, telas reais e aprofundamento no processo com IA. [Recorte e validação](docs/entrega-chama/central-wefit.md). A publicação pública usa o build de portfólio descrito em [public-portfolio.md](docs/architecture/public-portfolio.md).
-
-## Portfólio público
-
-Central e apresentação em `https://chama-portfolio.vercel.app`, com os apps em `/loja/`, `/entregador/` e `/admin/`. Cada visitante tem sua própria demonstração; as abas desse visitante compartilham os registros. A API continua em memória na VPS existente, por HTTPS. [Arquitetura, execução e limites](docs/architecture/public-portfolio.md).
+Comece pelo [mapa da documentação](docs/README.md), pelas [regras vigentes](regras.md) ou pelo [processo criativo](docs/design/processo-criativo.md). [AGENTS.md](AGENTS.md) reúne as convenções de desenvolvimento. O histórico de commits preserva a evolução; materiais brutos e versões substituídas foram separados da entrega atual.

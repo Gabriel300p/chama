@@ -8,46 +8,11 @@
 				"command": "node tools/quality/boundaries.mjs"
 			}
 		},
-		"e2e": {
-			"executor": "nx:run-commands",
-			"cache": false,
-			"options": {
-				"command": "node tools/quality/browser.mjs"
-			}
-		},
 		"format": {
 			"executor": "nx:run-commands",
 			"cache": false,
 			"options": {
 				"command": "biome check --write apps packages tools"
-			}
-		},
-		"format-tools": {
-			"executor": "nx:run-commands",
-			"cache": false,
-			"options": {
-				"command": "biome format --write --config-path=packages/config tools/quality/*.mjs"
-			}
-		},
-		"record-review": {
-			"executor": "nx:run-commands",
-			"cache": false,
-			"options": {
-				"command": "node tools/quality/record-review.mjs"
-			}
-		},
-		"requester-e2e": {
-			"executor": "nx:run-commands",
-			"cache": false,
-			"options": {
-				"command": "node tools/quality/requester-browser.mjs"
-			}
-		},
-		"integration-e2e": {
-			"executor": "nx:run-commands",
-			"cache": false,
-			"options": {
-				"command": "node tools/quality/integration-browser.mjs"
 			}
 		},
 		"test": {
@@ -59,7 +24,7 @@
 		"lint": {
 			"executor": "nx:run-commands",
 			"options": {
-				"command": "biome check tools/quality/architecture-*.mjs tools/quality/boundaries.mjs"
+				"command": "biome check tools/quality/*.mjs tools/release/*.mjs"
 			}
 		},
 		"architecture-e2e": {
@@ -67,6 +32,20 @@
 			"cache": false,
 			"options": {
 				"command": "node tools/quality/architecture-browser.mjs"
+			}
+		},
+		"e2e": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "node tools/quality/architecture-browser.mjs"
+			}
+		},
+		"central-e2e": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "node tools/quality/final-review.mjs"
 			}
 		}
 	}

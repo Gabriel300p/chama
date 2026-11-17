@@ -10,7 +10,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "framer-motion": "^12.38.0",
-    "@chama/assets": "*"
+    "@chama/assets": "*",
+    "@tanstack/react-query": "5.101.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",

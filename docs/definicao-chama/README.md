@@ -1,5 +1,7 @@
 # Chama — definição de produto e design
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 **Entrega 01 · versão 0.1 · 15/11/2026 · para revisão de Gabriel.**
 
 Um serviço para a loja solicitar contato, o entregador retornar e a operação acompanhar. Esta entrega organiza o raciocínio e os fundamentos da evolução do piloto para o desafio WeFit. Não representa funcionalidades novas já implementadas nem pesquisa com usuários.

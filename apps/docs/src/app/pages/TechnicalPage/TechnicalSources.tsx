@@ -75,11 +75,10 @@ function TechnicalSources({
 				</table>
 			</section>
 			<p className={"docs-note mt-4 text-size-sm text-(--muted-foreground)"}>
-				A linha da Central registra a base observada antes desta atualização. A
-				revisão documental publicada está no release.json atual. /api/health não
-				fornece hash de código: o vínculo da API usa a unit ativa, a árvore de
-				fonte e os registros de publicação. Isso não transforma a resposta de
-				saúde em atestado de versão.
+				O inventário identifica a fonte consolidada examinada e seus hashes. A
+				revisão publicada aparece no release.json atual; a API é conferida pelo
+				bundle instalado e pelo registro da entrega final. A resposta de saúde
+				não é um atestado de revisão.
 			</p>
 			<p>
 				<a href="/release.json">

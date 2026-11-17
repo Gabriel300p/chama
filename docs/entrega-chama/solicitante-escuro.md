@@ -1,5 +1,7 @@
 # Solicitante · primeira versão escura
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 16/11/2026. Implementação no app atual da loja, conforme plano aprovado nesta conversa. Base observada: `a9bcfc2972389503f8b89ca2ac0489c63e38e812`, árvore inicialmente limpa. Sem publicação, alteração de infraestrutura ou integração de backend.
 
 ## Resultado

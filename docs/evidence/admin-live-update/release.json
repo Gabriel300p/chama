@@ -1,9 +1,0 @@
-{
-  "app": "admin",
-  "revision": "4e137860cbe785dd6092036242d4291566862617",
-  "sourceDirty": false,
-  "builtAt": "2026-11-17T13:07:27.705162+00:00",
-  "sourceDigest": "19707411da38db1311baace5488c90b3a681186e76739410d6f873f3bf092b55",
-  "previousDeployment": "dpl_BQikKwAcvDEqFLjeeGXnbPsdhu5K",
-  "change": "contact-update-recovery"
-}

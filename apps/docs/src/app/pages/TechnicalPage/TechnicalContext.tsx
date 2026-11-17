@@ -5,7 +5,9 @@ function TechnicalContext() {
 		<div className="grid gap-5 rounded-lg bg-card p-5 sm:grid-cols-3">
 			<div>
 				<p className="text-xs text-muted-foreground">Referência</p>
-				<p className="mt-1 text-sm font-semibold">Demonstração pública</p>
+				<p className="mt-1 text-sm font-semibold">
+					Fonte consolidada da entrega
+				</p>
 			</div>
 			<div>
 				<p className="text-xs text-muted-foreground">Conferência documental</p>
@@ -13,7 +15,7 @@ function TechnicalContext() {
 					{new Date(Sources.checkedAt).toLocaleDateString("pt-BR", {
 						timeZone: "UTC",
 					})}{" "}
-					· ficha v1
+					· ficha consolidada
 				</p>
 			</div>
 			<div>

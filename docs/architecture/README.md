@@ -1,63 +1,42 @@
-[Avaliação e finalização do Entregador](entregador-finalizacao.md): exemplos antes/depois, estados, performance e validação.
-
 # Arquitetura do Chama
 
-[Refinamento de código e arquitetura em 17/11/2026](code-quality-refinement.md): referência consolidada, organização dos apps, contrato de estilos, fronteiras e evidências de preservação visual.
+A mesma base versionada constrói Loja, Entregador, Admin, Central, Marca e API. As publicações têm artefatos próprios, identificados por `release.json`; as regras estão em [regras.md](../../regras.md).
 
-[Entrega e evidências da reconstrução do solicitante em 16/11/2026](refactor-20261116.md).
-
-[Fechamento do solicitante: tabela, filtros, CSV, toasts e evidências](../entrega-chama/solicitante-demonstracao.md).
-
-[API de tabela, filtros, CSV e toasts compartilhados](../../packages/ui/README.md). O solicitante controla a consulta e sua URL; a UI recebe dados, estado e callbacks. Ação de sucesso usa `ToastProvider` no escopo do app; validações permanecem no formulário. Colunas opcionais ampliam a API da tabela iniciada no admin sem alterar os parâmetros existentes.
-
-## Dependências e responsabilidade
+## Responsabilidades
 
 | Módulo | Responsabilidade | Dependências internas |
 | --- | --- | --- |
-| Apps | Rotas, composição e providers por experiência | UI, data, domain, demo e assets conforme uso |
-| UI | Primitivas, forms e composições de apresentação | Assets e config; nenhum serviço |
-| Data | Consultas/mutações sobre ContactService | Domain |
-| Domain | Contratos, schemas e cálculos | Nenhum runtime React |
-| Mock | Regras e fixtures em memória | Domain |
-| Demo | Cenários locais e controles de revisão | Domain, mock e data |
-| Transport | Cliente HTTP/SSE e protocolo | Domain |
-| API | Sessão única e endpoints HTTP/SSE | Domain, mock e protocolo de transport |
-| Assets | Vetores, fontes e tokens aprovados | Nenhum runtime |
-| Config | TypeScript, Biome e portas | Nenhum runtime |
+| Apps web | Rotas, providers e composição de cada experiência | Packages conforme sua responsabilidade |
+| API | Operações HTTP, SSE e envio opcional de push | Domain, mock e contratos de transport |
+| UI | Primitivas, formulários e composições de apresentação | Assets e config |
+| Data | React Query, consultas e invalidação | Domain |
+| Domain | Contratos, validação e cálculos | Nenhum runtime React ou transporte |
+| Transport | HTTP/SSE, erros, relógio e schemas de comunicação | Domain |
+| Mock | Store e fixtures em memória | Domain |
+| Demo | Cenários explícitos de revisão local | Domain, data e mock |
+| Assets | Vetores, fontes, tokens e imagens com proveniência | Nenhum runtime |
+| Config | Portas e configurações compartilhadas | Nenhum runtime |
 
-`npm run check:boundaries` verifica esses limites. Não existem imports de um app em outro nem dependência de execução da B-Boss.
+`app` organiza bootstrap, rotas, providers e layout. `features` possui o comportamento de uma funcionalidade e uma entrada pública explícita. `shared` reúne reutilização local. Não há imports entre apps ou acesso aos módulos privados de outra feature. Componentes usam arquivos nomeados; `index.ts` define APIs públicas sem implementação.
 
-## Solicitante
+## Dados e consistência
 
-`apps/loja/src/app` contém router, layout e providers. `features/requests` contém páginas, componentes, schemas, hooks e modelos puros. O módulo expõe sua API em `index.ts`; o app não precisa conhecer seus arquivos internos. Componentes não fazem transporte e os hooks de dados não importam fixtures.
+Cada app possui seu próprio QueryClient. O serviço HTTP implementa o contrato do domínio; componentes recebem dados e callbacks. A API é a fonte de verdade. SSE sinaliza mudanças e o cliente reconsulta snapshots ao conectar, reconectar e retomar o primeiro plano. Revisões por recurso evitam que uma resposta anterior substitua o estado mais recente. O relógio do serviço ajuda a manter os períodos e os tempos coerentes entre dispositivos.
 
-Cada app cria seu próprio serviço e QueryClient. Consultas incluem runtime e loja; uma mutação invalida o runtime pertinente. No modo compartilhado, cada runtime assina o mesmo serviço por SSE e invalida suas consultas ao receber uma mudança. O serviço implementa `ContactService`; trocar o transporte não exige substituir controles ou formular regras dentro da UI. Os exports existentes de `@chama/demo` e `@chama/ui` continuam disponíveis para entregador/admin.
+Uma identidade de operação permite recuperar uma criação cuja resposta se perdeu, sem duplicar o contato. Confirmação de conversa é explícita e idempotente. Pausa e tempo de atenção pertencem à operação e são revalidados no servidor. O rascunho dos formulários pertence à interface; preferências de tabela não representam persistência dos contatos.
 
-Rascunhos e contato editado vivem no provider da sessão, separados por loja. Navegar entre formulário e histórico não perde os dados; recarregar os remove. O envio mantém o contato, limpa referência/mensagem e mostra todas as pendências recentes primeiro. Duplicidade continua exigindo confirmação explícita e o serviço reconhece repetições da mesma operação.
+## Apresentação e reutilização
 
-## Estilos e assets
+Cada frontend possui sua entrada Tailwind e fontes explícitas. Layout, responsividade e estados ficam no JSX. CVA descreve variantes reutilizáveis; tokens e estilos base têm responsabilidade própria. CSS manual permanece em exceções como fontes, máscaras, keyframes, SVG e integração de gestos/listas. A configuração de `cn` acompanha os tokens semânticos e preserva leading ao combinar `text-size-*`.
 
-UI exporta `@chama/ui/primitives`, `/forms` e `/composites`. Variantes usam CVA e classes Tailwind com tokens semânticos. O CSS da loja contém apenas tema e base; não há uma camada de seletores para sobrescrever controles compartilhados.
+A [UI compartilhada](../../packages/ui/README.md) recebe consulta, estado e callbacks dos consumidores. Os [componentes adaptados da B-Boss](../../packages/ui/REUSE.md) são código portado com origem documentada, sem dependência operacional do projeto de referência. Assets e licenças continuam canônicos no package de assets.
 
-Estilos específicos de entregador/admin vivem nesses apps. A ordem de camadas Tailwind é explícita nos arquivos de entrada. Documentação mantém seu próprio tema. `@chama/assets` é a fonte dos logos, fontes e tokens; `npm run brand:exports` prepara cópias de distribuição ignoradas em `output/brand-distribution`. O gerador do kit consome esses mesmos arquivos e nunca os reescreve, preservando fontes/licenças e arte aprovada.
+## Publicação e limites
 
-## Referência B-Boss
+A [arquitetura HTTP e dos apps](public-demo.md) descreve os contratos. O [guia de publicação](public-portfolio.md) explica os artefatos estáticos e a API dedicada. A operação demonstrativa é compartilhada entre pessoas e dispositivos, sem autenticação de produção ou banco durável. Reinícios podem perder o estado em memória; um handoff explícito de atualização não equivale a persistência.
 
-Inspeção estática do checkout local `gabriel300p/bboss`, revisão `c88dee28c0b56e6f3fb91a08c1dbac6319ac37f6`: organização `app/features/shared`, providers por app, fronteiras públicas de funcionalidades, separação primitives/forms/composites, variantes CVA e chaves de consulta por escopo. Exemplos lidos: AppProviders, QueryProvider, StaffForm, staff-query-keys e primitivas Input/Button.
+A API instalada não depende de uma worktree de desenvolvimento. Configuração de envio e demais valores privados ficam fora do Git. Previews antigos e pilotos são aposentados no fechamento; a validação utiliza instâncias próprias.
 
-Foram adaptados os padrões de composição; não foram copiados singleton de QueryClient, retries de mutação, políticas de staleTime, auth, vibração, traduções ou regras de barbearia. Não se afirma que essa revisão local equivale ao remoto atual. npm, Nx, Biome e a identidade Chama foram preservados.
+## Evolução e verificação
 
-## Operação e limites
-
-[Recuperação do legado](legacy-recovery.md). A frente de marca adicionou `apps/marca` durante esta execução; sua atualização foi incorporada e os caminhos foram adaptados, preservando composição e publicação próprias. Os links de preview atuais são preservados; nome antigo de serviço não identifica seu conteúdo. O acesso normal usa a API compartilhada em memória; apenas cenários explícitos ficam locais por aplicação. Sem autenticação ou banco durável. Web Push opt-in está publicado no Entregador; instalação e permissão no Android foram relatadas por Gabriel, com o ciclo físico de push e iPhone ainda em validação. [Serviço compartilhado e HTTPS](shared-service.md).
-
-## Admin consolidado
-
-O Admin organiza rotas/providers/layout em `app`, consulta e dashboard em `features`, e preferências de apresentação em `shared`. O provider de contatos mantém a entrada normal por HTTP/SSE; somente cenários conhecidos e explícitos usam a instância local. O `/__demo` preserva o reinício confirmado da sessão compartilhada. Atualizações de frontend não exigem reiniciar a API.
-
-A consulta consome os componentes portados da B-Boss em `@chama/ui/composites`: tabela responsiva, cards, filtros pesquisáveis, busca, chips e paginação. O app controla filtros/ordenação/URL e fornece o conjunto já paginado. CSV usa o conjunto filtrado e ordenado inteiro, com os dados das colunas visíveis; não exporta a ação de detalhes ou dados ocultos. A UI não conhece contatos, serviços ou fixtures.
-
-Disponibilidade e tempo visual de atenção são contratos próprios do domínio, com provider/hooks aditivos em data e serviço isolado no mock, reexportado por demo. São temporários e não bloqueiam envios da loja. Os contatos continuam pertencendo à API compartilhada. Preferências visuais usam `chama.admin.table-preferences.v1`; URL válida prevalece sobre o tamanho salvo. Rascunhos e Salvar/Descartar permanecem sob responsabilidade do Admin. Confirmações de sucesso usam o provider compartilhado de toasts; erros permanecem no formulário.
-
-
-[Portfólio público](public-portfolio.md): Vercel Hobby, API dedicada e uma operação fictícia compartilhada entre dispositivos.
+O [refinamento de arquitetura](code-quality-refinement.md) registra a revisão de 17/11/2026 e suas comparações. A [entrega final](../entrega-final/README.md) registra os checks da versão consolidada. Documentos anteriores permanecem como marcos datados, com evidências válidas para as revisões que examinaram.

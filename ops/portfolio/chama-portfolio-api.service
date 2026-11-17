@@ -1,18 +1,36 @@
 [Unit]
-Description=Chama public portfolio API with isolated in-memory visitor sessions
-After=network.target
+Description=Chama shared demonstration API
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=exec
-WorkingDirectory=/root/workspaces/chama-portfolio
+User=chama-api
+Group=chama-api
+WorkingDirectory=/opt/chama-api/current
 Environment=NODE_ENV=production
 Environment=CHAMA_PUBLIC_DEMO=true
 Environment=CHAMA_API_PORT=4331
-EnvironmentFile=/etc/chama-portfolio-api.env
-ExecStart=/usr/bin/node --import tsx apps/api/src/main.ts
+EnvironmentFile=/etc/chama-api/public.env
+ExecStart=/usr/bin/node /opt/chama-api/current/runtime.cjs
 Restart=on-failure
 RestartSec=2
 TimeoutStopSec=15
+StateDirectory=chama-api
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/chama-api
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+MemoryMax=512M
+CPUQuota=100%
+TasksMax=64
+LimitNOFILE=4096
 
 [Install]
 WantedBy=multi-user.target

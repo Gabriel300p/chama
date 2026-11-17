@@ -16,7 +16,7 @@ function ArtifactLinks({
 			aria-label="Artefatos relacionados"
 		>
 			{[...new Set(codes)].map((code) => {
-				const base = code.split("./ArtifactLinks")[0];
+				const base = code.split(".")[0];
 				const route = ArtifactRoutes[base];
 				if (route)
 					return (

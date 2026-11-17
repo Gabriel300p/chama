@@ -1,5 +1,7 @@
 # Admin: código e qualidade
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Fechamento focado do Admin em 16/11/2026. O dashboard, as tabelas, as cores e as animações aprovadas permanecem. A revisão corrige sincronização de configurações, mensagens e responsabilidades do código. Não reescreve Loja ou Entregador nem transforma a demonstração em uma operação comercial.
 
 ## O problema e a intenção do código

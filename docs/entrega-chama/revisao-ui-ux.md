@@ -1,5 +1,7 @@
 # Revisão UI/UX · Chama
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Implementação do escopo aprovado em 15/11/2026. A direção da interface é clara, acolhedora e voltada a pessoas não técnicas. Esta revisão está pronta para avaliação visual; não representa homologação com usuários nem aprovação da marca definitiva.
 
 ## Resultado por público

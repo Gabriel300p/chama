@@ -1,5 +1,7 @@
 # Chama · entrega do portfólio público
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 Recorte de 16/11/2026. A Central e os três perfis são publicados como arquivos estáticos na Vercel Hobby; o serviço mockado funcional permanece em memória na VPS existente. O [contrato de publicação](../architecture/public-portfolio.md) descreve rotas, sessões, operação e limites.
 
 ## Conferência com o briefing
@@ -45,7 +47,7 @@ Não foi contratado plano pago ou novo servidor. Há consumo adicional de RAM/tr
 
 ## Publicação concluída
 
-Endereço público: https://chama-portfolio.vercel.app. Build da revisão `09426acc1345348635eafcdfd16a4314740307c2`, com árvore limpa no momento da geração; deployment `dpl_3MBShk91jqr5NsTh7gSNANwNEyb9` promovido sem reconstrução. A branch de entrega contém os acréscimos posteriores de documentação e evidência, preservando os mesmos arquivos de apps/pacotes/configuração publicados.
+Endereço público: https://chama-central.vercel.app. Build da revisão `09426acc1345348635eafcdfd16a4314740307c2`, com árvore limpa no momento da geração; deployment `dpl_3MBShk91jqr5NsTh7gSNANwNEyb9` promovido sem reconstrução. A branch de entrega contém os acréscimos posteriores de documentação e evidência, preservando os mesmos arquivos de apps/pacotes/configuração publicados.
 
 A suite nativa final passou em typecheck/lint/test nos 13 projetos, com 90 testes, e as fronteiras passaram com 355 arquivos. Foram conciliados os componentes CRUD/toast, os cards 3D da Central e a conclusão do Admin com preferências/CSV. Os controles de demonstração e a integração HTTP/SSE foram preservados. O bypass temporário criado pela CLI para validar o deployment foi revogado; a proteção de deployments permaneceu inalterada. O acesso público foi demonstrado por navegador novo e requisições sem credenciais.
 

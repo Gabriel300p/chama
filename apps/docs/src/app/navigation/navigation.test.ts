@@ -16,12 +16,12 @@ import {
 import { PageGroups, PageRegistry, PageSections } from "./page-registry";
 import { readingContext } from "./reading-context";
 
-it("preserves every existing menu URL, label and category, adding only the Central chapter", () => {
+it("preserves every existing menu URL, label and category, adding the Central and creative-process chapters", () => {
 	for (const before of baseline) {
 		const after = PagesByPath.get(before.path);
 		expect(after).toMatchObject(before);
 	}
-	expect(Navigation.length).toBe(baseline.length + 1);
+	expect(Navigation.length).toBe(baseline.length + 2);
 	expect(PagesByPath.get("/engineering/central")?.label).toBe(
 		"Central: código e qualidade",
 	);

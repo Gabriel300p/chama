@@ -2,6 +2,7 @@ import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { NotFound } from "../../shared/components/NotFound";
 import { BacklogGroups } from "../../shared/content/backlog";
+import { BacklogDetailAnchors } from "../../shared/content/backlog-detail-fields";
 import { BacklogHighlights } from "../../shared/content/backlog-highlights";
 import {
 	BACKLOG_PATH,
@@ -61,6 +62,7 @@ const Captions = {
 };
 export function BacklogDetailPage() {
 	const path = useLocation({ select: (location) => location.pathname });
+	const hash = useLocation({ select: (location) => location.hash });
 	const route = backlogRouteAt(path);
 	const item = BacklogGroups.flatMap((group) => group.items).find(
 		(item) => item.id === route?.id,
@@ -109,6 +111,7 @@ export function BacklogDetailPage() {
 				</figcaption>
 			</figure>
 			<section
+				id="direcao"
 				aria-label="Direção da evolução"
 				className="my-10 grid gap-8 border-y border-border py-8 md:grid-cols-2 sm:my-12"
 			>
@@ -137,7 +140,10 @@ export function BacklogDetailPage() {
 					</p>
 				</div>
 			</section>
-			<details className="group rounded-2xl border border-border px-5 sm:px-7">
+			<details
+				open={BacklogDetailAnchors.has(hash)}
+				className="group rounded-2xl border border-border px-5 sm:px-7"
+			>
 				<summary className="flex min-h-20 cursor-pointer items-center justify-between gap-4 py-5 font-display text-lg font-medium">
 					<span>Ficha e pontos em aberto</span>
 					<span

@@ -1,25 +1,25 @@
 import type { MetricCardDensity, MetricCardTone } from "./types";
 
 const iconToneClasses: Record<MetricCardTone, string> = {
-	accent: "text-primary",
-	danger: "text-red-400",
-	info: "text-cyan-300",
-	negative: "text-red-400",
-	neutral: "text-neutral-300",
-	positive: "text-emerald-300",
-	success: "text-emerald-300",
-	warning: "text-amber-300",
+	accent: "text-primary themed:text-(--chama-ui-link)",
+	danger: "text-red-400 themed:text-(--chama-ui-error)",
+	info: "text-cyan-300 themed:text-(--chama-ui-info)",
+	negative: "text-red-400 themed:text-(--chama-ui-error)",
+	neutral: "text-neutral-300 themed:text-muted-foreground",
+	positive: "text-emerald-300 themed:text-(--chama-ui-success)",
+	success: "text-emerald-300 themed:text-(--chama-ui-success)",
+	warning: "text-amber-300 themed:text-(--chama-ui-warning)",
 };
 
 const trendToneClasses: Record<MetricCardTone, string> = {
-	accent: "text-primary",
-	danger: "text-red-400",
-	info: "text-cyan-300",
-	negative: "text-red-400",
-	neutral: "text-neutral-400",
-	positive: "text-emerald-300",
-	success: "text-emerald-300",
-	warning: "text-amber-300",
+	accent: "text-primary themed:text-(--chama-ui-link)",
+	danger: "text-red-400 themed:text-(--chama-ui-error)",
+	info: "text-cyan-300 themed:text-(--chama-ui-info)",
+	negative: "text-red-400 themed:text-(--chama-ui-error)",
+	neutral: "text-neutral-400 themed:text-muted-foreground",
+	positive: "text-emerald-300 themed:text-(--chama-ui-success)",
+	success: "text-emerald-300 themed:text-(--chama-ui-success)",
+	warning: "text-amber-300 themed:text-(--chama-ui-warning)",
 };
 
 const densityClasses: Record<MetricCardDensity, string> = {

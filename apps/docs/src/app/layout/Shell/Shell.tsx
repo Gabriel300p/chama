@@ -1,6 +1,8 @@
 import { Button } from "@chama/ui/button";
+import { ListIcon } from "@phosphor-icons/react";
 import { Outlet, useRouter, useRouterState } from "@tanstack/react-router";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { CentralSearch, useSearchNavigation } from "../../../features/search";
 import { OpeningBrand } from "../../../shared/components/BrandMotion/OpeningBrand";
 import {
 	BACKLOG_PATH,
@@ -35,6 +37,11 @@ function Shell() {
 	const navigationElement = useRef<HTMLElement>(null);
 	const menu = useRef<HTMLButtonElement>(null);
 	const previous = useRef(path);
+	const revealSearch = useCallback((destination: string) => {
+		dispatchNavigation({ type: "reveal", path: destination });
+		setExpanded(false);
+	}, []);
+	const search = useSearchNavigation(path, main, revealSearch);
 	const context = readingContext(path);
 	const { current, detail } = context;
 	const menuPath = detail ? BACKLOG_PATH : path;
@@ -53,6 +60,14 @@ function Shell() {
 		const below = item.bottom - frame.bottom + 8;
 		if (above < 0) element.scrollTop += above;
 		else if (below > 0) element.scrollTop += below;
+	}, []);
+	useEffect(() => {
+		const media = window.matchMedia("(width <= 760px)");
+		const resize = () => {
+			if (!media.matches) setExpanded(false);
+		};
+		media.addEventListener("change", resize);
+		return () => media.removeEventListener("change", resize);
 	}, []);
 	useEffect(() => {
 		const element = navigationElement.current;
@@ -92,29 +107,37 @@ function Shell() {
 			>
 				Pular para conteúdo
 			</a>
-			<header
-				className={
-					"docs-topbar min-h-20 py-4 flex items-center border-b [border-bottom-style:solid] border-b-(--border) bg-(--card) [&_>_span]:text-size-sm [&_.docs-version]:ml-auto [&_.docs-version]:text-size-xs [&_.docs-version]:text-(--muted-foreground) [&_.docs-menu]:hidden max-760:py-4 max-760:flex-wrap max-760:[&_>_span:not(.docs-version)]:hidden max-760:[&_.docs-menu]:inline-flex max-760:[&_.docs-version]:hidden max-760:[&_.docs-theme-toggle]:ml-auto sticky top-0 z-40 [&_.brand-approved]:mr-2 [&_>_.brand-approved]:min-h-12 gap-6 px-8 max-760:px-5 max-760:gap-3"
-				}
-			>
+			<header className="docs-topbar sticky top-0 z-40 flex h-20 items-center gap-1 border-b border-border bg-card px-3 sm:gap-3 sm:px-6 xl:gap-6 xl:px-8">
 				<OpeningBrand />
-				<span>Produto, design e engenharia</span>
-				<span className="docs-version">Central do Produto</span>
-				<ThemeSwitch />
-				<Button
-					type="button"
-					ref={menu}
-					className="docs-menu"
-					variant="outline"
-					aria-expanded={expanded}
-					aria-controls="docs-navigation"
-					onClick={() => setExpanded(!expanded)}
-					onKeyDown={(event) => {
-						if (event.key === "Escape" && expanded) setExpanded(false);
-					}}
-				>
-					Menu
-				</Button>
+				<span className="hidden text-sm min-[1300px]:inline">
+					Produto, design e engenharia
+				</span>
+				<span className="ml-auto hidden text-xs text-muted-foreground min-[900px]:inline">
+					Central do Produto
+				</span>
+				<div className="ml-auto flex items-center gap-1 min-[900px]:ml-0 sm:gap-2">
+					<CentralSearch
+						onSelect={(target) => {
+							void search.select(target);
+						}}
+					/>
+					<ThemeSwitch />
+					<Button
+						type="button"
+						ref={menu}
+						className="docs-menu hidden min-h-12 min-w-12 shrink-0 px-0 docs-mobile:inline-flex"
+						aria-label="Menu"
+						variant="outline"
+						aria-expanded={expanded}
+						aria-controls="docs-navigation"
+						onClick={() => setExpanded(!expanded)}
+						onKeyDown={(event) => {
+							if (event.key === "Escape" && expanded) setExpanded(false);
+						}}
+					>
+						<ListIcon size={22} aria-hidden="true" />
+					</Button>
+				</div>
 			</header>
 			<div
 				className={
@@ -124,9 +147,7 @@ function Shell() {
 				<nav
 					ref={navigationElement}
 					id="docs-navigation"
-					className={
-						"docs-nav sticky top-20 flex h-[calc(100dvh-80px)] max-h-[calc(100dvh-80px)] flex-col self-start overflow-y-auto border-r border-border px-3 py-6 docs-mobile:static docs-mobile:hidden docs-mobile:h-auto docs-mobile:border-b docs-mobile:border-r-0 docs-mobile:p-5 docs-mobile:data-[open=true]:block [&_:where(div)_>_p]:text-size-caption [&_:where(div)_>_p]:font-bold [&_:where(div)_>_p]:uppercase [&_:where(div)_>_p]:tracking-[0.08em] [&_:where(div)_>_p]:text-(--muted-foreground) [&_:where(div)_>_p]:mt-0 [&_:where(div)_>_p]:mx-3 [&_:where(div)_>_p]:mb-1 bg-[var(--central-shell,_var(--background))]"
-					}
+					className="docs-nav sticky top-20 flex h-[calc(100dvh-80px)] max-h-[calc(100dvh-80px)] flex-col self-start overflow-y-auto border-r border-border px-3 py-6 docs-mobile:fixed docs-mobile:inset-x-0 docs-mobile:top-20 docs-mobile:z-30 docs-mobile:hidden docs-mobile:overscroll-contain docs-mobile:border-b docs-mobile:border-r-0 docs-mobile:p-5 docs-mobile:data-[open=true]:block bg-[var(--central-shell,_var(--background))]"
 					aria-label="Documentação"
 					data-open={expanded}
 					onKeyDown={(event) => {
@@ -161,9 +182,15 @@ function Shell() {
 						<SidebarLanding onNavigate={() => setExpanded(false)} />
 					</footer>
 				</nav>
-				<main id="content" tabIndex={-1} ref={main}>
+				<main id="content" tabIndex={-1} ref={main} inert={expanded}>
+					{search.error && (
+						<p role="alert" className="mb-4 text-sm text-foreground">
+							Não foi possível abrir o resultado. Abra a pesquisa e tente
+							novamente.
+						</p>
+					)}
 					<Breadcrumbs {...context} />
-					<PageTransition routeKey={path}>
+					<PageTransition routeKey={path} onReady={search.onReady}>
 						<Outlet />
 					</PageTransition>
 					<ReadingPagination {...context} />

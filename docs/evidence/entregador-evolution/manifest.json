@@ -70,7 +70,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/ab/app.html?layout=a&art=3d"
+      "demoUrl": null
     },
     {
       "id": "b",
@@ -85,7 +85,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/ab/app.html?layout=b&art=3d"
+      "demoUrl": null
     },
     {
       "id": "hierarquia",
@@ -100,7 +100,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/hierarquia/app.html?layout=b&art=3d"
+      "demoUrl": null
     },
     {
       "id": "vidro",
@@ -115,7 +115,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/vidro/app.html?layout=b&art=3d"
+      "demoUrl": null
     },
     {
       "id": "carrossel",
@@ -130,7 +130,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Composição retomada",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/carrossel/app.html"
+      "demoUrl": null
     },
     {
       "id": "acabamento",
@@ -145,7 +145,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/acabamento/app.html"
+      "demoUrl": null
     },
     {
       "id": "continuo",
@@ -160,7 +160,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/continuo/app.html"
+      "demoUrl": null
     },
     {
       "id": "integrado",
@@ -175,7 +175,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/integrado/app.html"
+      "demoUrl": null
     },
     {
       "id": "drawer",
@@ -190,7 +190,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/drawer/app.html"
+      "demoUrl": null
     },
     {
       "id": "glow",
@@ -205,7 +205,7 @@
       "date": null,
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/versoes/arquivo/glow/app.html"
+      "demoUrl": null
     },
     {
       "id": "react",
@@ -400,7 +400,7 @@
       "date": "2026-11-16",
       "status": "historical",
       "statusLabel": "Registro histórico",
-      "demoUrl": "https://pure-pandora.tail323ebb.ts.net:15443/"
+      "demoUrl": null
     },
     {
       "id": "fechamento",

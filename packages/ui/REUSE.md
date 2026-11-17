@@ -51,4 +51,4 @@ Esta revisão substitui a afirmação anterior sobre toast Radix e fechamento au
 
 ## Refinamento compartilhado de Contatos · 16/11/2026
 
-Admin e Loja passam a consumir `TableQueryActions`, `TableSortControls` e o mesmo `ContactDetail`. O detalhe é de apresentação: não consulta serviços nem decide permissões; os apps fornecem telefone interno, slots de referência e restauração de foco. Toast preserva a família original e ganha controles compactos com min-height explícito, tokens Chama e anúncio por item, evitando região live duplicada. [Contrato e evidências](../../docs/entrega-chama/admin-contacts-refinement.md).
+Admin e Loja passam a consumir `TableQueryActions`, `TableSortControls` e o mesmo `ContactDetail`. O detalhe é de apresentação: não consulta serviços nem decide permissões; os apps fornecem telefone interno, slots de referência e restauração de foco. Toast preserva a família original e ganha controles compactos com min-height explícito, tokens Chama e anúncio por item, evitando região live duplicada. [Contrato e evidências](../../docs/architecture/admin-finalizacao.md).

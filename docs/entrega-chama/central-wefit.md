@@ -1,5 +1,7 @@
 # Central do Produto — apresentação WeFit
 
+> Registro de etapa histórica. Decisões, comandos e verificações abaixo correspondem à revisão indicada; consulte a [entrega consolidada](../entrega-final/README.md) para o estado atual.
+
 ## Decisão e recorte
 
 Gabriel escolheu refinar toda a Central e criar uma trilha para apresentar e compartilhar o case. O roteiro equilibra produto, processo com IA e demonstração em 10–15 minutos. A direção é editorial, derivada da marca aprovada, nos temas claro e escuro. A validação fica no Tailscale; acesso externo à banca permanece para outra etapa.
