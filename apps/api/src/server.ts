@@ -8,9 +8,10 @@ import { ContactStore } from "@chama/mock";
 import {
 	attentionSchema,
 	availabilitySchema,
-	confirmSchema,
 	createSchema,
+	reopenSchema,
 	resetSchema,
+	returnSchema,
 } from "@chama/transport/protocol";
 import {
 	inviteInput,
@@ -89,7 +90,23 @@ function createContactServer({
 		new ContactStore(
 			undefined,
 			publicMode ? maxContacts : Number.POSITIVE_INFINITY,
+			now,
 		);
+	let writesSuspended = false;
+	const assertWritable = () => {
+		if (writesSuspended)
+			throw new ContactServiceError(
+				"Atualização em andamento. Seus campos foram preservados; consulte o estado antes de tentar novamente.",
+				undefined,
+				"unavailable",
+			);
+	};
+	const readInput = async (req: IncomingMessage) => {
+		assertWritable();
+		const input = await body(req);
+		assertWritable();
+		return input;
+	};
 	const streams = new Set<ServerResponse>();
 	const notifications = new PushHub(sharedStore, push, now);
 	const pushTimer = setInterval(
@@ -127,13 +144,28 @@ function createContactServer({
 					res,
 					200,
 					publicMode
-						? { status: "ok", mode: "public" }
+						? { status: "ok", mode: "public", protocolVersion: 2 }
 						: { status: "ok", ...sharedStore.info() },
 				);
 				return;
 			}
+			if (
+				!url.pathname.startsWith("/api/push/") &&
+				req.headers["x-chama-protocol"] !== "2" &&
+				!(
+					url.pathname === "/api/events" &&
+					url.searchParams.get("protocol") === "2"
+				)
+			) {
+				json(res, 426, {
+					message:
+						"O Chama foi atualizado. Recarregue esta página para continuar.",
+					code: "unavailable",
+				});
+				return;
+			}
 			if (req.method === "POST" && url.pathname === "/api/demo/session") {
-				await body(req);
+				await readInput(req);
 				// Compatibility bootstrap: every device joins the same public operation.
 				json(res, 200, sharedStore.info());
 				return;
@@ -160,12 +192,12 @@ function createContactServer({
 					return;
 				}
 				if (req.method === "POST" && url.pathname === "/api/push/invitations") {
-					const input = inviteInput.parse(await body(req));
+					const input = inviteInput.parse(await readInput(req));
 					json(res, 201, notifications.invite(input.storeId, input.sessionId));
 					return;
 				}
 				if (req.method === "POST" && url.pathname === "/api/push/redeem") {
-					const input = redeemInput.parse(await body(req));
+					const input = redeemInput.parse(await readInput(req));
 					json(res, 200, notifications.redeem(input.token));
 					return;
 				}
@@ -175,12 +207,12 @@ function createContactServer({
 					return;
 				}
 				if (req.method === "POST" && url.pathname === "/api/push/subscribe") {
-					const input = subscribeInput.parse(await body(req));
+					const input = subscribeInput.parse(await readInput(req));
 					json(res, 200, notifications.subscribe(token, input.subscription));
 					return;
 				}
 				if (req.method === "POST" && url.pathname === "/api/push/unsubscribe") {
-					await body(req);
+					await readInput(req);
 					json(res, 200, notifications.unsubscribe(token));
 					return;
 				}
@@ -195,11 +227,11 @@ function createContactServer({
 			}
 			if (req.method === "POST" && url.pathname.startsWith("/api/settings/")) {
 				if (url.pathname === "/api/settings/availability") {
-					const input = availabilitySchema.parse(await body(req));
+					const input = availabilitySchema.parse(await readInput(req));
 					contactStore.assertSession(input.sessionId);
 					contactStore.settings.setAvailability(input);
 				} else if (url.pathname === "/api/settings/attention") {
-					const input = attentionSchema.parse(await body(req));
+					const input = attentionSchema.parse(await readInput(req));
 					contactStore.assertSession(input.sessionId);
 					contactStore.settings.setAttentionMinutes(input.minutes);
 				} else {
@@ -247,7 +279,7 @@ function createContactServer({
 				return;
 			}
 			if (req.method === "POST" && url.pathname === "/api/contacts") {
-				const input = createSchema.parse(await body(req));
+				const input = createSchema.parse(await readInput(req));
 				contactStore.assertSession(input.sessionId);
 				const before = contactStore.revision;
 				const contact = contactStore.create(
@@ -263,21 +295,36 @@ function createContactServer({
 				}
 				return;
 			}
-			const match = url.pathname.match(/^\/api\/contacts\/([^/]+)\/confirm$/);
+			const match = url.pathname.match(
+				/^\/api\/contacts\/([^/]+)\/(returns|reopen)$/,
+			);
 			if (req.method === "POST" && match) {
-				const input = confirmSchema.parse(await body(req));
-				contactStore.assertSession(input.sessionId);
 				const before = contactStore.revision;
-				const contact = contactStore.confirm(
-					decodeURIComponent(match[1]),
-					input.courierId,
-				);
-				json(res, 200, { ...contactStore.info(), contact });
+				const id = decodeURIComponent(match[1]);
+				const receipt =
+					match[2] === "returns"
+						? contactStore.recordReturn(
+								id,
+								returnSchema.parse(await readInput(req)),
+							)
+						: contactStore.reopen(id, reopenSchema.parse(await readInput(req)));
+				json(res, 200, { ...contactStore.info(), ...receipt });
 				if (before !== contactStore.revision) publish();
 				return;
 			}
+			if (
+				req.method === "POST" &&
+				/\/contacts\/[^/]+\/confirm$/.test(url.pathname)
+			) {
+				json(res, 426, {
+					message:
+						"O Chama foi atualizado. Recarregue esta página para registrar o resultado do contato.",
+					code: "unavailable",
+				});
+				return;
+			}
 			if (req.method === "POST" && url.pathname === "/api/demo/reset") {
-				const input = resetSchema.parse(await body(req));
+				const input = resetSchema.parse(await readInput(req));
 				contactStore.assertSession(input.sessionId);
 				json(res, 200, contactStore.reset(input.mode));
 				void notifications.sweep();
@@ -302,19 +349,23 @@ function createContactServer({
 			}
 			if (error instanceof ContactServiceError) {
 				const status =
-					error.code === "capacity"
-						? 429
-						: error.code === "session_expired"
-							? 410
-							: error.code === "not_found"
-								? 404
-								: [
-											"duplicate",
-											"operation_conflict",
-											"session_changed",
-										].includes(error.code)
-									? 409
-									: 400;
+					error.code === "unavailable"
+						? 503
+						: error.code === "capacity"
+							? 429
+							: error.code === "session_expired"
+								? 410
+								: error.code === "not_found"
+									? 404
+									: [
+												"duplicate",
+												"operation_conflict",
+												"session_changed",
+												"stale_contact",
+												"reopen_expired",
+											].includes(error.code)
+										? 409
+										: 400;
 				json(res, status, {
 					message: error.message,
 					code: error.code,
@@ -336,6 +387,13 @@ function createContactServer({
 	});
 	return {
 		server,
+		suspendWrites: () => {
+			writesSuspended = true;
+			return sharedStore.handoffSnapshot();
+		},
+		resumeWrites: () => {
+			writesSuspended = false;
+		},
 		store: sharedStore,
 		notifications,
 		close: async () => {

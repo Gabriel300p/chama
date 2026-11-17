@@ -4,10 +4,13 @@ import {
 	type ContactService,
 	ContactServiceError,
 	type ContactServiceEvent,
+	type RecordReturnInput,
+	type ReopenContactInput,
 	type RequestData,
 } from "@chama/domain";
 import { ContactHttpClient } from "./contact-http-client";
 import {
+	lifecycleResultSchema,
 	resultSchema,
 	sessionSchema,
 	settingsResultSchema,
@@ -254,11 +257,37 @@ class HttpContactService implements ContactService, AdminOperationService {
 			allowDuplicate,
 		});
 	}
-	confirm(id: string, courierId: string) {
-		return this.mutate(`/contacts/${encodeURIComponent(id)}/confirm`, {
-			courierId,
-		});
+	private async lifecycle(
+		path: string,
+		input: RecordReturnInput | ReopenContactInput,
+	) {
+		const sessionId = await this.session();
+		if (input.sessionId !== sessionId)
+			throw new ContactServiceError(
+				"A operação mudou. Confira os dados atualizados.",
+				undefined,
+				"session_changed",
+			);
+		const result = lifecycleResultSchema.parse(await this.request(path, input));
+		if (result.sessionId !== this.sessionId)
+			throw new ContactServiceError(
+				"A operação mudou. Confira os dados atualizados.",
+				undefined,
+				"session_changed",
+			);
+		return {
+			contact: result.contact,
+			operationId: result.operationId,
+			eventId: result.eventId,
+		};
 	}
+	recordReturn(id: string, input: RecordReturnInput) {
+		return this.lifecycle(`/contacts/${encodeURIComponent(id)}/returns`, input);
+	}
+	reopen(id: string, input: ReopenContactInput) {
+		return this.lifecycle(`/contacts/${encodeURIComponent(id)}/reopen`, input);
+	}
+
 	async reset(mode: "examples" | "empty") {
 		const sessionId = await this.session();
 		const epoch = this.epoch;
@@ -276,7 +305,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 	}
 	private openStream() {
 		if (this.stream || !this.listeners.size || this.expired) return;
-		const stream = new EventSource(`${this.baseUrl}/events`);
+		const stream = new EventSource(`${this.baseUrl}/events?protocol=2`);
 		this.stream = stream;
 		stream.addEventListener("expired", () => this.markExpired());
 		stream.addEventListener("changed", (event: MessageEvent<string>) => {

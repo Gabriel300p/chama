@@ -6,7 +6,13 @@ export {
 } from "./admin-operation-hooks";
 export { ContactProvider } from "./ContactProvider";
 export { useContactRuntime } from "./context";
-export { useConfirmContact, useContacts, useCreateContact } from "./hooks";
+export {
+	useContacts,
+	useCreateContact,
+	useRecordReturn,
+	useRefreshContacts,
+	useReopenContact,
+} from "./hooks";
 export {
 	usePushConfiguration,
 	usePushDevice,

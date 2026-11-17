@@ -12,7 +12,7 @@ Produto desenvolvido por **Gabriel Andrade** para o desafio da **WeFit**, reunin
 
 | Para quem está na loja | Para quem está na rua | Para quem acompanha a operação |
 | --- | --- | --- |
-| Solicitar o retorno, revisar os dados e acompanhar o contato. | Encontrar o contexto, ligar e confirmar que houve conversa. | Consultar contatos, identificar pendências e configurar a operação. |
+| Solicitar retorno, acompanhar o contato e contestar encerramentos. | Encontrar o contexto, retornar e registrar o resultado. | Consultar resultados e reaberturas e configurar a operação. |
 | **[Abrir Loja ↗](https://chama-loja.vercel.app)** | **[Abrir Entregador ↗](https://chama-entregador.vercel.app)** | **[Abrir Admin ↗](https://chama-admin.vercel.app)** |
 
 ## As escolhas também fazem parte da entrega
@@ -20,6 +20,8 @@ Produto desenvolvido por **Gabriel Andrade** para o desafio da **WeFit**, reunin
 A [Central do Produto](https://chama-central.vercel.app) reúne as jornadas, as decisões e o raciocínio por trás das telas. O [processo criativo](https://chama-central.vercel.app/design/creative-process) mostra a evolução; o [design system](https://chama-central.vercel.app/foundations) apresenta a linguagem das interfaces; a [Marca](https://chama-marca-jade.vercel.app) reúne identidade e aplicações.
 
 O [regras.md](regras.md) registra as hipóteses, as escolhas para as quatro pendências do desafio e os pontos que precisam de alinhamento com Produto.
+
+No fluxo B11, tentativas continuam pendentes; atendimento e dispensa têm estados próprios. A Loja pode contestar em até 24 horas, mantendo o histórico. [Decisões e validação](docs/product/briefing-finalizacao-contato.md).
 
 <a id="executar-localmente"></a>
 

@@ -18,6 +18,9 @@ function contact(id: string, overrides: Partial<Contact> = {}): Contact {
 		status: "pending",
 		createdAt: "2026-11-16T04:00:00Z",
 		attendedAt: null,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 		...overrides,
 	};
@@ -137,4 +140,35 @@ describe("consulta de contatos", () => {
 			period: "today",
 		});
 	});
+});
+it("filtra o histórico de reabertura mesmo depois de outra finalização", () => {
+	const reopened = contact("reopened", {
+		status: "dismissed",
+		events: [
+			{
+				id: "reopen-event",
+				kind: "reopened",
+				reason: "not_received",
+				actor: "Z Deli",
+				at: now.toISOString(),
+			},
+			{
+				id: "dismiss-event",
+				kind: "return_recorded",
+				outcome: "no_longer_needed",
+				actor: "Gabriel",
+				at: now.toISOString(),
+			},
+		],
+	});
+	const rows = selectContacts(
+		[...contacts, reopened],
+		ContactSearchSchema.parse({
+			period: "all",
+			reopened: "yes",
+			status: "dismissed",
+		}),
+		now,
+	).rows;
+	expect(rows).toEqual([reopened]);
 });

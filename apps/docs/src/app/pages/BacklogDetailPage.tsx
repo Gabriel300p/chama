@@ -48,14 +48,14 @@ const Screens = {
 	H02: PushScreen,
 };
 const Captions = {
-	B11: "Briefing definido; implementação pendente.",
+	B11: "Fluxo implementado; validação e publicação em andamento.",
 	B10: "Uma conversa com o contexto do pedido e espaço para explorar o auxílio da IA. Mensagens ilustrativas; a integração ainda é uma evolução futura.",
 	B04: "Do contexto do entregador à orientação da operação. O canal, a disponibilidade e as regras do auxílio ainda precisam ser definidos.",
 	B09: "Alternativa histórica de aceite bilateral, fora da fase B11. A direção escolhida registra o resultado pelo entregador e permite contestação pela Loja.",
 	B01: "Identidade, contexto profissional e preferências em um espaço próprio. Os campos ilustram a direção; o cadastro de cada perfil ainda será definido.",
 	B06: "O mesmo pedido em duas condições de leitura. As superfícies ilustram a alternância futura nos apps, preservando conteúdo e hierarquia.",
 	B02: "Pessoas e vínculos organizados no mesmo contexto. As ações e permissões de gestão ainda dependem de detalhamento.",
-	B05: "Cena histórica de correção. B11 agora especifica reabertura pela Loja em até 24 horas, com motivo e preservação do histórico; a implementação permanece pendente.",
+	B05: "Cena histórica de correção. B11 agora especifica reabertura pela Loja em até 24 horas, com motivo e preservação do histórico; a implementação integra a mesma entrega B11.",
 	B08: "Um recorte de datas com resultados no mesmo espaço. Datas e registros são exemplos; limites e fuso ainda precisam de decisão.",
 	V01: "Três públicos, três tarefas para observar. A composição é uma proposta de investigação, sem resultados de pesquisa atribuídos.",
 	V02: "Leitura e ações essenciais em telas menores. A cena orienta os testes de uso móvel; não substitui validação em aparelhos reais.",
@@ -166,7 +166,7 @@ export function BacklogDetailPage() {
 						</a>
 						<a
 							className="text-brand-link underline underline-offset-4"
-							href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-retorno-briefing/docs/product/briefing-finalizacao-contato.md"
+							href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/main/docs/product/briefing-finalizacao-contato.md"
 						>
 							Abrir no repositório ↗
 						</a>

@@ -72,7 +72,7 @@ function selectActivity(
 				continue;
 			if (
 				!latest ||
-				event.at > latest.at ||
+				event.at >= latest.at ||
 				(event.at === latest.at &&
 					event.kind === "confirmed" &&
 					latest.kind !== "confirmed")
@@ -82,7 +82,7 @@ function selectActivity(
 		if (!latest) continue;
 		events.push({
 			...latest,
-			id: `${contact.id}-${latest.kind}-${latest.at}`,
+			id: latest.id,
 			contactId: contact.id,
 			reference: contact.reference,
 			storeId: contact.storeId,

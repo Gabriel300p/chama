@@ -25,10 +25,12 @@ class ContactHttpClient {
 			try {
 				response = await fetch(`${this.baseUrl}${path}`, {
 					method: input === undefined ? "GET" : "POST",
-					headers:
-						input === undefined
-							? undefined
-							: { "Content-Type": "application/json" },
+					headers: {
+						"X-Chama-Protocol": "2",
+						...(input === undefined
+							? {}
+							: { "Content-Type": "application/json" }),
+					},
 					body: input === undefined ? undefined : JSON.stringify(input),
 					cache: "no-store",
 					signal: lifetime.signal,
@@ -76,6 +78,17 @@ class ContactHttpClient {
 					"unavailable",
 				);
 			}
+			if (
+				!payload ||
+				typeof payload !== "object" ||
+				!("protocolVersion" in payload) ||
+				payload.protocolVersion !== 2
+			)
+				throw new ContactServiceError(
+					"O Chama foi atualizado. Recarregue esta página para continuar.",
+					undefined,
+					"unavailable",
+				);
 			this.events.observeDate(response.headers.get("date"));
 			return payload;
 		} finally {

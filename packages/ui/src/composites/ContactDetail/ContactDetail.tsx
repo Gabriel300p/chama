@@ -31,6 +31,9 @@ function ContactDetail({
 	storeLink,
 	courierLink,
 	restoreFocus,
+	actions,
+	eventLabels,
+	closeBlocked,
 }: ContactDetailProps) {
 	const [retained, setRetained] = useState(active);
 	if (active && active !== retained) setRetained(active);
@@ -45,7 +48,7 @@ function ContactDetail({
 		<Dialog.Root
 			open={Boolean(active)}
 			onOpenChange={(open) => {
-				if (!open) close();
+				if (!open && !closeBlocked) close();
 			}}
 		>
 			<Dialog.Portal>
@@ -82,14 +85,18 @@ function ContactDetail({
 								{contact?.store}
 							</Dialog.Description>
 							<p
-								className={`mt-3 inline-flex items-center gap-2 text-xs font-medium ${confirmed ? "text-success" : "text-warning"}`}
+								className={`mt-3 inline-flex items-center gap-2 text-xs font-medium ${confirmed ? "text-success" : contact?.status === "dismissed" ? "text-muted-foreground" : "text-warning"}`}
 							>
 								{confirmed ? (
 									<CheckIcon className="size-4" />
 								) : (
 									<ClockIcon className="size-4" />
 								)}
-								{confirmed ? "Conversa confirmada" : "Aguardando retorno"}
+								{confirmed
+									? "Retorno informado"
+									: contact?.status === "dismissed"
+										? "Dispensado"
+										: "Aguardando retorno"}
 							</p>
 						</div>
 						<Dialog.Close asChild>
@@ -98,6 +105,7 @@ function ContactDetail({
 								size="icon"
 								className="size-11 min-h-11"
 								aria-label="Fechar"
+								disabled={closeBlocked}
 							>
 								<XIcon />
 							</Button>
@@ -130,12 +138,28 @@ function ContactDetail({
 										)}
 										<div>
 											<dt className="text-muted-foreground">
-												{confirmed ? "Confirmado em" : "Tempo aguardando"}
+												{contact.status !== "pending"
+													? "Encerrado em"
+													: "Tempo aguardando"}
 											</dt>
 											<dd className="mt-1.5 font-medium">
-												{confirmed && contact.attendedAt ? (
-													<time dateTime={contact.attendedAt}>
-														{date.format(new Date(contact.attendedAt))}
+												{contact.status !== "pending" &&
+												(contact.closedAt ?? contact.attendedAt) ? (
+													<time
+														dateTime={
+															contact.closedAt ??
+															contact.attendedAt ??
+															undefined
+														}
+													>
+														{date.format(
+															new Date(
+																contact.closedAt ??
+																	contact.attendedAt ??
+																	contact.createdAt ??
+																	"",
+															),
+														)}
 													</time>
 												) : waitingMinutes !== undefined ? (
 													`${waitingMinutes} min`
@@ -232,11 +256,15 @@ function ContactDetail({
 									<h2 className="themed:font-brand-heading themed:font-display font-display text-base font-semibold">
 										Histórico do contato
 									</h2>
+									{actions}
 									{events.length ? (
 										<ol className="mt-5 space-y-5">
 											{events.map((event) => (
 												<li
-													key={`${event.kind}-${event.at}-${event.actor}`}
+													key={
+														event.id ??
+														`${event.kind}-${event.at}-${event.actor}`
+													}
 													className="flex items-start gap-3"
 												>
 													<span
@@ -250,9 +278,14 @@ function ContactDetail({
 													</span>
 													<div className="min-w-0 text-sm">
 														<p className="font-medium">
-															{event.kind === "confirmed"
-																? "Conversa confirmada"
-																: "Solicitação registrada"}
+															{(event.id && eventLabels?.[event.id]) ||
+																(event.kind === "confirmed"
+																	? "Conversa confirmada"
+																	: event.kind === "reopened"
+																		? "Contato reaberto"
+																		: event.kind === "return_recorded"
+																			? "Retorno registrado"
+																			: "Solicitação registrada")}
 														</p>
 														<p className="mt-1 break-words text-xs text-muted-foreground">
 															{event.actor}
@@ -263,6 +296,11 @@ function ContactDetail({
 														>
 															{date.format(new Date(event.at))}
 														</time>
+														{event.comment && (
+															<p className="mt-2 whitespace-pre-wrap break-words text-sm">
+																{event.comment}
+															</p>
+														)}
 													</div>
 												</li>
 											))}

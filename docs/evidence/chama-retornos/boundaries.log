@@ -1,0 +1,16 @@
+
+> chama@0.1.0 check:boundaries
+> nx run quality:boundaries
+
+
+> nx run quality:boundaries
+
+> node tools/quality/boundaries.mjs
+
+PASS: 616 source files; package ownership, feature APIs, named components and public-entry checks passed.
+
+
+
+ NX   Successfully ran target boundaries for project quality
+
+

@@ -48,11 +48,12 @@ function contactsInPeriod(
 function contactMetrics(contacts: Contact[]) {
 	let pending = 0,
 		attended = 0,
+		dismissed = 0,
 		durationTotal = 0,
 		durationCount = 0;
 	for (const contact of contacts) {
 		if (contact.status === "pending") pending += 1;
-		else {
+		else if (contact.status === "attended") {
 			attended += 1;
 			if (contact.attendedAt) {
 				durationTotal += Math.max(
@@ -62,9 +63,10 @@ function contactMetrics(contacts: Contact[]) {
 				);
 				durationCount += 1;
 			}
-		}
+		} else dismissed += 1;
 	}
 	return {
+		dismissed,
 		total: contacts.length,
 		pending,
 		attended,

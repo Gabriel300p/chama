@@ -10,7 +10,7 @@ export const ProductApps = [
 	{
 		key: "entregador",
 		name: "Entregador",
-		role: "Retornar e confirmar",
+		role: "Retornar e registrar",
 		port: 21443,
 		localPort: 4321,
 	},

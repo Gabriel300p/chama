@@ -8,6 +8,7 @@ const DirectorySortSchema = z.enum([
 	"total",
 	"pending",
 	"attended",
+	"dismissed",
 ]);
 const DirectorySearchSchema = z.object({
 	search: z.string().catch(""),

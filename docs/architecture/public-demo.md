@@ -36,22 +36,24 @@ O check de fronteiras verifica os limites de importação. A B-Boss contribuiu c
 4. A criação registra contato pending, eventos created/notified e uma nova revisão. notified representa o aviso interno simulado; não comprova recebimento de push.
 5. A API responde com o contato e publica changed por SSE. O evento leva sessionId/revision; os clientes invalidam consultas e leem o snapshot atualizado.
 6. O Entregador vê a pendência; o Admin acompanha o mesmo registro. Ler, copiar telefone, abrir o discador ou aguardar não altera atendimento.
-7. Depois da conversa, o Entregador confirma explicitamente. A API verifica o vínculo, muda para attended, registra attendedAt/confirmed e avisa os clientes.
+7. O gesto abre o drawer; Registrar envia resultado e comentário. A API confere vínculo, sessão e versão. Contato realizado fica attended; dispensa fica dismissed; os demais resultados permanecem pending. O evento return_recorded conserva autor e comentário, e SSE avisa os clientes. A Loja pode reabrir em até 24 horas, gerando reopened.
 8. Push habilitado e autorizado acontece em paralelo. A criação não espera o provedor externo; falha do push não desfaz o contato.
 
 As alterações do store são síncronas no processo único: validação, mutação e incremento da revisão não se intercalam com outra alteração. Isso não constitui uma transação distribuída ou uma estratégia de múltiplas réplicas.
 
 ## Contratos HTTP e erros
 
-Escritas de contatos/configurações recebem sessionId, que identifica a operação vigente e não autentica uma pessoa. As respostas JSON usam Cache-Control: no-store. Os caminhos são relativos à origem de cada app.
+Escritas de contatos/configurações recebem sessionId, que identifica a operação vigente e não autentica uma pessoa. O cliente envia X-Chama-Protocol: 2; EventSource usa /api/events?protocol=2. Metadados de resposta declaram protocolVersion: 2. Consumidores antigos recebem HTTP 426 com código unavailable e pedido explícito de recarga. As respostas JSON usam Cache-Control: no-store. Os caminhos são relativos à origem de cada app.
 
 | Operação | Entrada relevante | Saída e efeito |
 | --- | --- | --- |
-| GET /api/health | Sem corpo | status e mode no público; não identifica a revisão de código. |
+| GET /api/health | Sem corpo | status, mode e protocolVersion no público; não identifica a revisão de código. |
 | POST /api/demo/session | Objeto JSON | sessionId/revision da operação comum. Bootstrap compatível, sem criar cookie ou sala. |
 | GET /api/contacts | Sem corpo | sessionId, revision e contacts: snapshot completo. |
 | POST /api/contacts | sessionId, storeId, data, operationId, allowDuplicate opcional | 201 com metadados e contact; repetição aceita recupera o mesmo registro. |
-| POST /api/contacts/:id/confirm | sessionId e courierId | 200 com metadados e contact; repetição conserva horário/eventos. |
+| POST /api/contacts/:id/returns | sessionId, courierId, expectedVersion, operationId, outcome, comment | Recibo com contact, eventId e operationId. Atualiza situação e histórico uma vez. |
+| POST /api/contacts/:id/reopen | sessionId, storeId, expectedVersion, operationId, reason, comment | Reabre Atendido/Dispensado em até 24 horas inclusivas do último closedAt. |
+| POST /api/contacts/:id/confirm | Rota anterior | HTTP 426; não altera o estado. |
 | GET /api/settings | Sem corpo | Metadados e settings: attentionMinutes e disponibilidade por loja. |
 | POST /api/settings/availability | sessionId, storeId, paused; reason ao pausar | Configurações atualizadas; preserva outra loja e contatos existentes. |
 | POST /api/settings/attention | sessionId e minutes inteiro positivo | Atualiza o limite de atenção/lembrete, sem confirmar atendimento. |
@@ -60,7 +62,7 @@ Escritas de contatos/configurações recebem sessionId, que identifica a operaç
 
 data contém reference (1–40 caracteres), contactName (até 60; pode ser vazio), phone (10–11 dígitos com DDD após normalização) e message (5–500). Espaços externos são removidos. Valida-se formato, sem verificar pedido, titularidade ou entrega real.
 
-Cada Contact inclui os dados da solicitação, id, storeId/courierId, nomes fictícios, status, createdAt, attendedAt anulável e eventos. O telefone de retorno é distinto do telefone interno do entregador. Participantes predefinidos não são contas autenticadas.
+Cada Contact inclui os dados da solicitação, id, storeId/courierId, nomes fictícios, status (pending/attended/dismissed), createdAt, attendedAt/closedAt anuláveis, version, operationSessionId e eventos com ID estável. attendedAt só é preenchido para atendimento; closedAt vale para ambos os encerramentos. Confirmações legadas confirmed são preservadas. Novos eventos return_recorded/reopened incluem resultado/motivo e comentário de até 500 caracteres. O telefone de retorno é distinto do telefone interno do entregador. Participantes predefinidos não são contas autenticadas.
 
 Exemplo fictício de criação; o UUID deve ser substituído pela identidade atual obtida do serviço:
 
@@ -155,3 +157,13 @@ Na revisão documental inicial, 60 testes de Domain, Mock, Data, Transport, Demo
 ## Como manter esta ficha
 
 Atualize ao mudar contrato, topologia, comportamento, publicação ou limite. Confira os releases de cada frente e o processo ativo. Links de código devem usar a revisão examinada; não atribua alteração local ao produto publicado. Preserve propostas antigas como históricas e registre o que continua não verificado.
+
+## B11 · concorrência, prazo e handoff
+
+A API rejeita expectedVersion desatualizada com stale_contact (409). Reabrir após 24 horas retorna reopen_expired (409); no limite exato ainda é permitido. O relógio autoritativo é o servidor. Reabertura mantém createdAt/ID e remove o encerramento vigente; nova finalização inicia outra janela.
+
+Recibos são consultados antes de reavaliar versão e prazo: repetir a mesma operação aceita não duplica o evento e retorna o contato atual com o ID do evento aceito. Reutilizar operationId com dados diferentes falha como operation_conflict. O cliente não repete escrita automaticamente; primeiro consulta o estado quando a resposta é incerta.
+
+CHAMA_STARTUP_SNAPSHOT aceita a representação legada e migra campos sem recriar registros. Um handoff v2 conserva configurações e recibos. CHAMA_HANDOFF_EXPORT habilita SIGUSR2 para suspender escritas e exportar atomicamente um snapshot privado; SIGHUP retoma. A suspensão é conferida também depois da leitura do corpo para impedir uma escrita que já estivesse em trânsito. GET /contacts não expõe o ledger privado. O arquivo não transforma a demonstração em armazenamento durável.
+
+Uma troca a partir do runtime legado precisa bloquear escritas no ingresso antes de capturar o snapshot. Após novas escritas v2, rollback deve usar um runtime compatível e o handoff atual, preservando eventos e recibos; não restaurar o snapshot anterior descartando os registros novos.

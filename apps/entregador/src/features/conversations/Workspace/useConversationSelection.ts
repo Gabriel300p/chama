@@ -78,7 +78,12 @@ export function useConversationSelection({
 	}
 
 	function closeHistory(keyboard: boolean) {
-		if (busy || completedId || selected?.status !== "attended") return;
+		if (
+			busy ||
+			completedId ||
+			(selected?.status !== "attended" && selected?.status !== "dismissed")
+		)
+			return;
 		focusEmpty.current = keyboard;
 		cancelReturn();
 		if (focusTimer.current) clearTimeout(focusTimer.current);
@@ -100,7 +105,11 @@ export function useConversationSelection({
 		setCompletedId(id);
 		successTimer.current = setTimeout(
 			() => {
-				const next = oldestPending(latest.current, id);
+				const next =
+					oldestPending(latest.current, id) ??
+					latest.current.find(
+						(contact) => contact.id === id && contact.status === "pending",
+					);
 				setSelectedId(next?.id);
 				setCompletedId(null);
 				focusTimer.current = setTimeout(
@@ -118,9 +127,11 @@ export function useConversationSelection({
 	}
 	const deckContacts = useMemo(
 		() =>
-			selected?.status === "attended" && !busy && !completedId
+			(selected?.status === "attended" || selected?.status === "dismissed") &&
+			!busy &&
+			!completedId
 				? history
-				: selected?.status === "attended"
+				: selected?.status === "attended" || selected?.status === "dismissed"
 					? [...pending, selected].sort((a, b) =>
 							a.createdAt.localeCompare(b.createdAt),
 						)

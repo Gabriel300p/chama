@@ -1,9 +1,45 @@
-import { type Contact, minutesWaiting } from "@chama/domain";
+import {
+	type Contact,
+	eventLabel,
+	hasReopened,
+	hasResponsibilityIssue,
+	lastContactResult,
+	minutesWaiting,
+} from "@chama/domain";
 import { type CsvColumn, serializeCsv } from "@chama/ui/composites";
 import { dateTime, waitingLabel } from "../../../shared/format";
 
 function exportContacts(rows: Contact[], hidden = "") {
 	const columns: CsvColumn<Contact>[] = [
+		{
+			id: "lastResult",
+			label: "Último registro",
+			value: (row) => {
+				const result = lastContactResult(row);
+				return result ? eventLabel(result) : "";
+			},
+		},
+		{
+			id: "reopened",
+			label: "Teve reabertura",
+			value: (row) => (hasReopened(row) ? "Sim" : "Não"),
+		},
+		{
+			id: "responsibility",
+			label: "Responsabilidade a conferir",
+			value: (row) => (hasResponsibilityIssue(row) ? "Sim" : "Não"),
+		},
+		{
+			id: "history",
+			label: "Histórico",
+			value: (row) =>
+				row.events
+					.map(
+						(event) =>
+							`${dateTime(event.at)} · ${event.actor} · ${eventLabel(event)}${event.comment ? ` · ${event.comment}` : ""}`,
+					)
+					.join("\n"),
+		},
 		{ id: "reference", label: "Pedido", value: (row) => row.reference },
 		{
 			id: "createdAt",
@@ -21,7 +57,11 @@ function exportContacts(rows: Contact[], hidden = "") {
 			id: "status",
 			label: "Situação",
 			value: (row) =>
-				row.status === "pending" ? "Aguardando retorno" : "Conversa confirmada",
+				row.status === "pending"
+					? "Aguardando retorno"
+					: row.status === "dismissed"
+						? "Dispensado"
+						: "Retorno informado",
 		},
 		{
 			id: "waiting",

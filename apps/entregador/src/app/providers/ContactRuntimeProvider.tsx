@@ -1,6 +1,7 @@
 import { AdminOperationProvider, ContactProvider } from "@chama/data";
 import type { DemoScenario } from "@chama/demo";
 import { HttpContactService } from "@chama/transport";
+import { ToastProvider } from "@chama/ui/toast";
 import { lazy, type ReactNode, Suspense, useState } from "react";
 import { WorkspaceSkeleton } from "../../features/conversations/index";
 
@@ -24,14 +25,14 @@ function ContactRuntimeProvider({ children }: { children: ReactNode }) {
 		return (
 			<Suspense fallback={<WorkspaceSkeleton shared={false} />}>
 				<ScenarioRuntime scenario={runtime.scenario}>
-					{children}
+					<ToastProvider>{children}</ToastProvider>
 				</ScenarioRuntime>
 			</Suspense>
 		);
 	return (
 		<ContactProvider service={runtime.service}>
 			<AdminOperationProvider service={runtime.service}>
-				{children}
+				<ToastProvider>{children}</ToastProvider>
 			</AdminOperationProvider>
 		</ContactProvider>
 	);

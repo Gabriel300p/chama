@@ -5,7 +5,12 @@ function DirectoryMetrics({
 }: {
 	count: number;
 	kind: "stores" | "couriers";
-	metrics: { total: number; pending: number; attended: number };
+	metrics: {
+		total: number;
+		pending: number;
+		attended: number;
+		dismissed: number;
+	};
 }) {
 	return (
 		<section
@@ -20,7 +25,8 @@ function DirectoryMetrics({
 				],
 				["Contatos", metrics.total, "Criados no período"],
 				["Aguardando", metrics.pending, "Dos contatos do período"],
-				["Confirmados", metrics.attended, "Dos contatos do período"],
+				["Retornos informados", metrics.attended, "Dos contatos do período"],
+				["Dispensados", metrics.dismissed, "Separados das conversas"],
 			].map(([label, value, note]) => (
 				<div key={label} className="rounded-2xl bg-card p-5">
 					<p className="text-sm text-muted-foreground">{label}</p>

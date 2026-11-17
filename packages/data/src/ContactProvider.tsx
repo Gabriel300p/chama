@@ -21,6 +21,7 @@ function ContactProvider({
 			}),
 	);
 	const [runtime] = useState(() => ({ service, id: crypto.randomUUID() }));
+	const [generation, setGeneration] = useState(0);
 	const [connection, setConnection] = useState<ContactConnectionStatus>(
 		service.subscribe ? "connecting" : "connected",
 	);
@@ -34,6 +35,7 @@ function ContactProvider({
 				return;
 			}
 			if (event.resources && !event.resources.includes("contacts")) return;
+			if (event.operationChanged) setGeneration((value) => value + 1);
 			changedOperation ||= event.operationChanged === true;
 			if (queued) return;
 			queued = true;
@@ -58,7 +60,7 @@ function ContactProvider({
 	}, [runtime, client]);
 
 	return (
-		<ContactContext.Provider value={{ ...runtime, connection }}>
+		<ContactContext.Provider value={{ ...runtime, connection, generation }}>
 			<QueryClientProvider client={client}>{children}</QueryClientProvider>
 		</ContactContext.Provider>
 	);

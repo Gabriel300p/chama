@@ -102,7 +102,14 @@ describe("push delivery lifecycle", () => {
 		const contact = store.create("esquina", request, "op-3");
 		hub.created(contact);
 		await hub.sweep();
-		store.confirm(contact.id, "rafael");
+		store.recordReturn(contact.id, {
+			courierId: "rafael",
+			outcome: "contact_made",
+			comment: "",
+			expectedVersion: contact.version,
+			sessionId: store.sessionId,
+			operationId: crypto.randomUUID(),
+		});
 		advance(16 * 60000);
 		await hub.sweep();
 		expect(send).toHaveBeenCalledTimes(1);
@@ -160,7 +167,14 @@ describe("push delivery lifecycle", () => {
 		hub.created(next);
 		await hub.sweep();
 		const count = send.mock.calls.length;
-		store.confirm(next.id, "rafael");
+		store.recordReturn(next.id, {
+			courierId: "rafael",
+			outcome: "contact_made",
+			comment: "",
+			expectedVersion: next.version,
+			sessionId: store.sessionId,
+			operationId: crypto.randomUUID(),
+		});
 		advance(6000);
 		await hub.sweep();
 		expect(send).toHaveBeenCalledTimes(count);
@@ -217,6 +231,7 @@ it("HTTP: invite from PC, opt-in on another device, private capability and push 
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
+				"X-Chama-Protocol": "2",
 				...(token ? { Authorization: `Bearer ${token}` } : {}),
 			},
 			body: JSON.stringify(input),
@@ -260,6 +275,7 @@ it("HTTP: invite from PC, opt-in on another device, private capability and push 
 		headers: {
 			Origin: "https://evil.test",
 			"Content-Type": "application/json",
+			"X-Chama-Protocol": "2",
 		},
 		body: JSON.stringify({ sessionId: session, storeId: "esquina" }),
 	});

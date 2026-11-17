@@ -36,7 +36,7 @@ function StatusDistribution({
 					<DashboardEmptyState
 						className="min-h-0 py-0"
 						title="Sem solicitações para comparar"
-						description="Pedidos aguardando e conversas confirmadas aparecem aqui."
+						description="Pedidos aguardando, retornos informados e dispensas aparecem aqui."
 					/>
 				) : (
 					<div className="relative size-44">
@@ -76,6 +76,19 @@ function StatusDistribution({
 									className="stroke-success"
 								/>
 							)}
+							{metrics.pending > 0 && (
+								<circle
+									cx="80"
+									cy="80"
+									r="64"
+									fill="none"
+									strokeWidth="12"
+									pathLength="100"
+									strokeDasharray={`${(metrics.pending / metrics.total) * 100} 100`}
+									strokeDashoffset={-((metrics.attended / metrics.total) * 100)}
+									className="stroke-warning"
+								/>
+							)}
 						</svg>
 						<div
 							aria-hidden="true"
@@ -109,6 +122,11 @@ function StatusDistribution({
 							count: metrics.attended,
 						},
 						{ status: "pending", label: "Aguardando", count: metrics.pending },
+						{
+							status: "dismissed",
+							label: "Dispensadas",
+							count: metrics.dismissed,
+						},
 					] as const
 				).map((item) => (
 					<Link
@@ -121,7 +139,7 @@ function StatusDistribution({
 						<span className="inline-flex items-center gap-2 text-muted-foreground">
 							<span
 								aria-hidden="true"
-								className={`size-2 rounded-full ${item.status === "attended" ? "bg-success" : "bg-muted-foreground/55"}`}
+								className={`size-2 rounded-full ${item.status === "attended" ? "bg-success" : item.status === "pending" ? "bg-warning" : "bg-muted-foreground/55"}`}
 							/>
 							{item.label}
 						</span>

@@ -15,6 +15,9 @@ export function contact(id: string, minutes = 1): Contact {
 		status: "pending",
 		createdAt: new Date(now - minutes * 60000).toISOString(),
 		attendedAt: null,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 	};
 }

@@ -136,8 +136,26 @@ describe("Sessão em memória", () => {
 			"test-confirm",
 		);
 		expect(contact.status).toBe("pending");
-		expect(() => store.confirm(contact.id, "lucas")).toThrow();
-		expect(store.confirm(contact.id, "rafael").status).toBe("attended");
+		expect(() =>
+			store.recordReturn(contact.id, {
+				courierId: "lucas",
+				outcome: "contact_made",
+				comment: "",
+				expectedVersion: contact.version,
+				sessionId: store.sessionId,
+				operationId: "invalid",
+			}),
+		).toThrow();
+		expect(
+			store.recordReturn(contact.id, {
+				courierId: "rafael",
+				outcome: "contact_made",
+				comment: "",
+				expectedVersion: contact.version,
+				sessionId: store.sessionId,
+				operationId: "valid",
+			}).contact.status,
+		).toBe("attended");
 	});
 	it("reinicia contatos e operações e preserva cópias de leitura", () => {
 		const store = new ContactStore([]);

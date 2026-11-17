@@ -4,7 +4,8 @@ import { contactHidden } from "../models/columns";
 const ContactSearchSchema = z.object({
 	search: z.string().catch(""),
 	hidden: z.string().catch("").transform(contactHidden),
-	status: z.enum(["all", "pending", "attended"]).catch("all"),
+	status: z.enum(["all", "pending", "attended", "dismissed"]).catch("all"),
+	reopened: z.enum(["all", "yes"]).catch("all"),
 	store: z.string().catch("all"),
 	courier: z.string().catch("all"),
 	period: z.enum(["today", "7d", "30d", "all"]).catch("today"),

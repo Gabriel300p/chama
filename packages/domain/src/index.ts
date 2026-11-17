@@ -22,6 +22,31 @@ export {
 	volumeSeries,
 } from "./analytics";
 export type {
+	ContactReceipt,
+	RecordReturnInput,
+	ReopenContactInput,
+	ReopenData,
+	ReturnData,
+} from "./contact-lifecycle";
+export {
+	canReopen,
+	contactReceiptSchema,
+	contactSchema,
+	eventLabel,
+	hasReopened,
+	hasResponsibilityIssue,
+	lastContactResult,
+	legacyContactSchema,
+	migrateContact,
+	REOPEN_WINDOW_MS,
+	recordReturnSchema,
+	reopenContactSchema,
+	reopenDataSchema,
+	reopenOptions,
+	returnDataSchema,
+	returnOptions,
+} from "./contact-lifecycle";
+export type {
 	Contact,
 	ContactConnectionStatus,
 	ContactEvent,

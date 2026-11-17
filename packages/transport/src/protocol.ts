@@ -1,6 +1,11 @@
 import {
 	attentionMinutesSchema,
 	availabilityChangeSchema,
+	contactReceiptSchema,
+	contactSchema,
+	legacyContactSchema,
+	recordReturnSchema,
+	reopenContactSchema,
 	requestSchema,
 } from "@chama/domain";
 import { z } from "zod";
@@ -8,23 +13,7 @@ import { z } from "zod";
 const sessionSchema = z.object({
 	sessionId: z.uuid(),
 	revision: z.number().int().nonnegative(),
-});
-const contactSchema = requestSchema.extend({
-	id: z.string().min(1),
-	storeId: z.string().min(1),
-	courierId: z.string().min(1),
-	store: z.string(),
-	courier: z.string(),
-	status: z.enum(["pending", "attended"]),
-	createdAt: z.iso.datetime(),
-	attendedAt: z.iso.datetime().nullable(),
-	events: z.array(
-		z.object({
-			kind: z.enum(["created", "notified", "confirmed"]),
-			at: z.iso.datetime(),
-			actor: z.string(),
-		}),
-	),
+	protocolVersion: z.literal(2),
 });
 const snapshotSchema = sessionSchema.extend({
 	contacts: z.array(contactSchema),
@@ -37,9 +26,28 @@ const createSchema = z.object({
 	operationId: z.string().min(1).max(100),
 	allowDuplicate: z.boolean().default(false),
 });
-const confirmSchema = z.object({
-	sessionId: z.uuid(),
-	courierId: z.string().min(1),
+const lifecycleResultSchema = sessionSchema.and(contactReceiptSchema);
+const returnSchema = recordReturnSchema;
+const reopenSchema = reopenContactSchema;
+const handoffSchema = sessionSchema.omit({ protocolVersion: true }).extend({
+	protocolVersion: z.literal(2).optional(),
+	contacts: z.array(legacyContactSchema),
+	operations: z
+		.array(
+			z.tuple([
+				z.string(),
+				z.object({ signature: z.string(), contact: contactSchema }),
+			]),
+		)
+		.default([]),
+	receipts: z
+		.array(
+			z.tuple([
+				z.string(),
+				z.object({ signature: z.string(), receipt: contactReceiptSchema }),
+			]),
+		)
+		.default([]),
 });
 const resetSchema = z.object({
 	sessionId: z.uuid(),
@@ -59,6 +67,8 @@ const errorSchema = z.object({
 		"capacity",
 		"session_expired",
 		"paused",
+		"stale_contact",
+		"reopen_expired",
 	]),
 });
 export {
@@ -66,7 +76,10 @@ export {
 	snapshotSchema,
 	resultSchema,
 	createSchema,
-	confirmSchema,
+	lifecycleResultSchema,
+	returnSchema,
+	reopenSchema,
+	handoffSchema,
 	resetSchema,
 	errorSchema,
 };

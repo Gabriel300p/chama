@@ -115,7 +115,7 @@ export function ConversationHistory({
 			<ul
 				ref={listRef}
 				className={"contact-list history-virtual-list relative"}
-				aria-label="Conversas anteriores"
+				aria-label="Recentes"
 				style={{ height: virtualizer.getTotalSize() }}
 				onFocusCapture={(event) => {
 					const row = (event.target as HTMLElement).closest<HTMLLIElement>(
@@ -166,7 +166,7 @@ export function ConversationHistory({
 					}
 					aria-live="polite"
 				>
-					{count} de {contacts.length} conversas disponíveis
+					{count} de {contacts.length} contatos disponíveis
 				</output>
 				{hasMore && (
 					<button

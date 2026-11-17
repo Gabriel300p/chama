@@ -1,9 +1,6 @@
 import { readFileSync, renameSync } from "node:fs";
 import { ContactStore } from "@chama/mock";
-import {
-	settingsResultSchema,
-	snapshotSchema,
-} from "@chama/transport/protocol";
+import { handoffSchema, settingsResultSchema } from "@chama/transport/protocol";
 
 /** Optional, one-time handoff during a deploy; not durable application storage. */
 export function startupSnapshot(path: string | undefined, maxContacts = 500) {
@@ -21,12 +18,15 @@ export function startupSnapshot(path: string | undefined, maxContacts = 500) {
 			return;
 		throw error;
 	}
-	const contacts = snapshotSchema.parse(raw);
-	const { settings } = settingsResultSchema.parse(raw);
+	const contacts = handoffSchema.parse(raw);
+	const { settings } = settingsResultSchema
+		.omit({ protocolVersion: true })
+		.parse(raw);
 	const store = new ContactStore(contacts.contacts, maxContacts);
 	// snapshotSchema has validated UUID syntax before restoring the generated-ID type.
 	store.sessionId = contacts.sessionId as ReturnType<typeof crypto.randomUUID>;
 	store.revision = contacts.revision;
+	store.restoreOperations(contacts.operations, contacts.receipts);
 	store.settings.setAttentionMinutes(settings.attentionMinutes);
 	for (const item of settings.stores) {
 		store.settings.setAvailability(

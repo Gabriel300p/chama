@@ -8,7 +8,9 @@ type ContactErrorCode =
 	| "unavailable"
 	| "capacity"
 	| "session_expired"
-	| "paused";
+	| "paused"
+	| "stale_contact"
+	| "reopen_expired";
 class ContactServiceError extends Error {
 	constructor(
 		message: string,

@@ -65,16 +65,30 @@ function seedContacts(): Contact[] {
 							? message
 							: Messages[(sample + index) % Messages.length],
 					status: "attended",
+					version: 0,
+					operationSessionId: "00000000-0000-4000-8000-000000000000",
+					closedAt: attendedAt,
 					createdAt,
 					attendedAt,
 					events: [
-						{ kind: "created", at: createdAt, actor: pair.store },
 						{
+							id: `seed:${sample}:${index}:created`,
+							kind: "created",
+							at: createdAt,
+							actor: pair.store,
+						},
+						{
+							id: `seed:${sample}:${index}:notified`,
 							kind: "notified",
 							at: createdAt,
 							actor: "Aviso interno simulado",
 						},
-						{ kind: "confirmed", at: attendedAt, actor: pair.courier },
+						{
+							id: `seed:${sample}:${index}:confirmed`,
+							kind: "confirmed",
+							at: attendedAt,
+							actor: pair.courier,
+						},
 					],
 				};
 			},

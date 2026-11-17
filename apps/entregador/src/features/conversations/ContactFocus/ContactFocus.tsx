@@ -1,8 +1,15 @@
-import { type Contact, formatPhone, minutesWaiting } from "@chama/domain";
+import {
+	type Contact,
+	eventLabel,
+	formatPhone,
+	lastContactResult,
+	minutesWaiting,
+} from "@chama/domain";
 import { cn } from "@chama/ui/cn";
 import {
 	ChatCircleDotsIcon,
 	CheckIcon,
+	MinusCircleIcon,
 	PhoneIcon,
 	TimerIcon,
 } from "@phosphor-icons/react";
@@ -29,11 +36,12 @@ function ContactFocus({
 	confirming: boolean;
 	active?: boolean;
 }) {
-	const attended = contact.status === "attended";
+	const finalized = contact.status !== "pending";
+	const result = lastContactResult(contact);
 	const minutes = minutesWaiting(contact);
-	const history = attended && !completed && !confirming;
+	const history = finalized && !completed && !confirming;
 	const confirmedAt =
-		contact.attendedAt ??
+		contact.closedAt ??
 		contact.events.find((event) => event.kind === "confirmed")?.at;
 	const duration = confirmedAt
 		? Math.max(
@@ -108,11 +116,18 @@ function ContactFocus({
 					{history ? (
 						<span
 							className={
-								"history-confirmed-status inline-flex items-center gap-1.25 text-(--confirmed) text-size-xs font-[650] whitespace-nowrap [&_svg]:w-4 [&_svg]:h-4 [&_svg]:stroke-[none] [&_svg]:drop-shadow-[0_0_5px_#34d39966]"
+								(contact.status === "dismissed"
+									? "text-(--muted) "
+									: "text-(--confirmed) ") +
+								"history-confirmed-status inline-flex items-center gap-1.25 text-size-xs font-[650] whitespace-nowrap [&_svg]:w-4 [&_svg]:h-4 [&_svg]:stroke-[none] [&_svg]:drop-shadow-[0_0_5px_#34d39966]"
 							}
 						>
-							<CheckIcon weight="bold" aria-hidden="true" />
-							Confirmada
+							{contact.status === "dismissed" ? (
+								<MinusCircleIcon aria-hidden="true" />
+							) : (
+								<CheckIcon weight="bold" aria-hidden="true" />
+							)}
+							{contact.status === "dismissed" ? "Dispensado" : "Atendido"}
 						</span>
 					) : (
 						<p
@@ -130,6 +145,40 @@ function ContactFocus({
 					{contact.message}
 				</p>
 			</div>
+			{result && (
+				<p className="mt-5 text-sm leading-relaxed text-(--muted)">
+					{eventLabel(result)} · {result.actor} ·{" "}
+					{formatBrasiliaTime(result.at)}
+					{result.comment && (
+						<span className="mt-1 block whitespace-pre-wrap wrap-anywhere">
+							{result.comment}
+						</span>
+					)}
+				</p>
+			)}
+			<details className="mt-4 text-sm" data-deck-no-drag="">
+				<summary className="cursor-pointer py-2 text-(--sage)">
+					Histórico do contato
+				</summary>
+				<ol className="mt-2 grid gap-3">
+					{contact.events
+						.filter((event) => event.kind !== "notified")
+						.map((event) => (
+							<li key={event.id} className="border-l border-(--line) pl-3">
+								<p>{eventLabel(event)}</p>
+								<p className="mt-1 text-xs text-(--muted)">
+									{event.actor} · {formatBrasiliaDate(event.at)}{" "}
+									{formatBrasiliaTime(event.at)}
+								</p>
+								{event.comment && (
+									<p className="mt-1 whitespace-pre-wrap wrap-anywhere">
+										{event.comment}
+									</p>
+								)}
+							</li>
+						))}
+				</ol>
+			</details>
 			{history ? (
 				<div
 					className={
@@ -163,10 +212,16 @@ function ContactFocus({
 								</small>
 							</dd>
 						</div>
-						<div className="timeline-confirmed">
+						<div
+							className={
+								contact.status === "dismissed"
+									? undefined
+									: "timeline-confirmed"
+							}
+						>
 							<dt>
 								<CheckIcon aria-hidden="true" />
-								Confirmado
+								Encerrado
 							</dt>
 							<dd>
 								{confirmedAt ? (
@@ -199,7 +254,9 @@ function ContactFocus({
 							"call-note text-size-caption leading-normal mt-3 text-(--sage)"
 						}
 					>
-						Conversa com {contact.contactName || "a loja"} confirmada.
+						{contact.status === "dismissed"
+							? "Dispensa de retorno informada."
+							: `Conversa com ${contact.contactName || "a loja"} informada.`}
 					</p>
 				</div>
 			) : (

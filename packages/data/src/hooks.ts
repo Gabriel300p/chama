@@ -1,6 +1,8 @@
 import {
 	type Contact,
 	ContactServiceError,
+	type RecordReturnInput,
+	type ReopenContactInput,
 	type RequestData,
 } from "@chama/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -40,6 +42,32 @@ function useContacts(
 		retryDelay: (attempt) => (attempt === 0 ? 1000 : 3000),
 	});
 }
+/** Explicit reconciliation after an uncertain write, without replaying that write. */
+function useRefreshContacts() {
+	const { service, id } = useContactRuntime();
+	const client = useQueryClient();
+	return async () => {
+		await client.cancelQueries({ queryKey: contactKeys.all(id) });
+		const contacts = await service.list();
+		for (const query of client
+			.getQueryCache()
+			.findAll({ queryKey: contactKeys.all(id) })) {
+			const storeId = query.queryKey[3];
+			client.setQueryData<Contact[]>(query.queryKey, (current) =>
+				contacts
+					.filter((contact) => storeId === "all" || contact.storeId === storeId)
+					.map((contact) => {
+						const known = current?.find((row) => row.id === contact.id);
+						return known?.operationSessionId === contact.operationSessionId &&
+							known.version > contact.version
+							? known
+							: contact;
+					}),
+			);
+		}
+		return contacts;
+	};
+}
 function useCreateContact() {
 	const { service, id } = useContactRuntime();
 	const client = useQueryClient();
@@ -72,15 +100,59 @@ function useCreateContact() {
 		},
 	});
 }
-function useConfirmContact() {
+function useContactChange(kind: "return" | "reopen") {
 	const { service, id } = useContactRuntime();
 	const client = useQueryClient();
 	return useMutation({
-		mutationFn: (input: { id: string; courierId: string }) =>
-			service.confirm(input.id, input.courierId),
-		onSuccess: () =>
-			client.invalidateQueries({ queryKey: contactKeys.all(id) }),
-		onError: () => client.invalidateQueries({ queryKey: contactKeys.all(id) }),
+		mutationFn: (
+			input:
+				| { id: string; data: RecordReturnInput }
+				| { id: string; data: ReopenContactInput },
+		) =>
+			kind === "return" && "courierId" in input.data
+				? service.recordReturn(input.id, input.data)
+				: "storeId" in input.data
+					? service.reopen(input.id, input.data)
+					: Promise.reject(
+							new ContactServiceError(
+								"Confira o participante.",
+								undefined,
+								"validation",
+							),
+						),
+		onSuccess: async ({ contact }) => {
+			await client.cancelQueries({ queryKey: contactKeys.all(id) });
+			for (const key of [
+				contactKeys.list(id),
+				contactKeys.list(id, contact.storeId),
+			]) {
+				client.setQueryData<Contact[]>(key, (current) =>
+					current?.map((row) =>
+						row.id === contact.id &&
+						row.operationSessionId === contact.operationSessionId &&
+						row.version <= contact.version
+							? contact
+							: row,
+					),
+				);
+			}
+			void client.invalidateQueries({ queryKey: contactKeys.all(id) });
+		},
+		onError: () => {
+			void client.invalidateQueries({ queryKey: contactKeys.all(id) });
+		},
 	});
 }
-export { useContacts, useCreateContact, useConfirmContact };
+function useRecordReturn() {
+	return useContactChange("return");
+}
+function useReopenContact() {
+	return useContactChange("reopen");
+}
+export {
+	useRefreshContacts,
+	useContacts,
+	useCreateContact,
+	useRecordReturn,
+	useReopenContact,
+};

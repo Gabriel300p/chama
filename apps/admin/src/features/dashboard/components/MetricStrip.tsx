@@ -44,11 +44,20 @@ function MetricStrip({
 			status: "pending",
 			color: "text-muted-foreground",
 		},
+		{
+			label: "Dispensadas",
+			key: "dismissed",
+			value: metrics.dismissed,
+			note: "Separadas das conversas",
+			Icon: ClockIcon,
+			status: "dismissed",
+			color: "text-muted-foreground",
+		},
 	] as const;
 	return (
 		<section
 			aria-label="Indicadores dos contatos"
-			className="metrics grid grid-cols-3 gap-2 sm:gap-4"
+			className="metrics grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4"
 		>
 			{items.map(({ label, key, value, note, Icon, status, color }) => (
 				<article key={key} className="min-w-0">

@@ -14,11 +14,13 @@ async function setup(options: Parameters<typeof createContactServer>[0] = {}) {
 	);
 	const base = `http://127.0.0.1:${(app.server.address() as AddressInfo).port}/api`;
 	const request = (path: string, input?: unknown, cookie?: string) =>
-		fetch(base + path, {
+		apiFetch(base + path, {
 			method: input === undefined ? "GET" : "POST",
 			headers: {
 				...(cookie ? { Cookie: cookie } : {}),
-				...(input === undefined ? {} : { "Content-Type": "application/json" }),
+				...(input === undefined
+					? {}
+					: { "Content-Type": "application/json", "X-Chama-Protocol": "2" }),
 			},
 			body: input === undefined ? undefined : JSON.stringify(input),
 		});
@@ -59,6 +61,7 @@ describe("Operação pública compartilhada entre dispositivos", () => {
 			expect(await boot.json()).toEqual({
 				sessionId: first.sessionId,
 				revision: 0,
+				protocolVersion: 2,
 			});
 		}
 		const created = await request(
@@ -79,9 +82,13 @@ describe("Operação pública compartilhada entre dispositivos", () => {
 		expect(fromPhone.contacts).toHaveLength(1);
 		expect(
 			(
-				await request(`/contacts/${fromPhone.contacts[0].id}/confirm`, {
+				await request(`/contacts/${fromPhone.contacts[0].id}/returns`, {
 					sessionId: first.sessionId,
 					courierId: "rafael",
+					expectedVersion: 0,
+					operationId: "public-return",
+					outcome: "contact_made",
+					comment: "",
 				})
 			).status,
 		).toBe(200);
@@ -117,7 +124,7 @@ describe("Operação pública compartilhada entre dispositivos", () => {
 		try {
 			const readers = await Promise.all(
 				controllers.map(async (controller, i) => {
-					const response = await fetch(`${base}/events`, {
+					const response = await apiFetch(`${base}/events`, {
 						headers: { Cookie: `chama-demo=device-${i}` },
 						signal: controller.signal,
 					});
@@ -263,3 +270,10 @@ describe("Operação pública compartilhada entre dispositivos", () => {
 		).toBe(409);
 	});
 });
+
+function apiFetch(input: string | URL | Request, init?: RequestInit) {
+	return fetch(input, {
+		...init,
+		headers: { "X-Chama-Protocol": "2", ...init?.headers },
+	});
+}

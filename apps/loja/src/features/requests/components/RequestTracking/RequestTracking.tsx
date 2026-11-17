@@ -6,6 +6,7 @@ import {
 	CheckCircleIcon,
 	PlusIcon,
 } from "@phosphor-icons/react";
+import { ReopenContact } from "../ReopenContact";
 import { RequestContact } from "../RequestContact";
 import { ReviewParticipants } from "../ReviewParticipants";
 import { RequestActivity } from "./RequestActivity";
@@ -33,19 +34,27 @@ function RequestTracking({
 					</h2>
 					<output
 						className={
-							attended
-								? "inline-flex shrink-0 items-center gap-1 rounded-full bg-success/10 px-2 py-1.5 text-[10px] font-semibold text-success min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs"
-								: "inline-flex shrink-0 items-center gap-1 rounded-full bg-warning/10 px-2 py-1.5 text-[10px] font-semibold text-warning min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs"
+							contact.status === "dismissed"
+								? "inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs text-muted-foreground"
+								: attended
+									? "inline-flex shrink-0 items-center gap-1 rounded-full bg-success/10 px-2 py-1.5 text-[10px] font-semibold text-success min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs"
+									: "inline-flex shrink-0 items-center gap-1 rounded-full bg-warning/10 px-2 py-1.5 text-[10px] font-semibold text-warning min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs"
 						}
 					>
 						<Icon size={16} aria-hidden="true" />
-						{attended ? "Retorno atendido" : "Aguardando retorno"}
+						{attended
+							? "Retorno informado"
+							: contact.status === "dismissed"
+								? "Dispensado"
+								: "Aguardando retorno"}
 					</output>
 				</div>
 				<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
 					{attended
-						? `${contact.courier} confirmou o atendimento. Este contato está no seu histórico.`
-						: `${contact.courier} recebeu o aviso. O atendimento será confirmado por ele após retornar o contato.`}
+						? `${contact.courier} informou que conversou com a Loja.`
+						: contact.status === "dismissed"
+							? `${contact.courier} informou que a Loja não precisava mais do retorno.`
+							: `O retorno de ${contact.courier} ainda está pendente. Veja os registros abaixo.`}
 				</p>
 			</div>
 			<div className="grid gap-3 rounded-2xl bg-secondary/35 p-5 sm:p-6">
@@ -62,6 +71,10 @@ function RequestTracking({
 			</div>
 			<ReviewParticipants pair={contact} />
 			<RequestActivity events={contact.events} />
+			<ReopenContact
+				key={`${contact.operationSessionId}:${contact.id}`}
+				contact={contact}
+			/>
 			<Button
 				type="button"
 				variant="secondary"

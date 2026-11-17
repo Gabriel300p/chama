@@ -2,6 +2,8 @@ import {
 	type ContactService,
 	ContactServiceError as DemoError,
 	Participants,
+	type RecordReturnInput,
+	type ReopenContactInput,
 	type RequestData,
 } from "@chama/domain";
 import { ContactStore, seedContacts } from "@chama/mock";
@@ -69,10 +71,15 @@ class LocalContactService implements ContactService {
 		await this.wait();
 		return this.store.create(storeId, data, operationId, allowDuplicate);
 	}
-	async confirm(id: string, courierId: string) {
+	async recordReturn(id: string, input: RecordReturnInput) {
 		await this.wait();
-		return this.store.confirm(id, courierId);
+		return this.store.recordReturn(id, input);
 	}
+	async reopen(id: string, input: ReopenContactInput) {
+		await this.wait();
+		return this.store.reopen(id, input);
+	}
+
 	async addIncoming(storeId = "esquina") {
 		const pair = Participants.find((p) => p.id === storeId);
 		if (!pair) throw new DemoError("Loja não encontrada.");

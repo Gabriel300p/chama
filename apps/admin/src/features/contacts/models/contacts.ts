@@ -1,4 +1,4 @@
-import { type Contact, contactsInPeriod } from "@chama/domain";
+import { type Contact, contactsInPeriod, hasReopened } from "@chama/domain";
 import { paginateRows } from "../../../shared/models/pagination";
 import type { ContactSearch } from "../schemas/search";
 
@@ -20,6 +20,7 @@ function selectContactRows(
 	const filtered = periodContacts.filter(
 		(contact) =>
 			(filters.status === "all" || contact.status === filters.status) &&
+			(filters.reopened !== "yes" || hasReopened(contact)) &&
 			(filters.store === "all" || contact.storeId === filters.store) &&
 			(filters.courier === "all" || contact.courierId === filters.courier) &&
 			[contact.reference, contact.message].some((value) =>
@@ -57,6 +58,7 @@ function resetContactFilters(filters: ContactSearch): ContactSearch {
 		...filters,
 		search: "",
 		status: "all",
+		reopened: "all",
 		store: "all",
 		courier: "all",
 		page: 1,

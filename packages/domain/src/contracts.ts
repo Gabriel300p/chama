@@ -1,3 +1,10 @@
+import type {
+	Contact,
+	ContactEvent,
+	ContactReceipt,
+	RecordReturnInput,
+	ReopenContactInput,
+} from "./contact-lifecycle";
 import type { RequestData } from "./schema";
 
 interface Participant {
@@ -8,22 +15,6 @@ interface Participant {
 	phone: string;
 	internalPhone: string;
 	initials: string;
-}
-interface ContactEvent {
-	kind: "created" | "notified" | "confirmed";
-	at: string;
-	actor: string;
-}
-interface Contact extends RequestData {
-	id: string;
-	storeId: string;
-	courierId: string;
-	store: string;
-	courier: string;
-	status: "pending" | "attended";
-	createdAt: string;
-	attendedAt: string | null;
-	events: ContactEvent[];
 }
 type ContactConnectionStatus =
 	| "connecting"
@@ -51,7 +42,8 @@ interface ContactService {
 		operationId: string,
 		allowDuplicate?: boolean,
 	): Promise<Contact>;
-	confirm(id: string, courierId: string): Promise<Contact>;
+	recordReturn(id: string, input: RecordReturnInput): Promise<ContactReceipt>;
+	reopen(id: string, input: ReopenContactInput): Promise<ContactReceipt>;
 }
 
 export type {

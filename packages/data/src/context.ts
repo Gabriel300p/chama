@@ -4,6 +4,7 @@ import { createContext, useContext } from "react";
 interface ContactRuntime {
 	service: ContactService;
 	id: string;
+	generation: number;
 	connection: ContactConnectionStatus;
 }
 const ContactContext = createContext<ContactRuntime | null>(null);

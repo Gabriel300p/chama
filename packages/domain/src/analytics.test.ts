@@ -22,6 +22,9 @@ function contact(createdAt: string, attendedAt: string | null = null): Contact {
 		status: attendedAt ? "attended" : "pending",
 		createdAt,
 		attendedAt,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 	};
 }
@@ -71,12 +74,14 @@ describe("períodos e indicadores da operação", () => {
 			total: 4,
 			pending: 1,
 			attended: 3,
+			dismissed: 0,
 			averageMinutes: 15,
 		});
 		expect(contactMetrics([])).toEqual({
 			total: 0,
 			pending: 0,
 			attended: 0,
+			dismissed: 0,
 			averageMinutes: null,
 		});
 	});

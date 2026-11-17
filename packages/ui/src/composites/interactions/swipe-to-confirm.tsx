@@ -10,6 +10,7 @@ import "./swipe-to-confirm.css";
 export type SwipeState = "idle" | "loading" | "done" | "error";
 export type SwipeToConfirmProps = {
 	label?: string;
+	mode?: "confirm" | "trigger";
 	doneLabel?: string;
 	errorLabel?: string;
 	color?: string;
@@ -42,6 +43,7 @@ const buzz = (pattern: number | number[]) => {
 /** Adapted from the supplied SwipeToConfirm; domain operations remain with its caller. */
 export function SwipeToConfirm({
 	label = "Slide to confirm",
+	mode = "confirm",
 	doneLabel = "Done",
 	errorLabel = "Something went wrong",
 	color,
@@ -224,6 +226,11 @@ export function SwipeToConfirm({
 	}, [reduced, paint]);
 	async function confirm() {
 		if (disabled || locked.current || !live.current) return;
+		if (mode === "trigger") {
+			reset();
+			await callbacks.current.onConfirm?.();
+			return;
+		}
 		locked.current = true;
 		const token = ++run.current;
 		clearTimers();

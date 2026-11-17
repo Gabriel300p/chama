@@ -16,7 +16,7 @@ O navegador usa `/api` na própria origem. A hospedagem encaminha as operações
 
 Configurações de ambiente, chaves de Web Push e snapshots de transferência ficam fora do repositório e dos artefatos públicos. O modelo de unit está em `ops`; a instalação utiliza caminhos do ambiente e preserva os controles existentes. Nenhuma chave deve entrar em logs ou relatórios publicados.
 
-A API compartilha uma operação demonstrativa em memória. Contatos, configurações e invalidações SSE pertencem à mesma operação. Não há salas por visitante, banco ou autorização de produção. O handoff de uma atualização pode transferir um snapshot validado de contatos e configurações; ele é consumido uma vez e não oferece armazenamento durável. Vínculos temporários de push podem exigir nova ativação após reiniciar.
+A API compartilha uma operação demonstrativa em memória. Contatos, configurações e invalidações SSE pertencem à mesma operação. Não há salas por visitante, banco ou autorização de produção. O handoff de uma atualização pode transferir um snapshot validado de contatos, configurações e recibos B11; ele é consumido uma vez e não oferece armazenamento durável. Vínculos temporários de push podem exigir nova ativação após reiniciar.
 
 ## Verificar e operar
 
@@ -29,3 +29,5 @@ Previews privados e pilotos obsoletos são encerrados depois da conferência dos
 A publicação utiliza os serviços e planos existentes, sem contratação de nova infraestrutura. Há consumo das cotas da hospedagem e da VPS. Não se garante custo zero, SLA, persistência ou entrega de notificações. A documentação estática pode continuar acessível durante uma falha da API; os apps informam a falha e preservam rascunhos locais.
 
 A disponibilidade e os resultados são observações datadas. Instalação/permissão Android foram relatadas por Gabriel; o ciclo físico completo de push e o iPhone não são certificados pelos testes de navegador. Não houve pesquisa com usuários ou medição de benefício operacional.
+
+B11 usa protocolo 2 e troca coordenada de API/consumidores, com suspensão breve de escritas. Abas antigas pedem recarga. O [contrato](public-demo.md#b11--concorrência-prazo-e-handoff) descreve a transferência e o limite de rollback após novas escritas.

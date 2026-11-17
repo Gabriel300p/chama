@@ -22,15 +22,15 @@ function DeliveryPage() {
 								{[
 									{
 										name: "Loja",
-										text: "Solicitação com revisão, máscara do telefone, confirmação de duplicidade, pendências e histórico.",
+										text: "Solicitação com revisão, máscara do telefone, confirmação de duplicidade, acompanhamento, histórico e contestação em até 24 horas.",
 									},
 									{
 										name: "Entregador",
-										text: "Contato em foco, navegação da fila, discador, confirmação explícita, histórico, avisos e PWA com push opcional.",
+										text: "Contato em foco, navegação da fila, discador, registro de resultado, avanço da fila, histórico, avisos e PWA com push opcional.",
 									},
 									{
 										name: "Admin",
-										text: "Indicadores, consulta completa, filtros, paginação, CSV, diretórios, disponibilidade e tempo de atenção.",
+										text: "Indicadores, consulta completa, três estados, reaberturas, filtros, paginação, CSV, diretórios, disponibilidade e tempo de atenção.",
 									},
 								].map((app) => (
 									<div key={app.name} className="rounded-xl bg-card p-5">
