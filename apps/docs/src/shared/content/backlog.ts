@@ -11,6 +11,11 @@ const currentRules = {
 	to: "/rules",
 	hash: "source",
 };
+const notificationGuide = {
+	label: "Notificações e roteiro físico",
+	to: "/product/delivery",
+	hash: "notificacoes",
+};
 const alignment = { label: "Alinhamento com Gabriel · 16/11/2026" };
 const returnAlignment = { label: "Briefing com Gabriel · 17/11/2026" };
 const returnBriefing = {
@@ -58,7 +63,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				title: "Registro de retorno e contestação",
 				status: "Publicado · 17/11/2026",
 				problem:
-					"O gesto de confirmação encerra o contato sem registrar tentativas e impedimentos. A Loja não consegue contestar um encerramento indevido, e o Admin não dispõe desses acontecimentos estruturados.",
+					"O fluxo anterior encerrava o contato sem registrar tentativas e impedimentos. B11 passou a registrar esses acontecimentos e permitir contestação pela Loja.",
 				audience: "Entregador, Loja e Admin.",
 				benefit:
 					"Dar significado ao registro, visibilidade às tentativas e um caminho simples de correção pela Loja.",
@@ -67,7 +72,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				current:
 					"O fluxo foi construído na API e nos três apps e foi publicado em 17/11/2026. Há drawer, resultados, dispensa e contestação. O relato com contestação foi escolhido para esta fase, sem aceite bilateral obrigatório.",
 				dependencies:
-					"Documentação: porte P. Implementação: porte G, envolvendo estado compartilhado, Entregador, Loja, Admin e validação integrada. Alterar os consumidores de forma coordenada; não há prazo, horas ou orçamento estimados.",
+					"API e três apps publicados de forma coordenada no protocolo 2. A compreensão dos resultados e da contestação com pessoas dos três perfis continua em V01; futuras mudanças exigem compatibilidade entre consumidores.",
 				questions: [
 					"Validar a compreensão dos resultados com pessoas dos três perfis.",
 					"Comentários: 500 caracteres; protocolo 2 exige recarga de consumidores antigos.",
@@ -199,7 +204,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				title: "Reabrir ou corrigir um atendimento",
 				status: "Publicado em B11",
 				problem:
-					"Uma confirmação equivocada ainda não tem um fluxo próprio de correção nos apps.",
+					"Um encerramento equivocado precisava de correção sem apagar o histórico. A reabertura pela Loja foi entregue em B11.",
 				audience: "Loja na correção; Entregador e Admin no acompanhamento.",
 				benefit: "Recuperar erros de encerramento preservando o que aconteceu.",
 				behavior:
@@ -209,7 +214,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				dependencies:
 					"Integra o ciclo B11, com atualização da fila, histórico, indicadores e proteção contra ações antigas. Esta ficha não cria uma segunda entrega de reabertura.",
 				questions: [
-					"Como comunicar o prazo e os motivos de reabertura dentro do acompanhamento atual da Loja?",
+					"As pessoas compreendem o prazo e os motivos de reabertura exibidos na Loja? Validar junto de V01.",
 				],
 				sources: [
 					historicalMatrix,
@@ -269,7 +274,7 @@ export const BacklogGroups: BacklogGroup[] = [
 					"Encontram a próxima ação sem ajuda?",
 				],
 				sources: [
-					{ label: "Versão atual", to: "/product/delivery", hash: "proximo" },
+					{ label: "Versão atual", to: "/product/delivery", hash: "limites" },
 				],
 			},
 			{
@@ -286,15 +291,12 @@ export const BacklogGroups: BacklogGroup[] = [
 				current:
 					"O Entregador publicado possui ação de instalação e recuperação de conexão. Há relato de instalação e permissão no Android, sem modelo/versões informados; o restante do ciclo e o iPhone ainda precisam de evidência. Isso não equivale a pesquisa em contexto com entregadores.",
 				dependencies:
-					"Acesso a dispositivos e definição dos cenários; relacionar os testes de notificações à frente H02.",
+					"Acesso a dispositivos e registro de modelo, sistema e navegador. H01 acompanha instalação; H02 acompanha recebimento e abertura do push. Os mesmos resultados físicos alimentam V02, sem repetir a atividade.",
 				questions: [
 					"As instruções de instalação são compreendidas em cada sistema?",
 					"A leitura e a confirmação permanecem claras com atenção dividida e após perda de conexão?",
 				],
-				sources: [
-					currentRules,
-					{ label: "Versão atual", to: "/product/delivery" },
-				],
+				sources: [currentRules, notificationGuide],
 			},
 		],
 	},
@@ -317,7 +319,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Antes de uma implantação real, definir persistência, autenticação, permissões, recuperação de dados e responsabilidades de operação.",
 				current:
-					"A demonstração pública da Central usa uma operação fictícia compartilhada entre dispositivos. Reiniciar a API restaura os exemplos; os perfis da demonstração não são contas autenticadas.",
+					"A demonstração pública da Central usa uma operação fictícia compartilhada entre dispositivos. Sem handoff de publicação, reiniciar a API restaura os exemplos; os perfis da demonstração não são contas autenticadas.",
 				dependencies:
 					"Decisão de avançar além do protótipo, requisitos operacionais e avaliação explícita de infraestrutura e custos.",
 				questions: [
@@ -340,7 +342,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B03",
 				title: "Um entregador atender várias lojas",
-				status: "Parcialmente contemplado no cenário",
+				status: "Cenário publicado · vínculos predefinidos",
 				problem: "O cenário inicial previa uma loja exclusiva por entregador.",
 				audience: "Entregador, lojas e operação Admin.",
 				benefit:
@@ -359,7 +361,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B07",
 				title: "Central do Produto: aprendizados e evolução",
-				status: "Parcialmente entregue",
+				status: "Publicado · atualização contínua",
 				problem:
 					"A ideia original pedia explicar exploração, aprendizados e resultados além das telas.",
 				audience: "Pessoas avaliadoras e leitoras da Central.",
@@ -369,14 +371,14 @@ export const BacklogGroups: BacklogGroup[] = [
 				current:
 					"A Central já reúne produto, decisões, processo com IA e evidências em páginas próprias. Novos aprendizados e resultados devem ser incorporados após sua confirmação; a documentação não comprova pesquisa ou benefício operacional.",
 				dependencies:
-					"Reaproveitar o material existente e incorporar apenas aprendizados confirmados.",
+					"A narrativa e as evidências já estão publicadas. Incorporar novos aprendizados após confirmação; pesquisa com usuários permanece em V01 e não impede reconhecer a entrega da Central.",
 				questions: ["Que aprendizados novos precisam entrar na Central?"],
 				sources: [historicalMatrix, { label: "Central do Produto", to: "/" }],
 			},
 			{
 				id: "H01",
 				title: "PWA do Entregador",
-				status: "Publicado; validação física pendente",
+				status: "Publicado · validação física pendente",
 				problem:
 					"Facilitar o acesso ao Entregador no celular sem exigir um aplicativo nativo.",
 				audience: "Entregadores em Android e iPhone.",
@@ -384,34 +386,35 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Manter a experiência instalável e também acessível pelo navegador.",
 				current:
-					"Manifesto, ícones, ação de instalar e Web Push estão publicados. Gabriel confirmou instalação e permissão no Android; recebimento bloqueado e iPhone seguem em validação. O app depende de conexão e não tem cache offline.",
+					"Manifesto, ícones e ação de instalar estão publicados. Gabriel relatou instalação no Android, sem modelo e versões registrados. Instalação no iPhone e retomada em aparelhos reais seguem pendentes em V02. O app depende de conexão e não tem cache offline; recebimento de push é acompanhado em H02.",
 				dependencies:
-					"Concluir evidência em aparelhos reais antes de declarar instalação e uso comprovados nesses dispositivos.",
+					"Registrar instalação, abertura pelo ícone e retomada em Android e iPhone no roteiro compartilhado com V02. Não é necessário reconstruir o PWA.",
 				questions: [
 					"Como a instalação e a retomada se comportam em cada sistema físico?",
 				],
-				sources: [currentRules],
+				sources: [currentRules, notificationGuide],
 			},
 			{
 				id: "H02",
 				title: "Web Push para o Entregador",
-				status: "Publicado; validação física em andamento",
+				status: "Publicado · validação física pendente",
 				problem:
 					"A atualização por SSE exige o app aberto e não demonstra aviso com o celular bloqueado.",
 				audience: "Entregadores; Loja e Admin no fluxo de demonstração.",
 				benefit:
-					"Investigar avisos fora da página aberta, sem confundir envio com leitura ou conversa.",
+					"Avisar fora da página aberta, distinguindo tentativa de envio, recebimento, abertura e registro do resultado.",
 				behavior:
-					"Dar continuidade à prova de conceito existente e verificar permissão, entrega e abertura do contato em um telefone real.",
+					"Manter o Web Push opcional já publicado: aviso de novo contato e um lembrete ao atingir o tempo de atenção. Abrir consulta o contato atual sem registrar atendimento. Concluir o recebimento e a abertura em aparelhos reais.",
 				current:
-					"Web Push está integrado ao Entregador e à API públicos, com testes controlados de envio, worker, toque e reconciliação. Instalação e permissão no Android foram confirmadas por Gabriel; o teste de aviso com tela bloqueada e o ciclo no iPhone permanecem pendentes.",
+					"Web Push está integrado ao Entregador e à API públicos, com testes controlados de envio, worker, abertura e reconciliação. Gabriel relatou instalação e permissão no Android. Recebimento com tela bloqueada no Android e o ciclo no iPhone ainda não têm evidência física completa.",
 				dependencies:
-					"Concluir o roteiro físico em Android e iPhone e registrar chegada, abertura e confirmação. O aceite do provedor e os testes controlados não comprovam recebimento no aparelho.",
+					"Executar o roteiro físico da entrega atual, em conjunto com H01 e V02, registrando modelo, versões, horário de chegada e contato aberto. Aceite do provedor e testes controlados não comprovam recebimento no aparelho.",
 				questions: [
 					"Os avisos chegam e abrem o contato correto com a tela bloqueada?",
-					"Como comunicar permissão negada e indisponibilidade sem prometer entrega garantida?",
+					"O roteiro físico confirma permissão negada, reativação e recuperação de conexão, além do recebimento e da abertura?",
 				],
 				sources: [
+					notificationGuide,
 					{
 						label: "Engenharia, publicação e validação do Entregador",
 						to: "/engineering/entregador",

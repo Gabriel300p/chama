@@ -157,12 +157,16 @@ export function usePushActivation(pair: Participant) {
 		bind,
 	]);
 	useEffect(() => {
+		// A successful binding permits one recovery when it later expires or is lost.
+		if (active) {
+			attemptedSession.current = null;
+			return;
+		}
 		if (
 			!settings?.enabled ||
 			permission !== "granted" ||
 			!supported ||
 			needsInstall ||
-			active ||
 			pending ||
 			(device && !expired && status.isPending) ||
 			attemptedSession.current === settings.sessionId

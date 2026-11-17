@@ -21,6 +21,7 @@ Registro das escolhas adotadas para as pendências P01–P04 do [desafio](https:
 | **16/11** | Estado da mesma aba substituído por API HTTP/SSE compartilhada. | Fazer a solicitação e suas alterações aparecerem entre apps e dispositivos. A operação continua em memória. |
 | **16/11** | PWA e Web Push real opcional acrescentados à evolução pública. | Explorar o alcance fora do app. Essa evolução excede o recorte de notificação simulada do desafio; falha do push não desfaz o registro. |
 | **17/11** | P01 ampliada pelo [registro de resultado e contestação — B11](docs/product/briefing-finalizacao-contato.md). | A confirmação simples não explicava tentativas sem resposta e não permitia à Loja corrigir um encerramento. Foi adotado relato com contestação, em lugar de aceite bilateral obrigatório. |
+| **17/11** | [Comportamento das notificações](docs/product/notificacoes-entregador.md) consolidado. | Receber ou abrir um aviso não registra atendimento. A validação física de H01/H02/V02 permanece pendente. |
 
 ## Hipóteses para alinhamento com Produto
 
