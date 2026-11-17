@@ -13,3 +13,11 @@ A distribuição de cor, os cards neutros, as URLs e os apps permanecem. O [buil
 Uma segunda passagem, em telas de 390×844 e 1440×900, verificou a seleção realmente dentro da viewport. [Antes da correção](visibility-before.json), Select estava selecionado e seu submenu aberto, mas a linha ficava fora da área visível. O candidato `dpl_6UJJ9J1bt6veLz4dTAp8HZiMVgxe` não foi promovido. A revelação agora ajusta somente `scrollTop` da navegação, após a abertura do painel e ao reabrir o menu móvel. Não usa `scrollIntoView` para mover a página; abrir outro grupo manualmente não puxa a seleção de volta, pois o callback é restrito ao painel revelado.
 
 [Verificação final de visibilidade](visible-selection-browser.json): 12 grupos de verificações e oito auditorias sem violações, com `toBeInViewport({ratio: 1})` para a seleção, movimento normal/reduzido e os mesmos fluxos. Tipos, lint e 17 testes passaram novamente após a correção.
+
+## Publicação verificada
+
+Publicado em [chama-central.vercel.app](https://chama-central.vercel.app), fonte `2744142e366044f5310418018640b43d2b68747d`, implantação `dpl_ESR8PmDHJaUVUqVcUUzpnsPatEMj`, READY e promovida. O endereço anterior serve o mesmo artefato. O commit posterior guarda os recibos sem alterar o runtime.
+
+[Recibo de publicação](publication.json): o artefato exato passou em 12 verificações agrupadas e oito auditorias antes da promoção. Todos os 1687 arquivos estáticos enviados coincidem com os UIDs do provedor; 105 respostas públicas foram comparadas aos bytes esperados. Os dois releases coincidem com a fonte e as homes com o build. Apps e kit foram preservados byte a byte; a proteção do projeto não foi alterada nem foi criado bypass.
+
+[Browser no destino público](public-browser.json): 12 verificações agrupadas, oito auditorias sem violações e nenhum erro, nos dois modos de movimento e em desktop/celular. A seleção fica inteiramente na viewport após as trocas de grupo/subseção, histórico e reabertura do menu; entrada/recarga continuam fechadas. Capturas inspecionadas de Produto→Engenharia: [desktop](engineering-1440-reduce.png) e [celular](engineering-390-reduce.png).

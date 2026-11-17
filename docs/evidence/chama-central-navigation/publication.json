@@ -1,0 +1,51 @@
+{
+  "revision": "2744142e366044f5310418018640b43d2b68747d",
+  "deploymentId": "dpl_ESR8PmDHJaUVUqVcUUzpnsPatEMj",
+  "outcome": "promoted",
+  "artifact": {
+    "passed": true,
+    "checks": 12,
+    "audits": 8
+  },
+  "uploadFilesVerified": 1687,
+  "publicFilesVerified": 105,
+  "domains": [
+    {
+      "origin": "https://chama-central.vercel.app",
+      "revision": "2744142e366044f5310418018640b43d2b68747d",
+      "homeIdentical": true
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "revision": "2744142e366044f5310418018640b43d2b68747d",
+      "homeIdentical": true
+    }
+  ],
+  "retainedApps": {
+    "loja": {
+      "files": 16,
+      "identical": true
+    },
+    "entregador": {
+      "files": 35,
+      "identical": true
+    },
+    "admin": {
+      "files": 47,
+      "identical": true
+    },
+    "marca": {
+      "files": 180,
+      "identical": true
+    }
+  },
+  "retainedKitFiles": 151,
+  "native": {
+    "typecheck": true,
+    "lint": true,
+    "tests": 17,
+    "boundaries": true,
+    "build": true
+  },
+  "passed": true
+}
