@@ -81,14 +81,20 @@ function DashboardPage() {
 						/>
 					</DashboardSection>
 					<div className="order-3 grid gap-5 lg:grid-cols-12">
-						<DashboardSection className="min-w-0 lg:col-span-8" delay={0.08}>
+						<DashboardSection
+							className="flex min-w-0 lg:col-span-8"
+							delay={0.08}
+						>
 							<VolumeChart
 								data={dashboard.volume}
 								period={period}
 								averageMinutes={dashboard.metrics.averageMinutes}
 							/>
 						</DashboardSection>
-						<DashboardSection className="min-w-0 lg:col-span-4" delay={0.1}>
+						<DashboardSection
+							className="flex min-w-0 lg:col-span-4"
+							delay={0.1}
+						>
 							<StatusDistribution metrics={dashboard.metrics} period={period} />
 						</DashboardSection>
 					</div>

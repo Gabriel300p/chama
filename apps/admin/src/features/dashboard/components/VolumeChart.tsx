@@ -27,7 +27,7 @@ function VolumeChart({
 	return (
 		<section
 			aria-labelledby="volume-heading"
-			className="h-full min-w-0 rounded-2xl border border-border/60 bg-card p-4 sm:p-6"
+			className="flex min-w-0 flex-1 flex-col rounded-2xl border border-border/60 bg-card p-4 sm:p-6"
 		>
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
@@ -47,13 +47,13 @@ function VolumeChart({
 				</p>
 			</div>
 			{total ? (
-				<div className="mt-6 h-64 w-full min-w-0 sm:h-72">
+				<div className="mt-6 min-h-64 w-full min-w-0 flex-1 sm:min-h-72">
 					<ResponsiveContainer width="100%" height="100%" minWidth={0}>
 						<AreaChart
 							data={data}
 							margin={{ top: 16, right: 8, left: -12, bottom: 0 }}
 							accessibilityLayer
-							aria-label="Evolução das solicitações. Use as setas para consultar os pontos ou abra a tabela de valores."
+							aria-label="Evolução das solicitações. Use as setas para consultar os pontos."
 						>
 							<CartesianGrid
 								vertical={false}
@@ -102,12 +102,12 @@ function VolumeChart({
 				</div>
 			) : (
 				<DashboardEmptyState
-					className="mt-6 h-64 sm:h-72"
+					className="mt-6 min-h-64 flex-1 sm:min-h-72"
 					title="Nenhuma solicitação no período"
 					description="Quando chegarem novos pedidos, você acompanha a evolução aqui."
 				/>
 			)}
-			<div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border/60 pt-3">
+			<div className="mt-4 border-t border-border/60 pt-3">
 				<p className="text-xs leading-relaxed text-muted-foreground">
 					Tempo médio até a confirmação{" "}
 					<span
@@ -123,40 +123,29 @@ function VolumeChart({
 						)}
 					</span>
 				</p>
-				<details className="chart-values w-full text-xs text-muted-foreground sm:w-auto">
-					<summary className="flex min-h-12 w-fit cursor-pointer items-center rounded underline-offset-4 hover:underline">
-						Ver valores
-					</summary>
-					<div className="max-h-52 overflow-y-auto">
-						<table className="w-full min-w-44">
-							<caption className="sr-only">
-								Solicitações por horário ou dia
-							</caption>
-							<thead>
-								<tr>
-									<th scope="col" className="py-2 text-left font-medium">
-										{period === "today" ? "Hora" : "Dia"}
-									</th>
-									<th scope="col" className="py-2 text-right font-medium">
-										Solicitações
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{data.map((item) => (
-									<tr key={item.key} className="border-t border-border/50">
-										<th scope="row" className="py-2 text-left font-normal">
-											{item.label}
-										</th>
-										<td className="py-2 text-right tabular-nums">
-											{item.count}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</details>
+				<table className="sr-only">
+					<caption className="sr-only">Solicitações por horário ou dia</caption>
+					<thead>
+						<tr>
+							<th scope="col" className="py-2 text-left font-medium">
+								{period === "today" ? "Hora" : "Dia"}
+							</th>
+							<th scope="col" className="py-2 text-right font-medium">
+								Solicitações
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						{data.map((item) => (
+							<tr key={item.key} className="border-t border-border/50">
+								<th scope="row" className="py-2 text-left font-normal">
+									{item.label}
+								</th>
+								<td className="py-2 text-right tabular-nums">{item.count}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
 			</div>
 		</section>
 	);

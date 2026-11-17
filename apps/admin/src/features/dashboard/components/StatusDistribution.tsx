@@ -20,7 +20,7 @@ function StatusDistribution({
 	return (
 		<section
 			aria-labelledby="status-heading"
-			className="flex h-full min-w-0 flex-col rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
+			className="flex min-w-0 flex-1 flex-col rounded-2xl border border-border/60 bg-card p-5 sm:p-6"
 		>
 			<h2
 				id="status-heading"
@@ -31,7 +31,7 @@ function StatusDistribution({
 			<p className="mt-2 text-xs leading-relaxed text-muted-foreground">
 				Do grupo criado no período.
 			</p>
-			<div className="flex min-h-64 flex-1 items-center justify-center py-8">
+			<div className="flex flex-1 items-center justify-center py-2">
 				{rate === null ? (
 					<DashboardEmptyState
 						className="min-h-0 py-0"
@@ -39,7 +39,7 @@ function StatusDistribution({
 						description="Pedidos aguardando, retornos informados e dispensas aparecem aqui."
 					/>
 				) : (
-					<div className="relative size-52">
+					<div className="relative aspect-square w-52 max-w-full">
 						<svg
 							viewBox="0 0 160 160"
 							role="img"
@@ -96,7 +96,7 @@ function StatusDistribution({
 						>
 							<span
 								data-testid="confirmation-rate"
-								className="font-display text-4xl leading-none font-semibold tracking-tight"
+								className="font-display text-4xl leading-none font-semibold tracking-tight lg:text-3xl xl:text-4xl"
 							>
 								{rate === null ? (
 									"—"
@@ -113,7 +113,7 @@ function StatusDistribution({
 					</div>
 				)}
 			</div>
-			<div className="mt-auto grid gap-1 text-xs">
+			<div className="grid text-xs">
 				{(
 					[
 						{
@@ -134,7 +134,7 @@ function StatusDistribution({
 						to="/contatos"
 						search={contactsSearch(raw, { period, status: item.status })}
 						aria-label={`Ver ${item.label.toLowerCase()} do período pela situação`}
-						className="flex min-h-12 items-center justify-between gap-3 rounded-lg px-2 transition-colors hover:bg-secondary/50 motion-reduce:transition-none"
+						className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-2 transition-colors hover:bg-secondary/50 motion-reduce:transition-none"
 					>
 						<span className="inline-flex items-center gap-2 text-muted-foreground">
 							<span
