@@ -1,0 +1,103 @@
+{
+  "results": [
+    {
+      "path": "/product/delivery",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/registro-retorno-contestacao",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "origin": "https://chama-entregador.vercel.app",
+      "width": 390,
+      "rendered": true,
+      "apiCompatible": true
+    },
+    {
+      "origin": "https://chama-central.vercel.app/entregador/",
+      "width": 390,
+      "rendered": true,
+      "apiCompatible": true
+    },
+    {
+      "path": "/product/delivery",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/registro-retorno-contestacao",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "origin": "https://chama-entregador.vercel.app",
+      "width": 1440,
+      "rendered": true,
+      "apiCompatible": true
+    },
+    {
+      "origin": "https://chama-central.vercel.app/entregador/",
+      "width": 1440,
+      "rendered": true,
+      "apiCompatible": true
+    }
+  ],
+  "errors": [],
+  "blockedWrites": [],
+  "checkedAt": "2026-11-17T22:16:06.972Z"
+}

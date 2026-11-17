@@ -54,3 +54,16 @@ Roteiro reproduzível: `tools/quality/notifications-browser.mjs`, com `CHAMA_QA_
 A [revisão final](permission-checks.log) aprovou tipos, lint e 39 testes do Entregador e 27 da Central. Acrescentou uma oitava regressão da ativação: recusa inicial, permissão concedida nos ajustes e retomada por foco. Ela falhou antes da correção e passou depois; não foi tratada como reenvio garantido nem certificação física.
 
 A fonte integrada incorpora a publicação paralela de marca/Admin `fe68f020da6944544d0b7194fe3c783f80dab343`. A montagem da Central conserva os arquivos dos apps não alterados a partir dessa publicação; os destinos independentes são apenas conferidos, sem nova publicação por esta tarefa.
+
+## Publicação e leitura dos destinos
+
+Central e Entregador foram publicados a partir da fonte limpa `5a0130f07ffc097c71235482f43e4557adddadf5`, já integrada à main e incluindo a revisão paralela de marca/Admin. A API não foi reiniciada ou republicada. Não houve mudança de protocolo, banco, provedor ou serviço contratado; builds, armazenamento estático e publicação consomem os recursos/cotas existentes, sem medição de custo incremental nesta revisão.
+
+- [Candidatos conferidos](stage-verification.json): produção preparada sem promoção automática, HTML e release conferidos por HTTP autenticado e identidade de todos os **1.733 arquivos da Central e 37 do Entregador** verificada. Os mesmos arquivos foram promovidos; esta conferência autenticada não é a prova de acesso público.
+- [Apps embutidos preservados](retained-apps.json): 201 arquivos de Loja, Admin e Marca idênticos à publicação paralela `fe68f02`. Assets imutáveis das publicações observadas foram conservados para páginas já abertas. O Entregador foi atualizado tanto no domínio próprio quanto na rota embutida da Central.
+- [Leitura HTTP pública](public-http.json): `release.json` e HTML dos dois destinos correspondem aos artefatos preparados, com API no protocolo 2. A primeira leitura imediatamente após a promoção ainda recebeu o release anterior; uma leitura seguinte, após a propagação do alias já confirmada, conferiu o release final. As publicações independentes de Loja, Admin e Marca permaneceram nas identidades observadas antes desta promoção.
+- [Navegador público](public-browser.json): 16 conferências em 390/1440 px, cobrindo entrega, mosaico, H02, B05, B11, engenharia e as duas entradas do Entregador. Sem erros de página ou overflow nos capítulos conferidos. Perfil novo e bloqueio de escritas de negócio; o único POST permitido é o bootstrap de leitura `/api/demo/session`. Nenhum contato, convite ou inscrição de push foi criado nesta conferência.
+
+O conjunto validado reúne 248 testes Vitest distintos: 247 na primeira passagem e uma regressão adicional de permissão, com a suíte final de 39 testes do Entregador aprovada. Os cinco testes de arquitetura são contados separadamente. As 43 conferências locais de notificações e conteúdo e as 16 leituras públicas não certificam recebimento físico. Android com tela bloqueada, ciclo no iPhone e pesquisa com usuários continuam pendentes nas fichas correspondentes.
+
+Destinos: [notificações na entrega](https://chama-central.vercel.app/product/delivery#notificacoes), [H02](https://chama-central.vercel.app/product/backlog/notificacoes-push) e [Entregador](https://chama-entregador.vercel.app).
