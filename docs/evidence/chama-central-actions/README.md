@@ -19,3 +19,9 @@ As páginas publicadas foram inspecionadas antes da edição: [Entrega](before-d
 Validação local: 32 testes existentes, lint, tipos, build, limites de pacotes, inventário técnico e auditoria de repositório aprovados. Navegador com 1440 e 390 px, temas claro e escuro: ações acessíveis, foco, dimensões, cor calculada, ordem do menu, remoções, cinco capítulos e ausência de transbordamento horizontal ou erros de página. As capturas demonstram a implementação; não substituem a aprovação estética de Gabriel.
 
 A publicação e sua conferência no endereço público são registradas no recibo de entrega após a promoção.
+
+## Publicação conferida
+
+[Central pública](https://chama-central.vercel.app) promovida com a revisão `b9b78438fcf61d31d3b587e0736710f5a9778143`, fonte limpa. Os 674 arquivos estáticos enviados foram comparados com o ambiente de publicação; os 222 arquivos dos quatro apps incorporados foram preservados da versão que já estava publicada. Release e HTML foram conferidos sem autenticação no endereço canônico.
+
+A validação de navegador foi repetida no endereço público nas quatro combinações de tela e tema, incluindo a abertura real dos três destinos em novas abas. [Recibo](publication.json) e [captura pública da Entrega](public-delivery.png).
