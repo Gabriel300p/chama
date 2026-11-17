@@ -182,6 +182,10 @@ Gabriel identificou que os cards introdutórios “O essencial” repetiam a inf
 
 Gabriel rejeitou a experiência de sete resultados e determinou restaurar o Entregador. O deslize volta a salvar diretamente. A Loja decide dentro do acompanhamento ou detalhe do pedido, com descrição e confirmação de ação, mantendo superfícies, tipografia e cores atuais. Não há nova direção visual. Referências inspecionadas: `docs/evidence/code-quality-refinement/courier-after.png` (histórico compacto) e `loja-after.png` (cartões e hierarquia da Loja). A ficha B11 reutiliza o explorador de diagramas da Central. [Regra vigente](../product/briefing-finalizacao-contato.md) e [evidências da revisão](../evidence/chama-confirmacao-loja/README.md).
 
+### Ações e abertura direta da Central · 17/11/2026
+
+Gabriel pediu retirar o atalho do processo criativo da home, concentrar os acessos aos apps em setas laranja nos resumos da Entrega, começar Marca por Visão geral e abrir a Visão do sistema diretamente em “Explore o sistema”. Essa escolha substitui a abertura editorial anterior do Design system. No painel “Uma família, diferentes papéis.”, rejeitou o creme; a revisão usa o verde da identidade com conteúdo branco, preservando a grade. O feedback vale para esse painel, sem alterar o papel do creme no restante do projeto. [Referências e validação](../evidence/chama-central-actions/README.md).
+
 ## Loja e Entregador · refinamento de 17/11/2026
 
 Feedback de Gabriel nesta revisão: status junto ao número do pedido, dispensa no cabeçalho, dispensa/reabertura em modais e finalização pelo mesmo deslize do Entregador. “Nova solicitação” reutiliza o botão de revisão com ícone. Horário à direita nas solicitações abertas; mensagem com rótulo legível. Recentes do Entregador ficam restritos a imagem, loja, pedido, ícone e horário; eventos apenas no Histórico do contato. A direção visual anterior permanece. Referências inspecionadas: capturas Loja aguardando e Entregador móvel da revisão B11, para localizar a redundância, e os componentes atuais RequestAction, Modal e SwipeToConfirm para manter consistência. [Escopo e validação](../evidence/chama-flow-polish/README.md).

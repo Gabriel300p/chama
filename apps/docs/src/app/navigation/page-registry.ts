@@ -114,6 +114,13 @@ export const PageRegistry: readonly PageDefinition[] = [
 		groupId: "experience",
 	},
 	{
+		id: "brand",
+		path: "/brand",
+		label: "Visão geral",
+		view: "BrandPage",
+		groupId: "brand",
+	},
+	{
 		id: "creative-process",
 		path: "/design/creative-process",
 		label: "Processo criativo",
@@ -126,13 +133,6 @@ export const PageRegistry: readonly PageDefinition[] = [
 		label: "Evolução do Entregador",
 		view: "CourierEvolutionPage",
 		groupId: "experience",
-	},
-	{
-		id: "brand",
-		path: "/brand",
-		label: "Visão geral",
-		view: "BrandPage",
-		groupId: "brand",
 	},
 	{
 		id: "brand-identidade",

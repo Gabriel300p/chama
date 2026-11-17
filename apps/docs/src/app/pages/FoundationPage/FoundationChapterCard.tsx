@@ -102,9 +102,9 @@ export function FoundationChapterCard({
 						className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
 					/>
 				</div>
-				<h3 className="font-display text-xl font-brand-heading leading-snug">
+				<h2 className="font-display text-xl font-brand-heading leading-snug">
 					{item.title}
-				</h3>
+				</h2>
 				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 					{item.description}
 				</p>

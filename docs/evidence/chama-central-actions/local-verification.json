@@ -1,0 +1,163 @@
+{
+  "origin": "http://127.0.0.1:49826",
+  "results": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "links": [
+        {
+          "name": "Loja",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4320/"
+        },
+        {
+          "name": "Entregador",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4321/"
+        },
+        {
+          "name": "Admin",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4322/"
+        }
+      ],
+      "firstBrandItem": "Visão geral",
+      "systemHeading": "Explore o sistema",
+      "palette": {
+        "background": "rgb(22, 77, 73)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "links": [
+        {
+          "name": "Loja",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4320/"
+        },
+        {
+          "name": "Entregador",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4321/"
+        },
+        {
+          "name": "Admin",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4322/"
+        }
+      ],
+      "firstBrandItem": "Visão geral",
+      "systemHeading": "Explore o sistema",
+      "palette": {
+        "background": "rgb(22, 77, 73)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "links": [
+        {
+          "name": "Loja",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4320/"
+        },
+        {
+          "name": "Entregador",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4321/"
+        },
+        {
+          "name": "Admin",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4322/"
+        }
+      ],
+      "firstBrandItem": "Visão geral",
+      "systemHeading": "Explore o sistema",
+      "palette": {
+        "background": "rgb(22, 77, 73)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "links": [
+        {
+          "name": "Loja",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4320/"
+        },
+        {
+          "name": "Entregador",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4321/"
+        },
+        {
+          "name": "Admin",
+          "width": 44,
+          "height": 44,
+          "right": 20,
+          "top": 20,
+          "color": "rgb(234, 88, 12)",
+          "href": "http://127.0.0.1:4322/"
+        }
+      ],
+      "firstBrandItem": "Visão geral",
+      "systemHeading": "Explore o sistema",
+      "palette": {
+        "background": "rgb(22, 77, 73)",
+        "color": "rgb(255, 255, 255)"
+      }
+    }
+  ],
+  "errors": [],
+  "checkedAt": "2026-11-17T23:32:43.013Z"
+}
