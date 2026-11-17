@@ -7,6 +7,9 @@
 /* Central-only theme tokens: approved brand typography and interaction timing.
    Layout and component states use Tailwind utilities directly in JSX. */
 @theme inline {
+	--text-foundation-specimen: clamp(42px, 12vw, 60px);
+	--text-foundation-specimen--line-height: 1;
+	--text-foundation-specimen--letter-spacing: -0.04em;
 	--color-brand-link: var(--chama-ui-link);
 	--color-editorial: var(--central-editorial);
 	--color-editorial-surface: var(--central-editorial-surface);

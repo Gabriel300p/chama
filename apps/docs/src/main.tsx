@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { ComponentEntries } from "./component-registry";
 import {
 	BACKLOG_PATH,
 	BacklogRoutes,
@@ -117,6 +118,15 @@ const router = createRouter({
 					throw notFound();
 			},
 		}),
+		...ComponentEntries.map(({ path }) =>
+			createRoute({
+				getParentRoute: () => rootRoute,
+				path,
+				beforeLoad: () => {
+					throw redirect({ to: "/components", replace: true });
+				},
+			}),
+		),
 		...LegacyBrandRoutes.map(({ path, to, hash, anchors }) =>
 			createRoute({
 				getParentRoute: () => rootRoute,

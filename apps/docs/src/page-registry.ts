@@ -1,4 +1,3 @@
-import { ComponentEntries } from "./component-registry";
 import type { PageViewId } from "./page-views";
 export const PageGroups = [
 	{ id: "product", label: "Produto" },
@@ -11,7 +10,7 @@ export const PageSections = [
 	{ id: "processes", label: "Processos" },
 	{ id: "brand", label: "Marca" },
 	{ id: "foundations", label: "Fundamentos" },
-	{ id: "components", label: "Componentes" },
+	{ id: "components", label: "Sistema em uso" },
 ] as const;
 export type SectionId = (typeof PageSections)[number]["id"];
 export interface PageDefinition {
@@ -178,7 +177,7 @@ export const PageRegistry: readonly PageDefinition[] = [
 	{
 		id: "foundations",
 		path: "/foundations",
-		label: "Visão e tokens",
+		label: "Visão do sistema",
 		view: "FoundationPage",
 		groupId: "design",
 		sectionId: "foundations",
@@ -194,7 +193,7 @@ export const PageRegistry: readonly PageDefinition[] = [
 	{
 		id: "foundations-typography",
 		path: "/foundations/typography",
-		label: "Tipografia de interface",
+		label: "Tipografia",
 		view: "FoundationPage",
 		groupId: "design",
 		sectionId: "foundations",
@@ -202,7 +201,15 @@ export const PageRegistry: readonly PageDefinition[] = [
 	{
 		id: "foundations-layout",
 		path: "/foundations/layout",
-		label: "Espaço e superfícies",
+		label: "Composição e superfícies",
+		view: "FoundationPage",
+		groupId: "design",
+		sectionId: "foundations",
+	},
+	{
+		id: "foundations-iconography",
+		path: "/foundations/iconography",
+		label: "Iconografia",
 		view: "FoundationPage",
 		groupId: "design",
 		sectionId: "foundations",
@@ -210,7 +217,7 @@ export const PageRegistry: readonly PageDefinition[] = [
 	{
 		id: "foundations-interaction",
 		path: "/foundations/interaction",
-		label: "Interação e acessibilidade",
+		label: "Interação e movimento",
 		view: "FoundationPage",
 		groupId: "design",
 		sectionId: "foundations",
@@ -218,19 +225,12 @@ export const PageRegistry: readonly PageDefinition[] = [
 	{
 		id: "components",
 		path: "/components",
-		label: "Catálogo completo",
-		view: "ComponentCatalog",
+		label: "Três momentos do contato",
+		view: "LibraryPage",
 		groupId: "design",
 		sectionId: "components",
 	},
-	...ComponentEntries.map((entry) => ({
-		id: `component-${entry.id}`,
-		path: entry.path,
-		label: entry.name,
-		view: entry.view,
-		groupId: "design" as const,
-		sectionId: "components" as const,
-	})),
+
 	{
 		id: "engineering-process",
 		path: "/engineering/process",

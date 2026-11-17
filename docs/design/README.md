@@ -197,3 +197,9 @@ Correção de comportamento: ao navegar para outra página, inclusive por um lin
 ## Central · pesquisa global · 17/11/2026
 
 Campo no cabeçalho e painel de busca por páginas/trechos, incluindo backlog; no celular, logo e ícones de pesquisa, tema e menu. O painel reutiliza superfícies cinza, títulos verdes, destaques creme e ações laranja, preservando os cards neutros da home. A [home móvel aprovada](../evidence/chama-central-cards/home-light-390.png) foi inspecionada para hierarquia, marca e espaçamento. O menu móvel abre sobre a página para continuar acessível após saltar a um trecho, preservando a posição de leitura. O foco passa do campo ao resultado e respeita movimento reduzido. Escopo, referências e validação em [pesquisa global](../evidence/chama-central-search/README.md); sem nova preferência global atribuída a Gabriel.
+
+## Central · fundamentos em pranchas visuais · 17/11/2026
+
+Gabriel escolheu pranchas visuais amplas, rolagem editorial e interação pontual para apresentar o design system a quem avalia o projeto. Cor, tipografia, composição, ícones e movimento ganham demonstrações visuais; especificações ficam em detalhes expansíveis. A seleção de componentes passa a mostrar apenas três momentos: solicitar na Loja, retornar no Entregador e acompanhar no Admin. Marca permanece com seus capítulos atuais. As cores e escalas respeitam cada aplicação; os temas da Central não são apresentados como temas disponíveis nos apps.
+
+Referências inspecionadas: Wise Direction para apresentação visual dos fundamentos; Uber Base Typography para amostras amplas e aprofundamento separado; Atlassian Color para mostrar cor ligada à função. Capturas e contribuições estão na [entrega das pranchas](../evidence/chama-foundation-plates/README.md). A escolha define a direção desta tarefa, sem aprovação estética antecipada do resultado nem preferência global pelas referências.

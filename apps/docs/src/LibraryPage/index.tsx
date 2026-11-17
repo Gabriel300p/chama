@@ -1,42 +1,30 @@
-import { Link, useLocation } from "@tanstack/react-router";
-import { Suspense } from "react";
-import { ComponentDocPage } from "../ComponentDocPage";
-import { ComponentsByPath } from "../component-registry";
-import { NotFound } from "../NotFound";
-import { LibraryEntries } from "./catalog";
-import { DemoComponents } from "./demo-registry";
+import { FoundationBoard } from "../FoundationPage/FoundationBoard";
+import { FoundationLayout } from "../FoundationPage/FoundationLayout";
+import { ApplicationPlate } from "../SystemApplications/ApplicationPlate";
+import { SystemApplications } from "../SystemApplications/content";
+
 export function LibraryPage() {
-	const path = useLocation({ select: (location) => location.pathname });
-	const summary = ComponentsByPath.get(path);
-	const entry = LibraryEntries[path];
-	const Demo = summary ? DemoComponents.get(summary.id) : undefined;
-	if (!summary || !entry || !Demo) return <NotFound />;
 	return (
-		<ComponentDocPage
-			{...entry}
-			name={summary.name}
-			description={summary.description}
-			demo={
-				<>
-					<Suspense fallback={<output>Carregando exemplo…</output>}>
-						<div data-component-demo={summary.id}>
-							<Demo />
-						</div>
-					</Suspense>
-					<pre>
-						<code>{entry.code}</code>
-					</pre>
-				</>
-			}
-			related={
-				<p>
-					<Link to="/components">Catálogo completo</Link>
-					{" · "}
-					<Link to="/foundations">Fundamentos e adoção do tema</Link>
-					{" · "}
-					<Link to="/product/journey">Jornada do contato</Link>
-				</p>
-			}
-		/>
+		<FoundationLayout
+			label="Em uso"
+			title="Um sistema que acompanha a conversa."
+			description="Três momentos mostram como cor, tipografia, espaço e interação se combinam no produto: pedir retorno, conversar e acompanhar a operação."
+			sections={SystemApplications.map((application) => ({
+				id: application.id,
+				label: application.app,
+			}))}
+		>
+			{SystemApplications.map((application) => (
+				<FoundationBoard
+					key={application.id}
+					id={application.id}
+					number={application.number}
+					title={application.title}
+					description={application.description}
+				>
+					<ApplicationPlate application={application} />
+				</FoundationBoard>
+			))}
+		</FoundationLayout>
 	);
 }

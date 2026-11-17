@@ -16,15 +16,26 @@ import {
 import { PageGroups, PageRegistry, PageSections } from "./page-registry";
 import { readingContext } from "./reading-context";
 
-it("preserves every existing menu URL, label and category, adding only the Central chapter", () => {
-	for (const before of baseline) {
-		const after = PagesByPath.get(before.path);
-		expect(after).toMatchObject(before);
+it("preserves navigation outside foundations and replaces the component catalog with the curated applications", () => {
+	for (const page of baseline) {
+		if (
+			page.path.startsWith("/foundations") ||
+			page.path.startsWith("/components")
+		)
+			continue;
+		expect(PagesByPath.get(page.path)).toMatchObject(page);
 	}
-	expect(Navigation.length).toBe(baseline.length + 1);
-	expect(PagesByPath.get("/engineering/central")?.label).toBe(
-		"Central: código e qualidade",
+	expect(PagesByPath.get("/foundations/iconography")?.sectionId).toBe(
+		"foundations",
 	);
+	expect(PagesByPath.get("/components")?.label).toBe(
+		"Três momentos do contato",
+	);
+	expect(
+		Navigation.filter((page) => page.sectionId === "components").map(
+			(page) => page.path,
+		),
+	).toEqual(["/components"]);
 	expect(new Set(PageRegistry.map((page) => page.id)).size).toBe(
 		PageRegistry.length,
 	);
@@ -32,6 +43,7 @@ it("preserves every existing menu URL, label and category, adding only the Centr
 		PageRegistry.length,
 	);
 });
+
 it("every page belongs to declared groups and sections; the tree covers all menu leaves once", () => {
 	const groups = new Set<string>(PageGroups.map((group) => group.id)),
 		sections = new Set<string>(PageSections.map((section) => section.id));
@@ -51,6 +63,10 @@ it("every page belongs to declared groups and sections; the tree covers all menu
 	);
 	expect(Object.keys(LibraryEntries).length).toBe(library.length);
 	for (const entry of library) expect(LibraryEntries[entry.path]).toBeDefined();
+	for (const entry of ComponentEntries) {
+		expect(Navigation.some((page) => page.path === entry.path)).toBe(false);
+		expect(PageRegistry.some((page) => page.path === entry.path)).toBe(false);
+	}
 });
 it("resolves sequential reading, all 15 backlog neighbors and unknown URLs", () => {
 	for (const [index, page] of ReadingOrder.entries()) {
