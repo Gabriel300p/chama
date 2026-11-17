@@ -33,6 +33,7 @@
         "shared",
         "{workspaceRoot}/docs/product/rules.md",
         "{workspaceRoot}/docs/product/briefing-finalizacao-contato.md",
+        "{workspaceRoot}/docs/product/notificacoes-entregador.md",
         "{workspaceRoot}/regras.md",
         "{workspaceRoot}/docs/product/historico-decisoes.md",
         "{workspaceRoot}/docs/definicao-chama/04-decisoes-backlog.md",

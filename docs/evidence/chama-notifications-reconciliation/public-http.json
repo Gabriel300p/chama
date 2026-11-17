@@ -1,0 +1,59 @@
+{
+  "reports": [
+    {
+      "target": "central",
+      "origin": "https://chama-central.vercel.app",
+      "release": {
+        "component": "central",
+        "revision": "5a0130f07ffc097c71235482f43e4557adddadf5",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T22:13:16.624Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "packageLockVersion": 3
+      },
+      "httpStatus": 200,
+      "apiProtocol": 2
+    },
+    {
+      "target": "entregador",
+      "origin": "https://chama-entregador.vercel.app",
+      "release": {
+        "component": "entregador",
+        "revision": "5a0130f07ffc097c71235482f43e4557adddadf5",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T22:13:57.799Z",
+        "apps": [
+          "entregador"
+        ],
+        "packageLockVersion": 3
+      },
+      "httpStatus": 200,
+      "apiProtocol": 2
+    },
+    {
+      "target": "loja",
+      "origin": "https://chama-loja.vercel.app",
+      "deploymentId": "dpl_J5jVz1F67GPJsXDBPoRsqBEBeYxZ",
+      "unchanged": true
+    },
+    {
+      "target": "admin",
+      "origin": "https://chama-admin.vercel.app",
+      "deploymentId": "dpl_9otXmrqKsxognHrwyEXr15KjjCvL",
+      "unchanged": true
+    },
+    {
+      "target": "marca",
+      "origin": "https://chama-marca-jade.vercel.app",
+      "deploymentId": "dpl_7cYYpQk5gjiNhcjZvkq5dkYTkoRm",
+      "unchanged": true
+    }
+  ],
+  "checkedAt": "2026-11-17T22:15:56.546Z"
+}

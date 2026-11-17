@@ -62,10 +62,10 @@ const Captions = {
 	V01: "Três públicos, três tarefas para observar. A composição é uma proposta de investigação, sem resultados de pesquisa atribuídos.",
 	V02: "Leitura e ações essenciais em telas menores. A cena orienta os testes de uso móvel; não substitui validação em aparelhos reais.",
 	O01: "Acesso, dados e continuidade como frentes de preparação. A operação real ainda exige decisões e validação além do protótipo.",
-	B03: "Um entregador associado a várias lojas. A cena dá visibilidade a um cenário já parcialmente contemplado, com regras a aprofundar.",
+	B03: "Um entregador associado a várias lojas. O cenário com três lojas e vínculos predefinidos já está publicado; gestão dinâmica pertence a B02.",
 	B07: "Uma narrativa que conecta problema, decisões, experiência e evidências. A Central distingue o que foi construído do que foi validado.",
-	H01: "Da navegação no navegador ao acesso instalado. A prova de conceito existe; comportamento e instalação em aparelhos reais seguem em validação.",
-	H02: "Uma notificação fora da janela do app. A prova de conceito não comprova entrega em segundo plano ou abertura correta em todos os aparelhos.",
+	H01: "Da navegação no navegador ao acesso instalado. O PWA está publicado; há relato de instalação no Android, enquanto iPhone e retomada em aparelhos reais aguardam validação.",
+	H02: "Uma notificação fora da janela do app. O Web Push está publicado; recebimento com tela bloqueada no Android e o ciclo no iPhone ainda precisam de evidência física.",
 };
 export function BacklogDetailPage() {
 	const path = useLocation({ select: (location) => location.pathname });
@@ -126,8 +126,7 @@ export function BacklogDetailPage() {
 			>
 				<div>
 					<p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-editorial">
-						<ArrowUpRightIcon size={17} aria-hidden="true" /> O que queremos
-						explorar
+						<ArrowUpRightIcon size={17} aria-hidden="true" /> Comportamento
 					</p>
 					<h2 className="themed:font-brand-heading themed:font-display font-display text-xl font-medium">
 						{item.title}

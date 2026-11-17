@@ -35,6 +35,7 @@ export function usePushActivation(pair: Participant) {
 	);
 	const inFlight = useRef(false);
 	const attemptedSession = useRef<string | null>(null);
+	const previousPermission = useRef(permission);
 	const configuration = usePushConfiguration(service);
 	const status = usePushDevice(service, device?.token);
 	const { mutateAsync: bind } = usePushSubscription(service);
@@ -157,12 +158,20 @@ export function usePushActivation(pair: Participant) {
 		bind,
 	]);
 	useEffect(() => {
+		if (previousPermission.current !== permission) {
+			previousPermission.current = permission;
+			attemptedSession.current = null;
+		}
+		// A successful binding permits one recovery when it later expires or is lost.
+		if (active) {
+			attemptedSession.current = null;
+			return;
+		}
 		if (
 			!settings?.enabled ||
 			permission !== "granted" ||
 			!supported ||
 			needsInstall ||
-			active ||
 			pending ||
 			(device && !expired && status.isPending) ||
 			attemptedSession.current === settings.sessionId

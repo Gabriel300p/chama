@@ -1,0 +1,102 @@
+
+ NX   Running targets test, typecheck, lint for 2 projects:
+
+- entregador
+- docs
+
+
+
+> nx run docs:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p apps/docs/tsconfig.json
+
+
+> nx run entregador:test
+
+> vitest run --config apps/entregador/vitest.config.ts
+
+(node:1407063) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-notifications-reconciliation
+
+(node:1407093) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407094) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407162) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407191) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407209) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407325) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  10 passed (10)
+      Tests  39 passed (39)
+   Start at  22:09:05
+   Duration  13.21s (transform 1.81s, setup 0ms, import 11.32s, tests 1.34s, environment 10.97s)
+
+
+> nx run docs:test
+
+> vitest run apps/docs/src --environment node
+
+(node:1407468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-notifications-reconciliation
+
+(node:1407506) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407555) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1407590) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  7 passed (7)
+      Tests  27 passed (27)
+   Start at  22:09:19
+   Duration  4.08s (transform 2.33s, setup 0ms, import 5.60s, tests 442ms, environment 10ms)
+
+
+> nx run docs:lint
+
+> biome check apps/docs/src
+
+Checked 248 files in 988ms. No fixes applied.
+
+> nx run entregador:lint
+
+> biome check apps/entregador/src
+
+Checked 70 files in 387ms. No fixes applied.
+
+> nx run entregador:typecheck
+
+> tsc -p apps/entregador/tsconfig.json
+
+
+
+
+ NX   Successfully ran targets test, typecheck, lint for 2 projects
+
+Nx read the output from the cache instead of running the command for 1 out of 6 tasks.
+

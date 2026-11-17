@@ -74,7 +74,7 @@ function StatusDistribution({
 										ease: [0.22, 1, 0.36, 1],
 									}}
 									strokeLinecap={rate === 0 || rate === 100 ? "butt" : "round"}
-									className="stroke-success"
+									className="stroke-admin-teal"
 								/>
 							)}
 							{metrics.pending > 0 && (
@@ -140,7 +140,7 @@ function StatusDistribution({
 						<span className="inline-flex items-center gap-2 text-muted-foreground">
 							<span
 								aria-hidden="true"
-								className={`size-2 rounded-full ${item.status === "closed" ? "bg-success" : item.status === "pending" ? "bg-warning" : "bg-muted-foreground/55"}`}
+								className={`size-2 rounded-full ${item.status === "closed" ? "bg-admin-teal" : item.status === "pending" ? "bg-warning" : "bg-muted-foreground/55"}`}
 							/>
 							{item.label}
 						</span>

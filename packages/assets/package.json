@@ -7,6 +7,7 @@
     ".": "./src/index.ts",
     "./tokens.css": "./src/tokens/ui-dark.css",
     "./fonts.css": "./src/fonts.css",
-    "./*": "./src/*"
+    "./*": "./src/*",
+    "./brand-tokens.css": "./src/tokens/tokens.css"
   }
 }

@@ -1,0 +1,378 @@
+
+ NX   Running target test for 13 projects:
+
+- chama-transport
+- chama-domain
+- entregador
+- chama-data
+- chama-demo
+- chama-mock
+- quality
+- chama-ui
+- admin
+- marca
+- docs
+- loja
+- api
+
+
+
+> nx run chama-domain:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/domain/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m packages/domain/src/analytics.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m packages/domain/src/admin-settings.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 20:33:54
+[2m   Duration [22m 723ms[2m (transform 262ms, setup 0ms, import 560ms, tests 32ms, environment 0ms)[22m
+
+
+> nx run chama-mock:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/mock/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m packages/mock/src/contact-lifecycle.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m packages/mock/src/store.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m packages/mock/src/admin-operation-service.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 6092[2mms[22m[39m
+     [33m[2m✓[22m[39m inicia disponível, isola lojas e remove o motivo ao retomar [33m 1423[2mms[22m[39m
+     [33m[2m✓[22m[39m mantém o estado quando salvar falha e permite nova tentativa [33m 1060[2mms[22m[39m
+     [33m[2m✓[22m[39m isola instâncias e entrega cópias dos dados [33m 1417[2mms[22m[39m
+     [33m[2m✓[22m[39m não perde alterações concorrentes em lojas distintas [33m 717[2mms[22m[39m
+     [33m[2m✓[22m[39m recupera falha de leitura e rejeita valores ou loja inválidos [33m 1059[2mms[22m[39m
+     [33m[2m✓[22m[39m não altera contatos existentes nem bloqueia o serviço de contatos [33m 412[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 20:33:54
+[2m   Duration [22m 7.07s[2m (transform 924ms, setup 0ms, import 1.97s, tests 6.20s, environment 0ms)[22m
+
+
+> nx run chama-ui:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/ui/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m packages/ui/src/composites/interactions/card-deck-carousel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1764[2mms[22m[39m
+   [33m[2m✓[22m[39m navigates across the wrap boundary and keeps only the visible window in a large controlled deck [33m 1337[2mms[22m[39m
+   [33m[2m✓[22m[39m does not steal arrow keys from interactive card contents or navigate a disabled deck [33m 426[2mms[22m[39m
+[90mstderr[2m | packages/ui/src/composites/Toast/Toast.test.tsx[2m > [22m[2mToasts compartilhados[2m > [22m[2mmostra a descrição de um aviso persistente e permite expandi-la
+[22m[39mYou have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+ [32m✓[39m packages/ui/src/composites/Toast/Toast.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 4118[2mms[22m[39m
+     [33m[2m✓[22m[39m mostra a descrição de um aviso persistente e permite expandi-la [33m 2282[2mms[22m[39m
+     [33m[2m✓[22m[39m mantém somente os cinco avisos recentes e permite removê-los [33m 1184[2mms[22m[39m
+ [32m✓[39m packages/ui/src/composites/Crud/funnel-filter.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 5798[2mms[22m[39m
+     [33m[2m✓[22m[39m pesquisa opções, seleciona múltiplos valores e limpa pelo popover [33m 4507[2mms[22m[39m
+     [33m[2m✓[22m[39m preserva o modo de seleção única e permite desmarcar a opção [33m 1263[2mms[22m[39m
+[90mstderr[2m | packages/ui/src/composites/Crud/responsive-crud-data-table.test.tsx[2m > [22m[2mmonta somente a apresentação ativa e reage ao breakpoint sem perder seleção
+[22m[39mYou have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+ [32m✓[39m packages/ui/src/composites/Crud/responsive-crud-data-table.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 1539[2mms[22m[39m
+   [33m[2m✓[22m[39m monta somente a apresentação ativa e reage ao breakpoint sem perder seleção [33m 1531[2mms[22m[39m
+[90mstderr[2m | packages/ui/src/composites/DataTable/DataTable.test.tsx[2m > [22m[2mContrato compartilhado da tabela[2m > [22m[2mcontinua aceitando a API iniciada no admin sem propriedades de visibilidade
+[22m[39mYou have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+ [32m✓[39m packages/ui/src/composites/DataTable/DataTable.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1273[2mms[22m[39m
+     [33m[2m✓[22m[39m continua aceitando a API iniciada no admin sem propriedades de visibilidade [33m 933[2mms[22m[39m
+     [33m[2m✓[22m[39m respeita colunas controladas e informa a ordenação aos leitores de tela [33m 333[2mms[22m[39m
+ [32m✓[39m packages/ui/src/composites/Brand/Brand.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m packages/ui/src/composites/ExportCsv/csv.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m packages/ui/src/composites/interactions/swipe-to-confirm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1084[2mms[22m[39m
+   [33m[2m✓[22m[39m no modo trigger, teclado só abre a ação e nunca anuncia conclusão [33m 895[2mms[22m[39m
+ [32m✓[39m packages/ui/src/cn.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 164[2mms[22m[39m
+ [32m✓[39m packages/ui/src/composites/Crud/crud-mobile-list.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 675[2mms[22m[39m
+   [33m[2m✓[22m[39m usa o cartão original com expansão individual e global [33m 674[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m   Start at [22m 20:50:30
+[2m   Duration [22m 32.69s[2m (transform 2.75s, setup 419ms, import 47.79s, tests 16.56s, environment 24.84s)[22m
+
+
+> nx run chama-data:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/data/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m packages/data/src/live-updates.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m packages/data/src/useResetPlatform.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 408[2mms[22m[39m
+ [32m✓[39m packages/data/src/hooks.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 582[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 20:42:44
+[2m   Duration [22m 3.06s[2m (transform 589ms, setup 0ms, import 2.23s, tests 1.07s, environment 4.33s)[22m
+
+
+> nx run chama-transport:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/transport/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m packages/transport/src/request-lifetime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m packages/transport/src/server-clock.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 117[2mms[22m[39m
+ [32m✓[39m packages/transport/src/http-contact-service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 260[2mms[22m[39m
+ [32m✓[39m packages/transport/src/foreground.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 20:34:12
+[2m   Duration [22m 2.92s[2m (transform 811ms, setup 0ms, import 2.32s, tests 418ms, environment 1.14s)[22m
+
+
+> nx run chama-demo:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/demo/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m packages/demo/src/service.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 8883[2mms[22m[39m
+     [33m[2m✓[22m[39m começa com histórico atendido e reserva pendências para testes explícitos [33m 2166[2mms[22m[39m
+     [33m[2m✓[22m[39m mantém runtimes independentes e retorna cópias dos registros [33m 1405[2mms[22m[39m
+     [33m[2m✓[22m[39m aceita referência zero, normaliza telefone e reconhece retry [33m 1065[2mms[22m[39m
+     [33m[2m✓[22m[39m distingue reenvio consciente de duplicidade pendente [33m 1410[2mms[22m[39m
+     [33m[2m✓[22m[39m confirma somente no vínculo correto e não repete evento [33m 1414[2mms[22m[39m
+     [33m[2m✓[22m[39m falha não altera registros e permite recuperar [33m 1408[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 20:42:44
+[2m   Duration [22m 10.11s[2m (transform 514ms, setup 0ms, import 848ms, tests 8.88s, environment 0ms)[22m
+
+
+> nx run admin:test  [existing outputs match the cache, left as is]
+
+> vitest run --config apps/admin/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m apps/admin/src/features/contacts/models/resolve-filters.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m apps/admin/src/features/settings/hooks/useSettingsForms.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 237[2mms[22m[39m
+ [32m✓[39m apps/admin/src/features/contacts/models/contacts.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m apps/admin/src/features/dashboard/models/dashboard.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m apps/admin/src/features/contacts/models/export.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m apps/admin/src/shared/navigation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m apps/admin/src/shared/hooks/useOperationClock.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 436[2mms[22m[39m
+ [32m✓[39m apps/admin/src/features/directory/models/directory.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m apps/admin/src/app/search.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 20:50:30
+[2m   Duration [22m 30.95s[2m (transform 10.19s, setup 0ms, import 67.74s, tests 979ms, environment 7.09s)[22m
+
+
+> nx run loja:test  [existing outputs match the cache, left as is]
+
+> vitest run --config apps/loja/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m apps/loja/src/features/requests/schemas/search.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m apps/loja/src/features/requests/hooks/useTerminalNotifications.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m apps/loja/src/features/requests/hooks/useHistory.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m apps/loja/src/features/requests/model/requests.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m apps/loja/src/features/requests/model/history.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 20:51:03
+[2m   Duration [22m 8.78s[2m (transform 2.23s, setup 0ms, import 10.64s, tests 274ms, environment 3.64s)[22m
+
+
+> nx run api:test  [existing outputs match the cache, left as is]
+
+> vitest run --config apps/api/vitest.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90m/root/workspaces/chama-retornos-20261117[39m
+
+ [32m✓[39m apps/api/src/public-sessions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 394[2mms[22m[39m
+ [32m✓[39m apps/api/src/contact-lifecycle.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 822[2mms[22m[39m
+   [33m[2m✓[22m[39m compartilha tentativa, dispensa, contestação e recibos entre os três consumidores [33m 664[2mms[22m[39m
+[90mstderr[2m | apps/api/src/push/push.test.ts[2m > [22m[2mpush delivery lifecycle[2m > [22m[2mkeeps the store in the deep link and retries a newer device after another link expires
+[22m[39mPush Chama: tentativa 1 sem confirmação do serviço (503).
+
+[90mstderr[2m | apps/api/src/push/push.test.ts[2m > [22m[2mpush delivery lifecycle[2m > [22m[2mkeeps the store in the deep link and retries a newer device after another link expires
+[22m[39mPush Chama: tentativa 1 sem confirmação do serviço (503).
+
+[90mstderr[2m | apps/api/src/push/push.test.ts[2m > [22m[2mpush delivery lifecycle[2m > [22m[2mremoves invalid endpoints, retries transient failure, stops retries on confirmation
+[22m[39mPush Chama: tentativa 1 sem confirmação do serviço (503).
+
+[90mstderr[2m | apps/api/src/push/push.test.ts[2m > [22m[2mpush delivery lifecycle[2m > [22m[2mremoves invalid endpoints, retries transient failure, stops retries on confirmation
+[22m[39mPush Chama: tentativa 1 sem confirmação do serviço (410).
+
+[90mstderr[2m | apps/api/src/push/push.test.ts[2m > [22m[2mpush delivery lifecycle[2m > [22m[2mremoves invalid endpoints, retries transient failure, stops retries on confirmation
+[22m[39mPush Chama: tentativa 1 sem confirmação do serviço (rede).
+
+[90mstderr[2m | apps/api/src/push/push.test.ts[2m > [22m[2mHTTP: invite from PC, opt-in on another device, private capability and push failure independent of creation
+[22m[39mPush Chama: tentativa 1 sem confirmação do serviço (503).
+
+ [32m✓[39m apps/api/src/push/push.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 468[2mms[22m[39m
+   [33m[2m✓[22m[39m HTTP: invite from PC, opt-in on another device, private capability and push failure independent of creation [33m 319[2mms[22m[39m
+ [32m✓[39m apps/api/src/startup-snapshot.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m apps/api/src/push/delivery.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m apps/api/src/server.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 4108[2mms[22m[39m
+     [33m[2m✓[22m[39m limita conexões SSE e libera capacidade após desconexão [33m 438[2mms[22m[39m
+     [33m[2m✓[22m[39m preserva as três lojas originais e rejeita lojas retiradas [33m 496[2mms[22m[39m
+     [33m[2m✓[22m[39m emite eventos somente após alterações e entrega o estado atual ao reconectar [33m 3036[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m   Start at [22m 20:34:42
+[2m   Duration [22m 6.66s[2m (transform 2.15s, setup 0ms, import 5.86s, tests 6.11s, environment 1ms)[22m
+
+
+> nx run marca:test  [existing outputs match the cache, left as is]
+
+> vitest run --config apps/marca/vitest.config.ts
+
+(node:1356864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+(node:1356895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:24:22
+   Duration  2.51s (transform 282ms, setup 0ms, import 636ms, tests 102ms, environment 1.47s)
+
+
+> nx run docs:test  [existing outputs match the cache, left as is]
+
+> vitest run apps/docs/src --environment node
+
+(node:1390759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-notifications-reconciliation
+
+(node:1390827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1390826) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1390833) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1390851) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1390858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1390865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1390872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  7 passed (7)
+      Tests  27 passed (27)
+   Start at  21:52:15
+   Duration  2.67s (transform 834ms, setup 0ms, import 2.69s, tests 355ms, environment 5ms)
+
+
+> nx run quality:test  [existing outputs match the cache, left as is]
+
+> node --test tools/quality/architecture-policy.test.mjs
+
+TAP version 13
+# Subtest: relative paths cannot cross apps or bypass UI ownership
+ok 1 - relative paths cannot cross apps or bypass UI ownership
+  ---
+  duration_ms: 2.486734
+  type: 'test'
+  ...
+# Subtest: feature composition uses public entries, while internals can use each other
+ok 2 - feature composition uses public entries, while internals can use each other
+  ---
+  duration_ms: 1.217942
+  type: 'test'
+  ...
+# Subtest: domain stays independent of React and browser apps stay independent of mock
+ok 3 - domain stays independent of React and browser apps stay independent of mock
+  ---
+  duration_ms: 0.812501
+  type: 'test'
+  ...
+# Subtest: component filenames and public entries cannot hide implementation
+ok 4 - component filenames and public entries cannot hide implementation
+  ---
+  duration_ms: 18.409019
+  type: 'test'
+  ...
+# Subtest: styles cannot hide utility aliases or make packages scan consumers
+ok 5 - styles cannot hide utility aliases or make packages scan consumers
+  ---
+  duration_ms: 0.549762
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1272.712125
+
+> nx run entregador:test
+
+> vitest run --config apps/entregador/vitest.config.ts
+
+(node:1392344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-notifications-reconciliation
+
+(node:1392434) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392435) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392617) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392690) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392679) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1392721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  10 passed (10)
+      Tests  38 passed (38)
+   Start at  21:53:38
+   Duration  20.15s (transform 2.32s, setup 0ms, import 12.66s, tests 1.82s, environment 24.44s)
+
+
+
+
+ NX   Successfully ran target test for 13 projects
+
+Nx read the output from the cache instead of running the command for 12 out of 13 tasks.
+

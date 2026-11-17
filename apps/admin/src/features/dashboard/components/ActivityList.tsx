@@ -39,7 +39,7 @@ function ActivityList({
 						<li key={event.contactId} className="flex items-center gap-3 py-4">
 							<span
 								aria-hidden="true"
-								className={`flex size-8 shrink-0 items-center justify-center rounded-full ${event.kind === "confirmed" ? "bg-success/10 text-success" : "bg-secondary text-muted-foreground"}`}
+								className={`flex size-8 shrink-0 items-center justify-center rounded-full ${event.kind === "confirmed" ? "bg-admin-teal text-admin-cream" : "bg-secondary text-muted-foreground"}`}
 							>
 								{event.kind === "confirmed" ? (
 									<CheckIcon className="size-4" />

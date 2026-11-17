@@ -6,7 +6,7 @@ export function PushScreen() {
 	return (
 		<ScreenFrame
 			title="E quando o app não está em primeiro plano?"
-			subtitle="Notificação ilustrativa · prova de conceito separada"
+			subtitle="Notificação ilustrativa · Web Push publicado"
 		>
 			<div className="grid items-center gap-8 md:grid-cols-2">
 				<div className="mx-auto w-full max-w-xs rounded-3xl bg-secondary p-5">

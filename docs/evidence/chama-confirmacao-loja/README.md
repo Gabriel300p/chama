@@ -22,3 +22,8 @@ Typecheck, testes, lint, fronteiras, auditoria do repositório e build aprovados
 Resultados: [fluxo](flow-results.json), [regressão](regression.json). Capturas: [Loja aguardando](loja-awaiting-desktop.png), [reabertura móvel](loja-reopen-mobile.png), [Entregador](courier-direct-mobile.png), [diagrama desktop](central-flow-desktop.png), [diagrama móvel](central-flow-mobile.png).
 
 Os testes escreveram somente em instâncias isoladas. Não comprovam pesquisa com usuários, adequação operacional dos prazos ou recebimento em aparelhos físicos. A operação pública mantém seus limites de memória e acesso demonstrativo.
+
+
+## Integração da fonte concorrente
+
+A revisão incorpora `fd5059b02490bf0a8c9836775492bfe81cb7bde2`, preservando recuperação de notificações, tokens da marca no Admin, remoção da moldura do gráfico, apresentação do produto e o guia de notificações. As referências aos estados anteriores foram conciliadas com protocolo 3. A fonte integrada passou novamente por typecheck, testes, lint, fronteiras, auditoria, build e os nove cenários do fluxo revisado.

@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "deslizar só abre; seleção e comentário de Outro são obrigatórios; cancelar preserva o estado e o foco",
+    "falha preserva campos; consulta estado antes de nova tentativa; pendência avança para o próximo contato",
+    "conflito de outra aba mantém o rascunho e exige revisar o histórico",
+    "aviso de encerramento preserva o formulário e o foco da Loja; detalhe permite contestar",
+    "dispensa tem estado e indicador próprios; nova finalização continua no filtro de reabertura",
+    "contestação em outra aba não apaga o rascunho nem atualiza sua versão silenciosamente",
+    "única pendência permanece em foco; resposta perdida recupera a gravação e finaliza sem duplicar"
+  ],
+  "errors": []
+}

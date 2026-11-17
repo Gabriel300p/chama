@@ -8,7 +8,7 @@ export function CorrectionScreen() {
 	return (
 		<ScreenFrame
 			title="Corrigir sem apagar o que aconteceu"
-			subtitle="Exploração de revisão de atendimento"
+			subtitle="Ilustração da correção publicada em B11"
 		>
 			<div className="grid gap-6 md:grid-cols-2">
 				<div className="rounded-2xl bg-card p-6">

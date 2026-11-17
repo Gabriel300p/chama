@@ -1,0 +1,42 @@
+[
+  {
+    "target": "central",
+    "id": "dpl_Dnsr2KokPXbwzZTwejowv2ENc5Up",
+    "url": "https://chama-portfolio-1ij20c5iv-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "central",
+      "revision": "5a0130f07ffc097c71235482f43e4557adddadf5",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T22:13:16.624Z",
+      "apps": [
+        "docs",
+        "loja",
+        "entregador",
+        "admin",
+        "marca"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 1733,
+    "http": "release and HTML matched with existing CLI authentication",
+    "checkedAt": "2026-11-17T22:14:50.092Z"
+  },
+  {
+    "target": "entregador",
+    "id": "dpl_4VkQA5367oT1Qa2YCaLYYqRQ5mYW",
+    "url": "https://chama-entregador-nq0u3scx7-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "entregador",
+      "revision": "5a0130f07ffc097c71235482f43e4557adddadf5",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T22:13:57.799Z",
+      "apps": [
+        "entregador"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 37,
+    "http": "release and HTML matched with existing CLI authentication",
+    "checkedAt": "2026-11-17T22:14:54.797Z"
+  }
+]

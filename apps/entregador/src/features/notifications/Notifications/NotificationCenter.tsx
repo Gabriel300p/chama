@@ -82,9 +82,11 @@ export function NotificationCenter({
 								<time dateTime={notice.createdAt}>
 									{formatBrasiliaTime(notice.createdAt)}
 								</time>
-								{contact.status !== "pending"
+								{contact.courierConfirmedAt
 									? " · Conversa confirmada"
-									: " · Pediu retorno"}
+									: contact.status === "closed"
+										? " · Dispensado"
+										: " · Pediu retorno"}
 							</small>
 						</span>
 						{notice.readAt === null && <i aria-hidden="true" />}

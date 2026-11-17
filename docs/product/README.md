@@ -1,11 +1,11 @@
 # Produto · Chama
 
-A loja pede retorno sem conhecer o telefone pessoal do entregador. O entregador recebe mensagem e telefone de retorno e confirma que conversou. O Admin acompanha os registros. **Atendimento significa conversa confirmada, não entrega concluída.**
+A loja pede retorno sem conhecer o telefone pessoal do entregador. O entregador recebe mensagem e telefone de retorno e registra o resultado do retorno. O Admin acompanha os registros. **Atendimento significa conversa confirmada, não entrega concluída.**
 
 ## Entrega atual
 
-- **Loja:** web responsiva, revisão antes do envio, acompanhamento da pendência, contato editável e histórico com busca, filtros e paginação.
-- **Entregador:** experiência para celular com contato em destaque, discador e confirmação explícita. No desafio, o aviso é interno e simulado; a evolução pública acrescentou PWA e Web Push real opcional, fora do escopo original.
+- **Loja:** web responsiva, revisão antes do envio, acompanhamento da pendência, contato editável, histórico com busca, filtros e paginação e contestação em até 24 horas.
+- **Entregador:** experiência para celular com contato em destaque, discador e deslize direto para informar retorno, com decisão final pela Loja. No desafio, o aviso é interno e simulado; a evolução pública acrescentou PWA e Web Push real opcional, fora do escopo original.
 - **Admin:** dashboard, listagem e detalhe de contatos, filtros, consultas de participantes e configurações de pausa por loja e tempo de atenção.
 - **Central e Marca:** documentação, decisões, fichas técnicas, componentes e identidade visual.
 
@@ -26,3 +26,8 @@ A [versão anterior](briefing-finalizacao-contato-v2-historico.md), de sete resu
 ## Evoluções
 
 Auxílio do Admin, chat com IA, perfis e temas continuam oportunidades do [backlog](https://chama-central.vercel.app/product/backlog), sem prazo de implementação. B11 registra a entrega revisada, separada dessas frentes futuras.
+
+
+## Notificações do Entregador
+
+O [guia de notificações](notificacoes-entregador.md) descreve aviso interno, SSE e Web Push publicado, suas condições e o roteiro físico compartilhado entre H01, H02 e V02. A instalação e a permissão no Android foram relatadas; recebimento bloqueado no Android e ciclo no iPhone continuam pendentes.

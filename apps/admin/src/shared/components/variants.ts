@@ -7,7 +7,7 @@ const statusVariants = cva(
 			status: {
 				pending: "text-[var(--status-pending)]",
 				awaiting_store: "text-primary",
-				closed: "text-muted-foreground",
+				closed: "rounded-full bg-admin-teal px-2.5 py-1 text-admin-cream",
 			},
 		},
 	},

@@ -21,5 +21,15 @@
     "result": "passed",
     "reason": "prazo ancorado no mesmo instante registrado para o retorno; relógio avançando entre chamadas",
     "checkedAt": "2026-11-17T22:20:04.873170+00:00"
+  },
+  "parallelIntegration": {
+    "source": "fd5059b02490bf0a8c9836775492bfe81cb7bde2",
+    "typecheck": "passed",
+    "tests": "passed",
+    "lint": "passed",
+    "boundaries": "passed",
+    "repository": "passed",
+    "build": "passed",
+    "flowScenarios": 9
   }
 }

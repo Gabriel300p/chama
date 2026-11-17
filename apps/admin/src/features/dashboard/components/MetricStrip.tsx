@@ -33,7 +33,7 @@ function MetricStrip({
 			note: "Dessas solicitações",
 			Icon: CheckCircleIcon,
 			status: "closed",
-			color: "text-success",
+			color: "rounded-full bg-admin-teal p-0.5 text-admin-cream",
 		},
 		{
 			label: "Aguardando entregador",
