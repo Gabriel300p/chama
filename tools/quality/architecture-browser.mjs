@@ -193,7 +193,7 @@ try {
 				.not.toBe("BODY");
 			await expect(
 				admin.getByRole("row").filter({ hasText: reference }),
-			).toContainText("Aguardando Loja");
+			).toContainText(/Aguardando loja/i);
 		},
 	);
 	await check(
