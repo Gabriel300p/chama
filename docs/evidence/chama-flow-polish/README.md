@@ -20,8 +20,8 @@ A atualização partiu do estado vivo na revisão 26, com 69 contatos. Substitui
 
 [Composição dos exemplos](examples.json) · [migração dos exemplos](seed-migration.json) · [conferência instalada](handoff-live.json) · [artefatos](stage-verification.json).
 
-Conferência pública concluída por HTTP e navegador: Central, Loja, Entregador e Admin entregam os artefatos esperados, protocolo 3 e os exemplos renovados. As três rotas embutidas dos apps na Central também foram examinadas. Fontes carregadas, imagens válidas, sem transbordamento ou erros JavaScript; nenhuma escrita de produto no navegador. O POST de bootstrap apenas consulta a sessão comum. O convite de notificações foi fechado localmente, sem ativação de push.
+Conferência pública concluída por HTTP e navegador: Central, Loja, Entregador e Admin entregam os artefatos esperados, protocolo 3 e os exemplos renovados. As três rotas embutidas dos apps na Central também foram examinadas. Fontes carregadas, imagens válidas, sem transbordamento ou erros JavaScript; nenhuma escrita de produto no navegador. O POST de bootstrap apenas consulta a sessão comum. O convite de notificações foi fechado localmente, sem ativação de push. O Admin independente e embutido foram conferidos novamente após carregar os gráficos e o tempo médio. A captura dos recentes usa a instância local com dados sintéticos, evitando expor as descrições criadas por visitantes.
 
-[Leitura pública](public-http.json) · [navegador público](public-browser.json) · [recentes publicados](courier-recent-mobile.png) · [gráfico com os exemplos publicados](admin-examples-desktop.png).
+[Leitura pública](public-http.json) · [navegador público](public-browser.json) · [recentes com exemplos sintéticos](courier-recent-mobile.png) · [gráfico com os exemplos publicados](admin-examples-desktop.png).
 
 Os checks verificam comportamento e apresentação nos estados examinados; a compreensão operacional com usuários permanece na validação já prevista para o produto.

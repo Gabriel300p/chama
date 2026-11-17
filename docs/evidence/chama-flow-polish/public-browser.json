@@ -95,5 +95,19 @@
       "bootstrapRequests": 1
     }
   ],
-  "errors": []
+  "errors": [],
+  "dashboardDataChecks": [
+    {
+      "target": "admin",
+      "graphLoaded": true,
+      "contactsObserved": 69,
+      "errors": []
+    },
+    {
+      "target": "central-admin",
+      "graphLoaded": true,
+      "contactsObserved": 69,
+      "errors": []
+    }
+  ]
 }

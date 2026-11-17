@@ -52,13 +52,13 @@
     },
     {
       "path": "docs/evidence/chama-flow-polish/courier-recent-mobile.png",
-      "sha256": "fa9e5ba3981fc0b3234e5111cebee18f089e5c65453169b930ea14bbad823fca",
+      "sha256": "8d008d3e088f251028470e60a99738a95151bd2a5476d7e5cec9230ed6e78d5a",
       "implementation": "7174f913c036704d1236d3cb35a425aaeba5827b",
       "pixelsInspected": true
     },
     {
       "path": "docs/evidence/chama-flow-polish/admin-examples-desktop.png",
-      "sha256": "5a701b5801b4ae34658c938e00fe2e1712d9d6ec66fab25838bbe6d0181a9576",
+      "sha256": "7586680ef12449f4188086faa6fd6b5f52f0e2ccf12e0aa813ca45596cb50a04",
       "implementation": "7174f913c036704d1236d3cb35a425aaeba5827b",
       "pixelsInspected": true
     }
