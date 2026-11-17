@@ -119,3 +119,8 @@ Direção atual, após novo pedido: “O bairro chama.” inteiro em uma linha. 
 Gabriel pediu: “Troque as cores de fundo para ficar com o cinza mais parecido com o do app admin”. A referência foi o Admin publicado, inspecionado no navegador: fundo #101112, cards #17191b e superfícies elevadas #252729. Esses tons guiam card, drawers, controles e skeleton do Entregador; a tonalidade marrom e a luz laranja de fundo saem. Cores de ação e de estado continuam indicando sua função. A direção se aplica ao Entregador do Chama, sem converter o pedido em preferência global. [Captura e origem](../evidence/courier-resume/admin-reference.json).
 
 No mesmo refino: card do carrossel sem contorno, ícones de 20 px em botões de 48 px com 12 px entre os controles do header, saudação menor e referência completa do pedido com quebra conforme o espaço disponível.
+
+
+## Entregador · foco e fechar histórico · 17/11/2026
+
+Gabriel pediu mais recuo à direita para imagem e informações da linha “Em foco” e um fechamento simples no topo do carrossel de conversas anteriores. A referência inspecionada foi o Entregador publicado na revisão 4ca52c6, preservando a direção cinza existente. O item ativo recebe 12 px à esquerda; o topo oferece “Fechar” com X, sem borda, em área de 44 px. A linha focada continua fechando o histórico. [Evidências e limites](../evidence/courier-resume/focus-close/README.md).

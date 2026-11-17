@@ -1,6 +1,7 @@
 import { useContactRuntime } from "@chama/data";
 import { type Contact, minutesWaiting, type Participant } from "@chama/domain";
 import { CardDeckCarousel } from "@chama/ui";
+import { XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 import { ContactFocus } from "../ContactFocus";
@@ -74,6 +75,7 @@ function Workspace({
 		selectedIndex,
 		choose,
 		chooseHistory,
+		closeHistory,
 		complete,
 		cancelReturn,
 		returnToContact,
@@ -122,6 +124,20 @@ function Workspace({
 							transition={{ duration: reduced ? 0 : 0.18 }}
 						>
 							<div className="hero-stage" ref={heroRef}>
+								{selected.status === "attended" && !busy && !completedId && (
+									<div className="history-deck-toolbar">
+										<button
+											type="button"
+											className="history-deck-close"
+											aria-label="Fechar carrossel de conversas anteriores"
+											disabled={open}
+											onClick={() => closeHistory(true)}
+										>
+											<span>Fechar</span>
+											<XIcon size={16} weight="bold" aria-hidden="true" />
+										</button>
+									</div>
+								)}
 								<CardDeckCarousel
 									className="courier-contact-deck"
 									slides={slides}

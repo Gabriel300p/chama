@@ -72,11 +72,20 @@ export function useConversationSelection({
 			choose(id, keyboard, keyboard ? 0 : 160);
 			return;
 		}
+		closeHistory(keyboard);
+	}
+
+	function closeHistory(keyboard: boolean) {
+		if (busy || completedId || selected?.status !== "attended") return;
 		cancelReturn();
 		if (focusTimer.current) clearTimeout(focusTimer.current);
 		selection.current = null;
 		setSelectedId(null);
-		returnToContact({ focus: keyboard, headingId: "empty-heading" });
+		returnToContact({
+			focus: keyboard,
+			headingId: "empty-heading",
+			delay: reduced ? 0 : 200,
+		});
 	}
 
 	function complete(id: string) {
@@ -133,6 +142,7 @@ export function useConversationSelection({
 		selectedIndex,
 		choose,
 		chooseHistory,
+		closeHistory,
 		complete,
 		cancelReturn,
 		returnToContact,

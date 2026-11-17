@@ -1,0 +1,60 @@
+{
+  "observedAt": "2026-11-17T13:10:13.144Z",
+  "url": "http://127.0.0.1:51952/",
+  "checks": [
+    "320x568 reduce: focused inset, no overflow, top close, keyboard focus, original row dismissal",
+    "390x844 no-preference: focused inset, no overflow, top close, keyboard focus, next and original row dismissal",
+    "768x1024 reduce: focused inset, no overflow, top close, keyboard focus, next and original row dismissal",
+    "1440x1000 no-preference: focused inset, no overflow, top close, keyboard focus, next and original row dismissal"
+  ],
+  "metrics": [
+    {
+      "width": 320,
+      "padding": "12px",
+      "normalPadding": "0px",
+      "logoInset": 12,
+      "overflow": false,
+      "closeHeight": 44,
+      "closeBottom": 128,
+      "cardTop": 136,
+      "motion": "reduce"
+    },
+    {
+      "width": 390,
+      "padding": "12px",
+      "normalPadding": "0px",
+      "logoInset": 12,
+      "overflow": false,
+      "closeHeight": 44,
+      "closeBottom": 128,
+      "cardTop": 136,
+      "motion": "no-preference"
+    },
+    {
+      "width": 768,
+      "padding": "12px",
+      "normalPadding": "0px",
+      "logoInset": 12,
+      "overflow": false,
+      "closeHeight": 44,
+      "closeBottom": 128,
+      "cardTop": 136,
+      "motion": "reduce"
+    },
+    {
+      "width": 1440,
+      "padding": "12px",
+      "normalPadding": "0px",
+      "logoInset": 12,
+      "overflow": false,
+      "closeHeight": 44,
+      "closeBottom": 128,
+      "cardTop": 136,
+      "motion": "no-preference"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Short 320x568 screen: next-arrow pointer navigation was not validated because the existing sticky list overlaps it below the viewport; top close and row dismissal passed."
+  ]
+}

@@ -24,7 +24,8 @@ export function useContactReturn(
 		window.addEventListener("wheel", cancelReturn, { passive: true });
 		window.addEventListener("touchstart", cancelReturn, { passive: true });
 		window.addEventListener("pointerdown", cancelReturn, { passive: true });
-		window.addEventListener("keydown", cancelReturn);
+		// Cancel the previous return before a keyboard click schedules its own.
+		window.addEventListener("keydown", cancelReturn, true);
 		window.addEventListener("blur", cancelReturn);
 		document.addEventListener("visibilitychange", cancelReturn);
 		return () => {
@@ -32,7 +33,7 @@ export function useContactReturn(
 			window.removeEventListener("wheel", cancelReturn);
 			window.removeEventListener("touchstart", cancelReturn);
 			window.removeEventListener("pointerdown", cancelReturn);
-			window.removeEventListener("keydown", cancelReturn);
+			window.removeEventListener("keydown", cancelReturn, true);
 			window.removeEventListener("blur", cancelReturn);
 			document.removeEventListener("visibilitychange", cancelReturn);
 		};
