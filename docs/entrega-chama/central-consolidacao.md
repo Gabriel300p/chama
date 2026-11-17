@@ -66,3 +66,13 @@ Preferência confirmada: **todos os grupos e submenus começam fechados em qualq
 Fonte publicada `314d9bce68b85ac3765c060e80d73dd35b8166cb`, implantação `dpl_HXD67qLyDhhujvG9dh1Fa2K4MeYr`, no mesmo domínio permanente. A base concorrente `0a447e60218bb7b22d2c8768f7ea37ff10209c07` foi incorporada antes do build; Loja, Entregador, Admin, Marca e kit foram preservados byte a byte. Tipos, lint, testes, fronteiras e verificações locais passaram; a versão pública foi conferida com leitura de bytes, browser e headers. JavaScript inicial aproximadamente 39% menor e imagens no modo reduzido 96% menores são medidas de bytes, sem promessa de ganho equivalente de latência ou usabilidade. [Evidências e limites](../evidence/chama-central-review/README.md).
 
 A conferência factual final permanece pendente conforme a matriz desta continuidade, após os ajustes dos apps. Retomar da revisão efetivamente publicada mais recente; a árvore compartilhada com trabalho de outras frentes não foi editada.
+
+### Textos, navegação e responsividade
+
+Publicado em 17/11/2026 no novo endereço [chama-central.vercel.app](https://chama-central.vercel.app). Gabriel confirmou trocar textos e endereço público, mantendo o anterior funcionando. `chama-portfolio.vercel.app` permanece no mesmo projeto e serve o mesmo artefato, com atribuição automática dos dois domínios.
+
+O início ganhou ícone de casa e a landing mantém o link no rodapé, agora laranja com seta externa. As páginas dos grupos continuam sem ícones e os grupos iniciam fechados. A revisão usa “Central” na narrativa, corrige a contagem fixa de tecnologias e a descrição de Web Push, e esclarece o aprofundamento da própria Central no backlog. Resumos/cards e paginação consideram a largura da coluna; a fronteira móvel de 760px foi corrigida para não sobrepor o conteúdo.
+
+Fonte publicada `66c737cb3c42bfe79fda2a9e2951fb61ce076ae0`, implantação `dpl_F3cuYKpVbjvj9LaTCpcv4v4siH8Q`. Tipos, lint, 32 testes, inventário e fronteiras passam; 73 páginas foram verificadas em cinco larguras e 96 estados da paginação em oito larguras/dois temas. O destino público passou nas interações e em dez auditorias Axe, com leitura de bytes e conferência dos dois domínios. Apps e kit foram preservados byte a byte. [Escopo, problemas encontrados, correções e evidências](../evidence/chama-central-text/README.md).
+
+Os identificadores técnicos de serviços, scripts e arquivos históricos permanecem, assim como as URLs anteriores. Esta revisão não encerra a conferência factual final da matriz acima nem altera as frentes pendentes dos apps.

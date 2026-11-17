@@ -1,0 +1,12 @@
+{
+  "projectId": "prj_3Ob2wv5JYNuFhdEm5Jhh0Q51xioz",
+  "protection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "protectionPreserved": true,
+  "autoAssignCustomDomains": true,
+  "verifiedDomains": [
+    "chama-central.vercel.app",
+    "chama-portfolio.vercel.app"
+  ]
+}

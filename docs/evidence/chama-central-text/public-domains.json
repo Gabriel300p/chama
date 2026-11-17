@@ -1,0 +1,103 @@
+{
+  "at": "2026-11-17T01:00:34.713Z",
+  "revision": "66c737cb3c42bfe79fda2a9e2951fb61ce076ae0",
+  "checks": [
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/product/overview",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/engineering/central",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/components/data-pagination",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/product/backlog/case-de-portfolio",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/assets/index-BLXdLoR_.js",
+      "status": 200,
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/release.json",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-central.vercel.app",
+      "path": "/kit/manifest.json",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/product/overview",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/engineering/central",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/components/data-pagination",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/product/backlog/case-de-portfolio",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/assets/index-BLXdLoR_.js",
+      "status": 200,
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/release.json",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "path": "/kit/manifest.json",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    }
+  ],
+  "passed": true
+}

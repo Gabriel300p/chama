@@ -28,4 +28,16 @@ Base preservada: revisão pública `314d9bce68b85ac3765c060e80d73dd35b8166cb`. O
 
 O novo domínio está associado ao mesmo projeto de produção, com atribuição automática habilitada; o nome técnico do projeto e os serviços existentes não precisam ser renomeados. O endereço antigo permanece ativo. Caminhos antigos do backlog, comandos operacionais e arquivos de evidência mantêm seus identificadores para preservar links e proveniência.
 
-A confirmação do artefato final nos dois endereços será registrada junto dos recibos de publicação. A revisão factual final dos apps continua na [continuidade da entrega](../../entrega-chama/central-consolidacao.md).
+## Resultado público verificado
+
+Publicado em [chama-central.vercel.app](https://chama-central.vercel.app), com [chama-portfolio.vercel.app](https://chama-portfolio.vercel.app) ativo e servindo o mesmo artefato. Fonte `66c737cb3c42bfe79fda2a9e2951fb61ce076ae0`, árvore limpa no build; implantação `dpl_F3cuYKpVbjvj9LaTCpcv4v4siH8Q`, READY e [promovida à produção](promotion.json). O commit posterior registra os recibos, sem recompilar o runtime.
+
+- [Artefato de produção](artifact.json): três verificações de interação/leitura e uma auditoria Axe antes da promoção.
+- [Upload conferido](candidate-readback.json): todos os 1423 arquivos estáticos coincidem com seus UIDs de conteúdo no provedor. [Apps e kit preservados](retained-apps.json): Loja 16, Entregador 35, Admin 47, Marca 180 e kit 151 arquivos, idênticos à base.
+- [Leitura pública anônima](public-readback.json): 109 respostas HTTPS idênticas aos bytes esperados, incluindo alterações da Central e entradas dos consumidores.
+- [Dois domínios](public-domains.json): home com hash idêntico ao build, release com a revisão fonte correta e 16 respostas de rotas/headers. Os assets seguem com cache imutável; HTML, release e manifesto do kit revalidam.
+- [Browser no novo endereço](public-browser.json): seis verificações agrupadas, oito auditorias Axe sem violações e nenhum erro. Abrange ícone de início, páginas sem ícones, seta/cor da landing, menu fechado, 20 demos, temas, downloads e preferência de movimento. [Paginação pública](public-pagination.json): 96 estados em oito larguras e dois temas; duas auditorias sem violações.
+- Capturas públicas inspecionadas: [home e navegação no tema escuro](public-home-dark-1440.png) e [capítulo no celular](public-central-light-390.png).
+- [Política do projeto](project-policy.json): proteção preservada, sem bypass criado; os dois domínios pertencem ao mesmo projeto e recebem promoção automática. Não houve dependência ou recurso contratado adicional.
+
+A revisão factual final dos apps continua na [continuidade da entrega](../../entrega-chama/central-consolidacao.md).
