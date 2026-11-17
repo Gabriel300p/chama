@@ -1,0 +1,202 @@
+{
+  "at": "2026-11-17T00:26:08.562Z",
+  "localSource": {
+    "revision": "314d9bce68b85ac3765c060e80d73dd35b8166cb",
+    "dirty": false
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "notes": [
+    "Fresh browser contexts; no network or CPU throttling",
+    "gzip bytes recomputed at the same compression level; server transfer sizes are not comparable with a local preview",
+    "CDP heap excludes decoded bitmaps/GPU; warm modules and browser history can retain memory"
+  ],
+  "samples": [
+    {
+      "release": {
+        "revision": "314d9bce68b85ac3765c060e80d73dd35b8166cb",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T00:16:19.344Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "previousCentralRevision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "retainedAppsRevision": "5704a628d0e4d3d449de7b7e4cfad5325bdfd8f5",
+        "updatedApps": [
+          "docs"
+        ],
+        "brandKit": "2.1.3",
+        "brandAssetsRevision": "67f044670f88165406ffa03c57658c0c208b43af",
+        "technicalSheets": 1,
+        "apiSourceRevision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+        "classroomSubmission": false,
+        "previousDocumentationRevision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "retainedConsumerSourceFingerprint": "092ef77cceb51fa3afd5a041cbbb536d8a6a811f05cd6dfa5b363f2117ae7e63",
+        "mockBase": "three-stores-sixty-completed-fourteen-days",
+        "integratedDocumentationRevision": "314d9bce68b85ac3765c060e80d73dd35b8166cb"
+      },
+      "origin": "https://chama-portfolio.vercel.app",
+      "reducedMotion": "reduce",
+      "javascriptBytes": 530854,
+      "standardGzipBytes": 166519,
+      "javascriptFiles": [
+        {
+          "path": "/assets/index-BGYXcz2T.js",
+          "bytes": 522134
+        },
+        {
+          "path": "/assets/jsx-runtime-D8nDyRPw.js",
+          "bytes": 8720
+        }
+      ],
+      "imageBytes": 150010,
+      "images": [
+        {
+          "path": "/assets/loja-base-27Q2_6X3.webp",
+          "bytes": 36218
+        },
+        {
+          "path": "/assets/entregador-base-CFTpxb3X.webp",
+          "bytes": 34370
+        },
+        {
+          "path": "/assets/loja-detail-DF03yZW-.webp",
+          "bytes": 15180
+        },
+        {
+          "path": "/assets/entregador-detail-D2Fmhhrl.webp",
+          "bytes": 15826
+        },
+        {
+          "path": "/assets/operacao-base-DVq30Y4m.webp",
+          "bytes": 37150
+        },
+        {
+          "path": "/assets/operacao-detail-Daq4UPrO.webp",
+          "bytes": 11266
+        }
+      ],
+      "initial": {
+        "name": "cold-home",
+        "heapBytes": 4166768,
+        "DOMNodes": 600,
+        "activeReducedListeners": 1,
+        "mediaQueries": 2
+      },
+      "cycles": [
+        {
+          "name": "cycle-1",
+          "heapBytes": 7245456,
+          "DOMNodes": 633,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        },
+        {
+          "name": "cycle-2",
+          "heapBytes": 8131160,
+          "DOMNodes": 637,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        },
+        {
+          "name": "cycle-3",
+          "heapBytes": 8425936,
+          "DOMNodes": 645,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        },
+        {
+          "name": "cycle-4",
+          "heapBytes": 8606164,
+          "DOMNodes": 637,
+          "activeReducedListeners": 1,
+          "mediaQueries": 2
+        }
+      ]
+    },
+    {
+      "release": {
+        "revision": "314d9bce68b85ac3765c060e80d73dd35b8166cb",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T00:16:19.344Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "previousCentralRevision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "retainedAppsRevision": "5704a628d0e4d3d449de7b7e4cfad5325bdfd8f5",
+        "updatedApps": [
+          "docs"
+        ],
+        "brandKit": "2.1.3",
+        "brandAssetsRevision": "67f044670f88165406ffa03c57658c0c208b43af",
+        "technicalSheets": 1,
+        "apiSourceRevision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+        "classroomSubmission": false,
+        "previousDocumentationRevision": "0a447e60218bb7b22d2c8768f7ea37ff10209c07",
+        "retainedConsumerSourceFingerprint": "092ef77cceb51fa3afd5a041cbbb536d8a6a811f05cd6dfa5b363f2117ae7e63",
+        "mockBase": "three-stores-sixty-completed-fourteen-days",
+        "integratedDocumentationRevision": "314d9bce68b85ac3765c060e80d73dd35b8166cb"
+      },
+      "origin": "https://chama-portfolio.vercel.app",
+      "reducedMotion": "no-preference",
+      "javascriptBytes": 530854,
+      "standardGzipBytes": 166519,
+      "javascriptFiles": [
+        {
+          "path": "/assets/index-BGYXcz2T.js",
+          "bytes": 522134
+        },
+        {
+          "path": "/assets/jsx-runtime-D8nDyRPw.js",
+          "bytes": 8720
+        }
+      ],
+      "imageBytes": 150010,
+      "images": [
+        {
+          "path": "/assets/loja-base-27Q2_6X3.webp",
+          "bytes": 36218
+        },
+        {
+          "path": "/assets/loja-detail-DF03yZW-.webp",
+          "bytes": 15180
+        },
+        {
+          "path": "/assets/entregador-base-CFTpxb3X.webp",
+          "bytes": 34370
+        },
+        {
+          "path": "/assets/operacao-base-DVq30Y4m.webp",
+          "bytes": 37150
+        },
+        {
+          "path": "/assets/entregador-detail-D2Fmhhrl.webp",
+          "bytes": 15826
+        },
+        {
+          "path": "/assets/operacao-detail-Daq4UPrO.webp",
+          "bytes": 11266
+        }
+      ],
+      "initial": {
+        "name": "cold-home",
+        "heapBytes": 4351176,
+        "DOMNodes": 603,
+        "activeReducedListeners": 1,
+        "mediaQueries": 2
+      },
+      "cycles": []
+    }
+  ],
+  "passed": true
+}
