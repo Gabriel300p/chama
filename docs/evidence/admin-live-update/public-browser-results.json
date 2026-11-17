@@ -1,0 +1,9 @@
+{
+  "origin": "https://chama-admin.vercel.app",
+  "api": "isolated real API via browser routing",
+  "publicWrites": false,
+  "recoveryMs": 15068,
+  "foregroundMs": 250,
+  "contactReads": 3,
+  "passed": true
+}
