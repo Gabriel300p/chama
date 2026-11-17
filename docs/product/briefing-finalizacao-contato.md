@@ -1,6 +1,6 @@
 # Retorno do entregador e decisão da Loja · B11
 
-**Decisão aprovada em 17/11/2026 · revisão em implementação e validação.** Este é o briefing vigente. Substitui a [versão com sete resultados](briefing-finalizacao-contato-v2-historico.md), rejeitada por Gabriel após a primeira publicação. A situação da entrega fica nas [evidências da revisão](../evidence/chama-confirmacao-loja/README.md).
+**Publicado · revisão de 17/11/2026.** Decisão aprovada em 17/11/2026. Este é o briefing vigente. Substitui a [versão com sete resultados](briefing-finalizacao-contato-v2-historico.md), rejeitada por Gabriel após a primeira publicação. A situação da entrega fica nas [evidências da revisão](../evidence/chama-confirmacao-loja/README.md).
 
 ## 1. Necessidade e direção
 

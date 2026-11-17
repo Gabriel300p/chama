@@ -1,0 +1,90 @@
+{
+  "reports": [
+    {
+      "target": "central",
+      "origin": "https://chama-central.vercel.app",
+      "release": {
+        "component": "central",
+        "revision": "61f16abf7f9518039bc6517664bb33cdf027b000",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T22:38:52.502Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "packageLockVersion": 3
+      },
+      "httpStatus": 200,
+      "htmlSha256": "ee949291416b0e510d77551dbf67a61cd2197a48ae7ded2bb398dc224e06f863",
+      "apiProtocol": 3,
+      "contacts": 66,
+      "legacyRead": 426,
+      "checkedAt": "2026-11-17T22:44:09.150Z"
+    },
+    {
+      "target": "loja",
+      "origin": "https://chama-loja.vercel.app",
+      "release": {
+        "component": "loja",
+        "revision": "61f16abf7f9518039bc6517664bb33cdf027b000",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T22:38:53.663Z",
+        "apps": [
+          "loja"
+        ],
+        "packageLockVersion": 3
+      },
+      "httpStatus": 200,
+      "htmlSha256": "a0cbc35a144da328eb0e882f85d356721417e19ea6d90063acb2ea604117a87d",
+      "apiProtocol": 3,
+      "contacts": 66,
+      "legacyRead": 426,
+      "checkedAt": "2026-11-17T22:44:10.592Z"
+    },
+    {
+      "target": "entregador",
+      "origin": "https://chama-entregador.vercel.app",
+      "release": {
+        "component": "entregador",
+        "revision": "61f16abf7f9518039bc6517664bb33cdf027b000",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T22:38:55.009Z",
+        "apps": [
+          "entregador"
+        ],
+        "packageLockVersion": 3
+      },
+      "httpStatus": 200,
+      "htmlSha256": "6fccc573dfcd5f48d76ef06a1c89c20bfbe890ea6366bfa4e05325e82103c2f4",
+      "apiProtocol": 3,
+      "contacts": 66,
+      "legacyRead": 426,
+      "checkedAt": "2026-11-17T22:44:11.823Z"
+    },
+    {
+      "target": "admin",
+      "origin": "https://chama-admin.vercel.app",
+      "release": {
+        "component": "admin",
+        "revision": "61f16abf7f9518039bc6517664bb33cdf027b000",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T22:38:56.345Z",
+        "apps": [
+          "admin"
+        ],
+        "packageLockVersion": 3
+      },
+      "httpStatus": 200,
+      "htmlSha256": "fb82953e7ee56e3032f7d385e864932df2026ead26b0d37377bc4284ead9046e",
+      "apiProtocol": 3,
+      "contacts": 66,
+      "legacyRead": 426,
+      "checkedAt": "2026-11-17T22:44:12.851Z"
+    }
+  ],
+  "independentMarca": "unchanged",
+  "checkedAt": "2026-11-17T22:44:12.897Z"
+}
