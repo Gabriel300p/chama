@@ -31,7 +31,7 @@ A revisão incorpora `fd5059b02490bf0a8c9836775492bfe81cb7bde2`, preservando rec
 
 ## Publicação verificada
 
-Os componentes de produto e a API usam a fonte limpa `61f16abf7f9518039bc6517664bb33cdf027b000`. Os quatro artefatos foram preparados nos projetos existentes e conferidos por HTTP autenticado e hashes de todos os arquivos antes da promoção. A Central inclui 47 assets imutáveis preservados dos apps em rotas legadas, além dos assets anteriores da raiz. A Marca independente permaneceu na publicação existente.
+O rollout desta tarefa publicou os componentes de produto e a API a partir da fonte limpa `61f16abf7f9518039bc6517664bb33cdf027b000`. Os quatro artefatos foram preparados nos projetos existentes e conferidos por HTTP autenticado e hashes de todos os arquivos antes da promoção. A Central inclui 47 assets imutáveis preservados dos apps em rotas legadas, além dos assets anteriores da raiz. A Marca independente permaneceu na publicação existente.
 
 O ingresso recebeu uma suspensão breve de escritas, e o runtime anterior exportou **o estado vivo**, já na revisão 18: **66 contatos, uma operação de criação e cinco recibos de ciclo de vida**. A revisão 17 observada antes não foi restaurada. A migração foi comparada integralmente em um processo de prova e no serviço instalado: contatos, histórico, sessão, revisão, configurações, assinaturas de operações e recibos correspondem à transformação prevista. Os arquivos completos ficam privados fora do Git; estes relatórios contêm apenas contagens e hashes.
 
@@ -42,3 +42,6 @@ As URLs públicas foram conferidas: Central, Loja, Entregador e Admin entregam a
 A integração final preserva também `6c8c1e62a4cb9746b8ba6bb4b5b6e2dd0ab3ca60` (teal e proporção do gráfico) e `f00a68328d7bef9c0fda3f4b68f9fd510e8aa16e` (fechamento das decisões/apoio). Após essa integração, os checks nativos passaram novamente, assim como **43 verificações de notificações e documentação** e **10 de regressão geral**. O roteiro de notificações foi adaptado à dispensa pela Loja e ao protocolo 3.
 
 Relatórios: [migração de prova](handoff-probe.json), [migração instalada](handoff-live.json), [artefatos](stage-verification.json), [leitura pública](public-readback.json), [navegador público](public-browser.json), [notificações](notifications.json), [regressão integrada](regression.json).
+
+
+No fechamento documental, uma publicação paralela de `f3fdbec90201b3ea15074cf583e8cd7447f8fec1` ajustou as alturas dos cartões do Admin e removeu o controle de valores do gráfico. Essa fonte foi incorporada e seus artefatos ativos preservados. Loja, Entregador e API mantêm a fonte 61f16ab; o Admin mantém f3fdbec. A Central é atualizada apenas para o registro publicado, conservando os arquivos dos quatro apps em suas rotas embutidas e os assets imutáveis anteriores. [Componentes preservados no fechamento](retained-apps.json).
