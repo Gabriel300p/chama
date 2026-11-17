@@ -26,12 +26,27 @@ function contact(
 		contactName: "Marina",
 		message: "Pode ligar?",
 		createdAt,
+		version: 0,
+		closedAt: attendedAt,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		attendedAt,
 		status: attendedAt ? "attended" : "pending",
 		events: [
-			{ kind: "created", at: createdAt, actor: "Loja da Esquina" },
+			{
+				id: `${id}-created`,
+				kind: "created",
+				at: createdAt,
+				actor: "Loja da Esquina",
+			},
 			...(attendedAt
-				? [{ kind: "confirmed" as const, at: attendedAt, actor: "Rafael" }]
+				? [
+						{
+							id: `${id}-confirmed`,
+							kind: "confirmed" as const,
+							at: attendedAt,
+							actor: "Rafael",
+						},
+					]
 				: []),
 		],
 	};
@@ -74,6 +89,7 @@ describe("dashboard operacional", () => {
 	it("mostra somente a última mudança real de cada contato, sem avisos simulados", () => {
 		const first = contact("a", "2026-11-16T03:00:00Z", "2026-11-16T04:00:00Z");
 		first.events.push({
+			id: "notified-event",
 			kind: "notified",
 			at: "2026-11-16T05:00:00Z",
 			actor: "Aviso interno simulado",
@@ -116,6 +132,7 @@ describe("dashboard operacional", () => {
 			total: 1,
 			pending: 1,
 			attended: 0,
+			dismissed: 0,
 			averageMinutes: null,
 		});
 		expect(result.pending.map((item) => item.id)).toEqual([
@@ -134,12 +151,14 @@ describe("dashboard operacional", () => {
 		expect(selectDashboard(data, "today", now).metrics).toEqual({
 			total: 3,
 			attended: 2,
+			dismissed: 0,
 			pending: 1,
 			averageMinutes: 10,
 		});
 		expect(selectDashboard([], "today", now).metrics).toEqual({
 			total: 0,
 			attended: 0,
+			dismissed: 0,
 			pending: 0,
 			averageMinutes: null,
 		});

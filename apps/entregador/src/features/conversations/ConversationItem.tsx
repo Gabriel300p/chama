@@ -1,6 +1,11 @@
-import { type Contact, minutesWaiting } from "@chama/domain";
+import {
+	type Contact,
+	eventLabel,
+	lastContactResult,
+	minutesWaiting,
+} from "@chama/domain";
 import { cn } from "@chama/ui/cn";
-import { CheckIcon } from "@phosphor-icons/react";
+import { CheckIcon, MinusCircleIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
 import type { CSSProperties, Ref } from "react";
 import { StoreMark } from "../../shared/StoreMark";
@@ -32,7 +37,10 @@ export function ConversationItem({
 	onChoose: (id: string, keyboard: boolean) => void;
 }) {
 	const minutes = minutesWaiting(contact);
-	const attended = contact.status === "attended";
+	const attended = contact.status !== "pending";
+	const result = lastContactResult(contact);
+	const ResultIcon =
+		contact.status === "dismissed" ? MinusCircleIcon : CheckIcon;
 	return (
 		<motion.li
 			ref={rowRef}
@@ -80,6 +88,9 @@ export function ConversationItem({
 					<strong>{contact.store}</strong>
 					<span className="pending-contact-caption">
 						<span>Pedido {contact.reference}</span>
+						{result && (
+							<span className="line-clamp-1">{eventLabel(result)}</span>
+						)}
 						<span className="pending-focus-label" aria-hidden={!active}>
 							Em foco
 						</span>
@@ -100,15 +111,20 @@ export function ConversationItem({
 								data-fresh={fresh}
 								aria-hidden="true"
 							>
-								<CheckIcon
+								<ResultIcon
 									className={
-										"history-check text-(--confirmed) w-4 h-4 stroke-[none] drop-shadow-[0_0_5px_#34d39988]"
+										contact.status === "dismissed"
+											? "size-4 text-(--muted)"
+											: "history-check size-4 text-(--confirmed)"
 									}
 									weight="bold"
 								/>
 							</span>
-							<time dateTime={contact.attendedAt ?? contact.createdAt}>
-								{formatBrasiliaTime(contact.attendedAt ?? contact.createdAt)}
+							<span>
+								{contact.status === "dismissed" ? "Dispensado" : "Atendido"}
+							</span>
+							<time dateTime={contact.closedAt ?? contact.createdAt}>
+								{formatBrasiliaTime(contact.closedAt ?? contact.createdAt)}
 							</time>
 						</>
 					) : (

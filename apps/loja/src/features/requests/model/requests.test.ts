@@ -18,6 +18,9 @@ function contact(
 		status,
 		createdAt: new Date(index * 1000).toISOString(),
 		attendedAt: null,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 	};
 }

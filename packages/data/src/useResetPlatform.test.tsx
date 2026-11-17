@@ -28,6 +28,9 @@ function runtime(lostResponse = false) {
 		status: "pending",
 		createdAt: new Date().toISOString(),
 		attendedAt: null,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 	};
 	let contacts = [contact];
@@ -41,7 +44,10 @@ function runtime(lostResponse = false) {
 		create: async () => {
 			throw new Error("Não usado");
 		},
-		confirm: async () => {
+		reopen: async () => {
+			throw new Error("Unused");
+		},
+		recordReturn: async () => {
 			throw new Error("Não usado");
 		},
 		reset: async (mode) => {

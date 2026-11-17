@@ -1,0 +1,359 @@
+
+> chama@0.1.0 test
+> nx run-many -t test --parallel=2
+
+
+ NX   Running target test for 13 projects:
+
+- chama-transport
+- chama-domain
+- entregador
+- chama-data
+- chama-demo
+- chama-mock
+- quality
+- chama-ui
+- admin
+- marca
+- docs
+- loja
+- api
+
+
+
+> nx run chama-domain:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/domain/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ packages/domain/src/analytics.test.ts (6 tests) 13ms
+ ✓ packages/domain/src/admin-settings.test.ts (3 tests) 20ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  20:33:54
+   Duration  723ms (transform 262ms, setup 0ms, import 560ms, tests 32ms, environment 0ms)
+
+
+> nx run chama-mock:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/mock/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ packages/mock/src/contact-lifecycle.test.ts (14 tests) 42ms
+ ✓ packages/mock/src/store.test.ts (4 tests) 68ms
+ ✓ packages/mock/src/admin-operation-service.test.ts (6 tests) 6092ms
+     ✓ inicia disponível, isola lojas e remove o motivo ao retomar  1423ms
+     ✓ mantém o estado quando salvar falha e permite nova tentativa  1060ms
+     ✓ isola instâncias e entrega cópias dos dados  1417ms
+     ✓ não perde alterações concorrentes em lojas distintas  717ms
+     ✓ recupera falha de leitura e rejeita valores ou loja inválidos  1059ms
+     ✓ não altera contatos existentes nem bloqueia o serviço de contatos  412ms
+
+ Test Files  3 passed (3)
+      Tests  24 passed (24)
+   Start at  20:33:54
+   Duration  7.07s (transform 924ms, setup 0ms, import 1.97s, tests 6.20s, environment 0ms)
+
+
+> nx run chama-ui:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/ui/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ packages/ui/src/composites/interactions/card-deck-carousel.test.tsx (2 tests) 585ms
+   ✓ navigates across the wrap boundary and keeps only the visible window in a large controlled deck  420ms
+stderr | packages/ui/src/composites/Toast/Toast.test.tsx > Toasts compartilhados > mostra a descrição de um aviso persistente e permite expandi-la
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+ ✓ packages/ui/src/composites/Toast/Toast.test.tsx (6 tests) 3418ms
+     ✓ mostra a descrição de um aviso persistente e permite expandi-la  1773ms
+     ✓ mantém somente os cinco avisos recentes e permite removê-los  1121ms
+ ✓ packages/ui/src/composites/Crud/funnel-filter.test.tsx (2 tests) 5163ms
+     ✓ pesquisa opções, seleciona múltiplos valores e limpa pelo popover  4385ms
+     ✓ preserva o modo de seleção única e permite desmarcar a opção  753ms
+stderr | packages/ui/src/composites/Crud/responsive-crud-data-table.test.tsx > monta somente a apresentação ativa e reage ao breakpoint sem perder seleção
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+stderr | packages/ui/src/composites/DataTable/DataTable.test.tsx > Contrato compartilhado da tabela > continua aceitando a API iniciada no admin sem propriedades de visibilidade
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+ ✓ packages/ui/src/composites/Crud/responsive-crud-data-table.test.tsx (1 test) 1215ms
+   ✓ monta somente a apresentação ativa e reage ao breakpoint sem perder seleção  1214ms
+ ✓ packages/ui/src/composites/DataTable/DataTable.test.tsx (2 tests) 815ms
+     ✓ continua aceitando a API iniciada no admin sem propriedades de visibilidade  655ms
+ ✓ packages/ui/src/composites/Brand/Brand.test.tsx (3 tests) 88ms
+ ✓ packages/ui/src/composites/interactions/swipe-to-confirm.test.tsx (2 tests) 446ms
+   ✓ no modo trigger, teclado só abre a ação e nunca anuncia conclusão  353ms
+ ✓ packages/ui/src/composites/ExportCsv/csv.test.ts (8 tests) 9ms
+ ✓ packages/ui/src/composites/Crud/crud-mobile-list.test.tsx (1 test) 476ms
+   ✓ usa o cartão original com expansão individual e global  472ms
+ ✓ packages/ui/src/cn.test.ts (3 tests) 11ms
+
+ Test Files  10 passed (10)
+      Tests  30 passed (30)
+   Start at  20:33:56
+   Duration  21.32s (transform 1.72s, setup 363ms, import 33.95s, tests 12.23s, environment 13.53s)
+
+
+> nx run chama-transport:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/transport/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ packages/transport/src/request-lifetime.test.ts (2 tests) 30ms
+ ✓ packages/transport/src/server-clock.test.ts (3 tests) 117ms
+ ✓ packages/transport/src/http-contact-service.test.ts (10 tests) 260ms
+ ✓ packages/transport/src/foreground.test.ts (1 test) 10ms
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  20:34:12
+   Duration  2.92s (transform 811ms, setup 0ms, import 2.32s, tests 418ms, environment 1.14s)
+
+
+> nx run api:test  [existing outputs match the cache, left as is]
+
+> vitest run --config apps/api/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ apps/api/src/public-sessions.test.ts (4 tests) 394ms
+ ✓ apps/api/src/contact-lifecycle.test.ts (3 tests) 822ms
+   ✓ compartilha tentativa, dispensa, contestação e recibos entre os três consumidores  664ms
+stderr | apps/api/src/push/push.test.ts > push delivery lifecycle > keeps the store in the deep link and retries a newer device after another link expires
+Push Chama: tentativa 1 sem confirmação do serviço (503).
+
+stderr | apps/api/src/push/push.test.ts > push delivery lifecycle > keeps the store in the deep link and retries a newer device after another link expires
+Push Chama: tentativa 1 sem confirmação do serviço (503).
+
+stderr | apps/api/src/push/push.test.ts > push delivery lifecycle > removes invalid endpoints, retries transient failure, stops retries on confirmation
+Push Chama: tentativa 1 sem confirmação do serviço (503).
+
+stderr | apps/api/src/push/push.test.ts > push delivery lifecycle > removes invalid endpoints, retries transient failure, stops retries on confirmation
+Push Chama: tentativa 1 sem confirmação do serviço (410).
+
+stderr | apps/api/src/push/push.test.ts > push delivery lifecycle > removes invalid endpoints, retries transient failure, stops retries on confirmation
+Push Chama: tentativa 1 sem confirmação do serviço (rede).
+
+stderr | apps/api/src/push/push.test.ts > HTTP: invite from PC, opt-in on another device, private capability and push failure independent of creation
+Push Chama: tentativa 1 sem confirmação do serviço (503).
+
+ ✓ apps/api/src/push/push.test.ts (10 tests) 468ms
+   ✓ HTTP: invite from PC, opt-in on another device, private capability and push failure independent of creation  319ms
+ ✓ apps/api/src/startup-snapshot.test.ts (5 tests) 301ms
+ ✓ apps/api/src/push/delivery.test.ts (1 test) 14ms
+ ✓ apps/api/src/server.test.ts (7 tests) 4108ms
+     ✓ limita conexões SSE e libera capacidade após desconexão  438ms
+     ✓ preserva as três lojas originais e rejeita lojas retiradas  496ms
+     ✓ emite eventos somente após alterações e entrega o estado atual ao reconectar  3036ms
+
+ Test Files  6 passed (6)
+      Tests  30 passed (30)
+   Start at  20:34:42
+   Duration  6.66s (transform 2.15s, setup 0ms, import 5.86s, tests 6.11s, environment 1ms)
+
+
+> nx run marca:test  [existing outputs match the cache, left as is]
+
+> vitest run --config apps/marca/vitest.config.ts
+
+(node:1356864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+(node:1356895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:24:22
+   Duration  2.51s (transform 282ms, setup 0ms, import 636ms, tests 102ms, environment 1.47s)
+
+
+> nx run docs:test  [existing outputs match the cache, left as is]
+
+> vitest run apps/docs/src --environment node
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ apps/docs/src/shared/content/diagram-model.test.ts (2 tests) 124ms
+ ✓ apps/docs/src/app/navigation/navigation.test.ts (3 tests) 107ms
+ ✓ apps/docs/src/features/search/engine.test.ts (8 tests) 62ms
+ ✓ apps/docs/src/shared/components/DocumentContent/parse.test.ts (3 tests) 50ms
+ ✓ apps/docs/src/app/layout/NavGroup/expansion.test.ts (8 tests) 53ms
+ ✓ apps/docs/src/shared/components/DocumentContent/split-sections.test.ts (2 tests) 24ms
+ ✓ apps/docs/src/features/search/index-extraction.test.ts (1 test) 491ms
+   ✓ indexes editorial sections once and excludes raw sources, demos and navigation  481ms
+
+ Test Files  7 passed (7)
+      Tests  27 passed (27)
+   Start at  20:37:11
+   Duration  5.96s (transform 2.95s, setup 0ms, import 7.48s, tests 911ms, environment 6ms)
+
+
+> nx run chama-data:test
+
+> vitest run --config packages/data/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ packages/data/src/live-updates.test.tsx (4 tests) 81ms
+ ✓ packages/data/src/useResetPlatform.test.tsx (4 tests) 408ms
+ ✓ packages/data/src/hooks.test.tsx (8 tests) 582ms
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  20:42:44
+   Duration  3.06s (transform 589ms, setup 0ms, import 2.23s, tests 1.07s, environment 4.33s)
+
+
+> nx run chama-demo:test
+
+> vitest run --config packages/demo/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ packages/demo/src/service.test.ts (7 tests) 8883ms
+     ✓ começa com histórico atendido e reserva pendências para testes explícitos  2166ms
+     ✓ mantém runtimes independentes e retorna cópias dos registros  1405ms
+     ✓ aceita referência zero, normaliza telefone e reconhece retry  1065ms
+     ✓ distingue reenvio consciente de duplicidade pendente  1410ms
+     ✓ confirma somente no vínculo correto e não repete evento  1414ms
+     ✓ falha não altera registros e permite recuperar  1408ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  20:42:44
+   Duration  10.11s (transform 514ms, setup 0ms, import 848ms, tests 8.88s, environment 0ms)
+
+
+> nx run admin:test
+
+> vitest run --config apps/admin/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ apps/admin/src/features/settings/hooks/useSettingsForms.test.ts (3 tests) 67ms
+ ✓ apps/admin/src/features/contacts/models/contacts.test.ts (7 tests) 25ms
+ ✓ apps/admin/src/features/dashboard/models/dashboard.test.ts (9 tests) 25ms
+ ✓ apps/admin/src/features/contacts/models/resolve-filters.test.ts (1 test) 30ms
+ ✓ apps/admin/src/shared/navigation.test.ts (2 tests) 17ms
+ ✓ apps/admin/src/features/contacts/models/export.test.ts (4 tests) 28ms
+ ✓ apps/admin/src/shared/hooks/useOperationClock.test.ts (2 tests) 349ms
+ ✓ apps/admin/src/features/directory/models/directory.test.ts (5 tests) 11ms
+ ✓ apps/admin/src/app/search.test.ts (1 test) 8ms
+
+ Test Files  9 passed (9)
+      Tests  34 passed (34)
+   Start at  20:42:48
+   Duration  16.39s (transform 5.01s, setup 0ms, import 32.30s, tests 561ms, environment 2.22s)
+
+
+> nx run loja:test
+
+> vitest run --config apps/loja/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ apps/loja/src/features/requests/schemas/search.test.ts (1 test) 34ms
+ ✓ apps/loja/src/features/requests/hooks/useTerminalNotifications.test.tsx (2 tests) 36ms
+ ✓ apps/loja/src/features/requests/hooks/useHistory.test.tsx (3 tests) 89ms
+ ✓ apps/loja/src/features/requests/model/requests.test.ts (3 tests) 8ms
+ ✓ apps/loja/src/features/requests/model/history.test.ts (5 tests) 46ms
+
+ Test Files  5 passed (5)
+      Tests  14 passed (14)
+   Start at  20:42:55
+   Duration  10.36s (transform 3.28s, setup 0ms, import 10.90s, tests 213ms, environment 3.54s)
+
+
+> nx run quality:test
+
+> node --test tools/quality/architecture-policy.test.mjs
+
+TAP version 13
+# Subtest: relative paths cannot cross apps or bypass UI ownership
+ok 1 - relative paths cannot cross apps or bypass UI ownership
+  ---
+  duration_ms: 2.486734
+  type: 'test'
+  ...
+# Subtest: feature composition uses public entries, while internals can use each other
+ok 2 - feature composition uses public entries, while internals can use each other
+  ---
+  duration_ms: 1.217942
+  type: 'test'
+  ...
+# Subtest: domain stays independent of React and browser apps stay independent of mock
+ok 3 - domain stays independent of React and browser apps stay independent of mock
+  ---
+  duration_ms: 0.812501
+  type: 'test'
+  ...
+# Subtest: component filenames and public entries cannot hide implementation
+ok 4 - component filenames and public entries cannot hide implementation
+  ---
+  duration_ms: 18.409019
+  type: 'test'
+  ...
+# Subtest: styles cannot hide utility aliases or make packages scan consumers
+ok 5 - styles cannot hide utility aliases or make packages scan consumers
+  ---
+  duration_ms: 0.549762
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1272.712125
+
+> nx run entregador:test
+
+> vitest run --config apps/entregador/vitest.config.ts
+
+
+ RUN  v4.1.9 /root/workspaces/chama-retornos-20261117
+
+ ✓ apps/entregador/src/features/notifications/Notifications/useCourierNotifications.test.tsx (2 tests) 170ms
+ ✓ apps/entregador/src/features/recovery/Recovery/useResumeRefresh.test.tsx (2 tests) 83ms
+ ✓ apps/entregador/src/features/push/PushEntry/usePushEntry.test.tsx (3 tests) 107ms
+ ✓ apps/entregador/src/features/notifications/Notifications/model.test.ts (8 tests) 31ms
+ ✓ apps/entregador/src/features/push/PushNotifications/worker.test.ts (3 tests) 34ms
+ ✓ apps/entregador/src/shared/time.test.ts (2 tests) 9ms
+ ✓ apps/entregador/src/features/installation/InstallApp/installer.test.ts (7 tests) 75ms
+ ✓ apps/entregador/src/features/recovery/Recovery/useRecovery.test.tsx (3 tests) 49ms
+ ✓ apps/entregador/src/features/conversations/Workspace/conversations.test.ts (1 test) 8ms
+
+ Test Files  9 passed (9)
+      Tests  31 passed (31)
+   Start at  20:43:05
+   Duration  8.39s (transform 1.05s, setup 0ms, import 5.87s, tests 567ms, environment 8.92s)
+
+
+
+
+ NX   Successfully ran target test for 13 projects
+
+Nx read the output from the cache instead of running the command for 7 out of 13 tasks.
+

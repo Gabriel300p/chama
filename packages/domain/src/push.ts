@@ -58,7 +58,7 @@ export const pushDeviceStatusSchema = pushDeviceSchema
 	.extend({ subscribed: z.boolean() });
 export const pushTargetSchema = z.object({
 	valid: z.boolean(),
-	reason: z.enum(["pending", "attended", "expired", "missing"]),
+	reason: z.enum(["pending", "attended", "dismissed", "expired", "missing"]),
 	contactId: z.string().optional(),
 });
 export type PushSubscriptionData = z.infer<typeof subscriptionSchema>;

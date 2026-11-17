@@ -5,7 +5,7 @@
 ## 1. Perfis e atendimento
 
 - **Loja:** solicita retorno e acompanha o contato, sem acessar o telefone pessoal do entregador.
-- **Entregador:** recebe o contexto, conversa com a loja e confirma o atendimento.
+- **Entregador:** recebe o contexto e registra o resultado do contato.
 - **Admin:** acompanha registros, indicadores e configurações.
 
 **Atendido é uma conversa realizada, declarada pelo Entregador.** Ler o aviso ou abrir o discador não confirma atendimento nem solução da entrega. Os perfis são fictícios, sem autenticação.
@@ -28,7 +28,7 @@
 
 | ID | Decisão |
 | --- | --- |
-| P01 | Somente o Entregador confirma a conversa, por ação explícita. Loja e Admin não confirmam, cancelam ou reabrem contatos no fluxo atual. |
+| P01 | Somente o Entregador confirma a conversa, por ação explícita. Somente a Loja pode contestar e reabrir um encerramento em até 24 horas; o Admin acompanha. |
 | P02 | O Admin combina status, busca, loja, entregador e período. Filtrar não remove registros. |
 | P03 | Sem pendências, o Entregador mostra ilustração e orientação: “Por aqui, tudo em dia.” Carregamento e falha têm estados próprios. |
 | P04 | No desafio, o aviso é interno e simulado, sem provedor externo. Registrar o envio não comprova recebimento, leitura ou conversa. |
@@ -46,9 +46,9 @@ Remover espaços externos. Não verificar existência do pedido ou titularidade 
 
 Revisar antes de enviar. Nome e telefone ficam por loja na sessão; sucesso limpa referência e mensagem. Consultas preservam o rascunho.
 
-Duplicidade entre pendências da mesma loja exige confirmação de reenvio. Comparar referências diferenciando caixa, espaços internos e zeros à esquerda. Contatos atendidos não bloqueiam novo envio.
+Duplicidade entre pendências da mesma loja exige confirmação de reenvio. Comparar referências diferenciando caixa, espaços internos e zeros à esquerda. Contatos atendidos ou dispensados não bloqueiam novo envio.
 
-Bloquear cliques durante o envio. Repetir a mesma tentativa recupera o registro; reutilizá-la com dados diferentes é rejeitado. Sucesso exige resposta do serviço; falhas preservam campos e respostas incertas exigem reconsulta. Sem fila offline ou reenvio automático. Reconfirmar não gera novo horário ou evento.
+Bloquear cliques durante o envio. Repetir a mesma tentativa recupera o registro; reutilizá-la com dados diferentes é rejeitado. Sucesso exige resposta do serviço; falhas preservam campos e respostas incertas exigem reconsulta. Sem fila offline ou reenvio automático. Repetir uma operação aceita não duplica eventos; ações de uma versão antiga são rejeitadas.
 
 ## 5. Administração
 
@@ -58,7 +58,7 @@ Bloquear cliques durante o envio. Repetir a mesma tentativa recupera o registro;
 - **Configurações:** salvar no servidor, preservar rascunhos e informar atualizações recebidas. A última escrita aceita prevalece.
 - **Limpar/restaurar:** confirmar antes de afetar toda a operação. Ambos restauram configurações e invalidam tentativas; restaurar repõe exemplos com horários renovados.
 
-Indicadores contam criações no período; pendências incluem qualquer data. Atividade recente usa a última mudança real no período do evento.
+Dispensados são contados separadamente e não entram na quantidade de conversas ou na média de atendimento. Reabrir retira o encerramento dos indicadores atuais. Indicadores contam criações no período; pendências incluem qualquer data. Atividade recente usa a última mudança real no período do evento.
 
 ## 6. Compartilhamento e memória
 
@@ -72,8 +72,17 @@ O desafio exige **notificações simuladas**, sem envio externo, banco durável,
 
 A publicação acrescenta PWA e **Web Push real opcional**, fora do recorte original. Depende de configuração, suporte e permissão; falhar no push não desfaz o contato. Não ativá-lo em um navegador não impede avisos em outros aparelhos da operação compartilhada.
 
-## 8. Próxima fase · B11
+## 8. Registro de retorno e contestação · B11
 
-**Briefing definido; implementação pendente.** O [registro de retorno e contestação](docs/product/briefing-finalizacao-contato.md) prevê sete resultados, estados Pendente/Atendido/Dispensado e reabertura somente pela Loja, em até 24 horas corridas do encerramento mais recente. Tentativas e impedimentos mantêm a pendência, com histórico nos três perfis.
+**Implementado; em validação para publicação.** O [briefing B11](docs/product/briefing-finalizacao-contato.md) define sete resultados. Deslizar abre o drawer; somente Registrar grava a escolha. Comentário e observação têm até 500 caracteres, com espaços externos removidos, e são obrigatórios em Outro motivo.
 
-B05 integra B11; aceite bilateral B09 permanece histórico. O comportamento atual ainda não muda. Demais propostas estão no [backlog](docs/entrega-chama/backlog-produto.md).
+- Contato realizado: **Atendido**, conversa declarada pelo entregador, sem exigir solução da entrega.
+- A Loja não precisa mais do retorno: **Dispensado**, sem contar como conversa.
+- Loja não atendeu; Responsável indisponível; Problema com o telefone; Esse pedido não é comigo; Outro motivo: **Pendente**. Não reiniciar o contador de espera nem afirmar uma ligação quando houver apenas impedimento.
+- Após salvar, avançar ao próximo pendente, ignorando o recém-registrado quando houver outro. O único pendente continua em foco; o último encerrado leva ao vazio de tudo em dia. Recentes distingue os dois estados finais.
+- A Loja recebe aviso no app sem perder rascunho ou foco. Somente ela reabre Atendido ou Dispensado em até **24 horas corridas inclusivas** do encerramento mais recente, com motivo. Reabrir preserva identidade e histórico; nova finalização renova o prazo.
+- O Admin vê os três estados, histórico, CSV, contatos que já tiveram reabertura e responsabilidade a conferir. A conferência do vínculo acontece fora do Chama.
+
+Cada contato tem versão; cada operação aceita possui recibo e evento estável. Respostas incertas exigem consulta antes de tentar novamente. O protocolo 2 exige recarga dos consumidores antigos e desativa a antiga rota de confirmação.
+
+B05 integra B11; aceite bilateral B09 permanece histórico. Sem expediente, comprovação de ligação, reencaminhamento automático ou nova infraestrutura. Demais propostas estão no [backlog](docs/entrega-chama/backlog-produto.md).

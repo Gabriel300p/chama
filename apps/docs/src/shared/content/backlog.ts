@@ -56,7 +56,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B11",
 				title: "Registro de retorno e contestação",
-				status: "Briefing definido · implementação pendente",
+				status: "Implementado · em validação para publicação",
 				problem:
 					"O gesto de confirmação encerra o contato sem registrar tentativas e impedimentos. A Loja não consegue contestar um encerramento indevido, e o Admin não dispõe desses acontecimentos estruturados.",
 				audience: "Entregador, Loja e Admin.",
@@ -65,12 +65,12 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Deslizar abre um drawer com sete resultados e comentário. O registro mantém a pendência, confirma o atendimento ou encerra como Dispensado e avança para outro contato. A Loja acompanha e pode reabrir em até 24 horas; o Admin consulta o histórico e as exceções.",
 				current:
-					"Somente o briefing e o dimensionamento estão definidos. Os apps ainda usam confirmação pelo entregador, sem o novo drawer, dispensa ou contestação. O relato com contestação foi escolhido para esta fase, sem aceite bilateral obrigatório.",
+					"O fluxo foi construído na API e nos três apps e está em validação para publicação. Há drawer, resultados, dispensa e contestação. O relato com contestação foi escolhido para esta fase, sem aceite bilateral obrigatório.",
 				dependencies:
-					"Documentação: porte P. Implementação futura: porte G, envolvendo estado compartilhado, Entregador, Loja, Admin e validação integrada. Alterar os consumidores de forma coordenada; não há prazo, horas ou orçamento estimados.",
+					"Documentação: porte P. Implementação: porte G, envolvendo estado compartilhado, Entregador, Loja, Admin e validação integrada. Alterar os consumidores de forma coordenada; não há prazo, horas ou orçamento estimados.",
 				questions: [
-					"Como acomodar os sete resultados e o comentário no drawer com leitura clara no celular?",
-					"Quais limites de comentário e estratégia de compatibilidade adotar ao preparar a implementação?",
+					"Validar a compreensão dos resultados com pessoas dos três perfis.",
+					"Comentários: 500 caracteres; protocolo 2 exige recarga de consumidores antigos.",
 				],
 				sources: [
 					returnAlignment,
@@ -165,7 +165,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"A proposta histórica exige confirmação das duas partes antes de encerrar. Em 17/11, Gabriel escolheu para B11 o registro pelo entregador com contestação pela Loja, mantendo o fluxo simples.",
 				current:
-					"B09 não é o fluxo escolhido nesta fase. Hoje os apps ainda encerram pela confirmação do entregador; o novo registro e a contestação de B11 também aguardam implementação.",
+					"B09 não é o fluxo escolhido nesta fase. B11 foi construído com relato do entregador e contestação pela Loja; sua validação e publicação são acompanhadas na ficha B11.",
 				dependencies:
 					"Qualquer retomada do aceite bilateral exige novo alinhamento e avaliação de seu custo para a experiência, sem presumir aprovação nesta fase.",
 				questions: [
@@ -197,7 +197,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B05",
 				title: "Reabrir ou corrigir um atendimento",
-				status: "Detalhado em B11 · implementação pendente",
+				status: "Implementado em B11 · em validação",
 				problem:
 					"Uma confirmação equivocada ainda não tem um fluxo próprio de correção nos apps.",
 				audience: "Loja na correção; Entregador e Admin no acompanhamento.",
@@ -205,7 +205,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"B11 define reabertura somente pela Loja, em até 24 horas corridas do encerramento mais recente, com motivo e observação obrigatória em Outro motivo. Atendimento e dispensa podem voltar às pendências sem perder o histórico.",
 				current:
-					"O fluxo está especificado em B11 e ainda não foi implementado. Entregador e Admin não ganham poder de desfazer o encerramento.",
+					"O fluxo foi implementado junto de B11 e está em validação. Entregador e Admin não ganham poder de desfazer o encerramento.",
 				dependencies:
 					"Implementar junto do ciclo B11, com atualização da fila, histórico, indicadores e proteção contra ações antigas. Esta ficha não cria uma segunda entrega de reabertura.",
 				questions: [

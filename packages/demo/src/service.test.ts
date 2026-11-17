@@ -59,11 +59,21 @@ describe("Serviço local da revisão", () => {
 	it("confirma somente no vínculo correto e não repete evento", async () => {
 		const service = new LocalContactService("empty");
 		const contact = await service.create("esquina", Data, "one");
-		await expect(service.confirm(contact.id, "luana")).rejects.toThrow();
-		const first = await service.confirm(contact.id, "rafael");
-		const second = await service.confirm(contact.id, "rafael");
-		expect(second.events).toHaveLength(3);
-		expect(second.attendedAt).toBe(first.attendedAt);
+		const input = {
+			courierId: "rafael",
+			outcome: "contact_made" as const,
+			comment: "",
+			expectedVersion: contact.version,
+			sessionId: contact.operationSessionId,
+			operationId: "return",
+		};
+		await expect(
+			service.recordReturn(contact.id, { ...input, courierId: "luana" }),
+		).rejects.toThrow();
+		const first = await service.recordReturn(contact.id, input);
+		const second = await service.recordReturn(contact.id, input);
+		expect(second.contact.events).toHaveLength(3);
+		expect(second).toEqual(first);
 	});
 	it("falha não altera registros e permite recuperar", async () => {
 		const service = new LocalContactService("empty");

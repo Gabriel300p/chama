@@ -134,7 +134,7 @@ function Workspace({
 								}
 								ref={heroRef}
 							>
-								{selected.status === "attended" && !busy && !completedId && (
+								{selected.status !== "pending" && !busy && !completedId && (
 									<div
 										className={
 											"history-deck-toolbar flex justify-end -mt-8 mx-0 mb-2"
@@ -145,7 +145,7 @@ function Workspace({
 											className={
 												"history-deck-close inline-flex items-center justify-center gap-1.5 min-w-11 min-h-11 py-0 px-3 rounded-[22px] bg-transparent text-(--muted) text-size-xs font-semibold [&_svg]:stroke-[none]"
 											}
-											aria-label="Fechar carrossel de conversas anteriores"
+											aria-label="Fechar carrossel de contatos recentes"
 											disabled={open}
 											onClick={() => closeHistory(true)}
 										>
@@ -181,8 +181,11 @@ function Workspace({
 									background="transparent"
 									ink="#f2f1ef"
 									ariaLabel={
-										selected?.status === "attended" && !busy && !completedId
-											? "Carrossel de conversas anteriores"
+										selected &&
+										selected.status !== "pending" &&
+										!busy &&
+										!completedId
+											? "Carrossel de contatos recentes"
 											: "Contatos pendentes"
 									}
 									renderSlide={(_slide, index, active) => (
@@ -261,8 +264,8 @@ function Workspace({
 					)}
 					<ConversationSection
 						kind="history"
-						title="Conversas anteriores"
-						caption="Retornos confirmados · Mais recentes primeiro"
+						title="Recentes"
+						caption="Atendidos e dispensados · Mais recentes primeiro"
 						count={history.length}
 						open={historyOpen}
 						onToggle={() => {
@@ -287,7 +290,7 @@ function Workspace({
 									"queue-empty py-4 px-0 text-size-label text-(--muted)"
 								}
 							>
-								Suas conversas confirmadas aparecerão aqui.
+								Seus contatos atendidos e dispensados aparecerão aqui.
 							</p>
 						)}
 					</ConversationSection>

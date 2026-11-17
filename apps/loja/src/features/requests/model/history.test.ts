@@ -17,6 +17,9 @@ function makeContact(index: number, patch: Partial<Contact> = {}): Contact {
 		status: "pending",
 		createdAt: NOW.toISOString(),
 		attendedAt: null,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 		...patch,
 	};

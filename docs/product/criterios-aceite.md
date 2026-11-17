@@ -154,3 +154,15 @@ Configurações (RF08/CA09), estado vazio (P03/CA10), documentação e apresenta
 6. Demonstrar uma configuração e seu efeito, conforme L02.
 7. Abrir `regras.md`, explicar as decisões P01–P04 e as questões que levaria para alinhamento com produto.
 8. Reservar até 15 minutos para a pessoa avaliadora interagir e criar outra solicitação. Não afirmar envio externo, persistência ou recursos que não tenham sido implementados.
+
+## B11 · registro de retorno e contestação
+
+A evolução autorizada em 17/11/2026 amplia P01 e o ciclo acima. [Briefing canônico](briefing-finalizacao-contato.md), com os critérios completos; [validação da implementação](../evidence/chama-retornos/README.md).
+
+- Deslizar abre o formulário sem salvar. Resultado obrigatório, comentário de até 500 caracteres; Outro motivo exige texto não vazio.
+- Os sete resultados produzem Pendente, Atendido ou Dispensado conforme o briefing. Tentativas/impedimentos mantêm a pendência e a espera original. Avançar somente depois de salvar; o único pendente continua em foco.
+- A Loja vê resultado, comentário, autor e horário; aviso de encerramento preserva formulário e foco. A contestação aparece no acompanhamento e no detalhe.
+- Somente a Loja reabre os dois estados finais em até 24 horas inclusivas. Preservar identidade/histórico e renovar o prazo após novo encerramento.
+- Admin filtra os três estados e contatos que já tiveram reabertura, inclusive refinalizados. Sinaliza divergência de responsabilidade e exporta histórico. Dispensas ficam fora das conversas e da média.
+- Resposta perdida, reconexão, duplo clique ou outra aba não duplica evento nem sobrescreve versão nova. Falhas preservam os campos, não mostram sucesso e exigem consulta antes de repetir uma escrita incerta.
+- Migrar o snapshot sem perder IDs, horários ou configurações. Recusar clientes antigos com pedido de recarga, sem converter Dispensado em Atendido.

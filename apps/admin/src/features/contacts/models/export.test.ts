@@ -18,6 +18,9 @@ function contact(reference: string, index: number): Contact {
 		createdAt: "2026-11-16T15:00:00Z",
 		attendedAt: null,
 		status: "pending",
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 	};
 }

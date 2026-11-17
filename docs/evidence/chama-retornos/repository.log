@@ -1,0 +1,5 @@
+
+> chama@0.1.0 check:repository
+> node tools/quality/repository-audit.mjs
+
+PASS: 1732 source paths; generated/private paths excluded and credential patterns absent.

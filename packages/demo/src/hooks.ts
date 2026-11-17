@@ -13,5 +13,10 @@ function useIncomingContact() {
 	});
 }
 
-export { useConfirmContact, useContacts, useCreateContact } from "@chama/data";
+export {
+	useContacts,
+	useCreateContact,
+	useRecordReturn,
+	useReopenContact,
+} from "@chama/data";
 export { useIncomingContact };

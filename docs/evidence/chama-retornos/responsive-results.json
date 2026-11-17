@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "name": "courier",
+      "overflow": false,
+      "seriousOrCriticalViolations": 0
+    },
+    {
+      "name": "store",
+      "overflow": false,
+      "seriousOrCriticalViolations": 0
+    }
+  ],
+  "errors": []
+}

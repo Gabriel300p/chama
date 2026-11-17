@@ -18,6 +18,7 @@ interface DirectoryRow {
 	total: number;
 	pending: number;
 	attended: number;
+	dismissed: number;
 }
 const collator = new Intl.Collator("pt-BR", {
 	numeric: true,
@@ -45,7 +46,8 @@ function directoryColumns(
 			: []),
 		{ id: "total", label: "Contatos" },
 		{ id: "pending", label: "Aguardando" },
-		{ id: "attended", label: "Confirmados" },
+		{ id: "attended", label: "Retornos informados" },
+		{ id: "dismissed", label: "Dispensados" },
 	];
 }
 type DirectoryCriteria = Omit<DirectorySearch, "page" | "pageSize" | "hidden">;
@@ -66,7 +68,7 @@ function selectDirectoryRows(
 	}
 	const counts = new Map<
 		string,
-		{ total: number; pending: number; attended: number }
+		{ total: number; pending: number; attended: number; dismissed: number }
 	>();
 	const selected =
 		filters.period === "all"
@@ -74,9 +76,14 @@ function selectDirectoryRows(
 			: contactsInPeriod(contacts, filters.period, now);
 	for (const contact of selected) {
 		const id = kind === "stores" ? contact.storeId : contact.courierId;
-		const count = counts.get(id) ?? { total: 0, pending: 0, attended: 0 };
+		const count = counts.get(id) ?? {
+			total: 0,
+			pending: 0,
+			attended: 0,
+			dismissed: 0,
+		};
 		count.total += 1;
-		count[contact.status === "pending" ? "pending" : "attended"] += 1;
+		count[contact.status] += 1;
 		counts.set(id, count);
 	}
 	const availability = new Map(
@@ -93,7 +100,12 @@ function selectDirectoryRows(
 				name: kind === "stores" ? pair.courier : pair.store,
 			})),
 			availability: kind === "stores" ? availability.get(id) : undefined,
-			...(counts.get(id) ?? { total: 0, pending: 0, attended: 0 }),
+			...(counts.get(id) ?? {
+				total: 0,
+				pending: 0,
+				attended: 0,
+				dismissed: 0,
+			}),
 		};
 	});
 	const term = filters.search.trim().toLocaleLowerCase("pt-BR");
@@ -142,8 +154,9 @@ function selectDirectoryRows(
 			total: sum.total + row.total,
 			pending: sum.pending + row.pending,
 			attended: sum.attended + row.attended,
+			dismissed: sum.dismissed + row.dismissed,
 		}),
-		{ total: 0, pending: 0, attended: 0 },
+		{ total: 0, pending: 0, attended: 0, dismissed: 0 },
 	);
 	return { all: filtered, metrics };
 }

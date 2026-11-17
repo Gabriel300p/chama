@@ -8,6 +8,7 @@ import {
 	type WorkspaceView,
 } from "../model/workspace";
 import { RequesterSearchSchema } from "../schemas/search";
+import { useTerminalNotifications } from "./useTerminalNotifications";
 
 function useRequesterController() {
 	const search = RequesterSearchSchema.parse(useSearch({ strict: false }));
@@ -15,6 +16,7 @@ function useRequesterController() {
 		Participants.find((p) => p.id === search.participant) ?? Participants[0];
 	const query = useContacts(pair.id);
 	const [detail, setDetail] = useState<string | null>(null);
+	useTerminalNotifications(query.data, pair.id, setDetail);
 	const [views, setViews] = useState<Record<string, WorkspaceView>>({});
 	const [sending, setSending] = useState(false);
 	const [interacted, setInteracted] = useState(false);

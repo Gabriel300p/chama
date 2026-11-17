@@ -25,7 +25,7 @@ Projeto de **Gabriel Andrade** para o desafio da **WeFit**. O Chama conecta quem
 
 | [Loja ↗](https://chama-loja.vercel.app) | [Entregador ↗](https://chama-entregador.vercel.app) | [Admin ↗](https://chama-admin.vercel.app) |
 | :--- | :--- | :--- |
-| Informe pedido, mensagem e telefone; revise antes de enviar. | Leia o contexto, retorne a ligação e confirme a conversa. | Acompanhe contatos, indicadores, filtros e configurações. |
+| Informe pedido, mensagem e telefone; revise antes de enviar. | Leia o contexto e registre o resultado do contato. | Acompanhe contatos, indicadores, filtros e configurações. |
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
   C -->|Solicitações e atendimento| A[Admin]
 ```
 
-A criação e as atualizações aparecem nos três apps por HTTP/SSE. Abrir o discador não confirma atendimento.
+A criação e as atualizações aparecem nos três apps por HTTP/SSE. A Loja pode contestar encerramentos em até 24 horas; tentativas permanecem pendentes e dispensas são separadas de atendimentos. Abrir o discador não confirma atendimento.
 
 > A demonstração pública compartilha a mesma operação entre pessoas e dispositivos. Use dados fictícios. Limpar ou restaurar pelo Admin afeta toda a operação conectada.
 

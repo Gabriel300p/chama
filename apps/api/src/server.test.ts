@@ -32,18 +32,20 @@ describe("API compartilhada e contrato HTTP", () => {
 	it("limita conexões SSE e libera capacidade após desconexão", async () => {
 		const { base } = await setup(1);
 		const controller = new AbortController();
-		const first = await fetch(`${base}/events`, { signal: controller.signal });
+		const first = await apiFetch(`${base}/events`, {
+			signal: controller.signal,
+		});
 		expect(first.status).toBe(200);
-		const overflow = await fetch(`${base}/events`);
+		const overflow = await apiFetch(`${base}/events`);
 		expect(overflow.status).toBe(503);
 		expect(overflow.headers.get("retry-after")).toBe("5");
 		expect(overflow.headers.get("cache-control")).toBe("no-store");
 		expect(await overflow.json()).toMatchObject({ code: "unavailable" });
-		expect((await fetch(`${base}/health`)).status).toBe(200);
+		expect((await apiFetch(`${base}/health`)).status).toBe(200);
 		controller.abort();
 		await first.body?.cancel().catch(() => {});
 		await vi.waitFor(async () => {
-			const retry = await fetch(`${base}/events`);
+			const retry = await apiFetch(`${base}/events`);
 			await retry.body?.cancel();
 			expect(retry.status).toBe(200);
 		});
@@ -70,9 +72,18 @@ describe("API compartilhada e contrato HTTP", () => {
 			store: "Osnir Hamburger",
 			courier: "Gabriel",
 		});
-		expect((await client.confirm(created.id, created.courierId)).status).toBe(
-			"attended",
-		);
+		expect(
+			(
+				await client.recordReturn(created.id, {
+					courierId: created.courierId,
+					outcome: "contact_made",
+					comment: "",
+					expectedVersion: created.version,
+					sessionId: created.operationSessionId,
+					operationId: "final",
+				})
+			).contact.status,
+		).toBe("attended");
 	});
 	it("compartilha registros entre clientes, valida vínculo e confirma uma única vez", async () => {
 		const { base, client } = await setup();
@@ -82,13 +93,23 @@ describe("API compartilhada e contrato HTTP", () => {
 		const contact = await client.create("esquina", data, "one");
 		expect((await courier.list())[0].id).toBe(contact.id);
 		expect((await admin.list())[0].phone).toBe("11900000001");
-		await expect(courier.confirm(contact.id, "luana")).rejects.toMatchObject({
+		const input = {
+			courierId: "rafael",
+			outcome: "contact_made" as const,
+			comment: "",
+			expectedVersion: contact.version,
+			sessionId: contact.operationSessionId,
+			operationId: "return",
+		};
+		await expect(
+			courier.recordReturn(contact.id, { ...input, courierId: "luana" }),
+		).rejects.toMatchObject({
 			code: "not_found",
 		});
-		const first = await courier.confirm(contact.id, "rafael");
-		const second = await courier.confirm(contact.id, "rafael");
-		expect(second.events).toHaveLength(3);
-		expect(second.attendedAt).toBe(first.attendedAt);
+		const first = await courier.recordReturn(contact.id, input);
+		const second = await courier.recordReturn(contact.id, input);
+		expect(second.contact.events).toHaveLength(3);
+		expect(second.contact.attendedAt).toBe(first.contact.attendedAt);
 		expect((await client.list())[0].status).toBe("attended");
 	});
 	it("reconhece reenvios concorrentes e preserva o contato duplicado no erro HTTP", async () => {
@@ -118,16 +139,17 @@ describe("API compartilhada e contrato HTTP", () => {
 	});
 	it("rejeita dados inválidos e origens externas sem alterar a coleção", async () => {
 		const { base, app } = await setup();
-		const invalid = await fetch(`${base}/contacts`, {
+		const invalid = await apiFetch(`${base}/contacts`, {
 			method: "POST",
-			headers: { "Content-Type": "application/json" },
+			headers: { "Content-Type": "application/json", "X-Chama-Protocol": "2" },
 			body: JSON.stringify({ ...data, sessionId: app.store.sessionId }),
 		});
 		expect(invalid.status).toBe(400);
-		const forbidden = await fetch(`${base}/demo/reset`, {
+		const forbidden = await apiFetch(`${base}/demo/reset`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
+				"X-Chama-Protocol": "2",
 				Origin: "https://outro.example",
 			},
 			body: JSON.stringify({ mode: "empty", sessionId: app.store.sessionId }),
@@ -141,9 +163,9 @@ describe("API compartilhada e contrato HTTP", () => {
 		const oldSession = app.store.sessionId;
 		await client.create("esquina", data, "one");
 		await client.reset("empty");
-		const late = await fetch(`${base}/contacts`, {
+		const late = await apiFetch(`${base}/contacts`, {
 			method: "POST",
-			headers: { "Content-Type": "application/json" },
+			headers: { "Content-Type": "application/json", "X-Chama-Protocol": "2" },
 			body: JSON.stringify({
 				sessionId: oldSession,
 				storeId: "esquina",
@@ -160,7 +182,7 @@ describe("API compartilhada e contrato HTTP", () => {
 	it("emite eventos somente após alterações e entrega o estado atual ao reconectar", async () => {
 		const { base, client } = await setup();
 		const controller = new AbortController();
-		const response = await fetch(`${base}/events`, {
+		const response = await apiFetch(`${base}/events`, {
 			signal: controller.signal,
 		});
 		expect(response.headers.get("content-type")).toBe("text/event-stream");
@@ -177,7 +199,7 @@ describe("API compartilhada e contrato HTTP", () => {
 		controller.abort();
 		await reader.cancel().catch(() => {});
 		const reconnectController = new AbortController();
-		const reconnect = await fetch(`${base}/events`, {
+		const reconnect = await apiFetch(`${base}/events`, {
 			signal: reconnectController.signal,
 		});
 		const reconnectReader = reconnect.body?.getReader();
@@ -189,3 +211,10 @@ describe("API compartilhada e contrato HTTP", () => {
 		await reconnectReader.cancel().catch(() => {});
 	});
 });
+
+function apiFetch(input: string | URL | Request, init?: RequestInit) {
+	return fetch(input, {
+		...init,
+		headers: { "X-Chama-Protocol": "2", ...init?.headers },
+	});
+}

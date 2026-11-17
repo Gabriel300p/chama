@@ -23,6 +23,9 @@ const contact: Contact = {
 	status: "pending",
 	createdAt: "2026-11-17T12:00:00Z",
 	attendedAt: null,
+	version: 0,
+	closedAt: null,
+	operationSessionId: "00000000-0000-4000-8000-000000000001",
 	events: [],
 };
 
@@ -45,7 +48,12 @@ function setup(initial: Contact[] = []) {
 			};
 		},
 		create: async () => contact,
-		confirm: async () => contact,
+		recordReturn: async () => {
+			throw new Error("Unused");
+		},
+		reopen: async () => {
+			throw new Error("Unused");
+		},
 	};
 	const hook = renderHook(() => useContacts(), {
 		wrapper: ({ children }: { children: ReactNode }) => (

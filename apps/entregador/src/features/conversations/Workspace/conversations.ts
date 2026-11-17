@@ -9,7 +9,7 @@ export function indexConversations(contacts: Contact[]) {
 	}
 	pending.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 	history.sort((a, b) =>
-		(b.attendedAt ?? b.createdAt).localeCompare(a.attendedAt ?? a.createdAt),
+		(b.closedAt ?? b.createdAt).localeCompare(a.closedAt ?? a.createdAt),
 	);
 	return { byId, pending, history };
 }

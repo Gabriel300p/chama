@@ -16,6 +16,10 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 vi.mock("@chama/data", () => ({
 	useContacts: () => ({ data: route.contacts }),
+	useContactRuntime: () => ({ id: "test", generation: 0 }),
+}));
+vi.mock("@chama/ui/toast", () => ({
+	useToast: () => ({ showToast: vi.fn() }),
 }));
 function contact(index: number, createdAt = "2026-11-16T02:00:00Z"): Contact {
 	return {
@@ -29,6 +33,9 @@ function contact(index: number, createdAt = "2026-11-16T02:00:00Z"): Contact {
 		status: "pending",
 		createdAt,
 		attendedAt: null,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 	};
 }

@@ -10,7 +10,7 @@ Sem as variáveis externas de Web Push, o aviso interno é simulado e nenhuma no
 
 ## Comportamento
 
-A leitura devolve um snapshot. Criar exige referência, mensagem e telefone válidos e usa uma identidade de tentativa. Uma referência já pendente exige confirmação explícita; a repetição da mesma tentativa aceita recupera o resultado. Confirmar registra conversa realizada e não duplica eventos quando repetido.
+A leitura devolve um snapshot. Criar exige referência, mensagem e telefone válidos e usa uma identidade de tentativa. Uma referência já pendente exige confirmação explícita; a repetição da mesma tentativa aceita recupera o resultado. Registrar retorno exige resultado e versão esperada; a mesma operação aceita recupera o recibo. Atendido e Dispensado são finais separados. Somente a Loja reabre em até 24 horas inclusivas, preservando identidade e histórico. Tentativas e reaberturas não reiniciam a espera.
 
 SSE sinaliza alterações; o cliente reconsulta ao reconectar e retomar o app. A API revalida disponibilidade e configuração. Falhas preservam rascunhos e não significam sucesso; não existe fila offline nem reenvio automático. Limpar/restaurar exemplos exige confirmação e afeta toda a operação conectada.
 

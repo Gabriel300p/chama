@@ -8,11 +8,14 @@ interface DetailContact {
 	courier: string;
 	phone: string;
 	contactName: string;
-	status: "pending" | "attended";
+	status: "pending" | "attended" | "dismissed";
 	createdAt?: string;
 	attendedAt?: string | null;
+	closedAt?: string | null;
 	events: {
-		kind: "created" | "notified" | "confirmed";
+		id?: string;
+		kind: "created" | "notified" | "confirmed" | "return_recorded" | "reopened";
+		comment?: string;
 		at: string;
 		actor: string;
 	}[];
@@ -24,6 +27,9 @@ interface ContactDetailProps {
 	waitingMinutes?: number;
 	storeLink?: ReactNode;
 	courierLink?: ReactNode;
+	actions?: ReactNode;
+	eventLabels?: Record<string, string>;
+	closeBlocked?: boolean;
 	restoreFocus?: (opener: HTMLElement | null) => void;
 }
 export type { DetailContact, ContactDetailProps };

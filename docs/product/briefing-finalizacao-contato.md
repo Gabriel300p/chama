@@ -1,6 +1,6 @@
 # Registro de retorno e contestação · B11
 
-Situação: **Briefing definido · implementação pendente**. Alinhamento com Gabriel em **17/11/2026**. Esta fase entrega documentação, dimensionamento e registro no backlog da Central. As experiências descritas abaixo ainda não estão implementadas nos apps.
+Situação: **Implementado · em validação para publicação**. Alinhamento com Gabriel em **17/11/2026**. Após a documentação e o dimensionamento, Gabriel autorizou construir e publicar esta fase. Este documento mantém as decisões de produto; a validação e a publicação são registradas em [evidências B11](../evidence/chama-retornos/README.md).
 
 ## 1. Necessidade desta fase
 
@@ -83,7 +83,7 @@ As mudanças precisam ser reconhecidas pelos três apps por meio do estado compa
 
 ## 7. Dimensionamento
 
-**Documentação desta fase: porte P. Implementação futura: porte G.** São estimativas relativas de abrangência e integração, não prazos, horas, pontos de equipe ou orçamento. O porte G decorre da alteração do ciclo compartilhado nos três apps, e não da quantidade de campos no drawer.
+**Documentação desta fase: porte P. Implementação: porte G.** São estimativas relativas de abrangência e integração, não prazos, horas, pontos de equipe ou orçamento. O porte G decorre da alteração do ciclo compartilhado nos três apps, e não da quantidade de campos no drawer.
 
 | Frente | Entrega necessária | Porte relativo |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ As mudanças precisam ser reconhecidas pelos três apps por meio do estado compa
 
 O porte global não é uma soma dos portes da tabela. A estimativa precisa ser revista ao planejar a implementação, confrontando os contratos e as versões dos consumidores que estiverem ativos naquele momento.
 
-### Sequência sugerida para a implementação futura
+### Sequência adotada para a implementação
 
 1. Ajustar o modelo de resultados, encerramentos e histórico no domínio e no serviço compartilhado, incluindo idempotência e proteção entre ciclos.
 2. Integrar o registro do Entregador e o acompanhamento da Loja sobre os mesmos dados.
@@ -106,7 +106,7 @@ O porte global não é uma soma dos portes da tabela. A estimativa precisa ser r
 
 Não publicar parcialmente um novo estado que os outros consumidores ainda não entendam. Entrega por frentes serve à construção e validação, não representa autorização para alterar isoladamente a operação compartilhada.
 
-## 8. Critérios de aceite da implementação futura
+## 8. Critérios de aceite da implementação
 
 - Deslizar apenas abre o drawer. Sem escolha, Registrar não conclui; Voltar não altera o contato.
 - Cada uma das sete opções produz a situação prevista na tabela. Outro motivo recusa comentário vazio; as outras opções permitem ausência de comentário.
@@ -121,10 +121,14 @@ Não publicar parcialmente um novo estado que os outros consumidores ainda não 
 - Falha ao salvar preserva os campos, explica o problema e não mostra sucesso nem avança.
 - Drawer e controles funcionam por toque e teclado, com foco previsível, nomes acessíveis e movimento reduzido. Revisar textos longos e telas pequenas.
 
-## 9. Fora desta entrega e próximos detalhamentos
+## 9. Limites e decisões de implementação
 
-Esta entrega não altera API, contratos de execução, banco, autenticação, notificações externas ou comportamento dos três apps. A implementação do fluxo será outra etapa. Também ficam fora: horário de funcionamento, comprovação técnica de ligação, reencaminhamento pelo Admin, chat, IA, mapas e rastreamento.
+Esta etapa altera o domínio, a API e os três consumidores de forma coordenada, mantendo a demonstração em memória. Não acrescenta banco, autenticação ou canal externo. O Web Push existente mantém o comportamento atual; reabrir atualiza o estado compartilhado e não cria uma nova automação externa.
 
-Antes de implementar, revisar a composição final e os textos do drawer dentro da direção visual já adotada, os limites dos comentários e a estratégia de compatibilidade dos consumidores. Esses detalhes não mudam as decisões de negócio registradas neste briefing.
+Comentários e observações aceitam até 500 caracteres após remover espaços externos. Os eventos têm ID estável, ator, horário, resultado/motivo e comentário; confirmações legadas são preservadas. Operações carregam identidade da sessão, ID de tentativa e versão esperada do contato. A mesma operação recupera o recibo; outra escrita desatualizada exige revisar o contato.
 
-Origem: briefing e brainstorm com Gabriel em 17/11/2026, seguidos do pedido explícito de documentar a necessidade, dimensionar a fase e adicionar ao backlog da Central. Relações: B05 (correção incorporada), B09 (alternativa bilateral histórica), B04 (apoio humano mais amplo) e B02 (gestão de vínculos fora desta fase).
+O protocolo 2 declara compatibilidade em leituras e eventos. Consumidores antigos recebem mensagem explícita para recarregar; a rota antiga de confirmação deixa de escrever. O handoff privado migra o snapshot anterior e, no formato novo, conserva também os recibos. Suspender escritas durante a troca e não fazer rollback que descarte eventos B11.
+
+Ficam fora: horário de funcionamento, comprovação técnica de ligação, reencaminhamento pelo Admin, chat, IA, mapas e rastreamento. O porte G registra a abrangência desta implementação, sem representar prazo ou orçamento. A melhoria operacional ainda depende de observação com pessoas dos três perfis.
+
+Origem: briefing e brainstorm com Gabriel em 17/11/2026, documentação no repositório e na Central, seguidos de autorização para implementar e publicar. Relações: B05 (correção incorporada), B09 (alternativa bilateral histórica), B04 (apoio humano mais amplo) e B02 (gestão de vínculos fora desta fase).

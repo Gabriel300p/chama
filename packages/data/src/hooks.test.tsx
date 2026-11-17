@@ -15,7 +15,7 @@ import {
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ContactProvider } from "./ContactProvider";
-import { useContacts, useCreateContact } from "./hooks";
+import { useContacts, useCreateContact, useRecordReturn } from "./hooks";
 
 function makeContact(storeId: string, reference: string): Contact {
 	return {
@@ -31,6 +31,9 @@ function makeContact(storeId: string, reference: string): Contact {
 		status: "pending",
 		createdAt: new Date().toISOString(),
 		attendedAt: null,
+		version: 0,
+		closedAt: null,
+		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		events: [],
 	};
 }
@@ -46,10 +49,11 @@ class TestService implements ContactService {
 		this.contacts.push(contact);
 		return structuredClone(contact);
 	}
-	async confirm(id: string) {
-		const contact = this.contacts.find((row) => row.id === id);
-		if (!contact) throw new Error("Contato não encontrado");
-		return contact;
+	async recordReturn(): Promise<never> {
+		throw new Error("Unused");
+	}
+	async reopen(): Promise<never> {
+		throw new Error("Unused");
 	}
 }
 const wrapper = (service: ContactService) =>
@@ -283,4 +287,52 @@ it("repassa o cancelamento quando a consulta perde seu último observador", asyn
 	await waitFor(() => expect(signal).toBeDefined());
 	hook.unmount();
 	expect(signal?.aborted).toBe(true);
+});
+
+it("conserva o recibo aceito quando a leitura seguinte falha", async () => {
+	const initial = makeContact("esquina", "receipt");
+	const closed: Contact = {
+		...initial,
+		status: "attended",
+		version: 1,
+		closedAt: initial.createdAt,
+		attendedAt: initial.createdAt,
+	};
+	let fail = false;
+	const service: ContactService = {
+		list: async () => {
+			if (fail) throw new Error("Leitura indisponível");
+			return [initial];
+		},
+		create: async () => initial,
+		recordReturn: async () => ({
+			contact: closed,
+			eventId: "event",
+			operationId: "return",
+		}),
+		reopen: async () => {
+			throw new Error("Unused");
+		},
+	};
+	const hook = renderHook(
+		() => ({ query: useContacts(), mutation: useRecordReturn() }),
+		{ wrapper: wrapper(service) },
+	);
+	await waitFor(() => expect(hook.result.current.query.isSuccess).toBe(true));
+	fail = true;
+	await act(async () => {
+		await hook.result.current.mutation.mutateAsync({
+			id: initial.id,
+			data: {
+				sessionId: initial.operationSessionId,
+				expectedVersion: 0,
+				operationId: "return",
+				courierId: initial.courierId,
+				outcome: "contact_made",
+				comment: "",
+			},
+		});
+	});
+	await waitFor(() => expect(hook.result.current.query.isError).toBe(true));
+	expect(hook.result.current.query.data?.[0]).toEqual(closed);
 });

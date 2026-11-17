@@ -26,6 +26,15 @@ function ContactFilters({
 	actions?: ReactNode;
 }) {
 	const chips = [
+		...(filters.reopened === "yes"
+			? [
+					{
+						id: "reopened",
+						label: "Com reabertura",
+						onRemove: () => update({ reopened: "all" }),
+					},
+				]
+			: []),
 		...(filters.search.trim()
 			? [
 					{
@@ -42,7 +51,9 @@ function ContactFilters({
 						label:
 							filters.status === "pending"
 								? "Aguardando retorno"
-								: "Conversa confirmada",
+								: filters.status === "dismissed"
+									? "Dispensado"
+									: "Retorno informado",
 						onRemove: () => update({ status: "all" }),
 					},
 				]
@@ -72,12 +83,19 @@ function ContactFilters({
 	].map((chip) => ({ ...chip, removeLabel: `Remover filtro: ${chip.label}` }));
 	const controls = [
 		{
+			key: "reopened",
+			title: "Reabertura",
+			icon: CheckCircleIcon,
+			options: [{ value: "yes", label: "Com reabertura" }],
+		},
+		{
 			key: "status",
 			title: "Status",
 			icon: CheckCircleIcon,
 			options: [
 				{ value: "pending", label: "Aguardando retorno" },
-				{ value: "attended", label: "Conversa confirmada" },
+				{ value: "attended", label: "Retorno informado" },
+				{ value: "dismissed", label: "Dispensado" },
 			],
 		},
 		{

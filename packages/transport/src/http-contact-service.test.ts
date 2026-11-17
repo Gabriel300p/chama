@@ -18,7 +18,11 @@ class FakeSource extends EventTarget {
 	changed(session = sessionId, revision = 0) {
 		this.dispatchEvent(
 			new MessageEvent("changed", {
-				data: JSON.stringify({ sessionId: session, revision }),
+				data: JSON.stringify({
+					sessionId: session,
+					revision,
+					protocolVersion: 2,
+				}),
 			}),
 		);
 	}
@@ -53,7 +57,12 @@ describe("Assinatura e falhas do transporte", () => {
 			vi.fn(async (_url: string, init: RequestInit) => {
 				calls.push(init);
 				if (init.method === "GET")
-					return Response.json({ sessionId, revision: 0, contacts: [] });
+					return Response.json({
+						sessionId,
+						revision: 0,
+						protocolVersion: 2,
+						contacts: [],
+					});
 				throw new TypeError("offline");
 			}),
 		);
@@ -91,7 +100,14 @@ describe("Assinatura e falhas do transporte", () => {
 		FakeSource.latest.changed();
 		const reading = service.list();
 		FakeSource.latest.changed(nextSession);
-		resolve(Response.json({ sessionId, revision: 0, contacts: [] }));
+		resolve(
+			Response.json({
+				sessionId,
+				revision: 0,
+				protocolVersion: 2,
+				contacts: [],
+			}),
+		);
 		await expect(reading).rejects.toMatchObject({ code: "session_changed" });
 		stop();
 	});
@@ -106,14 +122,19 @@ it("detecta expiração por HTTP após perder o evento SSE e aguarda retomada ex
 		vi.fn(async (url: string) => {
 			if (url.endsWith("/demo/session")) {
 				starts += 1;
-				return Response.json({ sessionId, revision: 0 });
+				return Response.json({ sessionId, revision: 0, protocolVersion: 2 });
 			}
 			return expired
 				? Response.json(
 						{ code: "session_expired", message: "Demonstração expirada" },
 						{ status: 410 },
 					)
-				: Response.json({ sessionId, revision: 0, contacts: [] });
+				: Response.json({
+						sessionId,
+						revision: 0,
+						protocolVersion: 2,
+						contacts: [],
+					});
 		}),
 	);
 	const service = new HttpContactService("/api", true);
@@ -158,8 +179,12 @@ it("não invalida o primeiro snapshot quando o SSE anuncia a mesma revisão", as
 	const contactsRead = service.list(),
 		settingsRead = service.read();
 	FakeSource.latest.changed();
-	contactsDone(Response.json({ sessionId, revision: 0, contacts: [] }));
-	settingsDone(Response.json({ sessionId, revision: 0, settings }));
+	contactsDone(
+		Response.json({ sessionId, revision: 0, protocolVersion: 2, contacts: [] }),
+	);
+	settingsDone(
+		Response.json({ sessionId, revision: 0, protocolVersion: 2, settings }),
+	);
 	await Promise.all([contactsRead, settingsRead]);
 	await flush();
 	expect(
@@ -183,6 +208,7 @@ it.each([
 			Response.json({
 				sessionId,
 				revision: url.endsWith(`/${resource}`) ? 2 : 1,
+				protocolVersion: 2,
 				contacts: [],
 				settings,
 			}),
@@ -210,7 +236,14 @@ it("reconcilia um aviso que chegou durante uma leitura de revisão anterior", as
 				? new Promise<Response>((resolve) => {
 						done = resolve;
 					})
-				: Promise.resolve(Response.json({ sessionId, revision: 2, settings })),
+				: Promise.resolve(
+						Response.json({
+							sessionId,
+							revision: 2,
+							protocolVersion: 2,
+							settings,
+						}),
+					),
 		),
 	);
 	const service = new HttpContactService();
@@ -219,7 +252,9 @@ it("reconcilia um aviso que chegou durante uma leitura de revisão anterior", as
 	await service.read();
 	const reading = service.list();
 	FakeSource.latest.changed(sessionId, 2);
-	done(Response.json({ sessionId, revision: 1, contacts: [] }));
+	done(
+		Response.json({ sessionId, revision: 1, protocolVersion: 2, contacts: [] }),
+	);
 	await reading;
 	await flush();
 	expect(events).toContainEqual({ type: "changed", resources: ["contacts"] });
@@ -264,7 +299,12 @@ it("reconcilia consultas concorrentes quando a resposta mais antiga chega por ú
 		vi.fn((url: string) => {
 			if (!url.endsWith("/contacts"))
 				return Promise.resolve(
-					Response.json({ sessionId, revision: 2, settings }),
+					Response.json({
+						sessionId,
+						revision: 2,
+						protocolVersion: 2,
+						settings,
+					}),
 				);
 			contactsCalls += 1;
 			return contactsCalls === 1
@@ -272,7 +312,12 @@ it("reconcilia consultas concorrentes quando a resposta mais antiga chega por ú
 						firstDone = resolve;
 					})
 				: Promise.resolve(
-						Response.json({ sessionId, revision: 2, contacts: [] }),
+						Response.json({
+							sessionId,
+							revision: 2,
+							protocolVersion: 2,
+							contacts: [],
+						}),
 					);
 		}),
 	);
@@ -284,7 +329,9 @@ it("reconcilia consultas concorrentes quando a resposta mais antiga chega por ú
 		newer = service.list();
 	FakeSource.latest.changed(sessionId, 2);
 	await newer;
-	firstDone(Response.json({ sessionId, revision: 1, contacts: [] }));
+	firstDone(
+		Response.json({ sessionId, revision: 1, protocolVersion: 2, contacts: [] }),
+	);
 	await older;
 	await flush();
 	expect(events).toContainEqual({ type: "changed", resources: ["contacts"] });

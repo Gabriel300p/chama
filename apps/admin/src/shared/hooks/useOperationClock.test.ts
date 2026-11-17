@@ -21,8 +21,12 @@ const contact: Contact = {
 	status: "pending",
 	createdAt: "2026-11-17T13:13:40.381Z",
 	attendedAt: null,
+	closedAt: null,
+	version: 0,
+	operationSessionId: "00000000-0000-4000-8000-000000000001",
 	events: [
 		{
+			id: "created-1",
 			kind: "created",
 			at: "2026-11-17T13:13:40.381Z",
 			actor: "Z Deli",
@@ -45,7 +49,12 @@ it.each([
 		now: () => serverNow,
 		list: async () => [contact],
 		create: async () => contact,
-		confirm: async () => contact,
+		recordReturn: async () => {
+			throw new Error("Unused");
+		},
+		reopen: async () => {
+			throw new Error("Unused");
+		},
 	};
 	const mount = () =>
 		renderHook(

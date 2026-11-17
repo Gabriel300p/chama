@@ -35,10 +35,13 @@ const api = async (path, input) => {
 	const response = await fetch(
 		`${apiOrigin}/api${path}`,
 		input === undefined
-			? {}
+			? { headers: { "X-Chama-Protocol": "2" } }
 			: {
 					method: "POST",
-					headers: { "Content-Type": "application/json" },
+					headers: {
+						"Content-Type": "application/json",
+						"X-Chama-Protocol": "2",
+					},
 					body: JSON.stringify(input),
 				},
 	);
@@ -172,10 +175,18 @@ try {
 		"confirmação por teclado atualiza histórico e preserva foco",
 		async () => {
 			const confirm = courier.getByRole("slider", {
-				name: new RegExp(`^Confirmar conversa do pedido ${reference}`),
+				name: new RegExp(
+					`^Registrar resultado do contato do pedido ${reference}`,
+				),
 			});
 			await confirm.focus();
 			await confirm.press("Enter");
+			await courier
+				.getByRole("combobox", { name: /Resultado do contato/ })
+				.selectOption("contact_made");
+			await courier
+				.getByRole("button", { name: "Registrar", exact: true })
+				.click();
 			await expect
 				.poll(async () => (await api("/contacts")).contacts[0].status)
 				.toBe("attended");
@@ -190,7 +201,7 @@ try {
 				.not.toBe("BODY");
 			await expect(
 				admin.getByRole("row").filter({ hasText: reference }),
-			).toContainText("Conversa confirmada");
+			).toContainText("Retorno informado");
 		},
 	);
 	await check(

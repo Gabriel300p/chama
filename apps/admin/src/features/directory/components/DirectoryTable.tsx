@@ -131,11 +131,13 @@ function DirectoryTable({
 									? "all"
 									: key === "pending"
 										? "pending"
-										: "attended",
+										: key === "dismissed"
+											? "dismissed"
+											: "attended",
 							direction: "desc",
 						})}
 						className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-foreground underline-offset-4 hover:bg-secondary hover:underline"
-						aria-label={`${key === "total" ? "Contatos" : key === "pending" ? "Aguardando" : "Confirmados"} de ${row.name}`}
+						aria-label={`${key === "total" ? "Contatos" : key === "pending" ? "Aguardando" : key === "dismissed" ? "Dispensados" : "Retornos informados"} de ${row.name}`}
 					>
 						{row[key]}
 					</Link>

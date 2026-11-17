@@ -1,0 +1,94 @@
+
+> chama@0.1.0 typecheck
+> nx run-many -t typecheck --parallel=2
+
+
+ NX   Running target typecheck for 13 projects:
+
+- chama-transport
+- chama-assets
+- chama-domain
+- entregador
+- chama-data
+- chama-demo
+- chama-mock
+- chama-ui
+- admin
+- marca
+- docs
+- loja
+- api
+
+
+
+> nx run chama-domain:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/domain/tsconfig.json
+
+
+> nx run chama-assets:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/assets/tsconfig.json
+
+
+> nx run chama-mock:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/mock/tsconfig.json
+
+
+> nx run chama-ui:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/ui/tsconfig.json
+
+
+> nx run chama-transport:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/transport/tsconfig.json
+
+
+> nx run docs:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p apps/docs/tsconfig.json
+
+
+> nx run api:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p apps/api/tsconfig.json
+
+
+> nx run marca:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p apps/marca/tsconfig.json
+
+
+> nx run chama-demo:typecheck
+
+> tsc -p packages/demo/tsconfig.json
+
+
+> nx run chama-data:typecheck
+
+> tsc -p packages/data/tsconfig.json
+
+
+> nx run loja:typecheck
+
+> tsc -p apps/loja/tsconfig.json
+
+
+> nx run admin:typecheck
+
+> tsc -p apps/admin/tsconfig.json
+
+
+> nx run entregador:typecheck
+
+> tsc -p apps/entregador/tsconfig.json
+
+
+
+
+ NX   Successfully ran target typecheck for 13 projects
+
+Nx read the output from the cache instead of running the command for 8 out of 13 tasks.
+

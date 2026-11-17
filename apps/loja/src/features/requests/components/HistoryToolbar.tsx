@@ -85,7 +85,8 @@ function HistoryToolbar({
 					}
 					options={[
 						{ value: "pending", label: "Aguardando retorno" },
-						{ value: "attended", label: "Conversas confirmadas" },
+						{ value: "attended", label: "Retornos informados" },
+						{ value: "dismissed", label: "Dispensados" },
 					]}
 				/>
 				<Funnel

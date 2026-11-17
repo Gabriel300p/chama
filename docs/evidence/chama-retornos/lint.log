@@ -1,0 +1,114 @@
+
+> chama@0.1.0 lint
+> nx run-many -t lint --parallel=2
+
+
+ NX   Running target lint for 14 projects:
+
+- chama-transport
+- chama-assets
+- chama-domain
+- entregador
+- chama-data
+- chama-demo
+- chama-mock
+- quality
+- chama-ui
+- admin
+- marca
+- docs
+- loja
+- api
+
+
+
+> nx run chama-domain:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/domain/src
+
+Checked 12 files in 48ms. No fixes applied.
+
+> nx run chama-assets:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/assets/src/index.ts
+
+Checked 1 file in 11ms. No fixes applied.
+
+> nx run chama-mock:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/mock/src
+
+Checked 8 files in 115ms. No fixes applied.
+
+> nx run chama-ui:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/ui/src
+
+Checked 90 files in 333ms. No fixes applied.
+
+> nx run chama-transport:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/transport/src
+
+Checked 12 files in 99ms. No fixes applied.
+
+> nx run chama-demo:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/demo/src
+
+Checked 8 files in 80ms. No fixes applied.
+
+> nx run docs:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/docs/src
+
+Checked 251 files in 555ms. No fixes applied.
+
+> nx run admin:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/admin/src
+
+Checked 85 files in 260ms. No fixes applied.
+
+> nx run entregador:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/entregador/src
+
+Checked 69 files in 178ms. No fixes applied.
+
+> nx run marca:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/marca/src
+
+Checked 21 files in 43ms. No fixes applied.
+
+> nx run api:lint  [existing outputs match the cache, left as is]
+
+> biome check apps/api/src
+
+Checked 11 files in 113ms. No fixes applied.
+
+> nx run chama-data:lint
+
+> biome check packages/data/src
+
+Checked 13 files in 88ms. No fixes applied.
+
+> nx run loja:lint
+
+> biome check apps/loja/src
+
+Checked 60 files in 181ms. No fixes applied.
+
+> nx run quality:lint
+
+> biome check tools/quality/*.mjs tools/release/*.mjs
+
+Checked 16 files in 82ms. No fixes applied.
+
+
+
+ NX   Successfully ran target lint for 14 projects
+
+Nx read the output from the cache instead of running the command for 11 out of 14 tasks.
+

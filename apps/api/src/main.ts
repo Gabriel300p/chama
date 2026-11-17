@@ -1,3 +1,4 @@
+import { renameSync, writeFileSync } from "node:fs";
 import { configuredDelivery } from "./push/delivery";
 import { createContactServer } from "./server";
 import { startupSnapshot } from "./startup-snapshot";
@@ -25,3 +26,27 @@ for (const signal of ["SIGINT", "SIGTERM"] as const)
 	process.once(signal, () => {
 		void app.close().then(() => process.exit(0));
 	});
+
+// An explicit, private deployment handoff preserves v2 operation receipts as well as contacts.
+const exportPath = process.env.CHAMA_HANDOFF_EXPORT;
+if (exportPath) {
+	process.on("SIGUSR2", () => {
+		try {
+			const snapshot = app.suspendWrites();
+			writeFileSync(`${exportPath}.tmp`, JSON.stringify(snapshot), {
+				mode: 0o600,
+			});
+			renameSync(`${exportPath}.tmp`, exportPath);
+			console.log("Chama: escritas suspensas e handoff exportado.");
+		} catch (error) {
+			console.error(
+				"Chama: falha no handoff; escritas continuam suspensas.",
+				error,
+			);
+		}
+	});
+	process.on("SIGHUP", () => {
+		app.resumeWrites();
+		console.log("Chama: escritas retomadas.");
+	});
+}

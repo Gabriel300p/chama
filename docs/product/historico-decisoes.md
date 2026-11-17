@@ -261,3 +261,13 @@ A escolha desta fase é relato do entregador com contestação pela Loja, preser
 Deslizar deverá abrir um drawer com sete resultados e comentário obrigatório apenas em Outro motivo. Contato realizado fica Atendido; dispensa informada pelo entregador fica Dispensado, separado de atendimento; tentativas e impedimentos permanecem Pendentes, com último registro visível e avanço para outro contato. Somente a Loja deverá reabrir um encerramento em até 24 horas corridas do mais recente, com motivo e observação obrigatória em Outro motivo. O Admin deverá consultar o histórico, filtrar reaberturas e conferir divergências de responsabilidade com a operação fora do Chama.
 
 O dimensionamento relativo é P para esta documentação e G para a implementação futura, distribuída entre estado compartilhado, Entregador, Loja, Admin e validação integrada. Não é uma estimativa de prazo ou orçamento. Preservar o tempo desde a criação original e os limites atuais da demonstração; expediente, comprovação técnica de ligação e reencaminhamento pelo Admin ficam fora desta fase.
+
+## 20. Construção de B11 — 17/11/2026
+
+Após documentar a necessidade, Gabriel autorizou implementar e publicar o plano nos destinos existentes. As decisões de negócio da seção 19 permanecem: relato unilateral, tentativa pendente, dispensa separada e contestação somente pela Loja em até 24 horas corridas do encerramento mais recente.
+
+A implementação limita comentário e observação a 500 caracteres após trim; exige ambos apenas em Outro motivo. O serviço valida vínculo, sessão e versão do contato, conserva recibos e impede que uma ação antiga sobrescreva reabertura ou outro registro. Confirmações legadas mantêm sua identidade histórica; migração acrescenta IDs estáveis sem recriar os contatos.
+
+A publicação coordenada usa protocolo 2, recarga explícita das abas antigas e handoff validado. A antiga rota de confirmar não escreve. Um handoff v2 conserva também os recibos, e um rollback deve preservar os novos eventos. Não foi acrescentada infraestrutura, autenticação, comprovação de ligação ou nova automação de push.
+
+[Implementação, validação e publicação](../evidence/chama-retornos/README.md). A situação de publicação está registrada nessa trilha, separada da conclusão do código.

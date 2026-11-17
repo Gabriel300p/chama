@@ -1,4 +1,4 @@
-import { TIME_ZONE } from "@chama/domain";
+import { eventLabel, TIME_ZONE } from "@chama/domain";
 import { CheckIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { EntityLink } from "../../../shared/components/EntityLink";
 import { dateTime } from "../../../shared/format";
@@ -68,11 +68,9 @@ function ActivityList({
 								</div>
 								<div className="mt-1 flex min-w-0 items-center gap-1.5 text-[11px]">
 									<span
-										className={`shrink-0 ${event.kind === "confirmed" ? "text-success" : "text-muted-foreground"}`}
+										className={`min-w-0 break-words ${event.kind === "confirmed" ? "text-success" : "text-muted-foreground"}`}
 									>
-										{event.kind === "confirmed"
-											? "Conversa confirmada"
-											: "Solicitação registrada"}
+										{eventLabel(event)}
 									</span>
 									<span aria-hidden="true" className="text-muted-foreground">
 										·
