@@ -101,7 +101,7 @@ function DirectoryTable({
 								row.availability
 									? row.availability.paused
 										? "text-warning"
-										: "text-success"
+										: "inline-flex rounded-full bg-admin-teal px-2 py-1 text-admin-cream"
 									: "text-muted-foreground"
 							}
 						>

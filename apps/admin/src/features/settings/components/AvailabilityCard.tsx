@@ -37,7 +37,9 @@ function AvailabilityCard({
 				<span
 					className={cn(
 						"inline-flex min-h-8 shrink-0 items-center gap-1.5 text-xs font-medium",
-						store.paused ? "text-warning" : "text-success",
+						store.paused
+							? "text-warning"
+							: "rounded-full bg-admin-teal px-2.5 text-admin-cream",
 					)}
 				>
 					<Icon aria-hidden="true" className="size-3.5" />

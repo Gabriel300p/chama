@@ -6,7 +6,7 @@ Base: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_M
 
 Classificações: **obrigatório** vem do briefing; **dependente de decisão** exige resolver a pendência indicada antes de fechar o resultado. Para registrar execução, incluir data, resultado, evidência e eventual pendência.
 
-**Recorte da avaliação:** o briefing exige notificações sempre simuladas. Para CA03 e CA11, usar o serviço mockado integrado desta branch, sem envio externo. A evolução pública na Vercel tem Web Push real opcional e não comprova esse recorte de aceite. A [evolução da publicação](../../regras.md#mudanças-durante-a-construção) explica essa distinção; esta revisão documental não desabilita o push público.
+**Recorte da avaliação:** o briefing exige notificações sempre simuladas. Para CA03 e CA11, usar o serviço mockado integrado desta branch, sem envio externo. A evolução pública na Vercel tem Web Push real opcional e não comprova esse recorte de aceite. A [evolução da publicação](../../regras.md#evolução-das-decisões) explica essa distinção; esta revisão documental não desabilita o push público.
 
 **Fechamento atual do Admin (16/11/2026):** [avaliação e cobertura CA01–CA11](https://chama-central.vercel.app/engineering/admin), [evidências desta revisão](https://chama-central.vercel.app/engineering/admin). Publicação na Vercel não comprova submissão ao Classroom, que está fora deste fechamento.
 

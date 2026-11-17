@@ -1,14 +1,25 @@
-[![Chama: Loja e Entregador no celular, com a visão de operação do Admin ao centro.](docs/presentation/chama-produto.png)](https://chama-central.vercel.app)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="packages/assets/src/logos/chama-horizontal-reverso.svg">
+    <img src="packages/assets/src/logos/chama-horizontal-colorido.svg" alt="Chama" width="260">
+  </picture>
+</p>
 
-# Chama
+<h1 align="center">O pedido vira conversa.</h1>
 
-Quando a loja precisa de um retorno, o contato começa com o contexto certo: pedido, mensagem e telefone de quem vai atender. O Entregador recebe a solicitação e o Admin acompanha a conversa pelo mesmo registro.
+<p align="center">A loja pede retorno. O entregador recebe o contexto e registra o resultado.<br>A operação acompanha o mesmo contato, sem expor o telefone pessoal do entregador à loja.</p>
 
-Produto desenvolvido por **Gabriel Andrade** para o desafio da **WeFit**, reunindo experiência, identidade visual e implementação funcional.
+<p align="center">
+  <a href="https://chama-central.vercel.app"><strong>Explorar o produto ↗</strong></a>
+  · <a href="https://chama-central.vercel.app/design/creative-process">Conhecer o processo</a>
+  · <a href="regras.md">Ler as decisões</a>
+</p>
 
-**[Conheça o produto ↗](https://chama-central.vercel.app)** · [Veja como foi construído](https://chama-central.vercel.app/design/creative-process)
+[![Chama: as experiências da Loja, do Entregador e do Admin sobre fundo teal da marca.](docs/presentation/chama-produto.png)](https://chama-central.vercel.app)
 
-## Uma solicitação, três experiências
+Projeto de **Gabriel Andrade** para o desafio de Engenharia de Produto da **WeFit**. Três experiências conectadas, com marca, implementação funcional e decisões documentadas no mesmo projeto.
+
+## Três visões do mesmo contato
 
 | Para quem está na loja | Para quem está na rua | Para quem acompanha a operação |
 | --- | --- | --- |
