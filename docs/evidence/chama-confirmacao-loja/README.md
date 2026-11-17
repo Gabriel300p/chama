@@ -45,3 +45,10 @@ Relatórios: [migração de prova](handoff-probe.json), [migração instalada](h
 
 
 No fechamento documental, uma publicação paralela de `f3fdbec90201b3ea15074cf583e8cd7447f8fec1` ajustou as alturas dos cartões do Admin e removeu o controle de valores do gráfico. Essa fonte foi incorporada e seus artefatos ativos preservados. Loja, Entregador e API mantêm a fonte 61f16ab; o Admin mantém f3fdbec. A Central é atualizada apenas para o registro publicado, conservando os arquivos dos quatro apps em suas rotas embutidas e os assets imutáveis anteriores. [Componentes preservados no fechamento](retained-apps.json).
+
+
+## Fechamento público da Central
+
+A Central publica `1bff3cd66047b7baffc7333cc279529a00211238`, com status Publicado, briefing vigente, diagrama navegável e histórico anterior acessível. Foram conferidos **1.990 arquivos** no artefato final e **246 arquivos dos apps embutidos** preservados. A leitura pública e o navegador confirmaram os quatro destinos, protocolo 3, 66 contatos e orientação de recarga para protocolo anterior, sem escritas de produto. A Marca independente continua preservada.
+
+[Leitura pública final](final-public-readback.json) · [navegador final](final-public-browser.json) · [artefato final da Central](central-closeout-verification.json) · [captura pública móvel](central-public-mobile.png) · [referências inspecionadas e escopo do feedback](references.json).
