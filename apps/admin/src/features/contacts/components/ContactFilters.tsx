@@ -90,10 +90,14 @@ function ContactFilters({
 			key: "courier",
 			title: "Entregador",
 			icon: UserIcon,
-			options: Participants.map((p) => ({
-				value: p.courierId,
-				label: p.courier,
-			})),
+			options: [
+				...new Map(
+					Participants.map((p) => [
+						p.courierId,
+						{ value: p.courierId, label: p.courier },
+					]),
+				).values(),
+			],
 		},
 		{
 			key: "period",
