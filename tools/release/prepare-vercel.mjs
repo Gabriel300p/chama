@@ -1,11 +1,33 @@
 import { existsSync } from "node:fs";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const target = process.argv[2];
 if (!["central", "loja", "entregador", "admin", "marca"].includes(target))
 	throw new Error("Select a Chama release target");
-const destination = resolve("output/deploy", target);
+const bindingsFile = process.env.CHAMA_VERCEL_BINDINGS;
+if (!bindingsFile)
+	throw new Error(
+		"CHAMA_VERCEL_BINDINGS must identify the private existing-project bindings",
+	);
+const bindings = JSON.parse(await readFile(bindingsFile, "utf8"));
+const binding = bindings[target];
+const expectedNames = {
+	central: "chama-portfolio",
+	loja: "chama-loja",
+	entregador: "chama-entregador",
+	admin: "chama-admin",
+	marca: "chama-marca",
+};
+if (
+	!binding ||
+	binding.projectName !== expectedNames[target] ||
+	!/^prj_/.test(binding.projectId) ||
+	!/^team_/.test(binding.orgId)
+)
+	throw new Error("Missing or mismatched existing project binding");
+const finalDestination = resolve("output/deploy", target);
+const destination = resolve("output/deploy", `.${target}-prepared`);
 const previous = JSON.parse(await readFile("vercel.json", "utf8"));
 const upstream = previous.rewrites.find(
 	(rule) => rule.source === "/api/:path*",
@@ -71,4 +93,18 @@ await writeFile(
 	resolve(destination, ".vercel/output/config.json"),
 	JSON.stringify({ version: 3, routes }, null, 2),
 );
-console.log(destination);
+await writeFile(
+	resolve(destination, ".vercel/project.json"),
+	JSON.stringify(binding, null, 2),
+);
+const release = JSON.parse(
+	await readFile(
+		resolve(destination, ".vercel/output/static/release.json"),
+		"utf8",
+	),
+);
+if (release.sourceDirty !== false)
+	throw new Error("Only a clean source release may be prepared");
+await rm(finalDestination, { recursive: true, force: true });
+await rename(destination, finalDestination);
+console.log(finalDestination);

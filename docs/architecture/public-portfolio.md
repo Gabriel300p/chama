@@ -6,6 +6,8 @@ A Central usa [chama-central.vercel.app](https://chama-central.vercel.app). Loja
 
 `npm run build:release` constrói a Central com rotas dos apps e os quatro frontends independentes. Os artefatos ficam em `output/releases`, ignorado pelo Git. Cada `release.json` identifica componente, revisão, estado da fonte e horário. `npm run build` também empacota a API; seu release inclui o hash SHA-256 do bundle.
 
+A preparação exige vínculos privados explícitos com os projetos existentes (`CHAMA_VERCEL_BINDINGS`), valida seus nomes/IDs e só disponibiliza a pasta de deploy depois de concluir configuração e cópia. A CLI não deve ser chamada em uma pasta incompleta ou sem esse vínculo.
+
 A entrega só é publicada após os checks. O artefato de produção é preparado sem promoção automática, conferido em endereço próprio e então promovido. Os mesmos arquivos validados são usados na promoção. A revisão anterior permanece disponível para retorno.
 
 ## API e configuração
