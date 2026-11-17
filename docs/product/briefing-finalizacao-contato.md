@@ -1,6 +1,6 @@
 # Registro de retorno e contestação · B11
 
-Situação: **Implementado · em validação para publicação**. Alinhamento com Gabriel em **17/11/2026**. Após a documentação e o dimensionamento, Gabriel autorizou construir e publicar esta fase. Este documento mantém as decisões de produto; a validação e a publicação são registradas em [evidências B11](../evidence/chama-retornos/README.md).
+Situação: **Publicado · 17/11/2026**. Alinhamento com Gabriel em **17/11/2026**. Após a documentação e o dimensionamento, Gabriel autorizou construir e publicar esta fase. Este documento mantém as decisões de produto; a validação e a publicação são registradas em [evidências B11](../evidence/chama-retornos/README.md).
 
 ## 1. Necessidade desta fase
 

@@ -29,7 +29,7 @@ export const BacklogGroups: BacklogGroup[] = [
 		id: "experiencia",
 		title: "Evoluções da experiência",
 		description:
-			"Direções de evolução, incluindo o briefing B11. A ordem de leitura não indica prioridade nem prazo.",
+			"Direções de evolução e registro das entregas, incluindo B11. A ordem de leitura não indica prioridade nem prazo.",
 		items: [
 			{
 				id: "B04",
@@ -56,7 +56,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B11",
 				title: "Registro de retorno e contestação",
-				status: "Implementado · em validação para publicação",
+				status: "Publicado · 17/11/2026",
 				problem:
 					"O gesto de confirmação encerra o contato sem registrar tentativas e impedimentos. A Loja não consegue contestar um encerramento indevido, e o Admin não dispõe desses acontecimentos estruturados.",
 				audience: "Entregador, Loja e Admin.",
@@ -65,7 +65,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"Deslizar abre um drawer com sete resultados e comentário. O registro mantém a pendência, confirma o atendimento ou encerra como Dispensado e avança para outro contato. A Loja acompanha e pode reabrir em até 24 horas; o Admin consulta o histórico e as exceções.",
 				current:
-					"O fluxo foi construído na API e nos três apps e está em validação para publicação. Há drawer, resultados, dispensa e contestação. O relato com contestação foi escolhido para esta fase, sem aceite bilateral obrigatório.",
+					"O fluxo foi construído na API e nos três apps e foi publicado em 17/11/2026. Há drawer, resultados, dispensa e contestação. O relato com contestação foi escolhido para esta fase, sem aceite bilateral obrigatório.",
 				dependencies:
 					"Documentação: porte P. Implementação: porte G, envolvendo estado compartilhado, Entregador, Loja, Admin e validação integrada. Alterar os consumidores de forma coordenada; não há prazo, horas ou orçamento estimados.",
 				questions: [
@@ -197,7 +197,7 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B05",
 				title: "Reabrir ou corrigir um atendimento",
-				status: "Implementado em B11 · em validação",
+				status: "Publicado em B11",
 				problem:
 					"Uma confirmação equivocada ainda não tem um fluxo próprio de correção nos apps.",
 				audience: "Loja na correção; Entregador e Admin no acompanhamento.",
@@ -205,9 +205,9 @@ export const BacklogGroups: BacklogGroup[] = [
 				behavior:
 					"B11 define reabertura somente pela Loja, em até 24 horas corridas do encerramento mais recente, com motivo e observação obrigatória em Outro motivo. Atendimento e dispensa podem voltar às pendências sem perder o histórico.",
 				current:
-					"O fluxo foi implementado junto de B11 e está em validação. Entregador e Admin não ganham poder de desfazer o encerramento.",
+					"O fluxo foi implementado e publicado junto de B11. Entregador e Admin não ganham poder de desfazer o encerramento.",
 				dependencies:
-					"Implementar junto do ciclo B11, com atualização da fila, histórico, indicadores e proteção contra ações antigas. Esta ficha não cria uma segunda entrega de reabertura.",
+					"Integra o ciclo B11, com atualização da fila, histórico, indicadores e proteção contra ações antigas. Esta ficha não cria uma segunda entrega de reabertura.",
 				questions: [
 					"Como comunicar o prazo e os motivos de reabertura dentro do acompanhamento atual da Loja?",
 				],

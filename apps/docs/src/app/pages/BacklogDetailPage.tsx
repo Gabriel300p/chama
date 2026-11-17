@@ -48,7 +48,7 @@ const Screens = {
 	H02: PushScreen,
 };
 const Captions = {
-	B11: "Fluxo implementado; validação e publicação em andamento.",
+	B11: "Fluxo publicado na Loja, no Entregador e no Admin.",
 	B10: "Uma conversa com o contexto do pedido e espaço para explorar o auxílio da IA. Mensagens ilustrativas; a integração ainda é uma evolução futura.",
 	B04: "Do contexto do entregador à orientação da operação. O canal, a disponibilidade e as regras do auxílio ainda precisam ser definidos.",
 	B09: "Alternativa histórica de aceite bilateral, fora da fase B11. A direção escolhida registra o resultado pelo entregador e permite contestação pela Loja.",

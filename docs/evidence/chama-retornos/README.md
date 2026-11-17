@@ -1,6 +1,6 @@
 # B11 · registro de retorno e contestação
 
-Implementação autorizada por Gabriel após o [briefing](../../product/briefing-finalizacao-contato.md). Base inicial: `f42345b0f9dfc9032da89702a768e622b3bcd5c0`, em worktree própria e com dependências do lockfile. Situação: código implementado e validado localmente; publicação pendente. Este registro será atualizado com os resultados e a leitura dos destinos.
+Implementação autorizada por Gabriel após o [briefing](../../product/briefing-finalizacao-contato.md). Base inicial: `f42345b0f9dfc9032da89702a768e622b3bcd5c0`, em worktree própria e com dependências do lockfile. Situação: fluxo implementado, validado e publicado nos destinos existentes. Este registro será atualizado com os resultados e a leitura dos destinos.
 
 ## Escopo
 
@@ -32,4 +32,14 @@ Capturas inspecionadas: [drawer no celular](courier-drawer-mobile.png), [drawer 
 
 ## Publicação
 
-Pendente da conclusão das verificações. A troca deve suspender escritas, validar e transferir o snapshot, publicar consumidores e API coordenadamente, preservar os destinos e pedir recarga às abas antigas. Após escritas v2, não retornar ao runtime anterior descartando eventos ou recibos.
+API, Loja, Entregador e Admin foram publicados a partir de `c6e048344a7fd3702ee30038e895a78bc553c241`, após integrar a apresentação e o tom teal do Admin da revisão paralela `b8a3563a4299e0864daa07e45ed251d455aee9b8`. A Central também entrega os apps pelas rotas legadas. Seus assets anteriores, inclusive os da publicação paralela, foram preservados. A ficha B11 é encerrada em uma atualização editorial da Central, sem alterar novamente a API ou os três frontends independentes.
+
+- [Conferência dos candidatos](stage-verification.json): HTML/release por HTTP autenticado e identidade de todos os arquivos estáticos na Vercel. A verificação autenticada do candidato não prova acesso público; a leitura dos domínios é registrada separadamente.
+- [Handoff](handoff.json): os **65 contatos existentes** conservaram todos os campos legados, eventos, horários, identidade da operação e revisão 12, além das configurações. Um processo isolado validou a migração antes da troca; a API pública produziu o mesmo snapshot migrado.
+- [Operação da troca](rollout.json): gravações suspensas por **92 segundos**, de 20:59:07 a 21:00:39 UTC. Somente o proxy da API no ingresso foi temporariamente alterado; demais handlers e controles do serviço foram preservados. Backup e configuração privados permanecem fora do repositório.
+- [Leitura pública](public-readback.json): HTML e revisão dos quatro domínios, API no protocolo 2 e HTTP 426 com recarga para leituras legadas. Marca independente permaneceu na revisão anterior. Nenhum contato foi criado, finalizado, reaberto, limpo ou restaurado na verificação pública.
+- O navegador público faz o bootstrap compatível `POST /api/demo/session`, que apenas devolve a identidade comum: não cria sala, cookie, contato ou outra operação. As interações de validação do negócio ocorreram exclusivamente na API isolada.
+
+Destinos: [Loja](https://chama-loja.vercel.app), [Entregador](https://chama-entregador.vercel.app), [Admin](https://chama-admin.vercel.app) e [B11 na Central](https://chama-central.vercel.app/product/backlog/registro-retorno-contestacao).
+
+A API mantém usuário `chama-api`, bundle somente leitura fora do checkout, `ProtectHome`, `ProtectSystem=strict` e limite de 512 MiB. O novo export privado de handoff conserva recibos v2 para uma atualização futura. Não retornar ao runtime legado descartando eventos após novas escritas. Reiniciar ainda encerra vínculos temporários de push conforme o limite já documentado; não houve certificação física de notificações.

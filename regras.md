@@ -22,7 +22,7 @@ Registro das hipóteses e escolhas feitas durante a construção. As regras fixa
 
 - **16/11 · Compartilhamento:** a memória da primeira versão, limitada à mesma aba, deu lugar à API HTTP/SSE para manter Loja, Entregador e Admin sincronizados entre dispositivos. Os dados continuam em memória, sem banco durável.
 - **16/11 · Alcance dos avisos:** a evolução pública acrescentou PWA e Web Push real opcional. Isso vai além do recorte de notificação simulada do desafio; o aviso interno continua disponível sem configuração externa.
-- **17/11 · Revisão de P01:** o gesto de confirmar não explica tentativas sem resposta nem permite corrigir um encerramento indevido. Implementamos o [registro de resultado e contestação pela Loja — B11](docs/product/briefing-finalizacao-contato.md). O fluxo está validado localmente; a publicação é acompanhada no [registro da entrega](docs/evidence/chama-retornos/README.md).
+- **17/11 · Revisão de P01:** o gesto de confirmar não explica tentativas sem resposta nem permite corrigir um encerramento indevido. Implementamos o [registro de resultado e contestação pela Loja — B11](docs/product/briefing-finalizacao-contato.md). O fluxo foi publicado nos três apps em 17/11; a validação está no [registro da entrega](docs/evidence/chama-retornos/README.md).
 
 ## Como B11 funciona
 

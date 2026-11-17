@@ -36,7 +36,7 @@ export const BacklogHighlights: {
 		label: "Retorno e correção",
 		title: "Cada retorno tem um resultado.",
 		promise:
-			"O entregador registra. A Loja acompanha e pode contestar. Fluxo implementado; em validação para publicação.",
+			"O entregador registra. A Loja acompanha e pode contestar. Fluxo publicado na Loja, no Entregador e no Admin.",
 	},
 	{
 		id: "B01",

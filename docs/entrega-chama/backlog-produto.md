@@ -47,3 +47,8 @@ Novo briefing solicitado por Gabriel para dimensionar a próxima fase antes de i
 O fluxo escolhido registra sete resultados pelo entregador, distingue Pendente/Atendido/Dispensado e permite contestação pela Loja em até 24 horas. B05 é detalhado dentro dessa fase; B09 mantém sua identidade e rota como alternativa histórica, fora do fluxo escolhido. O destaque de confiança do mosaico passa a B11, preservando a composição. A fonte canônica do briefing é importada na ficha e oferecida para download, sem cópia editorial independente.
 
 A tarefa publica somente documentação e backlog da Central, preservando os consumidores e a API. Verificação e publicação ficam em `docs/evidence/chama-retorno-briefing/`.
+
+
+## Implementação de B11 — 17/11/2026
+
+Gabriel autorizou construir e publicar após o briefing. O ciclo foi integrado à API e aos três apps, validado em operação isolada e publicado nos destinos existentes. A ficha B11 passa a Publicado; B05 é entregue dentro dela, enquanto B09 continua como alternativa histórica. [Validação e publicação](../evidence/chama-retornos/README.md).

@@ -1,0 +1,10 @@
+{
+  "port": 4331,
+  "contacts": 65,
+  "revision": 12,
+  "protocolVersion": 2,
+  "legacyFields": "all preserved",
+  "settings": "preserved",
+  "snapshotSha256": "6e8e33b3d9e227222c8bc5841ba57ba001d5b8674724d92609a76c9ce1abb7d2",
+  "checkedAt": "2026-11-17T20:59:43.854Z"
+}
