@@ -1,7 +1,7 @@
 import { cn } from "@chama/ui/utils";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 import { useMotionPreference } from "../BrandMotion/useMotionPreference";
 import { navigationIcon } from "../navigation-icons";
 import { AnimatedNavContent } from "./AnimatedNavContent";
@@ -11,15 +11,18 @@ export function NavDisclosure({
 	label,
 	icon,
 	children,
+	open,
+	onToggle,
 	nested = false,
 }: {
 	id: string;
 	label: string;
 	icon: string;
 	children: ReactNode;
+	open: boolean;
+	onToggle: () => void;
 	nested?: boolean;
 }) {
-	const [open, setOpen] = useState(false);
 	const reduced = useMotionPreference();
 	const Icon = navigationIcon(icon);
 	return (
@@ -28,7 +31,7 @@ export function NavDisclosure({
 				type="button"
 				aria-expanded={open}
 				aria-controls={id}
-				onClick={() => setOpen((current) => !current)}
+				onClick={onToggle}
 				className={cn(
 					"flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold transition-colors hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
 					nested

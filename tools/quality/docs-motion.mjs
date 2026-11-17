@@ -135,7 +135,9 @@ try {
 			true,
 			"Query/hash changes do not remount the page transition",
 		);
-		await page.getByRole("button", { name: "Produto", exact: true }).click();
+		await expect(
+			page.getByRole("button", { name: "Produto", exact: true }),
+		).toHaveAttribute("aria-expanded", "true");
 		await page
 			.getByRole("link", { name: "Jornada do contato", exact: true })
 			.click();

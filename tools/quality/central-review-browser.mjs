@@ -144,11 +144,11 @@ try {
 	await expect(product).toHaveAttribute("aria-expanded", "true");
 	await expect(page.locator("main")).toBeFocused();
 	await page.goBack();
-	await expect(product).toHaveAttribute("aria-expanded", "true");
+	await expect(product).toHaveAttribute("aria-expanded", "false");
 	await page.reload();
 	await assertClosed();
 	report.checks.push(
-		"Deep URLs never auto-expand; explicit choice persists across SPA navigation and history, reload resets it",
+		"Deep URLs start closed; navigation follows the destination branch, home clears it and reload resets it",
 	);
 	await visit("/components");
 	const scripts = () =>

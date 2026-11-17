@@ -1,0 +1,11 @@
+# Central · menu acompanha a página
+
+Gabriel relatou que um link em Produto levava à Engenharia, mas Produto continuava aberto e a seleção ficava escondida. A [reprodução pública](before.json) confirmou `/engineering/loja` selecionada, com Produto aberto e Engenharia fechada, na revisão `ee2391c0891c9abac7c0d67493768a3c268b49c8`.
+
+O shell agora controla a expansão. Uma assinatura de `onResolved` acompanha mudanças de página concluídas pelo router; o reducer usa os metadados do destino para abrir somente seu grupo e sua subseção. Controles deixam de guardar estados locais independentes. A entrada inicial, links diretos e recarga continuam com todos os grupos fechados. Hash/query da mesma página preservam a exploração manual; voltar/avançar entre páginas acompanha o destino. No celular, a troca de página também fecha o menu externo. Backlog seleciona seu link pai.
+
+O contrato foi conferido no código/tipos instalados do TanStack Router: o primeiro evento não tem `fromLocation`, e `pathChanged` distingue capítulos de hash/query. A assinatura retorna seu cleanup. Não há storage, heurísticas pelos rótulos ou efeitos de sincronização repetidos por botão. O capítulo de código/qualidade e os runners existentes foram atualizados para a regra atual.
+
+Validação: tipos/lint, 17 testes Docs (sete cenários de expansão), fronteiras e build passam. [Browser local](local-browser.json): 12 verificações agrupadas e oito auditorias Axe sem violações, em desktop/celular e movimento normal/reduzido; entrada direta/redirecionada, Produto→Engenharia por link real do conteúdo, subseções, histórico, hash, home, backlog, leitura sequencial e reabertura móvel. [Leitura](local-reading.json): interação por teclado, histórico e menu móvel. O primeiro runner usava um link ausente na página específica de Button; passou a usar o link real da página de Select antes da execução válida.
+
+A distribuição de cor, os cards neutros, as URLs e os apps permanecem. O [builder](build-public.mjs) parte da base pública verificada, exige árvore limpa e release inalterado, recompila só a Central e compara todos os arquivos dos apps e do kit. A confirmação do artefato e dos dois endereços será registrada nesta mesma entrega.

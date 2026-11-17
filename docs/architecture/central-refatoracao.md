@@ -40,17 +40,24 @@ const [open, toggle] = useNavExpansion(
 );
 ```
 
-Depois, o controle compartilhado guarda somente a escolha da pessoa:
+Depois, o estado controlado pelo shell começa fechado. A expansão manual e a troca de página têm regras distintas:
 
 ```tsx
-const [open, setOpen] = useState(false);
+const [navigation, dispatch] = useReducer(
+  navigationExpansion,
+  path,
+  initialNavigationExpansion,
+);
 
-function toggle() {
-  setOpen((current) => !current);
-}
+<NavDisclosure
+  open={navigation.open.has(id)}
+  onToggle={() => dispatch({ type: "toggle", id })}
+/>;
 ```
 
-Todos os grupos e submenus começam fechados, inclusive ao entrar diretamente em um capítulo. Abrir um grupo é uma ação explícita. A escolha continua durante a navegação SPA; recarregar reinicia tudo fechado. Não há persistência em storage. O menu móvel fecha após escolher um link.
+Todos os grupos e submenus começam fechados, inclusive ao entrar diretamente em um capítulo. A pessoa pode abri-los ou fechá-los manualmente. Ao concluir a navegação para outra página, o menu abre o grupo e a subseção do destino e fecha os demais. Isso também vale para links no conteúdo, leitura anterior/próxima e histórico. Alterar apenas hash ou query não muda essa escolha; recarregar reinicia tudo fechado. Não há persistência em storage. O menu móvel fecha após mudar de página.
+
+A assinatura do evento `onResolved` do router distingue entrada inicial de uma navegação concluída. O reducer é puro e usa os metadados do registro, sem depender dos rótulos ou procurar grupos pelo prefixo da URL. A seleção da página e a expansão do seu ramo passam a acompanhar o mesmo destino.
 
 O botão, o ícone, o indicador de expansão e o painel acessível têm um único componente. A identidade usa IDs estáveis, como `product` e `components`, separados dos rótulos em português. Renomear uma seção não precisa alterar o seu controle ou sua identidade React. Os painéis recolhidos ficam inertes, com `aria-hidden`; os botões preservam `aria-expanded` e `aria-controls`.
 

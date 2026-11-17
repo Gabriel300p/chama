@@ -1,9 +1,13 @@
 import { Button } from "@chama/ui/button";
-import { Outlet, useRouterState } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { Outlet, useRouter, useRouterState } from "@tanstack/react-router";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { OpeningBrand } from "../BrandMotion/OpeningBrand";
 import { BACKLOG_PATH, isBacklogPath } from "../content/backlog-routes";
 import { NavGroup } from "../NavGroup";
+import {
+	initialNavigationExpansion,
+	navigationExpansion,
+} from "../NavGroup/expansion";
 import { NavPageLink } from "../NavGroup/NavPageLink";
 import { MenuGroups } from "../navigation";
 import { PageTransition } from "../PageTransition";
@@ -14,15 +18,33 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { ReadingPagination } from "./ReadingPagination";
 
 function Shell() {
+	const router = useRouter();
 	const path = useRouterState({
 		select: (state) => (state.resolvedLocation ?? state.location).pathname,
 	});
 	const [expanded, setExpanded] = useState(false);
+	const [navigation, dispatchNavigation] = useReducer(
+		navigationExpansion,
+		path,
+		initialNavigationExpansion,
+	);
 	const main = useRef<HTMLElement>(null);
 	const menu = useRef<HTMLButtonElement>(null);
 	const previous = useRef(path);
 	const context = readingContext(path);
 	const { current, detail } = context;
+	useEffect(
+		() =>
+			router.subscribe(
+				"onResolved",
+				({ fromLocation, toLocation, pathChanged }) => {
+					if (!fromLocation || !pathChanged) return;
+					dispatchNavigation({ type: "navigate", path: toLocation.pathname });
+					setExpanded(false);
+				},
+			),
+		[router],
+	);
 	useEffect(() => {
 		document.title = `${current?.label ?? "Página não encontrada"} · Central do Produto`;
 		if (previous.current !== path) {
@@ -83,6 +105,8 @@ function Shell() {
 						<NavGroup
 							key={group.id}
 							group={group}
+							openIds={navigation.open}
+							onToggle={(id) => dispatchNavigation({ type: "toggle", id })}
 							path={detail ? BACKLOG_PATH : path}
 							onNavigate={() => setExpanded(false)}
 						/>
