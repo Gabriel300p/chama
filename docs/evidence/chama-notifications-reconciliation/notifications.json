@@ -243,8 +243,11 @@
     },
     {
       "internalNotice": "dismissed label and opening preserve the terminal state"
+    },
+    {
+      "permissionRecovery": "initial denial followed by grant in settings recovers on focus without reload"
     }
   ],
   "errors": [],
-  "checkedAt": "2026-11-17T22:04:48.173Z"
+  "checkedAt": "2026-11-17T22:11:40.830Z"
 }
