@@ -1,4 +1,4 @@
-import { SelectFilter } from "@chama/ui/composites";
+import { SelectFilter } from "@chama/ui/select-filter";
 import { useState } from "react";
 
 function SelectFilterDemo() {

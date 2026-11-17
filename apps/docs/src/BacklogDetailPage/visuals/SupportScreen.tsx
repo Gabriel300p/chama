@@ -13,7 +13,7 @@ export function SupportScreen() {
 						Pedido de apoio
 					</p>
 					<div className="mt-6 flex items-center gap-3">
-						<span className="grid size-12 place-items-center rounded-full bg-primary/15 font-display text-xl">
+						<span className="grid size-12 place-items-center rounded-full bg-editorial-soft font-display text-xl">
 							G
 						</span>
 						<div>
@@ -29,7 +29,7 @@ export function SupportScreen() {
 					</div>
 				</div>
 				<ArrowRightIcon
-					className="mx-auto rotate-90 text-brand-link md:rotate-0"
+					className="mx-auto rotate-90 text-editorial md:rotate-0"
 					size={30}
 				/>
 				<div className="rounded-2xl bg-success/10 p-6 md:col-span-3">

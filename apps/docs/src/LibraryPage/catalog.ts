@@ -1,8 +1,6 @@
 import { ExtendedEntries } from "./extended-catalog";
 
 export interface Entry {
-	name: string;
-	description: string;
 	usage: string;
 	variants: string[];
 	accessibility: string[];
@@ -12,8 +10,6 @@ export interface Entry {
 export const LibraryEntries: Record<string, Entry> = {
 	...ExtendedEntries,
 	"/components/select": {
-		name: "Select",
-		description: "Seleção nativa com a receita preenchida da biblioteca.",
 		usage:
 			"Escolher uma opção em um conjunto curto. O componente encaminha os atributos nativos e não contém regras de negócio.",
 		variants: [
@@ -37,8 +33,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: '<Select id="situacao" value={value} onChange={onChange}>\n  <option value="pending">Aguardando retorno</option>\n</Select>',
 	},
 	"/components/textarea": {
-		name: "Textarea",
-		description: "Entrada nativa de texto com múltiplas linhas.",
 		usage:
 			"Registrar uma mensagem ou contexto que precisa de mais espaço. A composição define limites, validação e ajuda.",
 		variants: [
@@ -61,9 +55,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: '<Textarea id="mensagem" rows={4} value={value}\n  onChange={onChange} aria-describedby="mensagem-help" />',
 	},
 	"/components/field": {
-		name: "Field",
-		description:
-			"Rótulo, controle e mensagem de ajuda ou erro em uma composição.",
 		usage:
 			"Agrupar a identificação do campo e a mensagem relacionada. O controle é fornecido como children; a validação pertence ao formulário.",
 		variants: [
@@ -93,9 +84,6 @@ export const LibraryEntries: Record<string, Entry> = {
 	},
 
 	"/components/brand": {
-		name: "Brand",
-		description:
-			"A assinatura aprovada em vetor, com compatibilidade para os usos anteriores.",
 		usage:
 			"Identificar o produto e oferecer retorno ao início. Use variant=approved para a identidade atual, com o tema opcional da biblioteca.",
 		variants: [
@@ -124,9 +112,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: '<Brand variant="approved" compact={false} />',
 	},
 	"/components/modal": {
-		name: "Modal",
-		description:
-			"Diálogo controlado com título, descrição, fechamento e retorno de foco.",
 		usage:
 			"Apresentar uma tarefa ou detalhe que precisa de uma camada própria. Conteúdo extenso continua rolável, inclusive no celular.",
 		variants: [
@@ -148,8 +133,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: '<Modal open={open} onOpenChange={setOpen}\n  title="Contexto do contato" description="Exemplo local">\n  <p>Informação do contato.</p>\n</Modal>',
 	},
 	"/components/pagination": {
-		name: "Pagination",
-		description: "Navegação controlada entre páginas de contatos.",
 		usage:
 			"Dividir uma coleção em páginas quando o total ultrapassar o tamanho escolhido. A composição mantém a página dentro dos limites ao mudar dados ou filtros.",
 		variants: [
@@ -171,8 +154,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: "<Pagination page={page} total={25}\n  pageSize={10} onChange={setPage} />",
 	},
 	"/components/metric-card": {
-		name: "MetricCard",
-		description: "Uma medida com rótulo, contexto e tendência opcional.",
 		usage:
 			"Destacar um indicador com sua unidade e contexto. Cor de tendência não substitui significado; uma alta não é necessariamente positiva.",
 		variants: [
@@ -200,9 +181,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: '<MetricCard label="Contatos demonstrativos" value="42"\n  tone="info" description="Exemplo sem dados de operação"\n  trend={{ label: "Variação", value: "+4", tone: "neutral" }} />',
 	},
 	"/components/contact-detail": {
-		name: "ContactDetail",
-		description:
-			"Detalhe de contato em diálogo, com mensagem, situação, participantes e atividade.",
 		usage:
 			"Consultar o contexto de um contato sem sair da lista. A tela é de leitura e não confirma atendimento nem realiza ligações.",
 		variants: [
@@ -232,8 +210,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: "<ContactDetail contact={selectedContact}\n  close={() => setSelectedContact(undefined)} />",
 	},
 	"/components/app-home-header": {
-		name: "AppHomeHeader",
-		description: "Saudação com nome de exibição e área opcional de ações.",
 		usage:
 			"Abrir uma tela inicial do app com uma saudação direta. O componente usa h1; sua demonstração fica em um documento isolado.",
 		variants: [
@@ -255,9 +231,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: '<AppHomeHeader greeting="Bom dia" userName="Joana Silva"\n  rightSlot={<Button>Ajuda</Button>} />',
 	},
 	"/components/dashboard-shell": {
-		name: "DashboardShell",
-		description:
-			"Estrutura de tela com navegação, barra superior e conteúdo rolável.",
 		usage:
 			"Compor uma tela de operação. Sidebar, topBar, navegação mobile e conteúdo são fornecidos pela aplicação; a estrutura não cria rotas nem regras de acesso.",
 		variants: [
@@ -286,8 +259,6 @@ export const LibraryEntries: Record<string, Entry> = {
 		code: "<DashboardShell sidebar={<Sidebar />} topBar={<TopBar />}\n  mobileNavigation={<MobileNav />}>\n  <Content />\n</DashboardShell>",
 	},
 	"/components/state-transition": {
-		name: "StateTransition",
-		description: "Transição de conteúdo quando sua identidade muda.",
 		usage:
 			"Ajudar a perceber uma troca de estado ou conteúdo. Use onde há uma mudança significativa, sem animar a entrada de todos os blocos de uma página.",
 		variants: [

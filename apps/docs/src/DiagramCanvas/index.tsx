@@ -1,16 +1,19 @@
-import { Button } from "@chama/ui";
+import { Button } from "@chama/ui/button";
 import { useEffect, useId, useRef, useState } from "react";
+import type { DiagramModel } from "../content/diagram-model";
 import type { DiagramSheet } from "../content/diagram-types";
 import { DiagramEdge } from "../DiagramEdge";
 import { DiagramNode } from "../DiagramNode";
 
 function DiagramCanvas({
 	sheet,
+	model,
 	selected,
 	select,
 	panelId,
 }: {
 	sheet: DiagramSheet;
+	model: DiagramModel;
 	selected: string;
 	select: (id: string) => void;
 	panelId: string;
@@ -210,7 +213,8 @@ function DiagramCanvas({
 						<DiagramEdge
 							key={edge.id}
 							edge={edge}
-							nodes={sheet.nodes}
+							source={model.nodesById.get(edge.source)}
+							target={model.nodesById.get(edge.target)}
 							markerId={markerId}
 						/>
 					))}

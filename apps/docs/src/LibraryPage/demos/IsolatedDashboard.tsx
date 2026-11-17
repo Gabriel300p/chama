@@ -1,4 +1,7 @@
-import { Brand, Button, DashboardShell, MetricCard } from "@chama/ui";
+import { Brand } from "@chama/ui/brand";
+import { Button } from "@chama/ui/button";
+import { DashboardShell } from "@chama/ui/dashboard-shell";
+import { MetricCard } from "@chama/ui/metric-card";
 
 import { useState } from "react";
 

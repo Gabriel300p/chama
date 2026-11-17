@@ -1,7 +1,9 @@
-import { Button, Modal } from "@chama/ui";
+import { Button } from "@chama/ui/button";
+import { Modal } from "@chama/ui/modal";
 import { useLocation } from "@tanstack/react-router";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { DiagramDownloads } from "../content/diagram-downloads";
+import { indexDiagram } from "../content/diagram-model";
 import type {
 	DiagramExplanation,
 	DiagramSheet,
@@ -38,6 +40,7 @@ function DiagramExplorer({
 			(item) =>
 				item.id === (position?.hash === hash ? position.sheet : requested),
 		) ?? sheets[0];
+	const model = useMemo(() => indexDiagram(sheet), [sheet]);
 	const firstNode =
 		sheet.nodes.find((node) => node.interactive !== false) ?? sheet.nodes[0];
 	const selected =
@@ -52,12 +55,14 @@ function DiagramExplorer({
 			<DiagramCanvas
 				key={`${sheet.id}-${expanded}`}
 				sheet={sheet}
+				model={model}
 				selected={selected}
 				select={(node) => navigate(sheet.id, node)}
 				panelId={`${panelId}-${expanded}`}
 			/>
 			<DiagramDetail
 				sheet={sheet}
+				model={model}
 				selected={selected}
 				explanations={explanations}
 				navigate={navigate}

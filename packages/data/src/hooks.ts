@@ -1,9 +1,9 @@
-import type { Contact, RequestData } from "@chama/domain";
+import { ContactServiceError, type Contact, type RequestData } from "@chama/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContactRuntime } from "./context";
 import { contactKeys } from "./query-keys";
 
-function useContacts(storeId?: string) {
+function useContacts(storeId?: string, { recovery = false }: { recovery?: boolean } = {}) {
 	const { service, id } = useContactRuntime();
 	return useQuery({
 		queryKey: contactKeys.list(id, storeId),
@@ -15,8 +15,22 @@ function useContacts(storeId?: string) {
 		},
 		staleTime: 30000,
 		// SSE is immediate; visible-tab reads recover missed events or failed refreshes.
-		refetchInterval: 15000,
-		refetchOnWindowFocus: "always",
+		refetchInterval: (query) =>
+			!recovery || query.state.status === "error"
+				? 15000
+				: service.subscribe
+					? false
+					: 15000,
+		refetchOnWindowFocus: recovery ? !service.subscribe : "always",
+		refetchOnReconnect: !(recovery && service.subscribe),
+		networkMode: recovery ? "online" : "always",
+		retry: recovery
+			? (failures, error) =>
+					failures < 2 &&
+					error instanceof ContactServiceError &&
+					["unavailable", "session_changed"].includes(error.code)
+			: false,
+		retryDelay: (attempt) => (attempt === 0 ? 1000 : 3000),
 	});
 }
 function useCreateContact() {
@@ -59,6 +73,7 @@ function useConfirmContact() {
 			service.confirm(input.id, input.courierId),
 		onSuccess: () =>
 			client.invalidateQueries({ queryKey: contactKeys.all(id) }),
+		onError: () => client.invalidateQueries({ queryKey: contactKeys.all(id) }),
 	});
 }
 export { useContacts, useCreateContact, useConfirmContact };

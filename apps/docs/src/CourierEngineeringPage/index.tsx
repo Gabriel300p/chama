@@ -1,65 +1,79 @@
 import { Link } from "@tanstack/react-router";
-import body from "../../../../docs/architecture/entregador-finalizacao.md?raw";
+import source from "../../../../docs/architecture/entregador-finalizacao.md?url&no-inline";
+import body from "../content/engineering/entregador.md?raw";
 import { DocPage } from "../DocPage";
-import { DocumentContent } from "../DocumentContent";
+import { documentSections } from "../DocumentContent/sections";
 import { AuditEvidence } from "./AuditEvidence";
+import { CourierShowcase } from "./CourierShowcase";
 
-const sections = body
-	.split(/^## /m)
-	.slice(1)
-	.map((part) => {
-		const newline = part.indexOf("\n");
-		const title = part.slice(0, newline);
-		return {
-			id: title
-				.normalize("NFD")
-				.replace(/[\u0300-\u036f]/g, "")
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, "-")
-				.replace(/-$/, ""),
-			title,
-			content: <DocumentContent markdown={part.slice(newline + 1)} />,
-		};
-	});
+const sections = documentSections(body);
+
 export function CourierEngineeringPage() {
 	return (
 		<DocPage
 			category="Engenharia / Entregador"
 			title="Uma conversa. Um estado confiável."
-			description="O que o código resolve, como foi refatorado e o que medimos. Exemplos antes/depois, recuperação de conexão e limites claros da demonstração."
+			description="Do aviso ao retorno para a loja: uma conversa com contexto, confirmação própria e histórico por perto. Veja a experiência no celular e como ela foi aprimorada."
 			sections={[
 				{
-					id: "situacao",
-					title: "Implementado, verificado e ainda pendente",
+					id: "demonstracao",
+					title: "Conheça o Entregador atual",
 					content: (
 						<>
-							<p>
-								A demonstração mantém a interface escolhida e passa a tratar
-								espera, conexão e dados anteriores de forma consistente. Testes
-								de navegador e inspeção visual estão separados dos testes
-								físicos obrigatórios em Android e iPhone.
-							</p>
 							<p>
 								<a
 									href="https://chama-entregador.vercel.app/"
 									target="_blank"
 									rel="noreferrer"
 								>
-									Abrir o Entregador publicado ↗
+									Abrir o Entregador publicado (nova aba) ↗
 								</a>{" "}
 								·{" "}
 								<Link to="/design/evolution/entregador">
 									Percorrer a evolução visual
 								</Link>
 							</p>
+							<CourierShowcase />
 						</>
+					),
+				},
+				{
+					id: "roteiro",
+					title: "Um roteiro para experimentar",
+					content: (
+						<ol>
+							<li>
+								Abra um pedido pendente e confira a loja, a mensagem, o telefone
+								e o tempo de espera.
+							</li>
+							<li>
+								Use as setas do carrossel ou a lista para mudar de conversa.
+							</li>
+							<li>
+								A ação Ligar abre o discador. Depois da conversa, use a
+								confirmação do card para registrar o atendimento.
+							</li>
+							<li>
+								Consulte uma conversa anterior e abra a opção de instalação para
+								conhecer o acesso pelo celular.
+							</li>
+						</ol>
 					),
 				},
 				...sections,
 				{
 					id: "evidencias",
-					title: "Evidências para consultar",
-					content: <AuditEvidence />,
+					title: "Consultar as evidências",
+					content: (
+						<>
+							<p>
+								<a href={source} download="entregador-avaliacao.md">
+									Avaliação completa e código antes/depois
+								</a>
+							</p>
+							<AuditEvidence />
+						</>
+					),
 				},
 			]}
 		/>

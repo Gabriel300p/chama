@@ -1,1 +1,1 @@
-export { Button } from "@chama/ui";
+export { Button } from "@chama/ui/button";

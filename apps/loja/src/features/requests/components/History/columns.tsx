@@ -7,7 +7,6 @@ import {
 import { Button } from "@chama/ui/primitives";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { formatRequestedAt } from "../../model/history";
-import { Styles } from "./styles";
 
 function historyColumns(
 	open: (id: string) => void,
@@ -32,10 +31,12 @@ function historyColumns(
 			id: "message",
 			meta: { label: "Mensagem" },
 			accessorKey: "message",
-			header: () => <span className={Styles.messageHeader}>Mensagem</span>,
+			header: () => <span className="block text-left">Mensagem</span>,
 			enableSorting: false,
 			cell: ({ row }) => (
-				<p className={Styles.message}>{row.original.message}</p>
+				<p className="line-clamp-2 min-w-40 max-w-96 break-words text-sm leading-relaxed text-muted-foreground">
+					{row.original.message}
+				</p>
 			),
 		},
 		{

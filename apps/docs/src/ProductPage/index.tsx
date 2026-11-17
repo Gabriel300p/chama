@@ -1,3 +1,4 @@
+import photo from "@chama/assets/brand/photos/loja-editorial-v21.webp";
 import { Link } from "@tanstack/react-router";
 import { DocPage } from "../DocPage";
 import { SourceNote } from "../SourceNote";
@@ -13,20 +14,38 @@ function ProductPage() {
 					id: "problema",
 					title: "Problema e oportunidade",
 					content: (
-						<>
-							<p>
-								No cenário last-mile da WeFind, lojas parceiras entram em
-								contato pelo telefone pessoal dos entregadores. O histórico fica
-								disperso e dados pessoais se expõem. Uma mensagem isolada também
-								perde referência, responsável e contexto.
-							</p>
-							<p>
-								A hipótese do Chama é reunir o pedido de retorno em um registro
-								compreensível: quem espera, o que precisa combinar e por qual
-								número pode receber a ligação. O produto apoia o contato; a
-								solução da entrega continua fora do aplicativo.
-							</p>
-						</>
+						<div
+							data-problem-layout
+							className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-7"
+						>
+							<figure data-portrait className="m-0 min-w-0">
+								<img
+									src={photo}
+									width="1122"
+									height="1402"
+									alt="Lojista na entrada do comércio, em cena ilustrativa criada com IA"
+									className="block h-auto w-full rounded-2xl"
+								/>
+								<figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+									Cena ilustrativa criada com IA. O contexto vem do briefing do
+									desafio.
+								</figcaption>
+							</figure>
+							<div className="min-w-0">
+								<p>
+									Na última etapa da entrega da WeFind, lojas parceiras entram
+									em contato pelo telefone pessoal dos entregadores. O histórico
+									fica disperso e dados pessoais se expõem. Uma mensagem isolada
+									também perde referência, responsável e contexto.
+								</p>
+								<p>
+									A hipótese do Chama é reunir o pedido de retorno em um
+									registro compreensível: quem espera, o que precisa combinar e
+									por qual número pode receber a ligação. O produto apoia o
+									contato; a solução da entrega continua fora do aplicativo.
+								</p>
+							</div>
+						</div>
 					),
 				},
 				{
@@ -124,13 +143,19 @@ function ProductPage() {
 							</p>
 							<p>
 								Loja e Admin são experiências web desktop responsivas.
-								Entregador é orientado ao celular; PWA é uma intenção
-								especificada, ainda sem instalação implementada na revisão Nx.
+								Entregador é orientado ao celular e possui manifesto e
+								instruções de instalação PWA publicados. A validação em
+								aparelhos reais segue pendente.
 							</p>
 							<p>
 								Não fazem parte deste recorte: mapa, rastreamento, catálogo de
-								pedidos, chat, push externo, banco operacional, autenticação de
-								produção ou cadastro avançado de participantes.
+								pedidos, chat, banco operacional, autenticação de produção ou
+								cadastro avançado de participantes.
+							</p>
+							<p>
+								O Web Push do Entregador foi incluído como extensão da
+								demonstração. A entrega e a abertura dos avisos em aparelhos
+								reais ainda estão em validação.
 							</p>
 							<p>
 								<Link to="/product/delivery">

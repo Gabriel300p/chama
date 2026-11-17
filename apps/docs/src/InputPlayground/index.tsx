@@ -1,4 +1,5 @@
-import { Button, Input } from "@chama/ui";
+import { Button } from "@chama/ui/button";
+import { Input } from "@chama/ui/input";
 import { useId, useRef, useState } from "react";
 
 function InputPlayground() {

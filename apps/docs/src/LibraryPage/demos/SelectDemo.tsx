@@ -1,4 +1,4 @@
-import { Select } from "@chama/ui";
+import { Select } from "@chama/ui/select";
 import { useId, useState } from "react";
 export function SelectDemo() {
 	const id = useId();

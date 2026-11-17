@@ -11,6 +11,48 @@ function DecisionsPage() {
 			description="As decisões ligam o problema ao comportamento esperado. A adoção de uma escolha não comprova sua implementação ou validação com usuários."
 			sections={[
 				{
+					id: "escolhas",
+					title: "Decisões que atravessam o ciclo",
+					content: (
+						<>
+							<p>
+								Os trechos abaixo são extraídos do{" "}
+								<Link to="/rules">regras.md</Link> durante o build. A leitura
+								integral preserva a evolução e as justificativas anteriores.
+							</p>
+							<section
+								className="docs-table"
+								aria-label="Situações e decisões"
+								// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
+								tabIndex={0}
+							>
+								<table data-testid="canonical-decisions">
+									<thead>
+										<tr>
+											<th>ID</th>
+											<th>Decisão canônica</th>
+											<th>Consequência</th>
+										</tr>
+									</thead>
+									<tbody>
+										{CanonicalDecisions.map((item) => (
+											<tr key={item.id}>
+												<th>
+													<Link to="/rules" hash="source">
+														{item.id}
+													</Link>
+												</th>
+												<td>{item.decision}</td>
+												<td>{item.impact}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</section>
+						</>
+					),
+				},
+				{
 					id: "convencoes",
 					title: "Como interpretar cada situação",
 					content: (
@@ -55,48 +97,6 @@ function DecisionsPage() {
 								</tbody>
 							</table>
 						</section>
-					),
-				},
-				{
-					id: "escolhas",
-					title: "Decisões que atravessam o ciclo",
-					content: (
-						<>
-							<p>
-								Os trechos abaixo são extraídos do{" "}
-								<Link to="/rules">regras.md</Link> durante o build. A leitura
-								integral preserva a evolução e as justificativas anteriores.
-							</p>
-							<section
-								className="docs-table"
-								aria-label="Situações e decisões"
-								// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access on narrow screens.
-								tabIndex={0}
-							>
-								<table data-testid="canonical-decisions">
-									<thead>
-										<tr>
-											<th>ID</th>
-											<th>Decisão canônica</th>
-											<th>Consequência</th>
-										</tr>
-									</thead>
-									<tbody>
-										{CanonicalDecisions.map((item) => (
-											<tr key={item.id}>
-												<th>
-													<Link to="/rules" hash="source">
-														{item.id}
-													</Link>
-												</th>
-												<td>{item.decision}</td>
-												<td>{item.impact}</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
-							</section>
-						</>
 					),
 				},
 				{

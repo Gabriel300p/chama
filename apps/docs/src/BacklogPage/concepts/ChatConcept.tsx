@@ -4,7 +4,7 @@ export function ChatConcept() {
 	return (
 		<div className="w-full max-w-xs space-y-3 rounded-2xl bg-secondary p-5 text-xs text-foreground shadow-sm">
 			<div className="flex items-center gap-3">
-				<span className="grid size-9 place-items-center rounded-xl bg-primary/15 font-semibold">
+				<span className="grid size-9 place-items-center rounded-xl bg-editorial-soft font-semibold">
 					Z
 				</span>
 				<div>
@@ -18,7 +18,7 @@ export function ChatConcept() {
 			<p className="ml-5 rounded-xl bg-success/10 p-3 leading-relaxed">
 				Já posso conversar com você.
 			</p>
-			<p className="flex items-center gap-2 pt-1 text-brand-link">
+			<p className="flex items-center gap-2 pt-1 text-editorial">
 				<SparkleIcon size={15} weight="fill" /> Auxílio de IA · em exploração
 			</p>
 		</div>

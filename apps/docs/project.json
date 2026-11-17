@@ -1,75 +1,107 @@
 {
-	"name": "docs",
-	"projectType": "application",
-	"sourceRoot": "apps/docs/src",
-	"tags": ["type:app", "scope:docs"],
-	"targets": {
-		"dev": {
-			"executor": "nx:run-commands",
-			"options": {
-				"command": "vite --config apps/docs/vite.config.ts"
-			}
-		},
-		"preview": {
-			"executor": "nx:run-commands",
-			"options": {
-				"command": "vite preview --config apps/docs/vite.config.ts"
-			}
-		},
-		"build": {
-			"executor": "nx:run-commands",
-			"options": {
-				"command": "vite build --config apps/docs/vite.config.ts"
-			},
-			"outputs": ["{workspaceRoot}/apps/docs/dist"],
-			"inputs": [
-				"default",
-				"^default",
-				"shared",
-				"{workspaceRoot}/docs/product/rules.md",
-				"{workspaceRoot}/docs/definicao-chama/04-decisoes-backlog.md",
-				"{workspaceRoot}/docs/entrega-chama/diagramas-v04/*.pdf",
-				"{workspaceRoot}/docs/entrega-chama/diagramas-v04/*.zip",
-				"{workspaceRoot}/docs/entrega-chama/marco-02/pacotes/*.pdf",
-				"{workspaceRoot}/docs/entrega-chama/marco-02/pacotes/*.zip",
-				"{workspaceRoot}/docs/evidence/chama-foundation-v01/product-smoke.json",
-				"{workspaceRoot}/docs/evidence/chama-docs-animated-theme/report.json",
-				"{workspaceRoot}/docs/entrega-chama/portal-notion.md",
-				"{workspaceRoot}/docs/entrega-chama/marco-02/conteudo/*.md",
-				"{workspaceRoot}/docs/entrega-chama/marco-02/jornadas.md",
-				"{workspaceRoot}/docs/entrega-chama/marco-02/matrizes.md",
-				"{workspaceRoot}/docs/entrega-chama/central-ampliada/*.md",
-				"{workspaceRoot}/docs/entrega-chama/marco-02/originais/*.drawio",
-				"{workspaceRoot}/docs/entrega-chama/diagramas-v04/originais/*.drawio",
-				"{workspaceRoot}/docs/architecture/README.md",
-				"{workspaceRoot}/docs/definicao-chama/08-ia-sintese.md",
-				"{workspaceRoot}/docs/definicao-chama/09-ia-diario.md",
-				"{workspaceRoot}/docs/evidence/chama-shared-service/**/*",
-				"{workspaceRoot}/docs/brand/releases/**/*",
-				"{workspaceRoot}/tools/brand/stage.py",
-				"{workspaceRoot}/docs/evidence/entregador-evolution/**/*",
-				"{workspaceRoot}/docs/architecture/entregador-finalizacao.md",
-				"{workspaceRoot}/docs/evidence/courier-finalization/**/*"
-			]
-		},
-		"typecheck": {
-			"executor": "nx:run-commands",
-			"options": {
-				"command": "tsc -p apps/docs/tsconfig.json"
-			}
-		},
-		"lint": {
-			"executor": "nx:run-commands",
-			"options": {
-				"command": "biome check apps/docs/src"
-			}
-		}
-	},
-	"namedInputs": {
-		"default": [
-			"{projectRoot}/**/*",
-			"!{projectRoot}/dist/**/*",
-			"!{projectRoot}/.brand-assets/**/*"
-		]
-	}
+  "name": "docs",
+  "projectType": "application",
+  "sourceRoot": "apps/docs/src",
+  "tags": [
+    "type:app",
+    "scope:docs"
+  ],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite --config apps/docs/vite.config.ts"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite preview --config apps/docs/vite.config.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite build --config apps/docs/vite.config.ts"
+      },
+      "outputs": [
+        "{workspaceRoot}/apps/docs/dist"
+      ],
+      "inputs": [
+        "default",
+        "^default",
+        "shared",
+        "{workspaceRoot}/docs/product/rules.md",
+        "{workspaceRoot}/docs/definicao-chama/04-decisoes-backlog.md",
+        "{workspaceRoot}/docs/entrega-chama/diagramas-v04/*.pdf",
+        "{workspaceRoot}/docs/entrega-chama/diagramas-v04/*.zip",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/pacotes/*.pdf",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/pacotes/*.zip",
+        "{workspaceRoot}/docs/evidence/chama-foundation-v01/product-smoke.json",
+        "{workspaceRoot}/docs/evidence/chama-docs-animated-theme/report.json",
+        "{workspaceRoot}/docs/entrega-chama/portal-notion.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/conteudo/*.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/jornadas.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/matrizes.md",
+        "{workspaceRoot}/docs/entrega-chama/central-ampliada/*.md",
+        "{workspaceRoot}/docs/entrega-chama/marco-02/originais/*.drawio",
+        "{workspaceRoot}/docs/entrega-chama/diagramas-v04/originais/*.drawio",
+        "{workspaceRoot}/docs/architecture/README.md",
+        "{workspaceRoot}/docs/architecture/central-refatoracao.md",
+ "{workspaceRoot}/docs/evidence/chama-central-review/benchmark.json",
+        "{workspaceRoot}/docs/definicao-chama/08-ia-sintese.md",
+        "{workspaceRoot}/docs/definicao-chama/09-ia-diario.md",
+        "{workspaceRoot}/docs/evidence/chama-shared-service/**/*",
+        "{workspaceRoot}/docs/brand/releases/**/*",
+        "{workspaceRoot}/tools/brand/stage.py",
+        "{workspaceRoot}/docs/evidence/entregador-evolution/**/*",
+        "{workspaceRoot}/docs/architecture/entregador-finalizacao.md",
+        "{workspaceRoot}/docs/evidence/courier-finalization/**/*",
+        "{workspaceRoot}/docs/architecture/public-demo.md",
+        "{workspaceRoot}/docs/engineering/**/*",
+        "{workspaceRoot}/docs/templates/*.md",
+        "{workspaceRoot}/docs/architecture/admin-finalizacao.md",
+        "{workspaceRoot}/docs/evidence/admin-finalization/**/*",
+        "{workspaceRoot}/docs/architecture/loja-finalizacao.md",
+        "{workspaceRoot}/docs/evidence/chama-loja-card-flow/final-review/**/*",
+        "{workspaceRoot}/docs/evidence/chama-loja-central/*.png",
+        "{workspaceRoot}/docs/evidence/chama-engineering-showcases/*.png"
+      ]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/docs/tsconfig.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "biome check apps/docs/src"
+      }
+    },
+    "technical-inventory": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/quality/technical-inventory.mjs --check"
+      },
+      "inputs": [
+        "{workspaceRoot}/docs/engineering/**/*",
+        "{workspaceRoot}/tools/quality/technical-inventory.mjs"
+      ]
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run apps/docs/src --environment node"
+      }
+    }
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/dist/**/*",
+      "!{projectRoot}/.brand-assets/**/*"
+    ]
+  }
 }

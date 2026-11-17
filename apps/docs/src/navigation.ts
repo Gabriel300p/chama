@@ -1,131 +1,110 @@
 import { BACKLOG_PATH, BacklogRoutes } from "./content/backlog-routes";
+import {
+	type GroupId,
+	type PageDefinition,
+	PageGroups,
+	PageRegistry,
+	PageSections,
+	type SectionId,
+} from "./page-registry";
 
-const Navigation = [
-	{ group: "Início", label: "Product Case", path: "/" },
-	{ group: "Produto", label: "Visão do produto", path: "/product/overview" },
-	{ group: "Produto", label: "Jornada do contato", path: "/product/journey" },
-	{
-		group: "Produto",
-		label: "Critérios e rastreabilidade",
-		path: "/product/traceability",
-	},
-	{ group: "Produto", label: "Decisões", path: "/product/decisions" },
+export { SOURCE } from "./content/source";
 
-	{ group: "Produto", label: "Entrega atual", path: "/product/delivery" },
-	{ group: "Produto", label: "Backlog e evoluções", path: "/product/backlog" },
-	{ group: "Produto", label: "Regras canônicas", path: "/rules" },
-	{
-		group: "Processo de design",
-		label: "Evolução do Entregador",
-		path: "/design/evolution/entregador",
-	},
-	{
-		group: "Engenharia",
-		label: "Construção com IA",
-		path: "/engineering/process",
-	},
-	{
-		group: "Engenharia",
-		label: "Arquitetura e responsabilidades",
-		path: "/engineering/architecture",
-	},
-	{
-		group: "Engenharia",
-		label: "Entregador: código e qualidade",
-		path: "/engineering/entregador",
-	},
-	{ group: "Marca", label: "Visão geral", path: "/brand" },
-	...[
-		["identidade", "Identidade visual"],
-		["expressao", "Expressão"],
-		["aplicacoes", "Aplicações"],
-		["arquivos", "Arquivos"],
-		["evolucao", "Evolução"],
-	].map(([path, label]) => ({ group: "Marca", label, path: `/brand/${path}` })),
-	{ group: "Fundamentos", label: "Visão e tokens", path: "/foundations" },
-	...[
-		["colors", "Cores e temas"],
-		["typography", "Tipografia de interface"],
-		["layout", "Espaço e superfícies"],
-		["interaction", "Interação e acessibilidade"],
-	].map(([path, label]) => ({
-		group: "Fundamentos",
-		label,
-		path: `/foundations/${path}`,
-	})),
-	{ group: "Componentes", label: "Catálogo completo", path: "/components" },
-	{ group: "Componentes", label: "Button", path: "/components/button" },
-	{ group: "Componentes", label: "Input", path: "/components/input" },
-	{ group: "Componentes", label: "Status", path: "/components/status" },
-	{ group: "Componentes", label: "Feedback", path: "/components/feedback" },
-	...[
-		["brand", "Brand"],
-		["select", "Select"],
-		["textarea", "Textarea"],
-		["field", "Field"],
-		["modal", "Modal"],
-		["pagination", "Pagination"],
-		["metric-card", "MetricCard"],
-		["contact-detail", "ContactDetail"],
-		["app-home-header", "AppHomeHeader"],
-		["dashboard-shell", "DashboardShell"],
-		["state-transition", "StateTransition"],
-		["data-table", "DataTable"],
-		["data-pagination", "DataPagination"],
-		["text-filter", "TextFilter"],
-		["select-filter", "SelectFilter"],
-		["filter-toolbar", "FilterToolbar"],
-		["column-visibility", "ColumnVisibility"],
-		["export-csv", "ExportCsv"],
-		["toast", "Toast"],
-		["service-notice", "ServiceNotice"],
-	].map(([path, label]) => ({
-		group: "Componentes",
-		label,
-		path: `/components/${path}`,
-	})),
-	{
-		group: "Padrões",
-		label: "Solicitar contato",
-		path: "/patterns/contact-request",
-	},
-	{
-		group: "Padrões",
-		label: "Retornar e confirmar",
-		path: "/patterns/return-and-confirm",
-	},
-	{
-		group: "Padrões",
-		label: "Acompanhar na operação",
-		path: "/patterns/admin-follow-up",
-	},
-	{
-		group: "Padrões",
-		label: "Apoio e ciência",
-		path: "/patterns/operational-support",
-	},
-	{
-		group: "Padrões",
-		label: "Disponibilidade da loja",
-		path: "/patterns/store-availability",
-	},
-	{ group: "Padrões", label: "Estados e transições", path: "/patterns/states" },
-];
-const Groups = [
-	...new Set(
-		Navigation.filter((item) => item.path !== "/").map((item) => item.group),
-	),
-];
-const ReadingOrder = Navigation.filter((item) => item.path !== "/rules");
-const SOURCE =
-	"https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-v1/";
-const PageNavigation = [
+export interface NavigationItem {
+	id: string;
+	group: string;
+	groupId?: GroupId;
+	label: string;
+	path: string;
+	section?: string;
+	sectionId?: SectionId;
+}
+export interface NavigationSection {
+	id: SectionId;
+	label: string;
+	items: NavigationItem[];
+}
+export interface NavigationGroup {
+	id: GroupId;
+	label: string;
+	items: NavigationItem[];
+	sections: NavigationSection[];
+}
+const groupsById = new Map(PageGroups.map((group) => [group.id, group]));
+const sectionsById = new Map(
+	PageSections.map((section) => [section.id, section]),
+);
+const productGroup = groupsById.get("product");
+if (!productGroup) throw new Error("Grupo do produto ausente");
+function metadata(page: PageDefinition): NavigationItem {
+	return {
+		id: page.id,
+		path: page.path,
+		label: page.label,
+		groupId: page.groupId,
+		group: page.groupId
+			? (groupsById.get(page.groupId)?.label ?? "")
+			: "Início",
+		sectionId: page.sectionId,
+		section: page.sectionId
+			? sectionsById.get(page.sectionId)?.label
+			: undefined,
+	};
+}
+const allPages = PageRegistry.map(metadata);
+export const Navigation = allPages.filter(
+	(_, index) => PageRegistry[index].inMenu !== false,
+);
+export const Groups = PageGroups.map((group) => group.label);
+export const ReadingOrder = allPages.filter(
+	(_, index) =>
+		PageRegistry[index].inMenu !== false &&
+		PageRegistry[index].inReading !== false,
+);
+export const PageNavigation: NavigationItem[] = [
+	...allPages,
 	...BacklogRoutes.map((item) => ({
-		group: "Produto",
+		id: `backlog-${item.id}`,
+		groupId: "product" as const,
+		group: productGroup.label,
 		label: item.label,
 		path: `${BACKLOG_PATH}/${item.slug}`,
 	})),
-	...Navigation,
-	{ group: "Marca", label: "Movimento da marca", path: "/brand/movimento" },
 ];
-export { Navigation, PageNavigation, Groups, ReadingOrder, SOURCE };
+export const PagesByPath: ReadonlyMap<string, NavigationItem> = new Map(
+	PageNavigation.map((page) => [page.path, page]),
+);
+export const ReadingPosition: ReadonlyMap<string, number> = new Map(
+	ReadingOrder.map((page, index) => [page.path, index]),
+);
+
+/** Materialize the editorial tree once; presentation never scans the full catalog. */
+function buildMenu(): NavigationGroup[] {
+	const groups = new Map<GroupId, NavigationGroup>(
+		PageGroups.map((group) => [
+			group.id,
+			{ ...group, items: [], sections: [] },
+		]),
+	);
+	const sections = new Map<SectionId, NavigationSection>();
+	for (const page of Navigation) {
+		if (!page.groupId) continue;
+		const group = groups.get(page.groupId);
+		if (!group) continue;
+		if (!page.sectionId) {
+			group.items.push(page);
+			continue;
+		}
+		let section = sections.get(page.sectionId);
+		if (!section) {
+			const definition = sectionsById.get(page.sectionId);
+			if (!definition) throw new Error(`Seção ausente: ${page.sectionId}`);
+			section = { ...definition, items: [] };
+			sections.set(section.id, section);
+			group.sections.push(section);
+		}
+		section.items.push(page);
+	}
+	return [...groups.values()];
+}
+export const MenuGroups = buildMenu();

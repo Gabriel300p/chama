@@ -41,6 +41,25 @@ function TraceabilityPage() {
 			description="O que cada compromisso exige, onde o comportamento está especificado e como conferir no produto."
 			sections={[
 				{
+					id: "fechamento-admin",
+					title: "Conferência atual do teste prático",
+					content: (
+						<>
+							<p>
+								CA01–CA11 relacionam o briefing ao fluxo executável. A revisão
+								atual distingue requisitos atendidos, evidências automatizadas e
+								pendências externas. A matriz histórica abaixo continua
+								preservada; não é o relatório desta versão.
+							</p>
+							<p>
+								<Link to="/engineering/admin">
+									Consultar o fechamento do Admin →
+								</Link>
+							</p>
+						</>
+					),
+				},
+				{
 					id: "criterios",
 					title: "Cobertura E01–E16",
 					content: (
@@ -100,7 +119,7 @@ function TraceabilityPage() {
 					content: (
 						<>
 							<p>
-								A <Link to="/product/delivery">entrega atual</Link> reúne as
+								A <Link to="/product/delivery">versão atual</Link> reúne as
 								verificações existentes e seus limites. Testes do mock local ou
 								da documentação, isoladamente, não demonstram o mesmo registro
 								atravessando os três apps.

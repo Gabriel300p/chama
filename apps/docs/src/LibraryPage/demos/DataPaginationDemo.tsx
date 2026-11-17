@@ -1,4 +1,4 @@
-import { DataPagination } from "@chama/ui/composites";
+import { DataPagination } from "@chama/ui/data-pagination";
 import { useState } from "react";
 
 function DataPaginationDemo() {

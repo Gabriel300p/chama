@@ -6,15 +6,15 @@ import { edgeGeometry } from "./geometry";
 
 function DiagramEdge({
 	edge,
-	nodes,
+	source,
+	target,
 	markerId,
 }: {
 	edge: DiagramEdgeData;
-	nodes: DiagramNode[];
+	source: DiagramNode | undefined;
+	target: DiagramNode | undefined;
 	markerId: string;
 }) {
-	const source = nodes.find((node) => node.id === edge.source);
-	const target = nodes.find((node) => node.id === edge.target);
 	if (!source || !target) return null;
 	const geometry = edgeGeometry(edge, source, target);
 	return (

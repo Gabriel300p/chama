@@ -1,4 +1,4 @@
-import { Brand } from "@chama/ui";
+import { Brand } from "@chama/ui/brand";
 import type { ReactNode } from "react";
 
 export function ScreenFrame({

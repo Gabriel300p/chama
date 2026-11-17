@@ -1,4 +1,4 @@
-import { demoOrigin, ProductApps } from "../content/presentation";
+import { demoOrigin, ProductApps } from "../content/product-apps";
 
 function DemoLinks() {
 	return (

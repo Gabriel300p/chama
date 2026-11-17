@@ -1,5 +1,5 @@
-import { Select } from "@chama/ui";
-import { ServiceNotice } from "@chama/ui/composites";
+import { Select } from "@chama/ui/select";
+import { ServiceNotice } from "@chama/ui/service-notice";
 import { useState } from "react";
 
 function ServiceNoticeDemo() {

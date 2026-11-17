@@ -2,11 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { ArtifactRoutes } from "../content/artifacts";
 
 function InlineContent({ text }: { text: string }) {
-	const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g);
+	let offset = 0;
+	const parts = text
+		.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g)
+		.map((part) => {
+			const token = { id: `inline-${offset}`, text: part };
+			offset += part.length;
+			return token;
+		});
+
 	return (
 		<>
-			{parts.map((part) => {
-				const key = part;
+			{parts.map(({ text: part, id: key }) => {
 				if (part.startsWith("**"))
 					return <strong key={key}>{part.slice(2, -2)}</strong>;
 				if (part.startsWith("`"))

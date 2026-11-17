@@ -1,6 +1,6 @@
 import { ButtonPlayground } from "../ButtonPlayground";
+import { SOURCE } from "../content/source";
 import { DocPage } from "../DocPage";
-import { SOURCE } from "../navigation";
 
 function ButtonPage() {
 	return (

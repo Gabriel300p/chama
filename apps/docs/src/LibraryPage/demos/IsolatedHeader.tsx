@@ -1,4 +1,5 @@
-import { AppHomeHeader, Button } from "@chama/ui";
+import { AppHomeHeader } from "@chama/ui/app-home-header";
+import { Button } from "@chama/ui/button";
 
 import { useState } from "react";
 

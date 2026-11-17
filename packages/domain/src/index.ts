@@ -31,7 +31,7 @@ type ContactConnectionStatus =
 	| "reconnecting"
 	| "expired";
 type ContactServiceEvent =
-	| { type: "changed"; resources?: ("contacts" | "settings")[] }
+	| { type: "changed"; resources?: ("contacts" | "settings")[]; operationChanged?: true }
 	| { type: "connection"; status: ContactConnectionStatus };
 type ResetMode = "empty" | "examples";
 interface ContactService {
@@ -40,7 +40,7 @@ interface ContactService {
 	reset?(mode: ResetMode): Promise<void>;
 	renewSession?(): Promise<void>;
 	subscribe?(listener: (event: ContactServiceEvent) => void): () => void;
-	list(signal?: AbortSignal): Promise<Contact[]>;
+	list(options?: AbortSignal | { signal?: AbortSignal }): Promise<Contact[]>;
 	create(
 		storeId: string,
 		data: RequestData,
@@ -114,3 +114,5 @@ export { ContactServiceError } from "./service-error";
 export type { ContactConnectionStatus, ContactServiceEvent };
 
 export * from "./admin-settings";
+
+export * from "./push";

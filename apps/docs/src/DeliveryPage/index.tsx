@@ -11,9 +11,9 @@ import { DocPage } from "../DocPage";
 function DeliveryPage() {
 	return (
 		<DocPage
-			category="Produto / Entrega"
+			category="Produto / Versão atual"
 			title="O que está construído hoje"
-			description="Três apps conectados a um serviço em memória, uma identidade aprovada e uma Central com componentes reais. O recorte é demonstrativo, com limites explícitos."
+			description="Explore os três apps, entenda como se conectam e confira o que já foi verificado. Esta versão é demonstrativa, com limites e próximos passos explícitos."
 			sections={[
 				{
 					id: "atual",
@@ -44,10 +44,11 @@ function DeliveryPage() {
 								<div>
 									<h3>Admin</h3>
 									<p>
-										Indicadores, filtros, detalhe, atividade, preferências de
-										tabela e configurações operacionais. Pausa por loja e tempo
-										de atenção usam o mesmo serviço dos contatos. Apoio
-										integrado continua pendente.
+										Dashboard visual, contatos, lojas e entregadores com
+										filtros, detalhe e exportação. Atividade recente integra o
+										dashboard; ajustes de tabela ficam na própria listagem.
+										Pausa por loja, reinício e tempo de atenção usam o mesmo
+										serviço dos contatos. Apoio integrado continua pendente.
 									</p>
 								</div>
 								<div>
@@ -55,14 +56,58 @@ function DeliveryPage() {
 									<p>
 										Landing React, identidade aprovada, temas claro e escuro,
 										diagramas e 24 componentes e composições documentados. No
-										portfólio público, Loja, Admin e Entregador têm interfaces
-										escuras; a alternância claro/escuro na Central não significa
-										que os três apps já ofereçam essa escolha. A evolução visual
-										do Entregador está documentada separadamente.
+										ambiente público da Central, Loja, Admin e Entregador têm
+										interfaces escuras; a alternância claro/escuro na Central
+										não significa que os três apps já ofereçam essa escolha. A
+										evolução visual do Entregador está documentada
+										separadamente.
 									</p>
 								</div>
 							</div>
 							<DemoLinks />
+						</>
+					),
+				},
+				{
+					id: "loja-qualidade",
+					title: "Loja: experiência e fechamento técnico",
+					content: (
+						<>
+							<p>
+								Formulário com revisão antes do envio, contato recolhível,
+								acompanhamento com Gabriel e histórico responsivo. A revisão
+								preserva o recibo aceito pelo servidor, reconcilia a seleção e
+								evita repetir consultas ao trocar de página.
+							</p>
+							<p>
+								<Link to="/engineering/loja">
+									Conhecer a Loja, ver antes/depois e consultar as evidências →
+								</Link>
+							</p>
+						</>
+					),
+				},
+				{
+					id: "admin-qualidade",
+					title: "Admin: fechamento técnico e teste prático",
+					content: (
+						<>
+							<p>
+								O visual aprovado foi preservado. A revisão concentra os
+								cálculos e links dos cards, sincroniza configurações entre abas
+								sem apagar rascunhos e esclarece o alcance compartilhado do
+								reinício.
+							</p>
+							<p>
+								<Link to="/engineering/admin">
+									Antes/depois, SOLID, riscos, critérios do teste e evidências →
+								</Link>
+							</p>
+							<p>
+								Publicação do Admin e da Central na Vercel. Submissão ao
+								Classroom está fora deste fechamento; publicação não comprova
+								entrega acadêmica.
+							</p>
 						</>
 					),
 				},
@@ -101,17 +146,17 @@ function DeliveryPage() {
 								</p>
 							</div>
 							<p>
-								Recarregar o navegador preserva os registros no servidor. No
-								portfólio, todas as pessoas e dispositivos compartilham a mesma
+								Recarregar o navegador preserva os registros no servidor. Na
+								Central, todas as pessoas e dispositivos compartilham a mesma
 								operação fictícia. O Entregador pode ser instalado no celular e
 								precisa de conexão. Reiniciar no Admin ou no serviço afeta
 								todos. Cenários explícitos de demonstração continuam locais e
 								isolados.
 							</p>
 							<p>
-								A integração tem evidência nos previews privados e no portfólio
-								por HTTPS. Os registros anteriores com dois visitantes e seis
-								abas documentam a versão histórica com salas separadas. A
+								A integração tem evidência nos previews privados e na Central
+								pública por HTTPS. Os registros anteriores com dois visitantes e
+								seis abas documentam a versão histórica com salas separadas. A
 								existência de código compartilhado, sozinha, não seria evidência
 								dessa integração.
 							</p>
@@ -202,8 +247,7 @@ function DeliveryPage() {
 							<p>
 								<Link to="/product/backlog">Consultar backlog e evoluções</Link>
 								{" · "}
-								<Link to="/apresentacao">Percorrer a apresentação do case</Link>{" "}
-								· <Link to="/product/traceability">Consultar critérios</Link>
+								<Link to="/product/traceability">Consultar critérios</Link>
 							</p>
 						</>
 					),

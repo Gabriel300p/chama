@@ -1,19 +1,23 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArtifactLinks } from "../ArtifactLinks";
+import { ContactJourney } from "../ContactJourney";
 import { ChapterSummaries } from "../content/chapter-summaries";
 import { ExpandedExplanations } from "../content/diagram-explanations";
 import { sheetsFor } from "../content/diagrams";
 import { ExpandedDocuments } from "../content/expanded-documents";
+import { ReadingSummaries } from "../content/reading-summaries";
+import { DemoWalkthrough } from "../DemoWalkthrough";
 import { DiagramExplorer } from "../DiagramExplorer";
 import { DocPage } from "../DocPage";
 import { DocumentContent } from "../DocumentContent";
+import { NotFound } from "../NotFound";
 import { SourceNote } from "../SourceNote";
 
 function ExpandedPage() {
 	const path = useLocation({ select: (location) => location.pathname });
 	const document = ExpandedDocuments[path];
 	const summary = ChapterSummaries[path];
-	if (!document) return null;
+	if (!document) return <NotFound />;
 	return (
 		<DocPage
 			key={path}
@@ -22,7 +26,7 @@ function ExpandedPage() {
 			title={document.title}
 			description={document.description}
 			sections={[
-				...(summary
+				...(summary && !ReadingSummaries[path]
 					? [
 							{
 								id: "essencial",
@@ -36,6 +40,20 @@ function ExpandedPage() {
 											))}
 										</ul>
 									</div>
+								),
+							},
+						]
+					: []),
+				...(path === "/product/journey"
+					? [
+							{
+								id: "experimentar",
+								title: "Da Loja ao retorno confirmado",
+								content: (
+									<>
+										<ContactJourney />
+										<DemoWalkthrough />
+									</>
 								),
 							},
 						]
@@ -61,7 +79,7 @@ function ExpandedPage() {
 							<p className="docs-note">
 								{document.id === "Arquitetura"
 									? "Leitura da arquitetura atual. Os diagramas preservam a proposta de origem, identificada nas fontes."
-									: "Especificação de experiência dos marcos de produto. Consulte Entrega atual para distinguir o comportamento previsto do já implementado."}
+									: "Especificação de experiência dos marcos de produto. Consulte a versão atual do produto para distinguir o comportamento previsto do já implementado."}
 							</p>
 							<DocumentContent markdown={document.body} />
 						</>
@@ -86,7 +104,7 @@ function ExpandedPage() {
 								</Link>{" "}
 								·{" "}
 								<Link to="/product/delivery">
-									Entrega atual e evidências dos apps
+									Versão atual e evidências dos apps
 								</Link>
 							</p>
 							<p>

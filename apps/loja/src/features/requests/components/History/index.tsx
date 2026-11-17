@@ -1,10 +1,9 @@
 import { type Contact, dayKey } from "@chama/domain";
 import {
-	ColumnVisibility,
 	downloadCsv,
-	ExportCsv,
-	Funnel,
 	ResponsiveCrudDataTable,
+	TableQueryActions,
+	useToast,
 } from "@chama/ui/composites";
 import { useMemo } from "react";
 import { useHistory } from "../../hooks/useHistory";
@@ -16,7 +15,6 @@ import { historyColumns } from "./columns";
 import { HistoryEmpty } from "./HistoryEmpty";
 import { MobileLabels, PaginationLabelsPt } from "./labels";
 import { historyMobileCard } from "./mobileCard";
-import { Styles } from "./styles";
 
 function History({
 	contacts,
@@ -26,6 +24,7 @@ function History({
 	open: (id: string) => void;
 }) {
 	const history = useHistory(contacts);
+	const { showToast } = useToast();
 	const { value, update } = history;
 	const columns = useMemo(() => historyColumns(open), [open]);
 	const hidden = value.hidden.split(",");
@@ -34,94 +33,46 @@ function History({
 	);
 	const sorting = [{ id: value.sort, desc: value.direction === "desc" }];
 	return (
-		<section className={Styles.panel} aria-label="Histórico de contatos">
-			<div className={Styles.toolbar}>
+		<section
+			className="min-w-0 overflow-hidden rounded-2xl bg-card"
+			aria-label="Histórico de contatos"
+		>
+			<div className="p-4 md:p-6">
 				<HistoryToolbar
 					value={value}
 					update={update}
 					clear={history.clear}
 					actions={
-						<div className={Styles.actions}>
-							<ColumnVisibility
-								iconOnly
-								columns={HistoryColumns.map((column) => ({
-									...column,
-									visible: visibility[column.id],
-								}))}
-								onChange={(id, visible) =>
-									update({
-										hidden: HistoryColumns.filter(
-											(column) =>
-												!column.required &&
-												(column.id === id
-													? !visible
-													: hidden.includes(column.id)),
-										)
-											.map((column) => column.id)
-											.join(","),
-									})
-								}
-								onReset={() => update({ hidden: "" })}
-							/>
-							<ExportCsv
-								disabled={!history.rows.length}
-								onExport={() =>
-									downloadCsv(
-										exportHistory(history.rows, value.hidden),
-										`chama-contatos-${dayKey(new Date())}.csv`,
-									)
-								}
-							/>
-						</div>
+						<TableQueryActions
+							columns={HistoryColumns}
+							exportIconOnly
+							hidden={value.hidden}
+							onHiddenChange={(hidden) => update({ hidden })}
+							disabled={!history.rows.length}
+							onExport={() => {
+								downloadCsv(
+									exportHistory(history.rows, value.hidden),
+									`chama-contatos-${dayKey(new Date())}.csv`,
+								);
+								showToast({
+									type: "success",
+									title: "CSV gerado",
+									message: `${history.rows.length} ${history.rows.length === 1 ? "contato exportado" : "contatos exportados"}.`,
+								});
+							}}
+						/>
 					}
 				/>
 			</div>
-			<div className={Styles.results}>
-				<output className={Styles.count} aria-live="polite">
+			<div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-5 md:px-6">
+				<output className="text-xs text-muted-foreground" aria-live="polite">
 					{history.rows.length}{" "}
 					{history.rows.length === 1
 						? "contato encontrado"
 						: "contatos encontrados"}
 				</output>
 			</div>
-			<div className={Styles.mobileSort}>
-				<Funnel
-					title="Ordenar por"
-					value={[value.sort]}
-					selectionMode="single"
-					placeholder="Buscar ordenação…"
-					emptyLabel="Nenhuma opção encontrada"
-					clearLabel="Restaurar ordenação"
-					onChange={(selected) =>
-						update({ sort: SortSchema.parse(selected[0] ?? "createdAt") })
-					}
-					options={[
-						{ value: "createdAt", label: "Solicitado em" },
-						{ value: "reference", label: "Pedido" },
-						{ value: "status", label: "Situação" },
-					]}
-				/>
-				<Funnel
-					title="Direção"
-					value={[value.direction]}
-					selectionMode="single"
-					placeholder="Buscar direção…"
-					emptyLabel="Nenhuma opção encontrada"
-					clearLabel="Restaurar direção"
-					onChange={(selected) =>
-						update({
-							direction: RequesterSearchSchema.shape.direction.parse(
-								selected[0] ?? "desc",
-							),
-						})
-					}
-					options={[
-						{ value: "desc", label: "Decrescente" },
-						{ value: "asc", label: "Crescente" },
-					]}
-				/>
-			</div>
-			<div className={Styles.table}>
+			<div className="px-4 pb-5 md:px-6 md:pb-6">
 				<ResponsiveCrudDataTable
 					emptyState={
 						<HistoryEmpty

@@ -13,12 +13,13 @@ import {
 	settingsResultSchema,
 	snapshotSchema,
 } from "./protocol";
+import { requestLifetime } from "./request-lifetime";
 
 class HttpContactService implements ContactService, AdminOperationService {
 	private serverClock: { time: number; observedAt: number } | undefined;
-	private sessionId: string | undefined;
 	private revisions = { contacts: -1, settings: -1 };
 	private pendingReads = new Set<Promise<unknown>>();
+	private sessionId: string | undefined;
 	private visitorReady: Promise<void> | undefined;
 	private expired = false;
 	private retryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -27,7 +28,42 @@ class HttpContactService implements ContactService, AdminOperationService {
 	private epoch = 0;
 	private stream: EventSource | undefined;
 	private streamConnected = false;
-	private online = () => this.emit({ type: "changed" });
+	private online = () => {
+		this.emit({ type: "changed" });
+		if (!this.expired && this.listeners.size) {
+			if (this.stream?.readyState === 2) {
+				this.stream.close();
+				this.stream = undefined;
+				this.streamConnected = false;
+			}
+			this.startStream();
+		}
+	};
+	private backgrounded = false;
+	private resume = () => {
+		if (this.backgrounded) {
+			this.backgrounded = false;
+			this.stream?.close();
+			this.stream = undefined;
+			this.streamConnected = false;
+			if (this.retryTimer) clearTimeout(this.retryTimer);
+			this.retryTimer = undefined;
+		}
+		this.online();
+	};
+	private visible = () => {
+		if (document.visibilityState === "hidden") this.backgrounded = true;
+		else this.resume();
+	};
+	private pageHide = () => {
+		this.backgrounded = true;
+	};
+	private pageShow = (event: PageTransitionEvent) => {
+		if (event.persisted) {
+			this.backgrounded = true;
+			this.resume();
+		}
+	};
 	private offline = () =>
 		this.emit({ type: "connection", status: "reconnecting" });
 	private listeners = new Set<(event: ContactServiceEvent) => void>();
@@ -56,11 +92,10 @@ class HttpContactService implements ContactService, AdminOperationService {
 		for (const listener of this.listeners) listener(event);
 	}
 	private observe(sessionId: string) {
-		if (this.sessionId && this.sessionId !== sessionId) {
-			this.epoch += 1;
-			this.revisions = { contacts: -1, settings: -1 };
-		}
+		const changed = !!this.sessionId && this.sessionId !== sessionId;
+		if (changed) { this.epoch += 1; this.revisions = { contacts: -1, settings: -1 }; }
 		this.sessionId = sessionId;
+		if (changed) this.emit({ type: "changed", operationChanged: true });
 	}
 	private markExpired() {
 		this.expired = true;
@@ -116,64 +151,69 @@ class HttpContactService implements ContactService, AdminOperationService {
 		input?: unknown,
 		signal?: AbortSignal,
 	): Promise<unknown> {
-		signal?.throwIfAborted();
-		let response: Response;
+		const lifetime = requestLifetime(signal);
 		try {
-			response = await fetch(`${this.baseUrl}${path}`, {
-				method: input === undefined ? "GET" : "POST",
-				headers:
-					input === undefined
-						? undefined
-						: { "Content-Type": "application/json" },
-				body: input === undefined ? undefined : JSON.stringify(input),
-				cache: "no-store",
-				signal: signal
-					? AbortSignal.any([signal, AbortSignal.timeout(10000)])
-					: AbortSignal.timeout(10000),
-			});
-		} catch {
 			signal?.throwIfAborted();
-			this.emit({ type: "connection", status: "reconnecting" });
-			throw new ContactServiceError(
-				"Sem confirmação do serviço. Seus dados foram preservados; tente novamente.",
-				undefined,
-				"unavailable",
-			);
-		}
-		let payload: unknown;
-		try {
-			payload = await response.json();
-		} catch {
-			signal?.throwIfAborted();
-			this.emit({ type: "connection", status: "reconnecting" });
-			throw new ContactServiceError(
-				"A resposta do serviço foi interrompida. Confira os dados e tente novamente.",
-				undefined,
-				"unavailable",
-			);
-		}
-		if (!response.ok) {
-			if (response.status >= 500)
+			let response: Response;
+			try {
+				response = await fetch(`${this.baseUrl}${path}`, {
+					method: input === undefined ? "GET" : "POST",
+					headers:
+						input === undefined
+							? undefined
+							: { "Content-Type": "application/json" },
+					body: input === undefined ? undefined : JSON.stringify(input),
+					cache: "no-store",
+					signal: lifetime.signal,
+				});
+			} catch {
+				if (signal?.aborted)
+					throw signal.reason ?? new DOMException("Cancelled", "AbortError");
 				this.emit({ type: "connection", status: "reconnecting" });
-			const error = errorSchema.safeParse(payload);
-			if (error.success) {
-				if (error.data.code === "session_expired") this.markExpired();
-				if (error.data.code === "session_changed")
-					this.emit({ type: "changed" });
 				throw new ContactServiceError(
-					error.data.message,
-					error.data.existingId,
-					error.data.code,
+					"Sem confirmação do serviço. Seus dados foram preservados; tente novamente.",
+					undefined,
+					"unavailable",
 				);
 			}
-			throw new ContactServiceError(
-				"Não foi possível consultar o serviço. Tente novamente.",
-				undefined,
-				"unavailable",
-			);
+			let payload: unknown;
+			try {
+				payload = await response.json();
+			} catch {
+				if (signal?.aborted)
+					throw signal.reason ?? new DOMException("Cancelled", "AbortError");
+				this.emit({ type: "connection", status: "reconnecting" });
+				throw new ContactServiceError(
+					"A resposta do serviço foi interrompida. Confira os dados e tente novamente.",
+					undefined,
+					"unavailable",
+				);
+			}
+			if (!response.ok) {
+				if (response.status >= 500)
+					this.emit({ type: "connection", status: "reconnecting" });
+				const error = errorSchema.safeParse(payload);
+				if (error.success) {
+					if (error.data.code === "session_expired") this.markExpired();
+					if (error.data.code === "session_changed")
+						this.emit({ type: "changed" });
+					throw new ContactServiceError(
+						error.data.message,
+						error.data.existingId,
+						error.data.code,
+					);
+				}
+				throw new ContactServiceError(
+					"Não foi possível consultar o serviço. Tente novamente.",
+					undefined,
+					"unavailable",
+				);
+			}
+			this.synchronizeClock(response.headers.get("date"));
+			return payload;
+		} finally {
+			lifetime.dispose();
 		}
-		this.synchronizeClock(response.headers.get("date"));
-		return payload;
 	}
 	private trackRead<T>(read: Promise<T>): Promise<T> {
 		this.pendingReads.add(read);
@@ -230,7 +270,8 @@ class HttpContactService implements ContactService, AdminOperationService {
 		return (await this.changeSettings("/settings/attention", { minutes }))
 			.attentionMinutes;
 	}
-	list(signal?: AbortSignal) {
+	list(options?: AbortSignal | { signal?: AbortSignal }) {
+		const signal = options && "aborted" in options ? options : options?.signal;
 		return this.trackRead(this.readContacts(signal));
 	}
 	private async readContacts(signal?: AbortSignal) {
@@ -308,6 +349,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 		this.stream = stream;
 		stream.addEventListener("expired", () => this.markExpired());
 		stream.addEventListener("changed", (event: MessageEvent<string>) => {
+			if (this.stream !== stream) return;
 			let payload: unknown;
 			try {
 				payload = JSON.parse(event.data);
@@ -323,17 +365,20 @@ class HttpContactService implements ContactService, AdminOperationService {
 			this.observe(parsed.data.sessionId);
 			this.streamConnected = true;
 			this.retryDelay = 1000;
-			// Let initial HTTP reads settle before deciding which caches lag behind this event.
-			// Revisions are tracked per resource: a newer settings read must not hide contact changes.
 			void this.reconcile(parsed.data.sessionId, parsed.data.revision);
 			this.emit({ type: "connection", status: "connected" });
 		});
 		stream.onerror = () => {
-			if (!this.expired) {
+			if (!this.expired && this.stream === stream) {
 				this.streamConnected = false;
 				this.emit({ type: "connection", status: "reconnecting" });
 				// HTTP distinguishes an expired session if SSE was interrupted before its expiry event.
 				this.emit({ type: "changed" });
+				if (stream.readyState === 2) {
+					stream.close();
+					this.stream = undefined;
+					this.retryStream();
+				}
 			}
 		};
 	}
@@ -347,20 +392,21 @@ class HttpContactService implements ContactService, AdminOperationService {
 		if (resources.length) this.emit({ type: "changed", resources });
 	}
 
+	private retryStream() {
+		if (this.listeners.size && !this.expired && !this.retryTimer) {
+			this.retryTimer = setTimeout(() => {
+				this.retryTimer = undefined;
+				this.startStream();
+			}, this.retryDelay);
+			this.retryDelay = Math.min(this.retryDelay * 2, 15000);
+		}
+	}
 	private startStream() {
 		if (!this.visitorSession) {
 			this.openStream();
 			return;
 		}
-		void this.ensureVisitor().catch(() => {
-			if (this.listeners.size && !this.expired && !this.retryTimer) {
-				this.retryTimer = setTimeout(() => {
-					this.retryTimer = undefined;
-					this.startStream();
-				}, this.retryDelay);
-				this.retryDelay = Math.min(this.retryDelay * 2, 15000);
-			}
-		});
+		void this.ensureVisitor().catch(() => this.retryStream());
 	}
 	subscribe(listener: (event: ContactServiceEvent) => void) {
 		const first = !this.listeners.size;
@@ -373,6 +419,9 @@ class HttpContactService implements ContactService, AdminOperationService {
 			if (typeof window !== "undefined") {
 				window.addEventListener("online", this.online);
 				window.addEventListener("offline", this.offline);
+				window.addEventListener("pagehide", this.pageHide);
+				window.addEventListener("pageshow", this.pageShow);
+				document.addEventListener("visibilitychange", this.visible);
 			}
 			if (this.visitorSession && typeof BroadcastChannel !== "undefined") {
 				this.channel = new BroadcastChannel("chama-demo-session");
@@ -389,6 +438,9 @@ class HttpContactService implements ContactService, AdminOperationService {
 				if (typeof window !== "undefined") {
 					window.removeEventListener("online", this.online);
 					window.removeEventListener("offline", this.offline);
+					window.removeEventListener("pagehide", this.pageHide);
+					window.removeEventListener("pageshow", this.pageShow);
+					document.removeEventListener("visibilitychange", this.visible);
 				}
 				this.stream?.close();
 				this.stream = undefined;

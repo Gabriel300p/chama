@@ -1,4 +1,4 @@
-import { DataTable, type DataTableProps } from "@chama/ui/composites";
+import { DataTable, type DataTableProps } from "@chama/ui/data-table";
 import { useState } from "react";
 
 interface ExampleRow {

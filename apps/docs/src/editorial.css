@@ -9,40 +9,7 @@
 .docs-layout main {
 	padding: 40px 44px 28px;
 }
-.docs-nav {
-	padding: 24px 12px;
-}
-.docs-nav .docs-nav-home {
-	margin-bottom: 8px;
-}
-.docs-nav .docs-nav-present {
-	margin-bottom: 28px;
-	display: flex;
-	justify-content: space-between;
-	color: var(--docs-link);
-	font-weight: 650;
-}
-.docs-nav .docs-nav-brand {
-	display: flex;
-	justify-content: space-between;
-	color: var(--muted-foreground);
-	background: none;
-	border: 0;
-	border-radius: 0;
-	font-weight: 400;
-}
-.docs-nav .docs-nav-brand:hover {
-	background: none;
-	color: var(--docs-link);
-	text-decoration: underline;
-}
-.docs-nav .docs-nav-caption {
-	font-size: 10px;
-	text-transform: uppercase;
-	letter-spacing: 0.09em;
-	color: var(--muted-foreground);
-	padding: 0 14px 16px;
-}
+
 .docs-page {
 	grid-template-columns: minmax(0, 780px) 160px;
 	gap: 48px;
@@ -53,6 +20,7 @@
 	padding: 8px 0 40px;
 }
 .docs-heading h1 {
+	color: var(--central-editorial-foreground);
 	font-size: clamp(32px, 3.5vw, 50px);
 	line-height: 1.1;
 	letter-spacing: -0.035em;
@@ -153,6 +121,7 @@
 	padding: 28px;
 }
 .docs-callout strong {
+	color: var(--central-editorial);
 	display: block;
 	font-family: "Chama Display", sans-serif;
 	font-size: 20px;
@@ -333,9 +302,7 @@
 	.docs-section h2 {
 		font-size: 24px;
 	}
-	.docs-nav {
-		padding: 20px;
-	}
+
 	.docs-pagination {
 		gap: 20px;
 	}

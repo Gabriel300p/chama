@@ -1,0 +1,20 @@
+{
+	"generator": "built-in image_gen.imagegen",
+	"transparent_background": true,
+	"brand_source_commit": "bbc2be997cf343197ae80bb3de0bbaf7f8fd459d",
+	"selection": "3D approved by Gabriel on 2026-11-16 for Chama courier empty state and subsequent project assets; 2D retained as historical alternative.",
+	"assets": [
+		{
+			"path": "empty-3d.png",
+			"sha256": "25cd988fc8acc174ce25ab7d0cfb725c066fd3230cf5f7d3c4485f567af7d0c6",
+			"prompt": "Create a polished premium mobile app empty-state spot illustration, genuine transparent background. Two everyday objects: an elegant open-face motorcycle delivery helmet resting beside a small takeaway coffee cup. No person, no face, no mascot, no text, no logo, no letters, no interface. Art direction: sophisticated stylized 3D product still life, carefully sculpted generous rounded forms, soft MATTE ceramic/rubber materials, restrained bevels, subtle realistic contact shadow, soft studio light from upper left. Helmet deep muted teal #134E4A with sage #A7C4B5 interior, smoked navy visor lifted slightly; coffee cup warm cream #FEF3C7 with sage sleeve and navy lid. Minimal very small orange tab as incidental accent only. Calm, friendly, understated, credible helmet construction, premium Apple product editorial restraint. Compact centered triangular composition, helmet left and cup right slightly in front, matching perspective, 3/4 front view, objects fill 78% of square canvas with ample clean margin. Designed to read clearly at 160 pixels over a very dark navy app background. Avoid: gradients in backdrop, scene, floor rectangle, fog, floating dots, sparkles, confetti, icons, plastic gloss, photorealistic clutter, delivery box, trademarks, writing.",
+			"review": {
+				"at": "2026-11-16",
+				"scope": "project:chama/entregador",
+				"preference": "approved",
+				"feedback": "Adorei o empty state 3D. vamos manter para os proximos assets."
+			}
+		}
+	],
+	"reuse": "Copied unchanged from prototypes/entregador-direcoes/assets for the React courier. No new image generation."
+}

@@ -7,6 +7,7 @@
     "@chama/domain": "*",
     "@chama/mock": "*",
     "@chama/transport": "*",
+    "web-push": "^4.0.0",
     "zod": "^4.4.3"
   }
 }

@@ -1,71 +1,46 @@
-import { useConfirmContact } from "@chama/demo";
+import { useConfirmContact } from "@chama/data";
 import type { Contact } from "@chama/domain";
-import { Button, Modal } from "@chama/ui";
-import { CheckIcon } from "@phosphor-icons/react";
-import { useState } from "react";
+import { SwipeToConfirm } from "@chama/ui";
 
 function ConfirmConversation({
 	contact,
 	completed,
+	onBusy,
+	disabled = false,
 }: {
 	contact: Contact;
 	completed: () => void;
+	onBusy: (busy: boolean) => void;
+	disabled?: boolean;
 }) {
-	const [open, setOpen] = useState(false);
 	const mutation = useConfirmContact();
 	return (
-		<>
-			<Button
-				variant="outline"
-				className="confirm-trigger"
-				onClick={() => {
-					mutation.reset();
-					setOpen(true);
-				}}
-			>
-				<CheckIcon size={19} />
-				Já falei com a loja
-			</Button>
-			<Modal
-				open={open}
-				onOpenChange={(value) => {
-					if (!mutation.isPending) setOpen(value);
-				}}
-				title="Já conseguiu falar com a loja?"
-				description={`Confirme que a conversa sobre o pedido ${contact.reference} aconteceu.`}
-			>
-				{mutation.isError && (
-					<p role="alert" className="error-banner">
-						{mutation.error.message}
-					</p>
-				)}
-				<div className="dialog-actions">
-					<Button
-						variant="outline"
-						disabled={mutation.isPending}
-						onClick={() => setOpen(false)}
-					>
-						Ainda não
-					</Button>
-					<Button
-						disabled={mutation.isPending}
-						onClick={() =>
-							mutation.mutate(
-								{ id: contact.id, courierId: contact.courierId },
-								{
-									onSuccess: () => {
-										setOpen(false);
-										completed();
-									},
-								},
-							)
-						}
-					>
-						{mutation.isPending ? "Confirmando…" : "Sim, já falei"}
-					</Button>
-				</div>
-			</Modal>
-		</>
+		<SwipeToConfirm
+			className="courier-confirm"
+			label="Deslize para confirmar"
+			doneLabel="Conversa confirmada"
+			errorLabel="Não foi possível confirmar. Tente novamente."
+			color="var(--surface-hover)"
+			threshold={0.9}
+			disabled={disabled}
+			ariaLabel={`Confirmar conversa do pedido ${contact.reference}. Deslize até o fim, toque duas vezes ou pressione Enter.`}
+			onConfirm={async () => {
+				onBusy(true);
+				try {
+					await mutation.mutateAsync({
+						id: contact.id,
+						courierId: contact.courierId,
+					});
+				} catch (error) {
+					onBusy(false);
+					throw error;
+				}
+			}}
+			onDone={() => {
+				completed();
+				onBusy(false);
+			}}
+		/>
 	);
 }
 export { ConfirmConversation };

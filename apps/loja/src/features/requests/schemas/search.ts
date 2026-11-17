@@ -3,7 +3,7 @@ import { z } from "zod";
 const OptionalColumnSchema = z.enum(["message", "status", "createdAt"]);
 const SortSchema = z.enum(["createdAt", "reference", "status"]);
 const RequesterSearchSchema = z.object({
-	participant: z.enum(["esquina", "central"]).catch("esquina"),
+	participant: z.enum(["esquina", "central", "jardim"]).catch("esquina"),
 	scenario: z
 		.enum(["normal", "empty", "loading", "error", "incoming", "long"])
 		.optional()

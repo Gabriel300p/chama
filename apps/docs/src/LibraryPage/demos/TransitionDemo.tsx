@@ -1,4 +1,5 @@
-import { Button, StateTransition } from "@chama/ui";
+import { Button } from "@chama/ui/button";
+import { StateTransition } from "@chama/ui/state-transition";
 
 import { useState } from "react";
 

@@ -1,6 +1,7 @@
-import { Button } from "@chama/ui";
+import { Button } from "@chama/ui/button";
 import { Link } from "@tanstack/react-router";
 import { ArtifactLinks } from "../ArtifactLinks";
+import type { DiagramModel } from "../content/diagram-model";
 import type {
 	DiagramExplanation,
 	DiagramSheet,
@@ -8,29 +9,23 @@ import type {
 
 function DiagramDetail({
 	sheet,
+	model,
 	selected,
 	navigate,
 	panelId,
 	explanations = {},
 }: {
 	sheet: DiagramSheet;
+	model: DiagramModel;
 	selected: string;
 	navigate: (sheet: string, node: string) => void;
 	panelId: string;
 	explanations?: Record<string, DiagramExplanation>;
 }) {
-	const node =
-		sheet.nodes.find((item) => item.id === selected) ?? sheet.nodes[0];
+	const node = model.nodesById.get(selected) ?? sheet.nodes[0];
 	const explanation =
 		explanations[`${sheet.id}/${node.id}`] ?? explanations[node.id];
-	const outgoing = sheet.edges.filter(
-		(edge) =>
-			edge.source === node.id &&
-			edge.endArrow !== false &&
-			sheet.nodes.some(
-				(target) => target.id === edge.target && Boolean(target.label),
-			),
-	);
+	const outgoing = model.outgoingBySource.get(node.id) ?? [];
 	return (
 		<aside
 			className="f01-detail"
@@ -40,8 +35,8 @@ function DiagramDetail({
 		>
 			<p className="f01-detail-context">
 				{sheet.id}
-				{sheet.lanes.some((lane) => lane.id === node.lane)
-					? ` · ${sheet.lanes.find((lane) => lane.id === node.lane)?.label}`
+				{model.lanesById.has(node.lane)
+					? ` · ${model.lanesById.get(node.lane)?.label}`
 					: ""}
 			</p>
 			<h3>{node.label.replaceAll("\n", " ")}</h3>
@@ -79,8 +74,8 @@ function DiagramDetail({
 									onClick={() => navigate(sheet.id, edge.target)}
 								>
 									{edge.label && <strong>{edge.label} → </strong>}
-									{sheet.nodes
-										.find((item) => item.id === edge.target)
+									{model.nodesById
+										.get(edge.target)
 										?.label.replaceAll("\n", " ")}
 								</button>
 							</li>

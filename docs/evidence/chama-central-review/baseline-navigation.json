@@ -1,0 +1,324 @@
+[
+  {
+    "group": "Início",
+    "label": "Visão geral do Chama",
+    "path": "/"
+  },
+  {
+    "group": "Produto",
+    "label": "Visão do produto",
+    "path": "/product/overview"
+  },
+  {
+    "group": "Produto",
+    "label": "Jornada do contato",
+    "path": "/product/journey"
+  },
+  {
+    "group": "Produto",
+    "label": "Decisões",
+    "path": "/product/decisions"
+  },
+  {
+    "group": "Produto",
+    "label": "Regras canônicas",
+    "path": "/rules"
+  },
+  {
+    "group": "Produto",
+    "label": "Versão atual",
+    "path": "/product/delivery"
+  },
+  {
+    "group": "Produto",
+    "label": "Critérios e rastreabilidade",
+    "path": "/product/traceability"
+  },
+  {
+    "group": "Produto",
+    "label": "Backlog e evoluções",
+    "path": "/product/backlog"
+  },
+  {
+    "group": "Experiência de uso",
+    "label": "Solicitar contato",
+    "path": "/patterns/contact-request"
+  },
+  {
+    "group": "Experiência de uso",
+    "label": "Retornar e confirmar",
+    "path": "/patterns/return-and-confirm"
+  },
+  {
+    "group": "Experiência de uso",
+    "label": "Acompanhar na operação",
+    "path": "/patterns/admin-follow-up"
+  },
+  {
+    "group": "Experiência de uso",
+    "label": "Apoio e ciência",
+    "path": "/patterns/operational-support"
+  },
+  {
+    "group": "Experiência de uso",
+    "label": "Disponibilidade da loja",
+    "path": "/patterns/store-availability"
+  },
+  {
+    "group": "Experiência de uso",
+    "label": "Estados e transições",
+    "path": "/patterns/states"
+  },
+  {
+    "group": "Design",
+    "section": "Processos",
+    "label": "Evolução do Entregador",
+    "path": "/design/evolution/entregador"
+  },
+  {
+    "group": "Design",
+    "label": "Visão geral",
+    "path": "/brand",
+    "section": "Marca"
+  },
+  {
+    "group": "Design",
+    "label": "Identidade visual",
+    "path": "/brand/identidade",
+    "section": "Marca"
+  },
+  {
+    "group": "Design",
+    "label": "Expressão",
+    "path": "/brand/expressao",
+    "section": "Marca"
+  },
+  {
+    "group": "Design",
+    "label": "Aplicações",
+    "path": "/brand/aplicacoes",
+    "section": "Marca"
+  },
+  {
+    "group": "Design",
+    "label": "Arquivos",
+    "path": "/brand/arquivos",
+    "section": "Marca"
+  },
+  {
+    "group": "Design",
+    "label": "Evolução",
+    "path": "/brand/evolucao",
+    "section": "Marca"
+  },
+  {
+    "group": "Design",
+    "label": "Visão e tokens",
+    "path": "/foundations",
+    "section": "Fundamentos"
+  },
+  {
+    "group": "Design",
+    "label": "Cores e temas",
+    "path": "/foundations/colors",
+    "section": "Fundamentos"
+  },
+  {
+    "group": "Design",
+    "label": "Tipografia de interface",
+    "path": "/foundations/typography",
+    "section": "Fundamentos"
+  },
+  {
+    "group": "Design",
+    "label": "Espaço e superfícies",
+    "path": "/foundations/layout",
+    "section": "Fundamentos"
+  },
+  {
+    "group": "Design",
+    "label": "Interação e acessibilidade",
+    "path": "/foundations/interaction",
+    "section": "Fundamentos"
+  },
+  {
+    "group": "Design",
+    "label": "Catálogo completo",
+    "path": "/components",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Button",
+    "path": "/components/button",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Input",
+    "path": "/components/input",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Status",
+    "path": "/components/status",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Feedback",
+    "path": "/components/feedback",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Brand",
+    "path": "/components/brand",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Select",
+    "path": "/components/select",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Textarea",
+    "path": "/components/textarea",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Field",
+    "path": "/components/field",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Modal",
+    "path": "/components/modal",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Pagination",
+    "path": "/components/pagination",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "MetricCard",
+    "path": "/components/metric-card",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "ContactDetail",
+    "path": "/components/contact-detail",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "AppHomeHeader",
+    "path": "/components/app-home-header",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "DashboardShell",
+    "path": "/components/dashboard-shell",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "StateTransition",
+    "path": "/components/state-transition",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "DataTable",
+    "path": "/components/data-table",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "DataPagination",
+    "path": "/components/data-pagination",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "TextFilter",
+    "path": "/components/text-filter",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "SelectFilter",
+    "path": "/components/select-filter",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "FilterToolbar",
+    "path": "/components/filter-toolbar",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "ColumnVisibility",
+    "path": "/components/column-visibility",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "ExportCsv",
+    "path": "/components/export-csv",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "Toast",
+    "path": "/components/toast",
+    "section": "Componentes"
+  },
+  {
+    "group": "Design",
+    "label": "ServiceNotice",
+    "path": "/components/service-notice",
+    "section": "Componentes"
+  },
+  {
+    "group": "Engenharia",
+    "label": "Ficha de inteligência artificial",
+    "path": "/engineering/process"
+  },
+  {
+    "group": "Engenharia",
+    "label": "Arquitetura e responsabilidades",
+    "path": "/engineering/architecture"
+  },
+  {
+    "group": "Engenharia",
+    "label": "Ficha de tecnologias",
+    "path": "/engineering/technologies"
+  },
+  {
+    "group": "Engenharia",
+    "label": "Loja: código e qualidade",
+    "path": "/engineering/loja"
+  },
+  {
+    "group": "Engenharia",
+    "label": "Entregador: código e qualidade",
+    "path": "/engineering/entregador"
+  },
+  {
+    "group": "Engenharia",
+    "label": "Admin: código e qualidade",
+    "path": "/engineering/admin"
+  }
+]

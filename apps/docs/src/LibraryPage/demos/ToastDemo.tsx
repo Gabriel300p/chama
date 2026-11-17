@@ -1,4 +1,4 @@
-import { ToastProvider } from "@chama/ui/composites";
+import { ToastProvider } from "@chama/ui/toast";
 import { ToastControls } from "./ToastControls";
 
 function ToastDemo() {

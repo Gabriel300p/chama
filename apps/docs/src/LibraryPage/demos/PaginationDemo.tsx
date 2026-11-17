@@ -1,4 +1,4 @@
-import { Pagination } from "@chama/ui";
+import { Pagination } from "@chama/ui/pagination";
 
 import { useId, useState } from "react";
 

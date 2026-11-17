@@ -18,17 +18,23 @@ export const BacklogRoutes = [
 	{ id: "V02", slug: "uso-movel", label: "Uso móvel" },
 	{ id: "O01", slug: "operacao-real", label: "Operação real" },
 	{ id: "B03", slug: "multiplas-lojas", label: "Um entregador, várias lojas" },
-	{ id: "B07", slug: "case-de-portfolio", label: "Case de portfólio" },
+	{ id: "B07", slug: "case-de-portfolio", label: "Aprofundamento da Central" },
 	{ id: "H01", slug: "pwa-entregador", label: "PWA do Entregador" },
 	{ id: "H02", slug: "notificacoes-push", label: "Notificações push" },
 ] as const;
 
 export type BacklogId = (typeof BacklogRoutes)[number]["id"];
+const routesById = new Map<string, (typeof BacklogRoutes)[number]>(
+	BacklogRoutes.map((route) => [route.id, route]),
+);
+const routesByPath = new Map<string, (typeof BacklogRoutes)[number]>(
+	BacklogRoutes.map((route) => [`${BACKLOG_PATH}/${route.slug}`, route]),
+);
 export function backlogRoute(id: string) {
-	return BacklogRoutes.find((item) => item.id === id.toUpperCase());
+	return routesById.get(id.toUpperCase());
 }
 export function backlogRouteAt(path: string) {
-	return BacklogRoutes.find((item) => `${BACKLOG_PATH}/${item.slug}` === path);
+	return routesByPath.get(path);
 }
 export function backlogHref(id: string) {
 	const route = backlogRoute(id);

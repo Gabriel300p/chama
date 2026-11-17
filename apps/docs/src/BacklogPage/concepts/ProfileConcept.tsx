@@ -4,7 +4,7 @@ export function ProfileConcept() {
 	return (
 		<div className="w-full max-w-xs space-y-4 rounded-2xl bg-secondary p-5 text-xs text-foreground shadow-sm">
 			<div className="flex items-center gap-3">
-				<span className="grid size-11 place-items-center rounded-full bg-primary/15 font-display text-xl">
+				<span className="grid size-11 place-items-center rounded-full bg-editorial-soft font-display text-xl">
 					G
 				</span>
 				<div>

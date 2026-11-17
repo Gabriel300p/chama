@@ -49,7 +49,10 @@ export function ThemesScreen() {
 									Podemos combinar um detalhe do pedido?
 								</p>
 							</div>
-							<span className="block rounded-xl bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground">
+							<span
+								data-concept-action
+								className="block rounded-xl bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground"
+							>
 								Solicitar contato
 							</span>
 						</div>

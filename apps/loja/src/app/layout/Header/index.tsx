@@ -14,7 +14,7 @@ function Header({ store }: { store: string }) {
 		select: (state) => appPathname(state.location.pathname),
 	});
 	return (
-		<header className={LayoutStyles.header}>
+		<header className="bg-(--store-shell)">
 			<div className={LayoutStyles.inner}>
 				<Link
 					className={LayoutStyles.brand}

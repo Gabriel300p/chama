@@ -1,4 +1,4 @@
-import { TextFilter } from "@chama/ui/composites";
+import { TextFilter } from "@chama/ui/text-filter";
 import { useState } from "react";
 
 function TextFilterDemo() {

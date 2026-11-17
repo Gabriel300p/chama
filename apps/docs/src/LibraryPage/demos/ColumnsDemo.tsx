@@ -1,4 +1,7 @@
-import { ColumnVisibility, type VisibleColumn } from "@chama/ui/composites";
+import {
+	ColumnVisibility,
+	type VisibleColumn,
+} from "@chama/ui/column-visibility";
 import { useState } from "react";
 
 const defaults: VisibleColumn[] = [

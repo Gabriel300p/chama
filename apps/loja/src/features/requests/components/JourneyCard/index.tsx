@@ -1,62 +1,57 @@
-import {
-	ChatCircleDotsIcon,
-	CheckIcon,
-	PackageIcon,
-	PaperPlaneTiltIcon,
-	ShieldCheckIcon,
-} from "@phosphor-icons/react";
-import { JourneyStyles } from "./styles";
+import { ContactScene } from "./ContactScene";
 
-const JourneySteps = [
+const steps = [
 	{
-		Icon: PaperPlaneTiltIcon,
-		title: "Você chama",
-		description: "Conta o que precisa e deixa seu contato.",
+		number: "01",
+		title: "Você pede",
+		description: "Conta o que precisa e confere seu contato.",
 	},
 	{
-		Icon: ChatCircleDotsIcon,
+		number: "02",
 		title: "O entregador recebe",
-		description: "Um aviso com tudo para retornar.",
+		description: "Um aviso com sua mensagem e telefone.",
 	},
 	{
-		Icon: CheckIcon,
-		title: "A conversa se resolve",
-		description: "O atendimento é confirmado por ele.",
+		number: "03",
+		title: "O retorno acontece",
+		description: "Ele entra em contato e confirma o atendimento.",
 	},
 ];
+
 function JourneyCard() {
 	return (
-		<div data-testid="request-journey">
-			<div className={JourneyStyles.visual} aria-hidden="true">
-				<span className={JourneyStyles.parcel}>
-					<PackageIcon size={36} weight="light" />
-				</span>
-				<span className={JourneyStyles.message}>
-					<ChatCircleDotsIcon size={30} weight="light" />
-				</span>
-			</div>
-			<h3 className={JourneyStyles.title}>A gente encurta essa conversa.</h3>
-			<p className={JourneyStyles.intro}>
-				Da sua loja ao entregador, sem expor o telefone pessoal dele.
+		<div data-testid="request-journey" className="pb-2">
+			<ContactScene />
+			<h3 className="font-display text-2xl font-medium leading-tight tracking-tight">
+				Nenhum retorno pendente.
+			</h3>
+			<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+				Precisa falar sobre uma entrega? Preencha o formulário. A gente encurta
+				essa conversa.
 			</p>
-			<ol className={JourneyStyles.steps}>
-				{JourneySteps.map(({ Icon, title, description }) => (
-					<li className={JourneyStyles.step} key={title}>
-						<span className={JourneyStyles.icon} aria-hidden="true">
-							<Icon size={18} />
+			<ol className="mt-7 grid gap-5">
+				{steps.map(({ number, title, description }) => (
+					<li key={number} className="flex items-start gap-4">
+						<span
+							aria-hidden="true"
+							className="pt-0.5 font-display text-sm text-(--scene-foreground)"
+						>
+							{number}
 						</span>
 						<div>
-							<strong className={JourneyStyles.label}>{title}</strong>
-							<p className={JourneyStyles.description}>{description}</p>
+							<p className="text-sm font-semibold">{title}</p>
+							<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+								{description}
+							</p>
 						</div>
 					</li>
 				))}
 			</ol>
-			<p className={JourneyStyles.footer}>
-				<ShieldCheckIcon size={17} aria-hidden="true" />O contato certo, do
-				jeito certo.
+			<p className="mt-7 text-xs leading-relaxed text-muted-foreground">
+				Quando você solicitar um retorno, poderá acompanhar tudo aqui.
 			</p>
 		</div>
 	);
 }
+
 export { JourneyCard };

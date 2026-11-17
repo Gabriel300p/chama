@@ -1,4 +1,4 @@
-import { MetricCard } from "@chama/ui";
+import { MetricCard } from "@chama/ui/metric-card";
 import { ChartBarIcon } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 

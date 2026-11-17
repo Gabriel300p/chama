@@ -1,43 +1,76 @@
 import type { Contact } from "@chama/domain";
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, ClockIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { useMinuteClock } from "../../hooks/useMinuteClock";
 import { pendingContacts } from "../../model/pending";
 import { RequesterSearchSchema } from "../../schemas/search";
-import { RequestStyles } from "../../styles";
 import { JourneyCard } from "../JourneyCard";
 import { PendingRequestRow } from "../PendingRequestRow";
-import { Styles } from "./styles";
 
 function PendingRequests({
 	contacts,
 	open,
+	selectedId,
+	disabled,
 }: {
 	contacts: Contact[];
 	open: (id: string) => void;
+	selectedId?: string;
+	disabled: boolean;
 }) {
-	const pending = pendingContacts(contacts);
+	const pending = useMemo(() => pendingContacts(contacts), [contacts]);
+	const now = useMinuteClock();
 	return (
-		<aside className={RequestStyles.panel} aria-labelledby="pending-title">
-			<div className={Styles.waitingHeader}>
-				<h2 id="pending-title" className={Styles.waitingTitle}>
-					Aguardando retorno
-				</h2>
-				<span className={Styles.count}>
-					{pending.length}
-					<span className="sr-only"> solicitações pendentes</span>
-				</span>
+		<aside
+			className="min-w-0 rounded-2xl bg-card p-5 md:rounded-3xl md:p-7"
+			aria-labelledby="pending-title"
+		>
+			<div className="mb-5 flex items-start justify-between gap-3">
+				<div className="min-w-0 flex-1">
+					<h2
+						id="pending-title"
+						className="font-display text-xl font-medium tracking-tight"
+					>
+						{pending.length ? "Aguardando retorno" : "Da loja ao entregador"}
+					</h2>
+					{pending.length > 0 && (
+						<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+							{pending.length === 1
+								? `Uma solicitação esperando o contato de ${pending[0]?.courier}.`
+								: "Escolha uma solicitação para acompanhar o retorno."}
+						</p>
+					)}
+				</div>
+				{pending.length > 0 && (
+					<span className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-warning/10 px-2.5 text-xs font-semibold tabular-nums text-warning">
+						<ClockIcon size={14} aria-hidden="true" />
+						{pending.length}
+						<span className="sr-only"> solicitações pendentes</span>
+					</span>
+				)}
 			</div>
 			{pending.length > 0 ? (
-				<ul className={Styles.list} aria-label="Solicitações pendentes">
+				<ul
+					className="grid gap-2 min-[900px]:max-h-[38rem] min-[900px]:overflow-y-auto min-[900px]:overscroll-contain"
+					aria-label="Solicitações pendentes"
+				>
 					{pending.map((contact) => (
-						<PendingRequestRow key={contact.id} contact={contact} open={open} />
+						<PendingRequestRow
+							key={contact.id}
+							contact={contact}
+							open={open}
+							selected={contact.id === selectedId}
+							disabled={disabled}
+							now={now}
+						/>
 					))}
 				</ul>
 			) : (
 				<JourneyCard />
 			)}
 			<Link
-				className={Styles.historyLink}
+				className="mt-5 flex min-h-12 items-center justify-between gap-3 rounded-lg text-sm font-semibold text-primary-hover hover:underline"
 				to="/contatos"
 				search={(previous) => RequesterSearchSchema.parse(previous)}
 			>
@@ -45,11 +78,12 @@ function PendingRequests({
 				<ArrowUpRightIcon size={16} aria-hidden="true" />
 			</Link>
 			{pending.length > 0 && (
-				<p className={Styles.secondary}>
-					Conversa confirmada? O contato fica salvo no histórico.
+				<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+					Os retornos atendidos ficam disponíveis no histórico.
 				</p>
 			)}
 		</aside>
 	);
 }
+
 export { PendingRequests };

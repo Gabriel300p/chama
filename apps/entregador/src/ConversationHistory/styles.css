@@ -1,0 +1,24 @@
+.history-virtual-list {
+	position: relative;
+	overflow-anchor: none;
+}
+.history-sentinel {
+	min-height: 1px;
+}
+.history-load-accessible:not(:focus) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.history-load-accessible:focus {
+	display: block;
+	min-height: 44px;
+	margin: 12px auto;
+	padding: 8px 16px;
+	border-radius: 12px;
+	background: #252729;
+	color: #f2f1ef;
+}

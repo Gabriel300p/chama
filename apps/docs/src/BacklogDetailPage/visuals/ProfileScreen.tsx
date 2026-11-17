@@ -14,7 +14,7 @@ export function ProfileScreen() {
 		>
 			<div className="grid gap-6 md:grid-cols-3">
 				<div className="rounded-2xl bg-secondary p-6">
-					<span className="grid size-20 place-items-center rounded-full bg-primary/15 font-display text-4xl">
+					<span className="grid size-20 place-items-center rounded-full bg-editorial-soft font-display text-4xl">
 						G
 					</span>
 					<p className="mt-5 font-display text-2xl">Gabriel</p>

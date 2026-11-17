@@ -1,4 +1,4 @@
-import { Status } from "@chama/ui";
+import { Status } from "@chama/ui/status";
 import { useId, useState } from "react";
 
 function StatusPlayground() {

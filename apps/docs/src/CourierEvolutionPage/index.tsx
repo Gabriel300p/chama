@@ -1,4 +1,4 @@
-import { Button } from "@chama/ui";
+import { Button } from "@chama/ui/button";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { currentRevision } from "../content/courier-evolution";
@@ -14,7 +14,7 @@ export function CourierEvolutionPage() {
 		<div className={styles.page}>
 			<DocPage
 				wide
-				category="Processo de design"
+				category="Design / Processos"
 				title="Evolução do Entregador"
 				description="O que testamos, o que mantivemos e por que voltamos a algumas escolhas. Sete etapas conectam as telas às decisões."
 				sections={[
@@ -84,9 +84,7 @@ export function CourierEvolutionPage() {
 									<Link to="/engineering/process">
 										Construção com IA e fontes →
 									</Link>
-									<Link to="/product/delivery">
-										Consultar a entrega atual →
-									</Link>
+									<Link to="/product/delivery">Consultar a versão atual →</Link>
 								</div>
 							</>
 						),

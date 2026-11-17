@@ -17,10 +17,10 @@ function BacklogPage() {
 	return (
 		<BacklogContainer>
 			<header id="leitura" className="mb-8 scroll-mt-24 lg:mb-10">
-				<p className="text-xs font-medium uppercase tracking-widest text-brand-link">
+				<p className="text-xs font-medium uppercase tracking-widest text-editorial">
 					Evoluções em exploração
 				</p>
-				<h1 className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+				<h1 className="text-editorial-foreground mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
 					O próximo capítulo do Chama.
 				</h1>
 				<div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
@@ -103,7 +103,7 @@ function BacklogPage() {
 						className="text-brand-link underline underline-offset-4"
 						to="/product/delivery"
 					>
-						Consultar entrega atual
+						Consultar versão atual
 					</Link>
 					<Link
 						className="text-brand-link underline underline-offset-4"

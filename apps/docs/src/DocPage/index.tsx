@@ -1,3 +1,6 @@
+import { useLocation } from "@tanstack/react-router";
+import { ChapterLead } from "../ChapterLead";
+import { ReadingSummaries } from "../content/reading-summaries";
 import type { DocPageProps } from "./types";
 
 function DocPage({
@@ -7,6 +10,8 @@ function DocPage({
 	sections,
 	wide = false,
 }: DocPageProps) {
+	const path = useLocation({ select: (location) => location.pathname });
+	const summary = ReadingSummaries[path];
 	return (
 		<div className="docs-page" data-wide={wide}>
 			<article>
@@ -14,6 +19,12 @@ function DocPage({
 					<p className="docs-eyebrow">{category}</p>
 					<h1>{title}</h1>
 					<p className="docs-lead">{description}</p>
+					{summary && (
+						<ChapterLead
+							points={summary}
+							href={`#${sections[0]?.id ?? "content"}`}
+						/>
+					)}
 					<details className="docs-mobile-toc">
 						<summary>
 							Neste capítulo <span>{sections.length} seções</span>

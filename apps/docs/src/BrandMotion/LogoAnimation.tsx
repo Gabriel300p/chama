@@ -60,7 +60,7 @@ export function LogoAnimation({
 		>
 			{decorated && (
 				<svg
-					className="pointer-events-none absolute inset-0 h-full w-full text-brand-link"
+					className="pointer-events-none absolute inset-0 h-full w-full text-editorial"
 					viewBox="0 0 480 320"
 					fill="none"
 					aria-hidden="true"
