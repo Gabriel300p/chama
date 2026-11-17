@@ -4,6 +4,7 @@
 | --- | --- |
 | Produto e limites atuais | [product/README.md](product/README.md) |
 | Regras e decisões de negócio | [product/rules.md](product/rules.md) |
+| Próxima fase · registro de retorno e contestação | [Briefing e dimensionamento B11](product/briefing-finalizacao-contato.md) |
 | Arquitetura, pacotes e reuso | [architecture/README.md](architecture/README.md) |
 | Direção visual e feedback de Gabriel | [design/README.md](design/README.md) |
 | Marca, case e exportações | [brand/README.md](brand/README.md) |

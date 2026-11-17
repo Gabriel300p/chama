@@ -1,11 +1,14 @@
 import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "@tanstack/react-router";
+import returnBriefing from "../../../../docs/product/briefing-finalizacao-contato.md?raw";
+import returnBriefingUrl from "../../../../docs/product/briefing-finalizacao-contato.md?url&no-inline";
 import { BacklogContainer } from "../BacklogPage/BacklogContainer";
 import { BacklogDetails } from "../BacklogPage/BacklogDetails";
 import { BacklogGroups } from "../content/backlog";
 import { BacklogDetailAnchors } from "../content/backlog-detail-fields";
 import { BacklogHighlights } from "../content/backlog-highlights";
 import { BACKLOG_PATH, backlogRouteAt } from "../content/backlog-routes";
+import { DocumentContent } from "../DocumentContent";
 import { NotFound } from "../NotFound";
 import { CaseScreen } from "./visuals/CaseScreen";
 import { ChatScreen } from "./visuals/ChatScreen";
@@ -24,6 +27,7 @@ import { SupportScreen } from "./visuals/SupportScreen";
 import { ThemesScreen } from "./visuals/ThemesScreen";
 
 const Screens = {
+	B11: null,
 	B10: ChatScreen,
 	B04: SupportScreen,
 	B09: ConfirmationScreen,
@@ -41,13 +45,14 @@ const Screens = {
 	H02: PushScreen,
 };
 const Captions = {
+	B11: "Briefing definido; implementação pendente.",
 	B10: "Uma conversa com o contexto do pedido e espaço para explorar o auxílio da IA. Mensagens ilustrativas; a integração ainda é uma evolução futura.",
 	B04: "Do contexto do entregador à orientação da operação. O canal, a disponibilidade e as regras do auxílio ainda precisam ser definidos.",
-	B09: "Duas perspectivas para reconhecer a mesma conversa. Confirmar contato e resolver o problema são decisões distintas a detalhar.",
+	B09: "Alternativa histórica de aceite bilateral, fora da fase B11. A direção escolhida registra o resultado pelo entregador e permite contestação pela Loja.",
 	B01: "Identidade, contexto profissional e preferências em um espaço próprio. Os campos ilustram a direção; o cadastro de cada perfil ainda será definido.",
 	B06: "O mesmo pedido em duas condições de leitura. As superfícies ilustram a alternância futura nos apps, preservando conteúdo e hierarquia.",
 	B02: "Pessoas e vínculos organizados no mesmo contexto. As ações e permissões de gestão ainda dependem de detalhamento.",
-	B05: "Uma revisão ligada ao histórico do atendimento. A cena explora como tornar uma correção compreensível, sem definir permissões ou regras de edição.",
+	B05: "Cena histórica de correção. B11 agora especifica reabertura pela Loja em até 24 horas, com motivo e preservação do histórico; a implementação permanece pendente.",
 	B08: "Um recorte de datas com resultados no mesmo espaço. Datas e registros são exemplos; limites e fuso ainda precisam de decisão.",
 	V01: "Três públicos, três tarefas para observar. A composição é uma proposta de investigação, sem resultados de pesquisa atribuídos.",
 	V02: "Leitura e ações essenciais em telas menores. A cena orienta os testes de uso móvel; não substitui validação em aparelhos reais.",
@@ -92,21 +97,23 @@ export function BacklogDetailPage() {
 					{item.status}
 				</p>
 			</header>
-			<figure className="m-0" aria-labelledby={`concept-${item.id}`}>
-				<div
-					data-concept-screen={item.id}
-					aria-hidden="true"
-					className="rounded-3xl border border-border bg-secondary/50 p-3 sm:p-6 lg:p-8"
-				>
-					<Screen />
-				</div>
-				<figcaption
-					id={`concept-${item.id}`}
-					className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground"
-				>
-					{Captions[route.id]}
-				</figcaption>
-			</figure>
+			{Screen && (
+				<figure className="m-0" aria-labelledby={`concept-${item.id}`}>
+					<div
+						data-concept-screen={item.id}
+						aria-hidden="true"
+						className="rounded-3xl border border-border bg-secondary/50 p-3 sm:p-6 lg:p-8"
+					>
+						<Screen />
+					</div>
+					<figcaption
+						id={`concept-${item.id}`}
+						className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground"
+					>
+						{Captions[route.id]}
+					</figcaption>
+				</figure>
+			)}
 			<section
 				id="direcao"
 				aria-label="Direção da evolução"
@@ -135,6 +142,33 @@ export function BacklogDetailPage() {
 					</p>
 				</div>
 			</section>
+			{item.id === "B11" && (
+				<section
+					id="briefing"
+					aria-labelledby="briefing-title"
+					className="my-10 scroll-mt-24 sm:my-12"
+				>
+					<h2 id="briefing-title" className="font-display text-2xl font-medium">
+						Briefing e dimensionamento
+					</h2>
+					<p className="my-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+						<a
+							className="text-brand-link underline underline-offset-4"
+							href={returnBriefingUrl}
+							download="briefing-finalizacao-contato.md"
+						>
+							Baixar briefing em Markdown
+						</a>
+						<a
+							className="text-brand-link underline underline-offset-4"
+							href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-retorno-briefing/docs/product/briefing-finalizacao-contato.md"
+						>
+							Abrir no repositório ↗
+						</a>
+					</p>
+					<DocumentContent markdown={returnBriefing} />
+				</section>
+			)}
 			<details
 				open={BacklogDetailAnchors.has(hash)}
 				className="group rounded-2xl border border-border px-5 sm:px-7"

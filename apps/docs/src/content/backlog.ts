@@ -1,4 +1,5 @@
 import historicalMatrixUrl from "../../../../docs/definicao-chama/04-decisoes-backlog.md?url&no-inline";
+import returnBriefingUrl from "../../../../docs/product/briefing-finalizacao-contato.md?url&no-inline";
 import type { BacklogGroup } from "./backlog-types";
 
 const historicalMatrix = {
@@ -11,6 +12,16 @@ const currentRules = {
 	hash: "source",
 };
 const alignment = { label: "Alinhamento com Gabriel · 16/11/2026" };
+const returnAlignment = { label: "Briefing com Gabriel · 17/11/2026" };
+const returnBriefing = {
+	label: "Briefing e dimensionamento · B11",
+	to: "/product/backlog/registro-retorno-contestacao",
+	hash: "briefing",
+};
+const returnDownload = {
+	label: "Baixar briefing em Markdown",
+	href: returnBriefingUrl,
+};
 
 /** One editorial source for the current backlog. IDs B01–B08 retain their history. */
 export const BacklogGroups: BacklogGroup[] = [
@@ -18,7 +29,7 @@ export const BacklogGroups: BacklogGroup[] = [
 		id: "experiencia",
 		title: "Evoluções da experiência",
 		description:
-			"Os cinco pedidos deste alinhamento. A ordem de leitura não indica prioridade.",
+			"Direções de evolução, incluindo o briefing B11. A ordem de leitura não indica prioridade nem prazo.",
 		items: [
 			{
 				id: "B04",
@@ -43,26 +54,30 @@ export const BacklogGroups: BacklogGroup[] = [
 				sources: [alignment, historicalMatrix, currentRules],
 			},
 			{
-				id: "B09",
-				title: "Confirmar o contato pelas duas partes",
-				status: "Evolução a detalhar",
+				id: "B11",
+				title: "Registro de retorno e contestação",
+				status: "Briefing definido · implementação pendente",
 				problem:
-					"A confirmação unilateral do entregador não registra se a Loja também reconhece que a conversa ocorreu.",
-				audience: "Loja e Entregador; Admin no acompanhamento.",
+					"O gesto de confirmação encerra o contato sem registrar tentativas e impedimentos. A Loja não consegue contestar um encerramento indevido, e o Admin não dispõe desses acontecimentos estruturados.",
+				audience: "Entregador, Loja e Admin.",
 				benefit:
-					"Dar visibilidade à concordância das duas partes sobre o atendimento da solicitação de contato.",
+					"Dar significado ao registro, visibilidade às tentativas e um caminho simples de correção pela Loja.",
 				behavior:
-					"Encerrar a solicitação somente após Loja e Entregador confirmarem que conversaram. Isso não exige solucionar o problema da entrega. A confirmação bilateral é uma declaração das pessoas, não uma comprovação automática da ligação.",
+					"Deslizar abre um drawer com sete resultados e comentário. O registro mantém a pendência, confirma o atendimento ou encerra como Dispensado e avança para outro contato. A Loja acompanha e pode reabrir em até 24 horas; o Admin consulta o histórico e as exceções.",
 				current:
-					"Hoje, a confirmação explícita do entregador marca o contato como atendido. Ler o aviso ou abrir o discador não confirma atendimento. Essa regra continua vigente nos apps até uma implementação futura.",
+					"Somente o briefing e o dimensionamento estão definidos. Os apps ainda usam confirmação pelo entregador, sem o novo drawer, dispensa ou contestação. O relato com contestação foi escolhido para esta fase, sem aceite bilateral obrigatório.",
 				dependencies:
-					"Revisar o ciclo de atendimento, a ação da Loja e os efeitos em histórico, filtros e indicadores antes de implementar.",
+					"Documentação: porte P. Implementação futura: porte G, envolvendo estado compartilhado, Entregador, Loja, Admin e validação integrada. Alterar os consumidores de forma coordenada; não há prazo, horas ou orçamento estimados.",
 				questions: [
-					"Como apresentar a espera pela confirmação da outra parte?",
-					"O que acontece quando alguém discorda ou não responde?",
-					"Como corrigir uma confirmação equivocada sem perder o histórico?",
+					"Como acomodar os sete resultados e o comentário no drawer com leitura clara no celular?",
+					"Quais limites de comentário e estratégia de compatibilidade adotar ao preparar a implementação?",
 				],
-				sources: [alignment, currentRules],
+				sources: [
+					returnAlignment,
+					returnBriefing,
+					returnDownload,
+					currentRules,
+				],
 			},
 			{
 				id: "B01",
@@ -100,7 +115,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				current:
 					"O produto registra uma mensagem inicial e oferece abertura do discador. Ainda não há chat nem IA na conversa.",
 				dependencies:
-					"Definir a necessidade de comunicação, o papel da IA, o acesso ao histórico e a relação com a confirmação bilateral B09. Avaliar provedor e custos em uma etapa futura.",
+					"Definir a necessidade de comunicação, o papel da IA e o acesso ao histórico; considerar o registro e a contestação de B11. Aceite bilateral B09 não é requisito desta fase. Avaliar provedor e custos em uma etapa futura.",
 				questions: [
 					"Que dificuldade a IA deve ajudar a resolver na conversa?",
 					"Quem pode ler as mensagens e por quanto tempo elas ficam disponíveis?",
@@ -139,6 +154,26 @@ export const BacklogGroups: BacklogGroup[] = [
 			"Ideias do histórico que continuam úteis para discussão, sem compromisso de construção.",
 		items: [
 			{
+				id: "B09",
+				title: "Confirmar o contato pelas duas partes",
+				status: "Alternativa histórica · fora da fase B11",
+				problem:
+					"A confirmação unilateral não registra o reconhecimento da conversa pela Loja.",
+				audience: "Loja e Entregador; Admin no acompanhamento.",
+				benefit:
+					"Preservar a hipótese de aceite bilateral para comparação com o fluxo escolhido.",
+				behavior:
+					"A proposta histórica exige confirmação das duas partes antes de encerrar. Em 17/11, Gabriel escolheu para B11 o registro pelo entregador com contestação pela Loja, mantendo o fluxo simples.",
+				current:
+					"B09 não é o fluxo escolhido nesta fase. Hoje os apps ainda encerram pela confirmação do entregador; o novo registro e a contestação de B11 também aguardam implementação.",
+				dependencies:
+					"Qualquer retomada do aceite bilateral exige novo alinhamento e avaliação de seu custo para a experiência, sem presumir aprovação nesta fase.",
+				questions: [
+					"Uma validação futura com usuários justificaria exigir aceite da Loja em todos os contatos?",
+				],
+				sources: [alignment, returnAlignment, returnBriefing, currentRules],
+			},
+			{
 				id: "B02",
 				title: "Cadastros e gestão de vínculos",
 				status: "Ideia do histórico",
@@ -162,22 +197,26 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B05",
 				title: "Reabrir ou corrigir um atendimento",
-				status: "Ideia do histórico",
+				status: "Detalhado em B11 · implementação pendente",
 				problem:
-					"Uma confirmação equivocada não tem um fluxo próprio de correção.",
-				audience: "Loja, Entregador e Admin, com responsabilidades a definir.",
-				benefit: "Recuperar erros de confirmação preservando o que aconteceu.",
+					"Uma confirmação equivocada ainda não tem um fluxo próprio de correção nos apps.",
+				audience: "Loja na correção; Entregador e Admin no acompanhamento.",
+				benefit: "Recuperar erros de encerramento preservando o que aconteceu.",
 				behavior:
-					"Explorar correção ou reabertura com histórico explícito e retorno coerente às pendências.",
+					"B11 define reabertura somente pela Loja, em até 24 horas corridas do encerramento mais recente, com motivo e observação obrigatória em Outro motivo. Atendimento e dispensa podem voltar às pendências sem perder o histórico.",
 				current:
-					"A confirmação atual encerra o atendimento; o Admin não confirma nem reabre pelo entregador.",
+					"O fluxo está especificado em B11 e ainda não foi implementado. Entregador e Admin não ganham poder de desfazer o encerramento.",
 				dependencies:
-					"Definir responsabilidade e efeito nas filas e indicadores; considerar o futuro ciclo bilateral B09.",
+					"Implementar junto do ciclo B11, com atualização da fila, histórico, indicadores e proteção contra ações antigas. Esta ficha não cria uma segunda entrega de reabertura.",
 				questions: [
-					"Quem pode corrigir e é necessário informar um motivo?",
-					"Como a outra parte toma conhecimento da reabertura?",
+					"Como comunicar o prazo e os motivos de reabertura dentro do acompanhamento atual da Loja?",
 				],
-				sources: [historicalMatrix],
+				sources: [
+					historicalMatrix,
+					returnAlignment,
+					returnBriefing,
+					returnDownload,
+				],
 			},
 			{
 				id: "B08",

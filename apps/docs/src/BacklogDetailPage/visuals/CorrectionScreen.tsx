@@ -27,8 +27,8 @@ export function CorrectionScreen() {
 						<div>
 							<p className="font-medium">E se houve um engano?</p>
 							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-								Definir como revisar a confirmação e comunicar as pessoas
-								envolvidas.
+								B11 prevê contestação pela Loja em até 24 horas, com motivo e
+								histórico preservado. Implementação pendente.
 							</p>
 						</div>
 					</div>
@@ -40,7 +40,7 @@ export function CorrectionScreen() {
 						{[
 							"Contato solicitado",
 							"Conversa confirmada",
-							"Revisão a definir",
+							"Reabertura pela Loja · prevista em B11",
 						].map((event, index) => (
 							<div key={event} className="flex items-center gap-3">
 								<span className="grid size-8 place-items-center rounded-full bg-card text-xs text-muted-foreground">
@@ -51,8 +51,8 @@ export function CorrectionScreen() {
 						))}
 					</div>
 					<p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-						Responsabilidades e efeitos nas pendências ainda precisam de
-						decisão.
+						Somente a Loja poderá reabrir o contato. O registro volta às
+						pendências do entregador, com justificativa visível.
 					</p>
 				</div>
 			</div>

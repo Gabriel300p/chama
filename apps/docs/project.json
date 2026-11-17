@@ -32,6 +32,7 @@
         "^default",
         "shared",
         "{workspaceRoot}/docs/product/rules.md",
+        "{workspaceRoot}/docs/product/briefing-finalizacao-contato.md",
         "{workspaceRoot}/docs/definicao-chama/04-decisoes-backlog.md",
         "{workspaceRoot}/docs/entrega-chama/diagramas-v04/*.pdf",
         "{workspaceRoot}/docs/entrega-chama/diagramas-v04/*.zip",

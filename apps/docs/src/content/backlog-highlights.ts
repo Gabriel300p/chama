@@ -31,11 +31,12 @@ export const BacklogHighlights: {
 		promise: "Um caminho para pedir ajuda e receber orientação da operação.",
 	},
 	{
-		id: "B09",
+		id: "B11",
 		concept: "confirmation",
-		label: "Confiança",
-		title: "Uma conversa reconhecida pelos dois.",
-		promise: "Loja e entregador confirmam que conversaram.",
+		label: "Retorno e correção",
+		title: "Cada retorno tem um resultado.",
+		promise:
+			"O entregador registra. A Loja acompanha e pode contestar. Briefing definido; implementação pendente.",
 	},
 	{
 		id: "B01",

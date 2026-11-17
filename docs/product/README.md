@@ -21,3 +21,8 @@ Acesso normal integrado por HTTP/SSE em memória, com sessões por visitante no 
 ## Integração compartilhada — 16/11/2026
 
 Acesso normal dos três apps integrado por API HTTP e SSE em memória. Dados fictícios compartilhados, sem banco ou notificações externas; cenários explícitos continuam locais e isolados. [Contrato e operação](../architecture/shared-service.md).
+
+
+## Próxima fase documentada · B11
+
+O [briefing de registro de retorno e contestação](briefing-finalizacao-contato.md) reúne o alinhamento de 17/11/2026: drawer com sete resultados, comentários, dispensa separada de atendimento, contestação pela Loja em até 24 horas e acompanhamento pelo Admin. **Briefing definido · implementação pendente.** Documentação de porte P e implementação futura de porte G, sem prazo estimado. B05 é detalhado nessa fase; B09 permanece como alternativa histórica, sem aceite bilateral obrigatório.
