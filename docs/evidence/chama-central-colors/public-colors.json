@@ -1,0 +1,463 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "at": "2026-11-17T01:31:35.842Z",
+  "checks": [
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/product/overview",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/product/overview",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#134e4a",
+      "surface": "color-mix(in srgb, #fef3c7 58%, #fff)",
+      "background": "#f7f7f7"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/product/overview",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/product/overview",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "findings": [],
+      "editorial": "#a7c4b5",
+      "surface": "#153b36",
+      "background": "#101112"
+    }
+  ],
+  "audits": [
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/product/overview",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/product/overview",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/product/overview",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/product/overview",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/foundations/colors",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/components/metric-card",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "orange": [],
+  "passed": true,
+  "exceptions": [
+    "Canonical artwork and color swatches document brand colors",
+    "The noninteractive future-theme concept has a labeled illustrative action"
+  ]
+}

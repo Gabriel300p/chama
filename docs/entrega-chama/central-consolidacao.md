@@ -76,3 +76,11 @@ O início ganhou ícone de casa e a landing mantém o link no rodapé, agora lar
 Fonte publicada `66c737cb3c42bfe79fda2a9e2951fb61ce076ae0`, implantação `dpl_F3cuYKpVbjvj9LaTCpcv4v4siH8Q`. Tipos, lint, 32 testes, inventário e fronteiras passam; 73 páginas foram verificadas em cinco larguras e 96 estados da paginação em oito larguras/dois temas. O destino público passou nas interações e em dez auditorias Axe, com leitura de bytes e conferência dos dois domínios. Apps e kit foram preservados byte a byte. [Escopo, problemas encontrados, correções e evidências](../evidence/chama-central-text/README.md).
 
 Os identificadores técnicos de serviços, scripts e arquivos históricos permanecem, assim como as URLs anteriores. Esta revisão não encerra a conferência factual final da matriz acima nem altera as frentes pendentes dos apps.
+
+### Verde, creme e papel das ações
+
+Pedido de Gabriel: mais verde e creme de forma consciente, com laranja apenas para links e botões. A Central agora usa verde nos títulos, etapas, ícones e contexto; creme nos cards/resumos claros e nos títulos sobre verde no escuro. A base cinza, hierarquia e ilustrações foram mantidas. Acentos decorativos deixaram de usar o token de ação. Arte, amostras de paleta e representações de botões preservam seus papéis e cores.
+
+Publicada em 17/11/2026 em [chama-central.vercel.app](https://chama-central.vercel.app), fonte `b0094d21a5f4814c32536d966fba9aef6d7b98e6`, implantação `dpl_9fsYKNCgDze1TgqVfxxLj5cLvnyN`. O endereço anterior serve o mesmo artefato. Tipos/lint, dez testes, fronteiras e build passam; 174 verificações locais cobrem as 73 páginas nos dois temas e amostras móveis. Artefato e destino público passaram em 28 auditorias Axe cada, com contraste e papel das cores verificados. Apps e kit permanecem idênticos à base anterior. [Pedido, referências, capturas e evidências](../evidence/chama-central-colors/README.md).
+
+Esta preferência pertence à Central e não altera a paleta oficial ou os temas dos apps. A conferência factual final do produto continua pendente na matriz acima.

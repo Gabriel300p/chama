@@ -26,4 +26,16 @@ Tipos/lint de Docs, dez testes existentes, fronteiras e build passam. A revisão
 
 ## Publicação
 
-O [builder](build-public.mjs) parte do artefato público verificado acima, exige árvore limpa e release ainda idêntico à base, recompila somente a Central e compara todos os arquivos de Loja, Entregador, Admin, Marca e kit. Mantém os assets anteriores. A publicação e o readback dos dois domínios serão registrados nesta mesma entrega.
+O [builder](build-public.mjs) parte do artefato público verificado acima, exige árvore limpa e release ainda idêntico à base, recompila somente a Central e compara todos os arquivos de Loja, Entregador, Admin, Marca e kit. Mantém os assets anteriores.
+
+### Resultado público
+
+Publicado em [chama-central.vercel.app](https://chama-central.vercel.app), com o endereço anterior ativo. Fonte `b0094d21a5f4814c32536d966fba9aef6d7b98e6`, árvore limpa no build; implantação `dpl_9fsYKNCgDze1TgqVfxxLj5cLvnyN`, READY e [promovida à produção](promotion.json). Este registro posterior não altera o runtime.
+
+- [Cores do artefato exato](artifact-colors.json): 28 verificações e 28 auditorias Axe, incluindo o indicador selecionado no tom `accent`, sem laranja decorativo, overflow ou violações. [Leitura e interação](artifact-reading.json): três verificações e uma auditoria antes de promover.
+- [Upload](candidate-readback.json): todos os 1512 arquivos estáticos coincidem com os UIDs de conteúdo do provedor. [Consumidores preservados](retained-apps.json): Loja 16, Entregador 35, Admin 47, Marca 180 e kit 151 arquivos idênticos à base.
+- [Readback anônimo](public-readback.json): 106 respostas HTTPS comparadas aos bytes esperados. [Dois domínios](public-domains.json): revisão fonte correta, home idêntica ao build e 16 respostas de rotas/headers. Cache imutável de JS/CSS e revalidação de HTML/metadados preservados.
+- [Browser público](public-colors.json): 28 verificações e 28 auditorias Axe nos capítulos selecionados, em 390/1440px e nos dois temas; nenhum erro ou uso das cores laranja fora das ações/amostras previstas. O estado `accent` do indicador também foi selecionado. A inspeção de todas as 73 páginas permanece no ensaio local completo, separado desta amostra pública.
+- Capturas públicas inspecionadas: [home escura](public-home-dark-1440.png) e [home clara no celular](public-home-light-390.png). Tipografia, dimensões e estrutura existentes foram preservadas; o contraste e a distribuição de cor mudaram.
+
+A proteção de deploys não foi alterada, e não foi criado bypass. Não houve novas dependências ou serviços contratados. A [continuidade da entrega](../../entrega-chama/central-consolidacao.md) mantém a revisão factual final dos apps pendente.
