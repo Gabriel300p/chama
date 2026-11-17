@@ -13,7 +13,8 @@ A linha ativa recebe 12 px à esquerda, com transição curta e movimento reduzi
 as demais mantêm o alinhamento atual. O topo do histórico oferece “Fechar” + X,
 sem contorno decorativo, em área de toque de 44 px. Os dois caminhos de fechamento
 usam a mesma desmarcação e preservam os registros. O cancelamento por teclado
-ocorre na captura do evento, antes de o Enter agendar o novo retorno de foco.
+ocorre na captura do evento, antes de o Enter agendar o novo retorno. O foco no
+título usa a montagem real do elemento após a saída do carrossel, sem temporizador.
 
 Verificação local: tipos, lint, fronteiras, build e 31 testes existentes passaram.
 `local-report.json` registra 320×568, 390×844, 768×1024 e 1440×1000, sem overflow

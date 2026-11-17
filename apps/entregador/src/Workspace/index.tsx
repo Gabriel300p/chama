@@ -76,6 +76,7 @@ function Workspace({
 		choose,
 		chooseHistory,
 		closeHistory,
+		emptyHeadingRef,
 		complete,
 		cancelReturn,
 		returnToContact,
@@ -194,6 +195,7 @@ function Workspace({
 						(recovery ?? (
 							<EmptyState
 								key="empty"
+								headingRef={emptyHeadingRef}
 								reduced={reduced}
 								hasPending={pending.length > 0}
 							/>

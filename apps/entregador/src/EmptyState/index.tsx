@@ -1,14 +1,16 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { type Ref, useEffect, useRef, useState } from "react";
 import emptyArt from "../assets/empty-3d.webp";
 import "./styles.css";
 
 export function EmptyState({
 	reduced,
 	hasPending,
+	headingRef,
 }: {
 	reduced: boolean;
 	hasPending: boolean;
+	headingRef?: Ref<HTMLHeadingElement>;
 }) {
 	const image = useRef<HTMLImageElement>(null);
 	const [ready, setReady] = useState(false);
@@ -70,7 +72,7 @@ export function EmptyState({
 						transition: reduced ? "none" : "opacity .2s ease",
 					}}
 				/>
-				<h1 id="empty-heading" tabIndex={-1}>
+				<h1 id="empty-heading" ref={headingRef} tabIndex={-1}>
 					{hasPending ? "Escolha uma conversa." : "Por aqui, tudo em dia."}
 				</h1>
 				<p>

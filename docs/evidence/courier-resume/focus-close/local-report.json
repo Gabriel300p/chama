@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-11-17T13:10:13.144Z",
+  "observedAt": "2026-11-17T13:14:16.419Z",
   "url": "http://127.0.0.1:51952/",
   "checks": [
     "320x568 reduce: focused inset, no overflow, top close, keyboard focus, original row dismissal",

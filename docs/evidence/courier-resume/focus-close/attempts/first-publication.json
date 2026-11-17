@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-11-17T13:12:57.969447+00:00",
+  "origin": "https://chama-entregador.vercel.app/",
+  "deploymentId": "dpl_DiZcyDxrHfPKQoVYmvGAewo2J693",
+  "previousDeploymentId": "dpl_GrPXgtb6FdihNs9TtZD19TQBhybe",
+  "state": "READY",
+  "target": "production",
+  "release": {
+    "revision": "4cec29c38f95bdb62c45236509b3ebe39dca060d",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T13:11:30.668Z",
+    "app": "entregador"
+  },
+  "matchedFiles": [
+    {
+      "path": "index.html",
+      "sha256": "5082e84b58f80bdb40f8b9686d3453216ffaf5c0bc9ec752ab7899974bcfaf45",
+      "bytes": 641
+    },
+    {
+      "path": "assets/index-B9BlWaKY.css",
+      "sha256": "1fece09c07d1a6723b4e6f24308c64d319470f611db7b938675593e4cd6daeee",
+      "bytes": 129967
+    },
+    {
+      "path": "assets/index-CAuft7N_.js",
+      "sha256": "a730cd29a7b995114789c263fbae66851da61d2f72a105cbf4ce74b5c1c2cced",
+      "bytes": 821110
+    }
+  ],
+  "apiRestarted": false,
+  "newPaidServices": false
+}

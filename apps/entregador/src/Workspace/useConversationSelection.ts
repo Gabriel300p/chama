@@ -40,6 +40,7 @@ export function useConversationSelection({
 	const [lastConfirmedId, setLastConfirmedId] = useState<string | null>(null);
 	const successTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const focusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const focusEmpty = useRef(false);
 	const latest = useRef(contacts);
 	latest.current = contacts;
 	const { returnToContact, cancelReturn } = useContactReturn(
@@ -61,6 +62,7 @@ export function useConversationSelection({
 	}, []);
 	function choose(id: string, focus = false, delay = 0) {
 		if (busy || completedId) return;
+		focusEmpty.current = false;
 		if (focusTimer.current) clearTimeout(focusTimer.current);
 		setSelectedId(id);
 		returnToContact({ delay, focus });
@@ -77,15 +79,18 @@ export function useConversationSelection({
 
 	function closeHistory(keyboard: boolean) {
 		if (busy || completedId || selected?.status !== "attended") return;
+		focusEmpty.current = keyboard;
 		cancelReturn();
 		if (focusTimer.current) clearTimeout(focusTimer.current);
 		selection.current = null;
 		setSelectedId(null);
-		returnToContact({
-			focus: keyboard,
-			headingId: "empty-heading",
-			delay: reduced ? 0 : 200,
-		});
+		returnToContact();
+	}
+
+	function emptyHeadingRef(node: HTMLHeadingElement | null) {
+		if (!node || !focusEmpty.current) return;
+		focusEmpty.current = false;
+		node.focus({ preventScroll: true });
 	}
 
 	function complete(id: string) {
@@ -143,6 +148,7 @@ export function useConversationSelection({
 		choose,
 		chooseHistory,
 		closeHistory,
+		emptyHeadingRef,
 		complete,
 		cancelReturn,
 		returnToContact,
