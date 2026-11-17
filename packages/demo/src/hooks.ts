@@ -14,9 +14,11 @@ function useIncomingContact() {
 }
 
 export {
+	useConfirmReturn,
 	useContacts,
 	useCreateContact,
-	useRecordReturn,
+	useDismissContact,
+	useFinalizeContact,
 	useReopenContact,
 } from "@chama/data";
 export { useIncomingContact };

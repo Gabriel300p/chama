@@ -23,6 +23,9 @@ const contact: Contact = {
 	status: "pending",
 	createdAt: "2026-11-17T12:00:00Z",
 	attendedAt: null,
+	closureKind: null,
+	courierConfirmedAt: null,
+	storeReviewDeadlineAt: null,
 	version: 0,
 	closedAt: null,
 	operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -48,7 +51,13 @@ function setup(initial: Contact[] = []) {
 			};
 		},
 		create: async () => contact,
-		recordReturn: async () => {
+		confirmReturn: async () => {
+			throw new Error("Unused");
+		},
+		finalize: async () => {
+			throw new Error("Unused");
+		},
+		dismiss: async () => {
 			throw new Error("Unused");
 		},
 		reopen: async () => {
@@ -103,21 +112,21 @@ it("recupera a mudança de status depois que a leitura disparada pelo SSE falha"
 	await act(async () => runtime.notify());
 	await advance(5);
 	expect(runtime.hook.result.current.isError).toBe(true);
-	runtime.update([{ ...contact, status: "attended" }]);
+	runtime.update([{ ...contact, status: "closed" }]);
 	runtime.fail(false);
 	await advance(15000);
 	expect(runtime.hook.result.current.isError).toBe(false);
-	expect(runtime.hook.result.current.data?.[0].status).toBe("attended");
+	expect(runtime.hook.result.current.data?.[0].status).toBe("closed");
 });
 
 it("confere o status ao voltar à aba mesmo com cache de menos de 30 segundos", async () => {
 	const runtime = setup([contact]);
 	await advance(5);
 	act(() => focusManager.setFocused(false));
-	runtime.update([{ ...contact, status: "attended" }]);
+	runtime.update([{ ...contact, status: "closed" }]);
 	act(() => focusManager.setFocused(true));
 	await advance(5);
-	expect(runtime.hook.result.current.data?.[0].status).toBe("attended");
+	expect(runtime.hook.result.current.data?.[0].status).toBe("closed");
 	expect(runtime.list).toHaveBeenCalledTimes(2);
 });
 
@@ -125,11 +134,11 @@ it("suspende as consultas periódicas enquanto a aba está oculta", async () => 
 	const runtime = setup([contact]);
 	await advance(5);
 	act(() => focusManager.setFocused(false));
-	runtime.update([{ ...contact, status: "attended" }]);
+	runtime.update([{ ...contact, status: "closed" }]);
 	await advance(45000);
 	expect(runtime.list).toHaveBeenCalledTimes(1);
 	expect(runtime.hook.result.current.data?.[0].status).toBe("pending");
 	act(() => focusManager.setFocused(true));
 	await advance(5);
-	expect(runtime.hook.result.current.data?.[0].status).toBe("attended");
+	expect(runtime.hook.result.current.data?.[0].status).toBe("closed");
 });

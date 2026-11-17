@@ -15,7 +15,7 @@ describe("configurações operacionais", () => {
 		expect(needsAttention(pending, 15, now - 1)).toBe(false);
 		expect(needsAttention(pending, 15, now)).toBe(true);
 		expect(needsAttention(pending, 15, now + 60000)).toBe(true);
-		expect(needsAttention({ ...pending, status: "attended" }, 15, now)).toBe(
+		expect(needsAttention({ ...pending, status: "closed" }, 15, now)).toBe(
 			false,
 		);
 		expect(needsAttention(pending, 30, now)).toBe(false);

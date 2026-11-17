@@ -102,10 +102,9 @@ describe("push delivery lifecycle", () => {
 		const contact = store.create("esquina", request, "op-3");
 		hub.created(contact);
 		await hub.sweep();
-		store.recordReturn(contact.id, {
+		store.confirmReturn(contact.id, {
 			courierId: "rafael",
-			outcome: "contact_made",
-			comment: "",
+
 			expectedVersion: contact.version,
 			sessionId: store.sessionId,
 			operationId: crypto.randomUUID(),
@@ -113,7 +112,9 @@ describe("push delivery lifecycle", () => {
 		advance(16 * 60000);
 		await hub.sweep();
 		expect(send).toHaveBeenCalledTimes(1);
-		expect(hub.target(store.sessionId, contact.id).reason).toBe("attended");
+		expect(hub.target(store.sessionId, contact.id).reason).toBe(
+			"awaiting_store",
+		);
 	});
 	it("expires invitations once, subscriptions after two hours and everything on reset", async () => {
 		const { hub, store, link, advance } = setup();
@@ -167,10 +168,9 @@ describe("push delivery lifecycle", () => {
 		hub.created(next);
 		await hub.sweep();
 		const count = send.mock.calls.length;
-		store.recordReturn(next.id, {
+		store.confirmReturn(next.id, {
 			courierId: "rafael",
-			outcome: "contact_made",
-			comment: "",
+
 			expectedVersion: next.version,
 			sessionId: store.sessionId,
 			operationId: crypto.randomUUID(),
@@ -231,7 +231,7 @@ it("HTTP: invite from PC, opt-in on another device, private capability and push 
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
-				"X-Chama-Protocol": "2",
+				"X-Chama-Protocol": "3",
 				...(token ? { Authorization: `Bearer ${token}` } : {}),
 			},
 			body: JSON.stringify(input),
@@ -275,7 +275,7 @@ it("HTTP: invite from PC, opt-in on another device, private capability and push 
 		headers: {
 			Origin: "https://evil.test",
 			"Content-Type": "application/json",
-			"X-Chama-Protocol": "2",
+			"X-Chama-Protocol": "3",
 		},
 		body: JSON.stringify({ sessionId: session, storeId: "esquina" }),
 	});

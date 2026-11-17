@@ -126,14 +126,13 @@ function DirectoryTable({
 						search={contactsSearch(raw, {
 							period: filters.period,
 							[kind === "stores" ? "store" : "courier"]: row.id,
-							status:
-								key === "total"
-									? "all"
-									: key === "pending"
-										? "pending"
-										: key === "dismissed"
-											? "dismissed"
-											: "attended",
+							status: key === "pending" ? "pending" : "all",
+							result:
+								key === "attended"
+									? "informed"
+									: key === "dismissed"
+										? "dismissed"
+										: "all",
 							direction: "desc",
 						})}
 						className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-foreground underline-offset-4 hover:bg-secondary hover:underline"

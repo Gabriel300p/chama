@@ -21,8 +21,18 @@ function ContactsPage() {
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const open = useCallback((id: string) => setSelectedId(id), []);
 	const contacts = query.data ?? [];
-	const { search, status, store, courier, period, sort, direction, reopened } =
-		filters;
+	const {
+		search,
+		status,
+		store,
+		courier,
+		period,
+		sort,
+		direction,
+		reopened,
+		result,
+		closure,
+	} = filters;
 	const criteria = useMemo(
 		() => ({
 			search,
@@ -33,8 +43,21 @@ function ContactsPage() {
 			sort,
 			direction,
 			reopened,
+			result,
+			closure,
 		}),
-		[search, status, store, courier, period, sort, direction, reopened],
+		[
+			search,
+			status,
+			store,
+			courier,
+			period,
+			sort,
+			direction,
+			reopened,
+			result,
+			closure,
+		],
 	);
 	const nowStamp = useOperationClock(query.dataUpdatedAt).getTime();
 	const filtered = useMemo(

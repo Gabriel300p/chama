@@ -1,8 +1,9 @@
 import {
+	type ConfirmReturnInput,
 	type ContactService,
 	ContactServiceError as DemoError,
+	type FinalizeContactInput,
 	Participants,
-	type RecordReturnInput,
 	type ReopenContactInput,
 	type RequestData,
 } from "@chama/domain";
@@ -54,6 +55,7 @@ class LocalContactService implements ContactService {
 	}
 
 	async list() {
+		this.store.expireReviews();
 		await this.wait();
 		this.reads += 1;
 		if (this.scenario === "incoming" && this.reads > 1 && !this.incomingAdded) {
@@ -71,9 +73,17 @@ class LocalContactService implements ContactService {
 		await this.wait();
 		return this.store.create(storeId, data, operationId, allowDuplicate);
 	}
-	async recordReturn(id: string, input: RecordReturnInput) {
+	async confirmReturn(id: string, input: ConfirmReturnInput) {
 		await this.wait();
-		return this.store.recordReturn(id, input);
+		return this.store.confirmReturn(id, input);
+	}
+	async finalize(id: string, input: FinalizeContactInput) {
+		await this.wait();
+		return this.store.finalize(id, input);
+	}
+	async dismiss(id: string, input: FinalizeContactInput) {
+		await this.wait();
+		return this.store.dismiss(id, input);
 	}
 	async reopen(id: string, input: ReopenContactInput) {
 		await this.wait();

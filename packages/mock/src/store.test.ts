@@ -30,7 +30,7 @@ describe("Sessão em memória", () => {
 		for (const pair of Participants) {
 			const rows = contacts.filter((contact) => contact.storeId === pair.id);
 			expect(rows).toHaveLength(20);
-			expect(rows.every((contact) => contact.status === "attended")).toBe(true);
+			expect(rows.every((contact) => contact.status === "closed")).toBe(true);
 			for (const contact of rows) {
 				expect(contact).toMatchObject({
 					courierId: pair.courierId,
@@ -137,25 +137,23 @@ describe("Sessão em memória", () => {
 		);
 		expect(contact.status).toBe("pending");
 		expect(() =>
-			store.recordReturn(contact.id, {
+			store.confirmReturn(contact.id, {
 				courierId: "lucas",
-				outcome: "contact_made",
-				comment: "",
+
 				expectedVersion: contact.version,
 				sessionId: store.sessionId,
 				operationId: "invalid",
 			}),
 		).toThrow();
 		expect(
-			store.recordReturn(contact.id, {
+			store.confirmReturn(contact.id, {
 				courierId: "rafael",
-				outcome: "contact_made",
-				comment: "",
+
 				expectedVersion: contact.version,
 				sessionId: store.sessionId,
 				operationId: "valid",
 			}).contact.status,
-		).toBe("attended");
+		).toBe("awaiting_store");
 	});
 	it("reinicia contatos e operações e preserva cópias de leitura", () => {
 		const store = new ContactStore([]);

@@ -49,24 +49,34 @@ function contactMetrics(contacts: Contact[]) {
 	let pending = 0,
 		attended = 0,
 		dismissed = 0,
+		awaitingStore = 0,
+		closed = 0,
 		durationTotal = 0,
 		durationCount = 0;
 	for (const contact of contacts) {
 		if (contact.status === "pending") pending += 1;
-		else if (contact.status === "attended") {
+		else if (contact.status === "awaiting_store") awaitingStore += 1;
+		else closed += 1;
+		if (contact.courierConfirmedAt) {
 			attended += 1;
-			if (contact.attendedAt) {
-				durationTotal += Math.max(
-					0,
-					(Date.parse(contact.attendedAt) - Date.parse(contact.createdAt)) /
-						60000,
-				);
-				durationCount += 1;
-			}
-		} else dismissed += 1;
+			durationTotal += Math.max(
+				0,
+				(Date.parse(contact.courierConfirmedAt) -
+					Date.parse(contact.createdAt)) /
+					60000,
+			);
+			durationCount += 1;
+		}
+		if (
+			contact.closureKind === "store_dismissed" ||
+			contact.closureKind === "legacy_dismissed"
+		)
+			dismissed += 1;
 	}
 	return {
 		dismissed,
+		awaitingStore,
+		closed,
 		total: contacts.length,
 		pending,
 		attended,

@@ -10,7 +10,7 @@ Registro das hipóteses e escolhas feitas durante a construção. As regras fixa
 
 ## Decisões sobre as quatro pendências
 
-**P01 · Quando considerar atendido?** Escolhi o relato explícito pelo Entregador no resultado Contato realizado: ele é quem pode declarar que retornou, enquanto leitura, tempo decorrido e abertura do discador não comprovam contato. Atendido não significa problema da entrega resolvido.
+**P01 · Quando encerrar a solicitação?** O Entregador declara a conversa pelo deslize direto; isso inicia Aguardando Loja. A Loja finaliza quando não precisa de outro retorno sobre o assunto. Sem decisão em 24 horas, o sistema encerra como Loja não confirmou. Essa finalização não declara a entrega concluída nem comprova ligação.
 
 **P02 · Quais filtros oferecer?** Acrescentei busca, loja, entregador e período ao filtro de status, para o Admin localizar uma solicitação e recortar a operação sem percorrer a lista inteira.
 
@@ -24,18 +24,25 @@ Registro das hipóteses e escolhas feitas durante a construção. As regras fixa
 - **16/11 · Alcance dos avisos:** a evolução pública acrescentou PWA e Web Push real opcional. Isso vai além do recorte de notificação simulada do desafio; o aviso interno continua disponível sem configuração externa.
 - **17/11 · Revisão de P01:** o gesto de confirmar não explica tentativas sem resposta nem permite corrigir um encerramento indevido. Implementamos o [registro de resultado e contestação pela Loja — B11](docs/product/briefing-finalizacao-contato.md). O fluxo foi publicado nos três apps em 17/11; a validação está no [registro da entrega](docs/evidence/chama-retornos/README.md).
 
-## Como B11 funciona
+- **17/11 · Revisão após a primeira entrega:** Gabriel rejeitou o formulário do Entregador e definiu retorno pelo deslize, com finalização, dispensa e reabertura pela Loja. O briefing vigente substitui a regra anterior; sua publicação está sendo validada na trilha da revisão.
 
-- Deslizar abre o formulário; Registrar salva um dos sete resultados. Contato realizado fica Atendido; dispensa informada fica Dispensado; tentativas e impedimentos continuam Pendentes. Comentário e observação têm até 500 caracteres e são obrigatórios em Outro motivo.
-- Somente a Loja reabre atendimento ou dispensa em até 24 horas corridas inclusivas do encerramento mais recente. Preservar identidade, histórico e espera desde a criação. Uma nova finalização inicia outra janela.
-- Após salvar, o Entregador avança para outro pendente; o único pendente continua em foco atualizado. Falhas preservam os campos, e uma resposta incerta exige consulta antes de repetir. Ações antigas não sobrescrevem reaberturas.
-- A Loja recebe aviso sem perder rascunho ou foco. O Admin consulta os três estados, histórico, CSV e contatos com reabertura; dispensa fica fora da quantidade de conversas e da média de atendimento. Divergência de responsabilidade é conferida com a operação fora do Chama.
+## Como B11 funciona · revisão vigente
+
+- O deslize salva diretamente e tira o contato da fila do Entregador. A solicitação passa a Aguardando Loja por até 24 horas corridas desde essa confirmação. O formulário de sete resultados foi retirado.
+- A Loja finaliza com descrição opcional ou reabre com descrição obrigatória. Antes do retorno, pode dispensar com descrição obrigatória, sem contar conversa. Textos têm até 500 caracteres após trim.
+- Sem decisão no prazo, o servidor encerra automaticamente, com o aviso Loja não confirmou e o horário da data limite original. Não é aceite da Loja.
+- Somente a Loja reabre: durante a espera por sua decisão ou até 24 horas inclusivas de qualquer encerramento, inclusive automático e legado. Mantém ID, criação e histórico. O próximo deslize inicia outro prazo.
+- Falhas preservam contexto e descrições; resposta incerta exige consulta. Sessão, versão e recibos impedem duplicidade e escrita antiga. Protocolo 3 orienta recarregar abas anteriores.
+- Admin consulta os três estados, a origem do encerramento, reaberturas, histórico e CSV. Tempo até retorno usa o horário do entregador, sem incluir o tempo da decisão da Loja. Dispensa sem conversa não entra nessa média.
+- A migração preserva o estado vivo. Encerramentos anteriores ficam como fluxo anterior, sem criar aceite nem espera retroativa. A memória compartilhada continua sem persistência de produção.
+
+A [especificação completa](docs/product/briefing-finalizacao-contato.md) é a fonte vigente. A [primeira versão](docs/product/briefing-finalizacao-contato-v2-historico.md), rejeitada por Gabriel, fica apenas como histórico.
 
 ## O que levaria ao alinhamento com Produto
 
 - Como manter os vínculos entre lojas e entregadores atualizados em uma operação real?
 - Qual tempo de espera justifica atenção ou apoio do Admin? Os 15 minutos atuais são uma hipótese.
 - O aviso fora do app precisa alcançar quais dispositivos, com qual custo e garantia de entrega?
-- A janela de 24 horas escolhida para contestação atende à rotina das lojas?
+- Os prazos de 24 horas para decisão e reabertura atendem à rotina das lojas?
 
 O [histórico de decisões](docs/product/historico-decisoes.md) preserva as etapas anteriores e suas justificativas.

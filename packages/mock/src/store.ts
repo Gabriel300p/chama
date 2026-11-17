@@ -1,17 +1,18 @@
 import {
+	type ConfirmReturnInput,
 	type Contact,
 	type ContactReceipt,
 	canReopen,
+	confirmReturnSchema,
 	ContactServiceError as DemoError,
+	dismissContactSchema,
+	type FinalizeContactInput,
+	finalizeContactSchema,
 	migrateContact,
 	Participants,
-	type RecordReturnInput,
-	type ReopenContactInput,
 	type RequestData,
-	recordReturnSchema,
 	reopenContactSchema,
 	requestSchema,
-	returnOptions,
 } from "@chama/domain";
 import { seedContacts } from "./fixtures";
 import { OperationStore } from "./operation-store";
@@ -42,7 +43,7 @@ class ContactStore {
 		return {
 			sessionId: this.sessionId,
 			revision: this.revision,
-			protocolVersion: 2 as const,
+			protocolVersion: 3 as const,
 		};
 	}
 	list() {
@@ -65,7 +66,10 @@ class ContactStore {
 			);
 	}
 	reset(mode: "examples" | "empty") {
-		this.contacts = mode === "examples" ? seedContacts() : [];
+		this.contacts =
+			mode === "examples"
+				? seedContacts().map((c) => migrateContact(c, this.sessionId))
+				: [];
 		this.receipts.clear();
 		this.operations.clear();
 		this.settings.reset();
@@ -79,6 +83,7 @@ class ContactStore {
 		operationId: string,
 		allowDuplicate = false,
 	) {
+		this.expireReviews();
 		const data = requestSchema.parse(input);
 		const pair = Participants.find((p) => p.id === storeId);
 		if (!pair)
@@ -108,7 +113,7 @@ class ContactStore {
 			(c) =>
 				c.storeId === storeId &&
 				c.reference === data.reference &&
-				c.status === "pending",
+				c.status !== "closed",
 		);
 		if (duplicate && !allowDuplicate)
 			throw new DemoError(
@@ -131,6 +136,9 @@ class ContactStore {
 			store: pair.store,
 			courier: pair.courier,
 			status: "pending",
+			closureKind: null,
+			courierConfirmedAt: null,
+			storeReviewDeadlineAt: null,
 			version: 0,
 			closedAt: null,
 			operationSessionId: this.sessionId,
@@ -172,13 +180,46 @@ class ContactStore {
 		this.operations = new Map(operations);
 		this.receipts = new Map(receipts);
 	}
+	/** Settles each elapsed review exactly once, at its original deadline. */
+	expireReviews() {
+		let changed = false;
+		this.contacts = this.contacts.map((c) => {
+			if (
+				c.status !== "awaiting_store" ||
+				!c.storeReviewDeadlineAt ||
+				this.now() < Date.parse(c.storeReviewDeadlineAt)
+			)
+				return c;
+			changed = true;
+			this.revision += 1;
+			return {
+				...c,
+				status: "closed",
+				closureKind: "automatic",
+				closedAt: c.storeReviewDeadlineAt,
+				version: c.version + 1,
+				events: [
+					...c.events,
+					{
+						id: crypto.randomUUID(),
+						kind: "auto_closed",
+						at: c.storeReviewDeadlineAt,
+						actor: "Sistema",
+						comment: "A Loja não confirmou em 24 horas.",
+					},
+				],
+			};
+		});
+		return changed;
+	}
 	private change(
 		id: string,
-		input: RecordReturnInput | ReopenContactInput,
-		kind: "return_recorded" | "reopened",
+		input: ConfirmReturnInput | FinalizeContactInput,
+		action: "confirm" | "finalize" | "dismiss" | "reopen",
 	) {
 		this.assertSession(input.sessionId);
-		const signature = JSON.stringify({ id, kind, input });
+		this.expireReviews();
+		const signature = JSON.stringify({ id, action, input });
 		const prior = this.receipts.get(input.operationId);
 		if (prior) {
 			if (prior.signature !== signature)
@@ -189,18 +230,16 @@ class ContactStore {
 				);
 			return structuredClone({
 				...prior.receipt,
-				contact:
-					this.list().find((contact) => contact.id === id) ??
-					prior.receipt.contact,
+				contact: this.list().find((c) => c.id === id) ?? prior.receipt.contact,
 			});
 		}
 		if (this.operations.has(input.operationId))
 			throw new DemoError(
-				"Esta operação já foi usada. Confira o contato.",
+				"Esta operação já foi usada.",
 				undefined,
 				"operation_conflict",
 			);
-		const contact = this.contacts.find((row) => row.id === id);
+		const contact = this.contacts.find((c) => c.id === id);
 		if (
 			!contact ||
 			("courierId" in input
@@ -212,53 +251,79 @@ class ContactStore {
 				undefined,
 				"not_found",
 			);
-		if (
-			contact.version !== input.expectedVersion ||
-			(kind === "reopened"
+		const eligible =
+			action === "confirm" || action === "dismiss"
 				? contact.status === "pending"
-				: contact.status !== "pending")
-		)
+				: action === "finalize"
+					? contact.status === "awaiting_store"
+					: contact.status !== "pending";
+		if (contact.version !== input.expectedVersion || !eligible)
 			throw new DemoError(
-				"Este contato mudou. Confira o histórico atualizado antes de registrar novamente.",
+				"Este contato mudou. Confira o histórico atualizado antes de decidir novamente.",
 				undefined,
 				"stale_contact",
 			);
-		if (kind === "reopened" && !canReopen(contact, this.now()))
+		if (action === "reopen" && !canReopen(contact, this.now()))
 			throw new DemoError(
-				"O prazo de 24 horas para contestar terminou. Para uma nova necessidade, solicite outro retorno.",
+				"O prazo de 24 horas para reabrir terminou. Para uma nova necessidade, solicite outro retorno.",
 				undefined,
 				"reopen_expired",
 			);
-		const at = new Date(this.now()).toISOString();
-		const eventId = crypto.randomUUID();
+		const at = new Date(this.now()).toISOString(),
+			eventId = crypto.randomUUID();
 		const status =
-			"outcome" in input
-				? (returnOptions.find((option) => option.value === input.outcome)
-						?.status ?? "pending")
-				: "pending";
+			action === "confirm"
+				? "awaiting_store"
+				: action === "reopen"
+					? "pending"
+					: "closed";
+		const kind = {
+			confirm: "courier_confirmed",
+			finalize: "store_finalized",
+			dismiss: "store_dismissed",
+			reopen: "reopened",
+		} as const;
 		const updated: Contact = {
 			...contact,
-			operationSessionId: this.sessionId,
-			version: contact.version + 1,
 			status,
-			closedAt: status === "pending" ? null : at,
-			attendedAt: status === "attended" ? at : null,
+			version: contact.version + 1,
+			operationSessionId: this.sessionId,
+			courierConfirmedAt:
+				action === "confirm"
+					? at
+					: action === "reopen"
+						? null
+						: contact.courierConfirmedAt,
+			attendedAt:
+				action === "confirm"
+					? at
+					: action === "reopen"
+						? null
+						: contact.attendedAt,
+			storeReviewDeadlineAt:
+				action === "confirm"
+					? new Date(this.now() + 86400000).toISOString()
+					: null,
+			closedAt: status === "closed" ? at : null,
+			closureKind:
+				action === "finalize"
+					? "store_confirmed"
+					: action === "dismiss"
+						? "store_dismissed"
+						: null,
 			events: [
 				...contact.events,
 				{
 					id: eventId,
 					operationId: input.operationId,
-					kind,
+					kind: kind[action],
 					at,
-					actor: kind === "reopened" ? contact.store : contact.courier,
-					comment: input.comment,
-					...("outcome" in input
-						? { outcome: input.outcome }
-						: { reason: input.reason }),
+					actor: action === "confirm" ? contact.courier : contact.store,
+					...("comment" in input ? { comment: input.comment } : {}),
 				},
 			],
 		};
-		this.contacts = this.contacts.map((row) => (row.id === id ? updated : row));
+		this.contacts = this.contacts.map((c) => (c.id === id ? updated : c));
 		this.revision += 1;
 		const receipt = {
 			contact: updated,
@@ -268,11 +333,17 @@ class ContactStore {
 		this.receipts.set(input.operationId, { signature, receipt });
 		return structuredClone(receipt);
 	}
-	recordReturn(id: string, input: RecordReturnInput) {
-		return this.change(id, recordReturnSchema.parse(input), "return_recorded");
+	confirmReturn(id: string, input: ConfirmReturnInput) {
+		return this.change(id, confirmReturnSchema.parse(input), "confirm");
 	}
-	reopen(id: string, input: ReopenContactInput) {
-		return this.change(id, reopenContactSchema.parse(input), "reopened");
+	finalize(id: string, input: FinalizeContactInput) {
+		return this.change(id, finalizeContactSchema.parse(input), "finalize");
+	}
+	dismiss(id: string, input: FinalizeContactInput) {
+		return this.change(id, dismissContactSchema.parse(input), "dismiss");
+	}
+	reopen(id: string, input: FinalizeContactInput) {
+		return this.change(id, reopenContactSchema.parse(input), "reopen");
 	}
 }
 export { ContactStore };

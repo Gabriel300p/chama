@@ -265,7 +265,7 @@ function Workspace({
 					<ConversationSection
 						kind="history"
 						title="Recentes"
-						caption="Atendidos e dispensados · Mais recentes primeiro"
+						caption="Retornos informados e encerrados · Mais recentes primeiro"
 						count={history.length}
 						open={historyOpen}
 						onToggle={() => {
@@ -290,7 +290,7 @@ function Workspace({
 									"queue-empty py-4 px-0 text-size-label text-(--muted)"
 								}
 							>
-								Seus contatos atendidos e dispensados aparecerão aqui.
+								Seus retornos informados e contatos encerrados aparecerão aqui.
 							</p>
 						)}
 					</ConversationSection>

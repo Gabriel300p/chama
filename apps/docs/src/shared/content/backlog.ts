@@ -55,22 +55,22 @@ export const BacklogGroups: BacklogGroup[] = [
 			},
 			{
 				id: "B11",
-				title: "Registro de retorno e contestação",
-				status: "Publicado · 17/11/2026",
+				title: "Retorno e decisão da Loja",
+				status: "Revisão em validação · 17/11/2026",
 				problem:
-					"O gesto de confirmação encerra o contato sem registrar tentativas e impedimentos. A Loja não consegue contestar um encerramento indevido, e o Admin não dispõe desses acontecimentos estruturados.",
+					"A declaração do entregador precisa ser simples, enquanto a Loja decide se ainda necessita de retorno. O Admin precisa distinguir decisão da Loja, encerramento automático e legado.",
 				audience: "Entregador, Loja e Admin.",
 				benefit:
-					"Dar significado ao registro, visibilidade às tentativas e um caminho simples de correção pela Loja.",
+					"Manter o gesto simples e dar à Loja responsabilidade pela decisão final, com histórico compreensível.",
 				behavior:
-					"Deslizar abre um drawer com sete resultados e comentário. O registro mantém a pendência, confirma o atendimento ou encerra como Dispensado e avança para outro contato. A Loja acompanha e pode reabrir em até 24 horas; o Admin consulta o histórico e as exceções.",
+					"O entregador desliza e avança. A solicitação aguarda a Loja, que finaliza com descrição opcional ou reabre com descrição obrigatória. Sem decisão em 24 horas, encerra automaticamente como Loja não confirmou. Antes do retorno, a Loja pode dispensar com descrição.",
 				current:
-					"O fluxo foi construído na API e nos três apps e foi publicado em 17/11/2026. Há drawer, resultados, dispensa e contestação. O relato com contestação foi escolhido para esta fase, sem aceite bilateral obrigatório.",
+					"Gabriel rejeitou a primeira experiência com sete resultados. A revisão aprovada está implementada e em validação; o briefing e o diagrama abaixo representam a nova regra. A primeira versão permanece no histórico.",
 				dependencies:
 					"Documentação: porte P. Implementação: porte G, envolvendo estado compartilhado, Entregador, Loja, Admin e validação integrada. Alterar os consumidores de forma coordenada; não há prazo, horas ou orçamento estimados.",
 				questions: [
-					"Validar a compreensão dos resultados com pessoas dos três perfis.",
-					"Comentários: 500 caracteres; protocolo 2 exige recarga de consumidores antigos.",
+					"Validar a compreensão da decisão da Loja e dos prazos com os três perfis.",
+					"Descrições: 500 caracteres; protocolo 3 exige recarga de consumidores antigos.",
 				],
 				sources: [
 					returnAlignment,
@@ -115,7 +115,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				current:
 					"O produto registra uma mensagem inicial e oferece abertura do discador. Ainda não há chat nem IA na conversa.",
 				dependencies:
-					"Definir a necessidade de comunicação, o papel da IA e o acesso ao histórico; considerar o registro e a contestação de B11. Aceite bilateral B09 não é requisito desta fase. Avaliar provedor e custos em uma etapa futura.",
+					"Definir a necessidade de comunicação, o papel da IA e o acesso ao histórico; considerar o registro e a contestação de B11. A decisão da Loja segue B11 revisado; B09 preserva sua origem histórica. Avaliar provedor e custos em uma etapa futura.",
 				questions: [
 					"Que dificuldade a IA deve ajudar a resolver na conversa?",
 					"Quem pode ler as mensagens e por quanto tempo elas ficam disponíveis?",
@@ -156,18 +156,18 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B09",
 				title: "Confirmar o contato pelas duas partes",
-				status: "Alternativa histórica · fora da fase B11",
+				status: "Antecedente de B11 revisado",
 				problem:
 					"A confirmação unilateral não registra o reconhecimento da conversa pela Loja.",
 				audience: "Loja e Entregador; Admin no acompanhamento.",
 				benefit:
 					"Preservar a hipótese de aceite bilateral para comparação com o fluxo escolhido.",
 				behavior:
-					"A proposta histórica exige confirmação das duas partes antes de encerrar. Em 17/11, Gabriel escolheu para B11 o registro pelo entregador com contestação pela Loja, mantendo o fluxo simples.",
+					"A proposta histórica pedia confirmação das duas partes. B11 revisado incorpora a decisão da Loja após o deslize direto, com encerramento automático identificado após 24 horas sem decisão.",
 				current:
-					"B09 não é o fluxo escolhido nesta fase. B11 foi construído com relato do entregador e contestação pela Loja; sua validação e publicação são acompanhadas na ficha B11.",
+					"A decisão atual está especificada em B11. Esta ficha preserva sua origem histórica; não representa outra implementação pendente.",
 				dependencies:
-					"Qualquer retomada do aceite bilateral exige novo alinhamento e avaliação de seu custo para a experiência, sem presumir aprovação nesta fase.",
+					"A implementação e a validação da decisão atual pertencem a B11 revisado, com os limites definidos no briefing vigente.",
 				questions: [
 					"Uma validação futura com usuários justificaria exigir aceite da Loja em todos os contatos?",
 				],
@@ -197,15 +197,15 @@ export const BacklogGroups: BacklogGroup[] = [
 			{
 				id: "B05",
 				title: "Reabrir ou corrigir um atendimento",
-				status: "Publicado em B11",
+				status: "Integrado à revisão de B11",
 				problem:
 					"Uma confirmação equivocada ainda não tem um fluxo próprio de correção nos apps.",
 				audience: "Loja na correção; Entregador e Admin no acompanhamento.",
 				benefit: "Recuperar erros de encerramento preservando o que aconteceu.",
 				behavior:
-					"B11 define reabertura somente pela Loja, em até 24 horas corridas do encerramento mais recente, com motivo e observação obrigatória em Outro motivo. Atendimento e dispensa podem voltar às pendências sem perder o histórico.",
+					"B11 revisado define reabertura somente pela Loja, com descrição obrigatória, enquanto aguarda sua decisão ou em até 24 horas inclusivas de qualquer encerramento. Preserva ID, criação e histórico.",
 				current:
-					"O fluxo foi implementado e publicado junto de B11. Entregador e Admin não ganham poder de desfazer o encerramento.",
+					"A revisão integra finalização, dispensa e encerramento automático à mesma reabertura. Entregador e Admin não decidem pela Loja.",
 				dependencies:
 					"Integra o ciclo B11, com atualização da fila, histórico, indicadores e proteção contra ações antigas. Esta ficha não cria uma segunda entrega de reabertura.",
 				questions: [

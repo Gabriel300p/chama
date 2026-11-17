@@ -1,134 +1,109 @@
-# Registro de retorno e contestação · B11
+# Retorno do entregador e decisão da Loja · B11
 
-Situação: **Publicado · 17/11/2026**. Alinhamento com Gabriel em **17/11/2026**. Após a documentação e o dimensionamento, Gabriel autorizou construir e publicar esta fase. Este documento mantém as decisões de produto; a validação e a publicação são registradas em [evidências B11](../evidence/chama-retornos/README.md).
+**Decisão aprovada em 17/11/2026 · revisão em implementação e validação.** Este é o briefing vigente. Substitui a [versão com sete resultados](briefing-finalizacao-contato-v2-historico.md), rejeitada por Gabriel após a primeira publicação. A situação da entrega fica nas [evidências da revisão](../evidence/chama-confirmacao-loja/README.md).
 
-## 1. Necessidade desta fase
+## 1. Necessidade e direção
 
-Hoje, a confirmação do entregador encerra uma solicitação sem registrar resultados alternativos, como uma tentativa sem resposta ou um impedimento. A Loja não dispõe de um caminho para contestar uma confirmação indevida. O Admin acompanha o estado final, mas não encontra esses acontecimentos estruturados.
+O entregador precisa de um gesto simples para declarar que conversou. A Loja precisa decidir se ainda necessita de retorno sobre aquele assunto. O Admin precisa distinguir essa decisão de uma declaração do entregador ou de um encerramento por prazo.
 
-A revisão deve dar significado ao gesto, tornar tentativas e impedimentos visíveis e permitir corrigir um encerramento. O fluxo deve continuar curto: um drawer com resultado e comentário, sem aceite obrigatório da Loja em todos os contatos.
+**O app Entregador volta ao deslize direto. A decisão final passa à Loja.** Finalizar significa que a Loja não precisa de outro retorno sobre o assunto; não significa que toda a entrega foi concluída ou que o problema foi resolvido. Nenhum gesto, abertura do discador, descrição ou aceite comprova tecnicamente uma ligação.
 
-O benefício esperado é melhorar a compreensão e a possibilidade de correção dos registros. Essa expectativa ainda precisa ser validada com pessoas dos três perfis; documentação e testes técnicos não demonstram benefício operacional.
+Não há mais formulário de sete resultados, select de motivos ou dispensa declarada pelo entregador. Os registros anteriores permanecem no histórico, identificados como fluxo anterior.
 
-## 2. Decisões de negócio
+## 2. Estados e transições
 
-- **Atendido:** o entregador declara que conversou com a Loja. Isso não exige resolver o problema da entrega.
-- **Pendente:** ainda é necessário obter o retorno. Registrar uma tentativa ou impedimento não encerra a solicitação.
-- **Dispensado:** o entregador informa que a Loja não precisa mais do retorno. É um estado final próprio, separado de Atendido.
-- A confiança adotada é o relato do entregador com possibilidade de contestação pela Loja. Abrir o discador, deslizar ou escrever um comentário não comprova automaticamente uma ligação.
-- Somente a Loja pode reabrir um contato encerrado. Entregador e Admin não desfazem o encerramento por conta própria.
-- Reabrir corrige um encerramento indevido do mesmo contato. Uma necessidade nova gera outra solicitação.
-- A confirmação bilateral B09 permanece como alternativa histórica. Esta fase escolhe registro pelo entregador e contestação pela Loja.
+| Situação | Quem pode agir | Ação | Próxima situação |
+| --- | --- | --- | --- |
+| Aguardando entregador | Entregador | Deslizar para confirmar a conversa | Aguardando Loja; inicia prazo de 24 horas |
+| Aguardando entregador | Loja | Não preciso mais do retorno, com descrição obrigatória | Encerrada · dispensada pela Loja; sem contar conversa |
+| Aguardando Loja | Loja | Finalizar solicitação; descrição opcional | Encerrada · finalizada pela Loja |
+| Aguardando Loja | Loja | Reabrir solicitação, com descrição obrigatória | Aguardando entregador, no mesmo contato |
+| Aguardando Loja | Sistema | Decorrerem 24 horas sem decisão | Encerrada automaticamente · Loja não confirmou |
+| Encerrada, qualquer origem | Loja | Reabrir, com descrição obrigatória, até 24 horas inclusivas do encerramento | Aguardando entregador, no mesmo contato |
+| Encerrada há mais de 24 horas | Loja | Consultar histórico; criar outra solicitação para nova necessidade | Contato anterior permanece encerrado |
 
-## 3. Entregador · registrar o resultado
+O diagrama interativo da ficha B11 representa esses caminhos. Os três estados internos são `pending`, `awaiting_store` e `closed`. A origem do encerramento diferencia `store_confirmed`, `automatic`, `store_dismissed`, `legacy_attended` e `legacy_dismissed`.
 
-Deslizar abre um drawer identificado com pedido e Loja. O drawer pergunta como foi o contato, apresenta um select sem opção previamente marcada, um comentário e as ações Voltar e Registrar. O gesto de abrir esse painel não registra atendimento.
+Todas as descrições têm até **500 caracteres após remover espaços nas pontas**. Finalizar admite descrição vazia; reabrir e dispensar exigem texto não vazio. Não é necessário escolher um motivo adicional.
 
-| Opção do select | Situação após registrar | Informação para acompanhamento |
+## 3. Entregador
+
+O deslize salva diretamente. Apenas após a resposta aceita mostra **Conversa confirmada** e avança para o próximo pendente. Essa confirmação retira o contato da fila do entregador e o coloca nos anteriores, mantendo mensagem e histórico disponíveis. A solicitação global ainda aguarda a Loja.
+
+Se não houver outra pendência, mostrar o estado de tudo em dia. Reabrir devolve o mesmo contato à fila, com a descrição da Loja. O entregador não decide pela Loja, não finaliza globalmente, não dispensa e não reabre.
+
+A ordem e a seleção existentes são preservadas; atualizações não substituem o contato que está sendo lido. Falhas não mostram sucesso nem avançam. Resposta incerta exige consulta antes de repetir; não existe repetição automática de escritas nem fila offline.
+
+## 4. Loja
+
+Após a confirmação do entregador, o acompanhamento mostra **Aguardando Loja**, quem informou o retorno, o horário e a data limite. A pergunta é **Deu tudo certo com o retorno?** As ações são Finalizar solicitação e Reabrir solicitação. Os botões abrem a descrição e a confirmação da decisão, dentro do contexto do pedido.
+
+Finalizar confirma que não precisa de outro retorno sobre o assunto. Reabrir explica por que precisa de contato novamente. Antes da confirmação do entregador, a Loja pode escolher **Não preciso mais do retorno** e explicar por quê; isso dispensa a solicitação, sem declarar conversa.
+
+Solicitações aguardando a Loja continuam visíveis entre as abertas e recebem prioridade no acompanhamento inicial. Um aviso de retorno informado ou encerramento automático oferece acesso ao detalhe, preservando formulário e foco em uso. Descrições permanecem no formulário em falhas e conflitos; a Loja confere o histórico atualizado antes de iniciar outra decisão.
+
+## 5. Relógio, encerramento automático e reabertura
+
+- A avaliação dura **24 horas corridas desde a confirmação do entregador**, independentemente de expediente ou pausa manual de novas solicitações.
+- No instante do vencimento ou depois dele, o servidor encerra como automático. A interface diz **Loja não confirmou**; não atribui aceite à Loja.
+- O servidor verifica o prazo em leituras e ações e faz varredura a cada minuto. Ao reiniciar, recupera os prazos vencidos. O horário de encerramento é a data limite original, mesmo se a varredura acontecer depois.
+- Durante uma suspensão técnica de escritas para publicação, a varredura também fica suspensa. Ao retomar, os prazos originais continuam valendo.
+- Aguardando Loja pode reabrir antes do vencimento. Depois do encerramento, qualquer origem pode reabrir até **24 horas inclusivas do próprio encerramento**. Um encerramento automático inicia essa janela na data limite original, não na hora em que alguém abriu o app.
+- Uma decisão enviada no limite pode encontrar um encerramento já realizado pelo servidor. O app solicita conferir a situação atual; não transforma esse encerramento em aceite manual.
+- Reabrir mantém **ID, criação original e todos os eventos**, limpa os horários e a origem do ciclo atual e volta à fila do entregador. O próximo deslize inicia outro prazo completo de avaliação. O tempo de espera continua ancorado na criação original.
+
+## 6. Admin e indicadores
+
+O Admin consulta os três estados, a origem do encerramento, o último registro e o histórico com ator, horário e descrição. Pode filtrar origem, retornos informados, dispensas e contatos que **já tiveram reabertura**, inclusive quando encerrados novamente. A exportação mantém esses dados, os horários de retorno e encerramento e o prazo vigente.
+
+Os indicadores de situação atual mostram aguardando entregador, aguardando Loja e encerrados separadamente. A distribuição de encerrados inclui os tipos de encerramento, sem chamá-los coletivamente de aceites da Loja. Dispensa sem confirmação do entregador não conta conversa.
+
+O tempo até retorno usa **confirmação do entregador menos criação original**. Não usa o horário da decisão da Loja. Reabertura retira a confirmação do ciclo atual dos indicadores, preservando o evento no histórico. Os períodos continuam baseados na criação original; atividade recente considera a data do evento. Admin é observador nesta fase: não decide ou reabre pela Loja.
+
+## 7. Exemplos
+
+| Caso | O que acontece |
+| --- | --- |
+| Entregador confirma às 10h; Loja finaliza às 10h15 sem descrição | Encerra como finalizada pela Loja; retorno continua registrado às 10h |
+| Loja diz “Ainda preciso combinar o acesso” e reabre | Mesmo ID volta à fila do entregador; descrição e eventos ficam visíveis |
+| Entregador confirma segunda às 10h; ninguém decide | Encerra automaticamente terça às 10h; não há aceite da Loja |
+| Após esse automático, Loja abre quarta às 09h59 | Pode reabrir com descrição; quarta às 10h é o limite inclusivo |
+| Servidor só retoma quarta às 12h | Registra automático com data de terça às 10h; janela de reabertura já terminou |
+| Loja dispensa antes do retorno | Encerra com descrição obrigatória; não soma conversa; pode reabrir em 24h |
+| Outra aba já decidiu enquanto a descrição estava aberta | Rejeita versão antiga, preserva texto e pede revisão; não sobrescreve a outra decisão |
+
+## 8. Compartilhamento, migração e publicação
+
+A API continua sendo a autoridade compartilhada em memória, com HTTP/SSE. Cada mudança valida participante, sessão, versão e operação. Reenvio do mesmo conteúdo recupera recibo sem novo evento; outro conteúdo com a mesma operação é rejeitado. Uma ação antiga não sobrescreve uma reabertura posterior.
+
+A revisão usa **protocolo 3**. Abas com protocolo anterior recebem orientação de recarregar; rotas antigas de confirmação e registro dos sete resultados não escrevem. A atualização é coordenada entre API, Entregador, Loja, Admin e Central.
+
+O handoff usa o estado vivo mais recente, preservando contatos, identidade da operação, revisão, configurações e recibos. Encerramentos anteriores continuam encerrados, com horários originais e origem **fluxo anterior**. Não são convertidos em espera da Loja nem ganham aceite inventado. Pendências e eventos anteriores também são preservados. O snapshot é recurso de publicação; não transforma memória em armazenamento durável.
+
+## 9. Tamanho e limites desta fase
+
+**Documentação P; implementação G**, estimativas relativas de abrangência, sem compromisso de horas, prazo ou orçamento.
+
+| Frente | Necessidade | Porte |
 | --- | --- | --- |
-| Contato realizado | Atendido | Conversa declarada pelo entregador, horário e comentário, quando informado. |
-| Loja não atendeu | Pendente | Tentativa sem resposta, horário e comentário, quando informado. |
-| Responsável indisponível | Pendente | Houve tentativa, mas não foi possível tratar do assunto com a pessoa responsável. |
-| Problema com o telefone | Pendente | Número incorreto, indisponível ou ligação que não completou. |
-| Esse pedido não é comigo | Pendente | Divergência de responsabilidade a conferir com a operação. Não comprova erro no vínculo nem reencaminha o contato automaticamente. |
-| A Loja não precisa mais do retorno | Dispensado | Dispensa informada pelo entregador, com horário e comentário, quando informado. |
-| Outro motivo | Pendente | Impedimento descrito em comentário obrigatório. |
+| Domínio e API | Três estados, origens, prazos, eventos, migração e concorrência | M |
+| Entregador | Restaurar gesto direto, fila, histórico e recuperação segura | P |
+| Loja | Decisão, descrição, dispensa, reabertura, prazo e acompanhamento | M |
+| Admin | Estados, origem, filtros, histórico, CSV e indicadores corretos | M |
+| Central | Briefing único, diagrama, regras, histórico e backlog conciliados | P |
+| Integração | Testes dos limites, fluxos entre apps, revisão móvel e publicação preservando o estado vivo | M |
 
-O comentário é opcional nas seis primeiras opções e obrigatório em Outro motivo. Uma escolha é obrigatória para registrar. Voltar ou fechar sem registrar não altera o contato.
+Ficam fora: banco de dados, novas contas ou permissões de produção, notificações externas novas, comprovação de ligação, expediente, reencaminhamento pelo Admin, chat, avaliação da entrega e acompanhamento de rota. B05 integra esta reabertura; B09 é antecedente da decisão atual, sem criar outra implementação.
 
-Depois de o app salvar o registro, o drawer fecha, apresenta um retorno curto sobre o resultado e avança automaticamente para outro contato pendente. Havendo outras pendências, o contato recém-registrado é ignorado nessa escolha, preservando a ordem atual da fila. Isso não remove uma tentativa sem sucesso da fila.
+O benefício esperado é dar responsabilidade clara à Loja preservando a simplicidade do entregador. Validação técnica e publicação não demonstram benefício operacional; compreensão, adequação dos prazos e uso real ainda exigem observação com os três perfis.
 
-Se houver apenas um contato e ele continuar pendente, ele permanece em foco, agora com o resultado e o horário visíveis. Se o último pendente for atendido ou dispensado, mostrar o estado de tudo em dia. Finalizados continuam consultáveis em Recentes, com indicação de Atendido ou Dispensado.
+## 10. Critérios de aceite
 
-A mensagem original permanece disponível. A fila e o cartão mostram o último registro; o histórico preserva todos os anteriores. Tentativas são apresentadas como tentativas, enquanto divergências de responsabilidade e Outro motivo são impedimentos declarados, sem afirmar que houve ligação.
-
-Falhas preservam resultado e comentário. Não mostrar sucesso nem avançar antes de salvar. Resposta incerta exige consultar o estado atual antes de repetir a ação; não criar fila offline ou repetição automática.
-
-## 4. Loja · acompanhar e contestar
-
-O acompanhamento deve comunicar quem declarou o resultado:
-
-- Pendente: **Aguardando retorno**, com o último resultado, horário e comentário disponíveis. Exemplo: Gabriel tentou às 14h32 · Loja não atendeu.
-- Atendido: **Retorno informado**, com a explicação de que o entregador informou que conversou e em qual horário.
-- Dispensado: **Dispensado**, com a explicação de que o entregador informou que a Loja não precisava mais do retorno.
-
-Quando houver atendimento ou dispensa e a Loja estiver com o app aberto, atualizar o registro e mostrar um toast com referência e acesso ao contato. Preservar rascunho e foco; não substituir o formulário em uso. Tentativas e impedimentos atualizam o acompanhamento e o histórico.
-
-### Contestação do encerramento
-
-A Loja pode reabrir um Atendido ou Dispensado em até **24 horas corridas**, contadas do encerramento mais recente. A mesma regra vale para os dois estados. Uma nova finalização após reabertura começa uma nova janela de contestação. Decorrido o prazo, uma nova necessidade usa outra solicitação; a correção anterior permanece no histórico.
-
-Abrir a ação de contestar apresenta select de motivo e campo de observação. Motivo é obrigatório; observação é obrigatória em Outro motivo e opcional nas demais opções. O formulário explicita que a confirmação devolverá o contato às pendências.
-
-Motivos previstos: Não recebi o retorno; Houve tentativa, mas não conseguimos conversar; Não solicitei a dispensa do retorno; Outro motivo. O último exige uma explicação não vazia. A ação de dispensa oferece a mesma possibilidade de correção do atendimento.
-
-Confirmar a reabertura devolve o mesmo contato à fila do entregador, mostra a justificativa e preserva todos os eventos anteriores. Reabrir novamente um registro já pendente não cria outra reabertura. O motivo e a observação ficam disponíveis para Entregador, Loja e Admin.
-
-## 5. Admin · acompanhar as exceções
-
-- Mostrar os três estados em listagem, filtros, detalhes e exportação.
-- Sinalizar contatos reabertos na lista e permitir filtrar os que tiveram reabertura, inclusive se já foram finalizados novamente.
-- Destacar Esse pedido não é comigo como responsabilidade a conferir. O Admin verifica a situação com a operação fora do Chama; não há nova tela de troca de entregador nesta fase.
-- Mostrar no detalhe resultado, horário, responsável pela declaração, comentário e sequência de tentativas, impedimentos, encerramentos e reaberturas.
-- Contar Dispensados separadamente de Atendidos. Dispensas não entram na quantidade de conversas realizadas nem na média de tempo até confirmação.
-- Uma reabertura devolve o registro às pendências e retira seu encerramento anterior dos indicadores de situação atual; o evento histórico permanece.
-
-## 6. Tempo, compartilhamento e limites
-
-Preservar o contador de espera desde a criação original. Tentativas e reaberturas não reiniciam esse contador. Os indicadores de período mantêm a referência de criação já adotada pelo produto; o histórico informa as datas reais de cada mudança.
-
-As 24 horas são tempo decorrido, não horas úteis. Não cadastrar expediente nem estado de Loja aberta ou fechada. A pausa manual de novas solicitações pelo Admin não passa a representar horário de funcionamento nem suspende esse prazo.
-
-As mudanças precisam ser reconhecidas pelos três apps por meio do estado compartilhado. Repetir uma mesma ação não pode duplicar eventos; uma confirmação antiga não pode sobrescrever uma reabertura posterior. Preservar os limites atuais da demonstração em memória, sem prometer histórico durável ou autenticação de produção.
-
-## 7. Dimensionamento
-
-**Documentação desta fase: porte P. Implementação: porte G.** São estimativas relativas de abrangência e integração, não prazos, horas, pontos de equipe ou orçamento. O porte G decorre da alteração do ciclo compartilhado nos três apps, e não da quantidade de campos no drawer.
-
-| Frente | Entrega necessária | Porte relativo |
-| --- | --- | --- |
-| Documentação atual | Briefing, decisões, critérios, dimensionamento, ficha B11 e publicação da Central. | P |
-| Estado compartilhado | Resultados e comentários, terceiro estado, encerramento, reabertura, eventos e proteção contra duplicidade e escrita desatualizada. | M |
-| Entregador | Drawer, validação, feedback, avanço automático e consulta de registros anteriores. | M |
-| Loja | Acompanhamento por resultado, aviso de encerramento, contestação com prazo e preservação do rascunho. | M |
-| Admin | Sinalizações, filtro de reabertura, detalhes, exportação e indicadores com dispensa separada. | M |
-| Integração e validação | Fluxo entre perfis, reconexão, concorrência, prazo e revisão de uso móvel. | M |
-
-O porte global não é uma soma dos portes da tabela. A estimativa precisa ser revista ao planejar a implementação, confrontando os contratos e as versões dos consumidores que estiverem ativos naquele momento.
-
-### Sequência adotada para a implementação
-
-1. Ajustar o modelo de resultados, encerramentos e histórico no domínio e no serviço compartilhado, incluindo idempotência e proteção entre ciclos.
-2. Integrar o registro do Entregador e o acompanhamento da Loja sobre os mesmos dados.
-3. Integrar contestação e reabertura, com janela de 24 horas conferida no servidor.
-4. Alinhar Admin, filtros, indicadores e exportação aos três estados e aos novos eventos.
-5. Validar os três perfis juntos e publicar consumidores e API de forma coordenada, evitando clientes antigos diante do novo estado Dispensado.
-
-Não publicar parcialmente um novo estado que os outros consumidores ainda não entendam. Entrega por frentes serve à construção e validação, não representa autorização para alterar isoladamente a operação compartilhada.
-
-## 8. Critérios de aceite da implementação
-
-- Deslizar apenas abre o drawer. Sem escolha, Registrar não conclui; Voltar não altera o contato.
-- Cada uma das sete opções produz a situação prevista na tabela. Outro motivo recusa comentário vazio; as outras opções permitem ausência de comentário.
-- Tentativa sem resposta e impedimento preservam a pendência, exibem o último resultado e avançam para outro contato quando houver. O único pendente permanece em foco atualizado.
-- Atendimento e dispensa saem das pendências e aparecem em Recentes com situações diferentes. Finalizar o último contato apresenta o vazio de tudo em dia.
-- Loja e Admin veem os mesmos registros, comentários e horários. O aviso de encerramento permite consultar o contato sem perder um formulário em preenchimento.
-- Somente a Loja reabre. Validar atendimento e dispensa antes, no limite de 24 horas e após o prazo; no limite, a reabertura ainda é permitida.
-- Reabertura preserva identidade e histórico, apresenta justificativa ao entregador e atualiza fila, filtros e indicadores. Um novo encerramento inicia outra janela de contestação.
-- O filtro de contatos com reabertura continua encontrando um contato atendido ou dispensado novamente.
-- Dispensados são separados de Atendidos nas consultas e nos indicadores. A média de confirmação considera somente o atendimento vigente, desde a criação original.
-- Uma resposta perdida, clique repetido, reconexão ou ação antiga em outra aba não duplica eventos nem desfaz uma reabertura posterior.
-- Falha ao salvar preserva os campos, explica o problema e não mostra sucesso nem avança.
-- Drawer e controles funcionam por toque e teclado, com foco previsível, nomes acessíveis e movimento reduzido. Revisar textos longos e telas pequenas.
-
-## 9. Limites e decisões de implementação
-
-Esta etapa altera o domínio, a API e os três consumidores de forma coordenada, mantendo a demonstração em memória. Não acrescenta banco, autenticação ou canal externo. O Web Push existente mantém o comportamento atual; reabrir atualiza o estado compartilhado e não cria uma nova automação externa.
-
-Comentários e observações aceitam até 500 caracteres após remover espaços externos. Os eventos têm ID estável, ator, horário, resultado/motivo e comentário; confirmações legadas são preservadas. Operações carregam identidade da sessão, ID de tentativa e versão esperada do contato. A mesma operação recupera o recibo; outra escrita desatualizada exige revisar o contato.
-
-O protocolo 2 declara compatibilidade em leituras e eventos. Consumidores antigos recebem mensagem explícita para recarregar; a rota antiga de confirmação deixa de escrever. O handoff privado migra o snapshot anterior e, no formato novo, conserva também os recibos. Suspender escritas durante a troca e não fazer rollback que descarte eventos B11.
-
-Ficam fora: horário de funcionamento, comprovação técnica de ligação, reencaminhamento pelo Admin, chat, IA, mapas e rastreamento. O porte G registra a abrangência desta implementação, sem representar prazo ou orçamento. A melhoria operacional ainda depende de observação com pessoas dos três perfis.
-
-Origem: briefing e brainstorm com Gabriel em 17/11/2026, documentação no repositório e na Central, seguidos de autorização para implementar e publicar. Relações: B05 (correção incorporada), B09 (alternativa bilateral histórica), B04 (apoio humano mais amplo) e B02 (gestão de vínculos fora desta fase).
+1. Deslizar salva diretamente, sem drawer de resultados, e só avança após aceitação.
+2. Confirmar tira da fila do entregador e entra em Aguardando Loja, com prazo correto.
+3. Loja finaliza com descrição opcional, reabre ou dispensa com descrição obrigatória de até 500 caracteres.
+4. Sistema encerra em 24h sem inventar aceite; varreduras não duplicam eventos ou ampliam prazos.
+5. Reabertura respeita a janela inclusiva, preserva identidade e histórico e inicia novo ciclo apenas após outro deslize.
+6. Loja, Entregador e Admin reconciliam as mudanças; falhas, reenvios e abas antigas não sobrescrevem decisões.
+7. Admin distingue situação e origem, exporta histórico e mede retorno pelo horário do entregador.
+8. Migração e publicação preservam o estado vivo e o legado; Central diferencia regra atual, histórico e validação pendente.

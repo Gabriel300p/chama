@@ -14,12 +14,12 @@ describe("navegação entre recortes do Admin", () => {
 	};
 	it("preserva runtime e aplica o destino, removendo filtros anteriores", () => {
 		expect(
-			contactsSearch(raw, { period: "7d", status: "attended" }),
+			contactsSearch(raw, { period: "7d", status: "closed" }),
 		).toMatchObject({
 			scenario: "long",
 			settingsScenario: "slow",
 			period: "7d",
-			status: "attended",
+			status: "closed",
 			page: 1,
 			sort: "createdAt",
 			direction: "desc",

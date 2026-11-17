@@ -123,9 +123,10 @@ function DecisionsPage() {
 							</p>
 							<p>
 								O <Link to="/product/backlog">backlog e evoluções</Link> reúne
-								perfis, orientação pelo Admin, confirmação bilateral, chat com
-								IA e temas, além de ideias recuperadas. Esses registros não
-								alteram as regras em funcionamento nem prometem prazo.
+								perfis, orientação pelo Admin, chat com IA e temas. B11 revisado
+								define retorno pelo Entregador e decisão final da Loja; a ficha
+								registra a entrega. B09 preserva sua origem histórica. As demais
+								oportunidades não prometem prazo.
 							</p>
 						</>
 					),

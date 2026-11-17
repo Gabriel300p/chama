@@ -83,7 +83,13 @@ function selectDirectoryRows(
 			dismissed: 0,
 		};
 		count.total += 1;
-		count[contact.status] += 1;
+		if (contact.status === "pending") count.pending += 1;
+		if (contact.courierConfirmedAt) count.attended += 1;
+		if (
+			contact.closureKind === "store_dismissed" ||
+			contact.closureKind === "legacy_dismissed"
+		)
+			count.dismissed += 1;
 		counts.set(id, count);
 	}
 	const availability = new Map(

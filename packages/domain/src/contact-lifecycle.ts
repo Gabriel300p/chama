@@ -48,12 +48,15 @@ const returnDataSchema = z
 		message: "Explique o outro motivo.",
 		path: ["comment"],
 	});
-const reopenDataSchema = z
-	.object({ reason: reopenReasonSchema, comment: commentSchema })
-	.refine((data) => data.reason !== "other" || data.comment.length > 0, {
-		message: "Explique o outro motivo.",
+const storeDecisionSchema = z.object({ comment: commentSchema });
+const requiredDescriptionSchema = storeDecisionSchema.refine(
+	(data) => data.comment.length > 0,
+	{
+		message: "Descreva por que você precisa desta alteração.",
 		path: ["comment"],
-	});
+	},
+);
+const reopenDataSchema = requiredDescriptionSchema;
 const contactEventSchema = z.object({
 	id: z.string().min(1),
 	operationId: z.string().optional(),
@@ -63,6 +66,10 @@ const contactEventSchema = z.object({
 		"confirmed",
 		"return_recorded",
 		"reopened",
+		"courier_confirmed",
+		"store_finalized",
+		"store_dismissed",
+		"auto_closed",
 	]),
 	at: z.iso.datetime(),
 	actor: z.string(),
@@ -76,7 +83,18 @@ const contactSchema = requestSchema.extend({
 	courierId: z.string().min(1),
 	store: z.string(),
 	courier: z.string(),
-	status: z.enum(["pending", "attended", "dismissed"]),
+	status: z.enum(["pending", "awaiting_store", "closed"]),
+	closureKind: z
+		.enum([
+			"store_confirmed",
+			"automatic",
+			"store_dismissed",
+			"legacy_attended",
+			"legacy_dismissed",
+		])
+		.nullable(),
+	courierConfirmedAt: z.iso.datetime().nullable(),
+	storeReviewDeadlineAt: z.iso.datetime().nullable(),
 	createdAt: z.iso.datetime(),
 	attendedAt: z.iso.datetime().nullable(),
 	closedAt: z.iso.datetime().nullable(),
@@ -84,18 +102,31 @@ const contactSchema = requestSchema.extend({
 	operationSessionId: z.uuid(),
 	events: z.array(contactEventSchema),
 });
-// Only the explicit snapshot/fixture migration accepts the pre-B11 representation.
+// Explicit handoff/fixture migration accepts the preceding representations only here.
 const legacyContactSchema = contactSchema
 	.omit({
 		events: true,
 		closedAt: true,
 		version: true,
 		operationSessionId: true,
+		closureKind: true,
+		courierConfirmedAt: true,
+		storeReviewDeadlineAt: true,
 	})
 	.extend({
+		status: z.enum([
+			"pending",
+			"attended",
+			"dismissed",
+			"awaiting_store",
+			"closed",
+		]),
 		closedAt: z.iso.datetime().nullable().optional(),
 		version: z.number().int().nonnegative().optional(),
 		operationSessionId: z.uuid().optional(),
+		closureKind: contactSchema.shape.closureKind.optional(),
+		courierConfirmedAt: z.iso.datetime().nullable().optional(),
+		storeReviewDeadlineAt: z.iso.datetime().nullable().optional(),
 		events: z.array(
 			contactEventSchema
 				.omit({ id: true })
@@ -103,32 +134,47 @@ const legacyContactSchema = contactSchema
 		),
 	});
 function migrateContact(input: unknown, sessionId: string): Contact {
-	const contact = legacyContactSchema.parse(input);
-	return {
-		...contact,
+	const c = legacyContactSchema.parse(input);
+	const wasAttended = c.status === "attended",
+		wasDismissed = c.status === "dismissed";
+	const status = wasAttended || wasDismissed ? "closed" : c.status;
+	return contactSchema.parse({
+		...c,
+		status,
 		operationSessionId: sessionId,
-		version: contact.version ?? 0,
-		closedAt:
-			contact.status === "pending"
-				? null
-				: (contact.closedAt ?? contact.attendedAt),
-		events: contact.events.map((event, index) => ({
+		version: c.version ?? 0,
+		courierConfirmedAt:
+			c.courierConfirmedAt ??
+			(wasAttended || c.closureKind === "legacy_attended"
+				? c.attendedAt
+				: null),
+		storeReviewDeadlineAt: c.storeReviewDeadlineAt ?? null,
+		closureKind: wasAttended
+			? "legacy_attended"
+			: wasDismissed
+				? "legacy_dismissed"
+				: (c.closureKind ?? null),
+		closedAt: status === "closed" ? (c.closedAt ?? c.attendedAt) : null,
+		events: c.events.map((event, index) => ({
 			...event,
-			id: event.id ?? `${contact.id}:legacy:${index}`,
+			id: event.id ?? `${c.id}:legacy:${index}`,
 		})),
-	};
+	});
 }
 const mutationIdentitySchema = z.object({
 	operationId: z.string().min(1).max(100),
 	expectedVersion: z.number().int().nonnegative(),
 	sessionId: z.uuid(),
 });
-const recordReturnSchema = returnDataSchema.and(
-	mutationIdentitySchema.extend({ courierId: z.string().min(1) }),
-);
-const reopenContactSchema = reopenDataSchema.and(
-	mutationIdentitySchema.extend({ storeId: z.string().min(1) }),
-);
+const confirmReturnSchema = mutationIdentitySchema.extend({
+	courierId: z.string().min(1),
+});
+const storeIdentitySchema = mutationIdentitySchema.extend({
+	storeId: z.string().min(1),
+});
+const finalizeContactSchema = storeDecisionSchema.and(storeIdentitySchema);
+const dismissContactSchema = requiredDescriptionSchema.and(storeIdentitySchema);
+const reopenContactSchema = reopenDataSchema.and(storeIdentitySchema);
 const contactReceiptSchema = z.object({
 	contact: contactSchema,
 	eventId: z.string().min(1),
@@ -138,16 +184,19 @@ type Contact = z.infer<typeof contactSchema>;
 type ContactEvent = z.infer<typeof contactEventSchema>;
 type ReturnData = z.infer<typeof returnDataSchema>;
 type ReopenData = z.infer<typeof reopenDataSchema>;
-type RecordReturnInput = z.infer<typeof recordReturnSchema>;
+type ConfirmReturnInput = z.infer<typeof confirmReturnSchema>;
+type FinalizeContactInput = z.infer<typeof finalizeContactSchema>;
+type StoreDecisionData = z.infer<typeof storeDecisionSchema>;
 type ReopenContactInput = z.infer<typeof reopenContactSchema>;
 type ContactReceipt = z.infer<typeof contactReceiptSchema>;
 const REOPEN_WINDOW_MS = 24 * 60 * 60 * 1000;
 function canReopen(contact: Contact, now = Date.now()) {
 	return (
-		contact.status !== "pending" &&
-		contact.closedAt !== null &&
-		now >= Date.parse(contact.closedAt) &&
-		now - Date.parse(contact.closedAt) <= REOPEN_WINDOW_MS
+		(contact.status === "awaiting_store" || contact.status === "closed") &&
+		(contact.status === "awaiting_store" ||
+			(contact.closedAt !== null &&
+				now >= Date.parse(contact.closedAt) &&
+				now - Date.parse(contact.closedAt) <= REOPEN_WINDOW_MS))
 	);
 }
 function eventLabel(event: Pick<ContactEvent, "kind" | "outcome" | "reason">) {
@@ -157,19 +206,23 @@ function eventLabel(event: Pick<ContactEvent, "kind" | "outcome" | "reason">) {
 			"Retorno registrado"
 		);
 	if (event.kind === "reopened")
-		return `Reaberto · ${reopenOptions.find((option) => option.value === event.reason)?.label ?? "Contestação da Loja"}`;
+		return event.reason
+			? `Reaberto · ${reopenOptions.find((option) => option.value === event.reason)?.label ?? "Solicitação da Loja"}`
+			: "Solicitação reaberta pela Loja";
 	return {
 		created: "Solicitação registrada",
 		notified: "Entregador avisado",
-		confirmed: "Conversa confirmada",
+		confirmed: "Conversa confirmada no fluxo anterior",
+		courier_confirmed: "Retorno informado pelo entregador",
+		store_finalized: "Finalizada pela Loja",
+		store_dismissed: "Dispensada pela Loja",
+		auto_closed: "Encerrada automaticamente · Loja não confirmou",
 	}[event.kind];
 }
 function lastContactResult(contact: Contact) {
 	return [...contact.events]
 		.reverse()
-		.find((event) =>
-			["return_recorded", "reopened", "confirmed"].includes(event.kind),
-		);
+		.find((event) => !["created", "notified"].includes(event.kind));
 }
 function hasReopened(contact: Contact) {
 	return contact.events.some((event) => event.kind === "reopened");
@@ -184,7 +237,11 @@ export {
 	reopenDataSchema,
 	contactSchema,
 	contactReceiptSchema,
-	recordReturnSchema,
+	confirmReturnSchema,
+	finalizeContactSchema,
+	dismissContactSchema,
+	storeDecisionSchema,
+	requiredDescriptionSchema,
 	reopenContactSchema,
 	legacyContactSchema,
 	migrateContact,
@@ -200,7 +257,23 @@ export type {
 	ContactEvent,
 	ReturnData,
 	ReopenData,
-	RecordReturnInput,
+	ConfirmReturnInput,
+	FinalizeContactInput,
+	StoreDecisionData,
 	ReopenContactInput,
 	ContactReceipt,
 };
+
+function contactStatusLabel(contact: Pick<Contact, "status" | "closureKind">) {
+	if (contact.status === "pending") return "Aguardando entregador";
+	if (contact.status === "awaiting_store") return "Aguardando Loja";
+	return closureLabels[contact.closureKind ?? "legacy_attended"];
+}
+const closureLabels = {
+	store_confirmed: "Finalizada pela Loja",
+	automatic: "Encerrada automaticamente",
+	store_dismissed: "Dispensada pela Loja",
+	legacy_attended: "Encerrada no fluxo anterior",
+	legacy_dismissed: "Dispensada no fluxo anterior",
+} as const;
+export { contactStatusLabel, closureLabels };

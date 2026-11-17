@@ -1,4 +1,5 @@
 import type { Contact } from "@chama/domain";
+import { contactStatusLabel } from "@chama/domain";
 import {
 	type ResponsiveCrudDataTableProps,
 	Status,
@@ -49,7 +50,12 @@ function historyColumns(
 				</TableSort>
 			),
 			sortDescFirst: false,
-			cell: ({ row }) => <Status status={row.original.status} />,
+			cell: ({ row }) => (
+				<Status
+					status={row.original.status}
+					label={contactStatusLabel(row.original)}
+				/>
+			),
 		},
 		{
 			id: "createdAt",

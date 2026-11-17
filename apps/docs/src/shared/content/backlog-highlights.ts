@@ -33,10 +33,10 @@ export const BacklogHighlights: {
 	{
 		id: "B11",
 		concept: "confirmation",
-		label: "Retorno e correção",
-		title: "Cada retorno tem um resultado.",
+		label: "Decisão da Loja",
+		title: "O retorno chega. A Loja decide.",
 		promise:
-			"O entregador registra. A Loja acompanha e pode contestar. Fluxo publicado na Loja, no Entregador e no Admin.",
+			"Deslize direto para o entregador. Finalização ou reabertura pela Loja, com prazos e histórico claros.",
 	},
 	{
 		id: "B01",

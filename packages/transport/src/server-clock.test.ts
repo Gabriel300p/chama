@@ -20,7 +20,7 @@ it.each([
 		"fetch",
 		vi.fn(async () =>
 			Response.json(
-				{ sessionId, revision: 1, protocolVersion: 2, contacts: [] },
+				{ sessionId, revision: 1, protocolVersion: 3, contacts: [] },
 				{ headers: { Date: new Date(serverTime).toUTCString() } },
 			),
 		),
@@ -40,7 +40,7 @@ it("preserva o relógio sincronizado diante de uma resposta mais antiga ou sem D
 		"fetch",
 		vi.fn(async () =>
 			Response.json(
-				{ sessionId, revision: 1, protocolVersion: 2, contacts: [] },
+				{ sessionId, revision: 1, protocolVersion: 3, contacts: [] },
 				{ headers: date ? { Date: date } : {} },
 			),
 		),

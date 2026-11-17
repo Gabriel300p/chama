@@ -13,7 +13,7 @@ describe("Serviço local da revisão", () => {
 		const normal = new LocalContactService();
 		const initial = await normal.list();
 		expect(initial).toHaveLength(60);
-		expect(initial.every((row) => row.status === "attended")).toBe(true);
+		expect(initial.every((row) => row.status === "closed")).toBe(true);
 		const created = await normal.create("esquina", Data, "manual");
 		expect(created.status).toBe("pending");
 		const long = await new LocalContactService("long").list();
@@ -61,17 +61,16 @@ describe("Serviço local da revisão", () => {
 		const contact = await service.create("esquina", Data, "one");
 		const input = {
 			courierId: "rafael",
-			outcome: "contact_made" as const,
-			comment: "",
+
 			expectedVersion: contact.version,
 			sessionId: contact.operationSessionId,
 			operationId: "return",
 		};
 		await expect(
-			service.recordReturn(contact.id, { ...input, courierId: "luana" }),
+			service.confirmReturn(contact.id, { ...input, courierId: "luana" }),
 		).rejects.toThrow();
-		const first = await service.recordReturn(contact.id, input);
-		const second = await service.recordReturn(contact.id, input);
+		const first = await service.confirmReturn(contact.id, input);
+		const second = await service.confirmReturn(contact.id, input);
 		expect(second.contact.events).toHaveLength(3);
 		expect(second).toEqual(first);
 	});

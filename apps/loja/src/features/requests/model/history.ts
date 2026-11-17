@@ -3,8 +3,8 @@ import type { RequesterSearch } from "../schemas/search";
 
 const StatusLabels = {
 	pending: "Aguardando retorno",
-	attended: "Retorno informado",
-	dismissed: "Dispensado",
+	awaiting_store: "Aguardando Loja",
+	closed: "Encerrada",
 };
 const PeriodLabels = {
 	all: "Todos os períodos",

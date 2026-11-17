@@ -170,3 +170,8 @@ Gabriel mantém a direção atual (“Eu gosto como está, mas precisamos equili
 ### Retirada dos resumos repetidos · 17/11/2026
 
 Gabriel identificou que os cards introdutórios “O essencial” repetiam a informação dos capítulos e autorizou a retirada completa, após confirmar sua existência antes da mudança de cores. As aberturas mantêm título e descrição e seguem para o conteúdo; saem os dois formatos de resumo, inclusive em Marca. Essa decisão substitui o pedido de restaurar a aparência dos cards do topo. [Conferência e entrega](../evidence/chama-foundation-plates/remove-summaries/README.md).
+
+
+## B11 revisado · decisão da Loja · 17/11/2026
+
+Gabriel rejeitou a experiência de sete resultados e determinou restaurar o Entregador. O deslize volta a salvar diretamente. A Loja decide dentro do acompanhamento ou detalhe do pedido, com descrição e confirmação de ação, mantendo superfícies, tipografia e cores atuais. Não há nova direção visual. Referências inspecionadas: `docs/evidence/code-quality-refinement/courier-after.png` (histórico compacto) e `loja-after.png` (cartões e hierarquia da Loja). A ficha B11 reutiliza o explorador de diagramas da Central. [Regra vigente](../product/briefing-finalizacao-contato.md) e [evidências da revisão](../evidence/chama-confirmacao-loja/README.md).

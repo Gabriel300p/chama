@@ -14,7 +14,8 @@ const steps = [
 	{
 		number: "03",
 		title: "O retorno acontece",
-		description: "Ele registra o resultado. Você acompanha e pode contestar.",
+		description:
+			"Ele confirma a conversa. Você finaliza ou reabre a solicitação.",
 	},
 ];
 

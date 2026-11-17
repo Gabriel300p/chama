@@ -1,4 +1,9 @@
-import { type Contact, eventLabel, Participants } from "@chama/domain";
+import {
+	type Contact,
+	contactStatusLabel,
+	eventLabel,
+	Participants,
+} from "@chama/domain";
 import { ContactDetail } from "@chama/ui/composites/contact-detail";
 import { ContactFlags } from "./ContactFlags";
 
@@ -18,7 +23,11 @@ function ContactDialog({
 		? Math.max(
 				0,
 				Math.floor(
-					((contact.closedAt ? Date.parse(contact.closedAt) : Date.now()) -
+					((contact.courierConfirmedAt
+						? Date.parse(contact.courierConfirmedAt)
+						: contact.closedAt
+							? Date.parse(contact.closedAt)
+							: Date.now()) -
 						Date.parse(contact.createdAt)) /
 						60000,
 				),
@@ -26,7 +35,11 @@ function ContactDialog({
 		: undefined;
 	return (
 		<ContactDetail
-			contact={contact}
+			contact={
+				contact
+					? { ...contact, statusLabel: contactStatusLabel(contact) }
+					: undefined
+			}
 			eventLabels={Object.fromEntries(
 				contact?.events.map((event) => [event.id, eventLabel(event)]) ?? [],
 			)}

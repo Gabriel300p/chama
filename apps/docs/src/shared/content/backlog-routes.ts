@@ -5,7 +5,7 @@ export const BacklogRoutes = [
 	{
 		id: "B11",
 		slug: "registro-retorno-contestacao",
-		label: "Registro de retorno e contestação",
+		label: "Retorno e decisão da Loja",
 	},
 	{ id: "B10", slug: "chat-com-ia", label: "Chat com IA" },
 	{ id: "B04", slug: "apoio-operacional", label: "Auxílio da operação" },

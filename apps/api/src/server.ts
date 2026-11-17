@@ -8,10 +8,12 @@ import { ContactStore } from "@chama/mock";
 import {
 	attentionSchema,
 	availabilitySchema,
+	confirmSchema,
 	createSchema,
+	dismissSchema,
+	finalizeSchema,
 	reopenSchema,
 	resetSchema,
-	returnSchema,
 } from "@chama/transport/protocol";
 import {
 	inviteInput,
@@ -114,8 +116,15 @@ function createContactServer({
 		pushIntervalMs,
 	);
 	pushTimer.unref();
+	let published = sharedStore.info();
 	const publish = () => {
 		const info = sharedStore.info();
+		if (
+			info.sessionId === published.sessionId &&
+			info.revision === published.revision
+		)
+			return;
+		published = info;
 		for (const stream of streams)
 			if (
 				!stream.write(
@@ -124,14 +133,21 @@ function createContactServer({
 			)
 				stream.destroy();
 	};
+	const settle = () => {
+		if (!writesSuspended && sharedStore.expireReviews()) publish();
+	};
+	const reviewTimer = setInterval(settle, 60000);
+	reviewTimer.unref();
 	const heartbeat = setInterval(() => {
 		for (const stream of streams)
 			if (!stream.write(": heartbeat\n\n")) stream.destroy();
 	}, heartbeatMs);
 	heartbeat.unref();
 	const server = createServer(async (req, res) => {
+		res.setHeader("Date", new Date(now()).toUTCString());
 		try {
 			const url = new URL(req.url ?? "/", "http://localhost");
+			settle();
 			if (req.headers.origin && !allowedOrigins.includes(req.headers.origin)) {
 				json(res, 403, {
 					message: "Origem não permitida.",
@@ -144,17 +160,17 @@ function createContactServer({
 					res,
 					200,
 					publicMode
-						? { status: "ok", mode: "public", protocolVersion: 2 }
+						? { status: "ok", mode: "public", protocolVersion: 3 }
 						: { status: "ok", ...sharedStore.info() },
 				);
 				return;
 			}
 			if (
 				!url.pathname.startsWith("/api/push/") &&
-				req.headers["x-chama-protocol"] !== "2" &&
+				req.headers["x-chama-protocol"] !== "3" &&
 				!(
 					url.pathname === "/api/events" &&
-					url.searchParams.get("protocol") === "2"
+					url.searchParams.get("protocol") === "3"
 				)
 			) {
 				json(res, 426, {
@@ -296,25 +312,27 @@ function createContactServer({
 				return;
 			}
 			const match = url.pathname.match(
-				/^\/api\/contacts\/([^/]+)\/(returns|reopen)$/,
+				/^\/api\/contacts\/([^/]+)\/(confirm-return|finalize|dismiss|reopen)$/,
 			);
 			if (req.method === "POST" && match) {
 				const before = contactStore.revision;
 				const id = decodeURIComponent(match[1]);
+				const raw = await readInput(req);
 				const receipt =
-					match[2] === "returns"
-						? contactStore.recordReturn(
-								id,
-								returnSchema.parse(await readInput(req)),
-							)
-						: contactStore.reopen(id, reopenSchema.parse(await readInput(req)));
+					match[2] === "confirm-return"
+						? contactStore.confirmReturn(id, confirmSchema.parse(raw))
+						: match[2] === "finalize"
+							? contactStore.finalize(id, finalizeSchema.parse(raw))
+							: match[2] === "dismiss"
+								? contactStore.dismiss(id, dismissSchema.parse(raw))
+								: contactStore.reopen(id, reopenSchema.parse(raw));
 				json(res, 200, { ...contactStore.info(), ...receipt });
 				if (before !== contactStore.revision) publish();
 				return;
 			}
 			if (
 				req.method === "POST" &&
-				/\/contacts\/[^/]+\/confirm$/.test(url.pathname)
+				/\/contacts\/[^/]+\/(confirm|returns)$/.test(url.pathname)
 			) {
 				json(res, 426, {
 					message:
@@ -378,13 +396,17 @@ function createContactServer({
 				message: "Não foi possível concluir. Tente novamente.",
 				code: "unavailable",
 			});
+		} finally {
+			publish();
 		}
 	});
 	server.on("close", () => {
 		clearInterval(heartbeat);
+		clearInterval(reviewTimer);
 		clearInterval(pushTimer);
 		notifications.close();
 	});
+	settle();
 	return {
 		server,
 		suspendWrites: () => {

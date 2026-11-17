@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "deslize direto salva sem drawer, aguarda Loja e avança para outra pendência",
+    "Loja finaliza sem descrição e Admin identifica aceite manual",
+    "reabertura exige texto, conserva ID e histórico e volta à fila",
+    "dispensa antecipada é da Loja, exige descrição e não registra conversa",
+    "resposta perdida da Loja consulta o estado sem duplicar a decisão",
+    "decisão de outra aba preserva descrição antiga e recusa sobrescrita",
+    "relógio encerra sem aceite e permite reabertura do automático na janela",
+    "Central oferece diagrama navegável e briefing da regra vigente",
+    "desktop e celular sem transbordamento; ações têm rótulos acessíveis"
+  ],
+  "errors": []
+}

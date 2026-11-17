@@ -14,9 +14,10 @@ function RulesPage() {
 					content: (
 						<>
 							<p>
-								O documento registra as decisões P01–P04 e identifica a próxima
-								fase B11 como especificada, ainda sem implementação nos apps. O
-								histórico preserva as decisões anteriores.
+								O documento registra P01–P04 e a revisão de B11: deslize direto
+								no Entregador e decisão final pela Loja. O histórico preserva as
+								escolhas anteriores; a ficha B11 acompanha a situação da
+								entrega.
 							</p>
 							<p>
 								<a

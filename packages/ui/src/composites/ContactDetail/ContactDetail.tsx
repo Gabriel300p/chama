@@ -39,7 +39,8 @@ function ContactDetail({
 	if (active && active !== retained) setRetained(active);
 	const contact = active ?? retained;
 	const opener = useRef<HTMLElement | null>(null);
-	const confirmed = contact?.status === "attended";
+	const confirmed =
+		contact?.status === "attended" || contact?.status === "closed";
 	const events =
 		contact?.events
 			.filter((event) => event.kind !== "notified")
@@ -92,11 +93,16 @@ function ContactDetail({
 								) : (
 									<ClockIcon className="size-4" />
 								)}
-								{confirmed
-									? "Retorno informado"
-									: contact?.status === "dismissed"
-										? "Dispensado"
-										: "Aguardando retorno"}
+								{contact?.statusLabel ??
+									(contact?.status === "awaiting_store"
+										? "Aguardando Loja"
+										: contact?.status === "closed"
+											? "Finalizada"
+											: confirmed
+												? "Retorno informado"
+												: contact?.status === "dismissed"
+													? "Dispensado"
+													: "Aguardando entregador")}
 							</p>
 						</div>
 						<Dialog.Close asChild>
@@ -136,48 +142,66 @@ function ContactDetail({
 												</dd>
 											</div>
 										)}
-										<div>
-											<dt className="text-muted-foreground">
-												{contact.status !== "pending"
-													? "Encerrado em"
-													: "Tempo aguardando"}
-											</dt>
-											<dd className="mt-1.5 font-medium">
-												{contact.status !== "pending" &&
-												(contact.closedAt ?? contact.attendedAt) ? (
-													<time
-														dateTime={
-															contact.closedAt ??
-															contact.attendedAt ??
-															undefined
-														}
-													>
-														{date.format(
-															new Date(
-																contact.closedAt ??
-																	contact.attendedAt ??
-																	contact.createdAt ??
-																	"",
-															),
-														)}
-													</time>
-												) : waitingMinutes !== undefined ? (
-													`${waitingMinutes} min`
-												) : (
-													"Ainda pendente"
-												)}
-											</dd>
-										</div>
-										{confirmed && waitingMinutes !== undefined && (
-											<div className="sm:col-span-2">
+										{contact.courierConfirmedAt && (
+											<div>
 												<dt className="text-muted-foreground">
-													Tempo até a confirmação
+													Retorno informado em
 												</dt>
 												<dd className="mt-1.5 font-medium">
-													{waitingMinutes} min
+													<time dateTime={contact.courierConfirmedAt}>
+														{date.format(new Date(contact.courierConfirmedAt))}
+													</time>
 												</dd>
 											</div>
 										)}
+										{contact.status === "pending" && (
+											<div>
+												<dt className="text-muted-foreground">
+													Tempo aguardando
+												</dt>
+												<dd className="mt-1.5 font-medium">
+													{waitingMinutes !== undefined
+														? `${waitingMinutes} min`
+														: "Ainda pendente"}
+												</dd>
+											</div>
+										)}
+										{contact.closedAt && (
+											<div>
+												<dt className="text-muted-foreground">Encerrada em</dt>
+												<dd className="mt-1.5 font-medium">
+													<time dateTime={contact.closedAt}>
+														{date.format(new Date(contact.closedAt))}
+													</time>
+												</dd>
+											</div>
+										)}
+										{contact.status === "awaiting_store" &&
+											contact.storeReviewDeadlineAt && (
+												<div>
+													<dt className="text-muted-foreground">
+														Prazo para decisão da Loja
+													</dt>
+													<dd className="mt-1.5 font-medium">
+														<time dateTime={contact.storeReviewDeadlineAt}>
+															{date.format(
+																new Date(contact.storeReviewDeadlineAt),
+															)}
+														</time>
+													</dd>
+												</div>
+											)}
+										{contact.courierConfirmedAt &&
+											waitingMinutes !== undefined && (
+												<div>
+													<dt className="text-muted-foreground">
+														Tempo até o retorno
+													</dt>
+													<dd className="mt-1.5 font-medium">
+														{waitingMinutes} min
+													</dd>
+												</div>
+											)}
 									</dl>
 								</div>
 								<aside
@@ -256,6 +280,15 @@ function ContactDetail({
 									<h2 className="themed:font-brand-heading themed:font-display font-display text-base font-semibold">
 										Histórico do contato
 									</h2>
+									{contact.storeReviewDeadlineAt &&
+										contact.status === "awaiting_store" && (
+											<p className="my-4 text-sm text-muted-foreground">
+												Avaliação até{" "}
+												{date.format(new Date(contact.storeReviewDeadlineAt))} ·
+												horário de Brasília. Sem decisão, haverá encerramento
+												automático.
+											</p>
+										)}
 									{actions}
 									{events.length ? (
 										<ol className="mt-5 space-y-5">

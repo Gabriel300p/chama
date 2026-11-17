@@ -7,9 +7,11 @@ export {
 export { ContactProvider } from "./ContactProvider";
 export { useContactRuntime } from "./context";
 export {
+	useConfirmReturn,
 	useContacts,
 	useCreateContact,
-	useRecordReturn,
+	useDismissContact,
+	useFinalizeContact,
 	useRefreshContacts,
 	useReopenContact,
 } from "./hooks";

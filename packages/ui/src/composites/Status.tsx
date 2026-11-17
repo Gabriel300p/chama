@@ -4,8 +4,14 @@ import {
 	MinusCircleIcon,
 } from "@phosphor-icons/react";
 
-function Status({ status }: { status: "pending" | "attended" | "dismissed" }) {
-	const attended = status === "attended";
+function Status({
+	status,
+	label,
+}: {
+	label?: string;
+	status: "pending" | "attended" | "dismissed" | "awaiting_store" | "closed";
+}) {
+	const attended = status === "attended" || status === "closed";
 	const Icon = attended
 		? CheckCircleIcon
 		: status === "dismissed"
@@ -20,11 +26,16 @@ function Status({ status }: { status: "pending" | "attended" | "dismissed" }) {
 			data-dismissed={status === "dismissed"}
 		>
 			<Icon size={14} weight="fill" />
-			{attended
-				? "Retorno informado"
-				: status === "dismissed"
-					? "Dispensado"
-					: "Aguardando retorno"}
+			{label ??
+				(status === "awaiting_store"
+					? "Aguardando Loja"
+					: status === "closed"
+						? "Encerrada"
+						: attended
+							? "Retorno informado"
+							: status === "dismissed"
+								? "Dispensado"
+								: "Aguardando retorno")}
 		</span>
 	);
 }

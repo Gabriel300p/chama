@@ -32,12 +32,14 @@ function PendingRequests({
 						id="pending-title"
 						className="themed:font-brand-heading themed:font-display font-display text-xl font-medium tracking-tight"
 					>
-						{pending.length ? "Aguardando retorno" : "Da loja ao entregador"}
+						{pending.length
+							? "Solicitações em aberto"
+							: "Da loja ao entregador"}
 					</h2>
 					{pending.length > 0 && (
 						<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
 							{pending.length === 1
-								? `Uma solicitação esperando o contato de ${pending[0]?.courier}.`
+								? "Uma solicitação aguardando retorno ou sua decisão."
 								: "Escolha uma solicitação para acompanhar o retorno."}
 						</p>
 					)}
@@ -79,7 +81,7 @@ function PendingRequests({
 			</Link>
 			{pending.length > 0 && (
 				<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-					Os retornos atendidos ficam disponíveis no histórico.
+					As solicitações encerradas ficam disponíveis no histórico.
 				</p>
 			)}
 		</aside>

@@ -1,7 +1,7 @@
-import { type Contact, eventLabel } from "@chama/domain";
+import { type Contact, contactStatusLabel, eventLabel } from "@chama/domain";
 import { ContactDetail } from "@chama/ui/composites";
 import { useState } from "react";
-import { ReopenContact } from "./ReopenContact";
+import { StoreDecision } from "./StoreDecision";
 
 function RequestDetails({
 	contact,
@@ -15,7 +15,11 @@ function RequestDetails({
 		? Math.max(
 				0,
 				Math.floor(
-					((contact.closedAt ? Date.parse(contact.closedAt) : Date.now()) -
+					((contact.courierConfirmedAt
+						? Date.parse(contact.courierConfirmedAt)
+						: contact.closedAt
+							? Date.parse(contact.closedAt)
+							: Date.now()) -
 						Date.parse(contact.createdAt)) /
 						60000,
 				),
@@ -36,14 +40,18 @@ function RequestDetails({
 	};
 	return (
 		<ContactDetail
-			contact={contact}
+			contact={
+				contact
+					? { ...contact, statusLabel: contactStatusLabel(contact) }
+					: undefined
+			}
 			closeBlocked={busy}
 			eventLabels={Object.fromEntries(
 				contact?.events.map((event) => [event.id, eventLabel(event)]) ?? [],
 			)}
 			actions={
 				contact && (
-					<ReopenContact
+					<StoreDecision
 						key={`${contact.operationSessionId}:${contact.id}`}
 						contact={contact}
 						onBusy={setBusy}

@@ -91,9 +91,9 @@ function BacklogPage() {
 			>
 				<p>
 					As fichas preservam contexto, dependências e perguntas em aberto. B11
-					define registro pelo entregador e contestação pela Loja, com
-					implementação pendente. O aceite bilateral permanece como alternativa
-					histórica; chat continua em exploração.
+					revisado mantém o deslize direto e atribui a decisão final à Loja, com
+					prazos e histórico. A situação da entrega está na ficha. B09 preserva
+					o antecedente histórico; chat continua em exploração.
 				</p>
 				<p className="mt-3">
 					Mapas, rastreamento, cálculo de rotas e avaliações continuam fora do

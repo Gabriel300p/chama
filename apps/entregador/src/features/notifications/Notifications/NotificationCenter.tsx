@@ -82,7 +82,7 @@ export function NotificationCenter({
 								<time dateTime={notice.createdAt}>
 									{formatBrasiliaTime(notice.createdAt)}
 								</time>
-								{contact.status === "attended"
+								{contact.status !== "pending"
 									? " · Conversa confirmada"
 									: " · Pediu retorno"}
 							</small>

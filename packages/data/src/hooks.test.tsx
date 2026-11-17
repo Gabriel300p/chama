@@ -15,7 +15,7 @@ import {
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ContactProvider } from "./ContactProvider";
-import { useContacts, useCreateContact, useRecordReturn } from "./hooks";
+import { useConfirmReturn, useContacts, useCreateContact } from "./hooks";
 
 function makeContact(storeId: string, reference: string): Contact {
 	return {
@@ -31,6 +31,9 @@ function makeContact(storeId: string, reference: string): Contact {
 		status: "pending",
 		createdAt: new Date().toISOString(),
 		attendedAt: null,
+		closureKind: null,
+		courierConfirmedAt: null,
+		storeReviewDeadlineAt: null,
 		version: 0,
 		closedAt: null,
 		operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -49,7 +52,13 @@ class TestService implements ContactService {
 		this.contacts.push(contact);
 		return structuredClone(contact);
 	}
-	async recordReturn(): Promise<never> {
+	async confirmReturn(): Promise<never> {
+		throw new Error("Unused");
+	}
+	async finalize(): Promise<never> {
+		throw new Error("Unused");
+	}
+	async dismiss(): Promise<never> {
 		throw new Error("Unused");
 	}
 	async reopen(): Promise<never> {
@@ -293,7 +302,7 @@ it("conserva o recibo aceito quando a leitura seguinte falha", async () => {
 	const initial = makeContact("esquina", "receipt");
 	const closed: Contact = {
 		...initial,
-		status: "attended",
+		status: "closed",
 		version: 1,
 		closedAt: initial.createdAt,
 		attendedAt: initial.createdAt,
@@ -305,17 +314,23 @@ it("conserva o recibo aceito quando a leitura seguinte falha", async () => {
 			return [initial];
 		},
 		create: async () => initial,
-		recordReturn: async () => ({
+		confirmReturn: async () => ({
 			contact: closed,
 			eventId: "event",
 			operationId: "return",
 		}),
+		finalize: async () => {
+			throw new Error("Unused");
+		},
+		dismiss: async () => {
+			throw new Error("Unused");
+		},
 		reopen: async () => {
 			throw new Error("Unused");
 		},
 	};
 	const hook = renderHook(
-		() => ({ query: useContacts(), mutation: useRecordReturn() }),
+		() => ({ query: useContacts(), mutation: useConfirmReturn() }),
 		{ wrapper: wrapper(service) },
 	);
 	await waitFor(() => expect(hook.result.current.query.isSuccess).toBe(true));
@@ -328,8 +343,6 @@ it("conserva o recibo aceito quando a leitura seguinte falha", async () => {
 				expectedVersion: 0,
 				operationId: "return",
 				courierId: initial.courierId,
-				outcome: "contact_made",
-				comment: "",
 			},
 		});
 	});

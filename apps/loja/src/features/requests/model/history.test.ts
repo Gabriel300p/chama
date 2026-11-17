@@ -17,6 +17,9 @@ function makeContact(index: number, patch: Partial<Contact> = {}): Contact {
 		status: "pending",
 		createdAt: NOW.toISOString(),
 		attendedAt: null,
+		closureKind: null,
+		courierConfirmedAt: null,
+		storeReviewDeadlineAt: null,
 		version: 0,
 		closedAt: null,
 		operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -28,7 +31,7 @@ describe("Consulta e exportação do histórico", () => {
 	it("combina mensagem, situação e período sem alterar a origem", () => {
 		const contacts = [
 			makeContact(10),
-			makeContact(2, { status: "attended" }),
+			makeContact(2, { status: "closed" }),
 			makeContact(3, { createdAt: "2026-11-01T15:00:00Z" }),
 			makeContact(4, { message: "Outro assunto" }),
 		];

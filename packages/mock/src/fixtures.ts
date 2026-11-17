@@ -64,7 +64,10 @@ function seedContacts(): Contact[] {
 						sample === 0
 							? message
 							: Messages[(sample + index) % Messages.length],
-					status: "attended",
+					status: "closed",
+					closureKind: "legacy_attended",
+					courierConfirmedAt: attendedAt,
+					storeReviewDeadlineAt: null,
 					version: 0,
 					operationSessionId: "00000000-0000-4000-8000-000000000000",
 					closedAt: attendedAt,

@@ -21,6 +21,12 @@ function selectContactRows(
 		(contact) =>
 			(filters.status === "all" || contact.status === filters.status) &&
 			(filters.reopened !== "yes" || hasReopened(contact)) &&
+			(filters.result === "all" ||
+				(filters.result === "informed"
+					? Boolean(contact.courierConfirmedAt)
+					: contact.closureKind === "store_dismissed" ||
+						contact.closureKind === "legacy_dismissed")) &&
+			(filters.closure === "all" || contact.closureKind === filters.closure) &&
 			(filters.store === "all" || contact.storeId === filters.store) &&
 			(filters.courier === "all" || contact.courierId === filters.courier) &&
 			[contact.reference, contact.message].some((value) =>
@@ -59,6 +65,8 @@ function resetContactFilters(filters: ContactSearch): ContactSearch {
 		search: "",
 		status: "all",
 		reopened: "all",
+		closure: "all",
+		result: "all",
 		store: "all",
 		courier: "all",
 		page: 1,

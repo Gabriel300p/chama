@@ -26,7 +26,7 @@ class ContactHttpClient {
 				response = await fetch(`${this.baseUrl}${path}`, {
 					method: input === undefined ? "GET" : "POST",
 					headers: {
-						"X-Chama-Protocol": "2",
+						"X-Chama-Protocol": "3",
 						...(input === undefined
 							? {}
 							: { "Content-Type": "application/json" }),
@@ -82,7 +82,7 @@ class ContactHttpClient {
 				!payload ||
 				typeof payload !== "object" ||
 				!("protocolVersion" in payload) ||
-				payload.protocolVersion !== 2
+				payload.protocolVersion !== 3
 			)
 				throw new ContactServiceError(
 					"O Chama foi atualizado. Recarregue esta página para continuar.",

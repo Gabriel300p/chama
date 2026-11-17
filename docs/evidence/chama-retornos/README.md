@@ -1,6 +1,8 @@
+> **Versão histórica, superada.** Gabriel rejeitou esta experiência de sete resultados. Esta trilha preserva a primeira entrega; a [revisão vigente](../chama-confirmacao-loja/README.md) atribui a decisão final à Loja. O roteiro de navegador atual foi atualizado para a revisão.
+
 # B11 · registro de retorno e contestação
 
-Implementação autorizada por Gabriel após o [briefing](../../product/briefing-finalizacao-contato.md). Base inicial: `f42345b0f9dfc9032da89702a768e622b3bcd5c0`, em worktree própria e com dependências do lockfile. Situação: fluxo implementado, validado e publicado nos destinos existentes. Este registro será atualizado com os resultados e a leitura dos destinos.
+Implementação autorizada por Gabriel após o [briefing histórico](../../product/briefing-finalizacao-contato-v2-historico.md). Base inicial: `f42345b0f9dfc9032da89702a768e622b3bcd5c0`, em worktree própria e com dependências do lockfile. Situação: fluxo implementado, validado e publicado nos destinos existentes. Este registro será atualizado com os resultados e a leitura dos destinos.
 
 ## Escopo
 

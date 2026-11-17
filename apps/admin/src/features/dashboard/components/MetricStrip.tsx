@@ -27,16 +27,16 @@ function MetricStrip({
 			color: "text-primary",
 		},
 		{
-			label: "Confirmadas",
+			label: "Encerradas",
 			key: "confirmed",
-			value: metrics.attended,
+			value: metrics.closed,
 			note: "Dessas solicitações",
 			Icon: CheckCircleIcon,
-			status: "attended",
+			status: "closed",
 			color: "text-success",
 		},
 		{
-			label: "Aguardando",
+			label: "Aguardando entregador",
 			key: "pending",
 			value: metrics.pending,
 			note: "Dessas solicitações",
@@ -45,12 +45,12 @@ function MetricStrip({
 			color: "text-muted-foreground",
 		},
 		{
-			label: "Dispensadas",
-			key: "dismissed",
-			value: metrics.dismissed,
-			note: "Separadas das conversas",
+			label: "Aguardando Loja",
+			key: "awaiting-store",
+			value: metrics.awaitingStore,
+			note: "Confirmação pendente",
 			Icon: ClockIcon,
-			status: "dismissed",
+			status: "awaiting_store",
 			color: "text-muted-foreground",
 		},
 	] as const;
@@ -68,7 +68,7 @@ function MetricStrip({
 						className="block h-full rounded-2xl border border-border/60 bg-card p-2.5 transition-colors hover:bg-secondary/50 motion-reduce:transition-none sm:p-5"
 					>
 						<span className="flex min-h-10 items-start justify-between gap-1 sm:min-h-8">
-							<span className="whitespace-nowrap text-[11px] font-medium sm:text-sm">
+							<span className="text-[11px] font-medium sm:text-sm">
 								{label}
 							</span>
 							<Icon

@@ -109,7 +109,7 @@ function VolumeChart({
 			)}
 			<div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border/60 pt-3">
 				<p className="text-xs leading-relaxed text-muted-foreground">
-					Tempo médio até a confirmação{" "}
+					Tempo médio até o retorno{" "}
 					<span
 						data-testid="period-average"
 						className="ml-1 font-semibold text-foreground"

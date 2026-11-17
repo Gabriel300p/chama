@@ -12,6 +12,10 @@ const icons = {
 	confirmed: CheckCircleIcon,
 	return_recorded: PaperPlaneTiltIcon,
 	reopened: BellRingingIcon,
+	courier_confirmed: CheckCircleIcon,
+	store_finalized: CheckCircleIcon,
+	store_dismissed: PaperPlaneTiltIcon,
+	auto_closed: BellRingingIcon,
 };
 
 function RequestActivity({ events }: { events: Contact["events"] }) {

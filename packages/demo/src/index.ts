@@ -3,10 +3,12 @@ export { LocalAdminOperationService } from "@chama/mock";
 export { DemoControls } from "./Controls";
 export { useDemoService } from "./context";
 export {
+	useConfirmReturn,
 	useContacts,
 	useCreateContact,
+	useDismissContact,
+	useFinalizeContact,
 	useIncomingContact,
-	useRecordReturn,
 	useReopenContact,
 } from "./hooks";
 export { DemoProvider } from "./Provider";

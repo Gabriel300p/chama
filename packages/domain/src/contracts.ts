@@ -1,8 +1,9 @@
 import type {
+	ConfirmReturnInput,
 	Contact,
 	ContactEvent,
 	ContactReceipt,
-	RecordReturnInput,
+	FinalizeContactInput,
 	ReopenContactInput,
 } from "./contact-lifecycle";
 import type { RequestData } from "./schema";
@@ -42,7 +43,9 @@ interface ContactService {
 		operationId: string,
 		allowDuplicate?: boolean,
 	): Promise<Contact>;
-	recordReturn(id: string, input: RecordReturnInput): Promise<ContactReceipt>;
+	confirmReturn(id: string, input: ConfirmReturnInput): Promise<ContactReceipt>;
+	finalize(id: string, input: FinalizeContactInput): Promise<ContactReceipt>;
+	dismiss(id: string, input: FinalizeContactInput): Promise<ContactReceipt>;
 	reopen(id: string, input: ReopenContactInput): Promise<ContactReceipt>;
 }
 

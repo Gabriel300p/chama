@@ -24,6 +24,9 @@ const contact: Contact = {
 	status: "pending",
 	createdAt: "2026-11-17T12:00:00Z",
 	attendedAt: null,
+	closureKind: null,
+	courierConfirmedAt: null,
+	storeReviewDeadlineAt: null,
 	closedAt: null,
 	version: 0,
 	operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -42,12 +45,13 @@ it("não anuncia histórico inicial, anuncia um encerramento uma vez e abre seu 
 	);
 	const closed: Contact = {
 		...contact,
-		status: "dismissed",
+		status: "closed",
+		closureKind: "store_dismissed",
 		version: 1,
 		events: [
 			{
 				id: "dismissal",
-				kind: "return_recorded",
+				kind: "auto_closed",
 				outcome: "no_longer_needed",
 				actor: "Gabriel",
 				at: "2026-11-17T12:01:00Z",
@@ -71,11 +75,11 @@ it("carrega contatos encerrados sem toast e reconhece encerramento após uma lis
 	const open = vi.fn();
 	const closed: Contact = {
 		...contact,
-		status: "attended",
+		status: "closed",
 		events: [
 			{
 				id: "attended",
-				kind: "confirmed",
+				kind: "courier_confirmed",
 				actor: "Gabriel",
 				at: "2026-11-17T12:01:00Z",
 			},

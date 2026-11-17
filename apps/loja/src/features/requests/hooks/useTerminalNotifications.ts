@@ -35,15 +35,13 @@ function useTerminalNotifications(
 				.reverse()
 				.find(
 					(event) =>
-						event.kind === "confirmed" ||
-						event.outcome === "contact_made" ||
-						event.outcome === "no_longer_needed",
+						event.kind === "courier_confirmed" || event.kind === "auto_closed",
 				);
 			if (!terminal || baseline.events.has(terminal.id)) continue;
 			showToast({
 				type: "info",
-				title: `Pedido ${contact.reference} · ${terminal.outcome === "no_longer_needed" ? "Dispensado" : "Retorno informado"}`,
-				message: `${terminal.actor} registrou o encerramento. Confira o histórico.`,
+				title: `Pedido ${contact.reference} · ${terminal.kind === "auto_closed" ? "Encerrada automaticamente" : "Confirme o retorno"}`,
+				message: `${terminal.actor} atualizou a solicitação. Confira o acompanhamento.`,
 				action: { label: "Ver contato", onClick: () => open(contact.id) },
 			});
 		}

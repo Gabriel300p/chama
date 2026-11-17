@@ -19,7 +19,10 @@ function contact(createdAt: string, attendedAt: string | null = null): Contact {
 		phone: "11900000001",
 		contactName: "",
 		message: "Combinar retorno",
-		status: attendedAt ? "attended" : "pending",
+		status: attendedAt ? "closed" : "pending",
+		closureKind: attendedAt ? "legacy_attended" : null,
+		courierConfirmedAt: attendedAt,
+		storeReviewDeadlineAt: null,
 		createdAt,
 		attendedAt,
 		version: 0,
@@ -62,7 +65,7 @@ describe("períodos e indicadores da operação", () => {
 	it("média exclui pendentes e confirmações sem horário", () => {
 		const missing = {
 			...contact("2026-11-15T03:00:00Z"),
-			status: "attended" as const,
+			status: "closed" as const,
 		};
 		const result = contactMetrics([
 			contact("2026-11-15T03:00:00Z"),
@@ -73,12 +76,16 @@ describe("períodos e indicadores da operação", () => {
 		expect(result).toEqual({
 			total: 4,
 			pending: 1,
-			attended: 3,
+			attended: 2,
+			awaitingStore: 0,
+			closed: 3,
 			dismissed: 0,
 			averageMinutes: 15,
 		});
 		expect(contactMetrics([])).toEqual({
 			total: 0,
+			awaitingStore: 0,
+			closed: 0,
 			pending: 0,
 			attended: 0,
 			dismissed: 0,

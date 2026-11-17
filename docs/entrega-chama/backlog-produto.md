@@ -52,3 +52,10 @@ A tarefa publica somente documentação e backlog da Central, preservando os con
 ## Implementação de B11 — 17/11/2026
 
 Gabriel autorizou construir e publicar após o briefing. O ciclo foi integrado à API e aos três apps, validado em operação isolada e publicado nos destinos existentes. A ficha B11 passa a Publicado; B05 é entregue dentro dela, enquanto B09 continua como alternativa histórica. [Validação e publicação](../evidence/chama-retornos/README.md).
+
+
+## Revisão de B11 — decisão da Loja · 17/11/2026
+
+Após rejeitar a primeira experiência, Gabriel definiu a restauração do deslize direto no Entregador e a decisão de finalização/reabertura pela Loja. O [briefing vigente](../product/briefing-finalizacao-contato.md) substitui a versão de sete resultados, agora [histórica](../product/briefing-finalizacao-contato-v2-historico.md). A mesma ficha e rota B11 passam a apresentar a regra revisada, diagrama, papéis, estados, exemplos e dimensionamento. B05 continua integrada; B09 é antecedente da decisão atual.
+
+Descrição é opcional ao finalizar e obrigatória ao reabrir ou dispensar. Aguardando Loja vence em 24 horas desde o deslize; automático é identificado como Loja não confirmou. Qualquer encerramento pode reabrir em até 24 horas inclusivas. A implementação envolve API e três apps com protocolo 3 e migração do estado vivo. Documentação P; implementação G. [Situação e evidências da revisão](../evidence/chama-confirmacao-loja/README.md).

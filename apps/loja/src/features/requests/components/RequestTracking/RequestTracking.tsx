@@ -1,14 +1,8 @@
-import type { Contact } from "@chama/domain";
-import { Button } from "@chama/ui/primitives";
-import {
-	BellRingingIcon,
-	ChatTextIcon,
-	CheckCircleIcon,
-	PlusIcon,
-} from "@phosphor-icons/react";
-import { ReopenContact } from "../ReopenContact";
+import { type Contact, contactStatusLabel } from "@chama/domain";
+import { Button } from "@chama/ui/button";
 import { RequestContact } from "../RequestContact";
 import { ReviewParticipants } from "../ReviewParticipants";
+import { StoreDecision } from "../StoreDecision";
 import { RequestActivity } from "./RequestActivity";
 
 function RequestTracking({
@@ -18,74 +12,69 @@ function RequestTracking({
 	contact: Contact;
 	create: () => void;
 }) {
-	const attended = contact.status === "attended";
-	const Icon = attended ? CheckCircleIcon : BellRingingIcon;
 	return (
 		<section aria-labelledby="tracking-title" className="grid gap-6">
-			<div className="min-w-0 justify-self-start">
-				<div className="flex min-w-0 flex-wrap items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
-					<h2
-						id="tracking-title"
-						data-panel-heading
-						tabIndex={-1}
-						className="themed:font-brand-heading themed:font-display min-w-0 max-w-full break-words font-display text-xl font-medium leading-tight tracking-tight min-[360px]:text-2xl sm:text-3xl"
-					>
-						Pedido {contact.reference}
-					</h2>
-					<output
-						className={
-							contact.status === "dismissed"
-								? "inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs text-muted-foreground"
-								: attended
-									? "inline-flex shrink-0 items-center gap-1 rounded-full bg-success/10 px-2 py-1.5 text-[10px] font-semibold text-success min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs"
-									: "inline-flex shrink-0 items-center gap-1 rounded-full bg-warning/10 px-2 py-1.5 text-[10px] font-semibold text-warning min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs"
-						}
-					>
-						<Icon size={16} aria-hidden="true" />
-						{attended
-							? "Retorno informado"
-							: contact.status === "dismissed"
-								? "Dispensado"
-								: "Aguardando retorno"}
-					</output>
-				</div>
+			<div>
+				<h2
+					id="tracking-title"
+					data-panel-heading
+					tabIndex={-1}
+					className="font-display text-2xl font-medium tracking-tight"
+				>
+					Pedido {contact.reference}
+				</h2>
+				<output className="mt-3 inline-flex rounded-full bg-secondary px-3 py-2 text-xs font-semibold">
+					{contactStatusLabel(contact)}
+				</output>
 				<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-					{attended
-						? `${contact.courier} informou que conversou com a Loja.`
-						: contact.status === "dismissed"
-							? `${contact.courier} informou que a Loja não precisava mais do retorno.`
-							: `O retorno de ${contact.courier} ainda está pendente. Veja os registros abaixo.`}
+					{contact.status === "awaiting_store"
+						? `${contact.courier} confirmou a conversa. A decisão final é da Loja.`
+						: contact.status === "pending"
+							? `Aguardando o retorno de ${contact.courier}.`
+							: contact.closureKind === "automatic"
+								? "A Loja não confirmou em 24 horas. O sistema encerrou a solicitação por prazo."
+								: contact.closureKind === "store_confirmed"
+									? "A Loja confirmou que não precisa de outro retorno."
+									: contact.closureKind === "store_dismissed"
+										? "A Loja dispensou o retorno antes da confirmação do entregador."
+										: "Encerramento preservado do fluxo anterior; não representa aceite da Loja."}
 				</p>
 			</div>
-			<div className="grid gap-3 rounded-2xl bg-secondary/35 p-5 sm:p-6">
-				<div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-					<h3 className="themed:font-brand-heading themed:font-display flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-						<ChatTextIcon size={16} aria-hidden="true" />
+			<div className="grid gap-3 rounded-2xl bg-secondary/35 p-5">
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					<h3 className="text-xs font-semibold text-muted-foreground">
 						Sua mensagem
 					</h3>
 					<RequestContact data={contact} />
 				</div>
-				<p className="detail-message m-0 whitespace-pre-wrap break-words text-sm leading-relaxed sm:text-base">
+				<p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
 					{contact.message}
 				</p>
 			</div>
 			<ReviewParticipants pair={contact} />
-			<RequestActivity events={contact.events} />
-			<ReopenContact
+			{contact.status === "awaiting_store" && contact.storeReviewDeadlineAt && (
+				<p className="text-sm text-muted-foreground">
+					Avaliação até{" "}
+					{new Date(contact.storeReviewDeadlineAt).toLocaleString("pt-BR", {
+						timeZone: "America/Sao_Paulo",
+					})}{" "}
+					· horário de Brasília.
+				</p>
+			)}
+			<StoreDecision
 				key={`${contact.operationSessionId}:${contact.id}`}
 				contact={contact}
 			/>
+			<RequestActivity events={contact.events} />
 			<Button
 				type="button"
 				variant="secondary"
-				className="min-h-12 w-full rounded-xl"
+				className="min-h-12 w-full"
 				onClick={create}
 			>
-				<PlusIcon size={18} aria-hidden="true" />
 				Nova solicitação
 			</Button>
 		</section>
 	);
 }
-
 export { RequestTracking };

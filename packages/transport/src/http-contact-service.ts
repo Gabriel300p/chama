@@ -1,10 +1,11 @@
 import {
 	type AdminOperationService,
 	type AvailabilityChange,
+	type ConfirmReturnInput,
 	type ContactService,
 	ContactServiceError,
 	type ContactServiceEvent,
-	type RecordReturnInput,
+	type FinalizeContactInput,
 	type ReopenContactInput,
 	type RequestData,
 } from "@chama/domain";
@@ -259,7 +260,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 	}
 	private async lifecycle(
 		path: string,
-		input: RecordReturnInput | ReopenContactInput,
+		input: ConfirmReturnInput | FinalizeContactInput | ReopenContactInput,
 	) {
 		const sessionId = await this.session();
 		if (input.sessionId !== sessionId)
@@ -281,8 +282,20 @@ class HttpContactService implements ContactService, AdminOperationService {
 			eventId: result.eventId,
 		};
 	}
-	recordReturn(id: string, input: RecordReturnInput) {
-		return this.lifecycle(`/contacts/${encodeURIComponent(id)}/returns`, input);
+	confirmReturn(id: string, input: ConfirmReturnInput) {
+		return this.lifecycle(
+			`/contacts/${encodeURIComponent(id)}/confirm-return`,
+			input,
+		);
+	}
+	finalize(id: string, input: FinalizeContactInput) {
+		return this.lifecycle(
+			`/contacts/${encodeURIComponent(id)}/finalize`,
+			input,
+		);
+	}
+	dismiss(id: string, input: FinalizeContactInput) {
+		return this.lifecycle(`/contacts/${encodeURIComponent(id)}/dismiss`, input);
 	}
 	reopen(id: string, input: ReopenContactInput) {
 		return this.lifecycle(`/contacts/${encodeURIComponent(id)}/reopen`, input);
@@ -305,7 +318,7 @@ class HttpContactService implements ContactService, AdminOperationService {
 	}
 	private openStream() {
 		if (this.stream || !this.listeners.size || this.expired) return;
-		const stream = new EventSource(`${this.baseUrl}/events?protocol=2`);
+		const stream = new EventSource(`${this.baseUrl}/events?protocol=3`);
 		this.stream = stream;
 		stream.addEventListener("expired", () => this.markExpired());
 		stream.addEventListener("changed", (event: MessageEvent<string>) => {

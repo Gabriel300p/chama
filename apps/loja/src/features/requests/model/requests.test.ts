@@ -18,6 +18,9 @@ function contact(
 		status,
 		createdAt: new Date(index * 1000).toISOString(),
 		attendedAt: null,
+		closureKind: null,
+		courierConfirmedAt: null,
+		storeReviewDeadlineAt: null,
 		version: 0,
 		closedAt: null,
 		operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -31,7 +34,7 @@ describe("Solicitante", () => {
 			contact(4),
 			contact(2),
 			contact(3),
-			contact(5, "attended"),
+			contact(5, "closed"),
 		];
 		expect(pendingContacts(contacts).map((row) => row.id)).toEqual([
 			"4",

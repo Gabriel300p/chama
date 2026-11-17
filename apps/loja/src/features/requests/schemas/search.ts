@@ -9,7 +9,7 @@ const RequesterSearchSchema = z.object({
 		.optional()
 		.catch(undefined),
 	search: z.string().catch(""),
-	status: z.enum(["all", "pending", "attended", "dismissed"]).catch("all"),
+	status: z.enum(["all", "pending", "awaiting_store", "closed"]).catch("all"),
 	page: z.coerce.number().int().positive().catch(1),
 	period: z.enum(["all", "today", "7d", "30d"]).catch("all"),
 	sort: SortSchema.catch("createdAt"),

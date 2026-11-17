@@ -1,4 +1,5 @@
 import { readFileSync, renameSync } from "node:fs";
+import { migrateContact } from "@chama/domain";
 import { ContactStore } from "@chama/mock";
 import { handoffSchema, settingsResultSchema } from "@chama/transport/protocol";
 
@@ -26,7 +27,22 @@ export function startupSnapshot(path: string | undefined, maxContacts = 500) {
 	// snapshotSchema has validated UUID syntax before restoring the generated-ID type.
 	store.sessionId = contacts.sessionId as ReturnType<typeof crypto.randomUUID>;
 	store.revision = contacts.revision;
-	store.restoreOperations(contacts.operations, contacts.receipts);
+	store.restoreOperations(
+		contacts.operations.map(([id, entry]) => [
+			id,
+			{ ...entry, contact: migrateContact(entry.contact, contacts.sessionId) },
+		]),
+		contacts.receipts.map(([id, entry]) => [
+			id,
+			{
+				...entry,
+				receipt: {
+					...entry.receipt,
+					contact: migrateContact(entry.receipt.contact, contacts.sessionId),
+				},
+			},
+		]),
+	);
 	store.settings.setAttentionMinutes(settings.attentionMinutes);
 	for (const item of settings.stores) {
 		store.settings.setAvailability(

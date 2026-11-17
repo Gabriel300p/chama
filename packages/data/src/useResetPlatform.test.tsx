@@ -28,6 +28,9 @@ function runtime(lostResponse = false) {
 		status: "pending",
 		createdAt: new Date().toISOString(),
 		attendedAt: null,
+		closureKind: null,
+		courierConfirmedAt: null,
+		storeReviewDeadlineAt: null,
 		version: 0,
 		closedAt: null,
 		operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -44,10 +47,16 @@ function runtime(lostResponse = false) {
 		create: async () => {
 			throw new Error("Não usado");
 		},
+		finalize: async () => {
+			throw new Error("Unused");
+		},
+		dismiss: async () => {
+			throw new Error("Unused");
+		},
 		reopen: async () => {
 			throw new Error("Unused");
 		},
-		recordReturn: async () => {
+		confirmReturn: async () => {
 			throw new Error("Não usado");
 		},
 		reset: async (mode) => {

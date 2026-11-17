@@ -1,5 +1,7 @@
 import {
 	type Contact,
+	closureLabels,
+	contactStatusLabel,
 	eventLabel,
 	hasReopened,
 	hasResponsibilityIssue,
@@ -11,6 +13,30 @@ import { dateTime, waitingLabel } from "../../../shared/format";
 
 function exportContacts(rows: Contact[], hidden = "") {
 	const columns: CsvColumn<Contact>[] = [
+		{
+			id: "courierConfirmedAt",
+			label: "Retorno informado em",
+			value: (row) =>
+				row.courierConfirmedAt ? dateTime(row.courierConfirmedAt) : "",
+		},
+		{
+			id: "closedAt",
+			label: "Encerrada em",
+			value: (row) => (row.closedAt ? dateTime(row.closedAt) : ""),
+		},
+		{
+			id: "closure",
+			label: "Origem do encerramento",
+			value: (row) => (row.closureKind ? closureLabels[row.closureKind] : ""),
+		},
+		{
+			id: "reviewDeadline",
+			label: "Prazo da Loja",
+			value: (row) =>
+				row.status === "awaiting_store" && row.storeReviewDeadlineAt
+					? dateTime(row.storeReviewDeadlineAt)
+					: "",
+		},
 		{
 			id: "lastResult",
 			label: "Último registro",
@@ -56,12 +82,7 @@ function exportContacts(rows: Contact[], hidden = "") {
 		{
 			id: "status",
 			label: "Situação",
-			value: (row) =>
-				row.status === "pending"
-					? "Aguardando retorno"
-					: row.status === "dismissed"
-						? "Dispensado"
-						: "Retorno informado",
+			value: (row) => contactStatusLabel(row),
 		},
 		{
 			id: "waiting",

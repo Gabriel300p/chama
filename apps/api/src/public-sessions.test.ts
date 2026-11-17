@@ -20,7 +20,7 @@ async function setup(options: Parameters<typeof createContactServer>[0] = {}) {
 				...(cookie ? { Cookie: cookie } : {}),
 				...(input === undefined
 					? {}
-					: { "Content-Type": "application/json", "X-Chama-Protocol": "2" }),
+					: { "Content-Type": "application/json", "X-Chama-Protocol": "3" }),
 			},
 			body: input === undefined ? undefined : JSON.stringify(input),
 		});
@@ -61,7 +61,7 @@ describe("Operação pública compartilhada entre dispositivos", () => {
 			expect(await boot.json()).toEqual({
 				sessionId: first.sessionId,
 				revision: 0,
-				protocolVersion: 2,
+				protocolVersion: 3,
 			});
 		}
 		const created = await request(
@@ -82,17 +82,17 @@ describe("Operação pública compartilhada entre dispositivos", () => {
 		expect(fromPhone.contacts).toHaveLength(1);
 		expect(
 			(
-				await request(`/contacts/${fromPhone.contacts[0].id}/returns`, {
+				await request(`/contacts/${fromPhone.contacts[0].id}/confirm-return`, {
 					sessionId: first.sessionId,
 					courierId: "rafael",
 					expectedVersion: 0,
 					operationId: "public-return",
-					outcome: "contact_made",
+
 					comment: "",
 				})
 			).status,
 		).toBe(200);
-		expect((await snapshot()).contacts[0].status).toBe("attended");
+		expect((await snapshot()).contacts[0].status).toBe("awaiting_store");
 	});
 	it("limita os contatos globais e mantém a idempotência no limite", async () => {
 		const { request, empty } = await setup({ maxContacts: 1 });
@@ -274,6 +274,6 @@ describe("Operação pública compartilhada entre dispositivos", () => {
 function apiFetch(input: string | URL | Request, init?: RequestInit) {
 	return fetch(input, {
 		...init,
-		headers: { "X-Chama-Protocol": "2", ...init?.headers },
+		headers: { "X-Chama-Protocol": "3", ...init?.headers },
 	});
 }

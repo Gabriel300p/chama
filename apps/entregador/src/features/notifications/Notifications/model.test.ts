@@ -76,7 +76,7 @@ describe("notificações do entregador", () => {
 		state = reduce(
 			state,
 			observe([
-				{ ...row, status: "attended", attendedAt: new Date(now).toISOString() },
+				{ ...row, status: "closed", attendedAt: new Date(now).toISOString() },
 			]),
 		);
 		expect(state.notices).toHaveLength(2);
@@ -140,7 +140,7 @@ describe("notificações do entregador", () => {
 		const overdue = contact("A", 22),
 			history = {
 				...contact("H", 30),
-				status: "attended" as const,
+				status: "closed" as const,
 				attendedAt: new Date(now).toISOString(),
 			};
 		state = reduce(state, observe([overdue, history]));

@@ -1,4 +1,4 @@
-import { Participants } from "@chama/domain";
+import { closureLabels, Participants } from "@chama/domain";
 import {
 	CrudTableFilters,
 	FunnelFilter,
@@ -26,6 +26,27 @@ function ContactFilters({
 	actions?: ReactNode;
 }) {
 	const chips = [
+		...(filters.result !== "all"
+			? [
+					{
+						id: "result",
+						label:
+							filters.result === "informed"
+								? "Com retorno informado"
+								: "Retorno dispensado",
+						onRemove: () => update({ result: "all" }),
+					},
+				]
+			: []),
+		...(filters.closure !== "all"
+			? [
+					{
+						id: "closure",
+						label: closureLabels[filters.closure],
+						onRemove: () => update({ closure: "all" }),
+					},
+				]
+			: []),
 		...(filters.reopened === "yes"
 			? [
 					{
@@ -51,9 +72,9 @@ function ContactFilters({
 						label:
 							filters.status === "pending"
 								? "Aguardando retorno"
-								: filters.status === "dismissed"
-									? "Dispensado"
-									: "Retorno informado",
+								: filters.status === "closed"
+									? "Encerrada"
+									: "Aguardando Loja",
 						onRemove: () => update({ status: "all" }),
 					},
 				]
@@ -83,6 +104,24 @@ function ContactFilters({
 	].map((chip) => ({ ...chip, removeLabel: `Remover filtro: ${chip.label}` }));
 	const controls = [
 		{
+			key: "result",
+			title: "Retorno",
+			icon: CheckCircleIcon,
+			options: [
+				{ value: "informed", label: "Com retorno informado" },
+				{ value: "dismissed", label: "Retorno dispensado" },
+			],
+		},
+		{
+			key: "closure",
+			title: "Encerramento",
+			icon: CheckCircleIcon,
+			options: Object.entries(closureLabels).map(([value, label]) => ({
+				value,
+				label,
+			})),
+		},
+		{
 			key: "reopened",
 			title: "Reabertura",
 			icon: CheckCircleIcon,
@@ -94,8 +133,8 @@ function ContactFilters({
 			icon: CheckCircleIcon,
 			options: [
 				{ value: "pending", label: "Aguardando retorno" },
-				{ value: "attended", label: "Retorno informado" },
-				{ value: "dismissed", label: "Dispensado" },
+				{ value: "awaiting_store", label: "Aguardando Loja" },
+				{ value: "closed", label: "Encerrada" },
 			],
 		},
 		{

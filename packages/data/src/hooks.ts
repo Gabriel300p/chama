@@ -1,8 +1,8 @@
 import {
+	type ConfirmReturnInput,
 	type Contact,
 	ContactServiceError,
-	type RecordReturnInput,
-	type ReopenContactInput,
+	type FinalizeContactInput,
 	type RequestData,
 } from "@chama/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -100,26 +100,28 @@ function useCreateContact() {
 		},
 	});
 }
-function useContactChange(kind: "return" | "reopen") {
+function useContactChange(
+	kind: "confirmReturn" | "finalize" | "dismiss" | "reopen",
+) {
 	const { service, id } = useContactRuntime();
 	const client = useQueryClient();
 	return useMutation({
-		mutationFn: (
-			input:
-				| { id: string; data: RecordReturnInput }
-				| { id: string; data: ReopenContactInput },
-		) =>
-			kind === "return" && "courierId" in input.data
-				? service.recordReturn(input.id, input.data)
-				: "storeId" in input.data
-					? service.reopen(input.id, input.data)
-					: Promise.reject(
-							new ContactServiceError(
-								"Confira o participante.",
-								undefined,
-								"validation",
-							),
-						),
+		mutationFn: (input: {
+			id: string;
+			data: ConfirmReturnInput | FinalizeContactInput;
+		}) => {
+			if (kind === "confirmReturn" && "courierId" in input.data)
+				return service.confirmReturn(input.id, input.data);
+			if (kind !== "confirmReturn" && "storeId" in input.data)
+				return service[kind](input.id, input.data);
+			return Promise.reject(
+				new ContactServiceError(
+					"Confira o participante.",
+					undefined,
+					"validation",
+				),
+			);
+		},
 		onSuccess: async ({ contact }) => {
 			await client.cancelQueries({ queryKey: contactKeys.all(id) });
 			for (const key of [
@@ -143,8 +145,14 @@ function useContactChange(kind: "return" | "reopen") {
 		},
 	});
 }
-function useRecordReturn() {
-	return useContactChange("return");
+function useConfirmReturn() {
+	return useContactChange("confirmReturn");
+}
+function useFinalizeContact() {
+	return useContactChange("finalize");
+}
+function useDismissContact() {
+	return useContactChange("dismiss");
 }
 function useReopenContact() {
 	return useContactChange("reopen");
@@ -153,6 +161,8 @@ export {
 	useRefreshContacts,
 	useContacts,
 	useCreateContact,
-	useRecordReturn,
+	useConfirmReturn,
+	useFinalizeContact,
+	useDismissContact,
 	useReopenContact,
 };

@@ -41,6 +41,7 @@ function ContactFocus({
 	const minutes = minutesWaiting(contact);
 	const history = finalized && !completed && !confirming;
 	const confirmedAt =
+		contact.courierConfirmedAt ??
 		contact.closedAt ??
 		contact.events.find((event) => event.kind === "confirmed")?.at;
 	const duration = confirmedAt
@@ -116,18 +117,20 @@ function ContactFocus({
 					{history ? (
 						<span
 							className={
-								(contact.status === "dismissed"
+								(!contact.courierConfirmedAt
 									? "text-(--muted) "
 									: "text-(--confirmed) ") +
 								"history-confirmed-status inline-flex items-center gap-1.25 text-size-xs font-[650] whitespace-nowrap [&_svg]:w-4 [&_svg]:h-4 [&_svg]:stroke-[none] [&_svg]:drop-shadow-[0_0_5px_#34d39966]"
 							}
 						>
-							{contact.status === "dismissed" ? (
+							{!contact.courierConfirmedAt ? (
 								<MinusCircleIcon aria-hidden="true" />
 							) : (
 								<CheckIcon weight="bold" aria-hidden="true" />
 							)}
-							{contact.status === "dismissed" ? "Dispensado" : "Atendido"}
+							{!contact.courierConfirmedAt
+								? "Dispensado"
+								: "Conversa confirmada"}
 						</span>
 					) : (
 						<p
@@ -214,14 +217,12 @@ function ContactFocus({
 						</div>
 						<div
 							className={
-								contact.status === "dismissed"
-									? undefined
-									: "timeline-confirmed"
+								!contact.courierConfirmedAt ? undefined : "timeline-confirmed"
 							}
 						>
 							<dt>
 								<CheckIcon aria-hidden="true" />
-								Encerrado
+								{contact.courierConfirmedAt ? "Retorno" : "Encerrado"}
 							</dt>
 							<dd>
 								{confirmedAt ? (
@@ -254,7 +255,7 @@ function ContactFocus({
 							"call-note text-size-caption leading-normal mt-3 text-(--sage)"
 						}
 					>
-						{contact.status === "dismissed"
+						{!contact.courierConfirmedAt
 							? "Dispensa de retorno informada."
 							: `Conversa com ${contact.contactName || "a loja"} informada.`}
 					</p>

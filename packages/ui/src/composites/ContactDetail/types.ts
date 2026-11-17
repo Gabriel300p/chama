@@ -8,13 +8,25 @@ interface DetailContact {
 	courier: string;
 	phone: string;
 	contactName: string;
-	status: "pending" | "attended" | "dismissed";
+	status: "pending" | "attended" | "dismissed" | "awaiting_store" | "closed";
 	createdAt?: string;
 	attendedAt?: string | null;
 	closedAt?: string | null;
+	statusLabel?: string;
+	courierConfirmedAt?: string | null;
+	storeReviewDeadlineAt?: string | null;
 	events: {
 		id?: string;
-		kind: "created" | "notified" | "confirmed" | "return_recorded" | "reopened";
+		kind:
+			| "created"
+			| "notified"
+			| "confirmed"
+			| "return_recorded"
+			| "reopened"
+			| "courier_confirmed"
+			| "store_finalized"
+			| "store_dismissed"
+			| "auto_closed";
 		comment?: string;
 		at: string;
 		actor: string;

@@ -112,7 +112,10 @@ function contactColumns(
 			),
 			cell: ({ row }) => (
 				<div className="space-y-2">
-					<ContactStatus status={row.original.status} />
+					<ContactStatus
+						status={row.original.status}
+						closureKind={row.original.closureKind}
+					/>
 					<ContactFlags contact={row.original} />
 					<AttentionBadge contact={row.original} minutes={attentionMinutes} />
 				</div>

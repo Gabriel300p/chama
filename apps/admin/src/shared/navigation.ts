@@ -3,7 +3,9 @@ import { AdminSearchSchema } from "../app/search";
 
 type AdminSearch = z.infer<typeof AdminSearchSchema>;
 type ContactDestination = Pick<AdminSearch, "period"> &
-	Partial<Pick<AdminSearch, "status" | "store" | "courier" | "direction">>;
+	Partial<
+		Pick<AdminSearch, "status" | "store" | "courier" | "direction" | "result">
+	>;
 
 function runtimeSearch(raw: Record<string, unknown>) {
 	return { scenario: raw.scenario, settingsScenario: raw.settingsScenario };

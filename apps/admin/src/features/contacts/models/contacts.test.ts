@@ -18,6 +18,9 @@ function contact(id: string, overrides: Partial<Contact> = {}): Contact {
 		status: "pending",
 		createdAt: "2026-11-16T04:00:00Z",
 		attendedAt: null,
+		closureKind: null,
+		courierConfirmedAt: null,
+		storeReviewDeadlineAt: null,
 		version: 0,
 		closedAt: null,
 		operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -27,7 +30,7 @@ function contact(id: string, overrides: Partial<Contact> = {}): Contact {
 }
 const contacts = [
 	contact("1042"),
-	contact("1043", { status: "attended", attendedAt: "2026-11-16T04:08:00Z" }),
+	contact("1043", { status: "closed", attendedAt: "2026-11-16T04:08:00Z" }),
 	contact("antigo", { createdAt: "2026-10-01T10:00:00Z" }),
 	contact("central", { storeId: "central", courierId: "luana" }),
 ];
@@ -143,7 +146,8 @@ describe("consulta de contatos", () => {
 });
 it("filtra o histórico de reabertura mesmo depois de outra finalização", () => {
 	const reopened = contact("reopened", {
-		status: "dismissed",
+		status: "closed",
+		closureKind: "store_dismissed",
 		events: [
 			{
 				id: "reopen-event",
@@ -166,7 +170,8 @@ it("filtra o histórico de reabertura mesmo depois de outra finalização", () =
 		ContactSearchSchema.parse({
 			period: "all",
 			reopened: "yes",
-			status: "dismissed",
+			status: "closed",
+			closureKind: "store_dismissed",
 		}),
 		now,
 	).rows;

@@ -85,8 +85,8 @@ function HistoryToolbar({
 					}
 					options={[
 						{ value: "pending", label: "Aguardando retorno" },
-						{ value: "attended", label: "Retornos informados" },
-						{ value: "dismissed", label: "Dispensados" },
+						{ value: "awaiting_store", label: "Aguardando Loja" },
+						{ value: "closed", label: "Encerradas" },
 					]}
 				/>
 				<Funnel

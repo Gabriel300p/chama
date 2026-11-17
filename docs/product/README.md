@@ -17,11 +17,12 @@ A demonstração pública compartilha contatos e configurações entre pessoas e
 
 O checkout principal e os componentes publicados têm revisões diferentes. Consulte a [arquitetura atual](https://chama-central.vercel.app/engineering/architecture), as [fontes por componente](https://chama-central.vercel.app/engineering/architecture) e o [README](../../README.md) antes de executar ou comparar versões.
 
+## B11 revisado · retorno e decisão da Loja
+
+O [briefing vigente](briefing-finalizacao-contato.md) define o deslize direto no Entregador e a decisão final pela Loja. Finalizar aceita descrição opcional; reabrir e dispensar exigem descrição. Sem decisão em 24 horas do retorno, encerra automaticamente como Loja não confirmou. Qualquer encerramento pode reabrir em até 24 horas inclusivas, com identidade e histórico preservados.
+
+A [versão anterior](briefing-finalizacao-contato-v2-historico.md), de sete resultados, foi rejeitada por Gabriel e permanece histórica. A [ficha na Central](https://chama-central.vercel.app/product/backlog/registro-retorno-contestacao) e as [evidências da revisão](../evidence/chama-confirmacao-loja/README.md) registram a situação da implementação e publicação. Documentação P; implementação G, sem estimativa de horas ou orçamento. B05 integra a reabertura; B09 é antecedente da decisão atual.
+
 ## Evoluções
 
-Registro de retorno e contestação (B11), auxílio do Admin, chat com IA, perfis e temas são propostas de [backlog na Central](https://chama-central.vercel.app/product/backlog), sem prazo de implementação. O aceite bilateral B09 permanece como alternativa histórica, fora da fase B11.
-
-
-## Próxima fase documentada · B11
-
-O [briefing de registro de retorno e contestação](briefing-finalizacao-contato.md) reúne o alinhamento de 17/11/2026: drawer com sete resultados, comentários, dispensa separada de atendimento, contestação pela Loja em até 24 horas e acompanhamento pelo Admin. **Briefing definido · implementação pendente.** Documentação de porte P e implementação futura de porte G, sem prazo estimado. B05 é detalhado nessa fase; B09 permanece como alternativa histórica, sem aceite bilateral obrigatório.
+Auxílio do Admin, chat com IA, perfis e temas continuam oportunidades do [backlog](https://chama-central.vercel.app/product/backlog), sem prazo de implementação. B11 registra a entrega revisada, separada dessas frentes futuras.

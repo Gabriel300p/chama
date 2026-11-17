@@ -25,7 +25,7 @@ function summarizeStores(contacts: Contact[]): StoreSummary[] {
 			confirmed: 0,
 		};
 		store.count += 1;
-		if (contact.status === "attended") store.confirmed += 1;
+		if (contact.courierConfirmedAt) store.confirmed += 1;
 		stores.set(contact.storeId, store);
 	}
 	return [...stores.values()].sort(

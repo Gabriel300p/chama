@@ -97,7 +97,7 @@ it("migra um snapshot legado sem perder IDs, horários, configurações ou confi
 	expect(migrated?.settings.read()).toEqual(old.settings);
 	expect(migrated?.revision).toBe(11);
 });
-it("conserva os recibos de criação, retorno e reabertura em um handoff v2", () => {
+it("conserva os recibos de criação, retorno e reabertura em um handoff v3", () => {
 	const { path } = fixture();
 	const original = new ContactStore([]);
 	const data = {
@@ -112,13 +112,105 @@ it("conserva os recibos de criação, retorno e reabertura em um handoff v2", ()
 		expectedVersion: 0,
 		operationId: "return",
 		sessionId: original.sessionId,
-		outcome: "contact_made" as const,
-		comment: "",
 	};
-	const receipt = original.recordReturn(contact.id, input);
+	const receipt = original.confirmReturn(contact.id, input);
 	writeFileSync(path, JSON.stringify(original.handoffSnapshot()));
 	const restored = startupSnapshot(path)?.store;
-	expect(restored?.recordReturn(contact.id, input)).toEqual(receipt);
+	expect(restored?.confirmReturn(contact.id, input)).toEqual(receipt);
 	expect(restored?.create("esquina", data, "create")).toEqual(receipt.contact);
 	expect(restored?.revision).toBe(2);
+});
+
+it("migra handoff v2 vivo sem inventar aceite, apagar eventos ou perder recibos", () => {
+	const { path } = fixture();
+	const original = new ContactStore([]);
+	const contact = original.create(
+		"esquina",
+		{
+			reference: "LEGADO",
+			phone: "11900000001",
+			contactName: "Ana",
+			message: "Combinar acesso.",
+		},
+		"legacy-create",
+	);
+	const terminalAt = "2026-11-17T12:01:00.000Z";
+	const legacy = {
+		...contact,
+		status: "attended",
+		attendedAt: terminalAt,
+		closedAt: terminalAt,
+		version: 4,
+		closureKind: undefined,
+		courierConfirmedAt: undefined,
+		storeReviewDeadlineAt: undefined,
+		events: [
+			...contact.events,
+			{
+				id: "old-return",
+				kind: "return_recorded",
+				outcome: "contact_made",
+				operationId: "legacy-return",
+				actor: contact.courier,
+				at: terminalAt,
+				comment: "Conversa anterior",
+			},
+		],
+	};
+	const snapshot = {
+		...original.handoffSnapshot(),
+		protocolVersion: 2,
+		revision: 9,
+		contacts: [legacy],
+		receipts: [
+			[
+				"legacy-return",
+				{
+					signature: "old-signature",
+					receipt: {
+						contact: legacy,
+						eventId: "old-return",
+						operationId: "legacy-return",
+					},
+				},
+			],
+		],
+	};
+	writeFileSync(path, JSON.stringify(snapshot));
+	const restored = startupSnapshot(path)?.store;
+	expect(restored?.list()[0]).toMatchObject({
+		id: contact.id,
+		createdAt: contact.createdAt,
+		attendedAt: terminalAt,
+		courierConfirmedAt: terminalAt,
+		closedAt: terminalAt,
+		closureKind: "legacy_attended",
+		status: "closed",
+		version: 4,
+		storeReviewDeadlineAt: null,
+	});
+	expect(restored?.list()[0].events).toEqual(legacy.events);
+	expect(restored?.handoffSnapshot().receipts[0]).toMatchObject([
+		"legacy-return",
+		{
+			signature: "old-signature",
+			receipt: {
+				eventId: "old-return",
+				contact: { closureKind: "legacy_attended" },
+			},
+		},
+	]);
+	expect(
+		restored?.create(
+			"esquina",
+			{
+				reference: "LEGADO",
+				phone: "11900000001",
+				contactName: "Ana",
+				message: "Combinar acesso.",
+			},
+			"legacy-create",
+		).id,
+	).toBe(contact.id);
+	expect(restored?.revision).toBe(9);
 });

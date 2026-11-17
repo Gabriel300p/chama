@@ -1,4 +1,4 @@
-import type { Contact } from "@chama/domain";
+import { type Contact, contactStatusLabel } from "@chama/domain";
 import { ArrowLeftIcon, ClockIcon, EyeIcon } from "@phosphor-icons/react";
 import { useId } from "react";
 import { formatRequestedAt } from "../model/history";
@@ -38,11 +38,11 @@ function PendingRequestRow({
 				<span className="flex items-start gap-3">
 					<span
 						className="grid size-10 shrink-0 place-items-center rounded-full bg-warning/10 text-warning"
-						title="Aguardando retorno"
+						title={contactStatusLabel(contact)}
 					>
 						<ClockIcon size={21} aria-hidden="true" />
 						<span id={statusId} className="sr-only">
-							Aguardando retorno
+							{contactStatusLabel(contact)}
 						</span>
 					</span>
 					<span className="min-w-0 flex-1">
@@ -66,7 +66,9 @@ function PendingRequestRow({
 						title={`Solicitado em ${formatRequestedAt(contact.createdAt)}`}
 						className="text-xs tabular-nums text-muted-foreground"
 					>
-						{waitingLabel(contact.createdAt, now)}
+						{contact.status === "awaiting_store"
+							? "Retorno informado · confirme o resultado"
+							: waitingLabel(contact.createdAt, now)}
 					</time>
 				</span>
 			</button>

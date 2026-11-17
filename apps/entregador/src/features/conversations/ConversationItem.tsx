@@ -39,8 +39,7 @@ export function ConversationItem({
 	const minutes = minutesWaiting(contact);
 	const attended = contact.status !== "pending";
 	const result = lastContactResult(contact);
-	const ResultIcon =
-		contact.status === "dismissed" ? MinusCircleIcon : CheckIcon;
+	const ResultIcon = !contact.courierConfirmedAt ? MinusCircleIcon : CheckIcon;
 	return (
 		<motion.li
 			ref={rowRef}
@@ -113,7 +112,7 @@ export function ConversationItem({
 							>
 								<ResultIcon
 									className={
-										contact.status === "dismissed"
+										!contact.courierConfirmedAt
 											? "size-4 text-(--muted)"
 											: "history-check size-4 text-(--confirmed)"
 									}
@@ -121,10 +120,20 @@ export function ConversationItem({
 								/>
 							</span>
 							<span>
-								{contact.status === "dismissed" ? "Dispensado" : "Atendido"}
+								{!contact.courierConfirmedAt ? "Dispensado" : "Confirmado"}
 							</span>
-							<time dateTime={contact.closedAt ?? contact.createdAt}>
-								{formatBrasiliaTime(contact.closedAt ?? contact.createdAt)}
+							<time
+								dateTime={
+									contact.courierConfirmedAt ??
+									contact.closedAt ??
+									contact.createdAt
+								}
+							>
+								{formatBrasiliaTime(
+									contact.courierConfirmedAt ??
+										contact.closedAt ??
+										contact.createdAt,
+								)}
 							</time>
 						</>
 					) : (

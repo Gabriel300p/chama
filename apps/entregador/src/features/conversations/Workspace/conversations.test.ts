@@ -7,7 +7,7 @@ it("indexes without mutating the snapshot and selects the oldest pending in one 
 	const older = { ...contact("old"), createdAt: "2026-11-16T12:00:00Z" };
 	const history = {
 		...contact("done"),
-		status: "attended" as const,
+		status: "closed" as const,
 		attendedAt: "2026-11-16T12:40:00Z",
 	};
 	const source = [newer, history, older];

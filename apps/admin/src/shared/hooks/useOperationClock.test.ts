@@ -21,6 +21,9 @@ const contact: Contact = {
 	status: "pending",
 	createdAt: "2026-11-17T13:13:40.381Z",
 	attendedAt: null,
+	closureKind: null,
+	courierConfirmedAt: null,
+	storeReviewDeadlineAt: null,
 	closedAt: null,
 	version: 0,
 	operationSessionId: "00000000-0000-4000-8000-000000000001",
@@ -49,7 +52,13 @@ it.each([
 		now: () => serverNow,
 		list: async () => [contact],
 		create: async () => contact,
-		recordReturn: async () => {
+		confirmReturn: async () => {
+			throw new Error("Unused");
+		},
+		finalize: async () => {
+			throw new Error("Unused");
+		},
+		dismiss: async () => {
 			throw new Error("Unused");
 		},
 		reopen: async () => {

@@ -30,7 +30,10 @@ function contact(
 		closedAt: attendedAt,
 		operationSessionId: "00000000-0000-4000-8000-000000000001",
 		attendedAt,
-		status: attendedAt ? "attended" : "pending",
+		status: attendedAt ? "closed" : "pending",
+		closureKind: attendedAt ? "legacy_attended" : null,
+		courierConfirmedAt: attendedAt,
+		storeReviewDeadlineAt: null,
 		events: [
 			{
 				id: `${id}-created`,
@@ -83,7 +86,7 @@ describe("dashboard operacional", () => {
 		expect(selectDashboard([], "today", now)).toMatchObject({
 			stores: [],
 			activity: [],
-			metrics: { total: 0, averageMinutes: null },
+			metrics: { total: 0, awaitingStore: 0, closed: 0, averageMinutes: null },
 		});
 	});
 	it("mostra somente a última mudança real de cada contato, sem avisos simulados", () => {
@@ -150,6 +153,8 @@ describe("dashboard operacional", () => {
 		];
 		expect(selectDashboard(data, "today", now).metrics).toEqual({
 			total: 3,
+			awaitingStore: 0,
+			closed: 2,
 			attended: 2,
 			dismissed: 0,
 			pending: 1,
@@ -157,6 +162,8 @@ describe("dashboard operacional", () => {
 		});
 		expect(selectDashboard([], "today", now).metrics).toEqual({
 			total: 0,
+			awaitingStore: 0,
+			closed: 0,
 			attended: 0,
 			dismissed: 0,
 			pending: 0,

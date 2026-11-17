@@ -20,6 +20,8 @@ function useContactFilters() {
 		clear: () => update(resetContactFilters(filters)),
 		active: Boolean(
 			filters.search ||
+				filters.result !== "all" ||
+				filters.closure !== "all" ||
 				filters.reopened === "yes" ||
 				filters.status !== "all" ||
 				filters.store !== "all" ||

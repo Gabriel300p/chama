@@ -1,10 +1,12 @@
 import {
 	attentionMinutesSchema,
 	availabilityChangeSchema,
+	confirmReturnSchema,
 	contactReceiptSchema,
 	contactSchema,
+	dismissContactSchema,
+	finalizeContactSchema,
 	legacyContactSchema,
-	recordReturnSchema,
 	reopenContactSchema,
 	requestSchema,
 } from "@chama/domain";
@@ -13,7 +15,7 @@ import { z } from "zod";
 const sessionSchema = z.object({
 	sessionId: z.uuid(),
 	revision: z.number().int().nonnegative(),
-	protocolVersion: z.literal(2),
+	protocolVersion: z.literal(3),
 });
 const snapshotSchema = sessionSchema.extend({
 	contacts: z.array(contactSchema),
@@ -27,16 +29,18 @@ const createSchema = z.object({
 	allowDuplicate: z.boolean().default(false),
 });
 const lifecycleResultSchema = sessionSchema.and(contactReceiptSchema);
-const returnSchema = recordReturnSchema;
+const confirmSchema = confirmReturnSchema;
+const finalizeSchema = finalizeContactSchema;
+const dismissSchema = dismissContactSchema;
 const reopenSchema = reopenContactSchema;
 const handoffSchema = sessionSchema.omit({ protocolVersion: true }).extend({
-	protocolVersion: z.literal(2).optional(),
+	protocolVersion: z.union([z.literal(2), z.literal(3)]).optional(),
 	contacts: z.array(legacyContactSchema),
 	operations: z
 		.array(
 			z.tuple([
 				z.string(),
-				z.object({ signature: z.string(), contact: contactSchema }),
+				z.object({ signature: z.string(), contact: legacyContactSchema }),
 			]),
 		)
 		.default([]),
@@ -44,7 +48,12 @@ const handoffSchema = sessionSchema.omit({ protocolVersion: true }).extend({
 		.array(
 			z.tuple([
 				z.string(),
-				z.object({ signature: z.string(), receipt: contactReceiptSchema }),
+				z.object({
+					signature: z.string(),
+					receipt: contactReceiptSchema.extend({
+						contact: legacyContactSchema,
+					}),
+				}),
 			]),
 		)
 		.default([]),
@@ -77,7 +86,9 @@ export {
 	resultSchema,
 	createSchema,
 	lifecycleResultSchema,
-	returnSchema,
+	confirmSchema,
+	finalizeSchema,
+	dismissSchema,
 	reopenSchema,
 	handoffSchema,
 	resetSchema,

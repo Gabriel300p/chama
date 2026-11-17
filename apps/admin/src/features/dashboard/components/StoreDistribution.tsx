@@ -42,7 +42,9 @@ function StoreDistribution({
 								<span className="shrink-0 whitespace-nowrap text-[10px] tabular-nums text-muted-foreground sm:text-[11px]">
 									{Math.round((store.count / total) * 100)}% do volume ·{" "}
 									{store.confirmed}{" "}
-									{store.confirmed === 1 ? "confirmada" : "confirmadas"}
+									{store.confirmed === 1
+										? "retorno informado"
+										: "retornos informados"}
 								</span>
 							</div>
 							<svg

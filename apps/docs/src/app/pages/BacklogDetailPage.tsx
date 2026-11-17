@@ -2,6 +2,7 @@ import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import returnBriefing from "../../../../../docs/product/briefing-finalizacao-contato.md?raw";
 import returnBriefingUrl from "../../../../../docs/product/briefing-finalizacao-contato.md?url&no-inline";
+import returnHistoryUrl from "../../../../../docs/product/briefing-finalizacao-contato-v2-historico.md?url&no-inline";
 import { DocumentContent } from "../../shared/components/DocumentContent/DocumentContent";
 import { NotFound } from "../../shared/components/NotFound";
 import { BacklogGroups } from "../../shared/content/backlog";
@@ -23,6 +24,7 @@ import { ProfileScreen } from "./BacklogDetailPage/visuals/ProfileScreen";
 import { PushScreen } from "./BacklogDetailPage/visuals/PushScreen";
 import { PwaScreen } from "./BacklogDetailPage/visuals/PwaScreen";
 import { ResearchScreen } from "./BacklogDetailPage/visuals/ResearchScreen";
+import { StoreReviewScreen } from "./BacklogDetailPage/visuals/StoreReviewScreen";
 import { StoresScreen } from "./BacklogDetailPage/visuals/StoresScreen";
 import { SupportScreen } from "./BacklogDetailPage/visuals/SupportScreen";
 import { ThemesScreen } from "./BacklogDetailPage/visuals/ThemesScreen";
@@ -30,7 +32,7 @@ import { BacklogContainer } from "./BacklogPage/BacklogContainer";
 import { BacklogDetails } from "./BacklogPage/BacklogDetails";
 
 const Screens = {
-	B11: null,
+	B11: StoreReviewScreen,
 	B10: ChatScreen,
 	B04: SupportScreen,
 	B09: ConfirmationScreen,
@@ -48,14 +50,14 @@ const Screens = {
 	H02: PushScreen,
 };
 const Captions = {
-	B11: "Fluxo publicado na Loja, no Entregador e no Admin.",
+	B11: "Regra revisada: o entregador informa o retorno; a Loja finaliza ou reabre. Se não decidir em 24 horas, o sistema encerra como Loja não confirmou.",
 	B10: "Uma conversa com o contexto do pedido e espaço para explorar o auxílio da IA. Mensagens ilustrativas; a integração ainda é uma evolução futura.",
 	B04: "Do contexto do entregador à orientação da operação. O canal, a disponibilidade e as regras do auxílio ainda precisam ser definidos.",
-	B09: "Alternativa histórica de aceite bilateral, fora da fase B11. A direção escolhida registra o resultado pelo entregador e permite contestação pela Loja.",
+	B09: "Antecedente da decisão atual. B11 revisado mantém o deslize direto e atribui a decisão final à Loja, com prazo e encerramento automático identificado.",
 	B01: "Identidade, contexto profissional e preferências em um espaço próprio. Os campos ilustram a direção; o cadastro de cada perfil ainda será definido.",
 	B06: "O mesmo pedido em duas condições de leitura. As superfícies ilustram a alternância futura nos apps, preservando conteúdo e hierarquia.",
 	B02: "Pessoas e vínculos organizados no mesmo contexto. As ações e permissões de gestão ainda dependem de detalhamento.",
-	B05: "Cena histórica de correção. B11 agora especifica reabertura pela Loja em até 24 horas, com motivo e preservação do histórico; a implementação integra a mesma entrega B11.",
+	B05: "Cena histórica de correção. B11 agora especifica reabertura pela Loja em até 24 horas, com descrição obrigatória e preservação do histórico; a implementação integra a mesma entrega B11.",
 	B08: "Um recorte de datas com resultados no mesmo espaço. Datas e registros são exemplos; limites e fuso ainda precisam de decisão.",
 	V01: "Três públicos, três tarefas para observar. A composição é uma proposta de investigação, sem resultados de pesquisa atribuídos.",
 	V02: "Leitura e ações essenciais em telas menores. A cena orienta os testes de uso móvel; não substitui validação em aparelhos reais.",
@@ -104,7 +106,7 @@ export function BacklogDetailPage() {
 				<figure className="m-0" aria-labelledby={`concept-${item.id}`}>
 					<div
 						data-concept-screen={item.id}
-						aria-hidden="true"
+						aria-hidden={item.id === "B11" ? undefined : true}
 						className="rounded-3xl border border-border bg-secondary/50 p-3 sm:p-6 lg:p-8"
 					>
 						<Screen />
@@ -163,6 +165,19 @@ export function BacklogDetailPage() {
 							download="briefing-finalizacao-contato.md"
 						>
 							Baixar briefing em Markdown
+						</a>
+						<a
+							className="text-brand-link underline underline-offset-4"
+							href={returnHistoryUrl}
+							download="briefing-finalizacao-contato-v2-historico.md"
+						>
+							Versão anterior · histórico
+						</a>
+						<a
+							className="text-brand-link underline underline-offset-4"
+							href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/tree/main/docs/evidence/chama-confirmacao-loja"
+						>
+							Validação desta revisão ↗
 						</a>
 						<a
 							className="text-brand-link underline underline-offset-4"

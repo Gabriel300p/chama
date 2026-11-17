@@ -35,12 +35,12 @@ const api = async (path, input) => {
 	const response = await fetch(
 		`${apiOrigin}/api${path}`,
 		input === undefined
-			? { headers: { "X-Chama-Protocol": "2" } }
+			? { headers: { "X-Chama-Protocol": "3" } }
 			: {
 					method: "POST",
 					headers: {
 						"Content-Type": "application/json",
-						"X-Chama-Protocol": "2",
+						"X-Chama-Protocol": "3",
 					},
 					body: JSON.stringify(input),
 				},
@@ -168,28 +168,20 @@ try {
 		const csv = await readFile(destination, "utf8");
 		assert.ok(csv.includes(reference));
 		assert.ok(csv.includes("Z Deli"));
-		assert.ok(csv.includes("Aguardando retorno"));
+		assert.ok(csv.includes("Aguardando entregador"));
 		assert.ok(!csv.includes("11912345678"), "hidden phone is not exported");
 	});
 	await check(
 		"confirmação por teclado atualiza histórico e preserva foco",
 		async () => {
 			const confirm = courier.getByRole("slider", {
-				name: new RegExp(
-					`^Registrar resultado do contato do pedido ${reference}`,
-				),
+				name: new RegExp(`^Confirmar conversa do pedido ${reference}`),
 			});
 			await confirm.focus();
 			await confirm.press("Enter");
-			await courier
-				.getByRole("combobox", { name: /Resultado do contato/ })
-				.selectOption("contact_made");
-			await courier
-				.getByRole("button", { name: "Registrar", exact: true })
-				.click();
 			await expect
 				.poll(async () => (await api("/contacts")).contacts[0].status)
-				.toBe("attended");
+				.toBe("awaiting_store");
 			await expect(
 				courier.getByRole("heading", {
 					name: "Por aqui, tudo em dia.",
@@ -201,7 +193,7 @@ try {
 				.not.toBe("BODY");
 			await expect(
 				admin.getByRole("row").filter({ hasText: reference }),
-			).toContainText("Retorno informado");
+			).toContainText("Aguardando Loja");
 		},
 	);
 	await check(
@@ -424,7 +416,7 @@ try {
 				.poll(async () => (await api("/contacts")).contacts.length)
 				.toBe(60);
 			assert.ok(
-				(await api("/contacts")).contacts.every((c) => c.status === "attended"),
+				(await api("/contacts")).contacts.every((c) => c.status === "closed"),
 			);
 			assert.deepEqual(errors, []);
 		},

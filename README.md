@@ -21,7 +21,7 @@ A [Central do Produto](https://chama-central.vercel.app) reúne as jornadas, as 
 
 O [regras.md](regras.md) registra as hipóteses, as escolhas para as quatro pendências do desafio e os pontos que precisam de alinhamento com Produto.
 
-No fluxo B11, tentativas continuam pendentes; atendimento e dispensa têm estados próprios. A Loja pode contestar em até 24 horas, mantendo o histórico. [Decisões e validação](docs/product/briefing-finalizacao-contato.md).
+Em B11 revisado, o Entregador confirma a conversa pelo deslize direto. A Loja finaliza ou reabre; sem decisão em 24 horas, o sistema encerra como Loja não confirmou. A Loja também pode dispensar antes do retorno. O histórico é preservado. [Decisões e validação](docs/product/briefing-finalizacao-contato.md).
 
 <a id="executar-localmente"></a>
 

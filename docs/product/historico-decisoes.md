@@ -271,3 +271,14 @@ A implementação limita comentário e observação a 500 caracteres após trim;
 A publicação coordenada usa protocolo 2, recarga explícita das abas antigas e handoff validado. A antiga rota de confirmar não escreve. Um handoff v2 conserva também os recibos, e um rollback deve preservar os novos eventos. Não foi acrescentada infraestrutura, autenticação, comprovação de ligação ou nova automação de push.
 
 [Implementação, validação e publicação](../evidence/chama-retornos/README.md). A situação de publicação está registrada nessa trilha, separada da conclusão do código.
+
+
+## 21. B11 revisado: decisão da Loja — 17/11/2026
+
+Gabriel rejeitou o resultado visual e de fluxo da primeira entrega: “Deixa o app entregador como estava. A loja precisa confirmar que deu tudo certo, Ela da uma descrição e finaliza ou reabre a solicitação.” As seções 19–20 descrevem a versão superada, cuja [especificação histórica](briefing-finalizacao-contato-v2-historico.md) e evidências continuam preservadas.
+
+O alinhamento posterior definiu: deslize direto no Entregador; três estados (aguardando entregador, aguardando Loja e encerrada); descrição opcional ao finalizar, obrigatória ao reabrir ou dispensar antes do retorno; encerramento automático após 24 horas da confirmação do Entregador, identificado como Loja não confirmou; e reabertura de qualquer encerramento por até 24 horas inclusivas da sua data original. Reabertura preserva identidade, criação e histórico; novo deslize inicia novo prazo. Finalizar significa não precisar de mais retorno sobre o assunto, sem afirmar a conclusão da entrega.
+
+Gabriel autorizou implementar e publicar de forma coordenada. A [especificação vigente](briefing-finalizacao-contato.md) detalha os limites, exemplos, dimensionamento e critérios. O protocolo 3 preserva contatos, configurações e recibos na migração do estado vivo, sem fabricar aceite da Loja para registros legados. O Admin distingue origem e situação e mede o tempo pelo retorno do Entregador. Não há novo banco, autenticação ou automação externa.
+
+[Validação e situação desta revisão](../evidence/chama-confirmacao-loja/README.md). B05 integra a reabertura; B09 permanece antecedente histórico, não uma segunda entrega pendente. O benefício e a compreensão dos prazos ainda exigem validação com pessoas.

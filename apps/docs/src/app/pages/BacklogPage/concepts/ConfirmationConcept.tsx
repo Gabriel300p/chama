@@ -6,12 +6,12 @@ export function ConfirmationConcept() {
 			{[
 				{
 					label: "Entregador",
-					result: "Registra o resultado",
+					result: "Confirma pelo deslize",
 					Icon: CheckIcon,
 				},
 				{
 					label: "Loja",
-					result: "Pode contestar",
+					result: "Finaliza ou reabre",
 					Icon: ArrowCounterClockwiseIcon,
 				},
 			].map(({ label, result, Icon }) => (

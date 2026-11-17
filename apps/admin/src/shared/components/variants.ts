@@ -6,8 +6,8 @@ const statusVariants = cva(
 		variants: {
 			status: {
 				pending: "text-[var(--status-pending)]",
-				attended: "text-[var(--status-attended)]",
-				dismissed: "text-muted-foreground",
+				awaiting_store: "text-primary",
+				closed: "text-muted-foreground",
 			},
 		},
 	},

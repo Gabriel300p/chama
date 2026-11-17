@@ -30,4 +30,4 @@ A publicação utiliza os serviços e planos existentes, sem contratação de no
 
 A disponibilidade e os resultados são observações datadas. Instalação/permissão Android foram relatadas por Gabriel; o ciclo físico completo de push e o iPhone não são certificados pelos testes de navegador. Não houve pesquisa com usuários ou medição de benefício operacional.
 
-B11 usa protocolo 2 e troca coordenada de API/consumidores, com suspensão breve de escritas. Abas antigas pedem recarga. O [contrato](public-demo.md#b11--concorrência-prazo-e-handoff) descreve a transferência e o limite de rollback após novas escritas.
+B11 revisado usa protocolo 3 e troca coordenada de API/consumidores, com suspensão breve de escritas. Abas antigas pedem recarga. O [contrato](public-demo.md#b11--concorrência-prazo-e-handoff) descreve a transferência e o limite de rollback após novas escritas.

@@ -1,11 +1,12 @@
 import type { Contact } from "@chama/domain";
+import { contactStatusLabel } from "@chama/domain";
 import { type CsvColumn, serializeCsv } from "@chama/ui/composites";
-import { formatRequestedAt, StatusLabels } from "./history";
+import { formatRequestedAt } from "./history";
 
 const CsvColumns: CsvColumn<Contact>[] = [
 	{ id: "reference", label: "Pedido", value: (row) => row.reference },
 	{ id: "message", label: "Mensagem", value: (row) => row.message },
-	{ id: "status", label: "Situação", value: (row) => StatusLabels[row.status] },
+	{ id: "status", label: "Situação", value: (row) => contactStatusLabel(row) },
 	{
 		id: "createdAt",
 		label: "Solicitado em",

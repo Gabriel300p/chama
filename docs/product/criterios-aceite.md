@@ -155,14 +155,14 @@ Configurações (RF08/CA09), estado vazio (P03/CA10), documentação e apresenta
 7. Abrir `regras.md`, explicar as decisões P01–P04 e as questões que levaria para alinhamento com produto.
 8. Reservar até 15 minutos para a pessoa avaliadora interagir e criar outra solicitação. Não afirmar envio externo, persistência ou recursos que não tenham sido implementados.
 
-## B11 · registro de retorno e contestação
+## B11 revisado · retorno e decisão da Loja
 
-A evolução autorizada em 17/11/2026 amplia P01 e o ciclo acima. [Briefing canônico](briefing-finalizacao-contato.md), com os critérios completos; [validação da implementação](../evidence/chama-retornos/README.md).
+A revisão aprovada em 17/11/2026 substitui o drawer de sete resultados, preservado no histórico. Fonte e critérios completos: [briefing vigente](briefing-finalizacao-contato.md). [Validação desta revisão](../evidence/chama-confirmacao-loja/README.md).
 
-- Deslizar abre o formulário sem salvar. Resultado obrigatório, comentário de até 500 caracteres; Outro motivo exige texto não vazio.
-- Os sete resultados produzem Pendente, Atendido ou Dispensado conforme o briefing. Tentativas/impedimentos mantêm a pendência e a espera original. Avançar somente depois de salvar; o único pendente continua em foco.
-- A Loja vê resultado, comentário, autor e horário; aviso de encerramento preserva formulário e foco. A contestação aparece no acompanhamento e no detalhe.
-- Somente a Loja reabre os dois estados finais em até 24 horas inclusivas. Preservar identidade/histórico e renovar o prazo após novo encerramento.
-- Admin filtra os três estados e contatos que já tiveram reabertura, inclusive refinalizados. Sinaliza divergência de responsabilidade e exporta histórico. Dispensas ficam fora das conversas e da média.
-- Resposta perdida, reconexão, duplo clique ou outra aba não duplica evento nem sobrescreve versão nova. Falhas preservam os campos, não mostram sucesso e exigem consulta antes de repetir uma escrita incerta.
-- Migrar o snapshot sem perder IDs, horários ou configurações. Recusar clientes antigos com pedido de recarga, sem converter Dispensado em Atendido.
+- Deslize direto salva e avança após aceitação. Sai da fila do Entregador e aguarda a Loja por até 24 horas desde a confirmação.
+- Loja finaliza com descrição opcional, reabre ou dispensa antes do retorno com descrição obrigatória; até 500 caracteres após trim.
+- Sistema encerra no prazo como Loja não confirmou, com data limite original e sem duplicar eventos. Não atribui aceite à Loja.
+- Somente a Loja reabre durante a espera ou em até 24 horas inclusivas de qualquer encerramento, mantendo identidade, criação e histórico. O próximo deslize inicia outro prazo.
+- Admin distingue os três estados e a origem do encerramento, filtra reaberturas e exporta o histórico. A média usa o horário do Entregador; dispensa sem conversa é excluída.
+- Escritas incertas exigem consulta, sem repetição automática. Texto e contexto são preservados; versões antigas não sobrescrevem decisões novas.
+- Handoff do estado vivo conserva contatos, configurações, sessões e recibos. Legado fica identificado, sem aceite fictício ou espera retroativa. Protocolo 3 orienta recarregar abas anteriores.

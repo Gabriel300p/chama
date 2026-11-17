@@ -22,15 +22,15 @@ function DeliveryPage() {
 								{[
 									{
 										name: "Loja",
-										text: "Solicitação com revisão, máscara do telefone, confirmação de duplicidade, acompanhamento, histórico e contestação em até 24 horas.",
+										text: "Solicitação com revisão, máscara do telefone, confirmação de duplicidade, acompanhamento, histórico e decisão de finalizar, dispensar ou reabrir com os prazos de B11.",
 									},
 									{
 										name: "Entregador",
-										text: "Contato em foco, navegação da fila, discador, registro de resultado, avanço da fila, histórico, avisos e PWA com push opcional.",
+										text: "Contato em foco, navegação da fila, discador, deslize direto para informar retorno, avanço da fila, histórico, avisos e PWA com push opcional.",
 									},
 									{
 										name: "Admin",
-										text: "Indicadores, consulta completa, três estados, reaberturas, filtros, paginação, CSV, diretórios, disponibilidade e tempo de atenção.",
+										text: "Indicadores, consulta completa, três estados, origem do encerramento, reaberturas, filtros, paginação, CSV, diretórios, disponibilidade e tempo de atenção.",
 									},
 								].map((app) => (
 									<div key={app.name} className="rounded-xl bg-card p-5">
@@ -50,7 +50,12 @@ function DeliveryPage() {
 								A Central reúne regras, jornadas, diagramas, marca, componentes,
 								fichas técnicas e o{" "}
 								<Link to="/design/creative-process">processo criativo</Link>. Os
-								endereços antigos permanecem compatíveis.
+								endereços antigos permanecem compatíveis. A regra revisada está
+								em{" "}
+								<Link to="/product/backlog/registro-retorno-contestacao">
+									Retorno e decisão da Loja · B11
+								</Link>
+								.
 							</p>
 						</>
 					),

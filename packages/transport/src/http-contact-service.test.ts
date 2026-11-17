@@ -21,7 +21,7 @@ class FakeSource extends EventTarget {
 				data: JSON.stringify({
 					sessionId: session,
 					revision,
-					protocolVersion: 2,
+					protocolVersion: 3,
 				}),
 			}),
 		);
@@ -60,7 +60,7 @@ describe("Assinatura e falhas do transporte", () => {
 					return Response.json({
 						sessionId,
 						revision: 0,
-						protocolVersion: 2,
+						protocolVersion: 3,
 						contacts: [],
 					});
 				throw new TypeError("offline");
@@ -104,7 +104,7 @@ describe("Assinatura e falhas do transporte", () => {
 			Response.json({
 				sessionId,
 				revision: 0,
-				protocolVersion: 2,
+				protocolVersion: 3,
 				contacts: [],
 			}),
 		);
@@ -122,7 +122,7 @@ it("detecta expiração por HTTP após perder o evento SSE e aguarda retomada ex
 		vi.fn(async (url: string) => {
 			if (url.endsWith("/demo/session")) {
 				starts += 1;
-				return Response.json({ sessionId, revision: 0, protocolVersion: 2 });
+				return Response.json({ sessionId, revision: 0, protocolVersion: 3 });
 			}
 			return expired
 				? Response.json(
@@ -132,7 +132,7 @@ it("detecta expiração por HTTP após perder o evento SSE e aguarda retomada ex
 				: Response.json({
 						sessionId,
 						revision: 0,
-						protocolVersion: 2,
+						protocolVersion: 3,
 						contacts: [],
 					});
 		}),
@@ -180,10 +180,10 @@ it("não invalida o primeiro snapshot quando o SSE anuncia a mesma revisão", as
 		settingsRead = service.read();
 	FakeSource.latest.changed();
 	contactsDone(
-		Response.json({ sessionId, revision: 0, protocolVersion: 2, contacts: [] }),
+		Response.json({ sessionId, revision: 0, protocolVersion: 3, contacts: [] }),
 	);
 	settingsDone(
-		Response.json({ sessionId, revision: 0, protocolVersion: 2, settings }),
+		Response.json({ sessionId, revision: 0, protocolVersion: 3, settings }),
 	);
 	await Promise.all([contactsRead, settingsRead]);
 	await flush();
@@ -208,7 +208,7 @@ it.each([
 			Response.json({
 				sessionId,
 				revision: url.endsWith(`/${resource}`) ? 2 : 1,
-				protocolVersion: 2,
+				protocolVersion: 3,
 				contacts: [],
 				settings,
 			}),
@@ -240,7 +240,7 @@ it("reconcilia um aviso que chegou durante uma leitura de revisão anterior", as
 						Response.json({
 							sessionId,
 							revision: 2,
-							protocolVersion: 2,
+							protocolVersion: 3,
 							settings,
 						}),
 					),
@@ -253,7 +253,7 @@ it("reconcilia um aviso que chegou durante uma leitura de revisão anterior", as
 	const reading = service.list();
 	FakeSource.latest.changed(sessionId, 2);
 	done(
-		Response.json({ sessionId, revision: 1, protocolVersion: 2, contacts: [] }),
+		Response.json({ sessionId, revision: 1, protocolVersion: 3, contacts: [] }),
 	);
 	await reading;
 	await flush();
@@ -302,7 +302,7 @@ it("reconcilia consultas concorrentes quando a resposta mais antiga chega por ú
 					Response.json({
 						sessionId,
 						revision: 2,
-						protocolVersion: 2,
+						protocolVersion: 3,
 						settings,
 					}),
 				);
@@ -315,7 +315,7 @@ it("reconcilia consultas concorrentes quando a resposta mais antiga chega por ú
 						Response.json({
 							sessionId,
 							revision: 2,
-							protocolVersion: 2,
+							protocolVersion: 3,
 							contacts: [],
 						}),
 					);
@@ -330,7 +330,7 @@ it("reconcilia consultas concorrentes quando a resposta mais antiga chega por ú
 	FakeSource.latest.changed(sessionId, 2);
 	await newer;
 	firstDone(
-		Response.json({ sessionId, revision: 1, protocolVersion: 2, contacts: [] }),
+		Response.json({ sessionId, revision: 1, protocolVersion: 3, contacts: [] }),
 	);
 	await older;
 	await flush();

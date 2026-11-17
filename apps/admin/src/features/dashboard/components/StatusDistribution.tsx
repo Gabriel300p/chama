@@ -15,7 +15,7 @@ function StatusDistribution({
 	const raw = useSearch({ strict: false });
 	const reduced = useReducedMotion();
 	const rate = metrics.total
-		? Math.round((metrics.attended / metrics.total) * 100)
+		? Math.round((metrics.closed / metrics.total) * 100)
 		: null;
 	return (
 		<section
@@ -29,7 +29,8 @@ function StatusDistribution({
 				Situação das solicitações
 			</h2>
 			<p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-				Do grupo criado no período.
+				Do grupo criado no período. Encerramento automático não representa
+				confirmação da Loja.
 			</p>
 			<div className="flex min-h-56 flex-1 items-center justify-center py-6">
 				{rate === null ? (
@@ -46,7 +47,7 @@ function StatusDistribution({
 							aria-label={
 								rate === null
 									? "Sem solicitações para calcular a proporção"
-									: `${rate}% das solicitações do período estão confirmadas`
+									: `${rate}% das solicitações do período estão encerradas`
 							}
 							className="size-full -rotate-90"
 						>
@@ -85,7 +86,7 @@ function StatusDistribution({
 									strokeWidth="12"
 									pathLength="100"
 									strokeDasharray={`${(metrics.pending / metrics.total) * 100} 100`}
-									strokeDashoffset={-((metrics.attended / metrics.total) * 100)}
+									strokeDashoffset={-((metrics.closed / metrics.total) * 100)}
 									className="stroke-warning"
 								/>
 							)}
@@ -107,7 +108,7 @@ function StatusDistribution({
 								)}
 							</span>
 							<span className="mt-1 text-xs text-muted-foreground">
-								confirmadas
+								encerradas
 							</span>
 						</div>
 					</div>
@@ -117,15 +118,15 @@ function StatusDistribution({
 				{(
 					[
 						{
-							status: "attended",
-							label: "Confirmadas",
-							count: metrics.attended,
+							status: "closed",
+							label: "Encerradas",
+							count: metrics.closed,
 						},
 						{ status: "pending", label: "Aguardando", count: metrics.pending },
 						{
-							status: "dismissed",
-							label: "Dispensadas",
-							count: metrics.dismissed,
+							status: "awaiting_store",
+							label: "Aguardando Loja",
+							count: metrics.awaitingStore,
 						},
 					] as const
 				).map((item) => (
@@ -139,7 +140,7 @@ function StatusDistribution({
 						<span className="inline-flex items-center gap-2 text-muted-foreground">
 							<span
 								aria-hidden="true"
-								className={`size-2 rounded-full ${item.status === "attended" ? "bg-success" : item.status === "pending" ? "bg-warning" : "bg-muted-foreground/55"}`}
+								className={`size-2 rounded-full ${item.status === "closed" ? "bg-success" : item.status === "pending" ? "bg-warning" : "bg-muted-foreground/55"}`}
 							/>
 							{item.label}
 						</span>
