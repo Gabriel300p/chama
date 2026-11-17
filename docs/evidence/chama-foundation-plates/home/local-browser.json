@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "expectedTheme": "light",
+      "overflow": false,
+      "theme": "light",
+      "duplicateValues": 0,
+      "images": 0,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "expectedTheme": "dark",
+      "overflow": false,
+      "theme": "dark",
+      "duplicateValues": 0,
+      "images": 0,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "expectedTheme": "light",
+      "overflow": false,
+      "theme": "light",
+      "duplicateValues": 0,
+      "images": 0,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "expectedTheme": "dark",
+      "overflow": false,
+      "theme": "dark",
+      "duplicateValues": 0,
+      "images": 0,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "expectedTheme": "light",
+      "overflow": false,
+      "theme": "light",
+      "duplicateValues": 0,
+      "images": 0,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "expectedTheme": "dark",
+      "overflow": false,
+      "theme": "dark",
+      "duplicateValues": 0,
+      "images": 0,
+      "violations": []
+    }
+  ],
+  "links": [
+    {
+      "slug": "colors",
+      "url": "http://127.0.0.1:49812/foundations/colors",
+      "title": "Cores do sistema"
+    },
+    {
+      "slug": "typography",
+      "url": "http://127.0.0.1:49812/foundations/typography",
+      "title": "Tipografia"
+    },
+    {
+      "slug": "layout",
+      "url": "http://127.0.0.1:49812/foundations/layout",
+      "title": "Espaço e superfícies"
+    },
+    {
+      "slug": "iconography",
+      "url": "http://127.0.0.1:49812/foundations/iconography",
+      "title": "Iconografia"
+    },
+    {
+      "slug": "interaction",
+      "url": "http://127.0.0.1:49812/foundations/interaction",
+      "title": "Estados e movimento"
+    }
+  ],
+  "heroAnchor": "http://127.0.0.1:49812/foundations#fundamentos",
+  "errors": []
+}
