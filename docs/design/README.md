@@ -166,3 +166,7 @@ Gabriel pediu uma home própria para a Visão do sistema e apontou a repetição
 ### Equilíbrio cromático da Central · 17/11/2026
 
 Gabriel mantém a direção atual (“Eu gosto como está, mas precisamos equilibrar mais”) e escolheu suavizar também a abertura do design system, com ajuste em toda a Central. Grandes fundos de apresentação passam a ser neutros; títulos e pequenos acentos verdes permanecem. Creme e verde suave distinguem duas miniaturas, com ação principal laranja na abertura. Os resumos de capítulos e os cards de escolhas seguem a base neutra. Paleta, assinaturas, ilustrações e demonstrações mantêm seus valores. [Decisões e validação](../evidence/chama-foundation-plates/color-balance/README.md).
+
+### Retirada dos resumos repetidos · 17/11/2026
+
+Gabriel identificou que os cards introdutórios “O essencial” repetiam a informação dos capítulos e autorizou a retirada completa, após confirmar sua existência antes da mudança de cores. As aberturas mantêm título e descrição e seguem para o conteúdo; saem os dois formatos de resumo, inclusive em Marca. Essa decisão substitui o pedido de restaurar a aparência dos cards do topo. [Conferência e entrega](../evidence/chama-foundation-plates/remove-summaries/README.md).

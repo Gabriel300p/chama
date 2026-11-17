@@ -1,0 +1,105 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "release": {
+    "component": "central",
+    "revision": "c6e048344a7fd3702ee30038e895a78bc553c241",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T20:49:49.774Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ],
+    "packageLockVersion": 3
+  },
+  "checks": [
+    {
+      "path": "/engineering/central",
+      "title": "Clareza para continuar evoluindo.",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "title": "Contexto para quem precisa responder",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/product/journey",
+      "title": "Um contato, três perspectivas",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/product/decisions",
+      "title": "Escolhas com motivo e consequência",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "title": "Ficha de inteligência artificial",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/technologies",
+      "title": "Ficha de tecnologias",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "title": "Arquitetura da API e dos apps",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "title": "Uma entrega para explorar.",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "title": "Uma identidade para aproximar.",
+      "summaryCards": 1,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "title": "Retornar e confirmar conversa",
+      "summaryCards": 2,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/operational-support",
+      "title": "Apoio e ciência",
+      "summaryCards": 2,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "title": "Acompanhar na operação",
+      "summaryCards": 2,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/store-availability",
+      "title": "Disponibilidade da loja",
+      "summaryCards": 2,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/states",
+      "title": "Estados e transições",
+      "summaryCards": 2,
+      "overflow": false
+    }
+  ],
+  "mobileOverflow": false,
+  "errors": []
+}

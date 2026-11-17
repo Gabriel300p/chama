@@ -4,8 +4,6 @@ import curves from "@chama/assets/brand/graphics/grafismo-encontro.svg";
 import logo from "@chama/assets/logos/chama-horizontal-reverso.svg";
 import { Link } from "@tanstack/react-router";
 import { brandLandingUrl } from "../../content/product-apps";
-import { ReadingSummaries } from "../../content/reading-summaries";
-import { ChapterLead } from "../ChapterLead";
 import { BrandLayout } from "./BrandLayout";
 import { BrandSection } from "./BrandSection";
 
@@ -54,7 +52,6 @@ export function BrandOverview() {
 				{ id: "interface", label: "No produto" },
 			]}
 		>
-			<ChapterLead points={ReadingSummaries["/brand"]} href="#identidade" />
 			<BrandSection id="identidade" title="O bairro chama. A conversa começa.">
 				<div className="rounded-xl bg-identity-teal px-6 py-12 sm:px-10 sm:py-16">
 					<img

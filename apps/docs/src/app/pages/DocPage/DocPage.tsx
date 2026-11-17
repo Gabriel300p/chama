@@ -1,7 +1,4 @@
 import { cn } from "@chama/ui/cn";
-import { useLocation } from "@tanstack/react-router";
-import { ChapterLead } from "../../../shared/components/ChapterLead";
-import { ReadingSummaries } from "../../../shared/content/reading-summaries";
 import { DocSection } from "./DocSection";
 import type { DocPageProps } from "./types";
 
@@ -12,8 +9,6 @@ function DocPage({
 	sections,
 	wide = false,
 }: DocPageProps) {
-	const path = useLocation({ select: (location) => location.pathname });
-	const summary = ReadingSummaries[path];
 	return (
 		<div
 			data-wide={wide}
@@ -43,12 +38,6 @@ function DocPage({
 					<p className="docs-lead mt-6 max-w-[66ch] text-size-lg leading-[1.75] text-muted-foreground max-760:text-size-base">
 						{description}
 					</p>
-					{summary && (
-						<ChapterLead
-							points={summary}
-							href={`#${sections[0]?.id ?? "content"}`}
-						/>
-					)}
 					<details
 						className={cn(
 							"docs-mobile-toc mt-6 border-t border-border [border-top-style:solid]",

@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "path": "/engineering/central",
+      "width": 1440,
+      "theme": "light",
+      "title": "Clareza para continuar evoluindo.",
+      "summaryCards": 0,
+      "bodyHeadings": 10,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "width": 1440,
+      "theme": "light",
+      "title": "Contexto para quem precisa responder",
+      "summaryCards": 0,
+      "bodyHeadings": 5,
+      "overflow": false
+    },
+    {
+      "path": "/product/journey",
+      "width": 1440,
+      "theme": "light",
+      "title": "Um contato, três perspectivas",
+      "summaryCards": 0,
+      "bodyHeadings": 5,
+      "overflow": false
+    },
+    {
+      "path": "/product/decisions",
+      "width": 1440,
+      "theme": "light",
+      "title": "Escolhas com motivo e consequência",
+      "summaryCards": 0,
+      "bodyHeadings": 4,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/process",
+      "width": 1440,
+      "theme": "light",
+      "title": "Ficha de inteligência artificial",
+      "summaryCards": 0,
+      "bodyHeadings": 11,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/technologies",
+      "width": 1440,
+      "theme": "light",
+      "title": "Ficha de tecnologias",
+      "summaryCards": 0,
+      "bodyHeadings": 9,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/architecture",
+      "width": 1440,
+      "theme": "light",
+      "title": "Arquitetura da API e dos apps",
+      "summaryCards": 0,
+      "bodyHeadings": 14,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uma entrega para explorar.",
+      "summaryCards": 0,
+      "bodyHeadings": 3,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "width": 1440,
+      "theme": "light",
+      "title": "Uma identidade para aproximar.",
+      "summaryCards": 0,
+      "bodyHeadings": 3,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "width": 1440,
+      "theme": "light",
+      "title": "Retornar e confirmar conversa",
+      "summaryCards": 0,
+      "bodyHeadings": 4,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/operational-support",
+      "width": 1440,
+      "theme": "light",
+      "title": "Apoio e ciência",
+      "summaryCards": 0,
+      "bodyHeadings": 4,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "width": 1440,
+      "theme": "light",
+      "title": "Acompanhar na operação",
+      "summaryCards": 0,
+      "bodyHeadings": 4,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/store-availability",
+      "width": 1440,
+      "theme": "light",
+      "title": "Disponibilidade da loja",
+      "summaryCards": 0,
+      "bodyHeadings": 4,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/states",
+      "width": 1440,
+      "theme": "light",
+      "title": "Estados e transições",
+      "summaryCards": 0,
+      "bodyHeadings": 4,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "width": 390,
+      "theme": "dark",
+      "title": "Contexto para quem precisa responder",
+      "summaryCards": 0,
+      "bodyHeadings": 5,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/central",
+      "width": 390,
+      "theme": "dark",
+      "title": "Clareza para continuar evoluindo.",
+      "summaryCards": 0,
+      "bodyHeadings": 10,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "width": 390,
+      "theme": "dark",
+      "title": "Retornar e confirmar conversa",
+      "summaryCards": 0,
+      "bodyHeadings": 4,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "anchor": {
+    "url": "http://127.0.0.1:49814/product/overview#problema",
+    "targetExists": true
+  }
+}

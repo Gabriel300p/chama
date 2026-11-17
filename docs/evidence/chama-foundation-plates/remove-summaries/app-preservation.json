@@ -1,0 +1,894 @@
+{
+  "referenceRevision": "c6e048344a7fd3702ee30038e895a78bc553c241",
+  "files": [
+    {
+      "path": "/loja/index.html",
+      "sha256": "750d75b9d15f83db94e2c51e08248178fd5d5ca78a7b365730cbf3ab6c157428"
+    },
+    {
+      "path": "/loja/assets/index-C1aoqV_Y.css",
+      "sha256": "eabe4ec19468785646a90ccde8dbc7d464b84d93bd7376dc0079980b2a3a8503"
+    },
+    {
+      "path": "/loja/assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+      "sha256": "c783d487e632065f8aadf8844b9f3c47b1057e9297ea52275a1a05fff199ceee"
+    },
+    {
+      "path": "/loja/assets/index-BqhCOtgD.js",
+      "sha256": "09d53af21df72556fd43c3ce5f05cbc24f66e5e0492bdb1f0b980f0d3023d6a3"
+    },
+    {
+      "path": "/loja/assets/manrope-DfVztAU0.woff2",
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    {
+      "path": "/loja/assets/bricolage-BmIJQzag.woff2",
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    {
+      "path": "/loja/assets/chama-horizontal-reverso-3igU3_h3.svg",
+      "sha256": "1beafd4bfe29cdb04f29efe9721a0bd9f48fb8bfa1bb42f76c3b4a990e828e40"
+    },
+    {
+      "path": "/loja/assets/favicon-Di0KMHha.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/entregador/manifest.webmanifest",
+      "sha256": "da24eaf675f8eb0c47c28943ce739f4a09c8031f91c2b0c609c236e732e178b0"
+    },
+    {
+      "path": "/entregador/sw.js",
+      "sha256": "b318c2d24fa8960f7dfecaf6f50ba0b7e61a5f92d41aa3885f022c3173364e07"
+    },
+    {
+      "path": "/entregador/index.html",
+      "sha256": "f2bd7e6e18c249ce8c472a1eac079c5790110683afe9368d0c755a2c16227e4e"
+    },
+    {
+      "path": "/entregador/icons/chama-192.png",
+      "sha256": "612e92c81f83267c0e7baac01eecd524f8c27e3a554cda91fbb4097e9b8d5248"
+    },
+    {
+      "path": "/entregador/icons/chama-180.png",
+      "sha256": "8a4da012a57d5a3df7393c662391d98fa191128d5dee7e97680e8d6c4c967078"
+    },
+    {
+      "path": "/entregador/icons/chama-512.png",
+      "sha256": "a961ce5cfd4502528b7c53d4a62bab7033a403017f05869961f2c506bd7450fd"
+    },
+    {
+      "path": "/entregador/assets/manrope-B7W7yLti.woff2",
+      "sha256": "7a1eddc9a0ae6fb093f88e71218c2efd343da535ea31179354804d812fb812bb"
+    },
+    {
+      "path": "/entregador/assets/ScenarioRuntime-BuXJMfTI.js",
+      "sha256": "fc72d3b8890d81926e1db2b6710cbbc77a4835dc5540bea770d793d117b7a46d"
+    },
+    {
+      "path": "/entregador/assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+      "sha256": "c783d487e632065f8aadf8844b9f3c47b1057e9297ea52275a1a05fff199ceee"
+    },
+    {
+      "path": "/entregador/assets/reconnecting-OQjlK2nc.webp",
+      "sha256": "d6414be3c9c11cb1cf66c1da889e183805bd8a2bc3e440d11d40754822e5edeb"
+    },
+    {
+      "path": "/entregador/assets/bricolage-D3snXnv3.woff2",
+      "sha256": "14dce2cf30873fb7ad878711f7508daf0f884b6a37d812dddefc643a071629e6"
+    },
+    {
+      "path": "/entregador/assets/manrope-DfVztAU0.woff2",
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    {
+      "path": "/entregador/assets/zdeli-CQZF_1d9.jpg",
+      "sha256": "9c362f07b6cd093b9c56f0041f7f2f796f8d52d43af49b16d07720035f920caa"
+    },
+    {
+      "path": "/entregador/assets/empty-3d-NpjCduWW.webp",
+      "sha256": "62d1c1fb428c9d5f07e29adb386cb62cc903ec15e37c29b970b14a9eb5b50480"
+    },
+    {
+      "path": "/entregador/assets/index-B7HRREeh.css",
+      "sha256": "6fe0ebe33988d7b3240d38eea1b143fd6af7f378e52d31897dd5e157b5aea283"
+    },
+    {
+      "path": "/entregador/assets/card-deck-landscapes-79_VtjpW.js",
+      "sha256": "6985c9e1aec56ee6d1bfdaeea22560cff52a35b61247283ac1d4ae90e07be118"
+    },
+    {
+      "path": "/entregador/assets/index-BZXpQ6az.js",
+      "sha256": "dbde879076af0a8c461783d852a7cd0b22dc4824b40f150aa23bc4bb4a3d8128"
+    },
+    {
+      "path": "/entregador/assets/osnir-Byufio6v.png",
+      "sha256": "075a98629ef3a455b200f29854b485424e107cc186fbe0e0c5f955562fa4472a"
+    },
+    {
+      "path": "/entregador/assets/bricolage-BmIJQzag.woff2",
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    {
+      "path": "/entregador/assets/chama-horizontal-reverso-3igU3_h3.svg",
+      "sha256": "1beafd4bfe29cdb04f29efe9721a0bd9f48fb8bfa1bb42f76c3b4a990e828e40"
+    },
+    {
+      "path": "/entregador/assets/src-JfKbmH_6.js",
+      "sha256": "2e50dac2a20f73a1dd4ce944485016398df52c65026e69a05c6b2c7f2e889a87"
+    },
+    {
+      "path": "/admin/index.html",
+      "sha256": "05c91b106ea65d90631383976ad90e52afb6db8fef124e5fc5a741b2d8e600c0"
+    },
+    {
+      "path": "/admin/assets/chama-horizontal-colorido-Cd2yv2nn.svg",
+      "sha256": "c783d487e632065f8aadf8844b9f3c47b1057e9297ea52275a1a05fff199ceee"
+    },
+    {
+      "path": "/admin/assets/ReviewProviders-l6QW3uX5.js",
+      "sha256": "acb9acc7deddc3139a934872cb888c1d5812fe1035ecd82e43ce46551a381deb"
+    },
+    {
+      "path": "/admin/assets/loja-base-27Q2_6X3.webp",
+      "sha256": "5846114f8f1a9c834f9cc547e3a737caa0dc0240d48e7347428aa7b53f66c0e4"
+    },
+    {
+      "path": "/admin/assets/index-CxI13LAt.js",
+      "sha256": "92b79e34eb889fdb9bf269e20624de5099cb253f5860a6cc38ed98c77009634b"
+    },
+    {
+      "path": "/admin/assets/dashboard-DydfoZ1d.js",
+      "sha256": "0ac9e60e0416aac2fb5f77714ec7e0edbbeb79b0cf503fe8fd55c68c92a9eae6"
+    },
+    {
+      "path": "/admin/assets/manrope-DfVztAU0.woff2",
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    {
+      "path": "/admin/assets/operacao-base-DVq30Y4m.webp",
+      "sha256": "73f421fb72e45dc393cd4a8b79620cee1a113b9fd3014e6fbc4913e7a0681180"
+    },
+    {
+      "path": "/admin/assets/settings-Dw9BQ-P2.js",
+      "sha256": "7f81ec69ab5d8beb37203575b298890fd278659577d68c03f0c73b2646dbb7eb"
+    },
+    {
+      "path": "/admin/assets/bricolage-BmIJQzag.woff2",
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    {
+      "path": "/admin/assets/chama-horizontal-reverso-3igU3_h3.svg",
+      "sha256": "1beafd4bfe29cdb04f29efe9721a0bd9f48fb8bfa1bb42f76c3b4a990e828e40"
+    },
+    {
+      "path": "/admin/assets/index-BM-TGFwY.css",
+      "sha256": "64bf1460f30efb257b1cd7229987840a3e9ed679ed7d9d3a8205f481938587e8"
+    },
+    {
+      "path": "/admin/assets/favicon-Di0KMHha.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/admin/assets/src-DWEFloHV.js",
+      "sha256": "904e7120b00f1d3b4ef1302b7b8953c358ad0c07aa3b70b9374c56c05600e0a3"
+    },
+    {
+      "path": "/marca/.brand-kit-sha256",
+      "sha256": "c5fa2303461e0fe72382840b60cccfd124611e7c0108dc3aadc1c6014748f32d"
+    },
+    {
+      "path": "/marca/index.html",
+      "sha256": "0e19f126fb589c85d1df30b5e8abc4edcaeba8c7e2f03de4bf69bd26e9a8ff54"
+    },
+    {
+      "path": "/marca/kit/verification-exports.json",
+      "sha256": "6113631d7d81747cd49671582f2dada187f6f245b1c6f5c55cd6b9ab2ac141ee"
+    },
+    {
+      "path": "/marca/kit/verification-assets.json",
+      "sha256": "6c78a97234765f84dcb08f36d379c09c406cd284f1aef56b05cff4c78b7bbef3"
+    },
+    {
+      "path": "/marca/kit/SHA256SUMS.txt",
+      "sha256": "fb0c541b375716b5b3c775f80c00c8cd5c99d205349adeff05f351c379c13c94"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit-v2-1-2.zip.sha256",
+      "sha256": "584101493f255fad62fa563d45587a9bcd55884fa6de0c8191e16d00f5feadaa"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit-v2-1-2.zip",
+      "sha256": "9e4885dea3981458764d0d3079691db3529181cb05ec77575319fd8bff456bf5"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit-v2-1-3.zip.sha256",
+      "sha256": "9842cdf7e6702bf2eeb6df66b867fab04af005202c01806e09528ef488b73d0e"
+    },
+    {
+      "path": "/marca/kit/README.md",
+      "sha256": "519da18011caa4062f71812727f08f5a73a3f6e3d7cecccbb26cfe9ef1162b10"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit-v2-1-1.zip.sha256",
+      "sha256": "9dad520ec794e2a5600b81ffa4fd7362acb03d4970ace7650a58c10bb620191a"
+    },
+    {
+      "path": "/marca/kit/CREDITOS.md",
+      "sha256": "5c4f7e9bcdc1526535b68fa6741e60c0e16396dee2e9eb530cf3048ff0d37368"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit-v2-1-1.zip",
+      "sha256": "9e4885dea3981458764d0d3079691db3529181cb05ec77575319fd8bff456bf5"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit.zip.sha256",
+      "sha256": "4259ad770bd085a85cafae66cc7b0fd121ed72decbbc84bbb01173550bd795e3"
+    },
+    {
+      "path": "/marca/kit/style-guide.html",
+      "sha256": "f7f862de8f13600ba764632ace4c694b8be079e7a033c36bf5b857007626e042"
+    },
+    {
+      "path": "/marca/kit/style-guide.css",
+      "sha256": "603ff3c9fb29fe8a16ebf59d57b0c7b28b4d01546484606562b0cbafae625bf8"
+    },
+    {
+      "path": "/marca/kit/manifest.json",
+      "sha256": "45f1774bb2f951210d6ff55737ad316da8f6fba29863b6cb3b23acdbef1e6943"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit-v2-1-3.zip",
+      "sha256": "9e4885dea3981458764d0d3079691db3529181cb05ec77575319fd8bff456bf5"
+    },
+    {
+      "path": "/marca/kit/chama-brand-kit.zip",
+      "sha256": "9e4885dea3981458764d0d3079691db3529181cb05ec77575319fd8bff456bf5"
+    },
+    {
+      "path": "/marca/assets/index-BGf7eJ8h.css",
+      "sha256": "428ed7ffbdeaee05f9f4087c742631c8ec4c59fb186d0380ec1e67f6d8691348"
+    },
+    {
+      "path": "/marca/assets/manrope-DfVztAU0.woff2",
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    {
+      "path": "/marca/assets/bricolage-BmIJQzag.woff2",
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    {
+      "path": "/marca/assets/index-jU4hprOI.js",
+      "sha256": "fb589ddc1bb2f0704e39fbd0d69cd02cec37263a28eb07742b46ce3f35700448"
+    },
+    {
+      "path": "/marca/kit/fonts/BricolageGrotesque-Variable.ttf",
+      "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682"
+    },
+    {
+      "path": "/marca/kit/fonts/bricolage.woff2",
+      "sha256": "045f0af93bd1cdec69565dcb52011c0ed4a1fd691951889dc362fed6addf30cb"
+    },
+    {
+      "path": "/marca/kit/fonts/Manrope-OFL.txt",
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    {
+      "path": "/marca/kit/fonts/BricolageGrotesque-OFL.txt",
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba"
+    },
+    {
+      "path": "/marca/kit/fonts/manrope.woff2",
+      "sha256": "70a2b16a323841c87dd525e21d91edc6648db6848a17b327dbff0f7892eaa91e"
+    },
+    {
+      "path": "/marca/kit/fonts/Manrope-Variable.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/tablet-restaurado.webp",
+      "sha256": "815a05afbfe64411c92f67c606288983ebbfb366650f23c6e3e2ebe8fe1358f9"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/post-1.svg",
+      "sha256": "245eb93fff2f223a79ecc5ba7ecb1d8bdfa9e91d160886307be3a073c1f3f780"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/vitrine.svg",
+      "sha256": "2282cb6b9d9e09afa683f59c931fcfd29416d4ee4ee2b7c267ca71d716c69eb3"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/posts.svg",
+      "sha256": "15fe3aee868bbbaf0798cbbb3e9f36c9fdffcc7a8e31473b19850d52bd8a8a9d"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/balcao.svg",
+      "sha256": "6cd3952ce2b6e4722afa5f01da6e6efcb507248ec009359157a1f53b7d8a6d91"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/mockups-digitais.html",
+      "sha256": "aa708e9f4d8872589a8f16ae0a6b498413a0e7b7e9c5fd1ddb12c58b3372f3c9"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/cartaz-laranja.svg",
+      "sha256": "a8a0d20a4ec61ccf76ea3525c23cd01b767bfe1b2718acda034ef1b23e554cae"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/grafismo-encontro.svg",
+      "sha256": "abb74459108c4d72e5daf263a7f1befb3d9086d4c49ad2b78510f9f71e4dd8e4"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/padrao-chama.svg",
+      "sha256": "181341d0f99dc4270bbc252ce47d5c598beab486d7cf5f630179c32d8b1c4c1e"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/celular-restaurado.webp",
+      "sha256": "6a6c28a794e124144feb03821fb0b6d3aa57cf49b465ebd22331fc19abfb0326"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/cartazes.svg",
+      "sha256": "249302941e6a7ef57f8beb29f0a06de5155539f9926bf27848fac06ecaf9c370"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/post-2.svg",
+      "sha256": "b01aa0072b0f636c4e94da1c28efed9bd682f43bd02d6fe4fe4516b1a5f4cbdb"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/bolsa.svg",
+      "sha256": "50b06ffd283795bb0f6391c2c62c31ad63ab7edfad3a5b7531799bc7d36ed4f4"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/cartaz-teal.svg",
+      "sha256": "dd20f30d984d0d13f27235bc9e1bf28ea6722fdf69268a7e37c84c41e4afca88"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/camiseta.svg",
+      "sha256": "497182b2573af248c96bfb85f80f3216f7c4d92754a70c37029b8db189eeeae1"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/post-3.svg",
+      "sha256": "5bfb4a9544d21ec0d67999938f48078b0c94d36f041822e1602dd6aa73280a93"
+    },
+    {
+      "path": "/marca/kit/tokens/tokens.css",
+      "sha256": "43a7bae740eee1d37cbd16df37d4016727c3b34bd0ac06887894da57eebbaa58"
+    },
+    {
+      "path": "/marca/kit/tokens/ui-dark-contrastes.json",
+      "sha256": "df29613397f9be4cfee1d7a7692d9f01c8a386e7b3148ea835a76d70be2517a5"
+    },
+    {
+      "path": "/marca/kit/tokens/tokens.json",
+      "sha256": "817f0b24ebc18e5cf81b9b41a88405bc5048443fe958df09a27b225f6b5569a6"
+    },
+    {
+      "path": "/marca/kit/tokens/impressao.json",
+      "sha256": "4ab263df6438d7d0647827d5e77886606895c080239068a4987c27b0a3214ab0"
+    },
+    {
+      "path": "/marca/kit/tokens/ui-dark.css",
+      "sha256": "6e9ffc723bfbf98cf06a77cd312c579877543e6646ce2d0c9cb6a0118e32d0ab"
+    },
+    {
+      "path": "/marca/kit/tokens/cores.json",
+      "sha256": "eaf65ab87e315ae57da0f8c598571a125753dbf17f7a0e74886749862c99f95a"
+    },
+    {
+      "path": "/marca/kit/tokens/ui-dark.json",
+      "sha256": "9dfe37d3dcc9cccb0b0b17eb4c4150696b7335d23a18245c3497736ec8e87475"
+    },
+    {
+      "path": "/marca/kit/tokens/contrastes.json",
+      "sha256": "3793770735293f245f61e771eb113965b8213c43fad07dc6136847fd8e0b65f4"
+    },
+    {
+      "path": "/marca/kit/icones/avatar-teal.svg",
+      "sha256": "240de2c71e9e7d0a45906378ce968d6545935e0d5cbe47f7c2217582f9c5f0b8"
+    },
+    {
+      "path": "/marca/kit/icones/favicon.ico",
+      "sha256": "36f23345972a13eb25a62b2b00aadf6de3f134964edb07eae0ca93c061e0b15b"
+    },
+    {
+      "path": "/marca/kit/icones/apple-touch-icon.png",
+      "sha256": "5a1d79a272e7be1048532bc51764ecb998fe224013181e1b9eb7429ad9db49cc"
+    },
+    {
+      "path": "/marca/kit/icones/apple-touch-icon.svg",
+      "sha256": "24d95f58b8e8aa8ee102a0159a4050d63f03e7ee56496b8ec38ded971ec15b52"
+    },
+    {
+      "path": "/marca/kit/icones/favicon-48.png",
+      "sha256": "1e35a55a08d3b5b9a314f89499650b0ce1e0b90011c7f055be1b81bbd2888158"
+    },
+    {
+      "path": "/marca/kit/icones/favicon.svg",
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/marca/kit/icones/simbolo-micro.svg",
+      "sha256": "a032874134e442f77243312b02bf68a7b8d826b9fed81826e32eb993cebad3de"
+    },
+    {
+      "path": "/marca/kit/icones/favicon-16.png",
+      "sha256": "0f6d8cf3db68401d786f36ce99558406a20fe400057bf21e3f1bdbeac740d547"
+    },
+    {
+      "path": "/marca/kit/icones/avatar-creme.png",
+      "sha256": "7490cc4a2b7c14c577266f133e01d26ef99b2b5b231f931fa157e6a7747cf5f8"
+    },
+    {
+      "path": "/marca/kit/icones/avatar-creme.svg",
+      "sha256": "7406352e398c373e6197b10291ae45d0c1ad6b24357e1c5d649dd37cb4439754"
+    },
+    {
+      "path": "/marca/kit/icones/favicon-32.png",
+      "sha256": "7869b8f87f51d7acc72806f301e3c5bd973cfd8df95e9a0390dbff565c847880"
+    },
+    {
+      "path": "/marca/kit/icones/avatar-teal.png",
+      "sha256": "18c09e6b5f97b4c8d4181276c1f4c3b4783b0520ac66d0ae80b4351f141b5667"
+    },
+    {
+      "path": "/marca/kit/previews/slide-editavel.png",
+      "sha256": "ff11fbff3f3a2bdb268a5396f719505239485ae40c82d19df08ded12fe1f53a3"
+    },
+    {
+      "path": "/marca/kit/previews/post-editavel.png",
+      "sha256": "b02a581c875a9380f2e5ad46f8ce1847dd432904e59bd4d0413244614e947f5c"
+    },
+    {
+      "path": "/marca/kit/source/logo-c.svg",
+      "sha256": "960421b1faa1ab48732ff72b9fce59baae78347ec3977f9cf88339add0416427"
+    },
+    {
+      "path": "/marca/kit/source/simbolo-c.svg",
+      "sha256": "66e67070b01b9455305e17df8fac484b67aef3cc69e9da16307df1c222550d5d"
+    },
+    {
+      "path": "/marca/kit/modelos/post-contornos.svg",
+      "sha256": "c6599b3194b1a55ac094e3dc2cf8a9c65c46dc2f711777e34f069b5f2199e08b"
+    },
+    {
+      "path": "/marca/kit/modelos/slide.png",
+      "sha256": "0c07b5c4d90867ad451e1ba96fffd083bcb61c906387d00f09b904d4b4d3fad8"
+    },
+    {
+      "path": "/marca/kit/modelos/post-editavel.svg",
+      "sha256": "f038ac1f887c22d3c56fef18b3dffe8e45000361da13084e9823bfd1df936aef"
+    },
+    {
+      "path": "/marca/kit/modelos/slide-cmyk-referencia.pdf",
+      "sha256": "92cd0f69d00c5aeb19a65916aa962a90fbb091b7cead931d7c9aee60943554fc"
+    },
+    {
+      "path": "/marca/kit/modelos/slide-editavel.svg",
+      "sha256": "18b049e8f5cb24adc6d79143b865eadc1200d1aa396a3709820c48898d033ac4"
+    },
+    {
+      "path": "/marca/kit/modelos/slide-digital.pdf",
+      "sha256": "24789d53db27708a27eb09d53934711ed2d9497abd58c4ec91f594b4efaf70b2"
+    },
+    {
+      "path": "/marca/kit/modelos/slide-contornos.svg",
+      "sha256": "2fa9ca4f5d897b1eb9da4d0e1d8adea619c768bd480f0f78a3075bcfe9f213ba"
+    },
+    {
+      "path": "/marca/kit/modelos/post-digital.pdf",
+      "sha256": "9a5e822098f37a2f7746ffb90a3b4f3ab01964080898233a4da24d3884fe3a05"
+    },
+    {
+      "path": "/marca/kit/modelos/post.png",
+      "sha256": "991d8e202eefdbbaf44db49f07c2f3e9d9cbee0a86b59cd0b1732aecab86fd8b"
+    },
+    {
+      "path": "/marca/kit/modelos/post-cmyk-referencia.pdf",
+      "sha256": "261364d42ae4445704dd4a3d0d42e2486b114c42a0af0d394dfcaf530606bfbe"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/components/guide.js",
+      "sha256": "88591c3cd053bbc7b1a7acb94252a299397fb4907cf6fd58af4c2cfb8648c8cf"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/components/devices.css",
+      "sha256": "922ebd24c9f2da34f9d97300541254d0b2a88d287a618b2c0dc5f8bf41426785"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/components/guide.css",
+      "sha256": "5fd59dd5da6cb05f2283c65cd4b93e6f9704d13d045e7432e38901b68626b373"
+    },
+    {
+      "path": "/marca/kit/aplicacoes/components/device-mockup.js",
+      "sha256": "fcca77fbda974130ae9a496eef201e686798db04f3e5fe2e1f28f1d53217d538"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-horizontal-reverso.svg",
+      "sha256": "1beafd4bfe29cdb04f29efe9721a0bd9f48fb8bfa1bb42f76c3b4a990e828e40"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-simbolo-preto.svg",
+      "sha256": "ab91934445f89633b345e22168192c8eb56d54d0e93a4e048086faeebc748bf7"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-simbolo-reverso.svg",
+      "sha256": "a4d7f1f2fcf22b93388a95e7f485e8cffa744fdea55e0fdfc702af0f5f22e8db"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-vertical-branco.svg",
+      "sha256": "91ee495dc05cb862b26d4692d84cc3c1cdf1d35d40bf8bdb62fa1354913b6c2e"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-vertical-colorido.svg",
+      "sha256": "62a48ea9f0b69c0208fc97bb6de8719ba1b9ce473d5a88c1a76eceb78b23b4a8"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-horizontal-branco.svg",
+      "sha256": "779cfdcbc2fea99544b32ef1d782f3818975078380228feb58c54a3695dd0893"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-vertical-preto.svg",
+      "sha256": "a6c95e3c6f05732137adc51f42228201ee8944c6c91e2908cdb95b07bb29ecee"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-horizontal-colorido.svg",
+      "sha256": "c783d487e632065f8aadf8844b9f3c47b1057e9297ea52275a1a05fff199ceee"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-horizontal-teal.svg",
+      "sha256": "9ed23abbc5c29942da2f00e9b551e62adce2690b75a69f22c9555d8d4624b15b"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-vertical-teal.svg",
+      "sha256": "39257295bcc0ae108bbbeb2ac105b99a1d0924b884ef3d6c772fcd3cf7de456b"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-simbolo-colorido.svg",
+      "sha256": "1888908dc3e8157ba6deaeebe02b302aa8547b05b0b8b8b351b164d40272ea26"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-vertical-reverso.svg",
+      "sha256": "04b2de699f3eee4e926a2e944168f9eda17f5967e77697996540328d2628bf7b"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-simbolo-teal.svg",
+      "sha256": "6e2e16252e5b1b6484436620c53e10cf7393ccdabbb1e88f921e851923dc2d99"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-horizontal-preto.svg",
+      "sha256": "c502aeb65ef0bcb461c86cb57c10d6e30da4e95eced45bf70fe72b166daddf0e"
+    },
+    {
+      "path": "/marca/kit/logos/svg/chama-simbolo-branco.svg",
+      "sha256": "edd1dc9a1937e572fc716fca7c2160ad9646bfe15884a48e957383f3715d0cb3"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-preto-800.png",
+      "sha256": "fcf57c5564853a59604b3cbd6d870bf30609525070b04448ed48766861b53349"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-branco-512.png",
+      "sha256": "119cf2b0228b338d9bfa92dc998bd910a5c4c900ee29cb7123a27dd3b3eebacf"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-preto-420.png",
+      "sha256": "186106e721c750ecbdfea2ada173e113af15debd8cfbb695f6e1a60df8524af6"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-reverso-512.png",
+      "sha256": "89f150e2db69e3a1682757b342f6a6c7ac92e22f311c24188437ff39ad050e7a"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-branco-256.png",
+      "sha256": "ba8ada12e2a019aa42c3afd26e3553752a6823f0b6c95b8c8dffe3eec096f4a5"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-branco-800.png",
+      "sha256": "6e2a79035a50ce45307554ddfbe976b0ebad539c47b325470967eaadd19df7e7"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-branco-1600.png",
+      "sha256": "a6aa81fc5d055f272cc08581f4149ff3779f507a952753fbac2539494e2d8e5b"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-teal-800.png",
+      "sha256": "c04a36145fea71df74d1d3b27c591e07769f875d4e6c8f56d91d7016ba216f42"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-preto-256.png",
+      "sha256": "df8ed6652cc220806286090d56af2dbcd236384487a5da35a4f962f9ab332fc6"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-branco-840.png",
+      "sha256": "76329324016c64d1445b6d1068fa32d5f8e9655c6301f8103834f58b6c76a030"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-preto-840.png",
+      "sha256": "f34ab40c8cbdfd5f53cfef5359f79946c43bb36adab8bf6c9f99f2302f3bf2af"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-reverso-256.png",
+      "sha256": "71290ce6af4b52e4edc4dbdae8854c21d91b57a437536c78fdfc2bdf5d1435bd"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-reverso-420.png",
+      "sha256": "0ca5112983b264b619d44c82e379a4fcdb27d827180746a0e9b3c10d941e9916"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-colorido-256.png",
+      "sha256": "71290ce6af4b52e4edc4dbdae8854c21d91b57a437536c78fdfc2bdf5d1435bd"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-reverso-1600.png",
+      "sha256": "c177e686e33c1eb171481962758810a360e822209d50db6d1b2b93a06b47e6fc"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-colorido-1600.png",
+      "sha256": "a042f82e513ba8cab8c2461e4a99bcc2a965ebab047aacaee42efe0367b4f955"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-teal-512.png",
+      "sha256": "1566f8ca75df02c5bdc07ec6be7bf62fb5f5ab8081ba1579b8c50dab1c903665"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-teal-1600.png",
+      "sha256": "55cb585e92c98fede4a36cdfe4ce8026744cc7285ec0b28986cfd271c8fbc20c"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-colorido-420.png",
+      "sha256": "114f1ef62840bf55ad1890ccbbcf9847445bcbdc162d62fdd7b5dc984ac7b3d0"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-preto-512.png",
+      "sha256": "054e94d5246b80655dda7c450ef04c1cf8f2f6aeaa9c349989e84103727695f0"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-colorido-800.png",
+      "sha256": "e6807644d368de15e773c97a7ef281b02081c47c9fd2d36537dacb9020ae0f53"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-branco-420.png",
+      "sha256": "7110cf49f8510e9d7954fa0ce8c120d3520c7cbac419839ec054955b9c1f149b"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-teal-256.png",
+      "sha256": "75ddd400df4547f35e305efa3342b85a8fa54c3f6ba343f38b411f1d88c3ff52"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-simbolo-colorido-512.png",
+      "sha256": "89f150e2db69e3a1682757b342f6a6c7ac92e22f311c24188437ff39ad050e7a"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-reverso-800.png",
+      "sha256": "132efb0245113e4436f8b410c5527a8ff5eaeec2bea439f9ddba7dbdd55ab74e"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-teal-420.png",
+      "sha256": "a96230f9deaeb850973f1bc06d76c3027ed6317c13210c964809967abd68fc01"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-colorido-840.png",
+      "sha256": "b10c243aa463118fd94596241efb87061e800fe8bf8e9e7eeeb5574e5994bcc2"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-reverso-840.png",
+      "sha256": "83aecb90db359b47069e244df8a06d744dc99f01ca01acb1e4f595dd33eac861"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-vertical-teal-840.png",
+      "sha256": "f84922ca2b1837f17b1d4c995b4eb5501bca2b1bb560eb5bee17428b6e05c9d4"
+    },
+    {
+      "path": "/marca/kit/logos/png/chama-horizontal-preto-1600.png",
+      "sha256": "f7b6fa40c8482272a918c161e78e077a4f5514e37b6959d5b9df974b09f8281c"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-simbolo-preto.pdf",
+      "sha256": "27a777c98a73fe1b4bb6441f5da1506f85cd95ede42516c584fe1351820100b1"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-horizontal-branco.pdf",
+      "sha256": "9dca8d82bef00ee494ae5000189c83f21a88eafa905c612d33f2f85b8bafb9af"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-simbolo-teal.pdf",
+      "sha256": "f9e3b0978f26ae8c87a25c45f67d566cc3b3dc463ddfb790fdd371e35d48696f"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-simbolo-colorido.pdf",
+      "sha256": "ce21e93aaa1cf27f3857d2a97989a7fee756554198893c4eed43bd3a0748897d"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-horizontal-teal.pdf",
+      "sha256": "426cf4a419f2eaeec9b58ffb478c1f1b70531fec45654252f25d4981bf092624"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-vertical-colorido.pdf",
+      "sha256": "888a40dad12e041ab592c7195b440b923e269c04f8406e3c25df87deed366221"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-horizontal-colorido.pdf",
+      "sha256": "9868508ee062cf29b73a66a21b44b333e592930c13b09286bf824ee3a9b6f112"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-vertical-teal.pdf",
+      "sha256": "2372bc91ae67ebabedee01b3fe14e219b905e5e0c458ec60d2d91e2228f65918"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-vertical-reverso.pdf",
+      "sha256": "fc99cd765c372f95e8b461cbbeae4060d963afbe8a3de80f9e4fd2f480961411"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-simbolo-reverso.pdf",
+      "sha256": "ce21e93aaa1cf27f3857d2a97989a7fee756554198893c4eed43bd3a0748897d"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-simbolo-branco.pdf",
+      "sha256": "011aef3f427b56c80392ba6548a786d7f96cff7323b8ef7a03028e7017914cf8"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-vertical-branco.pdf",
+      "sha256": "989f0ef96149ef1b30f3efcaedb86bf715d679e0554ba95dd6aea3230aae50e6"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-horizontal-reverso.pdf",
+      "sha256": "c30b3f2e2ace5037b9338f488a0f99468c4ef6a27e9ed881ec55ee8263771631"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-vertical-preto.pdf",
+      "sha256": "0c34d1abd8a2f3653c2c0ec640c9717b01a3f64a76b4493ff71d162aafdfcd06"
+    },
+    {
+      "path": "/marca/kit/logos/pdf/chama-horizontal-preto.pdf",
+      "sha256": "cd9cdc9b84318d8d1aab0261c039dac4d80d3b98f9848369ac4da5b83b5a09c8"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-simbolo-preto.pdf",
+      "sha256": "e75259f515844ccf29ba6d66703408a1e02a47664e5ee4adfc5a770ebd956942"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-horizontal-branco.pdf",
+      "sha256": "56161c75145f4c16fc3f3b43c5b1dd8b9c9368cc6ed24f57be829adb310729ef"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-simbolo-teal.pdf",
+      "sha256": "bb54485bbcbbefb684b0b6dae30173284e791f2b426c74111494dc23bca7bbca"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-simbolo-colorido.pdf",
+      "sha256": "326e77d371187397a2b76fc63724bec7d18a4926aabe552d48232c2ccd0ce0ec"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-horizontal-teal.pdf",
+      "sha256": "677691cc064747fdd2fd153a169480de14ab3ed86647da3e65be97696c7dc1ab"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-vertical-colorido.pdf",
+      "sha256": "2f24e34b917e62e1a3e7558f1a9644a277be7f05608eec8cd443baf892a2a349"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-horizontal-colorido.pdf",
+      "sha256": "156dfd326739e24d50d875296c5c77d2c7317e9be3ab80f32e8126885c24c89d"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-vertical-teal.pdf",
+      "sha256": "b032591c5437657737fc9ceb6bbd37424ad53d2489ca9d6352605ae533091846"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-vertical-reverso.pdf",
+      "sha256": "0ddeb7ee0a2373de6c86e4bd821410d95565874341a3b34920d8c91f2db2cfa7"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-simbolo-reverso.pdf",
+      "sha256": "326e77d371187397a2b76fc63724bec7d18a4926aabe552d48232c2ccd0ce0ec"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-simbolo-branco.pdf",
+      "sha256": "859c22a5c514183635046b448e4d8a2892cff37fd61c0be264bcc6dbf31d6b52"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-vertical-branco.pdf",
+      "sha256": "ee6d1659aeca672a7ffc6245e8873a90b50f2abe690df484a79a1a0f5732f73b"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-horizontal-reverso.pdf",
+      "sha256": "60756242a20dfe7424c75ff3e27832d8002bd2b1829ae85e85d5774697120462"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-vertical-preto.pdf",
+      "sha256": "509261fcaf9fd574c7ffeed1beb42a43d21ecbfeb97675a35832ee6fed48ea05"
+    },
+    {
+      "path": "/marca/kit/logos/impressao-cmyk/chama-horizontal-preto.pdf",
+      "sha256": "1ab9463ad9beb42b455efb5ed903fddfd6d4d4c1f5cd6908aa63cbfa86b3d1d7"
+    },
+    {
+      "path": "/marca/assets/photos/tablet-restaurado.webp",
+      "sha256": "815a05afbfe64411c92f67c606288983ebbfb366650f23c6e3e2ebe8fe1358f9"
+    },
+    {
+      "path": "/marca/assets/photos/loja-editorial-v21.webp",
+      "sha256": "f46204425fe51b06fc3cd8b95123c2f25f9ee06b65d2caab2caa5cd8344861fa"
+    },
+    {
+      "path": "/marca/assets/photos/vitrine-restaurado.webp",
+      "sha256": "242bf570d800be80abdb3857e6aadea761f60efe8686d622f9c84ebe58ec771d"
+    },
+    {
+      "path": "/marca/assets/photos/camiseta-restaurado.webp",
+      "sha256": "64c616df7aa833a561d4a11dfefa0bcf5915cd0905a357b6b4ef561458ed1703"
+    },
+    {
+      "path": "/marca/assets/photos/hero-bairro-v21.webp",
+      "sha256": "a7d9d88dd43e14f3410b31a18d07388439f0edd3261012f10493a02f4eac1dfc"
+    },
+    {
+      "path": "/marca/assets/photos/parede-v21.webp",
+      "sha256": "d762ce296b64c57385d1342dfbb7b0866ebf1f0907e0765b6eab607ec6e0f0ea"
+    },
+    {
+      "path": "/marca/assets/photos/celular-restaurado.webp",
+      "sha256": "6a6c28a794e124144feb03821fb0b6d3aa57cf49b465ebd22331fc19abfb0326"
+    },
+    {
+      "path": "/marca/assets/photos/bolsa-restaurado.webp",
+      "sha256": "54d685a4d3ecd657db281110f00b92baf18f3e60763a4784cd68f3b3d2976aa5"
+    },
+    {
+      "path": "/marca/assets/photos/balcao-restaurado.webp",
+      "sha256": "3cae5c175d6a5516a5b14d2cd31bf3b45316080f596cd72d24a4b1fbddaafddf"
+    },
+    {
+      "path": "/marca/assets/graphics/post-1.svg",
+      "sha256": "245eb93fff2f223a79ecc5ba7ecb1d8bdfa9e91d160886307be3a073c1f3f780"
+    },
+    {
+      "path": "/marca/assets/graphics/vitrine.svg",
+      "sha256": "2282cb6b9d9e09afa683f59c931fcfd29416d4ee4ee2b7c267ca71d716c69eb3"
+    },
+    {
+      "path": "/marca/assets/graphics/posts.svg",
+      "sha256": "15fe3aee868bbbaf0798cbbb3e9f36c9fdffcc7a8e31473b19850d52bd8a8a9d"
+    },
+    {
+      "path": "/marca/assets/graphics/balcao.svg",
+      "sha256": "6cd3952ce2b6e4722afa5f01da6e6efcb507248ec009359157a1f53b7d8a6d91"
+    },
+    {
+      "path": "/marca/assets/graphics/cartaz-laranja.svg",
+      "sha256": "a8a0d20a4ec61ccf76ea3525c23cd01b767bfe1b2718acda034ef1b23e554cae"
+    },
+    {
+      "path": "/marca/assets/graphics/grafismo-encontro.svg",
+      "sha256": "abb74459108c4d72e5daf263a7f1befb3d9086d4c49ad2b78510f9f71e4dd8e4"
+    },
+    {
+      "path": "/marca/assets/graphics/padrao-chama.svg",
+      "sha256": "181341d0f99dc4270bbc252ce47d5c598beab486d7cf5f630179c32d8b1c4c1e"
+    },
+    {
+      "path": "/marca/assets/graphics/cartazes.svg",
+      "sha256": "249302941e6a7ef57f8beb29f0a06de5155539f9926bf27848fac06ecaf9c370"
+    },
+    {
+      "path": "/marca/assets/graphics/post-2.svg",
+      "sha256": "b01aa0072b0f636c4e94da1c28efed9bd682f43bd02d6fe4fe4516b1a5f4cbdb"
+    },
+    {
+      "path": "/marca/assets/graphics/bolsa.svg",
+      "sha256": "50b06ffd283795bb0f6391c2c62c31ad63ab7edfad3a5b7531799bc7d36ed4f4"
+    },
+    {
+      "path": "/marca/assets/graphics/cartaz-teal.svg",
+      "sha256": "dd20f30d984d0d13f27235bc9e1bf28ea6722fdf69268a7e37c84c41e4afca88"
+    },
+    {
+      "path": "/marca/assets/graphics/camiseta.svg",
+      "sha256": "497182b2573af248c96bfb85f80f3216f7c4d92754a70c37029b8db189eeeae1"
+    },
+    {
+      "path": "/marca/assets/graphics/post-3.svg",
+      "sha256": "5bfb4a9544d21ec0d67999938f48078b0c94d36f041822e1602dd6aa73280a93"
+    }
+  ],
+  "count": 222
+}
