@@ -56,7 +56,16 @@ export const BacklogGroups: BacklogGroup[] = [
 					"Quem assume o pedido, como ele é encerrado e o que a Loja acompanha?",
 					"Como tratar ausência de operador e novos pedidos de ajuda?",
 				],
-				sources: [alignment, historicalMatrix, currentRules],
+				sources: [
+					alignment,
+					historicalMatrix,
+					currentRules,
+					{
+						label: "Apoio e ciência · especificação em backlog",
+						to: "/product/backlog/apoio-operacional",
+						hash: "apoio-ciencia",
+					},
+				],
 			},
 			{
 				id: "B11",

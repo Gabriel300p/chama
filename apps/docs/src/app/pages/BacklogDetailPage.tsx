@@ -11,6 +11,7 @@ import {
 	BACKLOG_PATH,
 	backlogRouteAt,
 } from "../../shared/content/backlog-routes";
+import { SupportSpecification } from "./BacklogDetailPage/SupportSpecification";
 import { CaseScreen } from "./BacklogDetailPage/visuals/CaseScreen";
 import { ChatScreen } from "./BacklogDetailPage/visuals/ChatScreen";
 import { ConfirmationScreen } from "./BacklogDetailPage/visuals/ConfirmationScreen";
@@ -146,6 +147,7 @@ export function BacklogDetailPage() {
 					</p>
 				</div>
 			</section>
+			{item.id === "B04" && <SupportSpecification />}
 			{item.id === "B11" && (
 				<section
 					id="briefing"

@@ -1,6 +1,5 @@
 import architecture from "../../../../../docs/architecture/public-demo.md?raw";
 import f02 from "../../../../../docs/entrega-chama/marco-02/conteudo/f02.md?raw";
-import f03 from "../../../../../docs/entrega-chama/marco-02/conteudo/f03.md?raw";
 import f04 from "../../../../../docs/entrega-chama/marco-02/conteudo/f04.md?raw";
 import f05 from "../../../../../docs/entrega-chama/marco-02/conteudo/f05.md?raw";
 import s01 from "../../../../../docs/entrega-chama/marco-02/conteudo/s01.md?raw";
@@ -48,19 +47,7 @@ const ExpandedDocuments: Record<string, ExpandedDocument> = {
 		sourceId: "419e735a39f68116815cd718be998f9b",
 		resources: Resources.F02,
 	},
-	"/patterns/operational-support": {
-		id: "F03",
-		title: "Apoio e ciência",
-		category: "Experiência de uso / Operação e Entregador",
-		description:
-			"Sinais opcionais e únicos, em paralelo ao atendimento e preservados no histórico.",
-		sheets: ["F03"],
-		body: f03,
-		related: ["F02.2", "F04.2", "S01"],
-		rules: ["P01", "D25", "D29"],
-		sourceId: "419e735a39f68107afbcf77f8e064ddc",
-		resources: Resources.F02,
-	},
+
 	"/patterns/admin-follow-up": {
 		id: "F04",
 		title: "Acompanhar na operação",

@@ -6,7 +6,10 @@ const ArtifactRoutes: Record<string, { path: string; label: string }> = {
 	J03: { path: "/product/journey", label: "Jornada da Operação" },
 	F01: { path: "/patterns/contact-request", label: "Solicitar contato" },
 	F02: { path: "/patterns/return-and-confirm", label: "Retornar e confirmar" },
-	F03: { path: "/patterns/operational-support", label: "Apoio e ciência" },
+	F03: {
+		path: "/product/backlog/apoio-operacional",
+		label: "Apoio e ciência · backlog",
+	},
 	F04: { path: "/patterns/admin-follow-up", label: "Consulta da operação" },
 	F05: {
 		path: "/patterns/store-availability",
