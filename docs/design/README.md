@@ -2,7 +2,7 @@
 
 ## Admin · teal · 17/11/2026
 
-Gabriel solicitou substituir os verdes do Admin por teal. Indicadores de atendimento, gráficos, ícones e detalhes de apoio usam `#2DD4BF`, com o teal da marca `#134E4A` nos fundos de apoio. A mudança fica restrita ao Admin; os estados continuam identificados por texto e ícone.
+Gabriel solicitou substituir os verdes do Admin por teal. O teal canônico `#134E4A` é aplicado nos fundos de status, detalhes de apoio e gráfico. O creme `#FEF3C7` fornece contraste nos rótulos e contornos; a identidade vem dos tokens de marca existentes. A mudança fica restrita ao Admin e preserva texto e ícone para identificar os estados.
 
 ## Solicitante · revisão escura de 16/11/2026
 

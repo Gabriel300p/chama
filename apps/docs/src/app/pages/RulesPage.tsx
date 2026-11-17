@@ -14,9 +14,9 @@ function RulesPage() {
 					content: (
 						<>
 							<p>
-								O documento registra as decisões P01–P04 e identifica a próxima
-								fase B11 como especificada, ainda sem implementação nos apps. O
-								histórico preserva as decisões anteriores.
+								As decisões P01–P04 estão acompanhadas de seus fundamentos. A
+								evolução registra as revisões adotadas; as hipóteses
+								operacionais pendentes de validação aparecem em seção própria.
 							</p>
 							<p>
 								<a
