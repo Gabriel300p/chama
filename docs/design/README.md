@@ -154,3 +154,7 @@ O capítulo usa capturas históricas e vetores do projeto, comparação de vers�
 ## Revisão de foco · Design system separado de Marca · 17/11/2026
 
 Gabriel rejeitou a primeira prévia porque as telas roubavam atenção e os fundamentos ficaram mínimos. Pediu foco no design system e retirada do sistema em uso. Escolheu **Design system** como grupo separado de **Marca**, com capítulos diretos na lateral e sem a barra horizontal interna. A revisão apresenta amostras próprias de cor, valores e papéis; alfabetos, pesos, escala e entrelinha; espaço, grid, raios, camadas, ícones e movimento. Retiradas as capturas de apps e a página de aplicações. Esta escolha substitui, nesta Central, a seleção anterior dos três momentos do contato. A [Revisão 2](../evidence/chama-foundation-plates/revision-2/README.md) contém referências, evidências e limites; a implementação ainda não representa aprovação estética do resultado.
+
+### Visão do sistema como home · 17/11/2026
+
+Gabriel pediu uma home própria para a Visão do sistema e apontou a repetição do capítulo de cores. A abertura agora apresenta a linguagem do Chama e orienta a exploração dos cinco fundamentos por entradas visuais. Paletas, valores, tokens e amostras detalhadas permanecem nos capítulos. A referência Wise Direction contribui com a organização dos acessos; a linguagem editorial da Central permanece. [Feedback e verificação](../evidence/chama-foundation-plates/home/README.md).

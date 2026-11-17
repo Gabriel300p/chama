@@ -1,0 +1,103 @@
+{
+  "origin": "https://chama-portfolio-lmz74obum-gabriel300ps-projects.vercel.app",
+  "sourceRevision": "c81c808c6ec25172e359bf44cc06e024ce8cb048",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/foundations",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "6469c22425d06d6d87de9f8aaf5f99dc2d1eaab709417af4aace4464437f2354"
+    },
+    {
+      "path": "/foundations/colors",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "6469c22425d06d6d87de9f8aaf5f99dc2d1eaab709417af4aace4464437f2354"
+    },
+    {
+      "path": "/foundations/typography",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "6469c22425d06d6d87de9f8aaf5f99dc2d1eaab709417af4aace4464437f2354"
+    },
+    {
+      "path": "/foundations/layout",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "6469c22425d06d6d87de9f8aaf5f99dc2d1eaab709417af4aace4464437f2354"
+    },
+    {
+      "path": "/foundations/iconography",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "6469c22425d06d6d87de9f8aaf5f99dc2d1eaab709417af4aace4464437f2354"
+    },
+    {
+      "path": "/foundations/interaction",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "6469c22425d06d6d87de9f8aaf5f99dc2d1eaab709417af4aace4464437f2354"
+    },
+    {
+      "path": "/product/backlog/registro-retorno-contestacao",
+      "passed": true,
+      "bytes": 1132,
+      "sha256": "6469c22425d06d6d87de9f8aaf5f99dc2d1eaab709417af4aace4464437f2354"
+    },
+    {
+      "path": "/release.json",
+      "passed": true,
+      "bytes": 262,
+      "sha256": "fe97ec8b8ec7c85f9a29570c7828d787de0f000672e2df49ac1d3fdea6bee459"
+    },
+    {
+      "path": "/assets/favicon-Di0KMHha.svg",
+      "passed": true,
+      "bytes": 1129,
+      "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+    },
+    {
+      "path": "/assets/index-BrrxyN2w.js",
+      "passed": true,
+      "bytes": 534063,
+      "sha256": "0348350d39b4c66049d96a8019f3c0c34a155c8cc00aa3da3e5fbc3e6f6082ec"
+    },
+    {
+      "path": "/assets/jsx-runtime-D8nDyRPw.js",
+      "passed": true,
+      "bytes": 8720,
+      "sha256": "355c659debab70f9dd3572669cc5533df3222430cba61b1a0db12f789619abd7"
+    },
+    {
+      "path": "/assets/useStore-540naKhG.js",
+      "passed": true,
+      "bytes": 5310,
+      "sha256": "730684bd7dcd0a5f264f63c691aec774ff0e17c3914b8555838d5949983270ef"
+    },
+    {
+      "path": "/assets/IconBase.es-BZuQdLis.js",
+      "passed": true,
+      "bytes": 605,
+      "sha256": "f9033ae7762632639d325a60d770501bd4933700fe83ab89135e4481f8218324"
+    },
+    {
+      "path": "/assets/index-CmyZpfjl.css",
+      "passed": true,
+      "bytes": 188146,
+      "sha256": "5c2d36511ef8ebe0bf34dff43aa8394acbcd9c70c4bb05b0c8bf96d3b78f2e4a"
+    },
+    {
+      "path": "/assets/FoundationPage-DmaFmtBl.js",
+      "passed": true,
+      "bytes": 63055,
+      "sha256": "d38a7cc401174bc5892aa9fae672f85d8ca10150889af6a3f831f4d394dc2b6c"
+    },
+    {
+      "path": "/assets/central-search-index-Dp5SAYfi.json",
+      "passed": true,
+      "bytes": 260788,
+      "sha256": "2ddd3cdf07deceb135e641aa5d45218097a8d673452034a54d581f79a4c615d3"
+    }
+  ]
+}
