@@ -250,3 +250,14 @@ Gabriel aprovou uma revisão focada, preservando o dashboard visual e as animaç
 Configurações mantêm o servidor como valor salvo e o formulário como rascunho local. Sem edição, outra aba atualiza o campo. Com edição, preservar o rascunho, informar o novo valor salvo e permitir salvar explicitamente ou descartar para o último valor recebido. Não há bloqueio por versão: a última escrita aceita prevalece. Reiniciar informa que afeta todas as pessoas e dispositivos da operação compartilhada; confirmação continua obrigatória.
 
 O fechamento publica Admin e Central na Vercel e nos previews privados. Não inclui submissão ao Classroom, reinício dos serviços ativos, persistência, autenticação de produção ou refatoração dos outros apps. [Avaliação e exemplos antes/depois](../architecture/admin-finalizacao.md). O aviso interno simulado cobre o teste original; Push opt-in do Entregador é evolução posterior, com limitações físicas registradas na trilha própria.
+
+
+## 19. Próxima fase: registro de retorno e contestação — 17/11/2026
+
+**Decisão de produto documentada; implementação pendente.** Gabriel solicitou primeiro documentar e dimensionar a necessidade, adicionando-a ao backlog da Central. O [briefing B11](briefing-finalizacao-contato.md) é a especificação desta próxima fase; a publicação desta documentação não muda o comportamento atual dos apps, seus contratos ou indicadores.
+
+A escolha desta fase é relato do entregador com contestação pela Loja, preservando um fluxo curto. Isso retira o aceite bilateral obrigatório B09 da direção adotada para esta fase; a seção 18 permanece como registro histórico daquele alinhamento. B05 passa a ser detalhado dentro de B11, sem uma entrega duplicada.
+
+Deslizar deverá abrir um drawer com sete resultados e comentário obrigatório apenas em Outro motivo. Contato realizado fica Atendido; dispensa informada pelo entregador fica Dispensado, separado de atendimento; tentativas e impedimentos permanecem Pendentes, com último registro visível e avanço para outro contato. Somente a Loja deverá reabrir um encerramento em até 24 horas corridas do mais recente, com motivo e observação obrigatória em Outro motivo. O Admin deverá consultar o histórico, filtrar reaberturas e conferir divergências de responsabilidade com a operação fora do Chama.
+
+O dimensionamento relativo é P para esta documentação e G para a implementação futura, distribuída entre estado compartilhado, Entregador, Loja, Admin e validação integrada. Não é uma estimativa de prazo ou orçamento. Preservar o tempo desde a criação original e os limites atuais da demonstração; expediente, comprovação técnica de ligação e reencaminhamento pelo Admin ficam fora desta fase.

@@ -38,3 +38,12 @@ Direção e feedback estão registrados em `docs/design/README.md`; referência 
 ## Detalhes em páginas próprias
 
 O ajuste seguinte mantém o mosaico aprovado e substitui as 15 fichas em modal por páginas `/product/backlog/<slug>`, cada uma com conceito visual específico e amplo. A largura de galeria/detalhe é 1100px, alinhada ao shell. Fichas canônicas continuam integrais, como apoio recolhível; os cinco conceitos principais têm destaque editorial. Navegação, compatibilidade de hashes antigos e retorno ao ponto de leitura fazem parte do recorte. Apps e contratos operacionais não mudam. [Direção, validação e publicação](../evidence/chama-backlog-pages/README.md).
+
+
+## B11 · registro de retorno e contestação · 17/11/2026
+
+Novo briefing solicitado por Gabriel para dimensionar a próxima fase antes de implementar. Fonte: `docs/product/briefing-finalizacao-contato.md`. Ficha: `/product/backlog/registro-retorno-contestacao`. Situação: **Briefing definido · implementação pendente**. Documentação de porte P; implementação futura de porte G, sem prazo ou orçamento estimado.
+
+O fluxo escolhido registra sete resultados pelo entregador, distingue Pendente/Atendido/Dispensado e permite contestação pela Loja em até 24 horas. B05 é detalhado dentro dessa fase; B09 mantém sua identidade e rota como alternativa histórica, fora do fluxo escolhido. O destaque de confiança do mosaico passa a B11, preservando a composição. A fonte canônica do briefing é importada na ficha e oferecida para download, sem cópia editorial independente.
+
+A tarefa publica somente documentação e backlog da Central, preservando os consumidores e a API. Verificação e publicação ficam em `docs/evidence/chama-retorno-briefing/`.

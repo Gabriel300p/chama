@@ -90,9 +90,10 @@ function BacklogPage() {
 				className="mt-8 scroll-mt-24 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground"
 			>
 				<p>
-					As fichas preservam contexto, dependências e perguntas em aberto. Nos
-					apps atuais, o entregador ainda confirma a conversa; confirmação
-					bilateral e chat continuam como evoluções futuras.
+					As fichas preservam contexto, dependências e perguntas em aberto. B11
+					define registro pelo entregador e contestação pela Loja, com
+					implementação pendente. O aceite bilateral permanece como alternativa
+					histórica; chat continua em exploração.
 				</p>
 				<p className="mt-3">
 					Mapas, rastreamento, cálculo de rotas e avaliações continuam fora do

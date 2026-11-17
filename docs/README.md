@@ -12,6 +12,7 @@ A Central é o ponto de entrada para explorar o produto e a história da constru
 | A identidade e seus arquivos | [Marca](brand/README.md) |
 | O resultado da verificação | [Entrega final](entrega-final/README.md) |
 | Decisões que mudaram | [Histórico de decisões](product/historico-decisoes.md) |
+| Próxima fase · registro de retorno e contestação | [Briefing e dimensionamento B11](product/briefing-finalizacao-contato.md) |
 
 ## Como ler os materiais históricos
 

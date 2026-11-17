@@ -1,5 +1,4 @@
-import rules from "../../../../../docs/product/rules.md?raw";
-import { SOURCE } from "../../shared/content/source";
+import rules from "../../../../../regras.md?raw";
 import { DocPage } from "./DocPage/DocPage";
 
 function RulesPage() {
@@ -15,9 +14,9 @@ function RulesPage() {
 					content: (
 						<>
 							<p>
-								O documento mantém propostas iniciais, decisões adotadas e
-								revisões posteriores. Leia as seções de evolução antes de
-								interpretar uma decisão histórica como estado atual do código.
+								O documento apresenta as regras vigentes e identifica a próxima
+								fase B11 como especificada, ainda sem implementação nos apps. O
+								histórico preserva as decisões anteriores.
 							</p>
 							<p>
 								<a
@@ -27,7 +26,7 @@ function RulesPage() {
 									Baixar regras.md
 								</a>{" "}
 								·{" "}
-								<a href={`${SOURCE}docs/product/rules.md`}>
+								<a href="https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto/blob/feat/chama-retorno-briefing/regras.md">
 									Abrir no repositório ↗
 								</a>
 							</p>

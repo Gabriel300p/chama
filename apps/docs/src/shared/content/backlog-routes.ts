@@ -2,6 +2,11 @@ export const BACKLOG_PATH = "/product/backlog";
 
 /** This lightweight registry also supplies shell metadata without loading the visual pages. */
 export const BacklogRoutes = [
+	{
+		id: "B11",
+		slug: "registro-retorno-contestacao",
+		label: "Registro de retorno e contestação",
+	},
 	{ id: "B10", slug: "chat-com-ia", label: "Chat com IA" },
 	{ id: "B04", slug: "apoio-operacional", label: "Auxílio da operação" },
 	{ id: "B09", slug: "confirmacao-bilateral", label: "Confirmação bilateral" },

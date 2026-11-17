@@ -79,7 +79,7 @@ A publicação na Vercel inclui PWA, Service Worker e **Web Push real opcional**
 
 Essa evolução depende de configuração, suporte e permissão. Falha do push não desfaz o registro; abrir o aviso não confirma conversa. Instalação e permissão no Android foram relatadas por Gabriel; recebimento com tela bloqueada e validação no iPhone permanecem pendentes. [Ficha do Entregador](https://chama-central.vercel.app/engineering/entregador).
 
-Não há autenticação de produção, banco durável, mapas ou rastreamento. Confirmação bilateral, apoio do Admin, chat com IA, perfis e temas permanecem no backlog. Não houve pesquisa com usuários nem medição de benefício operacional. Publicação não comprova apresentação realizada ou submissão ao Classroom.
+Não há autenticação de produção, banco durável, mapas ou rastreamento. Registro de retorno e contestação (B11), apoio do Admin, chat com IA, perfis e temas permanecem no backlog. O aceite bilateral B09 permanece como alternativa histórica, fora da fase B11. Não houve pesquisa com usuários nem medição de benefício operacional. Publicação não comprova apresentação realizada ou submissão ao Classroom.
 
 ## 8. O que levar para alinhamento com produto
 
@@ -99,3 +99,10 @@ Essas perguntas não impedem o MVP com vínculos fictícios e confirmação manu
 | 16/11 · publicação e revisão final | A evolução pública acrescentou Web Push real. Esta revisão explicita sua divergência do escopo do desafio, mantém o aviso interno simulado como decisão de P04 e detalha P03 e as perguntas de alinhamento. |
 
 O [histórico integral](docs/product/historico-decisoes.md) e os commits preservam escolhas substituídas e suas justificativas. As evidências técnicas estão nas fichas de [Loja](https://chama-central.vercel.app/engineering/loja), [Entregador](https://chama-central.vercel.app/engineering/entregador) e [Admin](https://chama-central.vercel.app/engineering/admin); cada registro vale para a revisão examinada.
+
+
+## 10. Próxima fase documentada · B11 · 17/11/2026
+
+**Briefing definido · implementação pendente.** O [briefing de registro de retorno e contestação](docs/product/briefing-finalizacao-contato.md) define um drawer com sete resultados, estados Pendente/Atendido/Dispensado e contestação pela Loja em até 24 horas corridas do encerramento mais recente. Somente a Loja poderá reabrir; tentativas e impedimentos manterão a pendência, com histórico visível nos três perfis.
+
+A documentação desta fase tem porte P; a implementação futura tem porte G, sem estimativa de prazo ou orçamento. B05 é detalhado dentro de B11. O aceite bilateral B09 permanece como alternativa histórica, fora desta fase. Esta publicação documental não altera P01 nem o comportamento atual dos apps descrito acima. O [histórico](docs/product/historico-decisoes.md) registra a mudança de direção.

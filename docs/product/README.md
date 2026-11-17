@@ -19,4 +19,9 @@ O checkout principal e os componentes publicados têm revisões diferentes. Cons
 
 ## Evoluções
 
-Confirmação bilateral, auxílio do Admin, chat com IA, perfis e temas são propostas de [backlog na Central](https://chama-central.vercel.app/product/backlog), sem prazo ou compromisso de implementação.
+Registro de retorno e contestação (B11), auxílio do Admin, chat com IA, perfis e temas são propostas de [backlog na Central](https://chama-central.vercel.app/product/backlog), sem prazo de implementação. O aceite bilateral B09 permanece como alternativa histórica, fora da fase B11.
+
+
+## Próxima fase documentada · B11
+
+O [briefing de registro de retorno e contestação](briefing-finalizacao-contato.md) reúne o alinhamento de 17/11/2026: drawer com sete resultados, comentários, dispensa separada de atendimento, contestação pela Loja em até 24 horas e acompanhamento pelo Admin. **Briefing definido · implementação pendente.** Documentação de porte P e implementação futura de porte G, sem prazo estimado. B05 é detalhado nessa fase; B09 permanece como alternativa histórica, sem aceite bilateral obrigatório.
