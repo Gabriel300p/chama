@@ -1,0 +1,15 @@
+{
+  "contacts": 60,
+  "stores": {
+    "esquina": 26,
+    "central": 19,
+    "jardim": 15
+  },
+  "closures": {
+    "store_confirmed": 45,
+    "store_dismissed": 6,
+    "legacy_attended": 3,
+    "automatic": 6
+  },
+  "reopened": 5
+}

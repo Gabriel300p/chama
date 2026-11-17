@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-11-17T23:43:39.333Z",
+  "results": [
+    {
+      "target": "central",
+      "rendered": true,
+      "overflow": false,
+      "fonts": "loaded",
+      "fontFamilies": [
+        "Chama Display",
+        "Manrope Variable",
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "brokenImages": 0,
+      "productWrites": 0,
+      "bootstrapRequests": 0
+    },
+    {
+      "target": "loja",
+      "rendered": true,
+      "overflow": false,
+      "fonts": "loaded",
+      "fontFamilies": [
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "brokenImages": 0,
+      "productWrites": 0,
+      "bootstrapRequests": 1
+    },
+    {
+      "target": "entregador",
+      "rendered": true,
+      "overflow": false,
+      "fonts": "loaded",
+      "fontFamilies": [
+        "Manrope",
+        "Bricolage"
+      ],
+      "brokenImages": 0,
+      "productWrites": 0,
+      "bootstrapRequests": 0
+    },
+    {
+      "target": "admin",
+      "rendered": true,
+      "overflow": false,
+      "fonts": "loaded",
+      "fontFamilies": [
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "brokenImages": 0,
+      "productWrites": 0,
+      "bootstrapRequests": 1
+    },
+    {
+      "target": "central-loja",
+      "rendered": true,
+      "overflow": false,
+      "fonts": "loaded",
+      "fontFamilies": [
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "brokenImages": 0,
+      "productWrites": 0,
+      "bootstrapRequests": 1
+    },
+    {
+      "target": "central-entregador",
+      "rendered": true,
+      "overflow": false,
+      "fonts": "loaded",
+      "fontFamilies": [
+        "Manrope",
+        "Bricolage"
+      ],
+      "brokenImages": 0,
+      "productWrites": 0,
+      "bootstrapRequests": 0
+    },
+    {
+      "target": "central-admin",
+      "rendered": true,
+      "overflow": false,
+      "fonts": "loaded",
+      "fontFamilies": [
+        "Chama Display",
+        "Manrope Variable"
+      ],
+      "brokenImages": 0,
+      "productWrites": 0,
+      "bootstrapRequests": 1
+    }
+  ],
+  "errors": []
+}

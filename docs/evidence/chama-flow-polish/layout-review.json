@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Deslize e reabertura lado a lado em 360, 390, 768 e 1440 px",
+    "Cancelar reabertura restaura foco no botão ao lado do deslize",
+    "Modal bloqueia Escape e fechamento durante salvamento e fecha após aceite",
+    "Modal móvel sem violações Axe WCAG A/AA"
+  ],
+  "checkedAt": "2026-11-17T23:34:37.840Z"
+}

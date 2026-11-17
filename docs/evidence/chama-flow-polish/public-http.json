@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-11-17T23:43:27.288Z",
+  "http": [
+    {
+      "target": "loja",
+      "url": "https://chama-loja.vercel.app",
+      "release": {
+        "component": "loja",
+        "revision": "7174f913c036704d1236d3cb35a425aaeba5827b",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T23:32:13.947Z",
+        "apps": [
+          "loja"
+        ],
+        "packageLockVersion": 3
+      },
+      "health": {
+        "status": "ok",
+        "mode": "public",
+        "protocolVersion": 3
+      }
+    },
+    {
+      "target": "entregador",
+      "url": "https://chama-entregador.vercel.app",
+      "release": {
+        "component": "entregador",
+        "revision": "7174f913c036704d1236d3cb35a425aaeba5827b",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T23:32:15.861Z",
+        "apps": [
+          "entregador"
+        ],
+        "packageLockVersion": 3
+      },
+      "health": {
+        "status": "ok",
+        "mode": "public",
+        "protocolVersion": 3
+      }
+    },
+    {
+      "target": "admin",
+      "url": "https://chama-admin.vercel.app",
+      "release": {
+        "component": "admin",
+        "revision": "7174f913c036704d1236d3cb35a425aaeba5827b",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T23:32:17.602Z",
+        "apps": [
+          "admin"
+        ],
+        "packageLockVersion": 3
+      },
+      "health": {
+        "status": "ok",
+        "mode": "public",
+        "protocolVersion": 3
+      }
+    },
+    {
+      "target": "central",
+      "url": "https://chama-central.vercel.app",
+      "release": {
+        "component": "central",
+        "revision": "e8ef8f1bcf390190c5cdf9c7874eae887ad2d6c9",
+        "sourceDirty": false,
+        "builtAt": "2026-11-17T23:35:44.562Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "packageLockVersion": 3
+      },
+      "health": {
+        "status": "ok",
+        "mode": "public",
+        "protocolVersion": 3
+      }
+    }
+  ],
+  "protocol": 3,
+  "oldConsumers": 426,
+  "operationRevision": 27,
+  "contacts": 69,
+  "newExamples": 60
+}

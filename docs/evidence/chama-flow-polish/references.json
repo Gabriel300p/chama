@@ -30,5 +30,37 @@
       "quote": "Deixe apenas a imagem, nome da loja, pedido, icone e horario.",
       "scope": "Recentes do Entregador"
     }
+  ],
+  "captures": [
+    {
+      "path": "docs/evidence/chama-flow-polish/loja-awaiting-desktop.png",
+      "sha256": "192f2b434a1ffe8fb3a7d2b9414745c7b4bd19272a5bc0c117e49d91932d238a",
+      "implementation": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "pixelsInspected": true
+    },
+    {
+      "path": "docs/evidence/chama-flow-polish/loja-final-mobile.png",
+      "sha256": "0f35f0d3806f17d3fc634e82f9a080574976af680d4869d0a94d851a8586b9c6",
+      "implementation": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "pixelsInspected": true
+    },
+    {
+      "path": "docs/evidence/chama-flow-polish/loja-dismiss-mobile.png",
+      "sha256": "bc6d029264eecbb93d14e07152a466be811af969e6df7a0b5f1614ed516577d2",
+      "implementation": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "pixelsInspected": true
+    },
+    {
+      "path": "docs/evidence/chama-flow-polish/courier-recent-mobile.png",
+      "sha256": "fa9e5ba3981fc0b3234e5111cebee18f089e5c65453169b930ea14bbad823fca",
+      "implementation": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "pixelsInspected": true
+    },
+    {
+      "path": "docs/evidence/chama-flow-polish/admin-examples-desktop.png",
+      "sha256": "5a701b5801b4ae34658c938e00fe2e1712d9d6ec66fab25838bbe6d0181a9576",
+      "implementation": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "pixelsInspected": true
+    }
   ]
 }

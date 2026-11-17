@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-17T23:40:21.398Z",
+  "source": "7174f913c036704d1236d3cb35a425aaeba5827b",
+  "runtimeSha256": "0f5fce31ff147c16151310013d81a5818078c160e2fa39f4ca2a386df6c9276d",
+  "oldRevision": 26,
+  "newRevision": 27,
+  "contacts": 69,
+  "settingsPreserved": true,
+  "operationsPreserved": true,
+  "receiptsPreserved": true,
+  "probe": "full snapshot matched",
+  "installed": "full snapshot matched",
+  "addedServices": 0,
+  "comparison": "deep structural equality; JSON object key order is insignificant"
+}

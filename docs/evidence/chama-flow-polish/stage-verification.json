@@ -1,0 +1,74 @@
+[
+  {
+    "target": "central",
+    "id": "dpl_3nsTgS9f9MPoSvsD9nim1QzFrkLT",
+    "url": "https://chama-portfolio-fcnie4e4o-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "central",
+      "revision": "e8ef8f1bcf390190c5cdf9c7874eae887ad2d6c9",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T23:35:44.562Z",
+      "apps": [
+        "docs",
+        "loja",
+        "entregador",
+        "admin",
+        "marca"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 2154,
+    "htmlAndRelease": "matched through authenticated HTTP"
+  },
+  {
+    "target": "loja",
+    "id": "dpl_E8uMcbjNvBiBKRzhcAZgN6pWJFpf",
+    "url": "https://chama-loja-9ogvtinp4-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "loja",
+      "revision": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T23:32:13.947Z",
+      "apps": [
+        "loja"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 17,
+    "htmlAndRelease": "matched through authenticated HTTP"
+  },
+  {
+    "target": "entregador",
+    "id": "dpl_8rV7EvL8kn2ZwrPdzW7AG7wsSkTg",
+    "url": "https://chama-entregador-egeas0isq-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "entregador",
+      "revision": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T23:32:15.861Z",
+      "apps": [
+        "entregador"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 45,
+    "htmlAndRelease": "matched through authenticated HTTP"
+  },
+  {
+    "target": "admin",
+    "id": "dpl_7pMn3MiGti87ZBoWx1PShkWGLLfL",
+    "url": "https://chama-admin-dixdi0bs1-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "admin",
+      "revision": "7174f913c036704d1236d3cb35a425aaeba5827b",
+      "sourceDirty": false,
+      "builtAt": "2026-11-17T23:32:17.602Z",
+      "apps": [
+        "admin"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 69,
+    "htmlAndRelease": "matched through authenticated HTTP"
+  }
+]

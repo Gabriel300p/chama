@@ -10,4 +10,18 @@ Validação local: typecheck, testes, lint, fronteiras, auditoria e build aprova
 
 [Resultados](results.json) · [Loja e deslize](loja-awaiting-desktop.png) · [Modal de reabertura](loja-reopen-mobile.png) · [Modal de dispensa](loja-dismiss-mobile.png) · [Entregador](courier-direct-mobile.png).
 
-Publicação: em preparação; os resultados automatizados não substituem validação com usuários.
+A regressão geral passou em dez cenários, incluindo CSV, teclado, configurações, rotas e recuperação de falhas. Quatro verificações adicionais conferiram a composição do deslize em quatro larguras, o foco ao cancelar e o bloqueio de Escape/fechamento enquanto a dispensa é salva. [Checks nativos](native-checks.json) · [regressão](regression.json) · [modais e composição](layout-review.json) · [Loja móvel](loja-final-mobile.png).
+
+## Publicação
+
+Loja, Entregador, Admin e API publicam a implementação `7174f913c036704d1236d3cb35a425aaeba5827b`. A Central publica `e8ef8f1` e preserva também os ajustes paralelos das ações da Central e dos filtros do Admin. Os arquivos preparados foram comparados integralmente com os deployments antes da promoção; assets imutáveis anteriores, inclusive dos apps embutidos, permanecem disponíveis. A Marca independente não recebeu publicação nesta tarefa.
+
+A atualização partiu do estado vivo na revisão 26, com 69 contatos. Substituiu **somente os 60 exemplos originais intocados**, reconhecidos por comparação completa, e preservou os nove registros adicionais, configurações, quatro operações de criação e dez recibos. A revisão 27 foi comparada integralmente no processo de prova e no serviço instalado. Arquivos completos ficam privados fora do Git; os relatórios contêm contagens e hashes. Houve suspensão breve de gravações, encerrada após a conferência; o ingresso e os demais handlers do host foram preservados. Nenhum serviço externo foi acrescentado.
+
+[Composição dos exemplos](examples.json) · [migração dos exemplos](seed-migration.json) · [conferência instalada](handoff-live.json) · [artefatos](stage-verification.json).
+
+Conferência pública concluída por HTTP e navegador: Central, Loja, Entregador e Admin entregam os artefatos esperados, protocolo 3 e os exemplos renovados. As três rotas embutidas dos apps na Central também foram examinadas. Fontes carregadas, imagens válidas, sem transbordamento ou erros JavaScript; nenhuma escrita de produto no navegador. O POST de bootstrap apenas consulta a sessão comum. O convite de notificações foi fechado localmente, sem ativação de push.
+
+[Leitura pública](public-http.json) · [navegador público](public-browser.json) · [recentes publicados](courier-recent-mobile.png) · [gráfico com os exemplos publicados](admin-examples-desktop.png).
+
+Os checks verificam comportamento e apresentação nos estados examinados; a compreensão operacional com usuários permanece na validação já prevista para o produto.
