@@ -1,4 +1,8 @@
 import { type Contact, contactsInPeriod, hasReopened } from "@chama/domain";
+import {
+	adminContactStatus,
+	contactStatusLabels,
+} from "../../../shared/models/contact-status";
 import { paginateRows } from "../../../shared/models/pagination";
 import type { ContactSearch } from "../schemas/search";
 
@@ -19,7 +23,10 @@ function selectContactRows(
 	const reference = filters.search.trim().toLocaleLowerCase("pt-BR");
 	const filtered = periodContacts.filter(
 		(contact) =>
-			(filters.status === "all" || contact.status === filters.status) &&
+			(filters.status === "all" ||
+				(filters.status === "reopened"
+					? adminContactStatus(contact) === "reopened"
+					: contact.status === filters.status)) &&
 			(filters.reopened !== "yes" || hasReopened(contact)) &&
 			(filters.result === "all" ||
 				(filters.result === "informed"
@@ -42,6 +49,11 @@ function selectContactRows(
 					? Math.max(0, now.getTime() - Date.parse(contact.createdAt))
 					: -1;
 			comparison = waiting(a) - waiting(b);
+		} else if (filters.sort === "status") {
+			comparison = collator.compare(
+				contactStatusLabels[adminContactStatus(a)],
+				contactStatusLabels[adminContactStatus(b)],
+			);
 		} else comparison = collator.compare(a[filters.sort], b[filters.sort]);
 		return comparison * direction || a.id.localeCompare(b.id);
 	});

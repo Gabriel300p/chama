@@ -177,3 +177,40 @@ it("filtra o histórico de reabertura mesmo depois de outra finalização", () =
 	).rows;
 	expect(rows).toEqual([reopened]);
 });
+
+it("trata Reaberta como situação atual e preserva o estado depois de um novo retorno", () => {
+	const events: Contact["events"] = [
+		{
+			id: "reopened-event",
+			kind: "reopened",
+			reason: "not_received",
+			actor: "Z Deli",
+			at: now.toISOString(),
+		},
+	];
+	const data = [
+		contact("pending"),
+		contact("reopened", { events }),
+		contact("closed", { status: "closed", events }),
+		contact("review", { status: "awaiting_store", events }),
+	];
+	const filters = ContactSearchSchema.parse({
+		period: "all",
+		status: "reopened",
+	});
+	expect(selectContacts(data, filters, now).rows.map((c) => c.id)).toEqual([
+		"reopened",
+	]);
+	expect(
+		selectContacts(data, { ...filters, status: "pending" }, now)
+			.rows.map((c) => c.id)
+			.sort(),
+	).toEqual(["pending", "reopened"]);
+	expect(
+		selectContacts(
+			data,
+			{ ...filters, status: "all", sort: "status", direction: "asc" },
+			now,
+		).rows.map((c) => c.id),
+	).toEqual(["review", "pending", "closed", "reopened"]);
+});
