@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "projectId": "prj_3Ob2wv5JYNuFhdEm5Jhh0Q51xioz",
+  "deploymentId": "dpl_3Z4EQqDC3Tnk8re2WTF4T172FCwH",
+  "protection": {
+    "deploymentType": "all_except_custom_domains"
+  }
+}

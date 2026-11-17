@@ -1,0 +1,303 @@
+{
+  "origin": "http://127.0.0.1:4695",
+  "pages": [
+    {
+      "path": "/",
+      "anchors": 5
+    },
+    {
+      "path": "/product/overview",
+      "anchors": 6
+    },
+    {
+      "path": "/product/journey",
+      "anchors": 5
+    },
+    {
+      "path": "/product/decisions",
+      "anchors": 5
+    },
+    {
+      "path": "/rules",
+      "anchors": 1
+    },
+    {
+      "path": "/product/delivery",
+      "anchors": 8
+    },
+    {
+      "path": "/product/traceability",
+      "anchors": 3
+    },
+    {
+      "path": "/product/backlog",
+      "anchors": 5
+    },
+    {
+      "path": "/patterns/contact-request",
+      "anchors": 3
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "anchors": 4
+    },
+    {
+      "path": "/patterns/admin-follow-up",
+      "anchors": 4
+    },
+    {
+      "path": "/patterns/operational-support",
+      "anchors": 4
+    },
+    {
+      "path": "/patterns/store-availability",
+      "anchors": 4
+    },
+    {
+      "path": "/patterns/states",
+      "anchors": 4
+    },
+    {
+      "path": "/design/evolution/entregador",
+      "anchors": 9
+    },
+    {
+      "path": "/brand",
+      "anchors": 4
+    },
+    {
+      "path": "/brand/identidade",
+      "anchors": 5
+    },
+    {
+      "path": "/brand/expressao",
+      "anchors": 5
+    },
+    {
+      "path": "/brand/aplicacoes",
+      "anchors": 2
+    },
+    {
+      "path": "/brand/arquivos",
+      "anchors": 4
+    },
+    {
+      "path": "/brand/evolucao",
+      "anchors": 3
+    },
+    {
+      "path": "/foundations",
+      "anchors": 2
+    },
+    {
+      "path": "/foundations/colors",
+      "anchors": 2
+    },
+    {
+      "path": "/foundations/typography",
+      "anchors": 2
+    },
+    {
+      "path": "/foundations/layout",
+      "anchors": 2
+    },
+    {
+      "path": "/foundations/interaction",
+      "anchors": 3
+    },
+    {
+      "path": "/components",
+      "anchors": 2
+    },
+    {
+      "path": "/components/button",
+      "anchors": 5
+    },
+    {
+      "path": "/components/input",
+      "anchors": 5
+    },
+    {
+      "path": "/components/status",
+      "anchors": 5
+    },
+    {
+      "path": "/components/feedback",
+      "anchors": 5
+    },
+    {
+      "path": "/components/brand",
+      "anchors": 5
+    },
+    {
+      "path": "/components/select",
+      "anchors": 5
+    },
+    {
+      "path": "/components/textarea",
+      "anchors": 5
+    },
+    {
+      "path": "/components/field",
+      "anchors": 5
+    },
+    {
+      "path": "/components/modal",
+      "anchors": 5
+    },
+    {
+      "path": "/components/pagination",
+      "anchors": 5
+    },
+    {
+      "path": "/components/metric-card",
+      "anchors": 5
+    },
+    {
+      "path": "/components/contact-detail",
+      "anchors": 5
+    },
+    {
+      "path": "/components/app-home-header",
+      "anchors": 5
+    },
+    {
+      "path": "/components/dashboard-shell",
+      "anchors": 5
+    },
+    {
+      "path": "/components/state-transition",
+      "anchors": 5
+    },
+    {
+      "path": "/components/data-table",
+      "anchors": 5
+    },
+    {
+      "path": "/components/data-pagination",
+      "anchors": 5
+    },
+    {
+      "path": "/components/text-filter",
+      "anchors": 5
+    },
+    {
+      "path": "/components/select-filter",
+      "anchors": 5
+    },
+    {
+      "path": "/components/filter-toolbar",
+      "anchors": 5
+    },
+    {
+      "path": "/components/column-visibility",
+      "anchors": 5
+    },
+    {
+      "path": "/components/export-csv",
+      "anchors": 5
+    },
+    {
+      "path": "/components/toast",
+      "anchors": 5
+    },
+    {
+      "path": "/components/service-notice",
+      "anchors": 5
+    },
+    {
+      "path": "/engineering/process",
+      "anchors": 12
+    },
+    {
+      "path": "/engineering/architecture",
+      "anchors": 14
+    },
+    {
+      "path": "/engineering/technologies",
+      "anchors": 10
+    },
+    {
+      "path": "/engineering/loja",
+      "anchors": 9
+    },
+    {
+      "path": "/engineering/entregador",
+      "anchors": 9
+    },
+    {
+      "path": "/engineering/admin",
+      "anchors": 9
+    },
+    {
+      "path": "/engineering/central",
+      "anchors": 11
+    },
+    {
+      "path": "/brand/movimento",
+      "anchors": 1
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "anchors": 8
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "anchors": 8
+    }
+  ],
+  "entries": 495,
+  "passed": true
+}

@@ -21,3 +21,15 @@ Referência inspecionada: [home móvel aprovada](../chama-central-cards/home-lig
 Runners: `tools/quality/central-search.mjs` (interação, foco, relevância, sidebar, teclado, temas, viewport e recuperação de falha) e `tools/quality/central-search-index.mjs` (cobertura das páginas e âncoras reais). Os testes unitários cobrem normalização, relevância, palavra IA, prefixos, múltiplos termos, trechos, diversidade, extração e revelação do menu na mesma página. Tipos/lint/testes dos projetos Docs/UI e fronteiras seguem os comandos nativos.
 
 O [builder isolado](build-public.mjs) exige fonte limpa e base pública inalterada, recompila somente a Central e compara todos os arquivos dos apps e do kit. O projeto técnico permanece `chama-portfolio`, com os dois domínios e proteção existentes. A etapa factual final dos apps continua pendente na [continuidade da entrega](../../entrega-chama/central-consolidacao.md).
+
+## Publicado e conferido
+
+Publicado em [chama-central.vercel.app](https://chama-central.vercel.app), fonte `492ba4074274a129c12e90f578f68ca5bcd104da`, implantação `dpl_3Z4EQqDC3Tnk8re2WTF4T172FCwH`, READY e promovida. O endereço anterior continua servindo os mesmos bytes.
+
+[Recibo](publication.json): 1776 arquivos estáticos conferidos contra os UIDs do provedor, configuração de rotas conferida e 91 respostas HTTPS comparadas ao build. Loja, Entregador, Admin, landing e 151 arquivos do kit foram preservados byte a byte. A proteção `all_except_custom_domains` foi mantida; a etapa protegida foi conferida pelo artefato local e hashes do provedor, sem bypass.
+
+[Artefato exato](artifact-browser.json) e [site público](public-browser.json): 13 verificações agrupadas e 16 auditorias Axe cada, sem violações ou erros de página. [Cobertura](index-coverage.json): 74 páginas e 495 entradas com títulos e âncoras conferidos no DOM real. Dez entradas compostas apenas de título foram eliminadas ao retirar a repetição do título no trecho; a cobertura de páginas continua completa. [Regressão de navegação](navigation-regression.json): 12 verificações e oito auditorias. O runner fecha o menu móvel sobreposto antes de acessar links do conteúdo e o reabre para conferir a expansão, sem forçar cliques através da camada.
+
+[Desenvolvimento](development-freshness.json): alterar e restaurar uma fonte atualiza o índice nas duas etapas. [Teclado e link direto](keyboard-deep-link.json): setas/Enter levam ao trecho e o hash inicial abre uma ficha recolhida. [Endereço anterior e redimensionamento](public-legacy.json): pesquisa funcional e menu móvel fechado ao voltar ao desktop. Tipos/lint, 49 testes Docs/UI, fronteiras e build passaram nos comandos nativos.
+
+Capturas públicas inspecionadas: [desktop](search-desktop.png), [celular claro](search-mobile-light.png), [celular escuro](search-mobile-dark.png) e cabeçalhos [desktop](header-desktop.png)/[móvel](header-mobile.png). O JSON de pesquisa e o painel não são requisitados na entrada da página; são carregados ao abrir. Os tamanhos do índice estão no recibo, sem inferir melhoria equivalente de latência ou benefício operacional.

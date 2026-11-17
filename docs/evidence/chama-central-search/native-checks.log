@@ -1,0 +1,94 @@
+
+ NX   Running targets typecheck, lint, test for 2 projects:
+
+- docs
+- chama-ui
+
+
+
+> nx run chama-ui:test  [existing outputs match the cache, left as is]
+
+> vitest run --config packages/ui/vitest.config.ts
+
+(node:1220689) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-central-review
+
+(node:1220742) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1220747) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1220744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1220937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1221302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1221414) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  6 passed (6)
+      Tests  22 passed (22)
+   Start at  13:39:50
+   Duration  42.20s (transform 3.44s, setup 404ms, import 66.78s, tests 20.66s, environment 27.70s)
+
+
+> nx run chama-ui:typecheck  [existing outputs match the cache, left as is]
+
+> tsc -p packages/ui/tsconfig.json
+
+
+> nx run chama-ui:lint  [existing outputs match the cache, left as is]
+
+> biome check packages/ui/src
+
+Checked 78 files in 392ms. No fixes applied.
+
+> nx run docs:test
+
+> vitest run apps/docs/src --environment node
+
+(node:1229449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.9 /root/workspaces/chama-central-review
+
+(node:1229479) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1229486) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1229480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1229509) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1229531) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1229559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1229566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  7 passed (7)
+      Tests  27 passed (27)
+   Start at  13:50:20
+   Duration  2.43s (transform 1.23s, setup 0ms, import 3.32s, tests 395ms, environment 1ms)
+
+
+> nx run docs:lint
+
+> biome check apps/docs/src
+
+Checked 232 files in 755ms. No fixes applied.
+
+> nx run docs:typecheck
+
+> tsc -p apps/docs/tsconfig.json
+
+
+
+
+ NX   Successfully ran targets typecheck, lint, test for 2 projects
+
+Nx read the output from the cache instead of running the command for 3 out of 6 tasks.
+
