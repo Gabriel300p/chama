@@ -190,9 +190,17 @@ try {
 				configurable: true,
 				value: { register: async () => worker, ready: Promise.resolve(worker) },
 			});
+			const notification = {
+				permission:
+					sessionStorage.getItem("qa-initial-permission") ?? "granted",
+				requestPermission: async () => {
+					notification.permission = "denied";
+					return "denied";
+				},
+			};
 			Object.defineProperty(window, "Notification", {
 				configurable: true,
-				value: { permission: "granted" },
+				value: notification,
 			});
 			Object.defineProperty(window, "PushManager", {
 				configurable: true,
@@ -340,6 +348,25 @@ try {
 		);
 		results.push({
 			internalNotice: "dismissed label and opening preserve the terminal state",
+		});
+		await page.evaluate(() => {
+			localStorage.clear();
+			sessionStorage.setItem("qa-initial-permission", "default");
+		});
+		await page.reload();
+		await page
+			.getByRole("button", { name: "Permitir notificações", exact: true })
+			.click();
+		await expect(page.getByRole("alert")).toContainText("não foram permitidos");
+		await page.evaluate(() => {
+			window.Notification.permission = "granted";
+			window.dispatchEvent(new Event("focus"));
+		});
+		await expect.poll(() => subscriptions).toBe(4);
+		await expect(page.getByRole("dialog")).toHaveCount(0);
+		results.push({
+			permissionRecovery:
+				"initial denial followed by grant in settings recovers on focus without reload",
 		});
 	} finally {
 		await context.close();

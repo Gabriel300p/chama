@@ -12,7 +12,7 @@ Ler um aviso, tocar no push ou abrir o discador não registra atendimento. O Ent
 
 ## Permissão, abertura e recuperação
 
-- A permissão inicial é solicitada na ação **Permitir notificações**. Recusar mantém o app disponível; para permitir depois, use os ajustes do navegador ou do aplicativo.
+- A permissão inicial é solicitada na ação **Permitir notificações**. Recusar mantém o app disponível; para permitir depois, use os ajustes do navegador ou do aplicativo. Ao voltar ao Chama, o app reconhece a nova permissão e tenta ativar os avisos.
 - No iPhone, instale na tela de início e abra pelo ícone antes de ativar os avisos. Navegadores sem suporte continuam com o canal interno.
 - O vínculo do aparelho dura duas horas. Com permissão já concedida, o app aberto tenta recuperar um vínculo expirado ou perdido; uma falha é informada e permite nova tentativa. Reiniciar a API perde os vínculos, mesmo quando contatos são conservados por handoff.
 - Tocar no push abre o contato e consulta seu estado atual. Contatos já atendidos ou dispensados continuam no histórico; avisos de outra operação ou de contatos removidos recebem uma explicação. Uma falha de rede permite tentar abrir novamente.

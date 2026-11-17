@@ -1,0 +1,250 @@
+{
+  "results": [
+    {
+      "path": "/product/backlog/registro-retorno-contestacao",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 390,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "linksAndSearch": "passed"
+    },
+    {
+      "path": "/product/backlog/registro-retorno-contestacao",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/chat-com-ia",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/apoio-operacional",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/confirmacao-bilateral",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/perfis-de-usuario",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/temas-claro-escuro",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/cadastros-e-vinculos",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/correcao-de-atendimento",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/periodo-personalizado",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/compreensao-do-fluxo",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/uso-movel",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/operacao-real",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/multiplas-lojas",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/case-de-portfolio",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/pwa-entregador",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog/notificacoes-push",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/delivery",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/engineering/entregador",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "path": "/product/backlog",
+      "width": 1440,
+      "rendered": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "linksAndSearch": "passed"
+    },
+    {
+      "pushRecovery": "initial activation, expiry, failed renewal and explicit retry passed",
+      "redemptions": 3,
+      "invitations": 4
+    },
+    {
+      "internalNotice": "dismissed label and opening preserve the terminal state"
+    }
+  ],
+  "errors": [],
+  "checkedAt": "2026-11-17T22:04:48.173Z"
+}

@@ -173,3 +173,21 @@ it("recupera uma inscrição perdida no vínculo ainda válido", async () => {
 	expect(fixture.redeem).toHaveBeenCalledTimes(1);
 	expect(fixture.requestPermission).not.toHaveBeenCalled();
 });
+
+it("recupera a ativação quando a pessoa permite nos ajustes após uma recusa", async () => {
+	fixture.permission = "default";
+	fixture.requestPermission.mockImplementation(async () => {
+		fixture.permission = "denied";
+		return "denied";
+	});
+	const { result } = renderHook(() => usePushActivation(Participants[0]));
+	await act(async () => {
+		await result.current.activate();
+	});
+	expect(result.current.permission).toBe("denied");
+	fixture.permission = "granted";
+	act(() => window.dispatchEvent(new Event("focus")));
+	await waitFor(() => expect(result.current.active).toBe(true));
+	expect(fixture.requestPermission).toHaveBeenCalledTimes(1);
+	expect(fixture.redeem).toHaveBeenCalledTimes(1);
+});
