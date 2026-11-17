@@ -47,7 +47,7 @@ Atualize o inventário ao alterar dependências ou componentes publicados. Relei
 
 ## Inventário da fonte consolidada
 
-Revisão examinada: 98d5065dad804f52d91906b2beb6e3e58cb90831.
+Revisão examinada: 0255170706dda18dadbefe13eefd5b26aa57f0be.
 
 | Tecnologia | Declarada | Resolvida | Uso |
 | --- | --- | --- | --- |

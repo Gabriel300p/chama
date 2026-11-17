@@ -1,16 +1,16 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-11-17T20:48:37.453Z",
+  "checkedAt": "2026-11-17T22:02:27.119Z",
   "owner": "Gabriel Andrade",
   "environment": "Fonte consolidada da entrega",
   "repository": "https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto",
-  "documentationBase": "98d5065dad804f52d91906b2beb6e3e58cb90831",
+  "documentationBase": "0255170706dda18dadbefe13eefd5b26aa57f0be",
   "sources": [
     {
       "id": "central",
       "label": "Central",
       "url": "https://chama-central.vercel.app",
-      "revision": "98d5065dad804f52d91906b2beb6e3e58cb90831",
+      "revision": "0255170706dda18dadbefe13eefd5b26aa57f0be",
       "sourceDirty": false,
       "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
@@ -18,7 +18,7 @@
       "id": "loja",
       "label": "Loja",
       "url": "https://chama-loja.vercel.app",
-      "revision": "98d5065dad804f52d91906b2beb6e3e58cb90831",
+      "revision": "0255170706dda18dadbefe13eefd5b26aa57f0be",
       "sourceDirty": false,
       "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
@@ -26,7 +26,7 @@
       "id": "entregador",
       "label": "Entregador",
       "url": "https://chama-entregador.vercel.app",
-      "revision": "98d5065dad804f52d91906b2beb6e3e58cb90831",
+      "revision": "0255170706dda18dadbefe13eefd5b26aa57f0be",
       "sourceDirty": false,
       "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
@@ -34,7 +34,7 @@
       "id": "admin",
       "label": "Admin",
       "url": "https://chama-admin.vercel.app",
-      "revision": "98d5065dad804f52d91906b2beb6e3e58cb90831",
+      "revision": "0255170706dda18dadbefe13eefd5b26aa57f0be",
       "sourceDirty": false,
       "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
@@ -42,7 +42,7 @@
       "id": "marca",
       "label": "Marca",
       "url": "https://chama-marca-jade.vercel.app",
-      "revision": "98d5065dad804f52d91906b2beb6e3e58cb90831",
+      "revision": "0255170706dda18dadbefe13eefd5b26aa57f0be",
       "sourceDirty": false,
       "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
@@ -50,7 +50,7 @@
       "id": "api",
       "label": "API",
       "url": "https://chama-central.vercel.app/api/health",
-      "revision": "98d5065dad804f52d91906b2beb6e3e58cb90831",
+      "revision": "0255170706dda18dadbefe13eefd5b26aa57f0be",
       "sourceDirty": false,
       "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     }
