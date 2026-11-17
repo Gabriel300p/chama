@@ -2,6 +2,8 @@
 
 # Arquitetura do Chama
 
+[Refinamento de código e arquitetura em 17/11/2026](code-quality-refinement.md): referência consolidada, organização dos apps, contrato de estilos, fronteiras e evidências de preservação visual.
+
 [Entrega e evidências da reconstrução do solicitante em 16/11/2026](refactor-20261116.md).
 
 [Fechamento do solicitante: tabela, filtros, CSV, toasts e evidências](../entrega-chama/solicitante-demonstracao.md).

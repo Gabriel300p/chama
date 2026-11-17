@@ -1,0 +1,38 @@
+[
+  {
+    "phase": "reference",
+    "width": 390,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "phase": "current",
+    "width": 390,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "phase": "reference",
+    "width": 768,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "phase": "current",
+    "width": 768,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "phase": "reference",
+    "width": 1440,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "phase": "current",
+    "width": 1440,
+    "errors": [],
+    "overflow": false
+  }
+]

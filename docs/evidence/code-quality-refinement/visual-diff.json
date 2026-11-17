@@ -1,0 +1,362 @@
+[
+  {
+    "image": "admin-1440.png",
+    "before": [
+      1440,
+      1000
+    ],
+    "after": [
+      1440,
+      1000
+    ],
+    "pixelsChangedPercent": 0.511
+  },
+  {
+    "image": "admin-390.png",
+    "before": [
+      380,
+      1442
+    ],
+    "after": [
+      380,
+      1442
+    ],
+    "pixelsChangedPercent": 1.032
+  },
+  {
+    "image": "admin-768.png",
+    "before": [
+      758,
+      1433
+    ],
+    "after": [
+      758,
+      1433
+    ],
+    "pixelsChangedPercent": 0.678
+  },
+  {
+    "image": "button-1440.png",
+    "before": [
+      1430,
+      3369
+    ],
+    "after": [
+      1430,
+      3369
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "button-390.png",
+    "before": [
+      380,
+      4268
+    ],
+    "after": [
+      380,
+      4268
+    ],
+    "pixelsChangedPercent": 0.034
+  },
+  {
+    "image": "button-768.png",
+    "before": [
+      758,
+      3979
+    ],
+    "after": [
+      758,
+      3979
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "contacts-1440.png",
+    "before": [
+      1430,
+      1062
+    ],
+    "after": [
+      1430,
+      1062
+    ],
+    "pixelsChangedPercent": 0.049
+  },
+  {
+    "image": "contacts-390.png",
+    "before": [
+      380,
+      1758
+    ],
+    "after": [
+      380,
+      1758
+    ],
+    "pixelsChangedPercent": 0.114
+  },
+  {
+    "image": "contacts-768.png",
+    "before": [
+      758,
+      1124
+    ],
+    "after": [
+      758,
+      1124
+    ],
+    "pixelsChangedPercent": 0.081
+  },
+  {
+    "image": "docs-1440.png",
+    "before": [
+      1430,
+      3218
+    ],
+    "after": [
+      1430,
+      3218
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "docs-390.png",
+    "before": [
+      380,
+      6256
+    ],
+    "after": [
+      380,
+      6256
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "docs-768.png",
+    "before": [
+      758,
+      5630
+    ],
+    "after": [
+      758,
+      5630
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "entregador-1440.png",
+    "before": [
+      1440,
+      2115
+    ],
+    "after": [
+      1440,
+      2115
+    ],
+    "pixelsChangedPercent": 0.037
+  },
+  {
+    "image": "entregador-390.png",
+    "before": [
+      390,
+      2115
+    ],
+    "after": [
+      390,
+      2115
+    ],
+    "pixelsChangedPercent": 0.138
+  },
+  {
+    "image": "entregador-768.png",
+    "before": [
+      768,
+      2115
+    ],
+    "after": [
+      768,
+      2115
+    ],
+    "pixelsChangedPercent": 2.19
+  },
+  {
+    "image": "history-1440.png",
+    "before": [
+      1440,
+      1000
+    ],
+    "after": [
+      1440,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "history-390.png",
+    "before": [
+      390,
+      1000
+    ],
+    "after": [
+      390,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "history-768.png",
+    "before": [
+      768,
+      1000
+    ],
+    "after": [
+      768,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "input-1440.png",
+    "before": [
+      1430,
+      2726
+    ],
+    "after": [
+      1430,
+      2726
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "input-390.png",
+    "before": [
+      380,
+      3260
+    ],
+    "after": [
+      380,
+      3260
+    ],
+    "pixelsChangedPercent": 0.025
+  },
+  {
+    "image": "input-768.png",
+    "before": [
+      758,
+      3101
+    ],
+    "after": [
+      758,
+      3101
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "loja-1440.png",
+    "before": [
+      1430,
+      1010
+    ],
+    "after": [
+      1430,
+      1010
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "loja-390.png",
+    "before": [
+      380,
+      1890
+    ],
+    "after": [
+      380,
+      1890
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "loja-768.png",
+    "before": [
+      758,
+      1713
+    ],
+    "after": [
+      758,
+      1713
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "marca-1440.png",
+    "before": [
+      1425,
+      12637
+    ],
+    "after": [
+      1425,
+      12637
+    ],
+    "pixelsChangedPercent": 0.008
+  },
+  {
+    "image": "marca-390.png",
+    "before": [
+      375,
+      13278
+    ],
+    "after": [
+      375,
+      13278
+    ],
+    "pixelsChangedPercent": 0.015
+  },
+  {
+    "image": "marca-768.png",
+    "before": [
+      753,
+      10289
+    ],
+    "after": [
+      753,
+      10289
+    ],
+    "pixelsChangedPercent": 0.01
+  },
+  {
+    "image": "settings-1440.png",
+    "before": [
+      1440,
+      1000
+    ],
+    "after": [
+      1440,
+      1000
+    ],
+    "pixelsChangedPercent": 0.005
+  },
+  {
+    "image": "settings-390.png",
+    "before": [
+      390,
+      1000
+    ],
+    "after": [
+      390,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "settings-768.png",
+    "before": [
+      768,
+      1000
+    ],
+    "after": [
+      768,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  }
+]

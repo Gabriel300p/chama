@@ -1,0 +1,74 @@
+[
+  {
+    "image": "reference-1440-0.png",
+    "size": [
+      1440,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-1440-1300.png",
+    "size": [
+      1440,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-1440-750.png",
+    "size": [
+      1440,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-390-0.png",
+    "size": [
+      390,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-390-1300.png",
+    "size": [
+      390,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-390-750.png",
+    "size": [
+      390,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-768-0.png",
+    "size": [
+      768,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-768-1300.png",
+    "size": [
+      768,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  },
+  {
+    "image": "reference-768-750.png",
+    "size": [
+      768,
+      1000
+    ],
+    "pixelsChangedPercent": 0.0
+  }
+]
