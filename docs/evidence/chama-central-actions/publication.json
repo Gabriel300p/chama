@@ -1,0 +1,52 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "deploymentId": "dpl_GGv1scZfLDevYnxXKGdsEDfR32xM",
+  "release": {
+    "component": "central",
+    "revision": "b9b78438fcf61d31d3b587e0736710f5a9778143",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T23:33:45.465Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ],
+    "packageLockVersion": 3
+  },
+  "staticFilesVerified": 674,
+  "embeddedAppFilesPreserved": 222,
+  "httpReleaseAndHtmlMatched": true,
+  "browser": {
+    "combinations": [
+      {
+        "width": 1440,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "theme": "dark"
+      },
+      {
+        "width": 390,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "theme": "dark"
+      }
+    ],
+    "errors": [],
+    "checks": [
+      "home action removed",
+      "three orange top-right actions with accessible names and keyboard focus",
+      "all three apps opened in new tabs",
+      "Marca starts with Visão geral",
+      "foundations starts with Explore o sistema and retains five chapters",
+      "icon family panel has teal background and white content",
+      "no horizontal overflow"
+    ]
+  },
+  "checkedAt": "2026-11-17T23:35:11.648Z"
+}
