@@ -1,0 +1,22 @@
+[
+  {
+    "source": "https://chama-central.vercel.app/foundations",
+    "revision": "c81c808c6ec25172e359bf44cc06e024ce8cb048",
+    "capture": "before-system-light.png",
+    "sha256": "997628e0072e59ad88e965881a452b17ef74a3cfe1586cb234c0a90cd0a6ff78",
+    "contribution": "Preservar a composição da abertura e dos acessos, reduzindo a superfície verde.",
+    "inspected": true,
+    "scope": "Chama/Central",
+    "preference": "unassessed"
+  },
+  {
+    "source": "https://chama-central.vercel.app/engineering/central",
+    "revision": "c81c808c6ec25172e359bf44cc06e024ce8cb048",
+    "capture": "before-engineering-dark.png",
+    "sha256": "91306c78856a38bbc0dde9ba3a6cfb20734c656956a18a4f8a0874371578aea3",
+    "contribution": "Neutralizar o resumo repetido entre capítulos, mantendo hierarquia e conteúdo.",
+    "inspected": true,
+    "scope": "Chama/Central",
+    "preference": "unassessed"
+  }
+]

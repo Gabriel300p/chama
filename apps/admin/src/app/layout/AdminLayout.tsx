@@ -47,7 +47,7 @@ function AdminLayout() {
 					<Navigation collapsed={collapsed} />
 					<div className="mt-auto pt-8">
 						<div className={account({ collapsed })}>
-							<span className="grid size-9 shrink-0 place-items-center rounded-full bg-admin-sage/15 text-xs font-semibold text-admin-sage">
+							<span className="grid size-9 shrink-0 place-items-center rounded-full bg-admin-teal/15 text-xs font-semibold text-admin-teal">
 								OP
 							</span>
 							{!collapsed && (
@@ -90,7 +90,7 @@ function AdminLayout() {
 						<span className="flex shrink-0 items-center gap-2 rounded-full bg-secondary/60 px-3 py-2 text-[11px] text-muted-foreground">
 							<FlaskIcon
 								aria-hidden="true"
-								className="size-3.5 text-admin-sage"
+								className="size-3.5 text-admin-teal"
 							/>
 							<span className="sm:hidden">Demo</span>
 							<span className="hidden sm:inline">Dados de demonstração</span>

@@ -1,0 +1,92 @@
+{
+  "baseline": [
+    {
+      "path": "/",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "nodes": [
+            [
+              "a[data-app=\"loja\"]"
+            ],
+            [
+              "a[data-app=\"entregador\"]"
+            ],
+            [
+              "a[data-app=\"admin\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/engineering/central",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "nodes": [
+            [
+              "#navegacao-previsivel > .document-content.\\[\\&_h3\\]\\:text-size-xl.\\[\\&_h3\\]\\:font-semibold > .document-code.\\[\\&_pre\\]\\:\\[font\\:13px\\/1\\.7_ui-monospace\\,SFMono-Regular\\,Menlo\\,monospace\\].\\[\\&_code\\]\\:\\[font\\:inherit\\]:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "changed": [
+    {
+      "path": "/",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "links": [
+    {
+      "slug": "colors",
+      "url": "http://127.0.0.1:49813/foundations/colors",
+      "title": "Cores do sistema"
+    },
+    {
+      "slug": "typography",
+      "url": "http://127.0.0.1:49813/foundations/typography",
+      "title": "Tipografia"
+    },
+    {
+      "slug": "layout",
+      "url": "http://127.0.0.1:49813/foundations/layout",
+      "title": "Espaço e superfícies"
+    },
+    {
+      "slug": "iconography",
+      "url": "http://127.0.0.1:49813/foundations/iconography",
+      "title": "Iconografia"
+    },
+    {
+      "slug": "interaction",
+      "url": "http://127.0.0.1:49813/foundations/interaction",
+      "title": "Estados e movimento"
+    }
+  ],
+  "focus": {
+    "focusVisible": true,
+    "outline": "solid",
+    "color": "rgb(18, 18, 18)",
+    "background": "rgb(234, 88, 12)"
+  },
+  "anchor": "http://127.0.0.1:49813/foundations#fundamentos"
+}

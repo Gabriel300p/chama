@@ -61,19 +61,18 @@ export function FoundationChapterCard({
 				aria-hidden="true"
 				className={cn(
 					"flex h-36 items-center justify-center overflow-hidden border-b border-border sm:h-44",
-					chapter === "colors" &&
-						"bg-editorial-surface text-editorial-foreground",
+					chapter === "colors" && "bg-secondary text-foreground",
 					chapter === "typography" && "bg-identity-cream text-identity-teal",
-					chapter === "layout" && "bg-secondary text-editorial",
+					chapter === "layout" && "bg-secondary text-foreground",
 					chapter === "iconography" && "bg-editorial-soft text-editorial",
-					chapter === "interaction" && "bg-identity-teal text-identity-cream",
+					chapter === "interaction" && "bg-secondary text-foreground",
 				)}
 			>
 				{chapter === "colors" && (
 					<div className="flex -space-x-5">
 						<span className="size-16 rounded-full bg-identity-teal" />
-						<span className="size-16 rounded-full bg-identity-sage ring-4 ring-editorial-surface" />
-						<span className="size-16 rounded-full bg-identity-orange ring-4 ring-editorial-surface" />
+						<span className="size-16 rounded-full bg-identity-sage ring-4 ring-secondary" />
+						<span className="size-16 rounded-full bg-identity-orange ring-4 ring-secondary" />
 					</div>
 				)}
 				{chapter === "typography" && <TextAa size={88} weight="regular" />}
@@ -87,8 +86,8 @@ export function FoundationChapterCard({
 				)}
 				{chapter === "interaction" && (
 					<div className="flex items-center gap-5">
-						<span className="size-4 rounded-full border border-identity-cream" />
-						<span className="h-px w-14 bg-identity-cream/50" />
+						<span className="size-4 rounded-full border border-current" />
+						<span className="h-px w-14 bg-foreground/30" />
 						<span className="size-8 rounded-full bg-identity-sage" />
 						<ArrowUpRight size={32} weight="regular" />
 					</div>

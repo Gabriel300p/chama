@@ -19,7 +19,7 @@ function SettingsPage() {
 			<div className="mb-7 flex items-start gap-3 rounded-2xl bg-admin-cool p-4 text-sm">
 				<InfoIcon
 					aria-hidden="true"
-					className="mt-0.5 size-5 shrink-0 text-admin-sage"
+					className="mt-0.5 size-5 shrink-0 text-admin-teal"
 				/>
 				<p className="text-muted-foreground">
 					{service.subscribe

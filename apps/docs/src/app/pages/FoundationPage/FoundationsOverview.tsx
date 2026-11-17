@@ -13,35 +13,35 @@ export function FoundationsOverview() {
 				<p className="mb-5 text-xs font-semibold uppercase tracking-widest text-brand-link">
 					Design system / Visão do sistema
 				</p>
-				<div className="overflow-hidden rounded-2xl bg-identity-teal text-identity-cream">
+				<div className="overflow-hidden rounded-2xl border border-border bg-card text-foreground">
 					<div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-3 lg:gap-12 lg:p-12">
 						<div className="lg:col-span-2">
-							<p className="mb-8 text-sm font-medium">
+							<p className="mb-8 text-sm font-medium text-muted-foreground">
 								A linguagem visual do Chama
 							</p>
-							<h1 className="max-w-2xl font-display text-4xl font-brand-heading leading-tight tracking-tight sm:text-6xl">
+							<h1 className="max-w-2xl font-display text-4xl font-brand-heading leading-tight tracking-tight text-editorial sm:text-6xl">
 								Uma linguagem.
 								<br />
 								Muitas possibilidades.
 							</h1>
-							<p className="mt-6 max-w-lg text-base leading-relaxed">
+							<p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
 								As decisões que conectam a identidade do Chama às suas
 								interfaces. Uma base para dar forma, organizar informação e
 								tornar cada interação reconhecível.
 							</p>
 						</div>
-						<div className="flex flex-col justify-between gap-8 border-t border-identity-cream/30 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+						<div className="flex flex-col justify-between gap-8 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
 							<p className="font-display text-2xl leading-snug sm:text-3xl">
 								Da intenção
 								<br className="hidden lg:block" /> ao detalhe.
 							</p>
-							<p className="max-w-sm text-sm leading-relaxed">
+							<p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
 								Explore os fundamentos e entenda como cada escolha participa do
 								conjunto.
 							</p>
 							<a
 								href="#fundamentos"
-								className="inline-flex min-h-12 w-fit items-center gap-3 rounded-lg bg-identity-cream px-5 py-3 text-sm font-semibold text-identity-teal transition-colors hover:bg-identity-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-identity-cream motion-reduce:transition-none"
+								className="inline-flex min-h-12 w-fit items-center gap-3 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none"
 							>
 								Conhecer os fundamentos{" "}
 								<ArrowRight size={18} aria-hidden="true" />

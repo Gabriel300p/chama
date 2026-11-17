@@ -1,0 +1,69 @@
+{
+  "origin": "https://chama-central.vercel.app",
+  "release": {
+    "component": "central",
+    "revision": "6743d307d0c0067b00f49b7727061593f86489ff",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T20:18:41.126Z",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ],
+    "packageLockVersion": 3
+  },
+  "results": [
+    {
+      "path": "/foundations",
+      "theme": "light",
+      "title": "Uma linguagem.Muitas possibilidades.",
+      "overflow": false,
+      "summary": null,
+      "hero": "rgb(255, 255, 255)"
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "light",
+      "title": "Clareza para continuar evoluindo.",
+      "overflow": false,
+      "summary": "rgb(239, 239, 239)",
+      "hero": null
+    },
+    {
+      "path": "/product/overview",
+      "theme": "light",
+      "title": "Contexto para quem precisa responder",
+      "overflow": false,
+      "summary": "rgb(239, 239, 239)",
+      "hero": null
+    },
+    {
+      "path": "/foundations",
+      "theme": "dark",
+      "title": "Uma linguagem.Muitas possibilidades.",
+      "overflow": false,
+      "summary": null,
+      "hero": "rgb(23, 25, 27)"
+    },
+    {
+      "path": "/engineering/central",
+      "theme": "dark",
+      "title": "Clareza para continuar evoluindo.",
+      "overflow": false,
+      "summary": "rgb(37, 39, 41)",
+      "hero": null
+    },
+    {
+      "path": "/product/overview",
+      "theme": "dark",
+      "title": "Contexto para quem precisa responder",
+      "overflow": false,
+      "summary": "rgb(37, 39, 41)",
+      "hero": null
+    }
+  ],
+  "mobileOverflow": false,
+  "errors": []
+}

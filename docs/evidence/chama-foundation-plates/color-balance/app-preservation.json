@@ -1,0 +1,77 @@
+[
+  {
+    "path": "/loja/index.html",
+    "unchanged": true,
+    "sha256": "79efb919b9fcba1d1a148e6e9cd2b936bde2124cb3a90741a545207ac8903b94"
+  },
+  {
+    "path": "/loja/assets/favicon-Di0KMHha.svg",
+    "unchanged": true,
+    "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+  },
+  {
+    "path": "/loja/assets/index-oh7dP7fD.js",
+    "unchanged": true,
+    "sha256": "ca0b297a72a03d6847faacb111b993dcafdbc52e32b898a1ee566f3cc9d611ef"
+  },
+  {
+    "path": "/loja/assets/index-DKq1p0-i.css",
+    "unchanged": true,
+    "sha256": "c36dd91466c05c265aae1b58a20168448aaf91fbf1cae3e2ba4d8bccf097af61"
+  },
+  {
+    "path": "/entregador/index.html",
+    "unchanged": true,
+    "sha256": "7b7b9bb16a871aebbba003f5d088e0310b2bd32c6d30ee3710e1b3d2b570b892"
+  },
+  {
+    "path": "/entregador/assets/index-BuQxSTz0.js",
+    "unchanged": true,
+    "sha256": "acea2814070ca281eda510a18ff8d3f5c861ff5edea282d43095a99da0b3a1f7"
+  },
+  {
+    "path": "/entregador/assets/index-o6hbr60Q.css",
+    "unchanged": true,
+    "sha256": "5c0c81cdd3d05f6cc86076f5c4233b0c9705932b92e7d177edc87edd718e9675"
+  },
+  {
+    "path": "/admin/index.html",
+    "unchanged": true,
+    "sha256": "4dc7b54a1790a336e44319c5460f70535a6971af83697dda2ee75466951cf024"
+  },
+  {
+    "path": "/admin/assets/favicon-Di0KMHha.svg",
+    "unchanged": true,
+    "sha256": "74260cd78c30829a71d53648602c82986eea177196e76102e2285f4135acf378"
+  },
+  {
+    "path": "/admin/assets/index-BkLWO0CP.js",
+    "unchanged": true,
+    "sha256": "c6f77964b50d86aba651b9dbc5ac34c894ec869b250148fba9ede548cc32dcfd"
+  },
+  {
+    "path": "/admin/assets/src-DgOlyY5C.js",
+    "unchanged": true,
+    "sha256": "e6f0d5100d12c2e2c292449d15237a6f18f6cb4730af91ce832908dbe2deb2f4"
+  },
+  {
+    "path": "/admin/assets/index-CAnAJ17S.css",
+    "unchanged": true,
+    "sha256": "1305865d0c857f8a0337d062e0d00a330a49c320c46bc05342f9b9b85a69a2ba"
+  },
+  {
+    "path": "/marca/index.html",
+    "unchanged": true,
+    "sha256": "0e19f126fb589c85d1df30b5e8abc4edcaeba8c7e2f03de4bf69bd26e9a8ff54"
+  },
+  {
+    "path": "/marca/assets/index-jU4hprOI.js",
+    "unchanged": true,
+    "sha256": "fb589ddc1bb2f0704e39fbd0d69cd02cec37263a28eb07742b46ce3f35700448"
+  },
+  {
+    "path": "/marca/assets/index-BGf7eJ8h.css",
+    "unchanged": true,
+    "sha256": "428ed7ffbdeaee05f9f4087c742631c8ec4c59fb186d0380ec1e67f6d8691348"
+  }
+]

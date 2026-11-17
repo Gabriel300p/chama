@@ -1,88 +1,41 @@
-# Regras do Chama
+# Decisões do Chama
 
-**Revisão: 17/11/2026.** Fonte: [briefing da WeFit](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view). [Critérios de aceite](docs/product/criterios-aceite.md) · [Histórico de decisões](docs/product/historico-decisoes.md).
+Registro das hipóteses e escolhas feitas durante a construção. As regras fixas estão no [briefing do desafio](https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view); aqui está o raciocínio adotado para completar o que ficou em aberto.
 
-## 1. Perfis e atendimento
+## Hipóteses de partida
 
-- **Loja:** solicita retorno e acompanha o contato, sem acessar o telefone pessoal do entregador.
-- **Entregador:** recebe o contexto e registra o resultado do contato.
-- **Admin:** acompanha registros, indicadores e configurações.
+- Cada loja já tem um entregador associado. Usei vínculos fictícios para permitir o envio direto sem inventar uma integração com pedidos.
+- Quem solicita o retorno informa um telefone no qual consegue atender. O produto não verifica a titularidade desse número.
+- As escolhas abaixo são hipóteses de produto; ainda não foram validadas com usuários.
 
-**Atendido é uma conversa realizada, declarada pelo Entregador.** Ler o aviso ou abrir o discador não confirma atendimento nem solução da entrega. Os perfis são fictícios, sem autenticação.
+## Decisões sobre as quatro pendências
 
-## 2. Regras do desafio
+**P01 · Quando considerar atendido?** Escolhi o relato explícito pelo Entregador no resultado Contato realizado: ele é quem pode declarar que retornou, enquanto leitura, tempo decorrido e abertura do discador não comprovam contato. Atendido não significa problema da entrega resolvido.
 
-| ID | Regra |
-| --- | --- |
-| RN01 | Referência livre, sem consultar ou exigir a existência do pedido. |
-| RN02 | Encaminhamento direto ao entregador associado à loja, sem escolha intermediária. |
-| RN03 | Cada envio aceito cria um registro compartilhado pelos três apps. |
-| RN04 | Aviso ao Entregador pelo canal definido em P04. |
-| RN05 | O Admin consulta todos os contatos e identifica os atendidos. |
-| RN06 | O Admin filtra contatos por status, no mínimo. |
-| RN07 | O telefone de retorno pertence ao solicitante; o telefone interno do entregador aparece somente no Admin. |
-| RN08 | Login não é obrigatório. |
-| RN09 | Cada perfil possui interface e ações próprias. |
+**P02 · Quais filtros oferecer?** Acrescentei busca, loja, entregador e período ao filtro de status, para o Admin localizar uma solicitação e recortar a operação sem percorrer a lista inteira.
 
-## 3. Decisões adotadas
+**P03 · Como tratar o estado vazio?** Usei uma ilustração e a mensagem “Por aqui, tudo em dia.”, explicando que um novo pedido aparecerá ali; carregamento e falha têm estados próprios para não parecerem ausência de demanda.
 
-| ID | Decisão |
-| --- | --- |
-| P01 | Somente o Entregador confirma a conversa, por ação explícita. Somente a Loja pode contestar e reabrir um encerramento em até 24 horas; o Admin acompanha. |
-| P02 | O Admin combina status, busca, loja, entregador e período. Filtrar não remove registros. |
-| P03 | Sem pendências, o Entregador mostra ilustração e orientação: “Por aqui, tudo em dia.” Carregamento e falha têm estados próprios. |
-| P04 | No desafio, o aviso é interno e simulado, sem provedor externo. Registrar o envio não comprova recebimento, leitura ou conversa. |
+**P04 · Como notificar?** Para o teste, escolhi um aviso simulado dentro do app: é simples de implementar, não exige provedor pago nem credenciais e mantém referência, mensagem e telefone no mesmo contexto. A Loja recebe a confirmação do registro; o Entregador precisa estar no app para acompanhar esse canal.
 
-## 4. Solicitação e repetição
+## Mudanças durante a construção
 
-| Campo | Validação |
-| --- | --- |
-| Referência | Obrigatória; 1–40 caracteres. `0` é válido. |
-| Mensagem | Obrigatória; 5–500 caracteres. |
-| Telefone | Obrigatório; DDD e 10 ou 11 dígitos, sem formatação. |
-| Nome | Opcional; até 60 caracteres. Vazio aparece como “Equipe da loja”. |
+- **16/11 · Compartilhamento:** a memória da primeira versão, limitada à mesma aba, deu lugar à API HTTP/SSE para manter Loja, Entregador e Admin sincronizados entre dispositivos. Os dados continuam em memória, sem banco durável.
+- **16/11 · Alcance dos avisos:** a evolução pública acrescentou PWA e Web Push real opcional. Isso vai além do recorte de notificação simulada do desafio; o aviso interno continua disponível sem configuração externa.
+- **17/11 · Revisão de P01:** o gesto de confirmar não explica tentativas sem resposta nem permite corrigir um encerramento indevido. Implementamos o [registro de resultado e contestação pela Loja — B11](docs/product/briefing-finalizacao-contato.md). O fluxo está validado localmente; a publicação é acompanhada no [registro da entrega](docs/evidence/chama-retornos/README.md).
 
-Remover espaços externos. Não verificar existência do pedido ou titularidade do telefone.
+## Como B11 funciona
 
-Revisar antes de enviar. Nome e telefone ficam por loja na sessão; sucesso limpa referência e mensagem. Consultas preservam o rascunho.
+- Deslizar abre o formulário; Registrar salva um dos sete resultados. Contato realizado fica Atendido; dispensa informada fica Dispensado; tentativas e impedimentos continuam Pendentes. Comentário e observação têm até 500 caracteres e são obrigatórios em Outro motivo.
+- Somente a Loja reabre atendimento ou dispensa em até 24 horas corridas inclusivas do encerramento mais recente. Preservar identidade, histórico e espera desde a criação. Uma nova finalização inicia outra janela.
+- Após salvar, o Entregador avança para outro pendente; o único pendente continua em foco atualizado. Falhas preservam os campos, e uma resposta incerta exige consulta antes de repetir. Ações antigas não sobrescrevem reaberturas.
+- A Loja recebe aviso sem perder rascunho ou foco. O Admin consulta os três estados, histórico, CSV e contatos com reabertura; dispensa fica fora da quantidade de conversas e da média de atendimento. Divergência de responsabilidade é conferida com a operação fora do Chama.
 
-Duplicidade entre pendências da mesma loja exige confirmação de reenvio. Comparar referências diferenciando caixa, espaços internos e zeros à esquerda. Contatos atendidos ou dispensados não bloqueiam novo envio.
+## O que levaria ao alinhamento com Produto
 
-Bloquear cliques durante o envio. Repetir a mesma tentativa recupera o registro; reutilizá-la com dados diferentes é rejeitado. Sucesso exige resposta do serviço; falhas preservam campos e respostas incertas exigem reconsulta. Sem fila offline ou reenvio automático. Repetir uma operação aceita não duplica eventos; ações de uma versão antiga são rejeitadas.
+- Como manter os vínculos entre lojas e entregadores atualizados em uma operação real?
+- Qual tempo de espera justifica atenção ou apoio do Admin? Os 15 minutos atuais são uma hipótese.
+- O aviso fora do app precisa alcançar quais dispositivos, com qual custo e garantia de entrega?
+- A janela de 24 horas escolhida para contestação atende à rotina das lojas?
 
-## 5. Administração
-
-- **Consultas:** dashboard, filtros combinados, ordenação, paginação, detalhes e CSV. Lojas e Entregadores são somente leitura.
-- **Pausa por loja:** exige motivo e bloqueia novos contatos no servidor; retomar libera envios sem apagar os anteriores.
-- **Tempo de atenção:** inteiro positivo, inicialmente 15 minutos; destaca pendências, sem confirmação automática ou SLA validado.
-- **Configurações:** salvar no servidor, preservar rascunhos e informar atualizações recebidas. A última escrita aceita prevalece.
-- **Limpar/restaurar:** confirmar antes de afetar toda a operação. Ambos restauram configurações e invalidam tentativas; restaurar repõe exemplos com horários renovados.
-
-Dispensados são contados separadamente e não entram na quantidade de conversas ou na média de atendimento. Reabrir retira o encerramento dos indicadores atuais. Indicadores contam criações no período; pendências incluem qualquer data. Atividade recente usa a última mudança real no período do evento.
-
-## 6. Compartilhamento e memória
-
-Os três apps usam a mesma API HTTP/SSE. Recarregar ou reconectar reconsulta o estado; falhas não substituem a API por dados locais silenciosamente.
-
-A operação pública compartilha até 500 contatos entre dispositivos. Dados ficam na memória do servidor e podem se perder em reinícios. Rascunhos não são persistência operacional. Previews e cenários de revisão são separados do público.
-
-## 7. Recorte de avaliação e evolução publicada
-
-O desafio exige **notificações simuladas**, sem envio externo, banco durável, confirmação automática, histórico de entregas, avaliação do entregador, mapas ou rastreamento. O histórico de solicitações no Admin faz parte do MVP. Para esse recorte, use a [execução local](README.md#executar-localmente) sem configuração de envio externo.
-
-A publicação acrescenta PWA e **Web Push real opcional**, fora do recorte original. Depende de configuração, suporte e permissão; falhar no push não desfaz o contato. Não ativá-lo em um navegador não impede avisos em outros aparelhos da operação compartilhada.
-
-## 8. Registro de retorno e contestação · B11
-
-**Implementado; em validação para publicação.** O [briefing B11](docs/product/briefing-finalizacao-contato.md) define sete resultados. Deslizar abre o drawer; somente Registrar grava a escolha. Comentário e observação têm até 500 caracteres, com espaços externos removidos, e são obrigatórios em Outro motivo.
-
-- Contato realizado: **Atendido**, conversa declarada pelo entregador, sem exigir solução da entrega.
-- A Loja não precisa mais do retorno: **Dispensado**, sem contar como conversa.
-- Loja não atendeu; Responsável indisponível; Problema com o telefone; Esse pedido não é comigo; Outro motivo: **Pendente**. Não reiniciar o contador de espera nem afirmar uma ligação quando houver apenas impedimento.
-- Após salvar, avançar ao próximo pendente, ignorando o recém-registrado quando houver outro. O único pendente continua em foco; o último encerrado leva ao vazio de tudo em dia. Recentes distingue os dois estados finais.
-- A Loja recebe aviso no app sem perder rascunho ou foco. Somente ela reabre Atendido ou Dispensado em até **24 horas corridas inclusivas** do encerramento mais recente, com motivo. Reabrir preserva identidade e histórico; nova finalização renova o prazo.
-- O Admin vê os três estados, histórico, CSV, contatos que já tiveram reabertura e responsabilidade a conferir. A conferência do vínculo acontece fora do Chama.
-
-Cada contato tem versão; cada operação aceita possui recibo e evento estável. Respostas incertas exigem consulta antes de tentar novamente. O protocolo 2 exige recarga dos consumidores antigos e desativa a antiga rota de confirmação.
-
-B05 integra B11; aceite bilateral B09 permanece histórico. Sem expediente, comprovação de ligação, reencaminhamento automático ou nova infraestrutura. Demais propostas estão no [backlog](docs/entrega-chama/backlog-produto.md).
+O [histórico de decisões](docs/product/historico-decisoes.md) preserva as etapas anteriores e suas justificativas.

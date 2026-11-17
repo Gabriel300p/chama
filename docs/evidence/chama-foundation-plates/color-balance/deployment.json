@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_2oNrsMzw4AsW7x1RdAbtjZPrXcve",
+    "url": "https://chama-portfolio-h9lhgr2eo-gabriel300ps-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/gabriel300ps-projects/chama-portfolio/2oNrsMzw4AsW7x1RdAbtjZPrXcve",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_2oNrsMzw4AsW7x1RdAbtjZPrXcve",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment chama-portfolio-h9lhgr2eo-gabriel300ps-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel git connect --scope gabriel300ps-projects --cwd /root/workspaces/chama-color-balance/output/deploy/central",
+      "when": "Automatically deploy changes on every push"
+    },
+    {
+      "command": "vercel curl https://chama-portfolio-h9lhgr2eo-gabriel300ps-projects.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect chama-portfolio-h9lhgr2eo-gabriel300ps-projects.vercel.app --scope gabriel300ps-projects --cwd /root/workspaces/chama-color-balance/output/deploy/central",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope gabriel300ps-projects --cwd /root/workspaces/chama-color-balance/output/deploy/central",
+      "when": "Promote to production"
+    }
+  ]
+}

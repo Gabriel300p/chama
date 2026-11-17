@@ -4,10 +4,7 @@ export function ProductChoices() {
 		<div className="@container">
 			<div className="grid gap-6 @2xl:grid-cols-3">
 				{Choices.map((choice, index) => (
-					<article
-						key={choice.title}
-						className="rounded-xl bg-editorial-soft p-5 sm:p-6"
-					>
+					<article key={choice.title} className="rounded-xl bg-card p-5 sm:p-6">
 						<span className="text-xs font-medium text-editorial">
 							0{index + 1}
 						</span>

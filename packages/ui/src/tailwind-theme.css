@@ -25,6 +25,7 @@
 	--color-admin-shell: var(--admin-shell, var(--card));
 	--color-admin-cream: var(--admin-cream, var(--foreground));
 	--color-admin-sage: var(--admin-sage, var(--foreground));
+	--color-admin-teal: var(--admin-teal, var(--foreground));
 	--color-admin-selection: var(--admin-selection, var(--secondary));
 	--shadow-admin-nav: var(--admin-nav-light, none);
 	--shadow-admin-shell: var(--admin-shell-light, none);
