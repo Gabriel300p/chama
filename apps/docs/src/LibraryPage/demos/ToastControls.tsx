@@ -1,5 +1,7 @@
-import { Button, Select } from "@chama/ui";
-import { type ToastType, useToast } from "@chama/ui/composites";
+import { Button } from "@chama/ui/button";
+import { Select } from "@chama/ui/select";
+import { useToast } from "@chama/ui/toast";
+import type { ToastType } from "@chama/ui/toast-types";
 import { useState } from "react";
 
 function ToastControls() {

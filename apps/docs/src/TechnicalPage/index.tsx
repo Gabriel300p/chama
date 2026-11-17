@@ -1,10 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import {
-	TechnicalDocuments,
-	technicalSections,
-} from "../content/technical-documents";
+import { TechnicalDocuments } from "../content/technical-documents";
 import { DocPage } from "../DocPage";
 import { DocumentContent } from "../DocumentContent";
+import { NotFound } from "../NotFound";
 import { ArchitectureMap } from "./ArchitectureMap";
 import { TechnicalArchive } from "./TechnicalArchive";
 import { TechnicalContext } from "./TechnicalContext";
@@ -15,7 +13,7 @@ function TechnicalPage() {
 	const path = useLocation({ select: (location) => location.pathname });
 	const document = TechnicalDocuments[path];
 	const hash = useLocation({ select: (location) => location.hash });
-	if (!document) return null;
+	if (!document) return <NotFound />;
 	return (
 		<DocPage
 			category="Engenharia / Fichas técnicas"
@@ -27,7 +25,7 @@ function TechnicalPage() {
 					title: "Versão e escopo",
 					content: <TechnicalContext />,
 				},
-				...technicalSections(document.markdown).map((section) => ({
+				...document.sections.map((section) => ({
 					id: section.id,
 					title: section.title,
 					content: (

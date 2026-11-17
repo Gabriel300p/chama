@@ -1,6 +1,7 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useScroll, useTransform } from "framer-motion";
 import { useRef, useSyncExternalStore } from "react";
 import { type IllustrationKey, illustrations } from "./layers";
+import { SceneLayers } from "./SceneLayers";
 
 function subscribeCompact(listener: () => void) {
 	const query = window.matchMedia("(max-width: 1023px)");
@@ -55,29 +56,11 @@ export function ScrollScene({
 	);
 	return (
 		<div ref={ref} className="relative h-full w-full" data-scroll-scene={app}>
-			<motion.img
-				data-scene-layer="base"
-				className="absolute inset-0 h-full w-full object-contain"
-				src={item.base}
-				width="768"
-				height="768"
-				alt=""
-				decoding="async"
-				draggable="false"
+			<SceneLayers
+				app={app}
 				onError={onError}
-				style={{ y: baseY, rotate: baseRotation }}
-			/>
-			<motion.img
-				data-scene-layer="detail"
-				className="absolute inset-0 h-full w-full object-contain"
-				src={item.detail}
-				width="768"
-				height="768"
-				alt=""
-				decoding="async"
-				draggable="false"
-				onError={onError}
-				style={{ x: detailX, y: detailY, rotate: detailRotation }}
+				baseStyle={{ y: baseY, rotate: baseRotation }}
+				detailStyle={{ x: detailX, y: detailY, rotate: detailRotation }}
 			/>
 		</div>
 	);

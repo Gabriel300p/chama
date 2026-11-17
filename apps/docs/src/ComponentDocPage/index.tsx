@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { SOURCE } from "../content/source";
 import { DocPage } from "../DocPage";
-import { SOURCE } from "../navigation";
 
 function ComponentDocPage({
 	name,

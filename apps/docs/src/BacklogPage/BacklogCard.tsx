@@ -1,4 +1,4 @@
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/utils";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { BacklogHighlights } from "../content/backlog-highlights";

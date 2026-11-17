@@ -1,14 +1,9 @@
-import { useSyncExternalStore } from "react";
+import { useContext } from "react";
+import { MotionPreferenceContext } from "../motion-preference/context";
 
-const query = "(prefers-reduced-motion: reduce)";
-function subscribe(listener: () => void) {
-	const media = window.matchMedia(query);
-	media.addEventListener("change", listener);
-	return () => media.removeEventListener("change", listener);
-}
-const getSnapshot = () => window.matchMedia(query).matches;
-// The installed Motion hook captures the initial preference only. Subscribe to
-// matchMedia here so a system preference change also stops mounted animations.
 export function useMotionPreference() {
-	return useSyncExternalStore(subscribe, getSnapshot);
+	const reduced = useContext(MotionPreferenceContext);
+	if (reduced === undefined)
+		throw new Error("MotionPreferenceProvider ausente");
+	return reduced;
 }

@@ -1,4 +1,4 @@
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/utils";
 
 export function ShowcaseCapture({
 	src,

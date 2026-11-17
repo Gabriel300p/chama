@@ -1,4 +1,5 @@
-import { Button, ContactDetail } from "@chama/ui";
+import { Button } from "@chama/ui/button";
+import { ContactDetail } from "@chama/ui/contact-detail";
 
 import { useState } from "react";
 

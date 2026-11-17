@@ -10,13 +10,14 @@ import { DemoWalkthrough } from "../DemoWalkthrough";
 import { DiagramExplorer } from "../DiagramExplorer";
 import { DocPage } from "../DocPage";
 import { DocumentContent } from "../DocumentContent";
+import { NotFound } from "../NotFound";
 import { SourceNote } from "../SourceNote";
 
 function ExpandedPage() {
 	const path = useLocation({ select: (location) => location.pathname });
 	const document = ExpandedDocuments[path];
 	const summary = ChapterSummaries[path];
-	if (!document) return null;
+	if (!document) return <NotFound />;
 	return (
 		<DocPage
 			key={path}

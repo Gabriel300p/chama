@@ -1,4 +1,4 @@
-import { cn } from "@chama/ui";
+import { cn } from "@chama/ui/utils";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useMotionPreference } from "../BrandMotion/useMotionPreference";

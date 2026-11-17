@@ -1,4 +1,4 @@
-import { Textarea } from "@chama/ui";
+import { Textarea } from "@chama/ui/textarea";
 import { useId, useState } from "react";
 export function TextareaDemo() {
 	const id = useId();

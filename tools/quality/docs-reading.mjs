@@ -110,6 +110,28 @@ try {
 		Navigation.length,
 		"unique menu paths",
 	);
+	const closed = await nav
+		.locator("button[aria-controls]")
+		.evaluateAll((buttons) =>
+			buttons.every(
+				(button) => button.getAttribute("aria-expanded") === "false",
+			),
+		);
+	assert.equal(closed, true, "all groups and sections start closed");
+	async function openBranch(entry) {
+		const group = nav.getByRole("button", { name: entry.group, exact: true });
+		if ((await group.getAttribute("aria-expanded")) !== "true")
+			await group.click();
+		if (entry.section) {
+			const section = nav.getByRole("button", {
+				name: entry.section,
+				exact: true,
+			});
+			if ((await section.getAttribute("aria-expanded")) !== "true")
+				await section.click();
+		}
+	}
+	await openBranch({ group: "Produto" });
 	await expect(
 		nav.getByRole("button", { name: "Entrega", exact: true }),
 	).toHaveCount(0);
@@ -137,10 +159,9 @@ try {
 			await geometry(`home/${width}`);
 			await expect(page.locator(".app-card")).toHaveCount(3);
 			for (const image of await page.locator(".app-card img").all())
-				assert.equal(
-					await image.evaluate((e) => e.complete && e.naturalWidth > 0),
-					true,
-				);
+				await expect
+					.poll(() => image.evaluate((e) => e.complete && e.naturalWidth > 0))
+					.toBe(true);
 		}
 		for (const theme of ["light", "dark"]) {
 			await page.evaluate(
@@ -179,6 +200,18 @@ try {
 		await page.setViewportSize({ width: 1440, height: 1100 });
 		for (const entry of Navigation.filter((i) => i.path !== "/")) {
 			await visit(entry.path);
+			assert.equal(
+				await nav
+					.locator("button[aria-controls]")
+					.evaluateAll((buttons) =>
+						buttons.every(
+							(button) => button.getAttribute("aria-expanded") === "false",
+						),
+					),
+				true,
+				entry.path + " starts closed",
+			);
+			await openBranch(entry);
 			await expect(nav.locator('[aria-current="page"]')).toHaveAttribute(
 				"href",
 				entry.path,
@@ -243,12 +276,17 @@ try {
 	await expect(page).toHaveURL(`${origin}/components/button`);
 	await page.reload();
 	await expect(
+		nav.getByRole("button", { name: "Design", exact: true }),
+	).toHaveAttribute("aria-expanded", "false");
+	await openBranch({ group: "Design", section: "Componentes" });
+	await expect(
 		nav.getByRole("link", { name: "Button", exact: true }),
 	).toBeVisible();
 	await page.setViewportSize({ width: 390, height: 1000 });
 	await visit("/components/button");
 	const toggle = page.getByRole("button", { name: "Menu", exact: true });
 	await toggle.click();
+	await openBranch({ group: "Design", section: "Componentes" });
 	await expect(
 		nav.getByRole("link", { name: "Button", exact: true }),
 	).toBeVisible();
@@ -256,6 +294,7 @@ try {
 	await expect(toggle).toBeFocused();
 	await expect(toggle).toHaveAttribute("aria-expanded", "false");
 	await toggle.click();
+	await openBranch({ group: "Produto" });
 	await expect(
 		nav.getByRole("button", { name: "Produto", exact: true }),
 	).toHaveAttribute("aria-expanded", "true");
@@ -300,6 +339,7 @@ try {
 	);
 	await expect(page.locator(".docs-breadcrumbs")).toContainText("Produto");
 	await toggle.click();
+	await openBranch({ group: "Produto" });
 	await expect(
 		nav.getByRole("link", { name: "Backlog e evoluções", exact: true }),
 	).toHaveAttribute("aria-current", "page");

@@ -1,6 +1,6 @@
 import rules from "../../../../docs/product/rules.md?raw";
+import { SOURCE } from "../content/source";
 import { DocPage } from "../DocPage";
-import { SOURCE } from "../navigation";
 
 function RulesPage() {
 	return (

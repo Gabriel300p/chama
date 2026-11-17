@@ -1,4 +1,4 @@
-import { Input } from "@chama/ui";
+import { Input } from "@chama/ui/input";
 
 import { useId, useState } from "react";
 

@@ -7,12 +7,17 @@ import technologiesDownload from "../../../../docs/engineering/technologies-comp
 import aiTemplate from "../../../../docs/templates/ficha-ia.md?url&no-inline";
 import architectureTemplate from "../../../../docs/templates/ficha-tecnica.md?url&no-inline";
 import technologiesTemplate from "../../../../docs/templates/ficha-tecnologias.md?url&no-inline";
+import {
+	type DocumentSection,
+	splitSections,
+} from "../DocumentContent/split-sections";
 
 interface TechnicalDocument {
 	kind: "architecture" | "technologies" | "ai";
 	title: string;
 	description: string;
 	markdown: string;
+	sections: DocumentSection[];
 	download: string;
 	template: string;
 }
@@ -23,6 +28,7 @@ const TechnicalDocuments: Record<string, TechnicalDocument> = {
 		description:
 			"Como um contato atravessa as camadas, chega às três experiências e permanece coerente na demonstração pública.",
 		markdown: architecture,
+		sections: splitSections(architecture),
 		download: architectureDownload,
 		template: architectureTemplate,
 	},
@@ -32,6 +38,7 @@ const TechnicalDocuments: Record<string, TechnicalDocument> = {
 		description:
 			"O papel de cada tecnologia, as versões verificadas e os limites das escolhas que sustentam o Chama.",
 		markdown: technologies,
+		sections: splitSections(technologies),
 		download: technologiesDownload,
 		template: technologiesTemplate,
 	},
@@ -41,26 +48,11 @@ const TechnicalDocuments: Record<string, TechnicalDocument> = {
 		description:
 			"Onde a IA participou, como houve decisão e revisão humana e o que existe — ou ainda é proposta — dentro do produto.",
 		markdown: ai,
+		sections: splitSections(ai),
 		download: aiDownload,
 		template: aiTemplate,
 	},
 };
 
-// The Markdown is the editable source; headings also define the chapter navigation.
-function technicalSections(markdown: string) {
-	return markdown
-		.split(/^## /m)
-		.slice(1)
-		.map((section) => {
-			const newline = section.indexOf("\n");
-			const title = section.slice(0, newline).trim();
-			const id = title
-				.normalize("NFD")
-				.replace(/[\u0300-\u036f]/g, "")
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, "-")
-				.replace(/-$/, "");
-			return { id, title, markdown: section.slice(newline + 1).trim() };
-		});
-}
-export { TechnicalDocuments, technicalSections };
+export { TechnicalDocuments };
+export { splitSections as technicalSections } from "../DocumentContent/split-sections";

@@ -1,4 +1,6 @@
-import { Button, Input, Modal } from "@chama/ui";
+import { Button } from "@chama/ui/button";
+import { Input } from "@chama/ui/input";
+import { Modal } from "@chama/ui/modal";
 
 import { useId, useState } from "react";
 

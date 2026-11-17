@@ -1,4 +1,4 @@
-import { Button } from "@chama/ui";
+import { Button } from "@chama/ui/button";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { currentRevision } from "../content/courier-evolution";

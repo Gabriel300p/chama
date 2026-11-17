@@ -1,5 +1,10 @@
 /** Stable editorial summaries. Feature-by-feature reconciliation belongs to the final delivery review. */
 export const ReadingSummaries: Record<string, readonly string[]> = {
+	"/engineering/central": [
+		"Todos os grupos começam fechados; a pessoa escolhe o que expandir.",
+		"Páginas e exemplos carregam sob demanda, preservando as URLs e a direção visual.",
+		"Antes/depois e medições distinguem melhorias verificadas de hipóteses.",
+	],
 	"/product/overview": [
 		"Um pedido de retorno reúne quem chamou, o assunto e o telefone da loja.",
 		"Loja, Entregador e Operação compartilham o contexto, com tarefas diferentes.",

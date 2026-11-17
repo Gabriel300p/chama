@@ -1,4 +1,4 @@
-import { Button } from "@chama/ui";
+import { Button } from "@chama/ui/button";
 import { PaperPlaneTilt } from "@phosphor-icons/react";
 import { useState } from "react";
 

@@ -173,3 +173,7 @@ O capítulo `/engineering/loja` segue a composição editorial existente de Entr
 ## Central · demonstração de Entregador e Admin · 16/11/2026
 
 Gabriel aprovou o padrão da Loja e pediu sua aplicação a Entregador e Admin. Acrescentou “Só cuidado com os textos. Uma pessoa vai ler isso”, rejeitando detalhes de auditoria na apresentação. Os três capítulos agora usam textos editoriais próprios, com problema, experiência, exemplos de código e resultados; os relatórios completos permanecem em downloads. Capturas reais, roteiro e hierarquia seguem a Loja inspecionada. A preferência é específica a estas páginas da Central. [Escopo, fontes e validação](../evidence/chama-engineering-showcases/README.md).
+
+## Central · código e qualidade · 17/11/2026
+
+Gabriel confirmou a avaliação de toda a Central e a aplicação das melhorias, documentadas na própria Central e no repositório. Confirmou também que todos os grupos e submenus devem iniciar fechados, inclusive em links diretos. A abertura passa a ser manual; a escolha persiste apenas durante a navegação SPA. A revisão reaproveita os componentes editoriais e a direção visual atual, com ícones apenas nas seções e landing discreta no rodapé. As camadas WebP já utilizadas nas ilustrações também fornecem a composição estática. Não há novas ilustrações ou escolha estética global. [Diagnóstico, exemplos e validação](../evidence/chama-central-review/README.md).

@@ -1,0 +1,283 @@
+{
+  "origin": "http://127.0.0.1:4682",
+  "at": "2026-11-16T23:39:13.756Z",
+  "checks": [
+    "home: six widths, three app cards, seven chapter summaries, both themes, layout and accessibility",
+    "all 57 menu destinations: title, active branch, nested menu, breadcrumb and reading order",
+    "nested menus by keyboard; mobile Menu/Escape/focus; history/forward/reload",
+    "seven legacy presentation URLs redirect to the corresponding Central chapters",
+    "decisions precede conventions; PWA statement corrected; walkthrough absorbed; unknown URL handled"
+  ],
+  "audits": [
+    {
+      "name": "//light",
+      "violations": []
+    },
+    {
+      "name": "/product/overview/light",
+      "violations": []
+    },
+    {
+      "name": "/product/journey/light",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions/light",
+      "violations": []
+    },
+    {
+      "name": "/brand/light",
+      "violations": []
+    },
+    {
+      "name": "/engineering/process/light",
+      "violations": []
+    },
+    {
+      "name": "/engineering/architecture/light",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery/light",
+      "violations": []
+    },
+    {
+      "name": "//dark",
+      "violations": []
+    },
+    {
+      "name": "/product/overview/dark",
+      "violations": []
+    },
+    {
+      "name": "/product/journey/dark",
+      "violations": []
+    },
+    {
+      "name": "/product/decisions/dark",
+      "violations": []
+    },
+    {
+      "name": "/brand/dark",
+      "violations": []
+    },
+    {
+      "name": "/engineering/process/dark",
+      "violations": []
+    },
+    {
+      "name": "/engineering/architecture/dark",
+      "violations": []
+    },
+    {
+      "name": "/product/delivery/dark",
+      "violations": []
+    },
+    {
+      "name": "journey/walkthrough-expanded",
+      "violations": []
+    }
+  ],
+  "geometry": [
+    {
+      "name": "home/320",
+      "overflow": false,
+      "left": 20,
+      "right": 300,
+      "width": 280,
+      "footerLeft": 20,
+      "footerRight": 300
+    },
+    {
+      "name": "home/390",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "home/768",
+      "overflow": false,
+      "left": 264,
+      "right": 740,
+      "width": 476,
+      "footerLeft": 264,
+      "footerRight": 740
+    },
+    {
+      "name": "home/1024",
+      "overflow": false,
+      "left": 280,
+      "right": 980,
+      "width": 700,
+      "footerLeft": 280,
+      "footerRight": 980
+    },
+    {
+      "name": "home/1440",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "home/1920",
+      "overflow": false,
+      "left": 528,
+      "right": 1628,
+      "width": 1100,
+      "footerLeft": 528,
+      "footerRight": 1628
+    },
+    {
+      "name": "//light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "/product/overview/light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "/product/journey/light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "/product/decisions/light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "/brand/light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "/engineering/process/light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "/engineering/architecture/light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "/product/delivery/light",
+      "overflow": false,
+      "left": 288,
+      "right": 1388,
+      "width": 1100,
+      "footerLeft": 288,
+      "footerRight": 1388
+    },
+    {
+      "name": "//dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "/product/overview/dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "/product/journey/dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "/product/decisions/dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "/brand/dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "/engineering/process/dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "/engineering/architecture/dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    },
+    {
+      "name": "/product/delivery/dark",
+      "overflow": false,
+      "left": 20,
+      "right": 370,
+      "width": 350,
+      "footerLeft": 20,
+      "footerRight": 370
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

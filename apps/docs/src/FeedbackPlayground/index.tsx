@@ -1,4 +1,4 @@
-import { Feedback } from "@chama/ui";
+import { Feedback } from "@chama/ui/feedback";
 import { useId, useState } from "react";
 
 function FeedbackPlayground() {

@@ -1,4 +1,6 @@
-import { Button, Input, Status } from "@chama/ui";
+import { Button } from "@chama/ui/button";
+import { Input } from "@chama/ui/input";
+import { Status } from "@chama/ui/status";
 import { Link, useLocation } from "@tanstack/react-router";
 import { DocPage } from "../DocPage";
 import type { DocPageProps } from "../DocPage/types";

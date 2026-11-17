@@ -1,7 +1,7 @@
 import fontCss from "@chama/assets/fonts.css?raw";
 import reference from "@chama/assets/tokens/ui-dark.json";
-import { Button } from "@chama/ui";
 import themeCss from "@chama/ui/brand-theme.css?raw";
+import { Button } from "@chama/ui/button";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { getTheme, subscribeTheme } from "../theme";
 

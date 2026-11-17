@@ -1,4 +1,6 @@
-import { FilterToolbar, SelectFilter, TextFilter } from "@chama/ui/composites";
+import { FilterToolbar } from "@chama/ui/filter-toolbar";
+import { SelectFilter } from "@chama/ui/select-filter";
+import { TextFilter } from "@chama/ui/text-filter";
 import { useState } from "react";
 
 function FilterToolbarDemo() {

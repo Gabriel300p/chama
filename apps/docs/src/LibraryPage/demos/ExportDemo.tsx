@@ -1,4 +1,5 @@
-import { downloadCsv, ExportCsv, serializeCsv } from "@chama/ui/composites";
+import { downloadCsv, serializeCsv } from "@chama/ui/csv";
+import { ExportCsv } from "@chama/ui/export-csv";
 import { useState } from "react";
 
 function ExportDemo() {

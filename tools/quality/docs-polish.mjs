@@ -92,7 +92,7 @@ try {
 				false,
 			);
 			const cardImages = page.locator(".app-card img");
-			await expect(cardImages).toHaveCount(3);
+			await expect(cardImages).toHaveCount(6);
 			await expect
 				.poll(() =>
 					cardImages.evaluateAll((items) =>
@@ -128,7 +128,10 @@ try {
 			).toHaveAttribute("aria-expanded", "false");
 			await expect(
 				nav.getByRole("button", { name: "Experiência de uso", exact: true }),
-			).toHaveAttribute("aria-expanded", "true");
+			).toHaveAttribute("aria-expanded", "false");
+			await nav
+				.getByRole("button", { name: "Experiência de uso", exact: true })
+				.click();
 			for (const name of [
 				"Solicitar contato",
 				"Retornar e confirmar",
@@ -249,6 +252,8 @@ try {
 		name: "Experiência de uso",
 		exact: true,
 	});
+	await expect(patterns).toHaveAttribute("aria-expanded", "false");
+	await patterns.click();
 	const closing = await disclosureFrames(patterns);
 	assert.ok(closing.some((f) => f.height > 0) && closing.at(-1).height < 1);
 	assert.ok(
@@ -276,7 +281,7 @@ try {
 	await patterns.click();
 	await expect(patterns).toHaveAttribute("aria-expanded", "true");
 	await patterns.click();
-	const panel = page.locator('[id="nav-Experiência-de-uso"]');
+	const panel = page.locator('[id="nav-experience"]');
 	await expect(panel).toHaveAttribute("inert", "");
 	await expect
 		.poll(() => panel.evaluate((e) => e.getBoundingClientRect().height))

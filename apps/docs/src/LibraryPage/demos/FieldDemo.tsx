@@ -1,4 +1,6 @@
-import { Button, Field, Input } from "@chama/ui";
+import { Button } from "@chama/ui/button";
+import { Field } from "@chama/ui/field";
+import { Input } from "@chama/ui/input";
 import { useId, useState } from "react";
 export function FieldDemo() {
 	const id = useId();

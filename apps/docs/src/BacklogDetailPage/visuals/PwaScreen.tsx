@@ -1,4 +1,4 @@
-import { Brand } from "@chama/ui";
+import { Brand } from "@chama/ui/brand";
 import { ArrowRightIcon, GlobeIcon, WifiHighIcon } from "@phosphor-icons/react";
 import { ScreenFrame } from "./ScreenFrame";
 

@@ -2,9 +2,6 @@ import type { Entry } from "./catalog";
 
 export const ExtendedEntries: Record<string, Entry> = {
 	"/components/data-table": {
-		name: "DataTable",
-		description:
-			"Tabela controlada com ordenação, colunas e apresentação móvel.",
 		usage:
 			"Comparar registros já preparados pelo app. Filtragem, ordenação e paginação dos dados pertencem à composição; a tabela emite as ações.",
 		variants: [
@@ -41,9 +38,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: '<DataTable columns={columns} data={sortedRows}\n  sorting={sorting} onSortingChange={setSorting}\n  getRowId={(row) => row.id} caption="Contatos"\n  renderMobile={(row) => <ContactRow item={row} />} />',
 	},
 	"/components/data-pagination": {
-		name: "DataPagination",
-		description:
-			"Adaptador da paginação B-Boss, com total, páginas numeradas e tamanho controlado.",
 		usage:
 			"Paginar tabelas ou listas com total conhecido. A composição mantém página e tamanho coerentes ao mudar o filtro ou o total.",
 		variants: [
@@ -75,9 +69,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: "<DataPagination page={page} pageSize={size} total={32}\n  onPageChange={setPage}\n  onPageSizeChange={(size) => { setSize(size); setPage(1); }} />",
 	},
 	"/components/text-filter": {
-		name: "TextFilter",
-		description:
-			"Busca textual da B-Boss com nome acessível e ação de limpeza.",
 		usage:
 			"Receber uma busca em listas e tabelas. A composição aplica a consulta e decide se deve sincronizá-la com a URL.",
 		variants: [
@@ -105,9 +96,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: '<TextFilter aria-label="Buscar contatos" value={search}\n  onChange={setSearch} placeholder="Referência ou mensagem" />',
 	},
 	"/components/select-filter": {
-		name: "SelectFilter",
-		description:
-			"Adaptador do Funnel da B-Boss: opções pesquisáveis em popover.",
 		usage:
 			"Restringir uma consulta por uma categoria conhecida. O app fornece as opções, inclusive a escolha para não restringir.",
 		variants: [
@@ -130,9 +118,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: '<SelectFilter label="Situação" value={status} onChange={setStatus}\n  options={[{ value: "all", label: "Todas" }]} />',
 	},
 	"/components/filter-toolbar": {
-		name: "FilterToolbar",
-		description:
-			"Composição de filtros com chips removíveis e limpeza conjunta.",
 		usage:
 			"Reunir controles que refinam o mesmo conjunto. Os chips tornam as restrições ativas visíveis; o app mantém os valores e callbacks.",
 		variants: [
@@ -156,8 +141,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: "<FilterToolbar chips={chips} onReset={resetFilters}>\n  <TextFilter value={search} onChange={setSearch} />\n</FilterToolbar>",
 	},
 	"/components/column-visibility": {
-		name: "ColumnVisibility",
-		description: "Menu de colunas opcionais com restauração de padrões.",
 		usage:
 			"Personalizar uma tabela mantendo as colunas necessárias. A seleção é controlada pelo app e pode ser aplicada também à exportação.",
 		variants: [
@@ -182,9 +165,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: "<ColumnVisibility modal={false} columns={columns}\n  onChange={changeVisibility} onReset={restoreColumns} />",
 	},
 	"/components/export-csv": {
-		name: "ExportCsv",
-		description:
-			"Ação de exportação acompanhada de utilitários para gerar CSV.",
 		usage:
 			"Exportar o conjunto escolhido pela composição. O botão não consulta dados; serializeCsv e downloadCsv são utilitários separados.",
 		variants: [
@@ -217,8 +197,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: '<ExportCsv disabled={rows.length === 0}\n  onExport={() => downloadCsv(serializeCsv(rows, columns), "contatos.csv")} />',
 	},
 	"/components/toast": {
-		name: "Toast",
-		description: "Avisos transitórios com tipos semânticos, ação e fechamento.",
 		usage:
 			"Comunicar resultados sem interromper a tarefa. Monte ToastProvider uma vez e use useToast nos handlers; o provider já inclui ToastViewport em portal.",
 		variants: [
@@ -248,8 +226,6 @@ export const ExtendedEntries: Record<string, Entry> = {
 		code: 'const { showToast } = useToast();\nshowToast({ type: "success", title: "Retorno solicitado",\n  message: "Referência registrada." });\n// Envolva a aplicação em <ToastProvider>.',
 	},
 	"/components/service-notice": {
-		name: "ServiceNotice",
-		description: "Aviso discreto de conexão, reconexão ou cenário isolado.",
 		usage:
 			"Explicar quando atualizações podem estar desatualizadas ou quando um cenário não compartilha dados. Recebe o estado, sem estabelecer conexão por conta própria.",
 		variants: [

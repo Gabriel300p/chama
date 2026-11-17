@@ -33,13 +33,7 @@
 	display: grid;
 	grid-template-columns: 240px minmax(0, 1fr);
 }
-.docs-nav {
-	padding: 32px 20px;
-	border-right: 1px solid var(--border);
-}
-.docs-nav > div {
-	margin-bottom: 24px;
-}
+
 .docs-nav :where(div) > p {
 	font-size: 11px;
 	font-weight: 700;
@@ -379,14 +373,7 @@
 	.docs-layout {
 		display: block;
 	}
-	.docs-nav {
-		display: none;
-		border-right: 0;
-		border-bottom: 1px solid var(--border);
-	}
-	.docs-nav[data-open="true"] {
-		display: block;
-	}
+
 	.docs-nav-note {
 		display: none;
 	}
@@ -467,21 +454,7 @@
 .docs-layout {
 	grid-template-columns: 256px minmax(0, 1fr);
 }
-.docs-nav {
-	position: sticky;
-	top: 80px;
-	align-self: start;
-	height: calc(100dvh - 80px);
-	overflow-y: auto;
-	padding: 24px 16px;
-}
-.docs-nav > .docs-nav-group {
-	margin-bottom: 12px;
-}
-.docs-nav .docs-nav-home {
-	margin-bottom: 24px;
-	font-weight: 700;
-}
+
 .docs-nav-note {
 	padding-top: 16px;
 }
@@ -832,12 +805,7 @@
 	.docs-layout {
 		display: block;
 	}
-	.docs-nav {
-		position: static;
-		height: auto;
-		max-height: calc(100dvh - 80px);
-		overflow: auto;
-	}
+
 	.docs-breadcrumbs {
 		margin-bottom: 24px;
 	}

@@ -9,19 +9,7 @@
 .docs-layout main {
 	padding: 40px 44px 28px;
 }
-.docs-nav {
-	padding: 24px 12px;
-}
-.docs-nav .docs-nav-home {
-	margin-bottom: 8px;
-}
-.docs-nav .docs-nav-caption {
-	font-size: 10px;
-	text-transform: uppercase;
-	letter-spacing: 0.09em;
-	color: var(--muted-foreground);
-	padding: 0 14px 16px;
-}
+
 .docs-page {
 	grid-template-columns: minmax(0, 780px) 160px;
 	gap: 48px;
@@ -312,9 +300,7 @@
 	.docs-section h2 {
 		font-size: 24px;
 	}
-	.docs-nav {
-		padding: 20px;
-	}
+
 	.docs-pagination {
 		gap: 20px;
 	}
