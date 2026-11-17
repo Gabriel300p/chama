@@ -1,0 +1,32 @@
+[
+  {
+    "source": "https://wise.design/direction",
+    "originalCapture": "/var/lib/pandora/browser-tools/users/981/evidence/9f666405168db802635b407b/page-2026-11-17T18-31-54-353Z.png",
+    "capture": "docs/evidence/chama-foundation-plates/references/wise-direction.png",
+    "sha256": "bfc1c48ee0317f4f575e434c260f302a1b15a036c932dc03c28914393849e47a",
+    "contribution": "Entrada visual para os fundamentos: representação do assunto antes da documentação.",
+    "project": "chama",
+    "preference": "unassessed",
+    "inspected": true
+  },
+  {
+    "source": "https://base.uber.com/6d2425e9f/p/976582-typography-10",
+    "originalCapture": "/var/lib/pandora/browser-tools/users/981/evidence/9f666405168db802635b407b/page-2026-11-17T18-32-26-819Z.png",
+    "capture": "docs/evidence/chama-foundation-plates/references/uber-typography.png",
+    "sha256": "48fdbbf23df616763e4f0f0cff712fc3c44ab0132f0fdfc05245ac09184afe22",
+    "contribution": "Amostras tipográficas amplas e separação entre visão visual e especificações.",
+    "project": "chama",
+    "preference": "unassessed",
+    "inspected": true
+  },
+  {
+    "source": "https://atlassian.design/foundations/color",
+    "originalCapture": "/var/lib/pandora/browser-tools/users/981/evidence/9f666405168db802635b407b/page-2026-11-17T18-32-05-937Z.png",
+    "capture": "docs/evidence/chama-foundation-plates/references/atlassian-color.png",
+    "sha256": "311f5409ec493e7a5e7914f6b1f714c562b4459723d83b28f280bb9f843eb63b",
+    "contribution": "Anatomia visual da cor e relação entre cor e função; a seção Color roles também foi inspecionada ao vivo.",
+    "project": "chama",
+    "preference": "unassessed",
+    "inspected": true
+  }
+]

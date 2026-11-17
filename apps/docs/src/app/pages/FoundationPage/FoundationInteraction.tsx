@@ -1,0 +1,108 @@
+import { CheckCircle, Clock } from "@phosphor-icons/react";
+import { FoundationBoard } from "./FoundationBoard";
+import { FoundationLayout } from "./FoundationLayout";
+import { MotionBoard } from "./MotionBoard";
+import { TechnicalDetails } from "./TechnicalDetails";
+
+export function FoundationInteraction() {
+	return (
+		<FoundationLayout
+			label="Interação"
+			title="Estados e movimento"
+			description="Foco, estados e movimento tornam a interface compreensível enquanto ela muda. A pessoa mantém o controle do ritmo."
+		>
+			<FoundationBoard
+				id="continuidade"
+				number="01"
+				title="Transição de conteúdo"
+				description="O estado muda dentro de uma área estável. A entrada usa 240 ms e deslocamento de 8 px; a preferência de movimento reduzido apresenta o resultado imediatamente."
+			>
+				<MotionBoard />
+				<TechnicalDetails title="Ver movimento e redução de animação">
+					<p>
+						A transição demonstrativa usa 240 ms com Framer Motion, já presente
+						no Chama. A Loja também usa transições de painel de 240 ms e ajuste
+						de tamanho de 280 ms. Os tempos variam conforme a interação; não
+						existe uma duração única para os apps.
+					</p>
+					<p className="mt-4">
+						A preferência de movimento reduzido é respeitada inclusive se mudar
+						com a página aberta: o conteúdo continua acessível, sem
+						deslocamento. Não há carrossel automático nem envio de dados nesta
+						demonstração.
+					</p>
+				</TechnicalDetails>
+			</FoundationBoard>
+			<FoundationBoard
+				id="foco"
+				number="02"
+				title="O próximo passo também é visível no teclado."
+				description="Use Tab para chegar à ação abaixo. O contorno identifica o foco sem depender do mouse; Enter leva à prancha de estados."
+			>
+				<div className="flex min-h-64 flex-col justify-between gap-8 rounded-2xl bg-card p-6 ring-1 ring-border sm:rounded-3xl sm:p-10">
+					<p className="font-display text-3xl sm:text-4xl">
+						Tab → foco.
+						<br />
+						Enter → próximo passo.
+					</p>
+					<div className="flex flex-wrap items-center gap-5">
+						<a
+							href="#estados"
+							className="inline-flex min-h-12 items-center rounded-lg bg-secondary px-6 text-sm font-semibold underline underline-offset-4"
+						>
+							Ver a prancha de estados →
+						</a>
+						<span className="text-xs text-muted-foreground">
+							O destaque aparece ao navegar pelo teclado.
+						</span>
+					</div>
+				</div>
+				<TechnicalDetails title="Ver critérios de acessibilidade">
+					<ul className="list-disc space-y-3 pl-5">
+						<li>
+							Contorno de foco de 2 px, afastado 3 px, no tema da Central.
+						</li>
+						<li>
+							Botões nativos respondem a Enter e Espaço; links navegam com
+							Enter.
+						</li>
+						<li>
+							Controles com rótulos persistentes e mensagens de erro associadas.
+						</li>
+						<li>
+							Diálogos preservam o foco dentro da camada e o devolvem ao
+							acionador ao fechar.
+						</li>
+						<li>
+							Rótulos, mensagens e áreas de interação continuam legíveis no
+							celular.
+						</li>
+					</ul>
+				</TechnicalDetails>
+			</FoundationBoard>
+			<FoundationBoard
+				id="estados"
+				number="03"
+				title="A palavra completa o sinal."
+				description="A espera e a confirmação mantêm texto e ícone. A cor reforça o significado, sem ser a única informação."
+			>
+				<div className="grid overflow-hidden rounded-2xl border border-border bg-card sm:grid-cols-2 sm:rounded-3xl">
+					<div className="p-6 sm:p-10">
+						<Clock size={36} aria-hidden="true" />
+						<p className="mt-8 font-display text-2xl">Aguardando retorno</p>
+						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+							O estado pendente mantém seu nome e um ícone de espera.
+						</p>
+					</div>
+					<div className="bg-secondary p-6 sm:p-10">
+						<CheckCircle size={36} aria-hidden="true" />
+						<p className="mt-8 font-display text-2xl">Conversa confirmada</p>
+						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+							O estado de sucesso combina símbolo e palavra.
+						</p>
+					</div>
+				</div>
+			</FoundationBoard>
+		</FoundationLayout>
+	);
+}

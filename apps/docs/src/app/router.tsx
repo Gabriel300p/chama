@@ -16,6 +16,7 @@ import {
 } from "../shared/content/backlog-routes";
 import { LegacyPresentationRoutes } from "../shared/content/legacy-presentation";
 import { DocsRoot } from "./layout/DocsRoot";
+import { ComponentEntries } from "./navigation/component-registry";
 import { PageRegistry } from "./navigation/page-registry";
 import { PageViews } from "./navigation/page-views";
 
@@ -75,6 +76,16 @@ const router = createRouter({
 	scrollRestoration: ({ location }) => isBacklogPath(location.pathname),
 	scrollRestorationBehavior: "instant",
 	routeTree: rootRoute.addChildren([
+		...["/components", ...ComponentEntries.map((entry) => entry.path)].map(
+			(path) =>
+				createRoute({
+					getParentRoute: () => rootRoute,
+					path,
+					beforeLoad: () => {
+						throw redirect({ to: "/foundations", replace: true });
+					},
+				}),
+		),
 		...LegacyPresentationRoutes.map(({ path, to }) =>
 			createRoute({
 				getParentRoute: () => rootRoute,

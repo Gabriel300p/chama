@@ -1,0 +1,17 @@
+[
+  {
+    "path": "docs/evidence/loja-phone-toast/form-desktop.png",
+    "sha256": "8817fe80c87d192c0766da75ab7e2c264ca4e7cee5529089926c861a4366df10",
+    "kind": "existing-controlled-scenario-capture"
+  },
+  {
+    "path": "docs/evidence/chama-engineering-showcases/courier-conversation.png",
+    "sha256": "283eab630dabb7f5e1884403ff89b4ca258f5524698d98828fc485e2b1ad57f1",
+    "kind": "existing-controlled-scenario-capture"
+  },
+  {
+    "path": "docs/evidence/chama-engineering-showcases/admin-dashboard.png",
+    "sha256": "4f9fb8fe1731786b0b3950a9becb52d315ddf717395aa5520d2056e692f382a3",
+    "kind": "existing-controlled-scenario-capture"
+  }
+]

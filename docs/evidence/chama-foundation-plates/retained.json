@@ -1,0 +1,22 @@
+{
+  "admin": {
+    "files": 47,
+    "identical": true
+  },
+  "loja": {
+    "files": 16,
+    "identical": true
+  },
+  "entregador": {
+    "files": 35,
+    "identical": true
+  },
+  "marca": {
+    "files": 180,
+    "identical": true
+  },
+  "kit": {
+    "files": 151,
+    "identical": true
+  }
+}

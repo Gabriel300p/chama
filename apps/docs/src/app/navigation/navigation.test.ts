@@ -16,15 +16,39 @@ import {
 import { PageGroups, PageRegistry, PageSections } from "./page-registry";
 import { readingContext } from "./reading-context";
 
-it("preserves every existing menu URL, label and category, adding the Central and creative-process chapters", () => {
-	for (const before of baseline) {
-		const after = PagesByPath.get(before.path);
-		expect(after).toMatchObject(before);
+it("separates Brand and Design system with direct chapter links and no usage catalog", () => {
+	for (const page of baseline) {
+		if (
+			page.path.startsWith("/foundations") ||
+			page.path.startsWith("/components") ||
+			page.path.startsWith("/brand") ||
+			page.path === "/design/evolution/entregador"
+		)
+			continue;
+		expect(PagesByPath.get(page.path)).toMatchObject(page);
 	}
-	expect(Navigation.length).toBe(baseline.length + 2);
-	expect(PagesByPath.get("/engineering/central")?.label).toBe(
-		"Central: código e qualidade",
-	);
+	const brand = MenuGroups.find((group) => group.id === "brand");
+	const system = MenuGroups.find((group) => group.id === "design");
+	expect(brand?.label).toBe("Marca");
+	expect(system?.label).toBe("Design system");
+	expect(brand?.sections).toEqual([]);
+	expect(system?.sections).toEqual([]);
+	expect(system?.items.map((page) => page.path)).toEqual([
+		"/foundations",
+		"/foundations/colors",
+		"/foundations/typography",
+		"/foundations/layout",
+		"/foundations/iconography",
+		"/foundations/interaction",
+	]);
+	expect(
+		brand?.items.every(
+			(page) =>
+				page.path.startsWith("/brand") ||
+				page.path === "/design/creative-process",
+		),
+	).toBe(true);
+	expect(PagesByPath.has("/components")).toBe(false);
 	expect(new Set(PageRegistry.map((page) => page.id)).size).toBe(
 		PageRegistry.length,
 	);
@@ -32,6 +56,7 @@ it("preserves every existing menu URL, label and category, adding the Central an
 		PageRegistry.length,
 	);
 });
+
 it("every page belongs to declared groups and sections; the tree covers all menu leaves once", () => {
 	const groups = new Set<string>(PageGroups.map((group) => group.id)),
 		sections = new Set<string>(PageSections.map((section) => section.id));
@@ -51,6 +76,10 @@ it("every page belongs to declared groups and sections; the tree covers all menu
 	);
 	expect(Object.keys(LibraryEntries).length).toBe(library.length);
 	for (const entry of library) expect(LibraryEntries[entry.path]).toBeDefined();
+	for (const entry of ComponentEntries) {
+		expect(Navigation.some((page) => page.path === entry.path)).toBe(false);
+		expect(PageRegistry.some((page) => page.path === entry.path)).toBe(false);
+	}
 });
 it("resolves sequential reading, all 15 backlog neighbors and unknown URLs", () => {
 	for (const [index, page] of ReadingOrder.entries()) {
@@ -73,4 +102,6 @@ it("resolves sequential reading, all 15 backlog neighbors and unknown URLs", () 
 	expect(readingContext("/inexistente").current).toBeUndefined();
 	expect(readingContext("/inexistente").before).toBeUndefined();
 	expect(PagesByPath.has("/brand/movimento")).toBe(true);
+	expect(PagesByPath.has("/design/creative-process")).toBe(true);
+	expect(PagesByPath.has("/engineering/central")).toBe(true);
 });

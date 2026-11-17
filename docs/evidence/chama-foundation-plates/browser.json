@@ -1,0 +1,387 @@
+{
+  "observedAt": "2026-11-17",
+  "sourceBase": "492ba4074274a129c12e90f578f68ca5bcd104da",
+  "origin": "http://127.0.0.1:51955",
+  "audits": [
+    {
+      "route": "/foundations",
+      "theme": "light",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "light",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "light",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "light",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "light",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "light",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "theme": "light",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 3,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "theme": "dark",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "dark",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "dark",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "dark",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "dark",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "dark",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "theme": "dark",
+      "width": 390,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 3,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "theme": "dark",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "dark",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "dark",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "dark",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "dark",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 1,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "dark",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 0,
+      "brokenImages": 0,
+      "violations": []
+    },
+    {
+      "route": "/components",
+      "theme": "dark",
+      "width": 1440,
+      "current": 1,
+      "headings": 1,
+      "overflow": false,
+      "images": 3,
+      "brokenImages": 0,
+      "violations": []
+    }
+  ],
+  "interactions": {
+    "passed": true,
+    "checks": [
+      "Keyboard details and scrolling",
+      {
+        "download": "/var/lib/pandora-visual-browser/tmp/playwright-artifacts-uQyE5h/b69230f4-af99-498e-96c8-07003d279538",
+        "filename": "chama-ui-dark.json",
+        "theme": "dark"
+      },
+      {
+        "motionReplay": true,
+        "livePreference": true,
+        "animations": 1
+      },
+      "Focus, anchor and reload",
+      {
+        "search": true,
+        "results": [
+          "Design / Fundamentos / Iconografia\nPequenos sinais. Ações reconhecíveis.\nChama · Design system / Fundamentos Ícones ajudam a percorrer a interface e distinguir participantes, ações e estados. O texto mantém o significado explícito. Conhecer a identidade da marca …",
+          "Design / Fundamentos / Iconografia\nPequenos sinais. Ações reconhecíveis. / Uma família, diferentes papéis.\n01 / CHAMA Uma seleção de Phosphor Icons usada na linguagem do Chama. As amostras ampliadas revelam o traço; na interface, o tamanho acompanha o texto e o controle. Loja Reconhecer quem …",
+          "Design / Fundamentos / Iconografia\nPequenos sinais. Ações reconhecíveis. / O ícone aponta. O texto explica.\n02 / CHAMA Uma seta acompanha a ação. Um relógio acompanha a espera. A confirmação tem símbolo e palavra; o significado permanece além da cor. Participante Z Deli Tempo Aguardando há 12 min …"
+        ],
+        "destination": "http://127.0.0.1:51955/foundations/iconography"
+      }
+    ]
+  },
+  "legacy": [
+    {
+      "path": "/components/brand",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/select",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/textarea",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/field",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/modal",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/pagination",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/metric-card",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/contact-detail",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/app-home-header",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/dashboard-shell",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/state-transition",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/data-table",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/data-pagination",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/text-filter",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/select-filter",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/filter-toolbar",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/column-visibility",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/export-csv",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/toast",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/service-notice",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/button",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/input",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/status",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    },
+    {
+      "path": "/components/feedback",
+      "target": "http://127.0.0.1:51955/components",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
