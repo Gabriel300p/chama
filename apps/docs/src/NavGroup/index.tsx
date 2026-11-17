@@ -9,12 +9,14 @@ function NavGroup({
 	onNavigate,
 	openIds,
 	onToggle,
+	onReveal,
 }: {
 	group: NavigationGroup;
 	path: string;
 	onNavigate: () => void;
 	openIds: ReadonlySet<string>;
 	onToggle: (id: string) => void;
+	onReveal: (id: string) => void;
 }) {
 	return (
 		<div className="docs-nav-group mb-3 shrink-0">
@@ -24,6 +26,7 @@ function NavGroup({
 				icon={group.id}
 				open={openIds.has(`nav-${group.id}`)}
 				onToggle={() => onToggle(`nav-${group.id}`)}
+				onReveal={onReveal}
 			>
 				{group.items.map((item) => (
 					<NavPageLink
@@ -40,6 +43,7 @@ function NavGroup({
 						section={section}
 						openIds={openIds}
 						onToggle={onToggle}
+						onReveal={onReveal}
 						path={path}
 						onNavigate={onNavigate}
 					/>

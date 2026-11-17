@@ -5,10 +5,12 @@ export function AnimatedNavContent({
 	id,
 	open,
 	children,
+	onReveal,
 }: {
 	id: string;
 	open: boolean;
 	children: ReactNode;
+	onReveal: (id: string) => void;
 }) {
 	const reduced = useMotionPreference();
 	return (
@@ -18,6 +20,7 @@ export function AnimatedNavContent({
 			aria-hidden={!open}
 			inert={!open}
 			initial={false}
+			onAnimationComplete={open ? () => onReveal(id) : undefined}
 			animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
 			transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
 			className="overflow-hidden"

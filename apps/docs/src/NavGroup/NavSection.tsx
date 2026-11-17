@@ -7,12 +7,14 @@ export function NavSection({
 	onNavigate,
 	openIds,
 	onToggle,
+	onReveal,
 }: {
 	section: NavigationSection;
 	path: string;
 	onNavigate: () => void;
 	openIds: ReadonlySet<string>;
 	onToggle: (id: string) => void;
+	onReveal: (id: string) => void;
 }) {
 	return (
 		<div
@@ -25,6 +27,7 @@ export function NavSection({
 				icon={section.id}
 				open={openIds.has(`nav-section-${section.id}`)}
 				onToggle={() => onToggle(`nav-section-${section.id}`)}
+				onReveal={onReveal}
 				nested
 			>
 				{section.items.map((item) => (

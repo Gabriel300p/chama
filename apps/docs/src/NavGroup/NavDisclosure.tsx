@@ -13,6 +13,7 @@ export function NavDisclosure({
 	children,
 	open,
 	onToggle,
+	onReveal,
 	nested = false,
 }: {
 	id: string;
@@ -21,6 +22,7 @@ export function NavDisclosure({
 	children: ReactNode;
 	open: boolean;
 	onToggle: () => void;
+	onReveal: (id: string) => void;
 	nested?: boolean;
 }) {
 	const reduced = useMotionPreference();
@@ -55,7 +57,7 @@ export function NavDisclosure({
 					<CaretDownIcon size={13} />
 				</motion.span>
 			</button>
-			<AnimatedNavContent id={id} open={open}>
+			<AnimatedNavContent id={id} open={open} onReveal={onReveal}>
 				{children}
 			</AnimatedNavContent>
 		</>
