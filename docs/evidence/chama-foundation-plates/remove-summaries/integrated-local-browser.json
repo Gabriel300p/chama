@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "path": "/engineering/central",
+      "title": "Clareza para continuar evoluindo.",
+      "summaryCards": 0,
+      "overflow": false
+    },
+    {
+      "path": "/product/overview",
+      "title": "Contexto para quem precisa responder",
+      "summaryCards": 0,
+      "overflow": false
+    },
+    {
+      "path": "/brand",
+      "title": "Uma identidade para aproximar.",
+      "summaryCards": 0,
+      "overflow": false
+    },
+    {
+      "path": "/patterns/return-and-confirm",
+      "title": "Retornar e confirmar conversa",
+      "summaryCards": 0,
+      "overflow": false
+    },
+    {
+      "path": "/rules",
+      "title": "Regras e decisões",
+      "summaryCards": 0,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "release": {
+    "component": "central",
+    "revision": "d369325d36f1c4cf3c5f09ed272394f48d8ac77a",
+    "sourceDirty": false,
+    "builtAt": "2026-11-17T20:57:05.651288+00:00",
+    "apps": [
+      "docs",
+      "loja",
+      "entregador",
+      "admin",
+      "marca"
+    ],
+    "packageLockVersion": 3,
+    "updatedApps": [
+      "docs"
+    ],
+    "previousCentralRevision": "b8a3563a4299e0864daa07e45ed251d455aee9b8",
+    "retainedAppsRevision": "b8a3563a4299e0864daa07e45ed251d455aee9b8"
+  }
+}
