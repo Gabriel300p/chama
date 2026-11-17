@@ -2,20 +2,17 @@ import { type Contact, contactStatusLabel } from "@chama/domain";
 import { ArrowLeftIcon, ClockIcon, EyeIcon } from "@phosphor-icons/react";
 import { useId } from "react";
 import { formatRequestedAt } from "../model/history";
-import { waitingLabel } from "../model/waiting";
 
 function PendingRequestRow({
 	contact,
 	open,
 	selected,
 	disabled,
-	now,
 }: {
 	contact: Contact;
 	open: (id: string) => void;
 	selected: boolean;
 	disabled: boolean;
-	now: number;
 }) {
 	const ActionIcon = selected ? EyeIcon : ArrowLeftIcon;
 	const statusId = useId();
@@ -51,25 +48,29 @@ function PendingRequestRow({
 							{contact.reference}
 						</span>
 					</span>
-					<ActionIcon
-						size={18}
-						className="mt-1 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-						aria-hidden="true"
-					/>
+					<span className="ml-auto grid shrink-0 justify-items-end gap-2">
+						<time
+							dateTime={contact.createdAt}
+							title={`Solicitado em ${formatRequestedAt(contact.createdAt)}`}
+							className="text-xs tabular-nums text-muted-foreground"
+						>
+							{new Date(contact.createdAt).toLocaleTimeString("pt-BR", {
+								timeZone: "America/Sao_Paulo",
+								hour: "2-digit",
+								minute: "2-digit",
+							})}
+						</time>
+						<ActionIcon
+							size={18}
+							className="text-muted-foreground transition-colors group-hover:text-foreground"
+							aria-hidden="true"
+						/>
+					</span>
 				</span>
 				<span className="grid min-w-0 gap-1">
 					<span className="line-clamp-2 break-words text-sm leading-relaxed text-muted-foreground">
 						{contact.message}
 					</span>
-					<time
-						dateTime={contact.createdAt}
-						title={`Solicitado em ${formatRequestedAt(contact.createdAt)}`}
-						className="text-xs tabular-nums text-muted-foreground"
-					>
-						{contact.status === "awaiting_store"
-							? "Retorno informado · confirme o resultado"
-							: waitingLabel(contact.createdAt, now)}
-					</time>
 				</span>
 			</button>
 		</li>

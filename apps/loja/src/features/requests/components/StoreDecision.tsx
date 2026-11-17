@@ -13,11 +13,17 @@ import {
 	type StoreDecisionData,
 	storeDecisionSchema,
 } from "@chama/domain";
+import { SwipeToConfirm } from "@chama/ui";
 import { Button } from "@chama/ui/button";
+import { Modal } from "@chama/ui/modal";
 import { Textarea } from "@chama/ui/textarea";
 import { useToast } from "@chama/ui/toast";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useId, useRef, useState } from "react";
+import {
+	ArrowCounterClockwiseIcon,
+	MinusCircleIcon,
+} from "@phosphor-icons/react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
 import { useMinuteClock } from "../hooks/useMinuteClock";
@@ -26,9 +32,13 @@ type Decision = "finalize" | "reopen" | "dismiss";
 function StoreDecision({
 	contact: current,
 	onBusy,
+	heading,
+	children,
 }: {
 	contact: Contact;
 	onBusy?: (busy: boolean) => void;
+	heading?: ReactNode;
+	children?: ReactNode;
 }) {
 	useMinuteClock();
 	const { service } = useContactRuntime();
@@ -54,7 +64,7 @@ function StoreDecision({
 		id = useId();
 	const contact = draft?.contact ?? current;
 	const schema =
-		draft?.action === "finalize"
+		!draft || draft.action === "finalize"
 			? storeDecisionSchema
 			: requiredDescriptionSchema;
 	const form = useForm<
@@ -66,11 +76,16 @@ function StoreDecision({
 		finalize.isPending || reopen.isPending || dismiss.isPending || checking;
 	const now = service.now?.() ?? Date.now();
 	function choose(action: Decision) {
+		if (busy || uncertain || operation.current) return;
+		form.reset();
 		setDraft({ contact: current, action });
 		setMessage("");
 		setBlocked(false);
 	}
 	function accepted() {
+		setUncertain(false);
+		setBlocked(false);
+		setMessage("");
 		const action = operation.current?.action;
 		setDraft(null);
 		operation.current = null;
@@ -96,7 +111,7 @@ function StoreDecision({
 				latest.events.some((e) => e.operationId === operation.current?.id)
 			) {
 				accepted();
-				return;
+				return true;
 			}
 			setUncertain(false);
 			if (
@@ -123,10 +138,12 @@ function StoreDecision({
 		}
 	}
 	async function submit(data: StoreDecisionData) {
-		if (!draft || lock.current || blocked || uncertain) return;
+		if (lock.current || blocked || uncertain) return false;
+		const decision = draft ?? { contact: current, action: "finalize" as const };
+		setDraft(decision);
 		operation.current ??= {
 			id: crypto.randomUUID(),
-			action: draft.action,
+			action: decision.action,
 			comment: data.comment,
 		};
 		lock.current = true;
@@ -140,16 +157,17 @@ function StoreDecision({
 						? reopen
 						: dismiss;
 			await mutation.mutateAsync({
-				id: contact.id,
+				id: decision.contact.id,
 				data: {
-					storeId: contact.storeId,
+					storeId: decision.contact.storeId,
 					comment: op.comment,
-					expectedVersion: contact.version,
-					sessionId: contact.operationSessionId,
+					expectedVersion: decision.contact.version,
+					sessionId: decision.contact.operationSessionId,
 					operationId: op.id,
 				},
 			});
 			accepted();
+			return true;
 		} catch (error) {
 			setMessage(
 				error instanceof Error ? error.message : "Não foi possível salvar.",
@@ -169,99 +187,87 @@ function StoreDecision({
 				error.code === "unavailable"
 			) {
 				setUncertain(true);
-				await reconcile();
+				return (await reconcile()) === true;
 			} else operation.current = null;
+			return false;
 		} finally {
 			lock.current = false;
 			onBusy?.(false);
 		}
 	}
-	if (!draft)
-		return (
-			<div className="my-4 grid gap-3">
-				{current.status === "awaiting_store" && (
-					<>
-						<h3 className="font-display text-lg font-semibold">
-							Deu tudo certo com o retorno?
-						</h3>
-						<p className="text-sm leading-relaxed text-muted-foreground">
-							Finalize se não precisa de outro retorno. Sem sua decisão, esta
-							solicitação será encerrada automaticamente em 24 horas após a
-							confirmação do entregador.
-						</p>
-						<Button className="min-h-12" onClick={() => choose("finalize")}>
-							Finalizar solicitação
-						</Button>
-						<Button
-							variant="secondary"
-							className="min-h-12"
-							onClick={() => choose("reopen")}
-						>
-							Reabrir solicitação
-						</Button>
-					</>
-				)}
-				{current.status === "pending" && (
-					<Button
-						variant="secondary"
-						className="min-h-12"
-						onClick={() => choose("dismiss")}
-					>
-						Não preciso mais do retorno
-					</Button>
-				)}
-				{current.status === "closed" &&
-					(canReopen(current, now) ? (
-						<Button
-							variant="secondary"
-							className="min-h-12"
-							onClick={() => choose("reopen")}
-						>
-							Reabrir solicitação
-						</Button>
-					) : (
-						<p className="text-xs leading-relaxed text-muted-foreground">
-							O prazo de 24 horas para reabrir terminou. Para uma nova
-							necessidade, solicite outro retorno.
-						</p>
-					))}
-			</div>
-		);
-	const action = draft.action;
-	return (
-		<form
-			className="my-5 grid gap-4 rounded-2xl bg-secondary/35 p-5"
-			onSubmit={form.handleSubmit(submit)}
+
+	function cancel() {
+		if (busy) return;
+		setDraft(null);
+		setBlocked(false);
+		setUncertain(false);
+		setMessage("");
+		operation.current = null;
+		form.reset();
+	}
+	const modalAction =
+		draft?.action === "reopen" || draft?.action === "dismiss"
+			? draft.action
+			: null;
+	const dismissButton =
+		current.status === "pending" ? (
+			<Button
+				type="button"
+				variant="ghost"
+				className="ml-auto gap-2 px-3 text-xs text-muted-foreground hover:text-foreground"
+				onClick={() => choose("dismiss")}
+			>
+				<MinusCircleIcon size={18} aria-hidden="true" />
+				Não preciso mais do retorno
+			</Button>
+		) : null;
+	const reopenButton = (
+		<Button
+			type="button"
+			variant="secondary"
+			className="size-16 rounded-full p-0"
+			disabled={busy || uncertain || Boolean(operation.current)}
+			onClick={() => choose("reopen")}
+			aria-label="Reabrir solicitação"
+			title="Reabrir solicitação"
 		>
-			<h3 className="font-display text-lg font-semibold">
-				{action === "finalize"
-					? "Finalizar solicitação"
-					: action === "reopen"
-						? "Reabrir solicitação"
-						: "Dispensar retorno"}
-			</h3>
-			<p className="text-sm leading-relaxed text-muted-foreground">
-				{action === "finalize"
-					? "Você confirma que não precisa de outro retorno sobre este assunto."
-					: action === "reopen"
-						? "A solicitação voltará à fila do entregador com sua descrição. O histórico será preservado."
-						: "A solicitação sairá da fila do entregador sem registrar uma conversa. Explique o motivo."}
-			</p>
+			<ArrowCounterClockwiseIcon className="size-6" aria-hidden="true" />
+		</Button>
+	);
+	const description = (action: Decision) => (
+		<div className="grid gap-2">
 			<label htmlFor={`${id}-comment`} className="text-sm font-semibold">
 				Descrição {action === "finalize" ? "(opcional)" : "*"}
 			</label>
 			<Textarea
 				id={`${id}-comment`}
-				rows={3}
+				rows={action === "finalize" ? 2 : 3}
+				className={action === "finalize" ? "min-h-24" : undefined}
 				maxLength={500}
+				placeholder={
+					action === "finalize"
+						? "Ex.: Combinamos a entrada lateral. Não preciso de outro retorno."
+						: action === "reopen"
+							? "Ex.: Ainda preciso combinar o acesso pela entrada lateral."
+							: "Ex.: Já falei com o cliente e não preciso mais do retorno."
+				}
 				readOnly={busy || Boolean(operation.current)}
 				aria-invalid={Boolean(form.formState.errors.comment)}
 				aria-describedby={`${id}-help`}
-				{...form.register("comment")}
+				{...form.register("comment", {
+					onChange: () => {
+						if (action === "finalize" && !draft)
+							setDraft({ contact: current, action });
+					},
+				})}
 			/>
 			<p id={`${id}-help`} className="text-xs text-muted-foreground">
 				{form.formState.errors.comment?.message ?? "Até 500 caracteres."}
 			</p>
+		</div>
+	);
+	const feedback = (
+		<>
 			{message && (
 				<p role="alert" className="text-sm text-destructive">
 					{message}
@@ -277,33 +283,143 @@ function StoreDecision({
 					Consultar estado
 				</Button>
 			)}
-			<div className="flex flex-wrap gap-3">
-				<Button
-					type="button"
-					variant="secondary"
-					disabled={busy}
-					onClick={() => {
-						setDraft(null);
-						setBlocked(false);
-						setUncertain(false);
-						setMessage("");
-						operation.current = null;
-						form.reset();
-					}}
-				>
-					Voltar
-				</Button>
-				<Button type="submit" disabled={busy || blocked || uncertain}>
-					{busy
-						? "Salvando…"
-						: action === "finalize"
-							? "Confirmar finalização"
-							: action === "reopen"
-								? "Confirmar reabertura"
-								: "Dispensar retorno"}
-				</Button>
-			</div>
-		</form>
+			{draft?.action === "finalize" &&
+				(blocked || uncertain || operation.current) &&
+				!busy && (
+					<Button type="button" variant="ghost" onClick={cancel}>
+						Voltar e conferir situação
+					</Button>
+				)}
+		</>
+	);
+	return (
+		<>
+			{heading && (
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					{heading}
+					{dismissButton}
+				</div>
+			)}
+			{children}
+			{!heading && dismissButton}
+			{(current.status === "awaiting_store" ||
+				draft?.action === "finalize") && (
+				<div className="grid gap-4">
+					<div className="grid gap-2">
+						<h3 className="font-display text-lg font-semibold">
+							Deu tudo certo com o retorno?
+						</h3>
+						<p className="text-sm leading-relaxed text-muted-foreground">
+							Finalize se não precisa de outro retorno. Se ainda precisar,
+							reabra a solicitação.
+						</p>
+					</div>
+					{!modalAction && description("finalize")}
+					{!modalAction && feedback}
+					<div className="flex items-center gap-3">
+						<SwipeToConfirm
+							className="min-w-0 flex-1 [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:pl-14 [&_.stc-label]:pr-2 [&_.stc-track[data-armed]_.stc-label]:pl-14 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
+							label="Deslize para finalizar"
+							doneLabel="Solicitação finalizada"
+							errorLabel="Confira a descrição e tente novamente."
+							color="var(--secondary)"
+							threshold={0.9}
+							disabled={busy || blocked || uncertain || Boolean(modalAction)}
+							ariaLabel={`Finalizar solicitação do pedido ${current.reference}. Deslize até o fim, toque duas vezes ou pressione Enter.`}
+							onConfirm={async () => {
+								if (!(await form.trigger()))
+									throw new Error("Confira a descrição.");
+								if (
+									!(await submit(storeDecisionSchema.parse(form.getValues())))
+								)
+									throw new Error(
+										"Confira a situação antes de tentar novamente.",
+									);
+							}}
+						/>
+						{reopenButton}
+					</div>
+					{current.storeReviewDeadlineAt && (
+						<p className="text-xs leading-relaxed text-muted-foreground">
+							Sem sua decisão, encerramento automático em{" "}
+							{new Date(current.storeReviewDeadlineAt).toLocaleString("pt-BR", {
+								timeZone: "America/Sao_Paulo",
+								dateStyle: "short",
+								timeStyle: "short",
+							})}{" "}
+							· horário de Brasília.
+						</p>
+					)}
+				</div>
+			)}
+			{current.status === "closed" &&
+				draft?.action !== "finalize" &&
+				(canReopen(current, now) ? (
+					<Button
+						type="button"
+						variant="secondary"
+						className="justify-self-start"
+						onClick={() => choose("reopen")}
+					>
+						<ArrowCounterClockwiseIcon aria-hidden="true" />
+						Reabrir solicitação
+					</Button>
+				) : (
+					<p className="text-xs leading-relaxed text-muted-foreground">
+						O prazo de 24 horas para reabrir terminou. Para uma nova
+						necessidade, solicite outro retorno.
+					</p>
+				))}
+			<Modal
+				open={Boolean(modalAction)}
+				onOpenChange={(open) => {
+					if (!open) cancel();
+				}}
+				closeBlocked={busy}
+				title={
+					modalAction === "reopen" ? "Reabrir solicitação" : "Dispensar retorno"
+				}
+				description={
+					modalAction === "reopen"
+						? `Pedido ${contact.reference} voltará à fila do entregador. Explique o que ainda precisa resolver; o histórico será preservado.`
+						: `Pedido ${contact.reference} sairá da fila do entregador sem registrar uma conversa. Conte por que não precisa mais do retorno.`
+				}
+			>
+				{modalAction && (
+					<form
+						className="grid gap-5"
+						onSubmit={form.handleSubmit(async (data) => {
+							await submit(data);
+						})}
+					>
+						{description(modalAction)}
+						{feedback}
+						<div className="flex flex-wrap justify-end gap-3">
+							<Button
+								type="button"
+								variant="ghost"
+								disabled={busy}
+								onClick={cancel}
+							>
+								Voltar
+							</Button>
+							<Button type="submit" disabled={busy || blocked || uncertain}>
+								{modalAction === "reopen" ? (
+									<ArrowCounterClockwiseIcon aria-hidden="true" />
+								) : (
+									<MinusCircleIcon aria-hidden="true" />
+								)}
+								{busy
+									? "Salvando…"
+									: modalAction === "reopen"
+										? "Reabrir solicitação"
+										: "Dispensar retorno"}
+							</Button>
+						</div>
+					</form>
+				)}
+			</Modal>
+		</>
 	);
 }
 export { StoreDecision };

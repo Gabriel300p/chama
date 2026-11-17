@@ -1,13 +1,12 @@
 import type { Contact } from "@chama/domain";
-import { contactStatusLabel } from "@chama/domain";
 import {
 	type ResponsiveCrudDataTableProps,
-	Status,
 	TableSort,
 } from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { formatRequestedAt } from "../../model/history";
+import { RequestStatus } from "../RequestStatus";
 
 function historyColumns(
 	open: (id: string) => void,
@@ -50,12 +49,7 @@ function historyColumns(
 				</TableSort>
 			),
 			sortDescFirst: false,
-			cell: ({ row }) => (
-				<Status
-					status={row.original.status}
-					label={contactStatusLabel(row.original)}
-				/>
-			),
+			cell: ({ row }) => <RequestStatus contact={row.original} />,
 		},
 		{
 			id: "createdAt",

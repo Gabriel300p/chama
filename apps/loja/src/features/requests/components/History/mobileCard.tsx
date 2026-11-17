@@ -1,9 +1,9 @@
 import type { Contact } from "@chama/domain";
-import { contactStatusLabel } from "@chama/domain";
-import { type CrudMobileCardConfig, Status } from "@chama/ui/composites";
+import type { CrudMobileCardConfig } from "@chama/ui/composites";
 import { Button } from "@chama/ui/primitives";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { formatRequestedAt } from "../../model/history";
+import { RequestStatus } from "../RequestStatus";
 
 function historyMobileCard(
 	contact: Contact,
@@ -14,7 +14,7 @@ function historyMobileCard(
 		title: `Pedido ${contact.reference}`,
 		hidePreviewWhenExpanded: true,
 		subtitle: hidden.includes("status") ? undefined : (
-			<Status status={contact.status} label={contactStatusLabel(contact)} />
+			<RequestStatus contact={contact} />
 		),
 		previewItem: hidden.includes("message")
 			? undefined

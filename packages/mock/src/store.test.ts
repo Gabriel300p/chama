@@ -1,9 +1,14 @@
-import { Participants, requestSchema } from "@chama/domain";
+import {
+	contactSchema,
+	hasReopened,
+	Participants,
+	requestSchema,
+} from "@chama/domain";
 import { describe, expect, it, vi } from "vitest";
 import { ContactStore } from "./store";
 
 describe("Sessão em memória", () => {
-	it("restaura histórico variado de sessenta atendimentos sem pendências", () => {
+	it("restaura sessenta exemplos com volumes, lojas e desfechos variados sem pendências", () => {
 		const store = new ContactStore([]);
 		store.reset("examples");
 		const contacts = store.list();
@@ -27,9 +32,45 @@ describe("Sessão em memória", () => {
 			Date.now() -
 				Math.min(...contacts.map((contact) => Date.parse(contact.createdAt))),
 		).toBeGreaterThan(13 * 86400000);
+		const days = new Map<string, number>();
+		for (const contact of contacts) {
+			const age = String(
+				Math.floor((Date.now() - Date.parse(contact.createdAt)) / 86400000),
+			);
+			days.set(age, (days.get(age) ?? 0) + 1);
+			expect(Date.parse(contact.closedAt ?? "")).toBeLessThanOrEqual(
+				Date.now(),
+			);
+			expect(
+				contact.events.every(
+					(event, index) =>
+						index === 0 || event.at >= contact.events[index - 1].at,
+				),
+			).toBe(true);
+		}
+		expect(days.size).toBe(14);
+		expect(new Set(days.values()).size).toBeGreaterThan(4);
+		expect(new Set(contacts.map((contact) => contact.closureKind))).toEqual(
+			new Set([
+				"store_confirmed",
+				"store_dismissed",
+				"automatic",
+				"legacy_attended",
+			]),
+		);
+		expect(contacts.some(hasReopened)).toBe(true);
+		expect(
+			new Set(
+				Participants.map(
+					(pair) =>
+						contacts.filter((contact) => contact.storeId === pair.id).length,
+				),
+			).size,
+		).toBe(3);
 		for (const pair of Participants) {
 			const rows = contacts.filter((contact) => contact.storeId === pair.id);
-			expect(rows).toHaveLength(20);
+			expect(rows.length).toBeGreaterThan(10);
+			expect(rows.length).toBeLessThan(30);
 			expect(rows.every((contact) => contact.status === "closed")).toBe(true);
 			for (const contact of rows) {
 				expect(contact).toMatchObject({
@@ -47,12 +88,8 @@ describe("Sessão em memória", () => {
 					expect(Date.parse(contact.attendedAt)).toBeLessThanOrEqual(
 						Date.now(),
 					);
-					expect(contact.events.at(-1)?.actor).toBe(pair.courier);
-				} else
-					expect(contact.events.map((event) => event.kind)).toEqual([
-						"created",
-						"notified",
-					]);
+					expect(contactSchema.safeParse(contact).success).toBe(true);
+				} else expect(contact.events.at(-1)?.kind).toBe("store_dismissed");
 			}
 		}
 		expect(

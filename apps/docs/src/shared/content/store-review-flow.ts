@@ -6,7 +6,7 @@ const StoreReviewFlow: DiagramSheet = {
 	description: "Fluxo vigente após a revisão de B11.",
 	entry: "Selecione uma etapa para conferir responsável, regra e prazo.",
 	source: "docs/product/briefing-finalizacao-contato.md",
-	sha256: "6461efdc78620395f1974f068c59dcace14dd26229e401267e23eef40c047cde",
+	sha256: "7fa5e264c060f5e43a228bde21e1e0d83aadc9a64be389cedc022010f488a8d6",
 	bounds: { x: 0, y: 0, width: 1000, height: 570 },
 	lanes: [],
 	references: [],

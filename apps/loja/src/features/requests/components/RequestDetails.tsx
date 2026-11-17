@@ -1,6 +1,7 @@
 import { type Contact, contactStatusLabel, eventLabel } from "@chama/domain";
 import { ContactDetail } from "@chama/ui/composites";
 import { useState } from "react";
+import { RequestStatus } from "./RequestStatus";
 import { StoreDecision } from "./StoreDecision";
 
 function RequestDetails({
@@ -45,6 +46,7 @@ function RequestDetails({
 					? { ...contact, statusLabel: contactStatusLabel(contact) }
 					: undefined
 			}
+			status={contact && <RequestStatus contact={contact} />}
 			closeBlocked={busy}
 			eventLabels={Object.fromEntries(
 				contact?.events.map((event) => [event.id, eventLabel(event)]) ?? [],

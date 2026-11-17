@@ -1,9 +1,4 @@
-import {
-	type Contact,
-	eventLabel,
-	lastContactResult,
-	minutesWaiting,
-} from "@chama/domain";
+import { type Contact, minutesWaiting } from "@chama/domain";
 import { cn } from "@chama/ui/cn";
 import { CheckIcon, MinusCircleIcon } from "@phosphor-icons/react";
 import { motion } from "framer-motion";
@@ -38,7 +33,6 @@ export function ConversationItem({
 }) {
 	const minutes = minutesWaiting(contact);
 	const attended = contact.status !== "pending";
-	const result = lastContactResult(contact);
 	const ResultIcon = !contact.courierConfirmedAt ? MinusCircleIcon : CheckIcon;
 	return (
 		<motion.li
@@ -87,12 +81,11 @@ export function ConversationItem({
 					<strong>{contact.store}</strong>
 					<span className="pending-contact-caption">
 						<span>Pedido {contact.reference}</span>
-						{result && (
-							<span className="line-clamp-1">{eventLabel(result)}</span>
+						{!attended && (
+							<span className="pending-focus-label" aria-hidden={!active}>
+								Em foco
+							</span>
 						)}
-						<span className="pending-focus-label" aria-hidden={!active}>
-							Em foco
-						</span>
 					</span>
 				</span>
 				<span
@@ -118,9 +111,6 @@ export function ConversationItem({
 									}
 									weight="bold"
 								/>
-							</span>
-							<span>
-								{!contact.courierConfirmedAt ? "Dispensado" : "Confirmado"}
 							</span>
 							<time
 								dateTime={

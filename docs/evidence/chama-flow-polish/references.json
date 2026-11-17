@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "project": "Chama · refinamento Loja/Entregador",
+      "path": "docs/evidence/chama-confirmacao-loja/loja-awaiting-desktop.png",
+      "sha256": "9dc901f038b53bd5154b94c631f71bab5b633277f3fad463e6205fc564025310",
+      "inspected": true,
+      "contribution": "Alinhar status e ações ao cabeçalho e reduzir redundância sem mudar a direção da Loja.",
+      "assessment": "Referência existente; feedback abaixo aplica-se aos elementos solicitados, sem julgamento novo da imagem inteira."
+    },
+    {
+      "project": "Chama · refinamento Loja/Entregador",
+      "path": "docs/evidence/chama-confirmacao-loja/courier-direct-mobile.png",
+      "sha256": "3b14eee1e319dc3719e9f4fa437995014aee7d3f86dc4ea74f68f8c73e01698a",
+      "inspected": true,
+      "contribution": "Preservar o deslize direto e manter informações dos eventos apenas no histórico.",
+      "assessment": "Referência existente; feedback abaixo aplica-se aos elementos solicitados, sem julgamento novo da imagem inteira."
+    }
+  ],
+  "feedback": [
+    {
+      "quote": "Deixe ele ao lado do número do pedido.",
+      "scope": "Status do acompanhamento na Loja"
+    },
+    {
+      "quote": "Para dispensar retorno abra uma modal ao invés de deixar no mesmo formulário.",
+      "scope": "Ação de dispensar retorno na Loja"
+    },
+    {
+      "quote": "Deixe apenas a imagem, nome da loja, pedido, icone e horario.",
+      "scope": "Recentes do Entregador"
+    }
+  ]
+}

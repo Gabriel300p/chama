@@ -28,7 +28,7 @@ Todas as descrições têm até **500 caracteres após remover espaços nas pont
 
 ## 3. Entregador
 
-O deslize salva diretamente. Apenas após a resposta aceita mostra **Conversa confirmada** e avança para o próximo pendente. Essa confirmação retira o contato da fila do entregador e o coloca nos anteriores, mantendo mensagem e histórico disponíveis. A solicitação global ainda aguarda a Loja.
+O deslize salva diretamente. Apenas após a resposta aceita mostra **Conversa confirmada** e avança para o próximo pendente. Essa confirmação retira o contato da fila do entregador e o coloca nos anteriores, mantendo mensagem e histórico disponíveis. A solicitação global ainda aguarda a Loja. Os recentes mostram apenas imagem, loja, pedido, ícone e horário; estados, descrições e demais eventos ficam no Histórico do contato, sem resumos repetidos no cartão.
 
 Se não houver outra pendência, mostrar o estado de tudo em dia. Reabrir devolve o mesmo contato à fila, com a descrição da Loja. O entregador não decide pela Loja, não finaliza globalmente, não dispensa e não reabre.
 
@@ -36,7 +36,7 @@ A ordem e a seleção existentes são preservadas; atualizações não substitue
 
 ## 4. Loja
 
-Após a confirmação do entregador, o acompanhamento mostra **Aguardando Loja**, quem informou o retorno, o horário e a data limite. A pergunta é **Deu tudo certo com o retorno?** As ações são Finalizar solicitação e Reabrir solicitação. Os botões abrem a descrição e a confirmação da decisão, dentro do contexto do pedido.
+Após a confirmação do entregador, o acompanhamento mostra **Aguardando Loja**, quem informou o retorno, o horário e a data limite. A pergunta é **Deu tudo certo com o retorno?** As ações são Finalizar solicitação e Reabrir solicitação. A finalização usa o mesmo componente de deslizar do Entregador, com descrição opcional no acompanhamento. Reabrir abre um modal com descrição obrigatória, pelo botão ao lado do deslize. Antes do retorno, “Não preciso mais do retorno” fica à direita do cabeçalho e abre o modal de dispensa. O status semântico acompanha o número do pedido.
 
 Finalizar confirma que não precisa de outro retorno sobre o assunto. Reabrir explica por que precisa de contato novamente. Antes da confirmação do entregador, a Loja pode escolher **Não preciso mais do retorno** e explicar por quê; isso dispensa a solicitação, sem declarar conversa.
 
@@ -107,3 +107,7 @@ O benefício esperado é dar responsabilidade clara à Loja preservando a simpli
 6. Loja, Entregador e Admin reconciliam as mudanças; falhas, reenvios e abas antigas não sobrescrevem decisões.
 7. Admin distingue situação e origem, exporta histórico e mede retorno pelo horário do entregador.
 8. Migração e publicação preservam o estado vivo e o legado; Central diferencia regra atual, histórico e validação pendente.
+
+## Base de demonstração
+
+Os 60 exemplos encerrados cobrem 14 dias, com volumes e participação das lojas desiguais, horários e tempos de resposta variados. Incluem finalização pela Loja, dispensa, automático identificado, reabertura anterior e uma pequena parcela de legado. Não criam pendências artificiais. Restaurar exemplos renova essa base; registros e configurações da operação em uso não são redefinidos por uma publicação.

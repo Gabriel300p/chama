@@ -10,6 +10,7 @@ function Modal({
 	description,
 	children,
 	restoreFocus,
+	closeBlocked = false,
 }: {
 	open: boolean;
 	onOpenChange: (value: boolean) => void;
@@ -17,10 +18,16 @@ function Modal({
 	description: string;
 	children: ReactNode;
 	restoreFocus?: (opener: HTMLElement | null) => void;
+	closeBlocked?: boolean;
 }) {
 	const opener = useRef<HTMLElement | null>(null);
 	return (
-		<Dialog.Root open={open} onOpenChange={onOpenChange}>
+		<Dialog.Root
+			open={open}
+			onOpenChange={(value) => {
+				if (value || !closeBlocked) onOpenChange(value);
+			}}
+		>
 			<Dialog.Portal>
 				<Dialog.Overlay
 					className={
@@ -53,7 +60,12 @@ function Modal({
 							<Dialog.Description>{description}</Dialog.Description>
 						</div>
 						<Dialog.Close asChild>
-							<Button variant="ghost" size="icon" aria-label="Fechar">
+							<Button
+								variant="ghost"
+								size="icon"
+								aria-label="Fechar"
+								disabled={closeBlocked}
+							>
 								<XIcon size={20} />
 							</Button>
 						</Dialog.Close>

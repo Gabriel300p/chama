@@ -2,17 +2,10 @@ import {
 	type Contact,
 	eventLabel,
 	formatPhone,
-	lastContactResult,
 	minutesWaiting,
 } from "@chama/domain";
 import { cn } from "@chama/ui/cn";
-import {
-	ChatCircleDotsIcon,
-	CheckIcon,
-	MinusCircleIcon,
-	PhoneIcon,
-	TimerIcon,
-} from "@phosphor-icons/react";
+import { PhoneIcon } from "@phosphor-icons/react";
 import { StoreMark } from "../../../shared/StoreMark";
 import { formatBrasiliaDate, formatBrasiliaTime } from "../../../shared/time";
 import { ConfirmConversation } from "../ConfirmConversation/ConfirmConversation";
@@ -37,21 +30,8 @@ function ContactFocus({
 	active?: boolean;
 }) {
 	const finalized = contact.status !== "pending";
-	const result = lastContactResult(contact);
 	const minutes = minutesWaiting(contact);
 	const history = finalized && !completed && !confirming;
-	const confirmedAt =
-		contact.courierConfirmedAt ??
-		contact.closedAt ??
-		contact.events.find((event) => event.kind === "confirmed")?.at;
-	const duration = confirmedAt
-		? Math.max(
-				0,
-				Math.floor(
-					(Date.parse(confirmedAt) - Date.parse(contact.createdAt)) / 60000,
-				),
-			)
-		: null;
 	return (
 		<article
 			className={
@@ -114,25 +94,7 @@ function ContactFocus({
 					>
 						{contact.contactName || "Contato da loja"}
 					</h2>
-					{history ? (
-						<span
-							className={
-								(!contact.courierConfirmedAt
-									? "text-(--muted) "
-									: "text-(--confirmed) ") +
-								"history-confirmed-status inline-flex items-center gap-1.25 text-size-xs font-[650] whitespace-nowrap [&_svg]:w-4 [&_svg]:h-4 [&_svg]:stroke-[none] [&_svg]:drop-shadow-[0_0_5px_#34d39966]"
-							}
-						>
-							{!contact.courierConfirmedAt ? (
-								<MinusCircleIcon aria-hidden="true" />
-							) : (
-								<CheckIcon weight="bold" aria-hidden="true" />
-							)}
-							{!contact.courierConfirmedAt
-								? "Dispensado"
-								: "Conversa confirmada"}
-						</span>
-					) : (
+					{!history && (
 						<p
 							className={`wait flex items-center flex-wrap gap-1.75 mt-5 mx-0 mb-0 text-size-caption leading-normal text-[#bbb3ab] [&_>_svg]:w-3.5 [&_>_svg]:h-3.5 [&_strong]:font-[650] [&.attention]:text-(--attention) [&.attention_strong]:text-shadow-[0_0_16px_#ea580c66] min-h-6 ${minutes >= threshold ? "attention" : ""}`}
 						>
@@ -148,22 +110,14 @@ function ContactFocus({
 					{contact.message}
 				</p>
 			</div>
-			{result && (
-				<p className="mt-5 text-sm leading-relaxed text-(--muted)">
-					{eventLabel(result)} · {result.actor} ·{" "}
-					{formatBrasiliaTime(result.at)}
-					{result.comment && (
-						<span className="mt-1 block whitespace-pre-wrap wrap-anywhere">
-							{result.comment}
-						</span>
-					)}
-				</p>
-			)}
 			<details className="mt-4 text-sm" data-deck-no-drag="">
 				<summary className="cursor-pointer py-2 text-(--sage)">
 					Histórico do contato
 				</summary>
-				<ol className="mt-2 grid gap-3">
+				<p className="mt-2 text-xs text-(--muted)">
+					Horários de Brasília · UTC−3
+				</p>
+				<ol className="mt-3 grid gap-3">
 					{contact.events
 						.filter((event) => event.kind !== "notified")
 						.map((event) => (
@@ -182,85 +136,7 @@ function ContactFocus({
 						))}
 				</ol>
 			</details>
-			{history ? (
-				<div
-					className={
-						"contact-history-summary mt-6 pt-5 border-t [border-top-style:solid] border-t-(--line) [&_.call-note]:mt-4.5"
-					}
-				>
-					<p
-						className={
-							"timeline-timezone text-size-caption text-(--muted) mt-0 mx-0 mb-3.5"
-						}
-					>
-						Horários de Brasília · UTC−3
-					</p>
-					<dl
-						className={
-							"contact-timeline grid grid-cols-3 gap-2.5 m-0 [&_.timeline-date]:block [&_.timeline-date]:font-[450] [&_.timeline-date]:text-size-caption [&_.timeline-date]:leading-normal [&_.timeline-date]:font-[family-name:var(--font-body)] [&_.timeline-date]:text-(--muted) [&_.timeline-date]:mt-0.5 [&_dt]:flex [&_dt]:items-center [&_dt]:gap-1.25 [&_dt]:text-(--muted) [&_dt]:text-size-caption [&_dt]:leading-normal [&_dt_svg]:w-3.5 [&_dt_svg]:h-3.5 [&_dt_svg]:stroke-[none] [&_dd]:mt-1.5 [&_dd]:mx-0 [&_dd]:mb-0 [&_dd]:font-[family-name:var(--font-display)] [&_dd]:text-size-lg [&_dd]:font-[650] [&_dd]:tabular-nums [&_.timeline-confirmed_dd]:text-(--confirmed) [&_dd_span]:font-[family-name:var(--font-body)] [&_dd_span]:text-size-caption [&_dd_span]:font-[450] [&_dd_span]:text-(--muted)"
-						}
-						aria-label="Horários da conversa"
-					>
-						<div>
-							<dt>
-								<ChatCircleDotsIcon aria-hidden="true" />
-								Solicitado
-							</dt>
-							<dd>
-								<time dateTime={contact.createdAt}>
-									{formatBrasiliaTime(contact.createdAt)}
-								</time>
-								<small className="timeline-date">
-									{formatBrasiliaDate(contact.createdAt)}
-								</small>
-							</dd>
-						</div>
-						<div
-							className={
-								!contact.courierConfirmedAt ? undefined : "timeline-confirmed"
-							}
-						>
-							<dt>
-								<CheckIcon aria-hidden="true" />
-								{contact.courierConfirmedAt ? "Retorno" : "Encerrado"}
-							</dt>
-							<dd>
-								{confirmedAt ? (
-									<>
-										<time dateTime={confirmedAt}>
-											{formatBrasiliaTime(confirmedAt)}
-										</time>
-										<small className="timeline-date">
-											{formatBrasiliaDate(confirmedAt)}
-										</small>
-									</>
-								) : (
-									"—"
-								)}
-							</dd>
-						</div>
-						<div>
-							<dt>
-								<TimerIcon aria-hidden="true" />
-								Espera
-							</dt>
-							<dd>
-								{duration ?? "—"}
-								<span> min</span>
-							</dd>
-						</div>
-					</dl>
-					<p
-						className={
-							"call-note text-size-caption leading-normal mt-3 text-(--sage)"
-						}
-					>
-						{!contact.courierConfirmedAt
-							? "Dispensa de retorno informada."
-							: `Conversa com ${contact.contactName || "a loja"} informada.`}
-					</p>
-				</div>
-			) : (
+			{!history && (
 				<div
 					className={
 						"contact-actions grid grid-cols-[minmax(0,_1fr)_64px] items-start gap-4 mt-8 [&_.call-action]:w-16 [&_.call-action]:min-w-16 [&_.call-action]:h-16 [&_.call-action]:rounded-full [&_.call-action]:text-(--brand-cream) [&_.call-action]:bg-[linear-gradient(140deg,_#df6824_0%,_#cc570f_44%,_#b7470c_100%)] [&_.call-action]:border-0 [&_.call-action]:shadow-[0_0_24px_#f8803e55,_0_8px_24px_#e968202e] [&_.call-action_svg]:w-6 [&_.call-action_svg]:h-6 [&_.call-action:active]:transform-[scale(0.96)] motion-reduce:[&_.call-action]:duration-80 motion-reduce:[&_.call-action:active]:transform-none"

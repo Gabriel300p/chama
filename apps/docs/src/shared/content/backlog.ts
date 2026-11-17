@@ -77,7 +77,7 @@ export const BacklogGroups: BacklogGroup[] = [
 				benefit:
 					"Manter o gesto simples e dar à Loja responsabilidade pela decisão final, com histórico compreensível.",
 				behavior:
-					"O entregador desliza e avança. A solicitação aguarda a Loja, que finaliza com descrição opcional ou reabre com descrição obrigatória. Sem decisão em 24 horas, encerra automaticamente como Loja não confirmou. Antes do retorno, a Loja pode dispensar com descrição.",
+					"O entregador desliza e avança. A solicitação aguarda a Loja, que finaliza com descrição opcional ou reabre com descrição obrigatória. Sem decisão em 24 horas, encerra automaticamente como Loja não confirmou. Antes do retorno, a Loja pode dispensar com descrição. Finalização por deslize; reabertura e dispensa em modais. Recentes do Entregador compactos, com os eventos no histórico.",
 				current:
 					"Gabriel rejeitou a primeira experiência com sete resultados. A revisão está publicada na API, no Entregador, na Loja e no Admin; o briefing e o diagrama abaixo representam a regra vigente. A primeira versão permanece no histórico.",
 				dependencies:

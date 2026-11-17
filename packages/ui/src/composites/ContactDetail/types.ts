@@ -40,6 +40,7 @@ interface ContactDetailProps {
 	storeLink?: ReactNode;
 	courierLink?: ReactNode;
 	actions?: ReactNode;
+	status?: ReactNode;
 	eventLabels?: Record<string, string>;
 	closeBlocked?: boolean;
 	restoreFocus?: (opener: HTMLElement | null) => void;

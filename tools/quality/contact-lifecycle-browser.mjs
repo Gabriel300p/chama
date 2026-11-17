@@ -175,11 +175,11 @@ try {
 			);
 			await expect(
 				admin.getByRole("row").filter({ hasText: a.reference }),
-			).toContainText("Aguardando Loja");
+			).toContainText(/Aguardando loja/i);
 		},
 	);
 	await check(
-		"Loja finaliza sem descrição e Admin identifica aceite manual",
+		"Loja finaliza pelo deslize sem descrição e Admin identifica aceite manual",
 		async () => {
 			await track(a.id);
 			await expect(
@@ -189,18 +189,25 @@ try {
 				path: `${output}/loja-awaiting-desktop.png`,
 				fullPage: true,
 			});
-			await loja
-				.getByRole("button", { name: "Finalizar solicitação", exact: true })
-				.click();
 			await expect(loja.getByLabel("Descrição (opcional)")).toHaveValue("");
-			await loja
-				.getByRole("button", { name: "Confirmar finalização", exact: true })
-				.click();
+			await loja.getByRole("slider").press("Enter");
 			await saved(a.id, "closed");
 			assert.equal((await current(a.id)).closureKind, "store_confirmed");
 			await expect(
+				courier.locator(".conversation-item").filter({ hasText: a.reference }),
+			).not.toContainText("Retorno informado");
+			await expect(
+				courier.locator(".conversation-item").filter({ hasText: a.reference }),
+			).not.toContainText("Confirmado");
+			await expect(
 				admin.getByRole("row").filter({ hasText: a.reference }),
-			).toContainText("Finalizada pela Loja");
+			).toContainText("Encerrada");
+			await expect(
+				admin
+					.getByRole("row")
+					.filter({ hasText: a.reference })
+					.getByTitle("Finalizada pela Loja", { exact: true }),
+			).toBeVisible();
 		},
 	);
 	await check(
@@ -209,9 +216,13 @@ try {
 			await loja
 				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
+			await expect(
+				loja.getByRole("dialog", { name: "Reabrir solicitação" }),
+			).toBeVisible();
 			await loja.getByLabel(/^Descrição/).fill("   ");
 			await loja
-				.getByRole("button", { name: "Confirmar reabertura", exact: true })
+				.getByRole("dialog", { name: "Reabrir solicitação" })
+				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
 			await expect(
 				loja.getByText("Descreva por que você precisa desta alteração.", {
@@ -227,12 +238,24 @@ try {
 				fullPage: true,
 			});
 			await loja
-				.getByRole("button", { name: "Confirmar reabertura", exact: true })
+				.getByRole("dialog", { name: "Reabrir solicitação" })
+				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
 			await saved(a.id, "pending");
 			assert.equal((await current(a.id)).createdAt, a.createdAt);
 			assert.equal((await current(a.id)).events.at(-1).kind, "reopened");
 			await choose(a.reference);
+			await expect(courier.locator(".contact-history-summary")).toHaveCount(0);
+			await expect(
+				courier.getByText("Ainda preciso combinar o portão lateral."),
+			).not.toBeVisible();
+			await courier
+				.getByRole("article", {
+					name: `Contato do pedido ${a.reference}`,
+					exact: true,
+				})
+				.getByText("Histórico do contato", { exact: true })
+				.click();
 			await expect(
 				courier.getByText("Ainda preciso combinar o portão lateral.").first(),
 			).toBeVisible();
@@ -252,6 +275,31 @@ try {
 					exact: true,
 				})
 				.click();
+			await expect(
+				loja.getByRole("dialog", { name: "Dispensar retorno" }),
+			).toBeVisible();
+			await expect(loja.getByLabel(/^Descrição/)).toHaveAttribute(
+				"placeholder",
+				/Já falei/,
+			);
+			await loja.getByRole("button", { name: "Voltar", exact: true }).click();
+			await expect(loja.getByRole("dialog")).toHaveCount(0);
+			await expect(
+				loja.getByRole("button", {
+					name: "Não preciso mais do retorno",
+					exact: true,
+				}),
+			).toBeFocused();
+			await loja
+				.getByRole("button", {
+					name: "Não preciso mais do retorno",
+					exact: true,
+				})
+				.click();
+			await loja.screenshot({
+				path: `${output}/loja-dismiss-mobile.png`,
+				fullPage: true,
+			});
 			await loja
 				.getByRole("button", { name: "Dispensar retorno", exact: true })
 				.click();
@@ -278,17 +326,12 @@ try {
 			await confirmGesture();
 			await saved(a.id, "awaiting_store");
 			await track(a.id);
-			await loja
-				.getByRole("button", { name: "Finalizar solicitação", exact: true })
-				.click();
 			await loja.getByLabel(/^Descrição/).fill("Combinado por telefone.");
 			await loja.route("**/api/contacts/*/finalize", async (route) => {
 				await route.fetch();
 				await route.abort("failed");
 			});
-			await loja
-				.getByRole("button", { name: "Confirmar finalização", exact: true })
-				.click();
+			await loja.getByRole("slider").press("Enter");
 			await saved(a.id, "closed");
 			await expect(
 				loja.getByRole("button", { name: "Reabrir solicitação", exact: true }),
@@ -327,7 +370,8 @@ try {
 				),
 			);
 			await loja
-				.getByRole("button", { name: "Confirmar reabertura", exact: true })
+				.getByRole("dialog", { name: "Reabrir solicitação" })
+				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
 			await expect(
 				loja.getByRole("alert").filter({ hasText: /mudou/ }),
@@ -374,7 +418,8 @@ try {
 				.getByLabel(/^Descrição/)
 				.fill("Preciso do retorno após o prazo.");
 			await loja
-				.getByRole("button", { name: "Confirmar reabertura", exact: true })
+				.getByRole("dialog", { name: "Reabrir solicitação" })
+				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
 			await saved(c.id, "pending");
 		},

@@ -3,6 +3,7 @@ import {
 	CheckIcon,
 	CircleNotchIcon,
 	PaperPlaneTiltIcon,
+	PlusIcon,
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ComponentProps } from "react";
@@ -12,18 +13,21 @@ function RequestAction({
 	disabled,
 	...props
 }: ComponentProps<"button"> & {
-	state?: "review" | "confirm" | "sending" | "sent";
+	state?: "review" | "confirm" | "sending" | "sent" | "new";
 }) {
 	const reduced = useReducedMotion();
 	const label = {
 		review: "Revisar solicitação",
+		new: "Nova solicitação",
 		confirm: "Confirmar e pedir retorno",
 		sending: "Enviando…",
 		sent: "Retorno solicitado",
 	}[state];
 	const Icon = {
 		review: ArrowRightIcon,
+		new: PlusIcon,
 		confirm: PaperPlaneTiltIcon,
+		PlusIcon,
 		sending: CircleNotchIcon,
 		sent: CheckIcon,
 	}[state];

@@ -2,7 +2,6 @@ import type { Contact } from "@chama/domain";
 import { ArrowUpRightIcon, ClockIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { useMinuteClock } from "../hooks/useMinuteClock";
 import { pendingContacts } from "../model/pending";
 import { RequesterSearchSchema } from "../schemas/search";
 import { JourneyCard } from "./JourneyCard/JourneyCard";
@@ -20,7 +19,6 @@ function PendingRequests({
 	disabled: boolean;
 }) {
 	const pending = useMemo(() => pendingContacts(contacts), [contacts]);
-	const now = useMinuteClock();
 	return (
 		<aside
 			className="min-w-0 rounded-2xl bg-card p-5 md:rounded-3xl md:p-7"
@@ -64,7 +62,6 @@ function PendingRequests({
 							open={open}
 							selected={contact.id === selectedId}
 							disabled={disabled}
-							now={now}
 						/>
 					))}
 				</ul>

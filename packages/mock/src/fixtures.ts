@@ -1,21 +1,33 @@
-import { type Contact, Participants } from "@chama/domain";
+import { type Contact, type ContactEvent, Participants } from "@chama/domain";
 
-const Examples = [
-	["esquina", 1040, "Marina", "Pode me ligar para combinar a entrada lateral?"],
-	[
-		"central",
-		2085,
-		"Bruno",
-		"O cliente vai receber na portaria. Pode confirmar o horário?",
-	],
-	[
-		"jardim",
-		3016,
-		"Ana",
-		"Tenho o número do apartamento. Pode retornar para a loja?",
-	],
-] as const;
-const Names = ["Marina", "Bruno", "Ana", "Carla", "João", "Rafaela"];
+// Uneven days, store participation and response times make the charts useful.
+// Examples are closed; visitors create live requests deliberately.
+const DailyStores = [
+	[0, 0, 1, 2, 0],
+	[1, 2, 1],
+	[0, 0, 0, 1, 1, 2],
+	[2, 0],
+	[0, 1, 2, 0, 0, 1, 0],
+	[1, 1, 2, 0],
+	[2],
+	[0, 2, 0, 1, 0],
+	[1, 0, 1],
+	[2, 0, 1, 0, 2, 0, 1, 0],
+	[1, 2],
+	[0, 0, 1, 2, 0, 1],
+	[2, 2, 0, 1],
+	[0, 1, 0, 2],
+];
+const Names = [
+	"Marina",
+	"Bruno",
+	"Ana",
+	"Carla",
+	"João",
+	"Rafaela",
+	"Leandro",
+	"Beatriz",
+];
 const Messages = [
 	"Pode retornar para combinar o acesso pela entrada lateral?",
 	"O cliente vai receber na portaria. Pode confirmar o horário?",
@@ -23,81 +35,110 @@ const Messages = [
 	"O acesso principal está fechado. Vamos combinar outro ponto de encontro?",
 	"Pode confirmar com a loja onde o pedido será entregue?",
 	"Precisamos ajustar a orientação de chegada. Pode retornar?",
+	"O cliente mudou o ponto de encontro. Preciso passar a nova orientação.",
+	"A recepção pediu o nome de quem vai retirar. Pode falar com a loja?",
 ];
-const ResponseMinutes = [4, 8, 12, 18, 26, 7, 15, 22, 10, 31];
+const ResponseMinutes = [4, 8, 12, 18, 26, 7, 15, 22, 10, 31, 6, 42];
 
-// Twenty completed conversations per store, spread across fourteen days.
-// Pending requests are created only by an explicit test action/scenario.
 function seedContacts(): Contact[] {
 	const now = Date.now();
-	return Array.from({ length: 20 }, (_, sample) =>
-		Examples.map<Contact>(
-			([storeId, reference, contactName, message], index) => {
-				const pair = Participants.find(
-					(participant) => participant.id === storeId,
+	let sequence = 0;
+	return DailyStores.flatMap((stores, day) =>
+		stores.map((storeIndex, slot): Contact => {
+			const sample = sequence++;
+			const pair = Participants[storeIndex];
+			const id = `CH-${String(sample * 2 + 2).padStart(4, "0")}`;
+			// Stable offsets avoid synchronized times; all events precede the seed clock.
+			const created =
+				now - (day * 1440 + 75 + slot * 83 + ((day * 37) % 120)) * 60000;
+			const at = (minutes: number) =>
+				new Date(created + minutes * 60000).toISOString();
+			const response =
+				ResponseMinutes[(sample + storeIndex) % ResponseMinutes.length];
+			const automatic = day >= 2 && sample % 7 === 0;
+			const dismissed = sample % 11 === 3;
+			const legacy = sample % 19 === 8;
+			const reopened = !automatic && !dismissed && !legacy && sample % 9 === 4;
+			const events: ContactEvent[] = [];
+			const add = (
+				kind: ContactEvent["kind"],
+				minutes: number,
+				actor: string,
+				comment?: string,
+			) => {
+				events.push({
+					id: `seed:${id}:${events.length}`,
+					kind,
+					at: at(minutes),
+					actor,
+					...(comment ? { comment } : {}),
+				});
+			};
+			add("created", 0, pair.store);
+			add("notified", 0, "Aviso interno simulado");
+			if (reopened) {
+				add("courier_confirmed", 3, pair.courier);
+				add(
+					"reopened",
+					5,
+					pair.store,
+					"Ainda preciso combinar o portão de entrada.",
 				);
-				if (!pair) throw new Error("Loja de exemplo inválida");
-				const day = sample % 14;
-				const ageMinutes =
-					day * 1440 +
-					Math.floor(sample / 14) * 180 +
-					45 +
-					index * 15 +
-					(day % 3) * 30;
-				const createdAt = new Date(now - ageMinutes * 60000).toISOString();
-				const responseMinutes =
-					ResponseMinutes[(sample + index * 3) % ResponseMinutes.length];
-				const attendedAt = new Date(
-					Date.parse(createdAt) + responseMinutes * 60000,
-				).toISOString();
-				return {
-					id: `CH-${String((sample * 3 + index) * 2 + 2).padStart(4, "0")}`,
-					reference: String(reference + sample),
-					storeId,
-					courierId: pair.courierId,
-					store: pair.store,
-					courier: pair.courier,
-					phone: pair.phone,
-					contactName:
-						sample === 0 ? contactName : Names[(sample + index) % Names.length],
-					message:
-						sample === 0
-							? message
-							: Messages[(sample + index) % Messages.length],
-					status: "closed",
-					closureKind: "legacy_attended",
-					courierConfirmedAt: attendedAt,
-					storeReviewDeadlineAt: null,
-					version: 0,
-					operationSessionId: "00000000-0000-4000-8000-000000000000",
-					closedAt: attendedAt,
-					createdAt,
-					attendedAt,
-					events: [
-						{
-							id: `seed:${sample}:${index}:created`,
-							kind: "created",
-							at: createdAt,
-							actor: pair.store,
-						},
-						{
-							id: `seed:${sample}:${index}:notified`,
-							kind: "notified",
-							at: createdAt,
-							actor: "Aviso interno simulado",
-						},
-						{
-							id: `seed:${sample}:${index}:confirmed`,
-							kind: "confirmed",
-							at: attendedAt,
-							actor: pair.courier,
-						},
-					],
-				};
-			},
-		),
-	)
-		.flat()
-		.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+			}
+			if (!dismissed)
+				add(legacy ? "confirmed" : "courier_confirmed", response, pair.courier);
+			const closeMinutes = dismissed
+				? 9
+				: automatic
+					? response + 1440
+					: legacy
+						? response
+						: response + 6 + (sample % 8);
+			if (!legacy)
+				add(
+					dismissed
+						? "store_dismissed"
+						: automatic
+							? "auto_closed"
+							: "store_finalized",
+					closeMinutes,
+					automatic ? "Sistema" : pair.store,
+					dismissed
+						? "Já consegui resolver com o cliente."
+						: automatic
+							? undefined
+							: "Orientação alinhada; não preciso de outro retorno.",
+				);
+			return {
+				id,
+				reference: String(1040 + storeIndex * 1000 + sample * 7),
+				storeId: pair.id,
+				courierId: pair.courierId,
+				store: pair.store,
+				courier: pair.courier,
+				phone: pair.phone,
+				contactName: Names[(sample + storeIndex * 2) % Names.length],
+				message: Messages[(sample + day) % Messages.length],
+				status: "closed",
+				closureKind: dismissed
+					? "store_dismissed"
+					: automatic
+						? "automatic"
+						: legacy
+							? "legacy_attended"
+							: "store_confirmed",
+				courierConfirmedAt: dismissed ? null : at(response),
+				storeReviewDeadlineAt: dismissed || legacy ? null : at(response + 1440),
+				version: events.filter(
+					(event) => !["created", "notified"].includes(event.kind),
+				).length,
+				operationSessionId: "00000000-0000-4000-8000-000000000000",
+				closedAt: at(closeMinutes),
+				createdAt: at(0),
+				attendedAt: dismissed ? null : at(response),
+				events,
+			};
+		}),
+	).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
 }
 export { seedContacts };

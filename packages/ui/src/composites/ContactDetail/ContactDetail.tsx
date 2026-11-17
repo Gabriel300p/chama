@@ -34,6 +34,7 @@ function ContactDetail({
 	actions,
 	eventLabels,
 	closeBlocked,
+	status,
 }: ContactDetailProps) {
 	const [retained, setRetained] = useState(active);
 	if (active && active !== retained) setRetained(active);
@@ -81,29 +82,32 @@ function ContactDetail({
 										label="pedido"
 									/>
 								)}
+								{status}
 							</div>
 							<Dialog.Description className="mt-1 text-sm text-muted-foreground">
 								{contact?.store}
 							</Dialog.Description>
-							<p
-								className={`mt-3 inline-flex items-center gap-2 text-xs font-medium ${confirmed ? "text-success" : contact?.status === "dismissed" ? "text-muted-foreground" : "text-warning"}`}
-							>
-								{confirmed ? (
-									<CheckIcon className="size-4" />
-								) : (
-									<ClockIcon className="size-4" />
-								)}
-								{contact?.statusLabel ??
-									(contact?.status === "awaiting_store"
-										? "Aguardando Loja"
-										: contact?.status === "closed"
-											? "Finalizada"
-											: confirmed
-												? "Retorno informado"
-												: contact?.status === "dismissed"
-													? "Dispensado"
-													: "Aguardando entregador")}
-							</p>
+							{!status && (
+								<p
+									className={`mt-3 inline-flex items-center gap-2 text-xs font-medium ${confirmed ? "text-success" : contact?.status === "dismissed" ? "text-muted-foreground" : "text-warning"}`}
+								>
+									{confirmed ? (
+										<CheckIcon className="size-4" />
+									) : (
+										<ClockIcon className="size-4" />
+									)}
+									{contact?.statusLabel ??
+										(contact?.status === "awaiting_store"
+											? "Aguardando Loja"
+											: contact?.status === "closed"
+												? "Finalizada"
+												: confirmed
+													? "Retorno informado"
+													: contact?.status === "dismissed"
+														? "Dispensado"
+														: "Aguardando entregador")}
+								</p>
+							)}
 						</div>
 						<Dialog.Close asChild>
 							<Button

@@ -60,17 +60,23 @@ it("migra um snapshot legado sem perder IDs, horários, configurações ou confi
 	const { path } = fixture();
 	const original = new ContactStore();
 	const old = original.handoffSnapshot();
-	const contacts = old.contacts.map(
-		({
-			version: _version,
-			closedAt: _closedAt,
-			operationSessionId: _session,
-			...contact
-		}) => ({
-			...contact,
-			events: contact.events.map(({ id: _id, ...event }) => event),
-		}),
-	);
+	const contacts = old.contacts
+		.filter((contact) => contact.closureKind === "legacy_attended")
+		.map(
+			({
+				version: _version,
+				closedAt: _closedAt,
+				operationSessionId: _session,
+				closureKind: _closureKind,
+				courierConfirmedAt: _courierConfirmedAt,
+				storeReviewDeadlineAt: _storeReviewDeadlineAt,
+				...contact
+			}) => ({
+				...contact,
+				status: "attended",
+				events: contact.events.map(({ id: _id, ...event }) => event),
+			}),
+		);
 	writeFileSync(
 		path,
 		JSON.stringify({

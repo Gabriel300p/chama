@@ -4,11 +4,15 @@ import {
 	MinusCircleIcon,
 } from "@phosphor-icons/react";
 
+import { cn } from "../cn";
+
 function Status({
 	status,
 	label,
+	tone,
 }: {
 	label?: string;
+	tone?: "warning" | "success" | "neutral";
 	status: "pending" | "attended" | "dismissed" | "awaiting_store" | "closed";
 }) {
 	const attended = status === "attended" || status === "closed";
@@ -17,11 +21,19 @@ function Status({
 		: status === "dismissed"
 			? MinusCircleIcon
 			: ClockIcon;
+	const color =
+		tone ??
+		(attended ? "success" : status === "dismissed" ? "neutral" : "warning");
 	return (
 		<span
-			className={
-				'inline-flex items-center gap-1.5 text-size-label leading-[20px] text-[var(--status-pending,_#87531a)] whitespace-nowrap [&[data-attended="true"]]:text-[var(--status-attended,_#22704e)] [&[data-dismissed="true"]]:text-muted-foreground status themed:text-(--chama-ui-warning) themed:[&[data-attended="true"]]:text-(--chama-ui-success)'
-			}
+			className={cn(
+				"status inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold leading-5 whitespace-nowrap",
+				color === "warning"
+					? "bg-warning/10 text-warning"
+					: color === "success"
+						? "bg-success/10 text-success"
+						: "bg-secondary text-muted-foreground",
+			)}
 			data-attended={attended}
 			data-dismissed={status === "dismissed"}
 		>
