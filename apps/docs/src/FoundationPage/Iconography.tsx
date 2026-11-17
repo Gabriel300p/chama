@@ -6,8 +6,6 @@ import {
 	Phone,
 	Storefront,
 } from "@phosphor-icons/react";
-import { ApplicationPlate } from "../SystemApplications/ApplicationPlate";
-import { SystemApplications } from "../SystemApplications/content";
 import { FoundationBoard } from "./FoundationBoard";
 import { FoundationLayout } from "./FoundationLayout";
 import { TechnicalDetails } from "./TechnicalDetails";
@@ -36,13 +34,9 @@ const examples = [
 export function FoundationIconography() {
 	return (
 		<FoundationLayout
-			title="Pequenos sinais. Ações reconhecíveis."
+			label="Iconografia"
+			title="Iconografia"
 			description="Ícones ajudam a percorrer a interface e distinguir participantes, ações e estados. O texto mantém o significado explícito."
-			sections={[
-				{ id: "familia", label: "A família" },
-				{ id: "contexto", label: "No contexto" },
-				{ id: "entregador", label: "No Entregador" },
-			]}
 		>
 			<FoundationBoard
 				id="familia"
@@ -66,8 +60,49 @@ export function FoundationIconography() {
 				</div>
 			</FoundationBoard>
 			<FoundationBoard
-				id="contexto"
+				id="tamanhos"
 				number="02"
+				title="Tamanhos e área de interação"
+				description="O desenho acompanha o texto. Sua dimensão e a área clicável são medidas distintas: um ícone pequeno pode ocupar um controle confortável."
+			>
+				<div className="grid grid-cols-2 gap-5 rounded-xl border border-border bg-card p-6 sm:grid-cols-4 sm:p-8">
+					{[16, 20, 24, 32].map((size) => (
+						<div key={size}>
+							<div className="flex h-16 items-center">
+								<Phone size={size} weight="regular" aria-hidden="true" />
+							</div>
+							<p className="mt-3 font-mono text-xs">{size} px</p>
+						</div>
+					))}
+				</div>
+				<div className="mt-5 grid gap-5 rounded-xl border border-border bg-card p-6 sm:grid-cols-2 sm:p-8">
+					<div>
+						<p className="mb-5 text-xs text-muted-foreground">
+							Traço / regular
+						</p>
+						<div className="flex flex-wrap items-center gap-6">
+							<Phone size={32} weight="regular" aria-hidden="true" />
+							<Clock size={32} weight="regular" aria-hidden="true" />
+							<CheckCircle size={32} weight="regular" aria-hidden="true" />
+						</div>
+					</div>
+					<div>
+						<p className="mb-5 text-xs text-muted-foreground">
+							Área de controle / 48 × 48 px
+						</p>
+						<a
+							href="#contexto"
+							aria-label="Ver critérios de iconografia"
+							className="inline-flex size-12 items-center justify-center rounded-lg border border-(--chama-ui-border-control) bg-secondary"
+						>
+							<ArrowRight size={20} aria-hidden="true" />
+						</a>
+					</div>
+				</div>
+			</FoundationBoard>
+			<FoundationBoard
+				id="contexto"
+				number="03"
 				title="O ícone aponta. O texto explica."
 				description="Uma seta acompanha a ação. Um relógio acompanha a espera. A confirmação tem símbolo e palavra; o significado permanece além da cor."
 			>
@@ -113,14 +148,6 @@ export function FoundationIconography() {
 						</li>
 					</ul>
 				</TechnicalDetails>
-			</FoundationBoard>
-			<FoundationBoard
-				id="entregador"
-				number="03"
-				title="Ação e estado convivem sem se confundir."
-				description="Na conversa do Entregador, telefone, seta e texto permitem distinguir o retorno da confirmação. O gesto também conta com alternativa de confirmação por teclado no app."
-			>
-				<ApplicationPlate application={SystemApplications[1]} />
 			</FoundationBoard>
 		</FoundationLayout>
 	);

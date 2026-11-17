@@ -1,36 +1,13 @@
 import fontCss from "@chama/assets/fonts.css?raw";
-import reference from "@chama/assets/tokens/ui-dark.json";
 import themeCss from "@chama/ui/brand-theme.css?raw";
 import { Button } from "@chama/ui/button";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { getTheme, subscribeTheme } from "../theme";
+import {
+	TokenLabels as labels,
+	TokenRoles as roles,
+	tokenVariable as variable,
+} from "./tokens";
+import { useThemeTokens } from "./useThemeTokens";
 
-const labels: Record<string, string> = {
-	background: "Fundo",
-	surface: "Superfície",
-	surfaceRaised: "Elevação",
-	textPrimary: "Texto principal",
-	textSecondary: "Texto secundário",
-	borderSubtle: "Borda de superfície",
-	borderControl: "Borda de controle",
-	actionBackground: "Ação principal",
-	actionText: "Texto na ação",
-	actionHover: "Ação · hover",
-	actionPressed: "Ação · pressionada",
-	focus: "Foco",
-	supportBackground: "Apoio · fundo",
-	supportText: "Apoio · texto",
-	disabledBackground: "Desabilitado · fundo",
-	disabledText: "Desabilitado · texto",
-	success: "Sucesso",
-	warning: "Atenção",
-	error: "Erro",
-	info: "Informação",
-	link: "Link",
-};
-const roles = [...Object.keys(reference.roles), "link"];
-const variable = (role: string) =>
-	`--chama-ui-${role.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
 function saveFile(content: string, type: string, name: string) {
 	const url = URL.createObjectURL(new Blob([content], { type }));
 	const link = document.createElement("a");
@@ -40,21 +17,7 @@ function saveFile(content: string, type: string, name: string) {
 	setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function ThemeTokens() {
-	const theme = useSyncExternalStore(subscribeTheme, getTheme);
-	const [values, setValues] = useState<Record<string, string>>({});
-	useEffect(() => {
-		const root = document.querySelector(`[data-chama-theme="${theme}"]`);
-		if (!root) return;
-		const style = getComputedStyle(root);
-		setValues(
-			Object.fromEntries(
-				roles.map((role) => [
-					role,
-					style.getPropertyValue(variable(role)).trim(),
-				]),
-			),
-		);
-	}, [theme]);
+	const { theme, values } = useThemeTokens();
 	return (
 		<>
 			<p>

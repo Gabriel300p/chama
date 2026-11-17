@@ -1,0 +1,249 @@
+{
+  "audits": [
+    {
+      "route": "/foundations",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "origin": "http://127.0.0.1:51956",
+      "route": "/foundations",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/colors",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/typography",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/layout",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/iconography",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    },
+    {
+      "route": "/foundations/interaction",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "screens": 0,
+      "chapterMenus": 0,
+      "violations": []
+    }
+  ],
+  "interactions": {
+    "passed": true,
+    "checks": [
+      "All six pages fit 320px",
+      "Brand and Design system are independent top-level groups with direct links",
+      {
+        "tokensUpdate": true,
+        "before": "#101112",
+        "after": "#f7f7f7",
+        "visibleTokens": 21
+      },
+      "Keyboard motion sample and live reduced-motion preference",
+      "Retired usage and component routes reach the system overview",
+      "Search finds the expanded color chapter and anchors"
+    ]
+  },
+  "native": {
+    "tests": 27,
+    "typecheck": true,
+    "lint": true,
+    "build": true,
+    "boundaries": true
+  },
+  "resolvedObservations": [
+    "Initial color-card definition-list structure was corrected; final audits use valid per-swatch metadata lists.",
+    "One mobile theme audit observed transitional colors; the same page was verified again after theme settlement on the built artifact."
+  ],
+  "passed": true
+}

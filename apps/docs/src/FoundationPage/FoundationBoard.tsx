@@ -21,9 +21,7 @@ export function FoundationBoard({
 		>
 			<div className="mb-6 grid gap-3 sm:mb-8 lg:grid-cols-2 lg:items-end lg:gap-10">
 				<div>
-					<p className="mb-3 font-mono text-xs text-brand-link">
-						{number} / CHAMA
-					</p>
+					<p className="mb-3 font-mono text-xs text-brand-link">{number}</p>
 					<h2 id={`${id}-title`} className="text-2xl leading-tight sm:text-3xl">
 						{title}
 					</h2>

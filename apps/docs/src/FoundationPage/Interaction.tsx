@@ -7,19 +7,15 @@ import { TechnicalDetails } from "./TechnicalDetails";
 export function FoundationInteraction() {
 	return (
 		<FoundationLayout
-			title="Uma resposta para cada gesto."
+			label="Interação"
+			title="Estados e movimento"
 			description="Foco, estados e movimento tornam a interface compreensível enquanto ela muda. A pessoa mantém o controle do ritmo."
-			sections={[
-				{ id: "continuidade", label: "Movimento" },
-				{ id: "foco", label: "Foco e teclado" },
-				{ id: "estados", label: "Estados" },
-			]}
 		>
 			<FoundationBoard
 				id="continuidade"
 				number="01"
-				title="Mudar sem perder o contexto."
-				description="A demonstração mantém mensagem e pedido no lugar enquanto troca o estado. Ela ilustra continuidade visual; ligar e confirmar continuam sendo ações humanas no produto."
+				title="Transição de conteúdo"
+				description="O estado muda dentro de uma área estável. A entrada usa 240 ms e deslocamento de 8 px; a preferência de movimento reduzido apresenta o resultado imediatamente."
 			>
 				<MotionBoard />
 				<TechnicalDetails title="Ver movimento e redução de animação">
@@ -41,7 +37,7 @@ export function FoundationInteraction() {
 				id="foco"
 				number="02"
 				title="O próximo passo também é visível no teclado."
-				description="Use Tab para chegar à ação abaixo. O contorno identifica o foco sem depender do mouse; Enter abre o exemplo da Loja."
+				description="Use Tab para chegar à ação abaixo. O contorno identifica o foco sem depender do mouse; Enter leva à prancha de estados."
 			>
 				<div className="flex min-h-64 flex-col justify-between gap-8 rounded-2xl bg-card p-6 ring-1 ring-border sm:rounded-3xl sm:p-10">
 					<p className="font-display text-3xl sm:text-4xl">
@@ -51,10 +47,10 @@ export function FoundationInteraction() {
 					</p>
 					<div className="flex flex-wrap items-center gap-5">
 						<a
-							href="/components#solicitar"
+							href="#estados"
 							className="inline-flex min-h-12 items-center rounded-lg bg-secondary px-6 text-sm font-semibold underline underline-offset-4"
 						>
-							Ver o momento da Loja →
+							Ver a prancha de estados →
 						</a>
 						<span className="text-xs text-muted-foreground">
 							O destaque aparece ao navegar pelo teclado.
@@ -95,15 +91,14 @@ export function FoundationInteraction() {
 						<Clock size={36} aria-hidden="true" />
 						<p className="mt-8 font-display text-2xl">Aguardando retorno</p>
 						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-							A solicitação continua aberta. A espera acompanha o contexto.
+							O estado pendente mantém seu nome e um ícone de espera.
 						</p>
 					</div>
 					<div className="bg-secondary p-6 sm:p-10">
 						<CheckCircle size={36} aria-hidden="true" />
 						<p className="mt-8 font-display text-2xl">Conversa confirmada</p>
 						<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-							O entregador confirmou o atendimento. Abrir o discador, sozinho,
-							não muda o estado.
+							O estado de sucesso combina símbolo e palavra.
 						</p>
 					</div>
 				</div>

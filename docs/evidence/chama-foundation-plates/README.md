@@ -1,5 +1,7 @@
 # Chama · fundamentos em pranchas visuais
 
+**A primeira prévia abaixo foi rejeitada. A direção vigente e a entrega corrigida estão em [Revisão 2](revision-2/README.md).**
+
 Gabriel pediu uma apresentação melhor do design system na Central: “Não gosto de mostrar TODOS os componente e alguns ainda estar desatualizados. Mas principalmente como mostramos cores, tipografia e etc”. A direção escolhida nesta conversa é específica ao Chama: “Pranchas visuais amplas”, rolagem editorial, visual aplicado e interação pontual. O público prioritário é quem avalia o projeto. A preferência não foi generalizada a outros projetos; não representa aprovação estética do resultado implementado.
 
 A visão geral conduz a cor, tipografia, composição, ícones e interação/movimento. As pranchas ocupam toda a largura disponível do artigo, com índices horizontais. Detalhes técnicos começam recolhidos. `/components` apresenta apenas solicitar na Loja, retornar no Entregador e acompanhar no Admin. As 24 URLs anteriores redirecionam para essa seleção e saem do menu, leitura sequencial e índice de busca. Marca conserva páginas, arquivos e conteúdo.

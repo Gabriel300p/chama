@@ -118,12 +118,19 @@ const router = createRouter({
 					throw notFound();
 			},
 		}),
+		createRoute({
+			getParentRoute: () => rootRoute,
+			path: "/components",
+			beforeLoad: () => {
+				throw redirect({ to: "/foundations", replace: true });
+			},
+		}),
 		...ComponentEntries.map(({ path }) =>
 			createRoute({
 				getParentRoute: () => rootRoute,
 				path,
 				beforeLoad: () => {
-					throw redirect({ to: "/components", replace: true });
+					throw redirect({ to: "/foundations", replace: true });
 				},
 			}),
 		),

@@ -1,139 +1,184 @@
 import { Button } from "@chama/ui/button";
-import { Status } from "@chama/ui/status";
 import { Link } from "@tanstack/react-router";
-import { useSyncExternalStore } from "react";
-import { ApplicationPlate } from "../SystemApplications/ApplicationPlate";
-import { SystemApplications } from "../SystemApplications/content";
 import { ThemeTokens } from "../ThemeTokens";
-import { getTheme, setTheme, subscribeTheme } from "../theme";
-import { BrandPalette } from "./content";
+import { useThemeTokens } from "../ThemeTokens/useThemeTokens";
+import { setTheme } from "../theme";
 import { FoundationBoard } from "./FoundationBoard";
 import { FoundationLayout } from "./FoundationLayout";
 import { PaletteBoard } from "./PaletteBoard";
 import { TechnicalDetails } from "./TechnicalDetails";
+import { TokenSwatches } from "./TokenSwatches";
 
 export function FoundationColors() {
-	const theme = useSyncExternalStore(
-		subscribeTheme,
-		getTheme,
-		() => "light" as const,
-	);
+	const { theme } = useThemeTokens();
 	return (
 		<FoundationLayout
-			title="Cor para chamar. Cor para orientar."
-			description="A paleta dá presença à marca. Na interface, cada cor também ajuda a reconhecer uma ação, um estado ou uma camada."
-			sections={[
-				{ id: "paleta", label: "A paleta" },
-				{ id: "temas", label: "Claro e escuro" },
-				{ id: "aplicacao", label: "No produto" },
-			]}
+			label="Cor"
+			title="Cores do sistema"
+			description="A paleta de identidade, as superfícies neutras e as cores funcionais. Cada amostra apresenta seu valor e o papel que ocupa na interface."
 		>
 			<FoundationBoard
 				id="paleta"
 				number="01"
-				title="Energia, apoio e respiro."
-				description="A identidade combina o laranja com uma base de apoio. As proporções desta prancha são uma composição da marca, não uma regra fixa para todas as telas."
+				title="Paleta de identidade"
+				description="As seis cores que conectam o sistema à marca. Laranja traz ênfase; teal, sálvia, creme, slate e navy compõem o apoio."
 			>
 				<PaletteBoard />
-				<TechnicalDetails title="Ver valores da paleta">
-					<dl className="grid gap-5 sm:grid-cols-3">
-						{BrandPalette.map((color) => (
-							<div key={color.id}>
-								<dt className="font-semibold text-foreground">{color.name}</dt>
-								<dd className="mt-1 font-mono text-xs">{color.hex}</dd>
-							</div>
-						))}
-					</dl>
-					<p className="mt-5">
-						Laranja-luz pertence ao desenho da chama. A paleta completa, as
-						assinaturas e seus arquivos estão no{" "}
-						<Link
-							to="/brand/identidade"
-							hash="cores"
-							className="text-brand-link underline underline-offset-4"
-						>
-							guia da marca
-						</Link>
-						.
-					</p>
-				</TechnicalDetails>
+				<p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+					A assinatura e suas regras de aplicação estão em{" "}
+					<Link
+						to="/brand/identidade"
+						hash="cores"
+						className="text-brand-link underline underline-offset-4"
+					>
+						Marca
+					</Link>
+					. Aqui, as cores são lidas junto de suas funções de interface.
+				</p>
 			</FoundationBoard>
 			<FoundationBoard
-				id="temas"
+				id="neutros"
 				number="02"
-				title="O significado continua."
-				description="A Central tem temas claro e escuro. Fundo, superfície, ação e estado mantêm seus papéis, com valores adequados a cada fundo."
+				title="Neutros e superfícies"
+				description="Fundo, superfície e elevação separam camadas. Texto principal e secundário criam hierarquia. Divisórias e limites têm intensidades próprias."
 			>
-				<div className="overflow-hidden rounded-2xl border border-border sm:rounded-3xl">
-					<div className="grid bg-background p-6 text-foreground sm:p-10 lg:grid-cols-2 lg:gap-10">
-						<div className="flex flex-col justify-between gap-8">
-							<div>
-								<p className="text-xs font-semibold uppercase tracking-widest">
-									Central / Tema {theme === "dark" ? "escuro" : "claro"}
-								</p>
-								<p className="my-8 font-display text-4xl leading-tight sm:text-5xl">
-									Mesma linguagem.
-									<br />
-									Outra luz.
-								</p>
-								<p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-									O fundo muda. O papel de cada elemento continua reconhecível.
-								</p>
-							</div>
-							<button
-								type="button"
-								onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-								className="inline-flex min-h-12 w-fit items-center rounded-lg border border-border bg-secondary px-5 text-sm font-semibold"
-							>
-								Comparar com o tema {theme === "light" ? "escuro" : "claro"} →
-							</button>
-						</div>
-						<div className="mt-8 rounded-2xl border border-border bg-card p-6 lg:mt-0 sm:p-8">
-							<p className="font-display text-2xl text-editorial">
-								O contexto por perto.
-							</p>
-							<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-								Mensagem, contato e próximo passo em uma mesma linguagem.
-							</p>
-							<div className="mt-6 rounded-lg bg-secondary p-4 text-sm">
-								Uma camada para agrupar.
-							</div>
-							<Button asChild className="mt-6 w-full">
-								<Link to="/components" hash="solicitar">
-									Ver o sistema em uso
-								</Link>
-							</Button>
-							<div className="mt-6 flex flex-wrap gap-x-4 gap-y-3 text-sm">
-								<Status status="pending" />
-								<Status status="attended" />
-							</div>
-						</div>
+				<div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-secondary px-4 py-3">
+					<p className="text-sm">
+						Valores do tema{" "}
+						<strong>{theme === "dark" ? "escuro" : "claro"}</strong> da Central
+					</p>
+					<button
+						type="button"
+						onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+						className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-link underline underline-offset-4"
+					>
+						Comparar com o tema {theme === "light" ? "escuro" : "claro"} →
+					</button>
+				</div>
+				<TokenSwatches
+					roles={[
+						"background",
+						"surface",
+						"surfaceRaised",
+						"borderSubtle",
+						"textPrimary",
+						"textSecondary",
+						"borderControl",
+					]}
+				/>
+			</FoundationBoard>
+			<FoundationBoard
+				id="acoes"
+				number="03"
+				title="Ação, foco e indisponibilidade"
+				description="A cor principal responde à interação. Hover e pressionado têm valores próprios; foco identifica o controle ativo. O estado indisponível mantém o rótulo legível."
+			>
+				<TokenSwatches
+					roles={[
+						"actionBackground",
+						"actionHover",
+						"actionPressed",
+						"actionText",
+						"focus",
+						"link",
+						"disabledBackground",
+						"disabledText",
+					]}
+				/>
+				<div className="mt-5 grid gap-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-3">
+					<div>
+						<p className="mb-3 text-xs text-muted-foreground">
+							Ação / botão real
+						</p>
+						<Button
+							type="button"
+							onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+						>
+							Alternar tema
+						</Button>
+					</div>
+					<div>
+						<p className="mb-3 text-xs text-muted-foreground">Foco / use Tab</p>
+						<a
+							href="#semantica"
+							className="inline-flex min-h-12 items-center rounded-lg border border-border px-4 text-sm font-semibold"
+						>
+							Ver cores de estado
+						</a>
+					</div>
+					<div>
+						<p className="mb-3 text-xs text-muted-foreground">Indisponível</p>
+						<Button type="button" disabled>
+							Continuar
+						</Button>
 					</div>
 				</div>
-				<p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-					A prancha acompanha o tema real da Central. As capturas dos apps
-					preservam suas cores originais.
+			</FoundationBoard>
+			<FoundationBoard
+				id="semantica"
+				number="04"
+				title="Cores de estado e apoio"
+				description="Sucesso, atenção, erro e informação têm significados distintos. Texto e ícone completam o sinal. Teal é apoio visual; seu papel é independente da confirmação de uma ação."
+			>
+				<TokenSwatches
+					roles={[
+						"success",
+						"warning",
+						"error",
+						"info",
+						"supportBackground",
+						"supportText",
+					]}
+				/>
+				<div className="mt-5 grid gap-4 sm:grid-cols-2">
+					<p className="rounded-lg border border-border bg-card p-4 text-sm text-(--chama-ui-success)">
+						✓ Sucesso · ação concluída
+					</p>
+					<p className="rounded-lg border border-border bg-card p-4 text-sm text-(--chama-ui-warning)">
+						! Atenção · algo precisa de revisão
+					</p>
+					<p className="rounded-lg border border-border bg-card p-4 text-sm text-(--chama-ui-error)">
+						× Erro · corrija para continuar
+					</p>
+					<p className="rounded-lg border border-border bg-card p-4 text-sm text-(--chama-ui-info)">
+						i Informação · contexto para seguir
+					</p>
+				</div>
+			</FoundationBoard>
+			<FoundationBoard
+				id="contraste"
+				number="05"
+				title="Combinações e contraste"
+				description="Cor de fundo e cor de texto formam um par. Contraste é verificado na combinação e no estado do controle."
+			>
+				<div className="grid overflow-hidden rounded-xl sm:grid-cols-3">
+					<div className="bg-identity-orange p-6 text-identity-navy">
+						<p className="font-display text-5xl">Aa</p>
+						<p className="mt-5 text-sm">Navy sobre laranja</p>
+					</div>
+					<div className="bg-identity-teal p-6 text-identity-cream">
+						<p className="font-display text-5xl">Aa</p>
+						<p className="mt-5 text-sm">Creme sobre teal</p>
+					</div>
+					<div className="bg-identity-cream p-6 text-identity-teal">
+						<p className="font-display text-5xl">Aa</p>
+						<p className="mt-5 text-sm">Teal sobre creme</p>
+					</div>
+				</div>
+				<p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+					Referência de leitura: 4,5:1 para texto comum e 3:1 para indicadores
+					essenciais de controles. O foco permanece visível, e mensagens de
+					estado combinam cor e conteúdo.
 				</p>
-				<TechnicalDetails title="Ver tokens, contraste e exportações da Central">
-					<p className="mb-4">
-						Texto comum: contraste mínimo de 4,5:1. Controles e indicadores
-						essenciais: 3:1. Estado combina cor, texto e ícone. A tabela abaixo
-						acompanha o tema escolhido na Central. O JSON contém os valores
-						computados; o CSS exportado corresponde ao tema base da biblioteca,
-						sem os ajustes editoriais da Central.
+				<TechnicalDetails title="Consultar tokens e exportações">
+					<p className="mb-5">
+						O JSON contém os valores computados do tema atual da Central. O CSS
+						exportado corresponde à base reutilizável da biblioteca.
 					</p>
 					<div className="docs-section border-0 p-0">
 						<ThemeTokens />
 					</div>
 				</TechnicalDetails>
-			</FoundationBoard>
-			<FoundationBoard
-				id="aplicacao"
-				number="03"
-				title="A função orienta a aplicação."
-				description="Na Loja, o laranja escuro com texto creme dá ênfase à revisão. Cinzas diferentes separam página, card e campo; o foco torna o telefone ativo reconhecível."
-			>
-				<ApplicationPlate application={SystemApplications[0]} />
 			</FoundationBoard>
 		</FoundationLayout>
 	);

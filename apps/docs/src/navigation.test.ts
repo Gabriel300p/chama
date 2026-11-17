@@ -16,26 +16,35 @@ import {
 import { PageGroups, PageRegistry, PageSections } from "./page-registry";
 import { readingContext } from "./reading-context";
 
-it("preserves navigation outside foundations and replaces the component catalog with the curated applications", () => {
+it("separates Brand and Design system with direct chapter links and no usage catalog", () => {
 	for (const page of baseline) {
 		if (
 			page.path.startsWith("/foundations") ||
-			page.path.startsWith("/components")
+			page.path.startsWith("/components") ||
+			page.path.startsWith("/brand") ||
+			page.path === "/design/evolution/entregador"
 		)
 			continue;
 		expect(PagesByPath.get(page.path)).toMatchObject(page);
 	}
-	expect(PagesByPath.get("/foundations/iconography")?.sectionId).toBe(
-		"foundations",
+	const brand = MenuGroups.find((group) => group.id === "brand");
+	const system = MenuGroups.find((group) => group.id === "design");
+	expect(brand?.label).toBe("Marca");
+	expect(system?.label).toBe("Design system");
+	expect(brand?.sections).toEqual([]);
+	expect(system?.sections).toEqual([]);
+	expect(system?.items.map((page) => page.path)).toEqual([
+		"/foundations",
+		"/foundations/colors",
+		"/foundations/typography",
+		"/foundations/layout",
+		"/foundations/iconography",
+		"/foundations/interaction",
+	]);
+	expect(brand?.items.every((page) => page.path.startsWith("/brand"))).toBe(
+		true,
 	);
-	expect(PagesByPath.get("/components")?.label).toBe(
-		"Três momentos do contato",
-	);
-	expect(
-		Navigation.filter((page) => page.sectionId === "components").map(
-			(page) => page.path,
-		),
-	).toEqual(["/components"]);
+	expect(PagesByPath.has("/components")).toBe(false);
 	expect(new Set(PageRegistry.map((page) => page.id)).size).toBe(
 		PageRegistry.length,
 	);

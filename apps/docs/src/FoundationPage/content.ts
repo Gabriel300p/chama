@@ -1,15 +1,5 @@
 import colors from "@chama/assets/tokens/cores.json";
 
-export const FoundationChapters = [
-	{ path: "/foundations", label: "Visão geral" },
-	{ path: "/foundations/colors", label: "Cor" },
-	{ path: "/foundations/typography", label: "Tipografia" },
-	{ path: "/foundations/layout", label: "Composição" },
-	{ path: "/foundations/iconography", label: "Ícones" },
-	{ path: "/foundations/interaction", label: "Interação e movimento" },
-	{ path: "/components", label: "Em uso" },
-] as const;
-
 export const BrandPalette = colors.filter(
 	(color) => color.id !== "laranja-luz",
 );

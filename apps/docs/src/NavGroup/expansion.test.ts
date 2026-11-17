@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { initialNavigationExpansion, navigationExpansion } from "./expansion";
 
 it("starts closed on home and deep URLs", () => {
-	for (const path of ["/", "/engineering/loja", "/components"])
+	for (const path of ["/", "/engineering/loja", "/foundations"])
 		expect(initialNavigationExpansion(path).open.size).toBe(0);
 });
 
@@ -22,7 +22,7 @@ it("allows manual exploration without mutating the previous state", () => {
 
 it("a Product to Engineering link closes the previous branch", () => {
 	let state = initialNavigationExpansion("/product/delivery");
-	for (const id of ["nav-product", "nav-design", "nav-section-components"])
+	for (const id of ["nav-product", "nav-design"])
 		state = navigationExpansion(state, { type: "toggle", id });
 	state = navigationExpansion(state, {
 		type: "navigate",
@@ -31,17 +31,17 @@ it("a Product to Engineering link closes the previous branch", () => {
 	expect(state.open).toEqual(new Set(["nav-engineering"]));
 });
 
-it("reveals the right nested section and replaces sibling sections", () => {
+it("reveals Design system and Brand as independent direct branches", () => {
 	let state = navigationExpansion(initialNavigationExpansion("/"), {
 		type: "navigate",
-		path: "/components",
+		path: "/foundations",
 	});
-	expect(state.open).toEqual(new Set(["nav-design", "nav-section-components"]));
+	expect(state.open).toEqual(new Set(["nav-design"]));
 	state = navigationExpansion(state, {
 		type: "navigate",
 		path: "/brand/identidade",
 	});
-	expect(state.open).toEqual(new Set(["nav-design", "nav-section-brand"]));
+	expect(state.open).toEqual(new Set(["nav-brand"]));
 });
 
 it("same-page navigation preserves manual choices", () => {
