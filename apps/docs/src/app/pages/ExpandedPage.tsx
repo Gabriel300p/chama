@@ -6,17 +6,14 @@ import { DiagramExplorer } from "../../shared/components/DiagramExplorer/Diagram
 import { DocumentContent } from "../../shared/components/DocumentContent/DocumentContent";
 import { NotFound } from "../../shared/components/NotFound";
 import { SourceNote } from "../../shared/components/SourceNote";
-import { ChapterSummaries } from "../../shared/content/chapter-summaries";
 import { ExpandedExplanations } from "../../shared/content/diagram-explanations";
 import { sheetsFor } from "../../shared/content/diagrams";
 import { ExpandedDocuments } from "../../shared/content/expanded-documents";
-import { ReadingSummaries } from "../../shared/content/reading-summaries";
 import { DocPage } from "./DocPage/DocPage";
 
 function ExpandedPage() {
 	const path = useLocation({ select: (location) => location.pathname });
 	const document = ExpandedDocuments[path];
-	const summary = ChapterSummaries[path];
 	if (!document) return <NotFound />;
 	return (
 		<DocPage
@@ -26,28 +23,6 @@ function ExpandedPage() {
 			title={document.title}
 			description={document.description}
 			sections={[
-				...(summary && !ReadingSummaries[path]
-					? [
-							{
-								id: "essencial",
-								title: "O essencial",
-								content: (
-									<div
-										className={
-											"chapter-summary bg-(--card) rounded-[10px] p-7 [&_p]:m-0 [&_ul]:mt-4 max-760:p-6"
-										}
-									>
-										<p>{summary.message}</p>
-										<ul>
-											{summary.points.map((point) => (
-												<li key={point}>{point}</li>
-											))}
-										</ul>
-									</div>
-								),
-							},
-						]
-					: []),
 				...(path === "/product/journey"
 					? [
 							{
