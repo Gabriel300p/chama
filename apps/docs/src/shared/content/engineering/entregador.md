@@ -4,7 +4,13 @@
 
 O entregador precisa entender quem chamou, qual é o pedido e o que precisa combinar. A conversa reúne essas informações com o telefone da loja e o tempo de espera.
 
-Ler a mensagem ou abrir o discador não confirma o atendimento. A confirmação é uma ação própria, feita depois da conversa. Isso mantém o significado do status igual para Loja, Entregador e Admin.
+Ler a mensagem ou abrir o discador não confirma o atendimento. O Entregador registra um dos sete resultados: Contato realizado fica Atendido; dispensa informada fica Dispensado; tentativas e impedimentos continuam Pendentes. A Loja pode contestar o encerramento em até 24 horas. Isso mantém o significado do status igual para Loja, Entregador e Admin.
+
+## Avisos no app e fora dele
+
+A gaveta de avisos e o Web Push opcional já estão publicados. SSE atualiza os dados com a página conectada; Web Push tenta avisar fora da página. Um novo contato pode gerar push e um único lembrete ao atingir o tempo de atenção do Admin. Falha do canal externo não desfaz o registro.
+
+O [guia na entrega atual](https://chama-central.vercel.app/product/delivery#notificacoes) reúne permissão, instalação, abertura, recuperação e o roteiro físico de H01/H02/V02. O vínculo dura duas horas; o app com permissão já concedida tenta recuperá-lo quando expira. O servidor mantém inscrições em memória e reiniciar exige novo vínculo.
 
 ## Recuperar a conexão sem perder o lugar
 
@@ -42,7 +48,7 @@ A escolha da próxima pendência também deixou de ordenar uma lista inteira par
 
 ## O que foi conferido
 
-A revisão registrou 72 testes automatizados e cenários de navegador para carrossel, lista, histórico, confirmação e recuperação de conexão. Os relatórios incluem as medições de desempenho e o antes/depois do estado de reconexão.
+A revisão anterior de finalização registrou 72 testes automatizados e cenários de navegador para carrossel, lista, histórico, confirmação e recuperação de conexão. Os relatórios incluem as medições de desempenho e o antes/depois do estado de reconexão.
 
 Gabriel confirmou a instalação e a permissão de notificações no Android. O recebimento com a tela bloqueada e o ciclo completo no iPhone ainda precisam ser conferidos em aparelhos físicos.
 

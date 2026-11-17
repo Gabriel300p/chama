@@ -84,7 +84,9 @@ export function NotificationCenter({
 								</time>
 								{contact.status === "attended"
 									? " · Conversa confirmada"
-									: " · Pediu retorno"}
+									: contact.status === "dismissed"
+										? " · Dispensado"
+										: " · Pediu retorno"}
 							</small>
 						</span>
 						{notice.readAt === null && <i aria-hidden="true" />}

@@ -34,7 +34,8 @@ export function PwaScreen() {
 						</p>
 					</div>
 					<p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-						Instalação física em Android e iPhone ainda precisa de evidência.
+						Há relato de instalação no Android. Instalação no iPhone e retomada
+						em aparelhos reais ainda precisam de evidência.
 					</p>
 				</div>
 			</div>

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import verificationDownload from "../../../../../docs/entrega-final/avaliacao.json?url&no-inline";
 import review from "../../../../../docs/entrega-final/README.md?raw";
 import reviewDownload from "../../../../../docs/entrega-final/README.md?url&no-inline";
+import notifications from "../../../../../docs/product/notificacoes-entregador.md?raw";
 import { DemoLinks } from "../../shared/components/DemoLinks";
 import { DocumentContent } from "../../shared/components/DocumentContent/DocumentContent";
 import { DocPage } from "./DocPage/DocPage";
@@ -54,6 +55,11 @@ function DeliveryPage() {
 							</p>
 						</>
 					),
+				},
+				{
+					id: "notificacoes",
+					title: "Notificações do Entregador",
+					content: <DocumentContent markdown={notifications} />,
 				},
 				{
 					id: "avaliacao",

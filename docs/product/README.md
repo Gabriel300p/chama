@@ -1,11 +1,11 @@
 # Produto · Chama
 
-A loja pede retorno sem conhecer o telefone pessoal do entregador. O entregador recebe mensagem e telefone de retorno e confirma que conversou. O Admin acompanha os registros. **Atendimento significa conversa confirmada, não entrega concluída.**
+A loja pede retorno sem conhecer o telefone pessoal do entregador. O entregador recebe mensagem e telefone de retorno e registra o resultado do retorno. O Admin acompanha os registros. **Atendimento significa conversa confirmada, não entrega concluída.**
 
 ## Entrega atual
 
-- **Loja:** web responsiva, revisão antes do envio, acompanhamento da pendência, contato editável e histórico com busca, filtros e paginação.
-- **Entregador:** experiência para celular com contato em destaque, discador e confirmação explícita. No desafio, o aviso é interno e simulado; a evolução pública acrescentou PWA e Web Push real opcional, fora do escopo original.
+- **Loja:** web responsiva, revisão antes do envio, acompanhamento da pendência, contato editável, histórico com busca, filtros e paginação e contestação em até 24 horas.
+- **Entregador:** experiência para celular com contato em destaque, discador e registro de sete resultados, com estados Pendente, Atendido e Dispensado. No desafio, o aviso é interno e simulado; a evolução pública acrescentou PWA e Web Push real opcional, fora do escopo original.
 - **Admin:** dashboard, listagem e detalhe de contatos, filtros, consultas de participantes e configurações de pausa por loja e tempo de atenção.
 - **Central e Marca:** documentação, decisões, fichas técnicas, componentes e identidade visual.
 
@@ -19,9 +19,13 @@ O checkout principal e os componentes publicados têm revisões diferentes. Cons
 
 ## Evoluções
 
-Registro de retorno e contestação (B11), auxílio do Admin, chat com IA, perfis e temas são propostas de [backlog na Central](https://chama-central.vercel.app/product/backlog), sem prazo de implementação. O aceite bilateral B09 permanece como alternativa histórica, fora da fase B11.
+Auxílio do Admin, chat com IA, perfis e temas continuam como propostas de [backlog na Central](https://chama-central.vercel.app/product/backlog), sem prazo de implementação. O aceite bilateral B09 permanece como alternativa histórica, fora da fase B11.
 
 
-## Próxima fase documentada · B11
+## Evolução publicada · B11
 
-O [briefing de registro de retorno e contestação](briefing-finalizacao-contato.md) reúne o alinhamento de 17/11/2026: drawer com sete resultados, comentários, dispensa separada de atendimento, contestação pela Loja em até 24 horas e acompanhamento pelo Admin. **Briefing definido · implementação pendente.** Documentação de porte P e implementação futura de porte G, sem prazo estimado. B05 é detalhado nessa fase; B09 permanece como alternativa histórica, sem aceite bilateral obrigatório.
+O [briefing de registro de retorno e contestação](briefing-finalizacao-contato.md) reúne o alinhamento de 17/11/2026: drawer com sete resultados, comentários, dispensa separada de atendimento, contestação pela Loja em até 24 horas e acompanhamento pelo Admin. **Implementado e publicado nos três apps em 17/11/2026.** O [registro da entrega](../evidence/chama-retornos/README.md) reúne validação e publicação. A compreensão com usuários segue em V01. B05 foi entregue nessa fase; B09 permanece como alternativa histórica, sem aceite bilateral obrigatório.
+
+## Notificações do Entregador
+
+O [guia de notificações](notificacoes-entregador.md) descreve aviso interno, SSE e Web Push publicado, suas condições e o roteiro físico compartilhado entre H01, H02 e V02. A instalação e a permissão no Android foram relatadas; recebimento bloqueado no Android e ciclo no iPhone continuam pendentes.

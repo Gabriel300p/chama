@@ -17,6 +17,7 @@ export function PushNotifications({
 	const offered = useRef(false);
 	useEffect(() => {
 		if (push.active) {
+			offered.current = false;
 			setOpen(false);
 			return;
 		}
