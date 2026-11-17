@@ -9,3 +9,16 @@ describe("quantidade da consulta", () => {
 		expect(resolveContactFilters({ pageSize: "999" }).pageSize).toBe(10);
 	});
 });
+
+it("recupera links de reabertura no novo Status sem perder consultas históricas encerradas", () => {
+	expect(resolveContactFilters({ reopened: "yes" })).toMatchObject({
+		status: "reopened",
+		reopened: "all",
+	});
+	expect(
+		resolveContactFilters({ reopened: "yes", status: "pending" }),
+	).toMatchObject({ status: "reopened", reopened: "all" });
+	expect(
+		resolveContactFilters({ reopened: "yes", status: "closed" }),
+	).toMatchObject({ status: "closed", reopened: "yes" });
+});

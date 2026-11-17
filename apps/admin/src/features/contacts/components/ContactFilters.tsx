@@ -100,12 +100,6 @@ function ContactFilters({
 	].map((chip) => ({ ...chip, removeLabel: `Remover filtro: ${chip.label}` }));
 	const controls = [
 		{
-			key: "reopened",
-			title: "Reabertura",
-			icon: CheckCircleIcon,
-			options: [{ value: "yes", label: "Com reabertura" }],
-		},
-		{
 			key: "status",
 			title: "Status",
 			icon: CheckCircleIcon,
@@ -113,6 +107,7 @@ function ContactFilters({
 				{ value: "pending", label: contactStatusLabels.pending },
 				{ value: "awaiting_store", label: contactStatusLabels.awaiting_store },
 				{ value: "closed", label: contactStatusLabels.closed },
+				{ value: "reopened", label: contactStatusLabels.reopened },
 			],
 		},
 		{

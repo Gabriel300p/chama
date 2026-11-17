@@ -1,9 +1,18 @@
-import type { Contact } from "@chama/domain";
+import { type Contact, hasReopened } from "@chama/domain";
 
-const contactStatusLabels: Record<Contact["status"], string> = {
+type AdminContactStatus = Contact["status"] | "reopened";
+
+const contactStatusLabels: Record<AdminContactStatus, string> = {
 	pending: "Aguardando retorno",
 	awaiting_store: "Aguardando loja",
 	closed: "Encerrada",
+	reopened: "Reaberta",
 };
 
-export { contactStatusLabels };
+function adminContactStatus(contact: Contact): AdminContactStatus {
+	return contact.status === "pending" && hasReopened(contact)
+		? "reopened"
+		: contact.status;
+}
+
+export { adminContactStatus, contactStatusLabels };

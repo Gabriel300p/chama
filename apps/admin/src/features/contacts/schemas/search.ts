@@ -4,7 +4,9 @@ import { contactHidden } from "../models/columns";
 const ContactSearchSchema = z.object({
 	search: z.string().catch(""),
 	hidden: z.string().catch("").transform(contactHidden),
-	status: z.enum(["all", "pending", "awaiting_store", "closed"]).catch("all"),
+	status: z
+		.enum(["all", "pending", "awaiting_store", "closed", "reopened"])
+		.catch("all"),
 	result: z.enum(["all", "informed", "dismissed"]).catch("all"),
 	closure: z
 		.enum([
