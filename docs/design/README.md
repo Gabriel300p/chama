@@ -2,7 +2,7 @@
 
 ## Admin · teal · 17/11/2026
 
-Gabriel solicitou substituir os verdes do Admin por teal. O teal canônico `#134E4A` é aplicado nos fundos de status, detalhes de apoio e gráfico. O creme `#FEF3C7` fornece contraste nos rótulos; o gráfico usa segmentos sem contorno decorativo, conforme correção solicitada por Gabriel; a identidade vem dos tokens de marca existentes. A mudança fica restrita ao Admin e preserva texto e ícone para identificar os estados.
+Cor corrigida explicitamente por Gabriel em 17/11/2026: **`#164D49`**, substituindo `#134E4A` nas definições atuais da paleta. O Admin usa esse token nos fundos de status, detalhes de apoio e gráfico. O creme `#FEF3C7` permanece nos rótulos. O gráfico não tem contorno decorativo; o anel de 208 px e o intervalo de 8 px entre percentual e legenda central dão espaço ao conteúdo. As referências anteriores abaixo registram a paleta usada à época.
 
 ## Solicitante · revisão escura de 16/11/2026
 

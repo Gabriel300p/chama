@@ -1,5 +1,7 @@
 # Marca Chama
 
+**Correção de paleta · 17/11/2026:** Gabriel definiu o teal como `#164D49` (RGB 22, 77, 73). Essa orientação substitui o `#134E4A` anterior nos tokens atuais e nas apresentações da paleta.
+
 A identidade vigente é **C — Assinatura**: chama arredondada, menor junto ao letreiro e aberta na base; dois “a” próprios; laranja e teal; Bricolage Grotesque e Manrope. A revisão **2.1.3** equilibra as margens dos arquivos e atualiza os derivados, preservando o desenho aprovado e o espaçamento entre chama e letreiro.
 
 - [Guia na Central](https://chama-central.vercel.app/brand) · seis capítulos: visão geral, identidade visual, expressão, aplicações, arquivos e evolução.

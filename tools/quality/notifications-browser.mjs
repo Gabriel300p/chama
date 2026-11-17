@@ -106,7 +106,7 @@ try {
 					await expect(page.locator("#notificacoes")).toBeVisible();
 				} else if (path.endsWith("correcao-de-atendimento")) {
 					await expect(page.locator("main")).toContainText(
-						"Fluxo publicado nos três apps",
+						"descrição obrigatória",
 					);
 					assert.ok(
 						!(await page.locator("main").innerText()).includes(

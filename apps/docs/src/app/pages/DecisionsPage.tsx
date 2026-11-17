@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { InlineContent } from "../../shared/components/InlineContent";
 import { SourceNote } from "../../shared/components/SourceNote";
 import { CanonicalDecisions } from "../../shared/content/decisions";
 import { DocPage } from "./DocPage/DocPage";
@@ -33,7 +34,7 @@ function DecisionsPage() {
 										<tr>
 											<th>ID</th>
 											<th>Decisão canônica</th>
-											<th>Consequência</th>
+											<th>Fundamento</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -44,8 +45,12 @@ function DecisionsPage() {
 														{item.id}
 													</Link>
 												</th>
-												<td>{item.decision}</td>
-												<td>{item.impact}</td>
+												<td>
+													<InlineContent text={item.decision} />
+												</td>
+												<td>
+													<InlineContent text={item.impact} />
+												</td>
 											</tr>
 										))}
 									</tbody>

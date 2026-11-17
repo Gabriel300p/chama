@@ -18,6 +18,10 @@ import { readingContext } from "./reading-context";
 
 it("separates Brand and Design system with direct chapter links and no usage catalog", () => {
 	for (const page of baseline) {
+		if (page.path === "/patterns/operational-support") {
+			expect(PagesByPath.has(page.path)).toBe(false);
+			continue;
+		}
 		if (
 			page.path.startsWith("/foundations") ||
 			page.path.startsWith("/components") ||
@@ -104,4 +108,13 @@ it("resolves sequential reading, all 15 backlog neighbors and unknown URLs", () 
 	expect(PagesByPath.has("/brand/movimento")).toBe(true);
 	expect(PagesByPath.has("/design/creative-process")).toBe(true);
 	expect(PagesByPath.has("/engineering/central")).toBe(true);
+});
+
+it("keeps planned support in B04 instead of the current experience menu", () => {
+	expect(
+		Navigation.some((page) => page.path === "/patterns/operational-support"),
+	).toBe(false);
+	expect(PagesByPath.get("/product/backlog/apoio-operacional")?.group).toBe(
+		"Produto",
+	);
 });

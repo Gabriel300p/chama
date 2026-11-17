@@ -115,6 +115,19 @@ const router = createRouter({
 					throw notFound();
 			},
 		}),
+		createRoute({
+			getParentRoute: () => rootRoute,
+			path: "/patterns/operational-support",
+			beforeLoad: ({ location }) => {
+				throw redirect({
+					to: "/product/backlog/apoio-operacional",
+					hash: location.hash.startsWith("diagram-")
+						? location.hash
+						: "apoio-ciencia",
+					replace: true,
+				});
+			},
+		}),
 		...LegacyBrandRoutes.map(({ path, to, hash, anchors }) =>
 			createRoute({
 				getParentRoute: () => rootRoute,

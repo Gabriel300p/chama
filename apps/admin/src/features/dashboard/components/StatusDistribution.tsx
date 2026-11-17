@@ -32,7 +32,7 @@ function StatusDistribution({
 				Do grupo criado no período. Encerramento automático não representa
 				confirmação da Loja.
 			</p>
-			<div className="flex min-h-56 flex-1 items-center justify-center py-6">
+			<div className="flex min-h-64 flex-1 items-center justify-center py-8">
 				{rate === null ? (
 					<DashboardEmptyState
 						className="min-h-0 py-0"
@@ -40,7 +40,7 @@ function StatusDistribution({
 						description="Pedidos aguardando, retornos informados e dispensas aparecem aqui."
 					/>
 				) : (
-					<div className="relative size-44">
+					<div className="relative size-52">
 						<svg
 							viewBox="0 0 160 160"
 							role="img"
@@ -93,11 +93,11 @@ function StatusDistribution({
 						</svg>
 						<div
 							aria-hidden="true"
-							className="absolute inset-0 flex flex-col items-center justify-center"
+							className="absolute inset-0 flex flex-col items-center justify-center gap-2"
 						>
 							<span
 								data-testid="confirmation-rate"
-								className="font-display text-4xl font-semibold tracking-tight"
+								className="font-display text-4xl leading-none font-semibold tracking-tight"
 							>
 								{rate === null ? (
 									"—"
@@ -107,7 +107,7 @@ function StatusDistribution({
 									</>
 								)}
 							</span>
-							<span className="mt-1 text-xs text-muted-foreground">
+							<span className="text-xs leading-5 text-muted-foreground">
 								encerradas
 							</span>
 						</div>

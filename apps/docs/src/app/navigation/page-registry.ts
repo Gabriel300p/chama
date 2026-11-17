@@ -98,13 +98,7 @@ export const PageRegistry: readonly PageDefinition[] = [
 		view: "AdminPage",
 		groupId: "experience",
 	},
-	{
-		id: "patterns-operational-support",
-		path: "/patterns/operational-support",
-		label: "Apoio e ciência",
-		view: "ExpandedPage",
-		groupId: "experience",
-	},
+
 	{
 		id: "patterns-store-availability",
 		path: "/patterns/store-availability",
