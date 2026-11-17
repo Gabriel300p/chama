@@ -27,7 +27,7 @@ function DeliveryPage() {
 									},
 									{
 										name: "Entregador",
-										text: "Contato em foco, navegação da fila, discador, deslize direto para informar retorno, avanço da fila, histórico, avisos e PWA com push opcional.",
+										text: "Contato em foco, navegação da fila, discador, deslize direto para informar retorno, avanço da fila, histórico, notificações no app, PWA e Web Push opcional.",
 									},
 									{
 										name: "Admin",
@@ -41,6 +41,13 @@ function DeliveryPage() {
 										<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
 											{app.text}
 										</p>
+										{app.name === "Entregador" && (
+											<p className="mt-4 text-sm">
+												<Link to="/product/delivery" hash="notificacoes">
+													Como funcionam as notificações e o Web Push
+												</Link>
+											</p>
+										)}
 									</div>
 								))}
 							</div>
@@ -63,7 +70,7 @@ function DeliveryPage() {
 				},
 				{
 					id: "notificacoes",
-					title: "Notificações do Entregador",
+					title: "Notificações e Web Push já implementados",
 					content: <DocumentContent markdown={notifications} />,
 				},
 				{

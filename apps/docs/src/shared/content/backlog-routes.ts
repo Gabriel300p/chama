@@ -25,7 +25,7 @@ export const BacklogRoutes = [
 	{ id: "B03", slug: "multiplas-lojas", label: "Um entregador, várias lojas" },
 	{ id: "B07", slug: "case-de-portfolio", label: "Aprofundamento da Central" },
 	{ id: "H01", slug: "pwa-entregador", label: "PWA do Entregador" },
-	{ id: "H02", slug: "notificacoes-push", label: "Notificações push" },
+	{ id: "H02", slug: "notificacoes-push", label: "Validação do Web Push" },
 ] as const;
 
 export type BacklogId = (typeof BacklogRoutes)[number]["id"];
