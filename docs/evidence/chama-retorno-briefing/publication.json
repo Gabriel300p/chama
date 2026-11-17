@@ -1,26 +1,29 @@
 {
-  "deploymentId": "dpl_9KYGn8TWUqfxCVrzDR68mGwfnrFh",
-  "url": "https://chama-portfolio-h8sr0o7dg-gabriel300ps-projects.vercel.app",
+  "passed": true,
+  "at": "2026-11-17T19:54:26.274Z",
+  "deploymentId": "dpl_5BcP24MDwTZbeHmNTE9EngysnWQj",
+  "revision": "68b4ce871be56a720ca4c835429facb9cb2d9e2d",
+  "domains": [
+    {
+      "origin": "https://chama-central.vercel.app",
+      "revision": "68b4ce871be56a720ca4c835429facb9cb2d9e2d",
+      "publicAccess": true,
+      "briefingMatchesRepo": true
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "revision": "68b4ce871be56a720ca4c835429facb9cb2d9e2d",
+      "publicAccess": true,
+      "briefingMatchesRepo": true
+    }
+  ],
+  "canonicalBriefingSha256": "566ce12cdcf07b7a9ac51ff2ad9ff08f62f1460a848cee4b5fa38d58e6a8b562",
+  "mainCodeIdenticalToPublishedSource": true,
   "target": "production",
   "status": "READY",
-  "outcome": "promoted",
-  "revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
-  "domains": [
-    "https://chama-central.vercel.app",
-    "https://chama-portfolio.vercel.app"
-  ],
-  "firstStage": {
-    "deploymentId": "dpl_4jqBNxQd2MqboxR8UMtyeccnhm2N",
-    "promoted": false,
-    "reason": "Public baseline changed to 9c3c2da during validation; merged that published release before staging again."
-  },
-  "runtimeErrorRecords": 0,
-  "request5xxRecords": 0,
-  "requestLogWindow": "5 minutes; a 1-hour query exceeded Hobby retention",
-  "publicBrowser": {
-    "checks": 5,
-    "audits": 2,
-    "passed": true
-  },
-  "firstPublicRun": "Search anchor focus assertion failed once; a focused live diagnostic and the full repeated smoke passed without code changes. The first report is retained."
+  "outcome": "combined publication observed",
+  "initialB11Revision": "6990edf85fc614f54b46a0f7d0314181a757f39e",
+  "concurrentDesignSystemRevision": "bd0ce0aa5c647f554ea7bde38a771c1cb5b1d1e9",
+  "mainIntegrationRevision": "c98f99c",
+  "operationalAppsChangedByThisTask": false
 }

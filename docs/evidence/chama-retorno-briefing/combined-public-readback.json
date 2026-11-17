@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "at": "2026-11-17T19:54:26.274Z",
+  "deploymentId": "dpl_5BcP24MDwTZbeHmNTE9EngysnWQj",
+  "revision": "68b4ce871be56a720ca4c835429facb9cb2d9e2d",
+  "domains": [
+    {
+      "origin": "https://chama-central.vercel.app",
+      "revision": "68b4ce871be56a720ca4c835429facb9cb2d9e2d",
+      "publicAccess": true,
+      "briefingMatchesRepo": true
+    },
+    {
+      "origin": "https://chama-portfolio.vercel.app",
+      "revision": "68b4ce871be56a720ca4c835429facb9cb2d9e2d",
+      "publicAccess": true,
+      "briefingMatchesRepo": true
+    }
+  ],
+  "canonicalBriefingSha256": "566ce12cdcf07b7a9ac51ff2ad9ff08f62f1460a848cee4b5fa38d58e6a8b562",
+  "mainCodeIdenticalToPublishedSource": true
+}

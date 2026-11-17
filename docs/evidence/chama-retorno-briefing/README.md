@@ -10,7 +10,7 @@ A primeira versão partiu da Central publicada `492ba4074274a129c12e90f578f68ca5
 
 A checagem anterior à promoção detectou outra publicação, `9c3c2da59b9eed761dd9b3e8184fc21e0e1e6687`. O candidato inicial `dpl_4jqBNxQd2MqboxR8UMtyeccnhm2N` não foi promovido. A revisão publicada foi incorporada à branch da tarefa, preservando a nova arquitetura, a curadoria dos documentos e as regras na raiz. As alterações da tarefa, comparadas à nova base, ficaram restritas à Central e à documentação.
 
-O artefato final usa `6990edf85fc614f54b46a0f7d0314181a757f39e`, merge que contém as duas histórias. Regras vigentes continuam separadas da próxima fase especificada. O Markdown é importado na ficha B11 e oferecido para download, evitando uma cópia independente do briefing na interface.
+O primeiro artefato publicado de B11 usa `6990edf85fc614f54b46a0f7d0314181a757f39e`, merge que contém as duas histórias. Regras vigentes continuam separadas da próxima fase especificada. O Markdown é importado na ficha B11 e oferecido para download, evitando uma cópia independente do briefing na interface.
 
 ## Referência e revisão
 
@@ -30,7 +30,7 @@ Capturas finais de B11 e do mosaico foram inspecionadas. A tabela no celular usa
 
 Os relatórios desta pasta correspondem aos cenários executados. Não representam pesquisa com usuários, uso em aparelho físico ou benefício operacional medido.
 
-## Publicação e destino
+## Primeira publicação de B11
 
 Deployment `dpl_9KYGn8TWUqfxCVrzDR68mGwfnrFh`, projeto existente `chama-portfolio`, equipe `gabriel300ps-projects`, produção READY. A preparação nativa usou vínculo explícito com o projeto existente; não criou projeto nem alterou proteção de acesso, rotas ou a API.
 
@@ -43,3 +43,14 @@ Os arquivos de Loja (8), Entregador (21), Admin (14), Marca (179) e kit (151) pe
 As consultas de logs retornaram zero registros de erro nos intervalos consultados. Uma consulta de requests em uma hora excedeu a retenção Hobby e foi refeita para cinco minutos; isso não constitui monitoramento contínuo.
 
 Não houve contratação de serviço ou mudança de plano. Os dois candidatos, builds e verificações consumiram recursos e cotas existentes da VPS e da Vercel. A implementação do fluxo B11 continua pendente no backlog.
+
+
+## Destino conjunto final e integração na main
+
+A publicação paralela do design system `bd0ce0aa5c647f554ea7bde38a771c1cb5b1d1e9` ocorreu durante o fechamento desta tarefa. As duas frentes preservaram os conteúdos no merge `68b4ce871be56a720ca4c835429facb9cb2d9e2d`, que contém o código B11 de `6990edf85fc614f54b46a0f7d0314181a757f39e` e a apresentação nova dos Fundamentos.
+
+O destino público conjunto é o deployment `dpl_5BcP24MDwTZbeHmNTE9EngysnWQj`, produção READY. A leitura final dos dois domínios confirmou `68b4ce871be56a720ca4c835429facb9cb2d9e2d` e o briefing idêntico ao Markdown do repositório. A `main` recebeu também os registros desta tarefa em `c98f99c`; o código dos apps, ferramentas, regras e briefing corresponde ao da revisão publicada, com diferenças restritas a evidências documentais.
+
+A checagem arquitetural após a incorporação passou sobre 606 arquivos. Tipos, lint e testes da Central foram reconsultados pelo Nx, que reutilizou resultados válidos do cache. A integração não modifica os apps operacionais; a implementação B11 continua pendente.
+
+`publication.json` e `combined-public-readback.json` identificam o destino final. `publication-initial.json` e os demais relatórios preservam as revisões anteriores examinadas, sem apresentá-las como o destino atual.
