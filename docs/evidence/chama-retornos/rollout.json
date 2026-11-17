@@ -7,5 +7,5 @@
   "otherIngressHandlers": "unchanged",
   "apiRevision": "c6e048344a7fd3702ee30038e895a78bc553c241",
   "privateRecovery": "retained outside repository",
-  "newCredentialsOrServices": "none"
+  "newExternalServicesOrCredentials": "none"
 }

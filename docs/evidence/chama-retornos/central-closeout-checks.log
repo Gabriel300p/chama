@@ -1,0 +1,23 @@
+
+ NX   Running targets typecheck, lint for project docs:
+
+- docs
+
+
+
+> nx run docs:lint
+
+> biome check apps/docs/src
+
+Checked 248 files in 250ms. No fixes applied.
+
+> nx run docs:typecheck
+
+> tsc -p apps/docs/tsconfig.json
+
+
+
+
+ NX   Successfully ran targets typecheck, lint for project docs
+
+

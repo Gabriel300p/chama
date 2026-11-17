@@ -43,3 +43,8 @@ API, Loja, Entregador e Admin foram publicados a partir de `c6e048344a7fd3702ee3
 Destinos: [Loja](https://chama-loja.vercel.app), [Entregador](https://chama-entregador.vercel.app), [Admin](https://chama-admin.vercel.app) e [B11 na Central](https://chama-central.vercel.app/product/backlog/registro-retorno-contestacao).
 
 A API mantém usuário `chama-api`, bundle somente leitura fora do checkout, `ProtectHome`, `ProtectSystem=strict` e limite de 512 MiB. O novo export privado de handoff conserva recibos v2 para uma atualização futura. Não retornar ao runtime legado descartando eventos após novas escritas. Reiniciar ainda encerra vínculos temporários de push conforme o limite já documentado; não houve certificação física de notificações.
+
+
+### Encerramento editorial da Central
+
+A ficha B11 está **Publicada** na revisão `61f783f8a3c282df06c3f5aa93587f5c5101c47a`, que também preserva a remoção paralela dos resumos repetidos. [Candidato conferido](central-closeout-stage.json), [leitura final dos domínios](final-public-readback.json) e [navegador público](final-public-browser.json). Os [222 arquivos dos quatro apps embutidos](legacy-app-preservation.json) permaneceram idênticos à publicação anterior; frontends independentes e API continuam na revisão funcional `c6e0483`. Nenhum dado de contato foi alterado nessa conferência.
