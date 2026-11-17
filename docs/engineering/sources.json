@@ -1,86 +1,62 @@
 {
-  "schemaVersion": 1,
-  "checkedAt": "2026-11-16T23:33:18.701863+00:00",
-  "owner": "Gabriel",
-  "environment": "Demonstração pública",
+  "schemaVersion": 2,
+  "checkedAt": "2026-11-17T18:43:30.469Z",
+  "owner": "Gabriel Andrade",
+  "environment": "Fonte consolidada da entrega",
   "repository": "https://github.com/WeLearn-Academy/Gabriel300p-engenheiro-de-produto",
-  "documentationBase": "e9a39f6b02da11dccbebab4a44fc0864a92e5732",
+  "documentationBase": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
   "sources": [
     {
       "id": "central",
-      "label": "Central antes desta revisão",
-      "url": "https://chama-portfolio.vercel.app",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
-      "builtAt": "2026-11-16T23:29:18.493Z",
-      "sourceDirty": false
+      "label": "Central",
+      "url": "https://chama-central.vercel.app",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
+      "sourceDirty": false,
+      "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
     {
       "id": "loja",
       "label": "Loja",
       "url": "https://chama-loja.vercel.app",
-      "revision": "ec4eaab0c9a6297483e98ebb7747a6741b1759e4",
-      "builtAt": "2026-11-16T23:25:24.195Z",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "sourceDirty": false,
-      "observedPublicRelease": {
-        "app": "loja",
-        "revision": "ec4eaab0c9a6297483e98ebb7747a6741b1759e4",
-        "sourceDirty": false,
-        "builtAt": "2026-11-16T23:25:24.195Z",
-        "mockBase": "three-stores-completed-history",
-        "previousPublishedSourceDigest": "7bc83d5d660953e9e63f159d46ea2f0211c8ba2a7342f25d0a032c7f8b5eb360",
-        "completedExamples": 60
-      },
-      "inventoryNote": "Revisão limpa preparada para a publicação da base com histórico atendido."
+      "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
     {
       "id": "entregador",
       "label": "Entregador",
       "url": "https://chama-entregador.vercel.app",
-      "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
-      "builtAt": "2026-11-16T23:32:44.010Z",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "sourceDirty": false,
-      "observedPublicRelease": {
-        "app": "entregador",
-        "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
-        "sourceDirty": false,
-        "builtAt": "2026-11-16T23:32:44.010Z",
-        "mockBase": "three-stores-completed-history",
-        "previousPublishedRevision": "5c6fd5854a0b151fd4afb5f3ac13306feb8b091b",
-        "completedExamples": 60
-      },
-      "inventoryNote": "Revisão limpa preparada para a publicação da base com histórico atendido."
+      "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
     {
       "id": "admin",
-      "label": "Admin no inventário, antes do fechamento",
+      "label": "Admin",
       "url": "https://chama-admin.vercel.app",
-      "revision": "58e3a1c1fa033cc6bc17e26fc30d0267f6ae824b",
-      "builtAt": "2026-11-16T23:27:52.379Z",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "sourceDirty": false,
-      "binding": "Dependências examinadas nesta revisão histórica. O frontend atual do Admin foi fechado depois, com árvore local revisada e alterações não commitadas; a versão e as evidências atuais estão em /engineering/admin e no release.json do Admin. Não equiparar esta revisão do inventário ao bundle atual.",
-      "observedPublicRelease": {
-        "app": "admin",
-        "revision": "58e3a1c1fa033cc6bc17e26fc30d0267f6ae824b",
-        "sourceDirty": false,
-        "builtAt": "2026-11-16T23:27:52.379Z",
-        "mockBase": "three-stores-completed-history",
-        "previousPublishedSourceDigest": "3882dc8f8e848c7b01227406f350667dfbb5340eaffd7de3873d2a3cb11d3200",
-        "completedExamples": 60
-      },
-      "inventoryNote": "Revisão limpa preparada para a publicação da base com histórico atendido."
+      "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
+    },
+    {
+      "id": "marca",
+      "label": "Marca",
+      "url": "https://chama-marca-jade.vercel.app",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
+      "sourceDirty": false,
+      "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     },
     {
       "id": "api",
-      "label": "Fonte do processo público da API",
-      "url": "https://chama-portfolio.vercel.app/api/health",
-      "revision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
-      "binding": "Unit pública chama-portfolio-api.service, usuário chama-api, artefato CommonJS somente leitura em /opt/chama-api; release e SHA-256 conferidos. /health não fornece revisão de código.",
-      "runtimeSha256": "19d44f421a1553b872e595a772cdda11686dbbaac67c7257c2bab8f3aad31c6a",
-      "initialIsolationRevision": "811b35b425fb16e1fd35b48234d80199ecb2817f"
+      "label": "API",
+      "url": "https://chama-central.vercel.app/api/health",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
+      "sourceDirty": false,
+      "binding": "Fonte consolidada examinada. A identidade do deployment efetivo aparece no release.json do destino e no registro da entrega final."
     }
   ],
   "runtime": {
     "node": "v22.23.3",
-    "binding": "Executável /usr/bin/node da unit pública; observação do ambiente, separada da versão mínima do manifesto."
+    "binding": "Node.js usado na verificação local; a identidade instalada da API é registrada separadamente na publicação."
   }
 }

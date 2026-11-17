@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "checkedAt": "2026-11-16T23:33:18.701863+00:00",
+  "schemaVersion": 2,
+  "checkedAt": "2026-11-17T18:43:30.469Z",
   "technologies": [
     {
       "group": "Interface",
@@ -8,11 +8,12 @@
       "declared": "^19.2.0",
       "resolved": "19.2.7",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/docs/package.json",
       "usagePath": "apps/docs/src/main.tsx",
       "role": "Composição das páginas e experiências.",
-      "limitation": "Estado de interface não é o estado operacional da API."
+      "limitation": "Estado de interface não é o estado operacional da API.",
+      "sourceSha256": "5c14f18733eefded4bea36dfca2c5d129d26c5402493a9ac7c1c28cc5669d918"
     },
     {
       "group": "Interface",
@@ -20,11 +21,12 @@
       "declared": "^19.2.0",
       "resolved": "19.2.7",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/docs/package.json",
       "usagePath": "apps/docs/src/main.tsx",
       "role": "Renderização React no navegador.",
-      "limitation": "Não executa regras do servidor."
+      "limitation": "Não executa regras do servidor.",
+      "sourceSha256": "5c14f18733eefded4bea36dfca2c5d129d26c5402493a9ac7c1c28cc5669d918"
     },
     {
       "group": "Interface",
@@ -32,11 +34,12 @@
       "declared": "latest",
       "resolved": "1.170.16",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/docs/package.json",
       "usagePath": "apps/docs/src/main.tsx",
       "role": "Rotas e navegação das páginas.",
-      "limitation": "Separação de rotas não equivale a autorização."
+      "limitation": "Separação de rotas não equivale a autorização.",
+      "sourceSha256": "5c14f18733eefded4bea36dfca2c5d129d26c5402493a9ac7c1c28cc5669d918"
     },
     {
       "group": "Interface",
@@ -44,11 +47,12 @@
       "declared": "^4.1.18",
       "resolved": "4.3.1",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "apps/docs/vite.config.ts",
       "role": "Utilitários e tokens da interface.",
-      "limitation": "A Central também preserva estilos editoriais existentes."
+      "limitation": "A Central também preserva estilos editoriais existentes.",
+      "sourceSha256": "09f111f34ceb8b1c4df112461cd6cb4fe0b52552289aa2e3f22a1b7929c8aa4a"
     },
     {
       "group": "Interface",
@@ -56,11 +60,12 @@
       "declared": "^1.4.3",
       "resolved": "1.6.0",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "packages/ui/package.json",
       "usagePath": "packages/ui/src/primitives/ported/dialog.tsx",
       "role": "Primitivas acessíveis reutilizadas pela UI.",
-      "limitation": "A composição final ainda exige verificação de teclado e acessibilidade."
+      "limitation": "A composição final ainda exige verificação de teclado e acessibilidade.",
+      "sourceSha256": "8dbdabd1e6ff32536e0156051b2fb4b2bb016de7100f72d169921b095562e012"
     },
     {
       "group": "Interface",
@@ -68,11 +73,12 @@
       "declared": "^7.75.0",
       "resolved": "7.80.0",
       "sourceId": "loja",
-      "revision": "ec4eaab0c9a6297483e98ebb7747a6741b1759e4",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "packages/ui/package.json",
       "usagePath": "apps/loja/src/features/requests/components/RequestForm/useRequestForm.ts",
       "role": "Estado e validação do formulário da Loja.",
-      "limitation": "Validação no servidor continua necessária."
+      "limitation": "Validação no servidor continua necessária.",
+      "sourceSha256": "aee8b9de1ed1ed78bb9dcc5202fde20f8b61da59a82dfd45ecab1cae7c158f55"
     },
     {
       "group": "Interface",
@@ -80,11 +86,12 @@
       "declared": "^12.43.0",
       "resolved": "12.43.0",
       "sourceId": "entregador",
-      "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/entregador/package.json",
-      "usagePath": "apps/entregador/src/Workspace/index.tsx",
+      "usagePath": "apps/entregador/src/features/conversations/Workspace/Workspace.tsx",
       "role": "Movimento e interação no Entregador.",
-      "limitation": "Respeitar preferência por movimento reduzido."
+      "limitation": "Respeitar preferência por movimento reduzido.",
+      "sourceSha256": "e361eba1f54974b8ca1f869c1f4f3b4264af24862805d73e4b05396a9bba0455"
     },
     {
       "group": "Interface",
@@ -92,11 +99,12 @@
       "declared": "2.1.10",
       "resolved": "2.1.10",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "packages/ui/package.json",
       "usagePath": "packages/ui/src/primitives/ported/dialog.tsx",
       "role": "Iconografia usada nas interfaces.",
-      "limitation": "Ícones precisam de nome acessível quando comunicam uma ação."
+      "limitation": "Ícones precisam de nome acessível quando comunicam uma ação.",
+      "sourceSha256": "8dbdabd1e6ff32536e0156051b2fb4b2bb016de7100f72d169921b095562e012"
     },
     {
       "group": "Interface",
@@ -104,11 +112,12 @@
       "declared": "^1.1.2",
       "resolved": "1.1.2",
       "sourceId": "entregador",
-      "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/entregador/package.json",
-      "usagePath": "apps/entregador/src/PushNotifications/index.tsx",
+      "usagePath": "apps/entregador/src/features/push/PushNotifications/PushNotifications.tsx",
       "role": "Gavetas do Entregador.",
-      "limitation": "A aparência e o fluxo são responsabilidade da composição Chama."
+      "limitation": "A aparência e o fluxo são responsabilidade da composição Chama.",
+      "sourceSha256": "42334b596822250b04e7c4abf1d2f4385dfeabd02259d3a77968268f148499c3"
     },
     {
       "group": "Interface",
@@ -116,11 +125,12 @@
       "declared": "^4.2.0",
       "resolved": "4.2.0",
       "sourceId": "entregador",
-      "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/entregador/package.json",
-      "usagePath": "apps/entregador/src/QrCode/index.tsx",
+      "usagePath": "apps/entregador/src/features/push/QrCode/QrCode.tsx",
       "role": "Representação do convite de vínculo em QR.",
-      "limitation": "QR não é autenticação da operação pública."
+      "limitation": "QR não é autenticação da operação pública.",
+      "sourceSha256": "1b3068ceeac8b258dfa43810d902cd886b448c143c5d751aa9d8f070bcf18d6f"
     },
     {
       "group": "Interface",
@@ -128,11 +138,12 @@
       "declared": "^3.14.26",
       "resolved": "3.14.26",
       "sourceId": "entregador",
-      "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/entregador/package.json",
-      "usagePath": "apps/entregador/src/ConversationHistory/index.tsx",
+      "usagePath": "apps/entregador/src/features/conversations/ConversationHistory/ConversationHistory.tsx",
       "role": "Renderização virtual do histórico do Entregador.",
-      "limitation": "Não muda a retenção de dados na API."
+      "limitation": "Não muda a retenção de dados na API.",
+      "sourceSha256": "ccfd4dabf17492dbc1b1a0b5e9338012b5e47a4d94c98408d76d2b90ef0e8bd8"
     },
     {
       "group": "Dados e contratos",
@@ -140,11 +151,12 @@
       "declared": "^5.100.9",
       "resolved": "5.101.1",
       "sourceId": "entregador",
-      "revision": "7377315ed462eddbf5b6692ab652369bb6aad981",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "packages/data/package.json",
       "usagePath": "packages/data/src/ContactProvider.tsx",
       "role": "Consultas, cache temporário e invalidação.",
-      "limitation": "Não fornece persistência durável ou fila offline de confirmação."
+      "limitation": "Não fornece persistência durável ou fila offline de confirmação.",
+      "sourceSha256": "d040385296bfa8c33f1ebbe11039f184f36e08b5033c492b334e9af79d8b09c7"
     },
     {
       "group": "Dados e contratos",
@@ -152,11 +164,12 @@
       "declared": "^8.21.3",
       "resolved": "8.21.3",
       "sourceId": "admin",
-      "revision": "58e3a1c1fa033cc6bc17e26fc30d0267f6ae824b",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "packages/ui/package.json",
       "usagePath": "packages/ui/src/composites/Crud/responsive-crud-data-table.tsx",
       "role": "Composição da consulta tabular.",
-      "limitation": "Filtros/URL e conjunto exportado pertencem ao app."
+      "limitation": "Filtros/URL e conjunto exportado pertencem ao app.",
+      "sourceSha256": "d7eeb91668c021848148f9c94242b93ca86c50cbb8a301a52f330a6bf2fac113"
     },
     {
       "group": "Dados e contratos",
@@ -164,11 +177,12 @@
       "declared": "^4.4.3",
       "resolved": "4.4.3",
       "sourceId": "api",
-      "revision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "packages/domain/package.json",
       "usagePath": "packages/domain/src/schema.ts",
       "role": "Schemas e validação em execução.",
-      "limitation": "Tipos estáticos não substituem essa validação."
+      "limitation": "Tipos estáticos não substituem essa validação.",
+      "sourceSha256": "4af47bd4925412e07f27f1fe0c9d4f7af4f30e021ad581ca675cc4bad509b892"
     },
     {
       "group": "API e comunicação",
@@ -176,11 +190,12 @@
       "declared": "^4.22.2",
       "resolved": "4.22.4",
       "sourceId": "api",
-      "revision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "apps/api/project.json",
       "role": "Execução local de TypeScript nos comandos dev e preview.",
-      "limitation": "A API pública executa JavaScript empacotado e não depende de tsx no runtime."
+      "limitation": "A API pública executa JavaScript empacotado e não depende de tsx no runtime.",
+      "sourceSha256": "3238934ab809c685ce9f4069ebf5777e37af06a31decde9f358cd31bcb6f3371"
     },
     {
       "group": "Construção e qualidade",
@@ -188,11 +203,12 @@
       "declared": "0.28.1",
       "resolved": "0.28.1",
       "sourceId": "api",
-      "revision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "tools/api/build.mjs",
       "role": "Empacota a API e seus módulos em JavaScript CommonJS para Node 22.",
-      "limitation": "Ferramenta de build; não é um serviço novo nem persistência de dados."
+      "limitation": "Ferramenta de build; não é um serviço novo nem persistência de dados.",
+      "sourceSha256": "0e669a16a77e3b39712f89747c38673a09769c47e3513ca9737ba7c1a6a110f0"
     },
     {
       "group": "API e comunicação",
@@ -200,11 +216,12 @@
       "declared": "^4.0.0",
       "resolved": "4.0.0",
       "sourceId": "api",
-      "revision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "apps/api/package.json",
       "usagePath": "apps/api/src/push/delivery.ts",
       "role": "Criptografia e envio VAPID aos provedores de push.",
-      "limitation": "Aceite do provedor não comprova exibição ou leitura."
+      "limitation": "Aceite do provedor não comprova exibição ou leitura.",
+      "sourceSha256": "67e1941a23aab1dae4000bc6478762160d111a8fd2cf22203b6291c4740fb24a"
     },
     {
       "group": "Construção e qualidade",
@@ -212,11 +229,12 @@
       "declared": "^6.0.2",
       "resolved": "6.0.3",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "packages/config/tsconfig.base.json",
       "role": "Verificação estática em modo strict.",
-      "limitation": "Não valida dados recebidos em execução."
+      "limitation": "Não valida dados recebidos em execução.",
+      "sourceSha256": "3cda89dea1ff13bba7bd1bc8865a822b8815bd5233c540d2bc8ef2469204bedf"
     },
     {
       "group": "Construção e qualidade",
@@ -224,11 +242,12 @@
       "declared": "^8.0.0",
       "resolved": "8.1.0",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "apps/docs/vite.config.ts",
       "role": "Build e preview dos frontends estáticos.",
-      "limitation": "Não hospeda a API pública na Vercel."
+      "limitation": "Não hospeda a API pública na Vercel.",
+      "sourceSha256": "09f111f34ceb8b1c4df112461cd6cb4fe0b52552289aa2e3f22a1b7929c8aa4a"
     },
     {
       "group": "Construção e qualidade",
@@ -236,11 +255,12 @@
       "declared": "22.7.2",
       "resolved": "22.7.2",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "nx.json",
       "role": "Coordenação e cache das tarefas do monorepo.",
-      "limitation": "Resultado em cache precisa corresponder aos inputs examinados."
+      "limitation": "Resultado em cache precisa corresponder aos inputs examinados.",
+      "sourceSha256": "a28a5d61ee4fb555bcde230ec71df5acd019e95e0dc8669a106145dfc8ce071d"
     },
     {
       "group": "Construção e qualidade",
@@ -248,11 +268,12 @@
       "declared": "2.4.5",
       "resolved": "2.4.5",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "packages/config/biome.json",
       "role": "Lint e formatação.",
-      "limitation": "Não verifica o comportamento completo do produto."
+      "limitation": "Não verifica o comportamento completo do produto.",
+      "sourceSha256": "4a6d31cce81558ba392dd7217d44c9e1c18cafde6c1568c751ca1087fffbb3ec"
     },
     {
       "group": "Construção e qualidade",
@@ -260,11 +281,12 @@
       "declared": "^4.1.5",
       "resolved": "4.1.9",
       "sourceId": "api",
-      "revision": "d526c937eca290f91dd714a79c8bedf53a1cc974",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
       "usagePath": "apps/api/vitest.config.ts",
       "role": "Testes de regras, contratos, transporte e API.",
-      "limitation": "Cobertura dos cenários executados; não ausência universal de erros."
+      "limitation": "Cobertura dos cenários executados; não ausência universal de erros.",
+      "sourceSha256": "c0e1ba59c0c9cd28e4821ea9b3ec9c71e674f2fd6b18b0a06c382023790b69ae"
     },
     {
       "group": "Construção e qualidade",
@@ -272,11 +294,12 @@
       "declared": "^1.60.0",
       "resolved": "1.61.1",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
-      "usagePath": "tools/quality/docs-browser.mjs",
+      "usagePath": "tools/quality/final-review.mjs",
       "role": "Verificação de fluxos no navegador.",
-      "limitation": "Automação de desktop não comprova comportamento em aparelho físico."
+      "limitation": "Automação de desktop não comprova comportamento em aparelho físico.",
+      "sourceSha256": "0d5108d1fa2ac1106839d235e9b416b5cd4fe1a742b1849b8a951d9eb1e1a3b3"
     },
     {
       "group": "Construção e qualidade",
@@ -284,11 +307,12 @@
       "declared": "^4.14.0",
       "resolved": "4.14.0",
       "sourceId": "central",
-      "revision": "92bddb11c4dfee3137f70ec1b4f09cc0cebce1d2",
+      "revision": "e655c002bc5f55e9426283d4b821a389eb0ac7ec",
       "manifestPath": "package.json",
-      "usagePath": "tools/quality/docs-browser.mjs",
+      "usagePath": "tools/quality/final-review.mjs",
       "role": "Auditoria automatizada de acessibilidade nos estados examinados.",
-      "limitation": "Não é certificação nem substitui avaliação com pessoas."
+      "limitation": "Não é certificação nem substitui avaliação com pessoas.",
+      "sourceSha256": "0d5108d1fa2ac1106839d235e9b416b5cd4fe1a742b1849b8a951d9eb1e1a3b3"
     }
   ]
 }
