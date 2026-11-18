@@ -1,0 +1,9 @@
+{
+  "fromDeployment": "dpl_3nsTgS9f9MPoSvsD9nim1QzFrkLT",
+  "apps": [
+    "entregador",
+    "admin",
+    "marca"
+  ],
+  "verifiedFiles": 242
+}

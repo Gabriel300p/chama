@@ -1,0 +1,45 @@
+[
+  {
+    "target": "central",
+    "id": "dpl_A2gLCeGPuijd5165V9U2dvkSv1ix",
+    "url": "https://chama-portfolio-8e1l8om53-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "central",
+      "revision": "daf082ed5f301c750f92fa55b8ec2769dfb8ce91",
+      "sourceDirty": false,
+      "builtAt": "2026-11-18T00:11:45.134Z",
+      "apps": [
+        "docs",
+        "loja",
+        "entregador",
+        "admin",
+        "marca"
+      ],
+      "packageLockVersion": 3,
+      "preservedEmbeddedApps": [
+        "entregador",
+        "admin",
+        "marca"
+      ]
+    },
+    "verifiedStaticFiles": 2156,
+    "htmlAndRelease": "matched through authenticated HTTP"
+  },
+  {
+    "target": "loja",
+    "id": "dpl_FEqNSoMCvQp2t1bJ1bgZ1UxqefeN",
+    "url": "https://chama-loja-13hqbpjm4-gabriel300ps-projects.vercel.app",
+    "release": {
+      "component": "loja",
+      "revision": "daf082ed5f301c750f92fa55b8ec2769dfb8ce91",
+      "sourceDirty": false,
+      "builtAt": "2026-11-18T00:11:46.462Z",
+      "apps": [
+        "loja"
+      ],
+      "packageLockVersion": 3
+    },
+    "verifiedStaticFiles": 19,
+    "htmlAndRelease": "matched through authenticated HTTP"
+  }
+]

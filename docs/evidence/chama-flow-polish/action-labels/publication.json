@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-11-18T00:13:49.453Z",
+  "reports": [
+    {
+      "target": "loja",
+      "url": "https://chama-loja.vercel.app",
+      "deploymentId": "dpl_FEqNSoMCvQp2t1bJ1bgZ1UxqefeN",
+      "release": {
+        "component": "loja",
+        "revision": "daf082ed5f301c750f92fa55b8ec2769dfb8ce91",
+        "sourceDirty": false,
+        "builtAt": "2026-11-18T00:11:46.462Z",
+        "apps": [
+          "loja"
+        ],
+        "packageLockVersion": 3
+      }
+    },
+    {
+      "target": "central",
+      "url": "https://chama-central.vercel.app",
+      "deploymentId": "dpl_A2gLCeGPuijd5165V9U2dvkSv1ix",
+      "release": {
+        "component": "central",
+        "revision": "daf082ed5f301c750f92fa55b8ec2769dfb8ce91",
+        "sourceDirty": false,
+        "builtAt": "2026-11-18T00:11:45.134Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "packageLockVersion": 3,
+        "preservedEmbeddedApps": [
+          "entregador",
+          "admin",
+          "marca"
+        ]
+      }
+    }
+  ]
+}

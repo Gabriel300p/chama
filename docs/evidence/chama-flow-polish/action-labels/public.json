@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-11-18T00:14:14.696Z",
+  "results": [
+    {
+      "url": "https://chama-loja.vercel.app",
+      "rendered": true,
+      "overflow": false,
+      "errors": [],
+      "productWrites": 0
+    },
+    {
+      "url": "https://chama-central.vercel.app/loja/",
+      "rendered": true,
+      "overflow": false,
+      "errors": [],
+      "productWrites": 0
+    }
+  ]
+}
