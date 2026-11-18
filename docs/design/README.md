@@ -1,5 +1,9 @@
 # Chama · direção aprovada para a revisão
 
+## Admin · estados vazios e rolagem · 18/11/2026
+
+Gabriel pediu substituir os estados vazios do dashboard. A prancheta repetida dá lugar a cinco ícones Phosphor duotone contextualizados (volume, situação, loja, pendências e atividade), com superfície teal, traço creme e detalhes laranja. Referências inspecionadas: dashboard público atual e captura `docs/evidence/admin-v1/dashboard-desktop.png`, para manter hierarquia e linguagem dos painéis. Mantém-se a direção existente; o feedback é específico deste dashboard. [Implementação e conferência](../evidence/admin-scroll-empty-20261118/README.md).
+
 ## Admin · tabelas e filtros · 17/11/2026
 
 Revisão solicitada por Gabriel: retirar os indicadores grandes de Lojas e Entregadores; tornar os badges das tabelas mais leves; recuperar a organização anterior dos filtros de Contatos. A referência visual inspecionada foi a variante [soft do Radix Badge](https://www.radix-ui.com/themes/docs/components/badge): preenchimento discreto, escala compacta e texto legível. A adaptação mantém a paleta Chama, badges de 24 px e um estado atual por contato; reabertura, encerramento anterior e vínculo ficam no detalhe. Filtros recuperados da revisão `6c8c1e6`, com os estados atuais do produto. A orientação seguinte de Gabriel remove Reabertura como filtro independente e acrescenta Reaberta em Status, para contatos reabertos que ainda aguardam retorno. Depois de um novo retorno ou encerramento, prevalece a situação atual. Consultas avançadas recebidas por link continuam identificadas por chips removíveis.

@@ -71,6 +71,7 @@ function PendingContacts({
 				</ol>
 			) : (
 				<DashboardEmptyState
+					illustration="pending"
 					title="Nenhum retorno pendente."
 					description="Quando uma loja pedir retorno, você acompanha a espera por aqui."
 				/>

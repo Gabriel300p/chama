@@ -5,7 +5,6 @@ import {
 	downloadCsv,
 	FunnelFilter,
 	TableQueryActions,
-	TableSortControls,
 	TextFilter,
 	useToast,
 } from "@chama/ui/composites";
@@ -168,6 +167,7 @@ function DirectoryPage({ kind }: { kind: DirectoryKind }) {
 						}
 						actions={
 							<TableQueryActions
+								exportCompact
 								columns={definitions}
 								hidden={filters.hidden}
 								onHiddenChange={(hidden) => update({ hidden })}
@@ -231,15 +231,6 @@ function DirectoryPage({ kind }: { kind: DirectoryKind }) {
 							/>
 						)}
 					</CrudTableFilters>
-					<TableSortControls
-						sort={filters.sort}
-						direction={filters.direction}
-						options={definitions.map((column) => ({
-							value: column.id as DirectorySearch["sort"],
-							label: column.label,
-						}))}
-						onChange={update}
-					/>
 					<DirectoryTable
 						kind={kind}
 						rows={result.rows}

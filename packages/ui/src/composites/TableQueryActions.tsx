@@ -11,6 +11,7 @@ function TableQueryActions({
 	onExport,
 	disabled = false,
 	exportIconOnly = false,
+	exportCompact = false,
 }: {
 	columns: Omit<VisibleColumn, "visible">[];
 	hidden: string;
@@ -18,6 +19,7 @@ function TableQueryActions({
 	onExport: () => void;
 	disabled?: boolean;
 	exportIconOnly?: boolean;
+	exportCompact?: boolean;
 }) {
 	const selected = hidden.split(",");
 	return (
@@ -46,6 +48,7 @@ function TableQueryActions({
 				disabled={disabled}
 				onExport={onExport}
 				iconOnly={exportIconOnly}
+				compact={exportCompact}
 			/>
 		</div>
 	);

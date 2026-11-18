@@ -26,7 +26,7 @@ function AdminLayout() {
 			>
 				Pular para conteúdo
 			</a>
-			<div className="flex h-dvh overflow-hidden bg-background">
+			<div className="relative flex h-dvh overflow-hidden bg-background">
 				<aside className={sidebar({ collapsed })}>
 					<Link
 						to="/"
@@ -99,7 +99,7 @@ function AdminLayout() {
 					<main
 						id="admin-scroll"
 						data-scroll-restoration-id="admin-scroll"
-						className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+						className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
 					>
 						<div
 							id="admin-content"

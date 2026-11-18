@@ -1,11 +1,7 @@
 import { useAdminOperationSettings } from "@chama/data";
 import type { Contact } from "@chama/domain";
 import { DEFAULT_ATTENTION_MINUTES } from "@chama/domain";
-import {
-	DataPagination,
-	ResponsiveCrudDataTable,
-	TableSortControls,
-} from "@chama/ui/composites";
+import { DataPagination, ResponsiveCrudDataTable } from "@chama/ui/composites";
 import { ChatsCircleIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
 import { ContactColumns } from "../models/columns";
@@ -13,14 +9,6 @@ import type { ContactSearch } from "../schemas/search";
 import { contactColumns } from "./columns";
 import { contactMobileCard, contactMobileLabels } from "./mobile-card";
 
-const sorts: { value: ContactSearch["sort"]; label: string }[] = [
-	{ value: "createdAt", label: "Data" },
-	{ value: "reference", label: "Pedido" },
-	{ value: "store", label: "Loja" },
-	{ value: "courier", label: "Entregador" },
-	{ value: "status", label: "Situação" },
-	{ value: "waiting", label: "Espera" },
-];
 function ContactResults({
 	rows,
 	total,
@@ -48,12 +36,6 @@ function ContactResults({
 	const sorting = [{ id: filters.sort, desc: filters.direction === "desc" }];
 	return (
 		<div className="px-5 pb-5 sm:px-6">
-			<TableSortControls
-				sort={filters.sort}
-				direction={filters.direction}
-				options={sorts}
-				onChange={update}
-			/>
 			{total ? (
 				<ResponsiveCrudDataTable
 					columns={columns}

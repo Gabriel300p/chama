@@ -186,7 +186,10 @@ describe("dashboard operacional", () => {
 		expect(
 			selectActivity(data, "today", now).map((event) => event.kind),
 		).toEqual(["confirmed"]);
-		expect(dashboardPeriod("all")).toBe("today");
+		expect(dashboardPeriod("all")).toBe("30d");
+		expect(dashboardPeriod(undefined)).toBe("30d");
+		expect(dashboardPeriod("today")).toBe("today");
+		expect(dashboardPeriod("7d")).toBe("7d");
 	});
 });
 

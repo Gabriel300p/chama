@@ -34,7 +34,7 @@ function summarizeStores(contacts: Contact[]): StoreSummary[] {
 }
 
 function dashboardPeriod(value: unknown): Period {
-	return value === "7d" || value === "30d" ? value : "today";
+	return value === "today" || value === "7d" ? value : "30d";
 }
 function selectDashboard(
 	contacts: Contact[],

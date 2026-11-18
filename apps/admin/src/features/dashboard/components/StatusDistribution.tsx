@@ -35,6 +35,7 @@ function StatusDistribution({
 			<div className="flex flex-1 items-center justify-center py-2">
 				{rate === null ? (
 					<DashboardEmptyState
+						illustration="status"
 						className="min-h-0 py-0"
 						title="Sem solicitações para comparar"
 						description="Pedidos aguardando, retornos informados e dispensas aparecem aqui."

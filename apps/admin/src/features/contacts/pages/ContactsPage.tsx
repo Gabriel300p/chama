@@ -93,6 +93,7 @@ function ContactsPage() {
 						clear={clear}
 						actions={
 							<TableQueryActions
+								exportCompact
 								columns={ContactColumns}
 								hidden={filters.hidden}
 								onHiddenChange={(hidden) => update({ hidden })}

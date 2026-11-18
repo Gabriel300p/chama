@@ -15,3 +15,10 @@ describe("seleção explícita do cenário de contatos", () => {
 		);
 	});
 });
+
+// O dashboard escolhe seu padrão; as consultas mantêm seus próprios schemas.
+it("preserva a ausência de período e os links de período explícito", () => {
+	expect(AdminSearchSchema.parse({}).period).toBeUndefined();
+	expect(AdminSearchSchema.parse({ period: "today" }).period).toBe("today");
+	expect(AdminSearchSchema.parse({ period: "30d" }).period).toBe("30d");
+});

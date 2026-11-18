@@ -91,6 +91,7 @@ function ActivityList({
 				</ol>
 			) : (
 				<DashboardEmptyState
+					illustration="activity"
 					title="Nenhuma atividade no período"
 					description="Os próximos pedidos e confirmações aparecem por aqui."
 				/>

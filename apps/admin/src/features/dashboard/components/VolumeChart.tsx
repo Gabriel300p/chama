@@ -115,6 +115,7 @@ function VolumeChart({
 			) : (
 				<DashboardEmptyState
 					className="mt-6 min-h-64 flex-1 sm:min-h-72"
+					illustration="volume"
 					title="Nenhuma solicitação no período"
 					description="Quando chegarem novos pedidos, você acompanha a evolução aqui."
 				/>
@@ -135,29 +136,33 @@ function VolumeChart({
 						)}
 					</span>
 				</p>
-				<table className="sr-only">
-					<caption className="sr-only">Solicitações por horário ou dia</caption>
-					<thead>
-						<tr>
-							<th scope="col" className="py-2 text-left font-medium">
-								{period === "today" ? "Hora" : "Dia"}
-							</th>
-							<th scope="col" className="py-2 text-right font-medium">
-								Solicitações
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{data.map((item) => (
-							<tr key={item.key} className="border-t border-border/50">
-								<th scope="row" className="py-2 text-left font-normal">
-									{item.label}
+				<div className="sr-only">
+					<table>
+						<caption className="sr-only">
+							Solicitações por horário ou dia
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col" className="py-2 text-left font-medium">
+									{period === "today" ? "Hora" : "Dia"}
 								</th>
-								<td className="py-2 text-right tabular-nums">{item.count}</td>
+								<th scope="col" className="py-2 text-right font-medium">
+									Solicitações
+								</th>
 							</tr>
-						))}
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{data.map((item) => (
+								<tr key={item.key} className="border-t border-border/50">
+									<th scope="row" className="py-2 text-left font-normal">
+										{item.label}
+									</th>
+									<td className="py-2 text-right tabular-nums">{item.count}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
 			</div>
 		</section>
 	);

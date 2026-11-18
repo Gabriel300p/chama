@@ -52,9 +52,7 @@ function Navigation({
 								? undefined
 								: search.pageSize,
 						period:
-							target === "/" && search.period === "all"
-								? "today"
-								: search.period,
+							target === "/" && search.period === "all" ? "30d" : search.period,
 					}}
 					className={navLink({ active: path === target, collapsed })}
 					aria-current={path === target ? "page" : undefined}
