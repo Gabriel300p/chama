@@ -1,0 +1,13 @@
+{
+  "from": "dpl_A2gLCeGPuijd5165V9U2dvkSv1ix",
+  "verifiedFiles": 2156,
+  "updatedEmbeddedApps": [
+    "admin"
+  ],
+  "preserved": [
+    "central",
+    "loja",
+    "entregador",
+    "marca"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-11-18T12:25:04.410Z",
+  "reports": [
+    {
+      "target": "admin",
+      "origin": "https://chama-admin.vercel.app",
+      "deploymentId": "dpl_ARKFmpCFoEjGnKALLLjhyo2bb6vu",
+      "release": {
+        "component": "admin",
+        "revision": "841485b2eaae751bac34276f94ce6b8ea0ca6d06",
+        "sourceDirty": false,
+        "builtAt": "2026-11-18T12:23:14.430Z",
+        "apps": [
+          "admin"
+        ],
+        "packageLockVersion": 3
+      },
+      "publicStatus": 200
+    },
+    {
+      "target": "central",
+      "origin": "https://chama-central.vercel.app",
+      "deploymentId": "dpl_JApfXFWvbavDtePFC5Lbwk4LN3oc",
+      "release": {
+        "component": "central",
+        "revision": "841485b2eaae751bac34276f94ce6b8ea0ca6d06",
+        "sourceDirty": false,
+        "builtAt": "2026-11-18T12:23:33.993Z",
+        "apps": [
+          "docs",
+          "loja",
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "packageLockVersion": 3,
+        "preservedEmbeddedApps": [
+          "entregador",
+          "admin",
+          "marca"
+        ],
+        "updatedEmbeddedApps": [
+          "admin"
+        ],
+        "preservedCentralFromDeploymentId": "dpl_A2gLCeGPuijd5165V9U2dvkSv1ix",
+        "previousSourceRevision": "daf082ed5f301c750f92fa55b8ec2769dfb8ce91"
+      },
+      "publicStatus": 200
+    }
+  ]
+}
