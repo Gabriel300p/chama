@@ -1,0 +1,39 @@
+{
+  "project": "Chama · botões da Loja",
+  "feedback": [
+    {
+      "quote": "Deixe o botão de reabrir solicitação ao lado do deslize com label",
+      "scope": "Aguardando decisão da Loja"
+    },
+    {
+      "quote": "No finalizado deixe o botão de reabrir ao direita do número do pedido.",
+      "scope": "Cabeçalho do acompanhamento finalizado"
+    },
+    {
+      "quote": "O botão de dispensar faça com a mesma estialização desse botão de reabrir.",
+      "scope": "Ação de dispensa na Loja"
+    }
+  ],
+  "reference": {
+    "path": "docs/evidence/chama-flow-polish/loja-final-mobile.png",
+    "sha256": "0f35f0d3806f17d3fc634e82f9a080574976af680d4869d0a94d851a8586b9c6",
+    "pixelsInspected": true
+  },
+  "captures": [
+    {
+      "path": "docs/evidence/chama-flow-polish/action-labels/awaiting-390.png",
+      "sha256": "0484870ed9e38a414c62b7f678aea5bac5b6b72d265ebff88ab53bb48a85120e",
+      "pixelsInspected": true
+    },
+    {
+      "path": "docs/evidence/chama-flow-polish/action-labels/closed-1440.png",
+      "sha256": "cd9272496042c4a6b6f678d8acdb7ebfe59cd08f58206bd6e17ce9d1a9bcb093",
+      "pixelsInspected": true
+    },
+    {
+      "path": "docs/evidence/chama-flow-polish/action-labels/pending-1440.png",
+      "sha256": "e39dd50d48ba610a2ceca870276599a452f005f969fa84aaac085040f45995a7",
+      "pixelsInspected": true
+    }
+  ]
+}

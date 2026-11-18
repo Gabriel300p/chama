@@ -25,3 +25,9 @@ Conferência pública concluída por HTTP e navegador: Central, Loja, Entregador
 [Leitura pública](public-http.json) · [navegador público](public-browser.json) · [recentes com exemplos sintéticos](courier-recent-mobile.png) · [gráfico com os exemplos publicados](admin-examples-desktop.png).
 
 Os checks verificam comportamento e apresentação nos estados examinados; a compreensão operacional com usuários permanece na validação já prevista para o produto.
+
+## Ajuste dos botões · 18/11/2026
+
+Gabriel pediu label visível em “Reabrir solicitação” ao lado do deslize, reabertura à direita do número do pedido após finalizar e a mesma apresentação secundária para dispensar. A revisão mantém as regras e os modais. No celular, o texto ocupa duas linhas e ambos os controles continuam lado a lado. Referência inspecionada: a [captura anterior da Loja móvel](loja-final-mobile.png), para localizar a ação antes apresentada somente por ícone; o botão secundário já existente no finalizado fornece o estilo solicitado.
+
+Typecheck, lint, build e fronteiras aprovados. A conferência no navegador verificou as três situações, cancelamento com retorno do foco, finalização por teclado e as larguras 360, 390, 768 e 1440 px. Sem transbordamento, erros JavaScript ou violações Axe WCAG A/AA no estado examinado. [Resultados](action-labels/browser.json) · [ao lado do deslize](action-labels/awaiting-390.png) · [finalizado](action-labels/closed-1440.png) · [dispensa](action-labels/pending-1440.png).

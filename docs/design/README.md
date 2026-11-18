@@ -189,3 +189,5 @@ Gabriel pediu retirar o atalho do processo criativo da home, concentrar os acess
 ## Loja e Entregador · refinamento de 17/11/2026
 
 Feedback de Gabriel nesta revisão: status junto ao número do pedido, dispensa no cabeçalho, dispensa/reabertura em modais e finalização pelo mesmo deslize do Entregador. “Nova solicitação” reutiliza o botão de revisão com ícone. Horário à direita nas solicitações abertas; mensagem com rótulo legível. Recentes do Entregador ficam restritos a imagem, loja, pedido, ícone e horário; eventos apenas no Histórico do contato. A direção visual anterior permanece. Referências inspecionadas: capturas Loja aguardando e Entregador móvel da revisão B11, para localizar a redundância, e os componentes atuais RequestAction, Modal e SwipeToConfirm para manter consistência. [Escopo e validação](../evidence/chama-flow-polish/README.md).
+
+Ajuste solicitado em 18/11: “Reabrir solicitação” tem ícone e label visível ao lado do deslize. Após finalizar, a ação fica à direita do número do pedido, no cabeçalho. “Não preciso mais do retorno” usa o mesmo botão secundário. No celular, o texto pode ocupar duas linhas, mantendo a ação ao lado do deslize.

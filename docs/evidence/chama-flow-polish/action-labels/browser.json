@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-18T00:10:24.940Z",
+  "checks": [
+    "Label visível ao lado do deslize em 360, 390, 768 e 1440 px",
+    "Finalização por deslize e reabertura à direita do pedido no cabeçalho",
+    "Dispensa com estilo secundário e modal preservado"
+  ],
+  "errors": [],
+  "axeViolations": 0
+}

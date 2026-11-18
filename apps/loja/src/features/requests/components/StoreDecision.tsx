@@ -213,8 +213,9 @@ function StoreDecision({
 		current.status === "pending" ? (
 			<Button
 				type="button"
-				variant="ghost"
-				className="ml-auto gap-2 px-3 text-xs text-muted-foreground hover:text-foreground"
+				variant="secondary"
+				className="ml-auto"
+				disabled={busy || uncertain || Boolean(operation.current)}
 				onClick={() => choose("dismiss")}
 			>
 				<MinusCircleIcon size={18} aria-hidden="true" />
@@ -225,15 +226,26 @@ function StoreDecision({
 		<Button
 			type="button"
 			variant="secondary"
-			className="size-16 rounded-full p-0"
+			className={
+				current.status === "awaiting_store" || draft?.action === "finalize"
+					? "min-h-16 w-30 whitespace-normal px-2 sm:w-auto sm:px-5"
+					: "ml-auto"
+			}
 			disabled={busy || uncertain || Boolean(operation.current)}
 			onClick={() => choose("reopen")}
 			aria-label="Reabrir solicitação"
 			title="Reabrir solicitação"
 		>
-			<ArrowCounterClockwiseIcon className="size-6" aria-hidden="true" />
+			<ArrowCounterClockwiseIcon aria-hidden="true" />
+			<span>Reabrir solicitação</span>
 		</Button>
 	);
+	const headerAction =
+		current.status === "closed" &&
+		draft?.action !== "finalize" &&
+		canReopen(current, now)
+			? reopenButton
+			: dismissButton;
 	const description = (action: Decision) => (
 		<div className="grid gap-2">
 			<label htmlFor={`${id}-comment`} className="text-sm font-semibold">
@@ -297,7 +309,7 @@ function StoreDecision({
 			{heading && (
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					{heading}
-					{dismissButton}
+					{headerAction}
 				</div>
 			)}
 			{children}
@@ -316,9 +328,9 @@ function StoreDecision({
 					</div>
 					{!modalAction && description("finalize")}
 					{!modalAction && feedback}
-					<div className="flex items-center gap-3">
+					<div className="flex items-center gap-2 sm:gap-3">
 						<SwipeToConfirm
-							className="min-w-0 flex-1 [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:pl-14 [&_.stc-label]:pr-2 [&_.stc-track[data-armed]_.stc-label]:pl-14 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
+							className="min-w-0 flex-1 [&_.stc-label]:text-sm sm:[&_.stc-label]:text-base [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:pl-16 [&_.stc-label]:pr-2 [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
 							label="Deslize para finalizar"
 							doneLabel="Solicitação finalizada"
 							errorLabel="Confira a descrição e tente novamente."
@@ -355,15 +367,7 @@ function StoreDecision({
 			{current.status === "closed" &&
 				draft?.action !== "finalize" &&
 				(canReopen(current, now) ? (
-					<Button
-						type="button"
-						variant="secondary"
-						className="justify-self-start"
-						onClick={() => choose("reopen")}
-					>
-						<ArrowCounterClockwiseIcon aria-hidden="true" />
-						Reabrir solicitação
-					</Button>
+					!heading && reopenButton
 				) : (
 					<p className="text-xs leading-relaxed text-muted-foreground">
 						O prazo de 24 horas para reabrir terminou. Para uma nova
