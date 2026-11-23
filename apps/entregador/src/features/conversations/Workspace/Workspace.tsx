@@ -91,6 +91,8 @@ function Workspace({
 		[deckContacts],
 	);
 	const attention = pending.some((c) => minutesWaiting(c) >= threshold);
+	const showingHistory =
+		selected && selected.status !== "pending" && !busy && !completedId;
 	useHeroRecession({ mainRef, heroRef, queueRef, backRef, reduced });
 
 	return (
@@ -134,26 +136,6 @@ function Workspace({
 								}
 								ref={heroRef}
 							>
-								{selected.status !== "pending" && !busy && !completedId && (
-									<div
-										className={
-											"history-deck-toolbar flex justify-end -mt-8 mx-0 mb-2"
-										}
-									>
-										<button
-											type="button"
-											className={
-												"history-deck-close inline-flex items-center justify-center gap-1.5 min-w-11 min-h-11 py-0 px-3 rounded-[22px] bg-transparent text-(--muted) text-size-xs font-semibold [&_svg]:stroke-[none]"
-											}
-											aria-label="Fechar carrossel de contatos recentes"
-											disabled={open}
-											onClick={() => closeHistory(true)}
-										>
-											<span>Fechar</span>
-											<XIcon size={16} weight="bold" aria-hidden="true" />
-										</button>
-									</div>
-								)}
 								<CardDeckCarousel
 									className={
 										'courier-contact-deck [&.cd-root]:p-0 [&.cd-root]:gap-4 [&.cd-root]:overflow-visible [&.cd-root]:justify-start [&_.cd-deck]:w-full [&_.cd-card]:rounded-[32px] [&_.cd-card]:bg-(--surface) [&_.cd-card]:shadow-none [&_.cd-card]:overflow-visible [&_.cd-card:not([data-top="1"])]:pointer-events-none [&_.cd-card:not([data-top="1"])]:max-h-full [&_.cd-card:not([data-top="1"])]:overflow-hidden [&_.cd-meta]:max-w-none [&_.cd-meta]:gap-2 [&_.cd-meta]:py-0 [&_.cd-meta]:px-1.5 [&_.cd-count]:mr-auto [&_.cd-count]:-order-1 [&_.cd-count]:font-[650] [&_.cd-count]:text-size-xs [&_.cd-count]:leading-[normal] [&_.cd-count]:font-[family-name:Manrope,_sans-serif] [&_.cd-count]:tracking-[0.5px] [&_.cd-btn]:bg-[#ffffff04] [&_.cd-btn]:border-[#ffffff1b] [&_.cd-btn_svg]:w-4.5 [&_.cd-btn_svg]:h-4.5'
@@ -181,12 +163,31 @@ function Workspace({
 									background="transparent"
 									ink="#f2f1ef"
 									ariaLabel={
-										selected &&
-										selected.status !== "pending" &&
-										!busy &&
-										!completedId
+										showingHistory
 											? "Carrossel de contatos recentes"
 											: "Contatos pendentes"
+									}
+									navigationEnd={
+										showingHistory && (
+											<>
+												<span
+													aria-hidden="true"
+													className="mx-1 h-6 w-px shrink-0 bg-(--line)"
+												/>
+												<button
+													type="button"
+													className="grid size-11 shrink-0 place-items-center rounded-full border border-(--line) bg-[#ffffff04] hover:bg-(--surface-raised) disabled:opacity-30"
+													aria-label="Fechar carrossel de contatos recentes"
+													disabled={open}
+													onClick={() => closeHistory(true)}
+												>
+													<XIcon
+														className="size-4.5 stroke-none"
+														aria-hidden="true"
+													/>
+												</button>
+											</>
+										)
 									}
 									renderSlide={(_slide, index, active) => (
 										<ContactFocus

@@ -33,6 +33,7 @@ export type CardDeckCarouselProps = {
 	loop?: boolean;
 	autoHeight?: boolean;
 	showCaption?: boolean;
+	navigationEnd?: React.ReactNode;
 	renderSlide?: (
 		slide: Slide,
 		index: number,
@@ -139,6 +140,7 @@ export default function CardDeckCarousel({
 	loop = true,
 	autoHeight = false,
 	showCaption = true,
+	navigationEnd,
 	renderSlide,
 }: CardDeckCarouselProps) {
 	const n = slides.length;
@@ -581,6 +583,7 @@ export default function CardDeckCarousel({
 				>
 					<ArrowRight size={16} />
 				</button>
+				{navigationEnd}
 			</div>
 			<output
 				className={
