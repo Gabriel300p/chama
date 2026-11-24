@@ -182,14 +182,53 @@ try {
 		"Loja finaliza pelo deslize sem descrição e Admin identifica aceite manual",
 		async () => {
 			await track(a.id);
-			await expect(
-				loja.getByText("Deu tudo certo com o retorno?", { exact: true }),
-			).toBeVisible();
+			const description = loja.getByLabel(
+				"Descrição da finalização (opcional)",
+			);
+			await expect(description).toHaveValue("");
+			await expect(description).toHaveAttribute("maxlength", "500");
+			await expect(loja.getByText("0/500", { exact: true })).toBeVisible();
+			await description.fill("a".repeat(501));
+			await expect(description).toHaveValue("a".repeat(500));
+			await expect(loja.getByText("500/500", { exact: true })).toBeVisible();
+			await description.clear();
+			const activity = loja
+				.locator("details")
+				.filter({ hasText: "Atividade do contato" });
+			const summary = activity.locator("summary");
+			const participants = activity.getByRole("region", {
+				name: "Sua loja e o entregador",
+			});
+			await expect(participants).toBeHidden();
+			await summary.press("Enter");
+			await expect(participants).toBeVisible();
+			await expect(activity.locator("li").last()).toContainText(
+				"Retorno informado pelo entregador",
+			);
+			await summary.press("Space");
+			await expect(participants).toBeHidden();
+			await loja.bringToFront();
 			await loja.screenshot({
 				path: `${output}/loja-awaiting-desktop.png`,
 				fullPage: true,
 			});
-			await expect(loja.getByLabel("Descrição (opcional)")).toHaveValue("");
+			for (const width of [320, 360, 390]) {
+				await loja.setViewportSize({ width, height: 844 });
+				const track = loja.locator(".stc-track");
+				const reopen = loja.getByRole("button", {
+					name: "Reabrir solicitação",
+					exact: true,
+				});
+				await expect(track).toHaveCSS("border-top-left-radius", "16px");
+				await expect(reopen).toHaveCSS("border-top-left-radius", "16px");
+				await expect(reopen).toHaveCSS("height", "64px");
+				assert.ok(
+					await loja.evaluate(
+						() => document.documentElement.scrollWidth <= innerWidth,
+					),
+				);
+			}
+			await loja.setViewportSize({ width: 1440, height: 1000 });
 			await loja.getByRole("slider").press("Enter");
 			await saved(a.id, "closed");
 			assert.equal((await current(a.id)).closureKind, "store_confirmed");
@@ -219,7 +258,7 @@ try {
 			await expect(
 				loja.getByRole("dialog", { name: "Reabrir solicitação" }),
 			).toBeVisible();
-			await loja.getByLabel(/^Descrição/).fill("   ");
+			await loja.getByLabel("O que ainda precisa resolver?").fill("   ");
 			await loja
 				.getByRole("dialog", { name: "Reabrir solicitação" })
 				.getByRole("button", { name: "Reabrir solicitação", exact: true })
@@ -230,7 +269,7 @@ try {
 				}),
 			).toBeVisible();
 			await loja
-				.getByLabel(/^Descrição/)
+				.getByLabel("O que ainda precisa resolver?")
 				.fill("Ainda preciso combinar o portão lateral.");
 			await loja.setViewportSize({ width: 390, height: 844 });
 			await loja.screenshot({
@@ -278,7 +317,7 @@ try {
 			await expect(
 				loja.getByRole("dialog", { name: "Dispensar retorno" }),
 			).toBeVisible();
-			await expect(loja.getByLabel(/^Descrição/)).toHaveAttribute(
+			await expect(loja.getByLabel("Descrição *")).toHaveAttribute(
 				"placeholder",
 				/Já falei/,
 			);
@@ -309,7 +348,7 @@ try {
 				}),
 			).toBeVisible();
 			await loja
-				.getByLabel(/^Descrição/)
+				.getByLabel("Descrição *")
 				.fill("O cliente já retirou o pedido.");
 			await loja
 				.getByRole("button", { name: "Dispensar retorno", exact: true })
@@ -326,7 +365,9 @@ try {
 			await confirmGesture();
 			await saved(a.id, "awaiting_store");
 			await track(a.id);
-			await loja.getByLabel(/^Descrição/).fill("Combinado por telefone.");
+			await loja
+				.getByLabel("Descrição da finalização (opcional)")
+				.fill("Combinado por telefone.");
 			await loja.route("**/api/contacts/*/finalize", async (route) => {
 				await route.fetch();
 				await route.abort("failed");
@@ -359,7 +400,7 @@ try {
 				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
 			await loja
-				.getByLabel(/^Descrição/)
+				.getByLabel("O que ainda precisa resolver?")
 				.fill("Texto preservado da minha decisão.");
 			await api(
 				`/contacts/${c.id}/finalize`,
@@ -376,9 +417,9 @@ try {
 			await expect(
 				loja.getByRole("alert").filter({ hasText: /mudou/ }),
 			).toBeVisible();
-			await expect(loja.getByLabel(/^Descrição/)).toHaveValue(
-				"Texto preservado da minha decisão.",
-			);
+			await expect(
+				loja.getByLabel("O que ainda precisa resolver?"),
+			).toHaveValue("Texto preservado da minha decisão.");
 			assert.equal((await current(c.id)).closureKind, "store_confirmed");
 		},
 	);
@@ -415,7 +456,7 @@ try {
 				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
 			await loja
-				.getByLabel(/^Descrição/)
+				.getByLabel("O que ainda precisa resolver?")
 				.fill("Preciso do retorno após o prazo.");
 			await loja
 				.getByRole("dialog", { name: "Reabrir solicitação" })

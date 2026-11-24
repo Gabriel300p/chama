@@ -2,7 +2,6 @@ import type { Contact } from "@chama/domain";
 import { RequestAction } from "../RequestAction";
 import { RequestContact } from "../RequestContact";
 import { RequestStatus } from "../RequestStatus";
-import { ReviewParticipants } from "../ReviewParticipants";
 import { StoreDecision } from "../StoreDecision";
 import { RequestActivity } from "./RequestActivity";
 
@@ -41,9 +40,8 @@ function RequestTracking({
 						{contact.message}
 					</p>
 				</div>
-				<ReviewParticipants pair={contact} />
 			</StoreDecision>
-			<RequestActivity events={contact.events} />
+			<RequestActivity contact={contact} />
 			<RequestAction type="button" state="new" onClick={create} />
 		</section>
 	);

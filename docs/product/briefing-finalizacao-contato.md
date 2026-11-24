@@ -36,7 +36,7 @@ A ordem e a seleção existentes são preservadas; atualizações não substitue
 
 ## 4. Loja
 
-Após a confirmação do entregador, o acompanhamento mostra **Aguardando Loja**, quem informou o retorno, o horário e a data limite. A pergunta é **Deu tudo certo com o retorno?** As ações são Finalizar solicitação e Reabrir solicitação. A finalização usa o mesmo componente de deslizar do Entregador, com descrição opcional no acompanhamento. Reabrir abre um modal com descrição obrigatória, pelo botão ao lado do deslize. Antes do retorno, “Não preciso mais do retorno” fica à direita do cabeçalho e abre o modal de dispensa. O status semântico acompanha o número do pedido.
+Após a confirmação do entregador, o acompanhamento mostra **Aguardando Loja** junto ao número do pedido e a data limite da decisão. O painel recolhível **Atividade do contato** reúne a loja, o entregador e os eventos com autor e horário. **Deslize para finalizar** registra a decisão com uma descrição opcional. **Reabrir solicitação** abre um modal que pede o que ainda precisa ser resolvido. Antes do retorno, **Não preciso mais do retorno** fica no cabeçalho e abre o modal de dispensa.
 
 Finalizar confirma que não precisa de outro retorno sobre o assunto. Reabrir explica por que precisa de contato novamente. Antes da confirmação do entregador, a Loja pode escolher **Não preciso mais do retorno** e explicar por quê; isso dispensa a solicitação, sem declarar conversa.
 

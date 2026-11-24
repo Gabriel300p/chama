@@ -29,6 +29,8 @@ import type { z } from "zod";
 import { useMinuteClock } from "../hooks/useMinuteClock";
 
 type Decision = "finalize" | "reopen" | "dismiss";
+const descriptionLimit = 500;
+
 function StoreDecision({
 	contact: current,
 	onBusy,
@@ -72,6 +74,7 @@ function StoreDecision({
 		unknown,
 		StoreDecisionData
 	>({ resolver: zodResolver(schema), defaultValues: { comment: "" } });
+	const commentLength = (form.watch("comment") ?? "").length;
 	const busy =
 		finalize.isPending || reopen.isPending || dismiss.isPending || checking;
 	const now = service.now?.() ?? Date.now();
@@ -228,7 +231,7 @@ function StoreDecision({
 			variant="secondary"
 			className={
 				current.status === "awaiting_store" || draft?.action === "finalize"
-					? "min-h-16 w-30 whitespace-normal px-2 sm:w-auto sm:px-5"
+					? "min-h-16 gap-1.5 self-start rounded-2xl px-2 leading-tight whitespace-normal themed:rounded-2xl @3xs:max-w-30 @sm:max-w-none @sm:gap-2 @sm:px-5"
 					: "ml-auto"
 			}
 			disabled={busy || uncertain || Boolean(operation.current)}
@@ -237,7 +240,7 @@ function StoreDecision({
 			title="Reabrir solicitação"
 		>
 			<ArrowCounterClockwiseIcon aria-hidden="true" />
-			<span>Reabrir solicitação</span>
+			<span className="min-w-min">Reabrir solicitação</span>
 		</Button>
 	);
 	const headerAction =
@@ -248,23 +251,43 @@ function StoreDecision({
 			: dismissButton;
 	const description = (action: Decision) => (
 		<div className="grid gap-2">
-			<label htmlFor={`${id}-comment`} className="text-sm font-semibold">
-				Descrição {action === "finalize" ? "(opcional)" : "*"}
-			</label>
+			<div className="flex items-baseline justify-between gap-2">
+				<label htmlFor={`${id}-comment`} className="text-sm font-semibold">
+					{action === "finalize" ? (
+						<>
+							Descrição da finalização{" "}
+							<span className="font-normal text-muted-foreground">
+								(opcional)
+							</span>
+						</>
+					) : action === "reopen" ? (
+						"O que ainda precisa resolver?"
+					) : (
+						"Descrição *"
+					)}
+				</label>
+				<span
+					aria-hidden="true"
+					className="text-xs tabular-nums text-muted-foreground"
+				>
+					{commentLength}/{descriptionLimit}
+				</span>
+			</div>
 			<Textarea
 				id={`${id}-comment`}
 				rows={action === "finalize" ? 2 : 3}
-				className={action === "finalize" ? "min-h-24" : undefined}
-				maxLength={500}
+				className={action === "finalize" ? "min-h-20" : undefined}
+				maxLength={descriptionLimit}
 				placeholder={
 					action === "finalize"
-						? "Ex.: Combinamos a entrada lateral. Não preciso de outro retorno."
+						? "Registre o que ficou combinado."
 						: action === "reopen"
-							? "Ex.: Ainda preciso combinar o acesso pela entrada lateral."
+							? "Ex.: Preciso confirmar por onde o entregador deve entrar."
 							: "Ex.: Já falei com o cliente e não preciso mais do retorno."
 				}
 				readOnly={busy || Boolean(operation.current)}
 				aria-invalid={Boolean(form.formState.errors.comment)}
+				aria-required={action !== "finalize"}
 				aria-describedby={`${id}-help`}
 				{...form.register("comment", {
 					onChange: () => {
@@ -273,8 +296,14 @@ function StoreDecision({
 					},
 				})}
 			/>
-			<p id={`${id}-help`} className="text-xs text-muted-foreground">
-				{form.formState.errors.comment?.message ?? "Até 500 caracteres."}
+			<p
+				id={`${id}-help`}
+				className={
+					form.formState.errors.comment ? "text-xs text-destructive" : "sr-only"
+				}
+			>
+				{form.formState.errors.comment?.message ??
+					`Até ${descriptionLimit} caracteres.`}
 			</p>
 		</div>
 	);
@@ -316,21 +345,12 @@ function StoreDecision({
 			{!heading && dismissButton}
 			{(current.status === "awaiting_store" ||
 				draft?.action === "finalize") && (
-				<div className="grid gap-4">
-					<div className="grid gap-2">
-						<h3 className="font-display text-lg font-semibold">
-							Deu tudo certo com o retorno?
-						</h3>
-						<p className="text-sm leading-relaxed text-muted-foreground">
-							Finalize se não precisa de outro retorno. Se ainda precisar,
-							reabra a solicitação.
-						</p>
-					</div>
+				<div className="@container grid gap-3">
 					{!modalAction && description("finalize")}
 					{!modalAction && feedback}
-					<div className="flex items-center gap-2 sm:gap-3">
+					<div className="grid items-start gap-2 @3xs:grid-cols-[minmax(0,1fr)_auto] @sm:gap-3">
 						<SwipeToConfirm
-							className="min-w-0 flex-1 [&_.stc-label]:text-sm sm:[&_.stc-label]:text-base [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:pl-16 [&_.stc-label]:pr-2 [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
+							className="min-w-0 [&_.stc-track]:rounded-2xl [&_.stc-fill]:rounded-2xl [&_.stc-knob]:rounded-xl [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:pr-2 [&_.stc-label]:pl-16 [&_.stc-label]:text-center [&_.stc-label]:text-sm @sm:[&_.stc-label]:text-base [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
 							label="Deslize para finalizar"
 							doneLabel="Solicitação finalizada"
 							errorLabel="Confira a descrição e tente novamente."
@@ -353,7 +373,7 @@ function StoreDecision({
 					</div>
 					{current.storeReviewDeadlineAt && (
 						<p className="text-xs leading-relaxed text-muted-foreground">
-							Sem sua decisão, encerramento automático em{" "}
+							Encerramento automático em{" "}
 							{new Date(current.storeReviewDeadlineAt).toLocaleString("pt-BR", {
 								timeZone: "America/Sao_Paulo",
 								dateStyle: "short",
@@ -385,7 +405,7 @@ function StoreDecision({
 				}
 				description={
 					modalAction === "reopen"
-						? `Pedido ${contact.reference} voltará à fila do entregador. Explique o que ainda precisa resolver; o histórico será preservado.`
+						? `O pedido ${contact.reference} volta à fila do entregador.`
 						: `Pedido ${contact.reference} sairá da fila do entregador sem registrar uma conversa. Conte por que não precisa mais do retorno.`
 				}
 			>
