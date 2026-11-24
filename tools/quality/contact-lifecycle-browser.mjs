@@ -185,6 +185,17 @@ try {
 			const description = loja.getByLabel(
 				"Descrição da finalização (opcional)",
 			);
+			const rail = loja.locator(".stc-track");
+			const reopen = loja.getByRole("button", {
+				name: "Reabrir solicitação",
+				exact: true,
+			});
+			const reopenHeight = await reopen.evaluate(
+				(button) => getComputedStyle(button).height,
+			);
+			const reopenRadius = await reopen.evaluate(
+				(button) => getComputedStyle(button).borderTopLeftRadius,
+			);
 			await expect(description).toHaveValue("");
 			await expect(description).toHaveAttribute("maxlength", "500");
 			await expect(loja.getByText("0/500", { exact: true })).toBeVisible();
@@ -212,16 +223,22 @@ try {
 				path: `${output}/loja-awaiting-desktop.png`,
 				fullPage: true,
 			});
-			for (const width of [320, 360, 390]) {
+			for (const width of [320, 360, 390, 1440]) {
 				await loja.setViewportSize({ width, height: 844 });
-				const track = loja.locator(".stc-track");
-				const reopen = loja.getByRole("button", {
-					name: "Reabrir solicitação",
-					exact: true,
-				});
-				await expect(track).toHaveCSS("border-top-left-radius", "16px");
-				await expect(reopen).toHaveCSS("border-top-left-radius", "16px");
-				await expect(reopen).toHaveCSS("height", "64px");
+				await expect(rail).toHaveCSS("border-top-left-radius", "16px");
+				const [fieldBox, railBox, reopenBox] = await Promise.all([
+					description.boundingBox(),
+					rail.boundingBox(),
+					reopen.boundingBox(),
+				]);
+				assert.ok(fieldBox && railBox && reopenBox);
+				assert.equal(railBox.width, fieldBox.width);
+				assert.equal(railBox.x, fieldBox.x);
+				assert.equal(
+					reopenBox.x + reopenBox.width,
+					fieldBox.x + fieldBox.width,
+				);
+				assert.ok(reopenBox.y < fieldBox.y);
 				assert.ok(
 					await loja.evaluate(
 						() => document.documentElement.scrollWidth <= innerWidth,
@@ -231,6 +248,9 @@ try {
 			await loja.setViewportSize({ width: 1440, height: 1000 });
 			await loja.getByRole("slider").press("Enter");
 			await saved(a.id, "closed");
+			await expect(loja.getByRole("slider")).toHaveCount(0);
+			await expect(reopen).toHaveCSS("height", reopenHeight);
+			await expect(reopen).toHaveCSS("border-top-left-radius", reopenRadius);
 			assert.equal((await current(a.id)).closureKind, "store_confirmed");
 			await expect(
 				courier.locator(".conversation-item").filter({ hasText: a.reference }),

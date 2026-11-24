@@ -44,7 +44,7 @@ function RequestActivity({ contact }: { contact: Contact }) {
 				/>
 			</summary>
 			<div className="grid gap-4 px-4 pb-4">
-				<ReviewParticipants pair={contact} compact />
+				<ReviewParticipants pair={contact} />
 				<ol className="grid gap-4">
 					{events.map((event) => {
 						const Icon = icons[event.kind];

@@ -225,30 +225,27 @@ function StoreDecision({
 				Não preciso mais do retorno
 			</Button>
 		) : null;
-	const reopenButton = (
+	const mayReopen =
+		current.status === "awaiting_store" ||
+		(current.status === "closed" &&
+			draft?.action !== "finalize" &&
+			canReopen(current, now));
+	const headerAction = mayReopen ? (
 		<Button
 			type="button"
 			variant="secondary"
-			className={
-				current.status === "awaiting_store" || draft?.action === "finalize"
-					? "min-h-16 gap-1.5 self-start rounded-2xl px-2 leading-tight whitespace-normal themed:rounded-2xl @3xs:max-w-30 @sm:max-w-none @sm:gap-2 @sm:px-5"
-					: "ml-auto"
-			}
+			className="ml-auto"
 			disabled={busy || uncertain || Boolean(operation.current)}
 			onClick={() => choose("reopen")}
 			aria-label="Reabrir solicitação"
 			title="Reabrir solicitação"
 		>
 			<ArrowCounterClockwiseIcon aria-hidden="true" />
-			<span className="min-w-min">Reabrir solicitação</span>
+			Reabrir solicitação
 		</Button>
+	) : (
+		dismissButton
 	);
-	const headerAction =
-		current.status === "closed" &&
-		draft?.action !== "finalize" &&
-		canReopen(current, now)
-			? reopenButton
-			: dismissButton;
 	const description = (action: Decision) => (
 		<div className="grid gap-2">
 			<div className="flex items-baseline justify-between gap-2">
@@ -335,42 +332,40 @@ function StoreDecision({
 	);
 	return (
 		<>
-			{heading && (
+			{(heading || headerAction) && (
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					{heading}
 					{headerAction}
 				</div>
 			)}
 			{children}
-			{!heading && dismissButton}
 			{(current.status === "awaiting_store" ||
 				draft?.action === "finalize") && (
-				<div className="@container grid gap-3">
+				<div
+					className={
+						heading ? "@container grid gap-3" : "@container mt-3 grid gap-3"
+					}
+				>
 					{!modalAction && description("finalize")}
 					{!modalAction && feedback}
-					<div className="grid items-start gap-2 @3xs:grid-cols-[minmax(0,1fr)_auto] @sm:gap-3">
-						<SwipeToConfirm
-							className="min-w-0 [&_.stc-track]:rounded-2xl [&_.stc-fill]:rounded-2xl [&_.stc-knob]:rounded-xl [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:pr-2 [&_.stc-label]:pl-16 [&_.stc-label]:text-center [&_.stc-label]:text-sm @sm:[&_.stc-label]:text-base [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
-							label="Deslize para finalizar"
-							doneLabel="Solicitação finalizada"
-							errorLabel="Confira a descrição e tente novamente."
-							color="var(--secondary)"
-							threshold={0.9}
-							disabled={busy || blocked || uncertain || Boolean(modalAction)}
-							ariaLabel={`Finalizar solicitação do pedido ${current.reference}. Deslize até o fim, toque duas vezes ou pressione Enter.`}
-							onConfirm={async () => {
-								if (!(await form.trigger()))
-									throw new Error("Confira a descrição.");
-								if (
-									!(await submit(storeDecisionSchema.parse(form.getValues())))
-								)
-									throw new Error(
-										"Confira a situação antes de tentar novamente.",
-									);
-							}}
-						/>
-						{reopenButton}
-					</div>
+					<SwipeToConfirm
+						className="min-w-0 [&_.stc-track]:rounded-2xl [&_.stc-fill]:rounded-2xl [&_.stc-knob]:rounded-xl [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:px-16 [&_.stc-label]:text-center [&_.stc-label]:text-sm @sm:[&_.stc-label]:text-base [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
+						label="Deslize para finalizar"
+						doneLabel="Solicitação finalizada"
+						errorLabel="Confira a descrição e tente novamente."
+						color="var(--secondary)"
+						threshold={0.9}
+						disabled={busy || blocked || uncertain || Boolean(modalAction)}
+						ariaLabel={`Finalizar solicitação do pedido ${current.reference}. Deslize até o fim, toque duas vezes ou pressione Enter.`}
+						onConfirm={async () => {
+							if (!(await form.trigger()))
+								throw new Error("Confira a descrição.");
+							if (!(await submit(storeDecisionSchema.parse(form.getValues()))))
+								throw new Error(
+									"Confira a situação antes de tentar novamente.",
+								);
+						}}
+					/>
 					{current.storeReviewDeadlineAt && (
 						<p className="text-xs leading-relaxed text-muted-foreground">
 							Encerramento automático em{" "}
@@ -386,14 +381,12 @@ function StoreDecision({
 			)}
 			{current.status === "closed" &&
 				draft?.action !== "finalize" &&
-				(canReopen(current, now) ? (
-					!heading && reopenButton
-				) : (
+				!mayReopen && (
 					<p className="text-xs leading-relaxed text-muted-foreground">
 						O prazo de 24 horas para reabrir terminou. Para uma nova
 						necessidade, solicite outro retorno.
 					</p>
-				))}
+				)}
 			<Modal
 				open={Boolean(modalAction)}
 				onOpenChange={(open) => {
