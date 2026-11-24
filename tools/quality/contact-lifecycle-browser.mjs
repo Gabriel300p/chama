@@ -225,7 +225,16 @@ try {
 			});
 			for (const width of [320, 360, 390, 1440]) {
 				await loja.setViewportSize({ width, height: 844 });
-				await expect(rail).toHaveCSS("border-top-left-radius", "16px");
+				for (const part of [rail, loja.getByRole("slider")]) {
+					assert.ok(
+						await part.evaluate((node) => {
+							const style = getComputedStyle(node);
+							return (
+								parseFloat(style.borderTopLeftRadius) >= node.clientHeight / 2
+							);
+						}),
+					);
+				}
 				const [fieldBox, railBox, reopenBox] = await Promise.all([
 					description.boundingBox(),
 					rail.boundingBox(),
@@ -234,6 +243,7 @@ try {
 				assert.ok(fieldBox && railBox && reopenBox);
 				assert.equal(railBox.width, fieldBox.width);
 				assert.equal(railBox.x, fieldBox.x);
+				assert.ok(railBox.y - (fieldBox.y + fieldBox.height) >= 24);
 				assert.equal(
 					reopenBox.x + reopenBox.width,
 					fieldBox.x + fieldBox.width,

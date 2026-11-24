@@ -349,7 +349,7 @@ function StoreDecision({
 					{!modalAction && description("finalize")}
 					{!modalAction && feedback}
 					<SwipeToConfirm
-						className="min-w-0 [&_.stc-track]:rounded-2xl [&_.stc-fill]:rounded-2xl [&_.stc-knob]:rounded-xl [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:px-16 [&_.stc-label]:text-center [&_.stc-label]:text-sm @sm:[&_.stc-label]:text-base [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
+						className="mt-3 min-w-0 [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:px-16 [&_.stc-label]:text-center [&_.stc-label]:text-sm @sm:[&_.stc-label]:text-base [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
 						label="Deslize para finalizar"
 						doneLabel="Solicitação finalizada"
 						errorLabel="Confira a descrição e tente novamente."
