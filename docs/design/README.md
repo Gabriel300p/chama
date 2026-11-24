@@ -1,5 +1,9 @@
 # Chama · direção aprovada para a revisão
 
+## Central · abertura visual da apresentação · 24/11/2026
+
+Pedido de Gabriel: “Quero deixar uma página central da apresentação que eu consiga mostrar e que seja mais visual”. A rota `/apresentacao` passa a abrir uma apresentação em quatro etapas, na direção editorial existente do Chama. Referências inspecionadas: apresentação anterior do próprio projeto, para títulos grandes e capturas dos apps; portfólio Ericsin no corpus local, para a separação entre abertura curta e vitrine de trabalhos. A nova composição usa as ilustrações aprovadas, capa real do PDF, árvore dos arquivos iniciais, capturas históricas identificadas e decisões ligadas às evidências. Os capítulos têm links próprios e controles anterior/próximo. Não foi atribuída aprovação de mercado ou preferência global a Gabriel. [Referências e verificação](../evidence/chama-apresentacao-visual/README.md).
+
 ## Central · apresentação do processo · 24/11/2026
 
 Gabriel aprovou a página de preparação e pediu uma seção Apresentação na sidebar, com outra tela para mostrar sua contribuição a partir dos commits e conversas do Codex. A nova página preserva a direção editorial da Central. Referência inspecionada: `docs/evidence/wefit-preparacao/desktop.png`, para largura de leitura, índice lateral, tipografia e hierarquia. PDF e Markdown iniciais aparecem primeiro; a narrativa usa seis marcos, com trechos e commits recolhidos por etapa. Os arquivos históricos são lidos e baixados na própria página. Esse direcionamento se aplica à apresentação do processo do Chama. [Fontes e verificação](../evidence/chama-apresentacao/README.md).

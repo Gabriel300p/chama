@@ -1,0 +1,11 @@
+{
+  "origin": "http://127.0.0.1:49763",
+  "results": [
+    "Four chapters navigate by URL hash with one visible stage and no overflow at 1440,390,320",
+    "Direct hash, reload, previous/next and keyboard navigation work; PDF preserves the original hash",
+    "Axe A/AA checks pass in light and dark themes",
+    "Search reaches the correct chapter, including an initially hidden stage"
+  ],
+  "errors": [],
+  "httpFailures": []
+}
