@@ -1,5 +1,9 @@
 # Chama · direção aprovada para a revisão
 
+## Central · apresentação do processo · 24/11/2026
+
+Gabriel aprovou a página de preparação e pediu uma seção Apresentação na sidebar, com outra tela para mostrar sua contribuição a partir dos commits e conversas do Codex. A nova página preserva a direção editorial da Central. Referência inspecionada: `docs/evidence/wefit-preparacao/desktop.png`, para largura de leitura, índice lateral, tipografia e hierarquia. PDF e Markdown iniciais aparecem primeiro; a narrativa usa seis marcos, com trechos e commits recolhidos por etapa. Os arquivos históricos são lidos e baixados na própria página. Esse direcionamento se aplica à apresentação do processo do Chama. [Fontes e verificação](../evidence/chama-apresentacao/README.md).
+
 ## Admin · estados vazios e rolagem · 18/11/2026
 
 Gabriel pediu substituir os estados vazios do dashboard. A prancheta repetida dá lugar a cinco ícones Phosphor duotone contextualizados (volume, situação, loja, pendências e atividade), com superfície teal, traço creme e detalhes laranja. Referências inspecionadas: dashboard público atual e captura `docs/evidence/admin-v1/dashboard-desktop.png`, para manter hierarquia e linguagem dos painéis. Mantém-se a direção existente; o feedback é específico deste dashboard. [Implementação e conferência](../evidence/admin-scroll-empty-20261118/README.md).

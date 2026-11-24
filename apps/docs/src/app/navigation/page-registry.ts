@@ -1,5 +1,6 @@
 import type { PageViewId } from "./page-views";
 export const PageGroups = [
+	{ id: "presentation", label: "Apresentação" },
 	{ id: "product", label: "Produto" },
 	{ id: "experience", label: "Experiência de uso" },
 	{ id: "brand", label: "Marca" },
@@ -32,7 +33,15 @@ export const PageRegistry: readonly PageDefinition[] = [
 		path: "/preparacao-wefit",
 		label: "Preparação WeFit",
 		view: "InterviewPreparationPage",
-		groupId: "product",
+		groupId: "presentation",
+		inReading: false,
+	},
+	{
+		id: "construction-story",
+		path: "/apresentacao/processo",
+		label: "Como construí o Chama",
+		view: "ConstructionStoryPage",
+		groupId: "presentation",
 		inReading: false,
 	},
 	{

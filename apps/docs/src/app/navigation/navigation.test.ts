@@ -118,3 +118,15 @@ it("keeps planned support in B04 instead of the current experience menu", () => 
 		"Produto",
 	);
 });
+
+it("groups preparation and construction evidence under presentation without changing the case reading order", () => {
+	const presentation = MenuGroups.find((group) => group.id === "presentation");
+	expect(presentation?.items.map((page) => page.path)).toEqual([
+		"/preparacao-wefit",
+		"/apresentacao/processo",
+	]);
+	for (const path of ["/preparacao-wefit", "/apresentacao/processo"]) {
+		expect(PagesByPath.get(path)?.group).toBe("Apresentação");
+		expect(ReadingOrder.some((page) => page.path === path)).toBe(false);
+	}
+});

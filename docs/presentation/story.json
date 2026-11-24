@@ -1,0 +1,119 @@
+{
+  "updatedAt": "2026-11-24",
+  "steps": [
+    {
+      "id": "briefing",
+      "date": "12/11",
+      "title": "Organizei o briefing antes de construir",
+      "iDid": "Parti do PDF do teste e organizei o conteúdo em Markdown para deixar o contexto mais acessível aos agentes. Separei problema, requisitos, regras, fluxos e critérios de aceite antes da primeira implementação.",
+      "aiDid": "Contexto estruturado para os agentes consultarem durante a construção. A conversa original da conversão não foi localizada nas sessões examinadas; a organização é comprovada pelos arquivos versionados.",
+      "result": "Cinco documentos versionados no commit ad15a2f. A intenção de facilitar a leitura e evitar releituras do PDF foi relatada por Gabriel nesta preparação. Não há medição comparativa de economia de tokens.",
+      "commit": "ad15a2f0d55ffeabc7d2794fd6afb8da6b1e2f04",
+      "evidence": "Primeiros documentos recuperados do Git, preservados nesta página.",
+      "conversation": {
+        "date": "24/11/2026",
+        "kind": "Relato de Gabriel na preparação",
+        "threadId": "01a20d80-503a-7b23-8224-9cc1c30caad0",
+        "excerpt": "no começo, eu feguei o PDF das instruções do teste pratico e transformei em markdown para que os agentes consigam ler de forma mais facilitada e não queimar tantos tokens.",
+        "sourceLine": 2273,
+        "sourceTimestamp": "2026-11-24T18:31:11.109Z"
+      },
+      "commitTitle": "docs: documenta requisitos e criterios de aceite do Chama"
+    },
+    {
+      "id": "primeira-versao",
+      "date": "12/11",
+      "title": "Pedi uma primeira versão funcional",
+      "iDid": "Direcionei a construção de uma primeira versão em branch própria e indiquei o uso de referências e de projetos anteriores, como B-Boss. O recorte precisava permitir solicitar, retornar e acompanhar o mesmo contato.",
+      "aiDid": "Implementação das telas, serviço mockado, validações e verificações a partir do recorte documentado.",
+      "result": "Primeiro fluxo funcional entre Solicitante, Entregador e Admin. O estado vivia na memória da mesma aba. A separação entre telefone de retorno da loja e telefone interno do entregador já fazia parte do modelo.",
+      "commit": "b165af1441a2dd26c6b35d2972976c0d161cb29c",
+      "evidence": "Commit da primeira implementação e registro histórico da primeira versão.",
+      "conversation": {
+        "date": "12/11/2026",
+        "kind": "Pedido de Gabriel ao Codex",
+        "threadId": "01a1d18b-b414-7331-b79d-cc50f2da90c6",
+        "excerpt": "Crie uma branch e faça a sua primeira versão do projeto. Use skills de qualidade, referencia, projetos anteriores como B-Boss e etc.",
+        "sourceLine": 274,
+        "sourceTimestamp": "2026-11-12T21:02:31.160Z"
+      },
+      "commitTitle": "feat: primeira versão funcional do Chama"
+    },
+    {
+      "id": "documentacao-viva",
+      "date": "15/11",
+      "title": "Transformei a documentação em parte do produto",
+      "iDid": "Defini que a Central reuniria o caso de produto, marca, fundamentos, componentes e padrões. Orientei a reutilização de uma arquitetura de documentação, com referência no Carbon, e o uso de componentes reais do Chama.",
+      "aiDid": "Inspeção da base, implementação do catálogo e dos exemplos, organização da documentação e verificações da interface.",
+      "result": "Foundation v0.1 integrada à Central. A documentação passou a acompanhar a implementação e a oferecer exemplos que podiam ser explorados.",
+      "commit": "427c9cbc341d6fc7e4c075046e3f625a1cd86101",
+      "evidence": "Commit que integra Foundation v0.1 com componentes reais.",
+      "conversation": {
+        "date": "15/11/2026",
+        "kind": "Diretriz de Gabriel ao Codex",
+        "threadId": "01a1e123-0ef2-7951-85f5-0264b29fe0f0",
+        "excerpt": "A documentação deve evoluir junto com o aplicativo, sem se tornar um segundo projeto independente e difícil de manter.",
+        "sourceLine": 12,
+        "sourceTimestamp": "2026-11-15T21:42:58.062Z"
+      },
+      "commitTitle": "feat(docs): integra Foundation v0.1 com componentes reais"
+    },
+    {
+      "id": "servico-compartilhado",
+      "date": "16/11",
+      "title": "Questionei o mock limitado à mesma aba",
+      "iDid": "Pedi uma alternativa simples para os apps acessarem a mesma informação por HTTPS. Queria demonstrar o fluxo entre experiências e dispositivos, mantendo o recorte de uma operação mockada.",
+      "aiDid": "Comparação das alternativas e implementação de uma API HTTP com eventos SSE, contratos compartilhados e recuperação de conexão.",
+      "result": "A solicitação passou a aparecer entre os apps por um serviço compartilhado. Os dados continuaram em memória, sem persistência durável ou autenticação de produção.",
+      "commit": "13f9aec8f5a525fa0843f5247d51ca0541a511ec",
+      "evidence": "Commit da integração HTTP/SSE e documentação da arquitetura.",
+      "conversation": {
+        "date": "16/11/2026",
+        "kind": "Pergunta de Gabriel ao Codex",
+        "threadId": "01a1e283-cd3e-7ea1-a04d-f2f1db28814b",
+        "excerpt": "Precisamos trabalhar no serviço que integra os apps e tem a informação atualizada.",
+        "sourceLine": 12,
+        "sourceTimestamp": "2026-11-16T04:02:24.193Z"
+      },
+      "commitTitle": "feat(chama): integrate apps with a shared in-memory API and SSE"
+    },
+    {
+      "id": "regra-de-retorno",
+      "date": "17/11",
+      "title": "Reabri a discussão sobre o significado de atendimento",
+      "iDid": "Questionei o que o deslize realmente confirmava, o papel da Loja e a possibilidade de voltar. Pedi um briefing e o registro das decisões antes de alterar o fluxo. Depois, rejeitei a proposta de um formulário extenso e recuperei o gesto direto.",
+      "aiDid": "Exploração dos cenários, documentação de B11, implementação das transições, prazos, reabertura e histórico.",
+      "result": "O entregador declara a conversa e a Loja decide se finaliza ou reabre. Encerramento automático tem origem identificada. Essa evolução acrescentou regras ao MVP original e ainda exige validação operacional.",
+      "commit": "5190863fd314b1d451832c44ae729697bbd2ea55",
+      "evidence": "Commit que devolve a decisão final à Loja e especificação vigente de B11.",
+      "conversation": {
+        "date": "17/11/2026",
+        "kind": "Questionamento de Gabriel ao Codex",
+        "threadId": "01a1eac9-7e81-7c72-a7da-48f86db4f052",
+        "excerpt": "A Loja não deveria aceitar essa confirmação? Teria como voltar? Como o Admin irá ver isso?",
+        "sourceLine": 12,
+        "sourceTimestamp": "2026-11-17T18:36:56.555Z"
+      },
+      "commitTitle": "feat(chama): devolver decisão final à Loja após o deslize do entregador"
+    },
+    {
+      "id": "refinamento",
+      "date": "24/11",
+      "title": "Revisei hierarquia e densidade da interface",
+      "iDid": "Identifiquei excesso de informação no detalhe da Loja e pedi uma organização melhor para mensagem, participantes e histórico. Corrigi a direção quando o detalhe começou a reproduzir a tela principal.",
+      "aiDid": "Reorganização da modal, ajustes de espaçamento e validação da interface nas larguras de revisão.",
+      "result": "O histórico passou a ocupar o espaço disponível abaixo da mensagem e do prazo. O refinamento preservou o papel de detalhe da solicitação. A revisão visual não comprova melhora de usabilidade com usuários reais.",
+      "commit": "25f3d0c41346511ef49c2dd5654a8fcd49368dff",
+      "evidence": "Commit que ajusta o espaço do histórico no detalhe da Loja.",
+      "conversation": {
+        "date": "24/11/2026",
+        "kind": "Feedback de Gabriel ao Codex",
+        "threadId": "01a20d80-503a-7b23-8224-9cc1c30caad0",
+        "excerpt": "É para ser aquela modal mas melhor organizada e com só informações uteis",
+        "sourceLine": 1430,
+        "sourceTimestamp": "2026-11-24T13:32:12.435Z"
+      },
+      "commitTitle": "refine(loja): let contact history fill the space below the message"
+    }
+  ]
+}

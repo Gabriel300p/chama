@@ -5,11 +5,13 @@ import {
 	FlameIcon,
 	PaletteIcon,
 	PathIcon,
+	PresentationChartIcon,
 	RulerIcon,
 	SquaresFourIcon,
 } from "@phosphor-icons/react";
 
 const Icons: Record<string, typeof CubeIcon> = {
+	presentation: PresentationChartIcon,
 	product: CubeIcon,
 	design: PaletteIcon,
 	engineering: CodeIcon,

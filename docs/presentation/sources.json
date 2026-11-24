@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "capturedAt": "2026-11-24",
+  "pdf": {
+    "path": "docs/presentation/desafio-wefit-original.pdf",
+    "sourceUrl": "https://drive.google.com/file/d/1ItUDhsEGV5JfOsER3X8_MwW1Jv9NjNKq/view",
+    "sha256": "2d2906e9453ea16c31260d1b969460804c5493a763072cb0066c17568452c972",
+    "pages": 8
+  },
+  "documents": [
+    {
+      "path": "docs/presentation/initial/README.md",
+      "sourcePath": "README.md",
+      "sourceCommit": "ad15a2f0d55ffeabc7d2794fd6afb8da6b1e2f04",
+      "gitBlob": "2d033144021cec99a271a573b800feec5582a6a0",
+      "sha256": "c3fc7a5d174fa39389a7b02a5b4f36ec3beb41b18ccb9680da20fdc8434ef20c"
+    },
+    {
+      "path": "docs/presentation/initial/requisitos.md",
+      "sourcePath": "docs/requisitos.md",
+      "sourceCommit": "ad15a2f0d55ffeabc7d2794fd6afb8da6b1e2f04",
+      "gitBlob": "ecc6f962234db436b5fc3942bfaef0357e914c61",
+      "sha256": "2527a514249b30376f72b7b58a55e2e897242e41bfe4e04e83dac24f072063de"
+    },
+    {
+      "path": "docs/presentation/initial/fluxos.md",
+      "sourcePath": "docs/fluxos.md",
+      "sourceCommit": "ad15a2f0d55ffeabc7d2794fd6afb8da6b1e2f04",
+      "gitBlob": "7480584d51fa6e16d444feb06d9534a645b6be96",
+      "sha256": "1ab0f9f5e5b2e01b96d336f929347bd3ab8f35030296501ad5f79be26a6bf837"
+    },
+    {
+      "path": "docs/presentation/initial/criterios-aceite.md",
+      "sourcePath": "docs/criterios-aceite.md",
+      "sourceCommit": "ad15a2f0d55ffeabc7d2794fd6afb8da6b1e2f04",
+      "gitBlob": "093ee065034a9ffd5674564dd3c887b201f6c8aa",
+      "sha256": "82c98d899bdc691d2eafd2072781798ba330faf48df297e38d4d76e5cac9ebff"
+    },
+    {
+      "path": "docs/presentation/initial/regras.md",
+      "sourcePath": "regras.md",
+      "sourceCommit": "ad15a2f0d55ffeabc7d2794fd6afb8da6b1e2f04",
+      "gitBlob": "6a6225b11aa18a74900ec0e1891bc79f5c5f2acf",
+      "sha256": "4feb648dd29bcd3526a81a72ba482bc757cff46eddd7a78166ea0c704c38a6a1"
+    }
+  ]
+}

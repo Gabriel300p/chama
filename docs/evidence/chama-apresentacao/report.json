@@ -1,0 +1,13 @@
+{
+  "origin": "http://127.0.0.1:49763",
+  "results": [
+    "Original PDF served with the expected SHA-256",
+    "Five initial documents open by keyboard and downloads match the original Git blobs",
+    "Six user excerpts and exact commit links are available in the timeline",
+    "Presentation sidebar groups both pages and preserves the preparation URL",
+    "Search opens the new construction page",
+    "No horizontal page overflow or Axe A/AA findings at 1440,390,320 in both themes"
+  ],
+  "errors": [],
+  "httpFailures": []
+}
