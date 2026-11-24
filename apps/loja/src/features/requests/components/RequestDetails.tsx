@@ -127,7 +127,7 @@ function RequestDetails({
 					</DialogClose>
 				</header>
 				<div className="min-h-0 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-7">
-					<div className="grid min-w-0 gap-7 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-8">
+					<div className="grid min-w-0 gap-7 md:grid-cols-[minmax(0,1fr)_16rem] md:grid-rows-[auto_1fr] md:gap-6">
 						<section aria-labelledby={`${id}-message`} className="min-w-0">
 							<h3
 								id={`${id}-message`}
@@ -166,7 +166,7 @@ function RequestDetails({
 						</section>
 						<aside
 							aria-labelledby={`${id}-participants`}
-							className="min-w-0 rounded-2xl bg-secondary/35 p-4 sm:p-5"
+							className="min-w-0 self-start rounded-2xl bg-secondary/35 p-4 sm:p-5 md:col-start-2 md:row-span-2 md:row-start-1"
 						>
 							<h3 id={`${id}-participants`} className="text-sm font-semibold">
 								Participantes
@@ -209,7 +209,7 @@ function RequestDetails({
 						</aside>
 						<section
 							aria-labelledby={`${id}-history`}
-							className="min-w-0 border-t border-border/60 pt-6 md:col-span-2"
+							className="min-w-0 border-t border-border/60 pt-5 md:col-start-1 md:row-start-2"
 						>
 							<h3 id={`${id}-history`} className="text-sm font-semibold">
 								Histórico do contato
