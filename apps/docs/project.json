@@ -69,7 +69,12 @@
         "{workspaceRoot}/docs/architecture/loja-finalizacao.md",
         "{workspaceRoot}/docs/evidence/chama-loja-card-flow/final-review/**/*",
         "{workspaceRoot}/docs/evidence/chama-loja-central/*.png",
-        "{workspaceRoot}/docs/evidence/chama-engineering-showcases/*.png"
+        "{workspaceRoot}/docs/evidence/chama-engineering-showcases/*.png",
+        "{workspaceRoot}/docs/evidence/app-evolution/**/*",
+        "{workspaceRoot}/docs/evidence/v1/*.png",
+        "{workspaceRoot}/docs/evidence/chama-requester-fields/*.png",
+        "{workspaceRoot}/docs/evidence/admin-v1/*.png",
+        "{workspaceRoot}/docs/evidence/admin-consolidation/*.png"
       ]
     },
     "typecheck": {

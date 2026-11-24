@@ -123,11 +123,13 @@ it("groups preparation and construction evidence under presentation without chan
 	const presentation = MenuGroups.find((group) => group.id === "presentation");
 	expect(presentation?.items.map((page) => page.path)).toEqual([
 		"/apresentacao",
+		"/apresentacao/primeira-versao",
 		"/preparacao-wefit",
 		"/apresentacao/processo",
 	]);
 	for (const path of [
 		"/apresentacao",
+		"/apresentacao/primeira-versao",
 		"/preparacao-wefit",
 		"/apresentacao/processo",
 	]) {

@@ -1,0 +1,109 @@
+{
+  "updatedAt": "2026-11-24",
+  "firstVersionCommit": "b165af1441a2dd26c6b35d2972976c0d161cb29c",
+  "publishedSourceRevisions": {
+    "loja": "25f3d0c41346511ef49c2dd5654a8fcd49368dff",
+    "admin": "841485b2eaae751bac34276f94ce6b8ea0ca6d06"
+  },
+  "captures": [
+    {
+      "path": "docs/evidence/v1/01-solicitante-desktop.png",
+      "sha256": "a2b4af7125668fa92c280060f5aba8201cb41f63a42b2ed87451fd3c4c01be4e",
+      "dimensions": [
+        1440,
+        1365
+      ],
+      "kind": "preserved-original"
+    },
+    {
+      "path": "docs/evidence/v1/03-entregador-desktop.png",
+      "sha256": "839bb53bfcb338e671a62722e1daf594b7a91689d9b3707ce639bce879b5b6b4",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "preserved-original"
+    },
+    {
+      "path": "docs/evidence/v1/04-admin-desktop.png",
+      "sha256": "dcbc8d2a3358aeebfcdc617df45345bcf30f4d983a6355513213fd05b7b22b69",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "preserved-original"
+    },
+    {
+      "path": "docs/evidence/chama-requester-fields/desktop.png",
+      "sha256": "276d93501a4fb86a65fdd1dd76bf8e9ccb412fe219c9c30e7670edf7495319ad",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "preserved-original"
+    },
+    {
+      "path": "docs/evidence/chama-loja-central/form-desktop.png",
+      "sha256": "03ce27c5cb2a11a66193bc9ef43aab06a28e027a10764e2c3c75001db2ab9d76",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "preserved-original"
+    },
+    {
+      "path": "docs/evidence/admin-v1/dashboard-desktop.png",
+      "sha256": "1e9e519b36a2e8a2b37dd032121c26724327ed0069e2460ffc9ad9e9c537d13c",
+      "dimensions": [
+        1440,
+        1400
+      ],
+      "kind": "preserved-original"
+    },
+    {
+      "path": "docs/evidence/admin-consolidation/contacts-desktop.png",
+      "sha256": "46d9e0e536fb793b2ebc017034f9060c72ab8f0af2c7ea0757b44debad85b2f7",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "kind": "preserved-original"
+    },
+    {
+      "path": "docs/evidence/app-evolution/images/loja-detalhe-atual.png",
+      "sha256": "343836dbe38c7dfbc88fcad9da52ad66ff0a651c0ed87c410ced4b9607ae86a1",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "captured-2026-11-24"
+    },
+    {
+      "path": "docs/evidence/app-evolution/images/loja-atual.png",
+      "sha256": "8a5e687e840e4086187614e5b0ddba96fb772321c6ce81b8de408567d400a62c",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "captured-2026-11-24"
+    },
+    {
+      "path": "docs/evidence/app-evolution/images/admin-atual.png",
+      "sha256": "9f2cf919ac21f11737733b528b43644193b92b5b50e7bb102da6c2f6a529a509",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "captured-2026-11-24"
+    },
+    {
+      "path": "docs/evidence/app-evolution/images/admin-contatos-atual.png",
+      "sha256": "046437359ea062318fd0c351082663a9044ad189f260d505c9f30fc07625fbbe",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "captured-2026-11-24"
+    }
+  ]
+}

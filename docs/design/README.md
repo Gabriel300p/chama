@@ -1,5 +1,9 @@
 # Chama · direção aprovada para a revisão
 
+## Central · primeira versão e evolução da Loja/Admin · 24/11/2026
+
+Gabriel pediu adicionar a primeira versão à apresentação e documentar a evolução visual de Admin e Loja. A direção editorial existente foi preservada. Referências inspecionadas: seção de produto do case contínuo, para hierarquia e ampliação de capturas; imagens originais de 12/11 e registros posteriores dos dois apps, para compor o percurso com evidência. A página inicial da versão histórica mostra acesso pelo Tailscale, roteiro e materiais de origem. As evoluções oferecem comparação entre dois registros e cinco marcos por app, com capturas completas ampliáveis e explicação de contexto, mudança e leitura. O feedback é específico à apresentação do Chama, sem nova preferência global ou aprovação de usabilidade atribuída ao usuário. [Fontes e validação](../evidence/app-evolution/README.md).
+
 ## Central · case contínuo e completo · 24/11/2026
 
 Gabriel pediu: “Deixe mais completo. Não precisa se prender ao molde de powerpoint”. A apresentação passa a ser um case contínuo, com nove seções acessíveis por rolagem e índice fixo. A composição mantém a identidade Chama e amplia problema, organização do briefing, construção, experiência, decisões, marca, IA, arquitetura e próximos aprendizados. Referências inspecionadas: abertura publicada da versão anterior, para continuidade de marca, e apresentação da linguagem visual do próprio Chama, para relação entre identidade, exemplos e explicação. As interfaces podem ser ampliadas em diálogos. O pedido orienta esta apresentação do Chama, sem estabelecer preferência global para outros projetos. [Fontes e verificação](../evidence/chama-case-completo/README.md).

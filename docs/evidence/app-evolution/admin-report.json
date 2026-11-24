@@ -1,0 +1,21 @@
+{
+  "origin": "http://127.0.0.1:49763",
+  "results": [
+    {
+      "id": "admin",
+      "layouts": [
+        1440,
+        390,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "galleryAndFocus": true,
+      "images": 7
+    }
+  ],
+  "errors": [],
+  "httpFailures": []
+}

@@ -72,6 +72,28 @@ export function ConstructionJourney() {
 				acrescentado. As menções do briefing a duas horas de construção e sete
 				dias corridos não comprovam o tempo total investido na versão atual.
 			</p>
+			<div className="mt-6 grid gap-3 rounded-2xl bg-card p-5 sm:grid-cols-2">
+				<Link
+					to="/apresentacao/primeira-versao"
+					className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-link underline underline-offset-4"
+				>
+					Explorar a primeira versão · 12/11 →
+				</Link>
+				<div className="flex flex-wrap gap-x-5 gap-y-2">
+					<Link
+						to="/design/evolution/loja"
+						className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-link underline underline-offset-4"
+					>
+						Evolução da Loja →
+					</Link>
+					<Link
+						to="/design/evolution/admin"
+						className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-link underline underline-offset-4"
+					>
+						Evolução do Admin →
+					</Link>
+				</div>
+			</div>
 			<Link
 				to="/apresentacao/processo"
 				className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-link underline underline-offset-4"

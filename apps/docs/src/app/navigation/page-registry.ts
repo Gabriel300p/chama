@@ -37,6 +37,14 @@ export const PageRegistry: readonly PageDefinition[] = [
 		inReading: false,
 	},
 	{
+		id: "presentation-first-version",
+		path: "/apresentacao/primeira-versao",
+		label: "Primeira versão · 12/11",
+		view: "FirstVersionPage",
+		groupId: "presentation",
+		inReading: false,
+	},
+	{
 		id: "wefit-preparation",
 		path: "/preparacao-wefit",
 		label: "Preparação WeFit",
@@ -151,6 +159,20 @@ export const PageRegistry: readonly PageDefinition[] = [
 		label: "Processo criativo",
 		view: "CreativeProcessPage",
 		groupId: "brand",
+	},
+	{
+		id: "design-evolution-loja",
+		path: "/design/evolution/loja",
+		label: "Evolução da Loja",
+		view: "StoreEvolutionPage",
+		groupId: "experience",
+	},
+	{
+		id: "design-evolution-admin",
+		path: "/design/evolution/admin",
+		label: "Evolução do Admin",
+		view: "AdminEvolutionPage",
+		groupId: "experience",
 	},
 	{
 		id: "design-evolution-entregador",

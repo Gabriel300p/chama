@@ -3,6 +3,18 @@ import { Overview } from "../pages/Overview";
 /** Routing owns view imports; metadata stays usable without executing browser modules. */
 export const PageViews = {
 	Overview,
+	FirstVersionPage: lazyRouteComponent(
+		() => import("../../features/visual-history"),
+		"FirstVersionPage",
+	),
+	StoreEvolutionPage: lazyRouteComponent(
+		() => import("../../features/visual-history"),
+		"StoreEvolutionPage",
+	),
+	AdminEvolutionPage: lazyRouteComponent(
+		() => import("../../features/visual-history"),
+		"AdminEvolutionPage",
+	),
 	PresentationPage: lazyRouteComponent(
 		() => import("../../features/presentation"),
 		"PresentationPage",
