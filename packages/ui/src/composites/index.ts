@@ -6,6 +6,7 @@ export {
 	type VisibleColumn,
 } from "./ColumnVisibility/ColumnVisibility";
 export { ContactDetail } from "./ContactDetail/ContactDetail";
+export { CopyValue } from "./ContactDetail/CopyValue";
 export type {
 	CrudMobileCardConfig,
 	CrudMobileCardDetailItem,

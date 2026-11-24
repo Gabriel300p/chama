@@ -179,6 +179,82 @@ try {
 		},
 	);
 	await check(
+		"detalhe da Loja prioriza a decisão e recolhe o histórico",
+		async () => {
+			await loja.goto(
+				`http://127.0.0.1:${port}/contatos?search=${a.reference}`,
+			);
+			const opener = loja.getByRole("button", {
+				name: new RegExp(`Ver pedido ${a.reference}`),
+			});
+			await opener.click();
+			const detail = loja.getByRole("dialog", {
+				name: `Pedido ${a.reference}`,
+				exact: true,
+			});
+			await expect(
+				detail.getByRole("heading", { name: `Pedido ${a.reference}` }),
+			).toBeFocused();
+			await expect(detail.getByText(a.message)).toBeVisible();
+			await expect(detail.getByRole("slider")).toBeVisible();
+			await expect(detail.getByText(/Encerramento automático em/)).toHaveCount(
+				1,
+			);
+			await expect(
+				detail.getByRole("button", { name: "Copiar pedido" }),
+			).toBeVisible();
+			const history = detail.locator("details");
+			const participants = history.getByRole("region", {
+				name: "Sua loja e o entregador",
+			});
+			await expect(participants).toBeHidden();
+			await loja.bringToFront();
+			await loja.screenshot({ path: `${output}/loja-detail-desktop.png` });
+			await loja.keyboard.press("Escape");
+			await expect(opener).toBeFocused();
+			await loja.setViewportSize({ width: 390, height: 844 });
+			await opener.click();
+			await expect(detail).toBeVisible();
+			await loja.screenshot({ path: `${output}/loja-detail-mobile.png` });
+			const summary = history.locator("summary");
+			await expect(summary).toHaveText("Histórico do contato");
+			await summary.press("Enter");
+			await expect(participants).toBeVisible();
+			await expect(
+				history.getByRole("button", { name: "Copiar telefone para retorno" }),
+			).toBeVisible();
+			await expect(history.locator("li").last()).toContainText(
+				"Retorno informado pelo entregador",
+			);
+			assert.ok(
+				await detail.evaluate((node) => node.scrollWidth <= node.clientWidth),
+			);
+			await loja.screenshot({
+				path: `${output}/loja-detail-history-mobile.png`,
+			});
+			const reopen = detail.getByRole("button", {
+				name: "Reabrir solicitação",
+				exact: true,
+			});
+			await reopen.click();
+			const reopenDialog = loja.getByRole("dialog", {
+				name: "Reabrir solicitação",
+				exact: true,
+			});
+			await expect(
+				reopenDialog.getByLabel("O que ainda precisa resolver?"),
+			).toBeVisible();
+			await reopenDialog
+				.getByRole("button", { name: "Voltar", exact: true })
+				.click();
+			await expect(reopen).toBeFocused();
+			await loja.keyboard.press("Escape");
+			await expect(detail).toHaveCount(0);
+			await expect(opener).toBeFocused();
+			await loja.setViewportSize({ width: 1440, height: 1000 });
+		},
+	);
+	await check(
 		"Loja finaliza pelo deslize sem descrição e Admin identifica aceite manual",
 		async () => {
 			await track(a.id);

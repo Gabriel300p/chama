@@ -27,6 +27,7 @@ import { type ReactNode, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
 import { useMinuteClock } from "../hooks/useMinuteClock";
+import { formatRequestedAt } from "../model/history";
 
 type Decision = "finalize" | "reopen" | "dismiss";
 const descriptionLimit = 500;
@@ -34,12 +35,12 @@ const descriptionLimit = 500;
 function StoreDecision({
 	contact: current,
 	onBusy,
-	heading,
+	renderHeader,
 	children,
 }: {
 	contact: Contact;
 	onBusy?: (busy: boolean) => void;
-	heading?: ReactNode;
+	renderHeader: (action: ReactNode) => ReactNode;
 	children?: ReactNode;
 }) {
 	useMinuteClock();
@@ -332,20 +333,11 @@ function StoreDecision({
 	);
 	return (
 		<>
-			{(heading || headerAction) && (
-				<div className="flex flex-wrap items-center justify-between gap-3">
-					{heading}
-					{headerAction}
-				</div>
-			)}
+			{renderHeader(headerAction)}
 			{children}
 			{(current.status === "awaiting_store" ||
 				draft?.action === "finalize") && (
-				<div
-					className={
-						heading ? "@container grid gap-3" : "@container mt-3 grid gap-3"
-					}
-				>
+				<div className="@container grid gap-3">
 					{!modalAction && description("finalize")}
 					{!modalAction && feedback}
 					<SwipeToConfirm
@@ -369,11 +361,9 @@ function StoreDecision({
 					{current.storeReviewDeadlineAt && (
 						<p className="text-xs leading-relaxed text-muted-foreground">
 							Encerramento automático em{" "}
-							{new Date(current.storeReviewDeadlineAt).toLocaleString("pt-BR", {
-								timeZone: "America/Sao_Paulo",
-								dateStyle: "short",
-								timeStyle: "short",
-							})}{" "}
+							<time dateTime={current.storeReviewDeadlineAt}>
+								{formatRequestedAt(current.storeReviewDeadlineAt)}
+							</time>{" "}
 							· horário de Brasília.
 						</p>
 					)}
