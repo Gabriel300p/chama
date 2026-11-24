@@ -1,5 +1,9 @@
 # Chama · direção aprovada para a revisão
 
+## Central · case contínuo e completo · 24/11/2026
+
+Gabriel pediu: “Deixe mais completo. Não precisa se prender ao molde de powerpoint”. A apresentação passa a ser um case contínuo, com nove seções acessíveis por rolagem e índice fixo. A composição mantém a identidade Chama e amplia problema, organização do briefing, construção, experiência, decisões, marca, IA, arquitetura e próximos aprendizados. Referências inspecionadas: abertura publicada da versão anterior, para continuidade de marca, e apresentação da linguagem visual do próprio Chama, para relação entre identidade, exemplos e explicação. As interfaces podem ser ampliadas em diálogos. O pedido orienta esta apresentação do Chama, sem estabelecer preferência global para outros projetos. [Fontes e verificação](../evidence/chama-case-completo/README.md).
+
 ## Central · abertura visual da apresentação · 24/11/2026
 
 Pedido de Gabriel: “Quero deixar uma página central da apresentação que eu consiga mostrar e que seja mais visual”. A rota `/apresentacao` passa a abrir uma apresentação em quatro etapas, na direção editorial existente do Chama. Referências inspecionadas: apresentação anterior do próprio projeto, para títulos grandes e capturas dos apps; portfólio Ericsin no corpus local, para a separação entre abertura curta e vitrine de trabalhos. A nova composição usa as ilustrações aprovadas, capa real do PDF, árvore dos arquivos iniciais, capturas históricas identificadas e decisões ligadas às evidências. Os capítulos têm links próprios e controles anterior/próximo. Não foi atribuída aprovação de mercado ou preferência global a Gabriel. [Referências e verificação](../evidence/chama-apresentacao-visual/README.md).

@@ -1,0 +1,13 @@
+{
+  "origin": "http://127.0.0.1:54763",
+  "results": [
+    "Nine continuous sections are visible with no slide controls; all internal destination paths exist",
+    "Desktop/mobile layouts have no page overflow; keyboard anchors, reload and existing hashes work",
+    "PDF hash matches the original; gallery dialogs open by keyboard, close with Escape and restore focus; mobile gallery fits",
+    "Axe A/AA passes for the continuous case in both themes and for the gallery dialog",
+    "Search reaches the new architecture content"
+  ],
+  "errors": [],
+  "httpFailures": [],
+  "internalLinks": 17
+}

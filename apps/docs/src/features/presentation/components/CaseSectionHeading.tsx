@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export function StageIntro({
+export function CaseSectionHeading({
 	id,
 	eyebrow,
 	title,
@@ -18,11 +18,11 @@ export function StageIntro({
 			</p>
 			<h2
 				id={id}
-				className="max-w-[20ch] font-display text-[clamp(2rem,3.6vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-editorial-foreground"
+				className="max-w-[28ch] font-display text-[clamp(1.75rem,3vw,2.75rem)] font-medium leading-[1.12] tracking-tight text-editorial-foreground"
 			>
 				{title}
 			</h2>
-			<div className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
+			<div className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
 				{children}
 			</div>
 		</div>

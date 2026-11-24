@@ -1,121 +1,73 @@
-import {
-	ArrowLeftIcon,
-	ArrowRightIcon,
-	ArrowUpRightIcon,
-} from "@phosphor-icons/react";
-import { Link, useLocation } from "@tanstack/react-router";
-import { useRef } from "react";
-import { PresentationPanels } from "../components/PresentationPanels";
-import { PresentationStages } from "../content";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { Link } from "@tanstack/react-router";
+import { ConstructionJourney } from "../components/ConstructionJourney";
+import { DecisionsAndDesign } from "../components/DecisionsAndDesign";
+import { ImplementationAndNext } from "../components/ImplementationAndNext";
+import { PresentationHero } from "../components/PresentationHero";
+import { ProblemAndMaterials } from "../components/ProblemAndMaterials";
+import { ProductExperience } from "../components/ProductExperience";
+import { PresentationSections, RepositoryUrl } from "../content";
 
 export function PresentationPage() {
-	const hash = useLocation({ select: (location) => location.hash });
-	const index = Math.max(
-		0,
-		PresentationStages.findIndex((stage) => stage.id === hash),
-	);
-	const active = PresentationStages[index];
-	const previous = PresentationStages[index - 1];
-	const next = PresentationStages[index + 1];
-	const navigation = useRef<HTMLElement>(null);
-	function showStage() {
-		navigation.current?.scrollIntoView({ block: "start", behavior: "instant" });
-	}
 	return (
 		<div className="mx-auto w-full max-w-275 text-foreground" data-presentation>
-			<header className="mb-7 flex flex-wrap items-end justify-between gap-5">
-				<div>
-					<p className="mb-2 text-xs font-semibold text-editorial">
-						Gabriel Andrade / Engenharia de Produto / Case WeFit
-					</p>
-					<h1 className="font-display text-2xl font-medium leading-tight tracking-tight text-editorial-foreground sm:text-3xl">
-						Chama, da demanda ao produto.
-					</h1>
-				</div>
-				<span className="rounded-full bg-editorial-soft px-3 py-2 text-xs font-semibold text-editorial">
-					Produto fictício · Construído com IA
-				</span>
-			</header>
+			<PresentationHero />
 			<nav
-				ref={navigation}
-				aria-label="Etapas da apresentação"
-				className="scroll-mt-24 border-y border-border"
+				aria-label="Explorar o case"
+				className="sticky top-20 z-20 border-y border-border bg-background/95 py-2 backdrop-blur-sm"
 			>
-				<ol className="grid grid-cols-2 gap-1 py-2 sm:grid-cols-4">
-					{PresentationStages.map((stage, position) => (
-						<li key={stage.id}>
-							<Link
-								to="/apresentacao"
-								hash={stage.id}
-								activeOptions={{ exact: true, includeHash: true }}
-								resetScroll={false}
-								hashScrollIntoView={false}
-								onClick={showStage}
-								aria-current={stage.id === active.id ? "page" : undefined}
-								className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-editorial-soft aria-[current=page]:font-semibold aria-[current=page]:text-editorial motion-reduce:transition-none"
-							>
-								<span className="text-xs tabular-nums">0{position + 1}</span>
-								<span>{stage.label}</span>
-							</Link>
-						</li>
-					))}
-				</ol>
-			</nav>
-			<PresentationPanels active={active.id} />
-			<footer className="border-t border-border pt-5">
-				<div className="flex flex-wrap items-center justify-between gap-4">
-					{previous ? (
-						<Link
-							to="/apresentacao"
-							hash={previous.id}
-							activeOptions={{ exact: true, includeHash: true }}
-							resetScroll={false}
-							hashScrollIntoView={false}
-							onClick={showStage}
-							className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-brand-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+				<div className="flex gap-1 overflow-x-auto">
+					{PresentationSections.map((section) => (
+						<a
+							key={section.id}
+							href={`#${section.id}`}
+							className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring motion-reduce:transition-none"
 						>
-							<ArrowLeftIcon aria-hidden="true" /> Anterior
-						</Link>
-					) : (
-						<span className="text-xs text-muted-foreground">
-							Uma demanda. Um percurso de decisões.
-						</span>
-					)}
-					<output
-						aria-live="polite"
-						className="text-xs tabular-nums text-muted-foreground"
-					>
-						{index + 1} de {PresentationStages.length}
-					</output>
-					<Link
-						to="/apresentacao"
-						hash={next?.id ?? PresentationStages[0].id}
-						activeOptions={{ exact: true, includeHash: true }}
-						resetScroll={false}
-						hashScrollIntoView={false}
-						onClick={showStage}
-						className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-editorial-soft px-5 py-3 text-sm font-semibold text-editorial transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
-					>
-						{next ? "Próxima etapa" : "Voltar ao início"}{" "}
-						<ArrowRightIcon aria-hidden="true" />
-					</Link>
+							{section.label}
+						</a>
+					))}
 				</div>
-				<div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-border pt-4 text-xs">
+			</nav>
+			<ProblemAndMaterials />
+			<ConstructionJourney />
+			<ProductExperience />
+			<DecisionsAndDesign />
+			<ImplementationAndNext />
+			<footer className="border-t border-border pb-4 pt-8">
+				<p className="font-display text-xl font-semibold">
+					Materiais para aprofundar a conversa
+				</p>
+				<div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 					<Link
 						to="/apresentacao/processo"
-						className="inline-flex min-h-11 items-center gap-1 text-brand-link underline underline-offset-4"
+						className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-3 text-sm font-semibold text-brand-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
 					>
-						Processo e evidências{" "}
-						<ArrowUpRightIcon aria-hidden="true" size={14} />
+						Processo e evidências <ArrowUpRightIcon aria-hidden="true" />
 					</Link>
 					<Link
-						to="/preparacao-wefit"
-						className="inline-flex min-h-11 items-center gap-1 text-muted-foreground underline underline-offset-4"
+						to="/product/delivery"
+						className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-3 text-sm font-semibold text-brand-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
 					>
-						Preparação da entrevista{" "}
-						<ArrowUpRightIcon aria-hidden="true" size={14} />
+						Versão publicada <ArrowUpRightIcon aria-hidden="true" />
+					</Link>
+					<a
+						href={RepositoryUrl}
+						className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-3 text-sm font-semibold text-brand-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+					>
+						Código do projeto <ArrowUpRightIcon aria-hidden="true" />
+					</a>
+					<Link
+						to="/preparacao-wefit"
+						className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-3 text-sm font-semibold text-brand-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+					>
+						Preparação WeFit <ArrowUpRightIcon aria-hidden="true" />
 					</Link>
 				</div>
+				<p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+					Fontes do case: briefing original, primeiros documentos versionados,
+					regras canônicas, conversas selecionadas do Codex e commits. As
+					referências estão vinculadas às respectivas partes do percurso.
+				</p>
 			</footer>
 		</div>
 	);
