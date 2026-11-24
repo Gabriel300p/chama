@@ -179,7 +179,7 @@ try {
 		},
 	);
 	await check(
-		"detalhe da Loja prioriza a decisão e recolhe o histórico",
+		"detalhe da Loja organiza a consulta com participantes e histórico visíveis",
 		async () => {
 			await loja.goto(
 				`http://127.0.0.1:${port}/contatos?search=${a.reference}`,
@@ -196,18 +196,33 @@ try {
 				detail.getByRole("heading", { name: `Pedido ${a.reference}` }),
 			).toBeFocused();
 			await expect(detail.getByText(a.message)).toBeVisible();
-			await expect(detail.getByRole("slider")).toBeVisible();
+			await expect(detail.getByRole("slider")).toHaveCount(0);
+			await expect(detail.getByRole("textbox")).toHaveCount(0);
+			await expect(
+				detail.getByRole("button", { name: "Reabrir solicitação" }),
+			).toHaveCount(0);
 			await expect(detail.getByText(/Encerramento automático em/)).toHaveCount(
 				1,
 			);
 			await expect(
 				detail.getByRole("button", { name: "Copiar pedido" }),
 			).toBeVisible();
-			const history = detail.locator("details");
-			const participants = history.getByRole("region", {
-				name: "Sua loja e o entregador",
+			const history = detail.getByRole("region", {
+				name: "Histórico do contato",
 			});
-			await expect(participants).toBeHidden();
+			const participants = detail.getByRole("complementary", {
+				name: "Participantes",
+			});
+			await expect(participants).toBeVisible();
+			await expect(history.locator("li")).toHaveCount(2);
+			await expect(history.locator("li").last()).toContainText(
+				"Retorno informado pelo entregador",
+			);
+			await expect(
+				participants.getByRole("button", {
+					name: "Copiar telefone para retorno",
+				}),
+			).toBeVisible();
 			await loja.bringToFront();
 			await loja.screenshot({ path: `${output}/loja-detail-desktop.png` });
 			await loja.keyboard.press("Escape");
@@ -216,38 +231,20 @@ try {
 			await opener.click();
 			await expect(detail).toBeVisible();
 			await loja.screenshot({ path: `${output}/loja-detail-mobile.png` });
-			const summary = history.locator("summary");
-			await expect(summary).toHaveText("Histórico do contato");
-			await summary.press("Enter");
 			await expect(participants).toBeVisible();
 			await expect(
-				history.getByRole("button", { name: "Copiar telefone para retorno" }),
+				history.getByRole("heading", { name: "Histórico do contato" }),
 			).toBeVisible();
-			await expect(history.locator("li").last()).toContainText(
-				"Retorno informado pelo entregador",
-			);
 			assert.ok(
 				await detail.evaluate((node) => node.scrollWidth <= node.clientWidth),
 			);
-			await loja.screenshot({
-				path: `${output}/loja-detail-history-mobile.png`,
-			});
-			const reopen = detail.getByRole("button", {
-				name: "Reabrir solicitação",
-				exact: true,
-			});
-			await reopen.click();
-			const reopenDialog = loja.getByRole("dialog", {
-				name: "Reabrir solicitação",
-				exact: true,
-			});
-			await expect(
-				reopenDialog.getByLabel("O que ainda precisa resolver?"),
-			).toBeVisible();
-			await reopenDialog
-				.getByRole("button", { name: "Voltar", exact: true })
-				.click();
-			await expect(reopen).toBeFocused();
+			const accessibility = await new AxeBuilder({ page: loja })
+				.withTags(["wcag2a", "wcag2aa"])
+				.analyze();
+			assert.deepEqual(
+				accessibility.violations.map((violation) => violation.id),
+				[],
+			);
 			await loja.keyboard.press("Escape");
 			await expect(detail).toHaveCount(0);
 			await expect(opener).toBeFocused();
@@ -540,13 +537,12 @@ try {
 				operationId: crypto.randomUUID(),
 			});
 			const deadline = (await current(c.id)).storeReviewDeadlineAt;
+			await track(c.id);
 			now += 24 * 3600000;
 			await saved(c.id, "closed");
 			assert.equal((await current(c.id)).closedAt, deadline);
 			assert.equal((await current(c.id)).closureKind, "automatic");
-			await loja.goto(
-				`http://127.0.0.1:${port}/contatos?search=${c.reference}`,
-			);
+			await loja.getByRole("link", { name: "Meus contatos" }).click();
 			await loja
 				.getByRole("button", {
 					name: new RegExp(`Ver pedido ${c.reference}`),
@@ -558,6 +554,8 @@ try {
 			await expect(loja.getByRole("dialog")).toContainText(
 				"Loja não confirmou",
 			);
+			await loja.keyboard.press("Escape");
+			await loja.getByRole("link", { name: "Pedir retorno" }).click();
 			await loja
 				.getByRole("button", { name: "Reabrir solicitação", exact: true })
 				.click();
