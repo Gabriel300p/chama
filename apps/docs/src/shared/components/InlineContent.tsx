@@ -36,6 +36,12 @@ function InlineContent({ text }: { text: string }) {
 							{match[1]}
 						</a>
 					);
+				if (/^\/(?!\/)/.test(match[2]))
+					return (
+						<Link key={key} to={match[2]}>
+							{match[1]}
+						</Link>
+					);
 				return <span key={key}>{match[1]}</span>;
 			})}
 		</>

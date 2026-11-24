@@ -1,0 +1,13 @@
+{
+  "origin": "http://127.0.0.1:49763",
+  "results": [
+    "Checklist and notes survive reload",
+    "Defense accordion works by keyboard",
+    "No horizontal page overflow or Axe WCAG A/AA findings at 1440,390,320 in both themes",
+    "Search finds and opens the new preparation page",
+    "Invalid stored data falls back to a clean workspace",
+    "Unavailable storage keeps text and reports the failure"
+  ],
+  "errors": [],
+  "checkedInternalLinks": 27
+}

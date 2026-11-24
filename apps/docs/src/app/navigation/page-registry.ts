@@ -28,6 +28,14 @@ export interface PageDefinition {
 export const PageRegistry: readonly PageDefinition[] = [
 	{ id: "home", path: "/", label: "Visão geral do Chama", view: "Overview" },
 	{
+		id: "wefit-preparation",
+		path: "/preparacao-wefit",
+		label: "Preparação WeFit",
+		view: "InterviewPreparationPage",
+		groupId: "product",
+		inReading: false,
+	},
+	{
 		id: "product-overview",
 		path: "/product/overview",
 		label: "Visão do produto",
