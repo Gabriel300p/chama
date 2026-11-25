@@ -35,7 +35,7 @@ function RequesterLayout() {
 						{history
 							? "Meus contatos"
 							: workspace.selected
-								? "Seu chama, de perto."
+								? "Precisou? Chama."
 								: "Pedir retorno"}
 					</h1>
 					<p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
