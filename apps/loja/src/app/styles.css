@@ -2,6 +2,7 @@
 @import "tailwindcss" source(none);
 @import "@chama/ui/styles.css";
 @import "@chama/assets/tokens.css";
+@import "@chama/assets/brand-tokens.css";
 
 .chama-store {
 	color-scheme: dark;

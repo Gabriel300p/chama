@@ -1,5 +1,11 @@
 # Chama · direção aprovada para a revisão
 
+## Entregador, Loja e Admin · retorno visual e detalhe · 25/11/2026
+
+Gabriel pediu mais destaque para atraso no Entregador, o mesmo feedback verde do deslize do Entregador na finalização da Loja e a modal do Admin com a composição já feita na Loja, adaptada à operação. A pendência que alcança o tempo de atenção configurado recebe selo “Atrasado”, ícone, fundo suave e contorno discreto no cartão; a fila também identifica o atraso, sem pulsação contínua. A Loja mostra progresso verde durante o gesto e mantém o sucesso com check brevemente antes de liberar a reabertura, respeitando movimento reduzido.
+
+A modal do Admin segue o cabeçalho compacto com pedido/status, mensagem e histórico à esquerda e participantes em painel à direita. Mantém links para Loja/Entregador, telefone interno, prazo, tempo até retorno e sinais de reabertura/vínculo. No celular, usa uma coluna com rolagem interna e fechamento acessível. As datas ficam nos eventos, sem repetir um painel de datas acima do histórico. Referências inspecionadas: modal atual da Loja, modal anterior do Admin e gesto/sucesso do Entregador em execução. O feedback aplica-se a estes elementos do Chama. [Capturas, fontes e verificação](../evidence/chama-contact-details-feedback/README.md).
+
 ## Central · primeira versão e evolução da Loja/Admin · 24/11/2026
 
 Gabriel pediu adicionar a primeira versão à apresentação e documentar a evolução visual de Admin e Loja. A direção editorial existente foi preservada. Referências inspecionadas: seção de produto do case contínuo, para hierarquia e ampliação de capturas; imagens originais de 12/11 e registros posteriores dos dois apps, para compor o percurso com evidência. A página inicial da versão histórica mostra acesso pelo Tailscale, roteiro e materiais de origem. As evoluções oferecem comparação entre dois registros e cinco marcos por app, com capturas completas ampliáveis e explicação de contexto, mudança e leitura. O feedback é específico à apresentação do Chama, sem nova preferência global ou aprovação de usabilidade atribuída ao usuário. [Fontes e validação](../evidence/app-evolution/README.md).

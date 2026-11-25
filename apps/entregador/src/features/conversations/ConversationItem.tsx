@@ -1,6 +1,10 @@
 import { type Contact, minutesWaiting } from "@chama/domain";
 import { cn } from "@chama/ui/cn";
-import { CheckIcon, MinusCircleIcon } from "@phosphor-icons/react";
+import {
+	CheckIcon,
+	MinusCircleIcon,
+	WarningCircleIcon,
+} from "@phosphor-icons/react";
 import { motion } from "framer-motion";
 import type { CSSProperties, Ref } from "react";
 import { StoreMark } from "../../shared/StoreMark";
@@ -33,6 +37,7 @@ export function ConversationItem({
 }) {
 	const minutes = minutesWaiting(contact);
 	const attended = contact.status !== "pending";
+	const late = !attended && minutes >= threshold;
 	const ResultIcon = !contact.courierConfirmedAt ? MinusCircleIcon : CheckIcon;
 	return (
 		<motion.li
@@ -92,6 +97,8 @@ export function ConversationItem({
 					className={cn(
 						"row-tail flex items-center gap-2.5 text-size-sm whitespace-nowrap text-(--muted) [&_small]:text-size-[9px] [&_small]:font-[450] [&_.row-state]:w-1.5 [&_.row-state]:h-1.5",
 						attended && "text-size-2xs",
+						late &&
+							"gap-1.5 rounded-lg bg-(--attention)/10 px-2 py-1.5 text-(--attention)",
 					)}
 				>
 					{attended ? (
@@ -127,10 +134,22 @@ export function ConversationItem({
 							</time>
 						</>
 					) : (
-						<span>
-							{minutes}
-							<small> min</small>
-						</span>
+						<>
+							{late && (
+								<WarningCircleIcon
+									weight="fill"
+									className="size-3.5 stroke-none"
+									aria-hidden="true"
+								/>
+							)}
+							<span className={cn(late && "flex flex-col items-end gap-0.5")}>
+								{late && <small className="font-semibold">Atrasado</small>}
+								<span>
+									{minutes}
+									<small> min</small>
+								</span>
+							</span>
+						</>
 					)}
 				</span>
 			</motion.button>

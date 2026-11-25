@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-11-25T18:13:48.812Z",
+  "checks": [
+    {
+      "name": "atraso visível no cartão e na fila sem transbordamento em 320/360/390 px",
+      "passed": true,
+      "elapsedMs": 386,
+      "widths": [
+        320,
+        360,
+        390
+      ],
+      "configuredThreshold": 15,
+      "displayedMinutes": 20
+    },
+    {
+      "name": "referência de movimento do entregador: verde durante gesto e sucesso",
+      "passed": true,
+      "elapsedMs": 1649,
+      "drag": {
+        "knob": "rgb(19, 78, 74)",
+        "track": "rgb(20, 38, 34)",
+        "fill": "1"
+      },
+      "successBackground": "rgb(19, 78, 74)"
+    },
+    {
+      "name": "loja: gesto parcial fica verde e cancelamento não finaliza",
+      "passed": true,
+      "elapsedMs": 862,
+      "drag": {
+        "knob": "rgb(22, 77, 73)",
+        "track": "rgb(20, 38, 34)",
+        "fill": "1"
+      }
+    },
+    {
+      "name": "loja: sucesso verde permanece antes de mostrar reabertura",
+      "passed": true,
+      "elapsedMs": 1298,
+      "successBackground": "rgb(22, 77, 73)"
+    },
+    {
+      "name": "loja: falha preserva descrição e resposta perdida reconhece um único recibo",
+      "passed": true,
+      "elapsedMs": 1353,
+      "writesAfterLostResponse": 1
+    },
+    {
+      "name": "loja respeita movimento reduzido e confirma por teclado",
+      "passed": true,
+      "elapsedMs": 396
+    },
+    {
+      "name": "admin segue modal da loja mantendo consultas, horários e cópia",
+      "passed": true,
+      "elapsedMs": 1840,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "minimumTextContrast": 6.985235371712616
+    },
+    {
+      "name": "admin mantém mensagem e comentários longos completos em 320 px",
+      "passed": true,
+      "elapsedMs": 623
+    }
+  ],
+  "pageErrors": [],
+  "physicalDevicesTested": false
+}

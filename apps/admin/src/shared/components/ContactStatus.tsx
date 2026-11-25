@@ -18,14 +18,26 @@ const statusIcons = {
 	reopened: ArrowCounterClockwiseIcon,
 };
 
-function ContactStatus({ contact }: { contact: Contact }) {
+function ContactStatus({
+	contact,
+	detailed = false,
+}: {
+	contact: Contact;
+	detailed?: boolean;
+}) {
 	const status = adminContactStatus(contact);
 	const Icon = statusIcons[status];
+	const closedTone =
+		detailed && contact.closureKind === "automatic"
+			? "warning"
+			: detailed && contact.closureKind === "store_dismissed"
+				? "neutral"
+				: "brand";
 	return (
 		<StatusBadge
 			tone={
 				status === "closed"
-					? "brand"
+					? closedTone
 					: status === "awaiting_store" || status === "reopened"
 						? "attention"
 						: "warning"
@@ -37,7 +49,9 @@ function ContactStatus({ contact }: { contact: Contact }) {
 					: contactStatusLabel(contact)
 			}
 		>
-			{contactStatusLabels[status]}
+			{detailed && status !== "reopened"
+				? contactStatusLabel(contact)
+				: contactStatusLabels[status]}
 		</StatusBadge>
 	);
 }

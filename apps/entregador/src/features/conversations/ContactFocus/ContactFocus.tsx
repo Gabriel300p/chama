@@ -5,7 +5,7 @@ import {
 	minutesWaiting,
 } from "@chama/domain";
 import { cn } from "@chama/ui/cn";
-import { PhoneIcon } from "@phosphor-icons/react";
+import { PhoneIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { StoreMark } from "../../../shared/StoreMark";
 import { formatBrasiliaDate, formatBrasiliaTime } from "../../../shared/time";
 import { ConfirmConversation } from "../ConfirmConversation/ConfirmConversation";
@@ -34,11 +34,15 @@ function ContactFocus({
 	const finalized = contact.status !== "pending";
 	const minutes = minutesWaiting(contact);
 	const history = finalized && !completed && !confirming;
+	const late =
+		contact.status === "pending" && minutes >= threshold && !completed;
 	return (
 		<article
-			className={
-				"contact-card border-0 bg-(--surface) rounded-[32px] p-6 overflow-hidden relative shadow-[0_24px_60px_#00000050] max-374:p-4.75"
-			}
+			className={cn(
+				"contact-card border-0 bg-(--surface) rounded-[32px] p-6 overflow-hidden relative shadow-[0_24px_60px_#00000050] max-374:p-4.75",
+				late && "ring-1 ring-(--attention)/40",
+			)}
+			data-attention={late}
 			aria-label={`Contato do pedido ${contact.reference}`}
 		>
 			<div
@@ -85,7 +89,7 @@ function ContactFocus({
 				</div>
 				<div
 					className={
-						"observation-heading flex justify-between items-baseline gap-4 mt-6 pt-6 border-t [border-top-style:solid] border-t-(--line) [&_.wait]:flex-none [&_.wait]:flex-row [&_.wait]:items-baseline [&_.wait]:flex-nowrap [&_.wait]:whitespace-nowrap [&_.wait]:gap-1 [&_.wait]:m-0 [&_.wait]:min-h-0 [&_.wait]:text-size-xs [&_.wait]:leading-[1.4] [&_.wait_strong]:text-size-body [&_.wait_strong]:text-shadow-[none] [&_~_.message]:mt-3"
+						"observation-heading flex flex-wrap justify-between items-baseline gap-x-4 gap-y-3 mt-6 pt-6 border-t [border-top-style:solid] border-t-(--line) [&_~_.message]:mt-3"
 					}
 				>
 					<h2
@@ -98,9 +102,21 @@ function ContactFocus({
 					</h2>
 					{!history && (
 						<p
-							className={`wait flex items-center flex-wrap gap-1.75 mt-5 mx-0 mb-0 text-size-caption leading-normal text-[#bbb3ab] [&_>_svg]:w-3.5 [&_>_svg]:h-3.5 [&_strong]:font-[650] [&.attention]:text-(--attention) [&.attention_strong]:text-shadow-[0_0_16px_#ea580c66] min-h-6 ${minutes >= threshold ? "attention" : ""}`}
+							className={cn(
+								"wait m-0 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-size-xs leading-normal text-(--muted) [&_strong]:text-size-body [&_strong]:font-semibold",
+								late &&
+									"attention rounded-lg bg-(--attention)/10 px-2.5 py-1.5 text-(--attention)",
+							)}
 						>
-							<span>Aguardando há</span> <strong>{minutes} min</strong>
+							{late && (
+								<WarningCircleIcon
+									weight="fill"
+									className="size-4 stroke-none"
+									aria-hidden="true"
+								/>
+							)}
+							<span>{late ? "Atrasado" : "Aguardando há"}</span>{" "}
+							<strong>{minutes} min</strong>
 						</p>
 					)}
 				</div>

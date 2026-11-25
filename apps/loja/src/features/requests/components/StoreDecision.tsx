@@ -23,11 +23,12 @@ import {
 	ArrowCounterClockwiseIcon,
 	MinusCircleIcon,
 } from "@phosphor-icons/react";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
 import { useMinuteClock } from "../hooks/useMinuteClock";
 import { formatRequestedAt } from "../model/history";
+import "./StoreDecision.css";
 
 type Decision = "finalize" | "reopen" | "dismiss";
 const descriptionLimit = 500;
@@ -65,6 +66,11 @@ function StoreDecision({
 	} | null>(null);
 	const lock = useRef(false),
 		id = useId();
+	const finishTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+		undefined,
+	);
+	const [finishing, setFinishing] = useState(false);
+	useEffect(() => () => clearTimeout(finishTimer.current), []);
 	const contact = draft?.contact ?? current;
 	const schema =
 		!draft || draft.action === "finalize"
@@ -77,7 +83,11 @@ function StoreDecision({
 	>({ resolver: zodResolver(schema), defaultValues: { comment: "" } });
 	const commentLength = (form.watch("comment") ?? "").length;
 	const busy =
-		finalize.isPending || reopen.isPending || dismiss.isPending || checking;
+		finalize.isPending ||
+		reopen.isPending ||
+		dismiss.isPending ||
+		checking ||
+		finishing;
 	const now = service.now?.() ?? Date.now();
 	function choose(action: Decision) {
 		if (busy || uncertain || operation.current) return;
@@ -105,7 +115,7 @@ function StoreDecision({
 			message: `Pedido ${contact.reference} atualizado para o entregador e o Admin.`,
 		});
 	}
-	async function reconcile() {
+	async function reconcile(deferAcceptance = false) {
 		setChecking(true);
 		onBusy?.(true);
 		try {
@@ -114,7 +124,7 @@ function StoreDecision({
 				latest?.operationSessionId === contact.operationSessionId &&
 				latest.events.some((e) => e.operationId === operation.current?.id)
 			) {
-				accepted();
+				if (!deferAcceptance) accepted();
 				return true;
 			}
 			setUncertain(false);
@@ -141,7 +151,7 @@ function StoreDecision({
 			onBusy?.(false);
 		}
 	}
-	async function submit(data: StoreDecisionData) {
+	async function submit(data: StoreDecisionData, deferAcceptance = false) {
 		if (lock.current || blocked || uncertain) return false;
 		const decision = draft ?? { contact: current, action: "finalize" as const };
 		setDraft(decision);
@@ -170,7 +180,7 @@ function StoreDecision({
 					operationId: op.id,
 				},
 			});
-			accepted();
+			if (!deferAcceptance) accepted();
 			return true;
 		} catch (error) {
 			setMessage(
@@ -191,7 +201,7 @@ function StoreDecision({
 				error.code === "unavailable"
 			) {
 				setUncertain(true);
-				return (await reconcile()) === true;
+				return (await reconcile(deferAcceptance)) === true;
 			} else operation.current = null;
 			return false;
 		} finally {
@@ -341,7 +351,7 @@ function StoreDecision({
 					{!modalAction && description("finalize")}
 					{!modalAction && feedback}
 					<SwipeToConfirm
-						className="mt-3 min-w-0 [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-label]:px-16 [&_.stc-label]:text-center [&_.stc-label]:text-sm @sm:[&_.stc-label]:text-base [&_.stc-track[data-armed]_.stc-label]:pl-16 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--brand-teal)"
+						className="store-confirm mt-3 min-w-0 [&_.stc-knob]:bg-card [&_.stc-knob]:shadow-[0_4px_12px_#0004,inset_0_1px_#ffffff1a] [&_.stc-track]:shadow-[inset_0_1px_#ffffff0d] [&_.stc-fill-mask]:opacity-0 [&_.stc-track[data-dragging]]:bg-[#142622] [&_.stc-track[data-dragging]_.stc-fill-mask]:opacity-100 [&_.stc-track[data-dragging]_.stc-knob]:bg-(--chama-brand-teal) [&_.stc-track[data-dragging]_.stc-knob]:text-(--chama-brand-creme) [&_.stc-label]:px-16 [&_.stc-label]:text-center [&_.stc-label]:text-sm @sm:[&_.stc-label]:text-base [&_.stc-track[data-armed]_.stc-label]:pl-16"
 						label="Deslize para finalizar"
 						doneLabel="Solicitação finalizada"
 						errorLabel="Confira a descrição e tente novamente."
@@ -352,10 +362,27 @@ function StoreDecision({
 						onConfirm={async () => {
 							if (!(await form.trigger()))
 								throw new Error("Confira a descrição.");
-							if (!(await submit(storeDecisionSchema.parse(form.getValues()))))
+							if (
+								!(await submit(
+									storeDecisionSchema.parse(form.getValues()),
+									true,
+								))
+							)
 								throw new Error(
 									"Confira a situação antes de tentar novamente.",
 								);
+						}}
+						onDone={() => {
+							setFinishing(true);
+							finishTimer.current = setTimeout(
+								() => {
+									accepted();
+									setFinishing(false);
+								},
+								window.matchMedia("(prefers-reduced-motion: reduce)").matches
+									? 80
+									: 900,
+							);
 						}}
 					/>
 					{current.storeReviewDeadlineAt && (

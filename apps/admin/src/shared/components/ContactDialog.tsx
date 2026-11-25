@@ -10,6 +10,7 @@ import {
 	contactStatusLabels,
 } from "../models/contact-status";
 import { ContactFlags } from "./ContactFlags";
+import { ContactStatus } from "./ContactStatus";
 
 import { EntityLink } from "./EntityLink";
 
@@ -54,6 +55,7 @@ function ContactDialog({
 				contact?.events.map((event) => [event.id, eventLabel(event)]) ?? [],
 			)}
 			actions={contact && <ContactFlags contact={contact} />}
+			status={contact && <ContactStatus contact={contact} detailed />}
 			close={close}
 			internalPhone={pair?.internalPhone}
 			storeLink={

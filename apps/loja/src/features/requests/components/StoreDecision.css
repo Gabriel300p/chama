@@ -1,0 +1,12 @@
+/* Match the courier confirmation using the store's canonical brand tokens. */
+.store-confirm {
+	--stc-track: var(--secondary);
+	--stc-fill: var(--chama-brand-salvia);
+	--stc-knob-ink: var(--foreground);
+	--stc-label-color: var(--foreground);
+	--stc-success: var(--chama-brand-teal);
+	--stc-success-ink: var(--chama-brand-creme);
+	--stc-success-icon: var(--chama-brand-salvia);
+	--stc-focus: var(--foreground);
+	--stc-error-ink: var(--destructive);
+}

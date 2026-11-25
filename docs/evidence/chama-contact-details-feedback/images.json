@@ -1,0 +1,30 @@
+{
+  "admin-before.png": {
+    "sha256": "e687ddb80da4914ac20ac5ade713891d95e194da985822574569fccdffd080fa",
+    "contribution": "Estado anterior do Admin: cabeçalho alto, painel de datas separado e coluna lateral contínua."
+  },
+  "courier-confirm-reference.png": {
+    "sha256": "26e7ac5021596c5544dfc889c03cabf483e536e845301da30938813fe40222a4",
+    "contribution": "Movimento inspecionado em execução: verde durante gesto, cancelamento parcial e sucesso com check."
+  },
+  "courier-late.png": {
+    "sha256": "640847c23b7d15bf6567eaf1591977fabe25533f9c5bd21143541a266bab5e79"
+  },
+  "store-drag.png": {
+    "sha256": "d6d11e288527ab65fbf61f8e13dbf0e0242a4d1f95f4ab08e26f625e01c17416"
+  },
+  "store-success.png": {
+    "sha256": "737b8307ebca7b7fdf964b494d2bbc09f836ae2ed1efb4154624ef674390a444"
+  },
+  "admin-desktop.png": {
+    "sha256": "42b7b7071164aaa45be395bc316f9901d217c6b9cf228ff22df18d8177221613"
+  },
+  "admin-mobile.png": {
+    "sha256": "8f82e4df68014e5fdf672e806ff9ed1351457e9e6df7ea5f964358a52b44ebba"
+  },
+  "loja-detalhe-atual.png": {
+    "source": "docs/evidence/app-evolution/images/loja-detalhe-atual.png",
+    "sha256": "343836dbe38c7dfbc88fcad9da52ad66ff0a651c0ed87c410ced4b9607ae86a1",
+    "contribution": "Cabeçalho com pedido/status, mensagem e histórico à esquerda, painel de participantes à direita, rolagem interna no celular."
+  }
+}
