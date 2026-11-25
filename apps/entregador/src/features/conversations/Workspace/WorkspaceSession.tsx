@@ -11,7 +11,7 @@ import { useCourierNotifications } from "../../notifications/index";
 import { PushNotifications } from "../../push/index";
 import { Workspace } from "./Workspace";
 
-/** Keep read/selection continuity while recreating gestures and drawers after suspension. */
+/** Keep the workspace mounted while foreground reads reconcile its data. */
 export function WorkspaceSession({
 	contacts,
 	pair,
@@ -52,19 +52,18 @@ export function WorkspaceSession({
 			{service.subscribe && (
 				<PushNotifications pair={pair} suspended={resuming} />
 			)}
-			{!resuming && (
-				<Workspace
-					contacts={contacts}
-					pair={pair}
-					threshold={threshold}
-					initialContactId={selected.current}
-					onSelectionChange={rememberSelection}
-					notifications={notifications}
-					recovery={recovery}
-					recoveryNotice={recoveryNotice}
-					unavailable={unavailable}
-				/>
-			)}
+			<Workspace
+				contacts={contacts}
+				pair={pair}
+				threshold={threshold}
+				initialContactId={selected.current}
+				onSelectionChange={rememberSelection}
+				notifications={notifications}
+				recovery={recovery}
+				recoveryNotice={recoveryNotice}
+				unavailable={unavailable}
+				confirmDisabled={resuming}
+			/>
 		</>
 	);
 }

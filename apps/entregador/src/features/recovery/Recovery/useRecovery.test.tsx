@@ -62,3 +62,20 @@ it("a short interruption never becomes an error view", () => {
 	act(() => vi.advanceTimersByTime(5000));
 	expect(result.current).toBe("ready");
 });
+
+it("keeps cached content ready during quick revalidation and warns after five seconds", () => {
+	vi.useFakeTimers();
+	const { result, rerender } = renderHook(
+		(input: RecoveryInput) => useRecovery(input),
+		{
+			initialProps: ready,
+		},
+	);
+	rerender({ ...ready, fetching: true, refreshing: true });
+	act(() => vi.advanceTimersByTime(4999));
+	expect(result.current).toBe("ready");
+	act(() => vi.advanceTimersByTime(1));
+	expect(result.current).toBe("reconnecting");
+	rerender(ready);
+	expect(result.current).toBe("ready");
+});

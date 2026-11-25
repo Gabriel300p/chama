@@ -19,6 +19,7 @@ function ContactFocus({
 	disabled,
 	confirming,
 	active = true,
+	confirmDisabled = false,
 }: {
 	contact: Contact;
 	threshold: number;
@@ -28,6 +29,7 @@ function ContactFocus({
 	disabled: boolean;
 	confirming: boolean;
 	active?: boolean;
+	confirmDisabled?: boolean;
 }) {
 	const finalized = contact.status !== "pending";
 	const minutes = minutesWaiting(contact);
@@ -145,7 +147,7 @@ function ContactFocus({
 				>
 					<ConfirmConversation
 						contact={contact}
-						disabled={disabled}
+						disabled={disabled || confirmDisabled}
 						onBusy={onBusy}
 						completed={onComplete}
 					/>

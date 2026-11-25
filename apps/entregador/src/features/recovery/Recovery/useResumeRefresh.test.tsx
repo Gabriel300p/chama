@@ -29,17 +29,20 @@ describe("retomada por ciclo de vida", () => {
 			initialProps,
 			wrapper: StrictMode,
 		});
-		expect(result.current).toBe(false);
+		expect(result.current.resuming).toBe(false);
+		expect(result.current.refreshing).toBe(false);
 		act(() => visibility("hidden"));
-		expect(result.current).toBe(true);
+		expect(result.current.resuming).toBe(true);
+		expect(result.current.refreshing).toBe(false);
 		act(() => visibility("visible"));
+		expect(result.current.refreshing).toBe(true);
 		expect(refresh).toHaveBeenCalledTimes(1);
 		rerender({ ...initialProps, contactsAt: 2 });
-		expect(result.current).toBe(true);
+		expect(result.current.resuming).toBe(true);
 		rerender({ ...initialProps, contactsAt: 2, settingsAt: 2, success: false });
-		expect(result.current).toBe(true);
+		expect(result.current.resuming).toBe(true);
 		rerender({ ...initialProps, contactsAt: 2, settingsAt: 2 });
-		expect(result.current).toBe(false);
+		expect(result.current.resuming).toBe(false);
 		act(() => visibility("visible"));
 		expect(refresh).toHaveBeenCalledTimes(1);
 		unmount();
@@ -68,8 +71,8 @@ describe("retomada por ciclo de vida", () => {
 		);
 		expect(refresh).toHaveBeenCalledTimes(1);
 		rerender({ ...props, success: false });
-		expect(result.current).toBe(true);
+		expect(result.current.resuming).toBe(true);
 		rerender({ ...props, contactsAt: 3, settingsAt: 3 });
-		expect(result.current).toBe(false);
+		expect(result.current.resuming).toBe(false);
 	});
 });

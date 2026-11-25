@@ -15,6 +15,7 @@ export type RecoveryInput = {
 	fetching: boolean;
 	paused: boolean;
 	connection: ContactConnectionStatus;
+	refreshing?: boolean;
 };
 export function recoveryPhase(
 	input: RecoveryInput,
@@ -26,12 +27,16 @@ export function recoveryPhase(
 		return delayed ? "slow" : "loading";
 	}
 	const interrupted =
-		input.isError || input.paused || input.connection !== "connected";
+		input.isError ||
+		input.paused ||
+		input.refreshing ||
+		input.connection !== "connected";
 	return interrupted && delayed ? "reconnecting" : "ready";
 }
 export function useRecovery(input: RecoveryInput) {
 	const interrupted =
 		!input.hasData ||
+		input.refreshing ||
 		input.isError ||
 		input.paused ||
 		input.connection !== "connected";

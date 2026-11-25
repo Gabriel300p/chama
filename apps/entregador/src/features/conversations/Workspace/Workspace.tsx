@@ -27,6 +27,7 @@ function Workspace({
 	recovery,
 	recoveryNotice,
 	unavailable = false,
+	confirmDisabled = false,
 }: {
 	contacts: Contact[];
 	pair: Participant;
@@ -37,6 +38,7 @@ function Workspace({
 	recovery?: ReactNode;
 	recoveryNotice?: ReactNode;
 	unavailable?: boolean;
+	confirmDisabled?: boolean;
 }) {
 	const { service } = useContactRuntime();
 	const shared = !!service.subscribe;
@@ -115,7 +117,7 @@ function Workspace({
 					onSelect={(id) => choose(id, true)}
 				/>
 			</CourierHeader>
-			{selected && recoveryNotice}
+			{(selected || !recovery) && recoveryNotice}
 			<main id="content" ref={mainRef}>
 				<div id="contact-start" />
 				<AnimatePresence mode="wait" initial={false}>
@@ -199,6 +201,7 @@ function Workspace({
 												unavailable || !active || open || busy || !!completedId
 											}
 											active={active}
+											confirmDisabled={confirmDisabled}
 											onBusy={(value) => {
 												if (value) {
 													cancelReturn();

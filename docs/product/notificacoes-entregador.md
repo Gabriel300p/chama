@@ -11,6 +11,10 @@ As notificações do Entregador já estão implementadas: avisos dentro do app e
 
 Ler um aviso, tocar no push ou abrir o discador não registra atendimento. O Entregador confirma a conversa pelo deslize direto. A solicitação aguarda a Loja, que finaliza ou reabre conforme B11 revisado; sem decisão em 24 horas, o sistema encerra como Loja não confirmou. A Loja pode dispensar antes do retorno. Reabrir atualiza o estado compartilhado; não cria um novo disparo externo de criação.
 
+Quando não há contato aberto, uma pendência recebida abre automaticamente o carrossel, com a mais antiga primeiro, inclusive após fechar o histórico. Se já há um contato aberto, a chegada entra na fila sem trocar a seleção. Fechar o histórico volta à pendência mais antiga, quando houver.
+
+Ao sair e voltar ao app, a tela permanece montada e consulta contatos e configurações em segundo plano. Seleção, posição, listas e leitura dos avisos continuam na mesma sessão. Novas confirmações aguardam a revalidação; uma confirmação já enviada não é repetida automaticamente. Se a recuperação continuar pendente por cinco segundos, aparece um aviso com nova tentativa, preservando o conteúdo. O carregamento inicial e a sessão expirada têm tratamento próprio.
+
 ## Permissão, abertura e recuperação
 
 - A permissão inicial é solicitada na ação **Permitir notificações**. Recusar mantém o app disponível; para permitir depois, use os ajustes do navegador ou do aplicativo. Ao voltar ao Chama, o app reconhece a nova permissão e tenta ativar os avisos.

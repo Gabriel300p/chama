@@ -1,0 +1,71 @@
+{
+  "observedAt": "2026-11-25T17:31:02.070Z",
+  "sourceBase": "8817401bea1bb90cf48e2130b1d652d587ce6e52",
+  "browser": "Chromium, sandbox ativo, usuário codex-browser",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "reducedMotion": true,
+  "isolatedApi": "http://127.0.0.1:49680",
+  "checks": [
+    {
+      "name": "contato chega depois de fechar o histórico e abre sem toque",
+      "passed": true,
+      "elapsedMs": 487
+    },
+    {
+      "name": "nova chegada preserva contato aberto e entra no carrossel",
+      "passed": true,
+      "elapsedMs": 145
+    },
+    {
+      "name": "retomada mantém DOM, seleção, posição e listas, com aviso só após cinco segundos",
+      "passed": true,
+      "elapsedMs": 5585
+    },
+    {
+      "name": "offline preserva conteúdo e recupera sem recarregar",
+      "passed": true,
+      "elapsedMs": 6055
+    },
+    {
+      "name": "restauração pageshow preserva a tela e revalida",
+      "passed": true,
+      "elapsedMs": 133
+    },
+    {
+      "name": "navegação por teclado e confirmação continuam funcionando",
+      "passed": true,
+      "elapsedMs": 314
+    },
+    {
+      "name": "leitura de notificação permanece após saída e retomada",
+      "passed": true
+    },
+    {
+      "name": "dispensa pela Loja durante saída atualiza o contato sem permitir confirmação antiga",
+      "passed": true
+    },
+    {
+      "name": "push prioriza o contato indicado e não confirma a conversa",
+      "passed": true
+    },
+    {
+      "name": "nova chegada preserva consulta ao histórico",
+      "passed": true
+    },
+    {
+      "name": "confirmação enviada sobrevive à saída sem repetir a escrita",
+      "passed": true
+    },
+    {
+      "name": "sessão expirada preserva conteúdo e bloqueia novas confirmações",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "expectedNetworkErrors": "ERR_INTERNET_DISCONNECTED durante offline; HTTP 410 na simulação de sessão expirada.",
+  "lifecycleEventsSimulated": true,
+  "physicalDevicesTested": false
+}

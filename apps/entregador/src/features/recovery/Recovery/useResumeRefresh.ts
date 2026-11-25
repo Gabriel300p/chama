@@ -51,5 +51,8 @@ export function useResumeRefresh(snapshot: Snapshot & { refresh: () => void }) {
 	useEffect(() => {
 		if (fresh) setState(null);
 	}, [fresh]);
-	return state !== null && !fresh;
+	return {
+		resuming: state !== null && !fresh,
+		refreshing: state?.phase === "refreshing" && !fresh,
+	};
 }

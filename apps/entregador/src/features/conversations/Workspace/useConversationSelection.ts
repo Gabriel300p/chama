@@ -33,7 +33,6 @@ export function useConversationSelection({
 		updateSelectedId(id);
 	};
 	const selection = useRef(selectedId);
-	selection.current = selectedId;
 
 	const [completedId, setCompletedId] = useState<string | null>(null);
 	const [busy, setBusy] = useState(false);
@@ -48,10 +47,10 @@ export function useConversationSelection({
 		scope,
 		hero,
 	);
-	const selected =
-		selectedId === null
-			? undefined
-			: (byId.get(selectedId ?? "") ?? pending[0]);
+	const selected = byId.get(selectedId ?? "") ?? pending[0];
+	// Remember automatic selection so a later snapshot cannot change the open card.
+	if (selected && selected.id !== selectedId) updateSelectedId(selected.id);
+	selection.current = selected?.id ?? null;
 	useEffect(() => {
 		mounted.current = true;
 		return () => {
@@ -79,6 +78,10 @@ export function useConversationSelection({
 
 	function closeHistory(keyboard: boolean) {
 		if (busy || completedId || selected?.status === "pending") return;
+		if (pending[0]) {
+			choose(pending[0].id, keyboard);
+			return;
+		}
 		focusEmpty.current = keyboard;
 		cancelReturn();
 		if (focusTimer.current) clearTimeout(focusTimer.current);

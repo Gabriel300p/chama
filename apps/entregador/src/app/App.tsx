@@ -26,7 +26,7 @@ function App() {
 	const settings = useAdminOperationSettings();
 	const { connection, service } = useContactRuntime();
 	const entry = usePushEntry(!!service.subscribe);
-	const resuming = useResumeRefresh({
+	const { resuming, refreshing } = useResumeRefresh({
 		contactsAt: query.dataUpdatedAt,
 		settingsAt: settings.dataUpdatedAt,
 		success: query.isSuccess && settings.isSuccess,
@@ -38,12 +38,15 @@ function App() {
 		},
 	});
 	const phase = useRecovery({
-		hasData: !!query.data && !resuming,
+		hasData: !!query.data,
 		isError: query.isError || (resuming && settings.isError),
 		pending: query.isPending,
 		fetching: query.isFetching || (resuming && settings.isFetching),
-		paused: query.fetchStatus === "paused",
+		paused:
+			query.fetchStatus === "paused" ||
+			(resuming && settings.fetchStatus === "paused"),
 		connection,
+		refreshing,
 	});
 	const courierContacts = useMemo(
 		() => query.data?.filter((c) => c.courierId === pair.courierId) ?? [],
@@ -57,7 +60,7 @@ function App() {
 		<RecoveryState
 			phase={phase}
 			retry={retry}
-			pending={query.isFetching || query.fetchStatus === "paused"}
+			pending={query.isFetching || (resuming && settings.isFetching)}
 		/>
 	);
 	return (
@@ -112,22 +115,18 @@ function App() {
 					initialContactId={entry.initialContactId}
 					threshold={settings.data?.attentionMinutes ?? 15}
 					contacts={courierContacts}
-					recovery={
-						phase === "reconnecting" || phase === "expired"
-							? recovery
-							: undefined
-					}
+					recovery={phase === "expired" ? recovery : undefined}
 					recoveryNotice={
 						<RecoveryNotice
 							phase={phase}
 							retry={retry}
-							pending={query.isFetching}
+							pending={query.isFetching || (resuming && settings.isFetching)}
 						/>
 					}
 					unavailable={phase === "expired"}
 				/>
 			)}
-			{(!query.data || entry.opening || resuming) &&
+			{(!query.data || entry.opening) &&
 				(phase === "unavailable" || phase === "expired" ? (
 					<main
 						id="content"
