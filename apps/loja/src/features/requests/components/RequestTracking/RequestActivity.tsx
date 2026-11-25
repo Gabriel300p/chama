@@ -38,7 +38,10 @@ function RequestActivity({
 	const latest = showLatest ? events.at(-1) : undefined;
 
 	return (
-		<details className="group @container rounded-2xl bg-secondary/35">
+		<details
+			open={contact.status === "closed"}
+			className="group @container rounded-2xl bg-secondary/35"
+		>
 			<summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
 				<span className="mr-auto font-semibold">{title}</span>
 				{latest && (
