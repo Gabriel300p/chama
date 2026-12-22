@@ -1,3 +1,5 @@
+> **Projeto mantido apenas no remoto.** As instalacoes na Pure Pandora foram retiradas em22/12/2026. Consulte [REMOTE_ONLY.md](REMOTE_ONLY.md) e a release de preservacao para historico, entregas e recuperacao.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="packages/assets/src/logos/chama-horizontal-reverso.svg">
